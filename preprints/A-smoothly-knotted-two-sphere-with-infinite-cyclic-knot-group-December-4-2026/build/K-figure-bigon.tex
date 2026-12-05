@@ -1,0 +1,36 @@
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.90cm,font=\small,
+    line cap=round,line join=round,>=Stealth]
+  % A fundamental square for the common torus. The two oriented curves
+  % intersect once and serve as fibers on opposite faces of the block.
+  \draw[fill=black!3,line width=.65pt] (0,-1.13) rectangle (2.26,1.13);
+  \draw[line width=.9pt] (0,0)--(2.26,0);
+  \draw[line width=.9pt] (1.13,-1.13)--(1.13,1.13);
+  \draw[->,line width=.9pt] (.20,0)--(.77,0);
+  \draw[->,line width=.9pt] (1.13,.18)--(1.13,.78);
+  \node[below,inner sep=2pt] at (.52,-.13) {$s$};
+  \node[right,inner sep=2pt] at (1.18,.65) {$a_j$};
+  \node[below=4pt] at (1.13,-1.13) {$T^2_{s,a_j}$};
+  \node at (3.04,0) {$\times$};
+  % The common three-torus intersects this cap in T^2 times the chord.
+  \coordinate (left) at (4.02,0);
+  \coordinate (right) at (9.95,0);
+  \path[fill=black!4] (left) .. controls (5.47,1.36) and (8.50,1.36) .. (right)
+      .. controls (8.50,-1.36) and (5.47,-1.36) .. cycle;
+  \draw[line width=.85pt] (left) .. controls (5.47,1.36) and (8.50,1.36) .. (right);
+  \draw[line width=.85pt] (left) .. controls (5.47,-1.36) and (8.50,-1.36) .. (right);
+  \draw[densely dashed,black!75] (left)--(right);
+  \node[above=2pt] at (6.99,0) {$I_j^\pm\subset S^1_{n_j}$};
+  \node[above=3pt] at (6.99,1.02) {$H_n$ face with fiber $s$ and annulus core $a_j$};
+  \node[below=3pt] at (6.99,-1.02) {$E_{J,j}$ face with fiber $a_j$ and annulus core $s$};
+  \fill (left) circle (2.25pt);
+  \draw[fill=white,line width=.8pt] (right) circle (2.25pt);
+\end{tikzpicture}
+\caption{The crossing block $D_j$ of either cap. Opposite edges of the
+square are identified. The block meets the original gluing three-torus
+in $T^2_{s,a_j}\times I_j^\pm$, over the dashed interval. Its two
+corners give the tori where the regular pages meet in the seam. The
+filled corner gives the marked torus $T_j$.}
+\label{fig:bigon}
+\end{figure}

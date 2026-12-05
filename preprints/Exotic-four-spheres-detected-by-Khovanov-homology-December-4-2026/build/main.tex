@@ -1,0 +1,80 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,mathrsfs,bm}
+\usepackage[letterpaper,textwidth=5.88in,textheight=9in,centering]{geometry}
+\usepackage{tikz,tikz-cd,booktabs,array,longtable,tabularx,enumitem,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=green!30!black,urlcolor=blue!45!black,pdfauthor={OpenAI},pdftitle={Exotic four-spheres detected by Khovanov homology},bookmarksopen=false,bookmarksdepth=2]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {-.6\baselineskip\@plus-.2\baselineskip\@minus-.2\baselineskip}{-.5em}%
+  {\normalfont\itshape}}
+\makeatother
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\renewcommand\baselinestretch{1.065}\raggedbottom
+\title[Exotic four-spheres and Khovanov homology]{Exotic four-spheres detected by Khovanov homology}
+\author{OpenAI}
+\date{}
+
+\input{X-refs}
+\renewcommand\thepart{\Roman{part}}
+\begin{document}
+\begingroup% initialize fonts before first shipout
+ \setbox0=\hbox{$x$\itshape x\small $x$\itshape x\footnotesize $x$\itshape x}\endgroup
+\begin{abstract}
+We disprove the smooth four-dimensional Poincar\'e conjecture.
+We construct homotopy four-spheres in which oppositely oriented
+pairs of parallel copies of a torus, taken in arbitrary multiplicity,
+give linearly independent classes in the rational skein lasagna module.
+Every handle decomposition requires both one- and three-handles.
+Removing the interior of a coordinate ball gives an exotic compact
+four-ball that admits no smooth embedding in standard $S^4$.
+The handle and embedding obstructions persist under connected sum with any homotopy
+four-sphere. We identify a tensor category in annular Khovanov
+theory with graded representations of the arc group of
+$\mathrm{PGL}_2$ and use this description to show that powers
+of a squared trace on the pieces remain independent after gluing.
+\end{abstract}
+\maketitle
+\tableofcontents
+\clearpage
+
+\input{X-head}
+\clearpage
+\input{X-a}
+\input{X-geometry}
+\input{X-param}
+\clearpage
+\input{X-b}
+\input{X-weight}
+\input{X-charge}
+\input{X-vertical}
+\clearpage
+\input{X-c}
+\input{X-ann}
+\input{X-jets}
+\input{X-peripheral}
+\input{X-positive}
+\clearpage
+\input{X-d}
+\input{X-page}
+\input{X-sew}
+\input{X-close}
+\renewcommand\baselinestretch{1.16}
+\input{X-bib}
+\end{document}

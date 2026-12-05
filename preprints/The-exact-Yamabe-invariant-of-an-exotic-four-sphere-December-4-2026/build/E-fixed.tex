@@ -1,0 +1,148 @@
+\subsection{A cyclic reduction of the count}
+\label{subsec:cyclic-reduction}
+
+The permutation $\sigma=(ABC)$ acts on the four-factor equations over
+the identity of $X$. At $q_*$ the first three bundles are
+isomorphic, so we can identify them cyclically with composite the
+identity. A different choice conjugates the action on configurations.
+A gauge class fixed by $\sigma$ may require a compensating gauge
+transformation to fix a representative. We first determine this
+combined action at $v_*$, then show that it governs every fixed
+solution whose spinor is close to $Gv_*$ at even one point.
+
+Choose the rotation $r$ cycling the three
+axes in the expression for $v_*$ so that $s=r\sigma$ fixes $v_*$.
+The stabilizer of $v_*$ in $G\rtimes\langle\sigma\rangle$ is
+$H_*\rtimes\langle s\rangle$, where $H_*\cong(\mathbb Z/2)^2$ and
+$s$ cycles its three nonidentity elements. Thus $H_*^s=1$. In particular the
+$H_*$-conjugates of $s$ exhaust the four elements of the stabilizer
+projecting to $\sigma$.
+
+The centralizer of $s$ in $G$ is
+\[
+                      G^s=SU(2)_{\mathrm{diag}}\times SO(2).
+\]
+Indeed, in the three projective factors the entries of a commuting
+element agree. Their lifts to $SU(2)$ have the form $\epsilon_1 h,\epsilon_2 h,
+\epsilon_3 h$. Replacing $h$ by
+$(\epsilon_1\epsilon_2\epsilon_3)h$ leaves only an ineffective
+sign triple. The diagonal $SU(2)$ embeds because
+$(-1,-1,-1)$ acts as $-1$ on matter. In the fourth factor the
+centralizer of the rotation through $2\pi/3$ consists of rotations
+about its oriented axis.
+
+Write $U$ for the defining doublet of the diagonal $SU(2)$.
+As a representation of this group and the permutation group $S_3$,
+$U^{\otimes3}$ splits as
+$\operatorname{Sym}^3 U\oplus(U\otimes E)$, where $E$ is the
+complexification of the standard real plane of $S_3$. The
+symmetric cube pairs with the fixed axis of $r$ in the fourth
+factor. On $E$ and on the complexified plane perpendicular to
+that axis, $\sigma$ and $r$ each have two conjugate eigencharacters.
+Pairing opposite characters gives two $s$-invariant lines in the
+tensor product of the planes. The centralizing circle acts on
+these lines with weights $1,-1$. Thus the reduced matter, with its induced quaternionic
+structure, is
+\begin{equation}\label{eq:reduced-matter}
+ W^s=\operatorname{Sym}^3 U\ \oplus\
+             (U\otimes_{\mathbb R}\mathbb R^2),
+ \qquad G^s=SU(2)\times S^1 .
+\end{equation}
+Here the circle rotates the real plane at speed one, and its associated
+complex line is denoted by $L$. In the invariant metric inherited from the full Lie algebra, the
+diagonal coroot has squared norm three. Equivariance puts the moment of a fixed vector in the
+fixed Lie algebra, so restriction gives its moment with precisely this
+metric.
+
+The fixed points of the orbit $Gv_*$ are exactly $G^s v_*$. In fact,
+if $gv_*$ is fixed, $g^{-1}sg$ is an order-three element of the
+extended stabilizer over $\sigma$. Hence for some $h\in H_*$ the element $gh$
+commutes with $s$, and $gv_*=ghv_*$. The stabilizer of $v_*$ in $G^s$ is trivial. In a tubular
+neighborhood of the full orbit its nearest-point projection commutes
+with $s$. Thus the transverse quadratic bound restricts to the
+distance from the reduced orbit there. Outside the tube the left side of
+\eqref{eq:shell-transverse} stays positive on compact sets and grows
+quartically at infinity, while the squared distance grows only
+quadratically. Thus the bound holds throughout $W^s$ after
+decreasing $c$ if necessary. The isomorphism of Lemma~\ref{lem:shell} at $v_*$
+restricts to an isomorphism
+$\mathbb H\otimes_{\mathbb R}\operatorname{Lie}(G^s)\to W^s$
+by taking fixed subspaces.
+
+\begin{proposition}[Cyclic reduction]\label{prop:localization}
+Consider permutation-invariant equations at $q_*=(-1,-1,-1,0)$
+on a smooth homotopy four-sphere. Suppose their solution set modulo
+gauge is compact and for every solution there is a point at which the first
+spinor component in a K\"ahler frame belongs to the tubular neighborhood of $Gv_*$. Then
+the effective gauge action on solutions is free. With compatible determinant
+orientations the ordinary Fredholm degree of the full problem equals, modulo
+three, the degree for the group and matter in
+\eqref{eq:reduced-matter}, with second Chern number $-1$ on the diagonal factor and $c_1(L)=0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Freeness and uniqueness of the lift.}
+Each of the first three connections is irreducible. A noncentral
+parallel gauge on a doublet would split it into two eigenline bundles
+$J\oplus J^{-1}$, giving $c_2=-c_1(J)^2=0$ since $H^2(X;\mathbb Z)=0$.
+Any effective stabilizer lifts to a gauge transformation of the four
+factor bundles since $H^1(X;\mathbb Z/2)=0$. Its first three entries
+are therefore central. By equivariance of nearest-point projection,
+at the specified point the stabilizer also fixes the projected
+spinor. Choose a frame in which that projection is $v_*$. The
+three central signs act by their product on all three tensors
+$T_i$. To compensate, the fourth rotation must act by this
+same sign on every $e_i$. Its determinant forces the sign to be $+1$. Hence the gauge is the
+identity there, and then everywhere by parallel transport.
+
+At a fixed gauge class the bundle identification over $\sigma$
+preserving the fields is unique by freeness. Its cube is the identity.
+At the specified point it fixes the projection to $Gv_*$. The
+extended stabilizer calculation places it in the conjugacy class of
+$s$, and parallel transport for the preserved connection propagates
+this identification to every fiber. The frames in which the lift is
+$s$ form a principal $G^s$-subbundle preserved by the connection.
+Its spinor is a section with matter $W^s$. Conversely extension of a
+reduced solution gives a full one with this lift. Any full gauge
+isomorphism of two such solutions intertwines the lifts by uniqueness,
+and hence restricts to a reduced isomorphism. This identifies the
+fixed classes with all reduced classes in the displayed charges.
+Indeed the diagonal bundle has second Chern number $-1$, and every
+circle bundle on $X$ is trivial. Invariant gauge slices at fixed
+classes give the same identification between the fixed part of the full
+Fredholm problem and the reduced problem.
+
+\emph{Orienting and counting the fixed classes.}
+The reduced index is zero. Its diagonal ASD index is $8(-1)-3=-11$,
+its circle ASD index is $-1$, and its real Dirac index is
+$-(10+2)(-1)=12$. Here $10$ is the Dynkin index of the symmetric cube
+and the rotating plane contributes two doublets. The full index also
+vanishes. A cyclic group of order three has only one nontrivial real
+irreducible representation. Subtracting the fixed index from the full
+index gives zero, so the nonfixed (moving) parts of the kernel
+and cokernel have equal dimension and are isomorphic as
+representations. They have their complex
+orientation, for example from the complex structure
+$(2s+1)/\sqrt3$ on the moving subspace. Splitting these parts off the
+gauge-fixed determinant orients the fixed determinant. This defines an
+orientation over the reduced configuration space and gives a common
+sign convention for all its solutions.
+
+The following local degree argument is the equal-index case of the
+finite-dimensional comparison used by Nakamura for ordinary
+Seiberg--Witten invariants \cite[Section~3]{NakamuraModP}. Take a small
+transverse perturbation on the fixed problem and extend it equivariantly to invariant gauge slices by
+averaging. At each of the resulting finitely many fixed zeros,
+choose an equivariant isomorphism from the moving kernel to
+the moving cokernel. Use it to perturb the normal derivative by
+a finite-rank operator, leaving the fixed problem unchanged.
+The perturbation can be supported near the zero.
+There the full and fixed local signs agree by the determinant
+splitting. These perturbations may equivalently be made in local
+finite-dimensional Fredholm reductions over the compact zero set.
+Away from invariant neighborhoods of the resulting regular fixed
+zeros the cyclic action near the remaining zeros is free. A small
+transverse perturbation on this quotient lifts equivariantly. Each
+regular orbit contributes three equal signs, since an element of order
+three preserves determinant orientation. This proves the congruence.
+\end{proof}

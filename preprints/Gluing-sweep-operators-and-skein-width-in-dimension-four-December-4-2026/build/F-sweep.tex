@@ -1,0 +1,1090 @@
+\section{Sweeps}\label{sec:sweeps}
+
+The sweep of a simple closed curve is a torus passing
+through the strands of a tangle. At balanced positive width in one color, its
+leading Laurent coefficient has a geometric description. Each passage selects a smoothing of
+a crossing. Between consecutive passages, a pair of crossing
+triangles compares the two smoothings. In each triangle the third
+term has two fewer strands crossing the torus. Thus, modulo smaller
+widths, successive smoothings form a cycle of isomorphisms. The key to computing
+its trace is to start the cycle at a smoothing that is itself
+invertible under stacking.
+
+Two difficulties intervene. The decrease in width is apparent
+in an unoriented diagram, whereas the cut requires oriented,
+framed strands with prescribed lifts. We develop the necessary
+diagram calculus in Section~\ref{subsec:bare-red-digons}, over
+fields or the local principal ideal rings considered above. Also,
+the auxiliary curve has a weight of its own. In
+Section~\ref{eval:sweep-section} we recover the sweep coefficients
+in the category of the original tangle and prove their trace and
+transport identities. Section~\ref{eval:leading-sweep} gives the
+width calculation.
+
+\subsection{Bare diagrams and their centered degrees}
+\label{subsec:bare-red-digons}
+
+Crossing resolutions will produce webs whose red edges carry
+multiplicity two. A blue edge carries multiplicity one.
+At a trivalent vertex two equally oriented blue edges merge into a red
+edge, or the reverse. A ribbon neighborhood of the diagram fixes a
+common first normal, including at vertices. Smooth the two blue
+half-edges through each vertex and erase the red edges to obtain the
+\emph{bare diagram}. The oriented weighted chain of the original
+diagram is a cycle, relative to its prescribed ends. We use this cycle
+both for the Thom class that is trivialized by a lift and for the
+following normalization. For a closed nullhomologous weighted cycle
+$D$, put
+\[
+ w(D)=\operatorname{lk}(D,D^+),\qquad
+ (h,q)_{\mathrm{cent}}=(h,q)+(w(D)/2,-w(D)/2),
+\]
+where $D^+$ is a small push along the first normal. Intersecting
+$D^+$ with a bounding chain for $D$ is independent of that chain,
+since $D^+$ also bounds. For a replacement in a ball with fixed framed
+ends, close the two diagrams by the same exterior. Their writhe
+difference is independent of the closure and gives the relative
+grading correction. Centering preserves \(\delta=h+q\) but can shift
+\(h\) by a half-integer. Signs for interchanging maps always use
+the original integral homological degrees, computed with the actual
+orientations.
+
+\begin{lemma}[Substitution in mixed diagrams]\label{lem:bare-disk-substitution}
+Mixed blue and red ribbon diagrams with fixed blue ends present objects
+of the integrated category. Local web calculations, including exact
+triangles, can be substituted in disks with mixed ends. In centered
+degrees the following rules hold.
+\begin{itemize}
+\item Planar webs with the same ordered ends and bare matching give
+isomorphic objects, with circles evaluated by the unknot rule.
+Crossings involving red strands and twists of the red framing
+introduce no shift in passing to the bare diagram.
+\item At a blue crossing the earlier and later terms of the
+crossing complex have shifts, respectively,
+\[
+             (-1/2,1/2),\qquad (1/2,-1/2).
+\]
+For the sign of a bare crossing, read both strands in the braid
+direction, regardless of their actual orientations. At a positive braid
+crossing the later resolution is the through resolution.
+\item A positive blue curl contributes $(1/2,-3/2)$ and a
+negative curl contributes $(-1/2,3/2)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+A red strand cannot pass through a cut with only blue
+ends. We present each red segment as a summand of two
+blue strands, then show that the projectors defining this
+summand agree under subdivision.
+
+\emph{Planar comparisons with mixed ends.}
+First take a planar disk with smaller input disks (coupons)
+joined by blue wires. Straighten the coupon charts and subdivide
+in the height direction. The placement is now a succession of
+planar compositions and juxtapositions. Transport along the
+inverse isotopy by the marked disk action identifies the original
+placement with substitution of webs and foams, and hence with
+its extension to their perfect hull. We use a single color and the
+signed conventions of \cite{BHPW,ETW} in the normalization of
+Lemma~\ref{rat:disk-basis}.
+
+To extend these comparisons to coupons with red ends, we show that
+a comparison of planar operations is determined by its restriction
+to blue boundary words. Let $y$ be a mixed word and $z$ the blue word obtained by
+doubling each red point with its sign. Write $a:y\to z$ and
+$b:z\to y$ for the splitting and merging webs. We write webs
+in stacking order and compose maps of webs from right to left.
+Thus $ab:y\to y$ splits and then merges. The digon rule identifies it with
+a sum of shifts of $1_y$, with multiplicity $(q+q^{-1})^r$ for $r$
+red points. Shift $a$ to choose degree-zero maps
+$1_y\xrightarrow{i_y}ab\xrightarrow{p_y}1_y$ with $p_yi_y=1$.
+Tensoring these retracts gives the same conclusion for tuples of
+words.
+
+Regard the words as objects of the category enriched in perfect
+dg categories whose Homs are the planar web categories. Let
+$\mathsf{PerfCat}$ denote the category of small perfect dg categories
+enriched by categories of exact functors. For enriched diagrams with
+values in $\mathsf{PerfCat}$, restriction to the blue words is an
+equivalence. In fact its left adjoint, enriched left Kan extension,
+is fully faithful because the blue subcategory is full. It suffices
+to show that restriction detects equivalences.
+
+Suppose $\eta:U\to V$ is an equivalence on blue words. For
+$u,v\in U(y)$, the map on Homs induced by $\eta_y$ is a retract
+of the one induced by $\eta_z$ on $U(a)u,U(a)v$. The inclusion
+applies $U(a)$ to a morphism and the retraction sends $g$ to
+$U(p_y)_v\,U(b)(g)\,U(i_y)_u$. The same formulas for $V$ commute
+with $\eta$. For $d\in V(y)$ choose $e$ with $V(a)d\simeq\eta_z(e)$.
+Then $d$ is a retract of $V(b)\eta_z(e)\simeq\eta_y U(b)e$.
+Full faithfulness lifts the idempotent to $U(y)$, where it splits.
+This proves essential surjectivity and completes the argument.
+
+For diagrams with values in any enriched target, embed the target
+into its enriched presheaves by Yoneda. Applying the result
+pointwise in the presheaf variable shows that restriction preserves
+the entire space of comparisons between given diagrams. This
+applies also to each tensor power of the source. Since the mixed
+planar functors already exist, their comparisons and coherences
+extend from blue words uniquely with the given marking.
+
+\emph{Independence of subdivision.}
+We need the induced conjugation of an idempotent to be independent
+of the way a planar patch is subdivided. Compare two subdivisions
+on a common refinement. On each closed exterior wire put a variable
+blue interval coupon at a regular point away from the subdivision
+faces. After the common outer transports cancel, the ratio of
+the comparisons on matching inputs commutes with the dots on
+all inputs, including the new ones. Every output circle now meets an
+input arc. By the cup basis of Lemma~\ref{rat:disk-basis}, the
+circle factors are generated under these dots by their lowest-degree
+summand. A degree-$(0,0)$ automorphism commuting with the dots
+is therefore scalar. Evaluating the auxiliary coupons on identity
+wires gives the original comparisons by the unit laws.
+
+This scalar is the same on different matching inputs. Indeed one
+can pass between matchings by single flips. An undotted flip remains
+nonzero after placement among other matchings, as one sees by closing
+the saddle in the plane and using the cup pairing. Naturality
+therefore equates the scalars across each flip. Conjugation of a
+projector, even on a sum of matchings, is thus independent of
+subdivision.
+
+\emph{Gluing the projectors.}
+Insert split--merge digons along every red strand. Cutting between
+the split and merge of each digon gives a network of coupons with
+only blue ends. In the planar disk containing a digon, project onto
+one of its two shifted red summands and include it back. This gives
+a degree-$(0,0)$ idempotent on the network.
+
+Subdivide finely enough that two neighboring digons, together with
+the diagram out to the next blue cuts, lie in the ribbon neighborhood
+of a tree. This neighborhood is a disk. There the two projectors
+commute because they act at separate digons. The preceding
+calculation identifies the projectors under either nesting of the
+disk charts. Projectors on disjoint patches commute by placement.
+Split the product of all the projectors in the perfect hull and
+undo the chosen grading shifts on its image. This is the object
+presented by the mixed diagram.
+
+Inserting an extra projected digon gives inverse isomorphisms onto
+its chosen summand by its disk inclusion and projection.
+Computing in a disk containing two neighboring digons shows that
+these isomorphisms intertwine the neighboring projectors. Passing
+to a common subdivision proves independence up to isomorphism,
+including independence of the chosen summands after undoing their
+shifts. For substitution at a disk with red ends, extend its collars
+to the next doubled blue intervals. In the enlarged disk the collar
+projectors act in separate inputs, so they give idempotents also
+on diagrams of exact triangles or filtrations. Taking their images
+preserves exactness.
+
+For a crossing or twist, slide its strip projectors to one end of the
+braid. The marked braid comparison intertwines the split and merge
+coupons. After canceling the common terminal braid the same planar test
+applies, and sliding back realizes the mixed crossing. This construction
+also identifies the red core of a solid torus with the closure of the
+red identity. Indeed, cutting across the doubled intervals and composing
+the resulting strips cancels the chosen digon splittings.
+All local replacements transport the prescribed boundary lifts using
+the relative disk extensions.
+
+\emph{Grading shifts.}
+For a blue crossing or curl, the asserted shifts follow by adding
+$(w/2,-w/2)$ to the framed disk shifts, where $w$ is the signed
+writhe of the crossing or curl. Bending gives the rules for the
+other orientations, with the actual signed saddle as differential.
+
+For a positive mixed crossing, split the red strand and pass the two
+resulting blue strands across a third, all oriented in the same
+direction. Follow the arms of the bare cup through the two-crossing
+complex. The matching that carries the split past the third strand
+occurs after one switch, in the middle term of shift $(-1,1)$.
+To see why this determines the shift, consider
+the mixed crossing before splitting red. It is invertible
+under stacking. There is only one bare matching between
+the two orders of the red and blue ends. Its planar web
+identifies the two orders by an equivalence, since both
+composites have the identity matching. On this single
+matching an invertible minimal complex must be a shift.
+Indeed, tensor it with its inverse and reduce modulo the
+dots and the maximal ideal of the base. Minimality makes
+the differentials zero, so each factor has a single generator.
+The mixed crossing composed with the split is therefore
+a shifted web. Reduction modulo the positive-degree ideal
+of the matching algebra detects its position in the
+two-crossing complex. The weighted crossing adds
+two to the writhe, canceling that shift after centering. Inverses and
+bends give the other signs and orientations. Splitting one red strand
+at a red--red crossing doubles both the mixed shift and the writhe
+change, so again the centered shift is zero.
+
+Finally a positive blue crossing acting on a split has uncentered
+shift $(-1,2)$ by cancellation of the circle summand against the
+through term. A full twist of the doubled red consists of two such
+crossings and two blue framing curls. Each uncentered positive blue
+curl has shift $(0,-1)$, so the total is $(-2,2)$. The red framing
+twist has weighted writhe four, giving centered shift zero.
+\end{proof}
+
+\begin{lemma}[Changing orientations on a bare link]\label{lem:bare-orientation-correction}
+Suppose $H_1(M;\mathbb Z)$ has no $2$-torsion. A closed framed bare
+link in $M$ with zero mod-two homology class admits any choice of
+orientations on its components. Adding oriented red curves then
+makes the weighted cycle nullhomologous. All such presentations
+give isomorphic objects in centered degrees, with the chosen moves
+inducing a bijection on components of the spaces of lifts.
+\end{lemma}
+
+\begin{proof}
+If $b$ is the oriented blue class, its mod-two reduction vanishes, so
+$b=2c$ for an integral class $c$. Represent $-c$ by oriented red
+curves. Reversing a blue strand together with adding a compensating
+red parallel is a disk equivalence obtained by bending the trivalent vertices in
+the two directions and applying the one-strand bare matching calculation.
+Subdivide a whole track into disk intervals to perform the reversal,
+canceling the paired equivalences at successive ends. This also
+smooths blue tracks through split and merge vertices.
+
+Once the blue orientations agree, count each red curve once.
+The difference of the two resulting red homology classes is killed
+by two, hence vanishes. A homology between their red cycles
+is realized by red crossing changes, circle births and deaths, and
+oriented reconnections. For example, take a bordism of the homologous
+oriented curves and decompose its projection into these local moves.
+They are isomorphisms by the mixed planar calculation and the
+centered red crossing rule. Each carries lifts along the isotopy or
+through the local disk. Their composition gives the asserted matching.
+We use these identifications for object comparisons and substitution of
+local triangles. A particular map on ordinary fillings still carries
+its original orientations, integral shifts and marked movie.
+\end{proof}
+
+
+
+\subsection{Sweep operators at several weights}\label{eval:sweep-section}
+
+Let $Q$ be a compact connected oriented surface and let $M_Q=S^1_x\times Q$.
+Moving an auxiliary loop in $Q$ once around $S^1_x$ sweeps out a torus.
+When the loop meets a strand of a tangle in $M_Q$, the crossing-change map
+can have a pole at the weight of that strand. We need operators on the
+original tangle that can be compared both before and after several weights
+coincide. A residue at an individual weight may have no limit at a
+collision. The sum of the residues, however, can be computed without
+inverting any differences. Applied also to polynomial multiples of
+the sweep, this sum recovers its principal part.
+
+Fix a finite nonempty set $I$ of primary colors, with actual weights
+$z_i$ of bidegree $(2,-2)$. Let $R$ be their polynomial base over the
+coefficient ring for the signed disk theory, with the prescribed differences
+inverted when using separate groups of lifts. Write $u$ for an auxiliary
+weight of the same bidegree, $D(u)=\prod_{i\in I}(u-z_i)$, and, for an
+$R$-module $M$, put
+\[
+ \widehat M_D=\varprojlim_b M[u]/D^bM[u],
+ \qquad \mathcal L_D(M)=\widehat M_D[1/D].
+\]
+Every element of $\widehat M_D$ has a unique expansion
+$\sum_{s\ge0} A_s(u)D^s$, with $\deg_u A_s<|I|$, by monic division.
+Thus $D$ acts injectively for any $M$. These constructions use products of
+graded shifts in a fixed bidegree.
+
+\begin{lemma}[Total residue and finite principal parts]\label{eval:residue-pairing}
+For $f=F/D^a\in\mathcal L_D(M)$ with $F\in\widehat M_D$
+and $a\ge1$, let $\operatorname{rem}(F,D^a)$ be the polynomial
+representative of $F\bmod D^a$ of degree less than $a|I|$. Define
+\[
+ \operatorname{Res}_D(f\,du)
+   =[u^{a|I|-1}]\operatorname{rem}(F,D^a).
+\]
+This functional is independent of the clearing exponent, commutes with
+coefficient maps and specialization of the weights, and equals the sum of
+the centered residues after all differences are inverted. If $n=a|I|$ and
+$i_0\in I$, the $n$ moments
+$\operatorname{Res}_D((u-z_{i_0})^j f\,du)$, $0\le j<n$, determine the
+class of $f$ modulo $\widehat M_D$ among elements of pole bound $D^a$.
+\end{lemma}
+
+\begin{proof}
+If $A$ represents $F$ modulo $D^a$ with $\deg_u A<n$, then $DA$ is the
+representative of $DF$ modulo $D^{a+1}$. Its top coefficient is the top
+coefficient of $A$, since $D$ is monic. The calculation takes place in a
+finite free polynomial quotient and so commutes with specialization,
+including to coincident roots. After inverting the pairwise differences, partial fractions of
+$A/D^a$ identify the sum of the centered residues with the coefficient of
+$u^{-1}$ in the expansion of $A/D^a$ at infinity. This is
+$[u^{n-1}]A$. Since $f-A/D^a$ is regular at every center, we obtain
+the sum of the residues of $f$ itself. Finally the pairing
+\[
+ (A,B)\longmapsto [u^{n-1}]\operatorname{rem}(AB,D^a)
+       \quad\text{on }R[u]/(D^a)
+\]
+is perfect. In the monomial basis its entries vanish for row and column
+indices summing to less than $n-1$, and equal one when they sum to $n-1$.
+The polynomials $(u-z_{i_0})^j$, $0\le j<n$, give a second basis by
+unitriangular change. Tensoring the inverse of the pairing with $M$ recovers
+$A$ from the indicated moments. This proves the assertion for arbitrary
+modules, including at a multiple root.
+\end{proof}
+
+Let $l$ be a geometric tangle in $M_Q$, possibly with fixed ends.
+In the affine system it may include beads at which the color changes.
+To extract a coefficient of a meromorphic sweep on $l$, clear its
+poles by $D^a$, reduce modulo some $D^b$, and take a coefficient
+of the polynomial remainder. In the separated system we may also
+take Laurent coefficients about each center $u=z_i$. For a simple
+loop $g$, let $m_i$ denote the number of transverse intersections
+of strands of color $i$ with $S^1_x\times g$. We call $m_i$ the
+width in color $i$. The configuration is \emph{balanced} in that
+color if the two signs occur equally often.
+
+Two features of the sweep will be used together. Its coefficients give
+commuting endomorphisms on each geometric tangle. On a morphism between
+two tangles, insertion at the source and insertion at the target may
+differ, but a sufficiently high power of their difference kills each
+cohomology class. This will let us invert the same denominators at
+either end. At a simple loop we will also need to recognize positive
+width from the highest possible pole of the sweep.
+
+\begin{theorem}[Simultaneous sweeps]\label{eval:sweeps}
+Suppose the signed disk and sewing operations are taken over the coefficient
+bases above, with $2$ invertible.
+
+\emph{Trace identities.} On a page with $\partial Q\ne\varnothing$,
+each oriented free homotopy class $g$ of loops gives an unlifted operation
+\[
+ T_g(l;u)\in\mathcal L_D(H^*\operatorname{End}(l))
+\]
+of bidegree zero. Its coefficients commute with the coefficients of every
+other sweep on $l$. At a common parameter, for loops $g,h,j$ based at a
+common point, they satisfy $T_1=2$ and
+\[
+ T_gT_hT_j-T_gT_{hj}-T_hT_{jg}-T_jT_{gh}
+                      +T_{ghj}+T_{gjh}=0 .
+\]
+At the vacuum the series is regular. To describe its value at
+$u=z_i$, represent $g$ by an oriented knot in $Q\times [0,1]$, using
+the interval to separate crossings. The value is the insertion of
+the product of this knot with $S^1_x$, in color $i$.
+
+\emph{Lifts and residues.} The paired sweep $P_g=T_g T_{g^{-1}}$ preserves a prescribed lift. It is
+defined also for closed $Q$, with the identities in the paired traces
+obtained on punctured subsurfaces. For $\mathbf j=(j_i)_{i\in I}\in
+\mathbb Z^I$ its total residues
+\[
+ R_{g,\mathbf j}(l)=\operatorname{Res}_D\!
+    \left(\prod_{i\in I}(u-z_i)^{j_i}P_g(l;u)\,du\right)
+       \in H^*\operatorname{End}(l)
+\]
+have bidegree $(2,-2)(1+\sum_i j_i)$. On coincidence, the exponents of
+identified colors add. Omitting unused colors of exponent zero leaves the
+operator on the smaller list. On Hom cohomology between geometric tangles,
+left and right actions of each residue, and of every polynomial in these
+commuting residues, differ by a locally nilpotent operator.
+
+\emph{Transport and width.} For a simple $g$, the paired sweep is
+supported in a collar of its torus. On a geometric tangle in the
+collar with fixed configurations at its two ends, insertion at
+either end gives the same arrow in cohomology. Coordinate changes
+carrying the oriented torus and its collar data transport the
+operation, and reflection carries it to its normalized mate. If the collar has no
+intersections, $P_g$ is regular, and its value at $u=z_i$ is the paired
+color-$i$ torus insertion on the width-zero band.
+
+For a tangle of plain wires at separated weights, suppose the
+configuration is balanced in each color.
+At center $i$ the pole order of $P_g$ is at most $m_i$. For $m_i>0$
+the coefficient of $(u-z_i)^{-m_i}$ has bidegree $(2m_i,-2m_i)$
+and is an isomorphism up to grading shift in the Verdier quotient
+by the thick subcategory generated by tangles factoring through
+configurations of smaller color-$i$ width. These factorizations
+keep the other color widths at most
+their original values and preserve the width bounds on disjoint cuts.
+
+\emph{Separated weights.} The centered paired coefficients, their end comparisons, and their trace
+identities extend over the separated lattice. At its special fiber they
+are the centered operations in the independent tensor system.
+\end{theorem}
+
+\begin{proof}[Proof of the construction and identities]
+We first construct an insertion in a theory with an extra color
+and recover its coefficients in the original theory. We prove
+the identities by varying the auxiliary link, the slicing of the
+page and the position of the insertion in a sewing. We defer the
+width estimate to Section~\ref{eval:leading-sweep}.
+
+\paragraph{The cyclic insertion.}
+Choose an auxiliary link in a thin $x$-slab and cut the page
+at a transverse $x$-slice there. Write $c$ for the cut tangle
+and $z$ for the auxiliary link in the band beside the identity
+wires of the cut configuration. Denote closure by a hat. Create
+$z$ and its adjoint, pass $z$ once around the $x$-circle, move it
+through the cut by cyclic balance, and evaluate the pair. Thus
+a passage
+\(f:cz\to zc\) gives the composite
+\[
+ \widehat c\longrightarrow\widehat{c z z^\vee}
+   \xrightarrow{\widehat{f z^\vee}}\widehat{z c z^\vee}
+   \simeq\widehat{c z^\vee z}\longrightarrow\widehat c .
+\]
+ We use the signed normalization
+with the auxiliary ordered last. For a writhe-increasing passage through
+color $i$ the local arrow is regular. For a writhe-decreasing passage it
+becomes regular after multiplication by $u-z_i$. At $u=z_i$ the regularized
+arrows project to a resolution of the crossing and include that resolution
+in the switched crossing (Lemma~\ref{eval:passage}). Since there
+are only finitely many passages, the composite is an arrow on $l$
+in the enlarged system after inverting $D$, and some $D^a$ clears
+all its poles. Here $a$ may depend on the movie and on $l$.
+
+\paragraph{Recovering coefficients in the original category.}
+For each $b$, adjoin the auxiliary subject to $D^b=0$. The map from the
+old evaluation with coefficients $R[u]/D^b$ to the enlarged evaluation
+is an equivalence on the old ends. Indeed, after derived specialization at
+any $u-z_i$ the auxiliary coalesces with the corresponding primary. Filter
+$R[u]/D^b$ as an $R[u]$-module by products of the successive linear
+factors of $D^b$. The quotients are $R[u]/(u-z_i)$, by monicity,
+including repeated factors. Tensoring this filtration with the cone of
+the comparison proves the claim on every Hom and on the assembled
+complex. For a cut category the same test on the values of a module
+right orthogonal to the old generators proves generation. With several
+lift groups, cross-group differences are already units. The Chinese
+remainder decomposition separates the factors belonging to different
+groups, so put the auxiliary in the corresponding group on each piece.
+
+Apply these equivalences to the cleared arrow. The quotients
+$R[u]/D^b$ are finite free over $R$, with split surjective transition
+maps, so the resulting compatible classes give an element of
+$\widehat M_D$ for $M=H^*\operatorname{End}(l)$. Divide by $D^a$
+to obtain the sweep. If two cleared arrows represent the same
+localized arrow, they agree after clearing to a common power and
+multiplying by a further power of $D$. Injectivity of $D$ on
+$\widehat M_D$ gives independence of all such choices.
+
+Propositions~\ref{eval:pointed-sewing} and~\ref{eval:collision}
+identify the finite-order comparisons under cutting and collision.
+Each remainder coefficient is read by a chain map on a finite free
+extension, so the same map reads the image of any given class after
+derived base change. At coincidence, $D$ specializes to
+$\prod_c(u-y_c)^{m_c}$ where $m_c$
+counts the colors with new weight $y_c$. Its powers define the same
+completion as powers of $D_{\rm new}=\prod_c(u-y_c)$. To compare
+residues, choose $D_{\rm new}^N$ divisible by the specialized $D^a$.
+Multiplying numerator and denominator by the monic quotient gives the
+same top remainder coefficient. The exponents in the residue test
+combine by addition at $y_c$.
+
+If an unused color has exponent zero, no factor for that color is
+needed to clear the movie or the residue test.
+If $D=D'E$ with $D'$ the divisor for the remaining colors, write a test
+with denominator $(D')^a$ after clearing the given exponents. On rewriting
+with denominator $D^a$, its numerator acquires $E^a$. Reducing the original
+numerator first modulo $(D')^a$ and then multiplying by $E^a$ computes its
+remainder modulo $D^a$. Monicity of $E$ leaves the residue unchanged.
+Lemma~\ref{eval:residue-pairing} therefore gives the stated
+specialization and omission rules. Since $u$ and each $z_i$ have
+degree $(2,-2)$, extracting a residue adds $(2,-2)$ to the degree
+of the function being tested.
+
+\paragraph{Cyclic balance and commutation.}
+To compare two $x$-cuts, cut at both. Write the tangle as $c_1c_2$
+and the passage as a composite of the two segment maps
+\[
+ c_2 z\longrightarrow z' c_2,\qquad c_1 z'\longrightarrow z c_1 ,
+\]
+where $z'$ is the auxiliary entry at the second cut. Under the
+cyclic balance $\widehat{c_1c_2}\simeq\widehat{c_2c_1}$ the
+insertion can be read with the two segment maps in the opposite
+cyclic order. Indeed, insert the unit and counit for $z'$ at the
+second cut, move the first segment map around the closure by
+balance, and cancel the two bends at $z$ by the adjunction
+triangles. This comparison retains the passages between the cuts.
+For stacked auxiliary entries, applying both units and then both
+counits gives composition of the two insertions. These comparisons
+are local to a subsurface containing the loop and retain any
+exterior inputs. For two independent auxiliary weights $u,u'$,
+inverting $u-u'$ allows us to exchange the entries by a crossing.
+Conjugation by this crossing identifies the two cyclic insertions.
+
+The equality descends to the joint
+monic expansion. To see injectivity of multiplication by \(u-u'\),
+take a nonzero joint series after clearing the separate
+poles. In its \(D(u)\)-expansion the first nonzero coefficient
+is a polynomial of degree $<|I|$ in $u$ with coefficients in the
+$D(u')$-completion. Multiplication by $D(u)-D(u')$ multiplies this first
+coefficient by $-D(u')$, an injection. Since $u-u'$ divides this polynomial
+difference, it too acts injectively, also after clearing separate poles.
+Hence the coefficients commute. For a common parameter, use a single
+auxiliary color in both layers before taking remainders.
+
+\paragraph{Trace identities from crossing resolutions.}
+The next step uses additivity of a trace on an exact triangle.
+We justify this at the level of the disk input because the
+auxiliary crossing can occur in an arbitrary exterior.
+
+Carry a disk of auxiliary strands of common weight through the
+slide, keeping every passage through the original tangle outside
+the disk. Transport its parametrization and boundary data from
+the initial to the final band. Substitution of a complex $D_1$
+in this disk gives an enhanced
+functor $D_1\mapsto z(D_1)$. The chosen slide is a natural transformation
+$cz(D_1)\to z(D_1)c$ in this variable. The balanced insertion
+therefore gives a map out of the Hochschild coend on the disk
+category, taking $[1_{D_1}]$ to the insertion. The Hochschild class
+of the identity is additive on triangles. To see this, take the
+universal arrow $X\to Y$ in the directed category on two objects.
+Its cone in the perfect hull has underlying graded sum $Y\oplus X[1]$.
+In the cyclic bar there is no closed path containing the
+off-diagonal arrow. The trace on the two diagonal blocks of the
+cone therefore gives $[1_Y]-[1_X]$. An exact functor
+from its perfect hull carries this identity to the triangle of any
+chosen disk arrow. A shift
+in $h$ multiplies the trace by its parity sign and a shift in $q$
+acts trivially.
+
+Apply this argument in the diagram disk of an auxiliary crossing.
+The disk may be chosen away from the projection of the old tangle
+and carried along the sweep. With both strands aligned, either
+crossing thus contributes the through web minus the other web.
+The two crossing signs give the same insertion, as do the addition
+and removal of a curl. Isotopies and crossing changes generate
+free homotopy of the oriented loop. On the vacuum no passage is
+needed, so specialization at $u=z_i$ sews the product surface
+of the representative knot, with the product coorientation.
+
+Delooping a trivial circle gives $T_1=2$. On three aligned strands
+the turnbacks $e_1,e_2$ satisfy $e_i^2=2e_i$ and
+$e_1e_2e_1=e_1$. Thus the alternator on the crossings $1-e_i$
+vanishes. Closing its six terms along $g,h,j$ gives the polarized
+trace identity in the theorem.
+
+Put $d_b=(T_b^2-T_{b^2})/2$. Evaluating the polarized identity
+on $(a,b,b)$ and using cyclic invariance gives
+\[
+ T_{ab^2}=T_bT_{ab}-d_bT_a,\qquad
+ T_{ab}=T_aT_b-d_bT_{ab^{-1}}.
+\]
+Substituting the first recurrence in the identity on $(a,b,ab)$
+gives $T_{ab}^2-T_{(ab)^2}=2d_a d_b$. Thus $d$ is
+multiplicative and $d_gd_{g^{-1}}=1$. The second recurrence
+with $a=1$ gives $P_g=T_g^2/d_g$. For a matrix representation
+this is the squared trace divided by the determinant, a function
+of the projective holonomy.
+
+\paragraph{Sliding past a change of color.}
+When a strand changes color at a bead, a deformation of the slide
+can move a passage from one side of the bead to the other. We
+compare the two maps over the universal base with $u-z_i$ and
+$u-z_j$ inverted, where $i,j$ are the colors at the bead.
+At $z_i=z_j$ the bead is the cone of a dot. Naturality of the
+slide in a free disk input then identifies the two slides on this
+cone, with the ordinary wire slide on both constituents.
+
+Before specialization, compose one slide with the inverse of the
+other and remove the common exterior braid. The resulting
+degree-$(0,0)$ endomorphism is diagonal by homological parity.
+Its entries are scalars, since dots have positive $h+q$, while the weight parameters and their inverses have
+$h+q=0$. Commutation with the bead matrix makes the two entries equal.
+The common scalar minus one vanishes at $z_i=z_j$ and hence
+is a multiple of $z_j-z_i$. For the bead differential
+$\left(\begin{smallmatrix}0&X\\ z_j-z_i&0\end{smallmatrix}\right)$ the
+graded commutator with the odd matrix $E_{12}$ is $(z_j-z_i)1$.
+Thus the comparison is the identity in cohomology before specialization.
+
+In a generic one-parameter change of loop or slicing, passages
+through bead sites occur at isolated times. The comparison just
+proved covers these times. Elsewhere we may choose the bead disks
+disjoint from all passages and apply the ordinary movie comparisons.
+
+\paragraph{Independence of coordinates on the torus.}
+For a simple loop write \(F\) for its product torus and
+\(d\) for the configuration of intersections with the
+original strands, which we call black. We compare the
+cyclic insertion with a movie that uses no preferred
+circle direction on \(F\).
+Let the torus band have transverse coordinate $s$, and place the
+oriented auxiliary sheet at $s=s_0$, with first normal in the
+$s$ direction. Represent its cylinder movie by the graph of a function
+from $F$ to the movie-time interval. At regular time the slices
+are oriented auxiliary circles. At extrema and saddles use ordinary
+Morse maps in uniformly weighted disks. At the marked points $d$,
+where the graph meets the cylinder of a black strand, use
+the passage comparison. Take the time function Morse, regular at
+the marked points, with these event values all distinct.
+
+Interpolate generically between two such functions, fixing the
+regular ends if we are using only part of the graph. Vanishing
+of the gradient at a given marked point imposes two
+independent conditions and is avoided along this path. The
+changes in ordering are exchanges of events in disjoint disks.
+The other elementary changes are births and deaths of pairs of
+critical points. Submersion charts at the marked points and Morse
+charts at the critical points identify the local events along the
+interpolation, and the complementary regular strips move by isotopy.
+A cancellation of a Morse pair in its auxiliary disk gives the
+ordinary identity by the disk movie relations. In a retained
+uniform-color disk this comparison holds before localization because
+the incoming and outgoing planar web objects, including the
+delooped little circle, have Homs only in $h=0$, so the lift
+of an ordinary map of the Morse degree is unique with its marking.
+Disjoint events exchange with positive sign since their maps are
+homologically even. This proves invariance of the graph operation,
+including its relative form.
+
+Choose a gap away from $d$ for the cut around $x$. In that gap let the
+time profile create two oppositely oriented parallel circles by an
+annular bend. Move one around the rest of the torus through the
+black strands and contract the pair in the gap by the opposite
+bend. Perturb the profile near its extrema to separate the
+Morse events.
+
+We check that the bends are adjunction maps for the weighted
+auxiliary core. Represent the composite in a triangle identity
+by a graph on a short annulus with prescribed entering and
+exiting product ends. Make its interior collars advance a little
+and deform the time profile relative to the ends to a monotone
+one. The relative comparison identifies this composite with the
+ordinary transport of the entering parallel to the exiting one with
+no twist. The other triangle has the same proof.
+
+Creation and contraction in the cyclic insertion use opposite
+adjunctions, so we must identify both bends with the same choice
+of reflected core. In the gap the core has a single color and
+misses all the identity wires. In its own neighborhood the two
+movies are the ordinary product bends with the same untwisted
+parallel as reflected partner. Subdivision into disk slabs
+identifies each with the corresponding normalized band bend
+(Theorem~\ref{thm:integration} and Section~\ref{F:integral}).
+Inclusion of the single color
+preserves both identifications by Proposition~\ref{eval:affine},
+and we place them beside the identity wires. Thus we can use
+the graph bends for both adjunctions in the cyclic insertion.
+The cyclic balance in the gap transports collars by the same
+longitudinal motion as this movie. Consequently the band insertion
+for $g$ simple is precisely the graph operation on its oriented
+torus. The graph construction uses only the oriented sheet, so its value is
+independent of the circular coordinates used to perform the sweep.
+Reversing the orientation gives the series for the inverse loop. A constant reversal of the first normal is a homotopy of
+the framing of the sheet and preserves the construction, with the
+small disk and crossing models transported.
+
+\paragraph{Reflection, lifts and the separated lattice.}
+
+Under reflection of the three-dimensional band and reversal of movie
+time the two oriented spatial strands are reversed. Duality
+retains the weights and uses the reflected perturbation of
+Section~\ref{eval:disk}. Disk markings identify the reflected Morse
+maps and wire transports. A writhe-increasing passage remains
+writhe-increasing because both the spatial crossing and time reverse.
+By the transport argument of Lemma~\ref{eval:passage}, its map can
+change by a scalar unit constant on each component of the space of
+ordered crossing germs. For a fixed ordered pair of colors the germs
+of an increasing passage are connected, by straightening the strands
+and rotating the chart and normal frames. The inverse passage
+contributes the reciprocal unit. The two orientations of the
+auxiliary have opposite signed passage counts at each color, so the
+factors cancel in $P_g$. Reflection exchanges the bends by the
+normalized mate comparison.
+
+
+A single sweep changes the lift by the class of the swept torus
+$[S^1_x\times g]$. For $P_g$ take two nearby auxiliary loops with
+opposite orientations. The ribbon between them specifies the
+cancellation near the torus. Its restriction
+to the boundaries of passage balls determines the local extended lifts
+up to contractible choice. Sewing these local lifts leaves the exterior
+lift unchanged. On a page with boundary the orbit decomposition of unlifted
+Homs by deck displacement identifies every homogeneous identity with the
+corresponding identity on prescribed lifts. Summing several groups of lifts
+sends the local cancellation to the same cancellation in the summed lift.
+
+For closed $Q$, choose a disk missed by the projected pictures and insert
+the paired sweep in its complement. Two omitted disks can first be shrunk
+and both omitted, and then filled in either order. The local ribbon retains
+the exterior lift throughout. Cover the parameter interval of a homotopy
+by intervals on which its pictures admit a common omitted disk. The open
+calculation then compares the readings across the homotopy. Commutation
+and paired word identities follow in the same way for pictures in a common
+punctured surface.
+
+For the separated lattice, add the auxiliary as a shade of primary
+$i$ with weight $z_i+v$. Powers of $v$ clear the passages through
+strands of that primary. Passages through the other primaries
+are already invertible. Lemma~\ref{eval:shades} recovers the
+cleared arrow on the original object modulo each power of $v$,
+compatibly with reduction on the lattice. On the overlap with
+the affine system, a change of ordering of distinct primaries
+changes an elementary switch by
+a constant unit, with the inverse factor for the opposite passage.
+Indeed the comparison on a separated pair of strands is a degree-zero
+unit depending only on their weight difference. The total signed crossing
+counts for the two auxiliary loops are opposite, so all these factors cancel
+in $P_g$. The special lattice fiber uses the independent color operations
+and their bends, which proves the stated reduction.
+
+\paragraph{Comparing the end actions on morphisms.}
+Work first on an unlifted page with boundary. For a simple loop
+or a power of one, cut at the torus of the simple loop. We
+compare insertions at the two ends of a geometric band tangle
+by moving the auxiliary movie across the collar in the transverse
+coordinate $s$.
+
+The tangle need not be monotone in $s$. Put it in Morse position,
+so each level meets it in finitely many points. Near any level
+there is a gap in $x$ free of these strands. Start the auxiliary
+knot there, keeping it in a thin neighborhood of the level. For
+a power of the loop, separate the crossings of the representative
+inside this neighborhood. Translate the whole auxiliary path
+in $s$ over a short interval, keeping its starting and finishing
+positions in the gap. This is a homotopy through embedded
+auxiliaries allowed to cross the original strands. By
+Lemma~\ref{eval:passage} and the bead comparison the passage
+maps agree after transport at the two ends of the path. In the
+gap this transport is an isotopy, so it carries the unit and
+counit along with the auxiliary and cancels in the cyclic
+insertion. Use cyclic balance to change the $x$-cut where two
+such intervals overlap. We obtain equality of the two band
+insertions in cohomology, first with the passage denominators
+inverted and then coefficient by coefficient by the recovery
+argument above.
+
+To pass from this equality on band tangles to the comparison
+on page Homs, use the bar for \eqref{eq:integration-cut} or its
+self-gluing version. Both end actions preserve the length filtration.
+At fixed length compare consecutive positions of the insertion
+along the string. Moving across a Hom factor uses naturality
+of composition at the fixed end. Moving across a band tangle
+uses the equality just proved, so a primitive of the difference
+of the two band arrows gives a homotopy on the affected factor.
+The differences telescope. Thus on internal cohomology at each
+length the two end actions agree. Higher components of the
+actions lower length. Applying the difference to a cycle therefore
+gives, modulo a boundary, a cycle of strictly smaller maximal
+length. Each cycle in this bar has finite length, proving local
+nilpotence.
+
+For a general word, apply the recurrence
+$T_{ab}=T_aT_b-d_bT_{ab^{-1}}$ at a self-crossing of an immersed
+representative. At an intersection of two components solve it
+instead for $T_aT_b$. Both smoothings reduce the crossing count.
+The determinant factors through homology by multiplicativity
+and is computed on simple generators and their inverses. Since $2d_g=T_g^2-T_{g^2}$, this
+expresses the trace as a polynomial in traces of simple loops
+and their powers.
+
+For each of the finitely many factors choose a pole bound valid
+at both ends. At any fixed order the remainder of the cleared
+product depends polynomially on finitely many coefficients of
+these factors. All source and target actions commute on
+cohomology. The difference of the two evaluations of a polynomial
+belongs to the ideal generated by the differences for its
+variables. Since these commute and are locally nilpotent, the
+polynomial difference is locally nilpotent as well. This gives
+the assertion for total residues and their polynomials. For
+lift-preserving expressions take the prescribed deck summand.
+
+On a closed page, cut out a disk in $Q$ away from the pictures
+and sew it back. The intervening band tangles at the new
+boundary are appended to the tangles on the punctured page.
+This time the end differences on the factors of a bar string
+can already be locally nilpotent on cohomology. To see that
+this suffices over our coefficient rings, let $N$ be such a
+homogeneous operator on a complex $C$. Its telescope
+\[
+ \operatorname{hocolim}
+ \big(C\xrightarrow{N}C[d]\xrightarrow{N} C[2d]\longrightarrow\cdots\big),
+\]
+with shifts making the maps degree zero, has zero cohomology
+by the filtered colimit formula. Derived tensor with the
+remaining factors preserves the telescope and its vanishing,
+so the induced operator still acts locally nilpotently.
+Differences on separate slots commute by even parity. Their
+sum is therefore locally nilpotent on the internal cohomology
+of each string. At the top length of a given cycle only finitely
+many strings occur. One power kills all their internal classes.
+Subtract the boundaries of primitives and repeat at the lower
+lengths. This proves local nilpotence also on closed pages and
+over the finite thickenings.
+\end{proof}
+
+\paragraph{Single sweeps in the unlifted theory.}
+The end comparison on pages with boundary was proved first for
+the coefficients of $T_g$ itself. In the unlifted one-color
+theory the omitted-disk argument applies to a single sheet as
+well. No exterior lift has to be kept fixed, so the trace
+identities and the comparison of the end actions pass to the
+closed page. For a nullhomologous link the signed count of
+passages through any sweep is zero. In this case even a single
+sweep has the normalized reflection comparison, since the
+scalars for increasing and decreasing passages cancel. For a
+simple loop with balanced width $m$, the calculation below
+bounds the pole order of a single sweep by $m/2$.
+
+\subsection{The leading coefficient at a torus}
+\label{eval:leading-sweep}
+
+\begin{proof}[Proof of the width estimate in Theorem~\ref{eval:sweeps}]
+At width zero the movie has no passages. Specializing the auxiliary
+at a primary weight inserts the pair of product tori in that color,
+also on any translate of the vacuum lift. At a character this
+insertion takes the corresponding paired trace value.
+
+For positive width we work first in one color. Let $w$ be the
+difference between auxiliary and primary weight, and let
+$\theta(d)$ denote one oriented sweep on the identity tangle $1_d$.
+Write the band as $F\times[0,1]_s$, where $F=S^1_x\times S^1_y$,
+with the sweep travelling in the $x$ direction and the auxiliary circle
+parallel to $S^1_y$. Let $d$ consist of $m>0$ signed framed points of
+$F$ with signed sum zero. In the band category $\mathcal C(F\times
+[0,1];d,d)$ let $\mathcal I_{<m}$ be the thick subcategory generated
+by tangles that factor through a configuration of fewer than $m$
+points. Stacking a geometric tangle on either side of a factorization
+retains its intermediate configuration. Exactness of stacking and
+generation by geometric tangles therefore make $\mathcal I_{<m}$ a
+tensor ideal. To compute the leading coefficient, we will first read
+the sweep as a trace around the torus. In that trace each passage selects
+a smoothing. Between successive smoothings there are two crossing
+triangles whose third terms factor through width $m-2$.
+
+\paragraph{Reduction of the sweep.}
+Move the points so that their $x$-coordinates and their $y$-coordinates
+are separately distinct. The induced transport braid preserves the
+ideal. A moving auxiliary circle passes each vertical strand once.
+Since the points are balanced, $m/2$ passages increase writhe
+and $m/2$ decrease it. Only the latter require a factor of $w$
+to make their maps regular at zero. The transports and bends
+are regular too. We obtain the coefficient
+\[
+ \theta_{m/2}(d)=\left.w^{m/2}\theta(d)\right|_{w=0}
+\]
+of bidegree $(m,-m)$. By Lemma~\ref{eval:passage} each regularized
+passage at zero gives, up to a scalar unit, the projection to the earlier smoothing
+of the crossing before the switch followed by its inclusion as the
+later smoothing of the crossing after the switch. A braid chart may be
+chosen separately at each site. The local comparison there agrees up
+to a scalar unit after inverting $w$. After multiplying by
+$w^{m/2}$ the complete maps can be compared before evaluation at zero,
+since the target at the black tangle is an ordinary Hom with formal
+series coefficients and has no $w$-torsion.
+
+\paragraph{Changing the direction of trace.}
+
+First forget the cycle-class lifts. Place the $x$-cut in a gap between
+successive verticals. Let $D_0$ consist of the verticals together with
+one auxiliary circle in this gap, and let $f:D_0\to D_0$ be the
+homogeneous map obtained by taking that circle once around $x$ with
+the reduced passage maps. In the $x$-cut description the first bend
+creates a moving circle and its reflected stationary partner, and
+the final bend evaluates them. Keep the stationary partner in a lower
+$s$-interval of the gap and the movement, including its passage
+patches, in an upper $s$-interval. The closing reparametrization in
+$x$ takes place entirely within the gap and can be absorbed into the
+final bend. Read the movie now in the stacking direction $s$.
+The lower interval carries the dual of $D_0$ and the upper
+interval carries $f$. Thus the closed movie computes the
+stacking trace of $f$, provided the bends are the adjunction
+maps for stacking.
+
+This last identification takes place entirely in the gap.
+In a cross-sectional disk of this solid torus, each bend
+joins the two parallels in movie time. Rotate the cross
+section to exchange the two choices of stacking direction,
+transporting the parallels by isotopy. Using the same untwisted
+transport at creation and contraction gives the cup and cap of
+the two normalized adjunctions, as required.
+
+\paragraph{One smoothing gives an invertible tangle.}
+
+Index the passages cyclically. At site $i$ write $B_i$ for the
+smoothing through which its reduced map factors. Call the moving auxiliary circle the hoop. To read the
+\emph{bare} framed diagram, orient all verticals upward and orient the
+hoop so that the crossing before passage is negative. The bare earlier
+smoothing attaches the hoop to strand $i$. The local blue crossing
+rule gives this same bare resolution for any actual signs.
+In the oriented web the red strands record the corrections
+for changes of blue orientation.
+
+Tilt the attached loop so that height increases along it.
+The bare $B_i$ is now a braid whose $i$th strand winds once
+around $S^1_y$. Give the braid the orientations of its ends
+by sliding the trivalent vertices along the reversed segments.
+The remaining red curves are closed. By the crossing and
+reconnection rules of Lemma~\ref{lem:bare-disk-substitution}
+we may move them to a separate layer up to shifts. Reversing
+all their orientations gives an inverse for this layer. Indeed
+the combined red curves, counted once each, are nullhomologous
+and can be erased by the moves of
+Lemma~\ref{lem:bare-orientation-correction}. Thus $B_i$ is invertible
+under stacking up to grading shifts.
+
+\paragraph{Comparing successive smoothings.}
+Consider successive passages $i,j$. Reparametrize $x$ so that the
+two crossing patches are compared at an intermediate position of the
+hoop. The chosen interval contains both sites and the intervening gap,
+but no further vertical. When $m=2$, choose a point of the other gap
+outside the interval. The two $y$-coordinates are distinct, so the
+smoothing operations have disjoint patches. Inclusion at $i$ followed
+by projection at $j$ factors, up to the graded interchange sign,
+through the diagram smoothed at both sites. The cone of either map
+in this factorization is a grading shift of a mixed resolution,
+obtained by reversing one of the two smoothings. Indeed this is the
+third term of the crossing triangle at that site.
+Figure~\ref{fig:sweep-two-sites} records the two maps and the bare
+strands of either cone at the middle cut.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \node (left) at (-1.5,1.5) {$(B_i,\times_j)$};
+  \node (top) at (1.5,1.5) {$(\times_i,\times_j)$};
+  \node (both) at (-1.5,0) {$(B_i,B_j)$};
+  \node (right) at (1.5,0) {$(\times_i,B_j)$};
+  \draw[->] (left) -- node[above] {$\iota_i$} (top);
+  \draw[->] (top) -- node[right] {$\pi_j$} (right);
+  \draw[->] (left) -- node[left] {$\pi_j$} (both);
+  \draw[->] (both) -- node[above] {$\iota_i$} (right);
+  \begin{scope}[shift={(3.3,-.1)},font=\small]
+    \draw[dashed] (-.30,.85) -- (2.55,.85) node[right] {$s=s_*$};
+    \draw[thick] (0,0) .. controls (0,.65) and (.95,.65) .. (.95,0);
+    \draw[thick] (0,1.7) .. controls (0,1.05) and (.95,1.05) .. (.95,1.7);
+    \node[below] at (0,0) {$i^-$};
+    \node[below] at (.95,0) {$j^-$};
+    \node[above] at (0,1.7) {$i^+$};
+    \node[above] at (.95,1.7) {$j^+$};
+    \draw[thick] (1.55,0) -- (1.55,1.7);
+    \node at (1.98,1.18) {$\cdots$};
+    \draw[thick] (2.4,0) -- (2.4,1.7);
+    \draw[decorate,decoration={brace,amplitude=2.5pt}]
+      (1.51,1.79) -- (2.44,1.79) node[midway,above=2pt] {$m-2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two consecutive passages. A cross denotes an unresolved
+crossing, $B$ its selected smoothing and $B'$ its other smoothing.
+The upper route includes at $i$ and then projects at $j$. The lower
+route first resolves both sites. Its two arrows have cones
+$(B_i,B'_j)$ and $(B'_i,B_j)$, respectively, up to grading shifts.
+The sites lie in disjoint disks, so graded interchange identifies the
+two composites up to sign. At right the two turnbacks of either cone
+lie on opposite sides of the dashed cut. The through strands shown
+as a bundle are absent for $m=2$. The sketch records only endpoint
+pairings and height. The two turnbacks follow complementary arcs on
+the torus.}
+\label{fig:sweep-two-sites}
+\end{figure}
+
+When both sites carry the selected smoothing, the complementary
+arcs of the hoop join $i^-$ to
+$j^+$ and $j^-$ to $i^+$, where the superscripts distinguish the
+bottom and top faces. Reversing one smoothing joins the two bottom
+ends and joins the two top ends. These turnbacks run on disjoint
+complementary arcs of the hoop. Pushing the first down and the second
+up leaves $n=m-2$ bare blue strands through a middle collar.
+
+\paragraph{An oriented factorization through width $m-2$.}
+
+The middle collar just constructed counts bare strands. To factor the
+mixed resolution in the oriented category we must clear the collar
+of red intersections without increasing the number of blue ones.
+Orient $n/2$ of the middle blue strands each way. Where a reversal
+is needed, insert a pair of opposite trivalent vertices immediately
+outside the collar and carry a compensating red strand along
+the reversed segment. This preserves its weighted oriented chain
+class, with blue counted once and red twice. The total signed
+intersection with any level equals the signed sum at the outer feet,
+hence is zero. The chosen blue intersections sum to zero as well,
+so the red intersections occur in opposite-sign pairs.
+
+For each
+pair choose an embedded arc in the middle torus between its two points,
+avoiding the other intersections. Reconnect the cut red ends along
+parallel copies of this arc just below and just above the middle
+torus. The change of oriented red chain is the boundary of a thin
+rectangle over the arc. A narrow ball along the arc realizes the
+red reconnection, which preserves the object up to grading shift by
+Lemma~\ref{lem:bare-disk-substitution}. Repeating this operation gives a
+red-free middle collar. This argument also applies when the two
+turnbacks have same-sign feet on a face. For $m=2$ the two outer
+signs are opposite, $n=0$, and the reconnections clear the middle
+torus completely.
+
+Cutting along the cleared level gives two mixed
+webs with $n$ blue feet at the common face. Resolving the interior
+red strips by projected blue digons on each side expresses these
+factors in the perfect subcategories generated by actual blue tangles
+with those same feet. Exactness of stacking puts the mixed resolution
+in $\mathcal I_{<m}$.
+
+\paragraph{Computing the trace in the quotient.}
+In the quotient each arrow on the lower route of
+Figure~\ref{fig:sweep-two-sites} is an isomorphism up to shift.
+Thus so is the composite $\pi_j\iota_i$ from one smoothed
+object to the next. The passage at a single site, in contrast,
+is $\iota_i\pi_i$. To group the maps in the desired order, move
+the first projection $\pi_i$ cyclically around the trace by the
+reflected adjunction, shifting $B_i$ to make the projection degree zero. The resulting trace is on
+$B_i$ and contains the cyclic product of the consecutive isomorphisms
+just proved. Its total bidegree is $(m,-m)$. Since $B_i$ is invertible,
+its unit and counit in this trace are themselves isomorphisms.
+The trace, and hence $\theta_{m/2}(d)$ on $1_d$, is an isomorphism
+up to the indicated grading shift in the quotient.
+
+\paragraph{Other colors.}
+Fix a color $i$, put $m=m_i$, and let $w$ be the displacement from its weight.
+At the given outer configuration, form the ideal using factorizations
+that lower width in this color without increasing any other width.
+At $w=0$ the passages through strands of all other colors are
+isomorphisms. Thus we need only adapt the comparison of two
+consecutive selected sites when other passages lie between them.
+
+Compress the intervening $x$-interval and give all sites distinct
+$y$-coordinates. Draw the hoop as a graph $x=x(y)$, with the
+strip near each site just short of its passage. We may interpolate
+between such graphs while keeping the prescribed side of each
+crossing. Now make the passages in order, confining each to a
+small disk. The disks are disjoint, so the intervening
+isomorphisms commute past the projection and inclusion. This
+gives the same two triangles with additional invertible crossing
+changes. To clear the middle slice, pass the turnbacks across
+strands of other colors by these crossing changes and perform
+the red corrections in balls missing those strands. For a single
+smoothing, keep the winding strand near its own $x$-coordinate.
+It then gives an invertible tangle with the other colors unchanged.
+
+\paragraph{Restoring the lift.}
+Fix the lifts on the two outer faces. Liftability relative to those
+lifts is a homology sector of the unlifted band category, and the
+unlifted category in that sector is the orbit of the lifted category
+by the deck group $H_2(F\times[0,1];\mathbb Z)$. For separate
+groups of lifts use one copy of this group per group of colors,
+with the swept class in the selected copy. A lift of a
+factorization through the reduced middle collar restricts to the two
+pieces with the same lift on their common face. Conversely these
+matching lifts glue. All lifts of the intermediate blue configuration
+are allowed, so the orbit of the lifted lower-width generators
+generates the lower-width ideal in this sector. The orbit therefore
+commutes with passage to the Verdier quotient, by the universal
+property of both colimits. In particular, between images of lifted
+objects in the orbit quotient, the graded morphism spaces are sums
+of the lifted morphism spaces indexed by deck displacement.
+
+For clarity, let $t$ be the deck displacement of the leading
+coefficient, the swept class $[F]$ with the chosen orientation,
+and absorb its bidegree into the target shift. If its inverse in the
+orbit quotient is $b=\sum_r b_r$, then the deck-degree-zero components
+of $b\theta_{m/2}=1$ and $\theta_{m/2}b=1$ are precisely
+$b_{-t}\theta_{m/2}=1$ and $\theta_{m/2}b_{-t}=1$ (with composition
+using deck translates). This gives the inverse between the specified
+lifted objects.
+
+Each oriented sweep has pole order at most $m/2$ in the selected
+color. Hence the coefficient of $w^{-m}$ in the paired sweep is
+the product of the two coefficients of $w^{-m/2}$. These
+isomorphisms have opposite deck displacements and give an
+isomorphism on the original lift of $1_d$ of bidegree $(2m,-2m)$.
+Finally, placement in a page tangle is exact and takes the band
+ideal into the stated subcategory of smaller width. Since we
+changed the tangle only in this collar, all width bounds at
+disjoint cuts are preserved. This completes the proof of
+Theorem~\ref{eval:sweeps}.
+\end{proof}

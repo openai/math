@@ -1,0 +1,265 @@
+\section{Introduction}
+
+The topological four-sphere has infinitely many smooth structures
+up to diffeomorphism \cite{paperD}. How many of them can one
+obtain by taking repeated connected sums of a single sphere?
+Could finitely many spheres generate them all? We show that
+a single sphere can generate infinitely many distinct smoothings,
+yet the sums formed from any finite list of spheres miss
+infinitely many.
+
+\subsection{The monoid of homotopy spheres}\label{subsec:history}
+
+A smooth homotopy four-sphere is a closed smooth manifold homotopy
+equivalent to $S^4$. By Freedman's theorem it is homeomorphic to
+$S^4$ \cite{Freedman}. Let $\mathcal S$ be the commutative monoid of
+oriented smooth homotopy four-spheres up to orientation-preserving
+diffeomorphism, with connected sum as its operation. We write
+$mP$ for the sum of $m$ copies of $P$, with $0P=S^4$.
+The involution $P\mapsto -P$ reverses orientation.
+
+After Milnor's discovery of exotic seven-spheres \cite{Milnor},
+Kervaire and Milnor studied oriented homotopy spheres up to smooth
+$h$-cobordism \cite{KM}. In dimensions at least five, Smale's
+$h$-cobordism theorem identifies this relation with oriented
+diffeomorphism \cite{Smale}. In each such dimension connected sum
+gives a finite group, with orientation reversal as inversion.
+For four-spheres the cobordism has dimension five, outside the
+range of Smale's theorem. In $\mathcal S$ one cannot assume
+that $P+(-P)=0$.
+
+Two classical questions concern different parts of $\mathcal S$.
+The smooth four-dimensional Poincaré conjecture asserts that
+$\mathcal S$ is trivial. The smooth four-dimensional Schoenflies
+conjecture is equivalent to triviality of its group of units.
+Indeed, as Gompf explains \cite[Section~2]{Gompf}, deleting
+an open coordinate ball identifies $\mathcal S$ with the monoid of
+smoothings of the compact four-ball under boundary connected sum.
+A sphere is a unit precisely when the resulting punctured manifold
+embeds smoothly in $S^4$. The examples in \cite{paperX,paperE}
+disprove the smooth Poincaré conjecture. Here we study the
+multiplicity of smoothings and their relations under connected
+sum. For the broader question of multiplicity on closed
+four-manifolds, see \cite[Problems~4.1 and~4.2]{K3List}.
+
+Our two results use different invariants. The first is a short
+application of the monopole degree of \cite{paperD} to the
+example of \cite{paperE}. The second uses the Khovanov theory
+of \cite{paperF,paperX} and occupies most of the paper. A letter
+before a section or theorem number identifies the companion
+manuscript in the bibliography.
+
+\subsection{Distinct powers}
+
+\begin{theorem}\label{M:power}
+Let $E$ be the oriented homotopy four-sphere denoted by $X$ in
+\cite{paperE}. Fix any $Z\in\mathcal S$. For all but finitely many
+integers $u\ge0$, the sphere $X=uZ+E$ has pairwise nondiffeomorphic
+powers $mX$ for $m\ge0$, even after forgetting orientation.
+This holds in particular at $u=0$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{D:poly} there is an invariant $\nu$ of oriented
+diffeomorphism type for which $(a,b)\mapsto\nu(aZ+bE)$ is polynomial
+on nonnegative integral pairs. It agrees with the degree of the
+monopole equations whenever the data satisfy the clean endpoint
+condition of that theorem. Theorem~\ref{thm:existence} supplies
+such data on $E$ with nonzero degree. By
+Corollary~\ref{D:monopole} the positive scalar curvature of the
+round sphere gives $\nu(0)=0$.
+
+The polynomial $u\mapsto\nu(uZ+E)$ is therefore nonzero at $0$.
+Fix any $u\ge0$ outside its finite set of roots. Then
+$m\mapsto\nu(mX)$ is a polynomial with different values at $0$
+and $1$. If $mX=nX$ in $\mathcal S$ for some $m<n$, adding
+$(n-m)X$ repeatedly gives
+\[
+            mX=\bigl(m+k(n-m)\bigr)X\qquad (k\ge0).
+\]
+The polynomial would be constant on an infinite set.
+
+An orientation-reversing diffeomorphism gives $mX=n(-X)$ and,
+on reversing both orientations, $m(-X)=nX$. Hence
+\[
+                    m^2X=mn(-X)=n^2X,
+\]
+which the preceding argument excludes.
+\end{proof}
+
+Thus $E$ generates a free cyclic submonoid. Take $Z$ to be one
+of the knot-bar spheres of Theorem~\ref{X:headline} and choose
+$u>0$ as in Theorem~\ref{M:power}. Every positive power of $X$
+contains $Z$ as a summand. By Theorem~\ref{X:headline}, even after
+adding any further homotopy four-sphere, every handle decomposition
+requires both a one-handle and a three-handle, and the compact
+puncture cannot embed smoothly in $S^4$. Whether the powers of
+$Z$ itself are distinct remains open here.
+
+\subsection{Separation and finite generation}
+
+For a sequence of oriented spheres $Y_1,Y_2,\ldots$ and a finitely
+supported sequence $a=(a_i)$ of nonnegative integers, put
+\[
+        Y(a)=\sum_i a_iY_i,\qquad
+        \operatorname{supp}(a)=\{i:a_i>0\}.
+\]
+Thus $Y(0)=S^4$.
+
+\begin{theorem}\label{thm:main}
+There is a sequence $Y_1,Y_2,\ldots$ of oriented smooth homotopy four-spheres with the following property. If $a$ and $b$ have disjoint support and at least one is nonzero, the underlying smooth manifolds $Y(a)$ and $Y(b)$ are not diffeomorphic.
+\end{theorem}
+
+In particular every nonempty sum in this family is exotic.
+The given orientations are used to form the sums and can then
+be forgotten. We have no cancellation rule in $\mathcal S$
+that would let us deduce that the $Y_i$ freely generate a submonoid.
+
+Distinct powers and separation on disjoint supports are
+independent properties of a commutative monoid.
+In $(\mathbb Z_{\ge0},\max)$ the positive
+integers satisfy the disjoint-support conclusion of
+Theorem~\ref{thm:main}, yet every element is idempotent.
+In $(\mathbb Z_{\ge0},+)$ the powers of $1$ are distinct
+and $1$ alone generates the monoid.
+
+Theorem~\ref{X:headline} of \cite{paperX} distinguishes each
+knot-bar sphere, and any sum containing it, from $S^4$.
+We now want to distinguish such sums from one another.
+Each knot-bar sphere contains two regions of the form
+$S^1\times E(K)$, where $E(K)$ is a knot exterior. One can
+vary the two knots independently, keeping the rest of the
+manifold and the boundary markings fixed. In $X_{p,q}$ the
+knots are satellites with companions the torus knots $T(2,p)$
+and $T(2,q)$. Section~\ref{M:recall} describes the construction.
+For the sequence $X_i=X_{p_i,q_i}$ we use the parameter choices
+of Section~\ref{sec:parameters} with one fixed odd prime $\ell$.
+The $p_i,q_i$ are primes, all distinct.
+
+\begin{theorem}\label{thm:oriented}
+There is a choice of these pairs for which the oriented spheres $X_i=X_{p_i,q_i}$ have the following property. If $a$ and $b$ have disjoint support and are not both zero, there is no orientation-preserving diffeomorphism $X(a)\longrightarrow X(b)$.
+\end{theorem}
+
+Section~\ref{sec:consequences} deduces Theorem~\ref{thm:main}
+by taking each $Y_j$ to be a nonempty sum of the $X_i$, with
+disjoint supports for different $j$. The new family can be
+chosen so that either all its nonempty sums admit reversal
+of orientation or none do. Puncturing gives the corresponding
+results for the four-ball. Proposition~\ref{prop:finite-generation}
+shows that a submonoid generated by $g$ elements contains at most
+$g$ members of any collection of nonempty sums of the $X_i$ on
+pairwise disjoint supports. In particular $\mathcal S$ is not
+finitely generated.
+
+\subsection{Comparing spheres without identifying their knot exteriors}
+
+The obstacle in Theorem~\ref{thm:oriented} is that a diffeomorphism
+need preserve neither the summands nor the knot exteriors.
+The parameters are easiest to see inside these exteriors.
+For example, consider an $\mathrm{SL}_2(\mathbb C)$ representation
+of the satellite group for $T(2,p)$. By Lemma~\ref{lem:active-marker}
+its restriction to the companion group is either trivial or
+irreducible. In the first case the squared trace of the companion
+braid axis is $4$, the \emph{inactive} value. In the second it is
+\[
+                 2+\zeta+\zeta^{-1}
+\]
+for a primitive $p$th root of unity $\zeta$. Such an \emph{active}
+value generates the maximal real subfield of $\mathbb Q(\zeta)$.
+
+Suppose there is an orientation-preserving diffeomorphism
+between two sums on disjoint supports. Call its source the
+\emph{donor} and its target the \emph{recipient},
+taking the recipient to be nonempty. Remove a coordinate ball from
+each. We construct classes in the Khovanov evaluation of the
+punctured donor using its knot exteriors, transport the classes by
+the diffeomorphism, and evaluate them using the recipient's
+decomposition. The construction uses surfaces with
+link-homology labels on input balls, as in the skein lasagna
+modules of Morrison, Walker and Wedrich \cite{MWW}. The empty
+filling gives the \emph{vacuum}. The evaluation of
+\cite{paperF} lets us vary the weights on the sheets and compare
+all these evaluations under the same change of decomposition.
+Related calculations in \cite{paperK} distinguish a knotted
+two-sphere from the unknot.
+
+\paragraph{The class to be tested.}
+A pair of oppositely oriented tori at each braid axis
+represents its squared trace. Polynomial interpolation
+therefore lets us insert the indicator of each tuple of
+allowed traces, one entry per donor knot exterior. The
+corresponding classes sum to the vacuum. We will show that,
+in characteristic $\ell$, the recipient evaluation sends the
+class of the all-inactive tuple both to zero and to the nonzero
+vacuum. The two conclusions use very different features of
+this class.
+
+\paragraph{Why the evaluation gives the vacuum.}
+In characteristic zero the recipient assigns a function on a
+finite set to each transported class, with constant function $1$
+for the vacuum. Fix one coordinate of these functions. Linearity
+alone says only that the values of the indicators sum to $1$.
+To constrain the individual values, insert several indicators
+at distinct weights, called \emph{colors}. When two colors
+coincide, their indicators multiply. A second specialization,
+in which the colors separate along a ray, evaluates each color
+independently.
+
+The recipient comparison has a grading by a finitely generated
+abelian group $\Gamma$ in each color. We call these degrees
+\emph{charges}. At collision the charges add. In particular
+a pair $(c,-c)$ with $c\ne0$ can contribute to charge zero.
+The independent evaluations give a product rule only for the
+contribution with charge zero in \emph{each} color. To keep
+track of the difference, we form generating functions with
+one monomial for each tuple of charges. Collision restricts
+these functions to a diagonal, and the product rule specifies
+their constant coefficients.
+
+Lemma~\ref{sep:quantization} shows how much these identities
+force. Comparing the derivatives on the diagonals for two
+and three copies of the same indicator eliminates dependence
+on the free part of $\Gamma$. A polynomial identity for
+commuting idempotents then shows that the value of each
+indicator is $m/d$ for an integer $0\le m\le d$, where
+$d=|\Gamma_{\mathrm{tors}}|$. Thus each recipient coordinate
+determines a multiset of $d$ donor tuples, with $m$ the
+multiplicity of the corresponding tuple.
+
+For a recipient of $r$ summands, $d=32^r$. By the choice of
+primes and disjointness of the supports, every tuple with
+an active entry has Galois orbit of size divisible by $\ell$
+over the recipient field. The multiplicities are constant on
+each orbit. The all-inactive tuple therefore has multiplicity
+congruent to $d$ modulo $\ell$, so its normalized multiplicity
+reduces to $1$ in every coordinate. The integral comparison
+of Theorem~\ref{X:profile} turns this coordinate calculation
+into equality with the vacuum in the recipient evaluation
+in characteristic $\ell$.
+
+\paragraph{Why the evaluation vanishes.}
+The puncture carries a boundary operator $b$ respected by
+the diffeomorphism. Section~\ref{sec:punctured-sums} shows
+that any class of bidegree $(0,0)$ killed by $b$ gives zero
+when we split the recipient puncture, fill each summand, and
+apply the same evaluation. We must therefore show that $b$
+kills the inactive class on the donor.
+
+When both knots are unknotted, a handle decomposition without
+one-handles gives this relation for the vacuum
+(Lemma~\ref{lem:no-one-handles} and Theorem~\ref{eval:seed}).
+To pass to the satellite knots we realize the surgeries by
+twists on Heegaard surfaces. In a suitable bar presentation
+in characteristic $\ell$, the twisted and untwisted differentials
+agree on any given finite list of chains once the twist exponents
+are sufficiently divisible by $\ell$. We apply this to chains
+representing the vacuum and witnessing its relation with $b$.
+A second calculation on the knot exteriors identifies the
+transferred vacuum with the class of the all-inactive tuple.
+Section~\ref{sec:transfer} carries out both calculations.
+
+Section~\ref{sec:preliminaries} introduces the skein evaluations.
+Section~\ref{sec:separation} states their required properties
+and proves the contradiction from them. The recipient
+calculation is supplied by \cite{paperX}. The last two sections
+establish the puncture and donor properties used in the proof.

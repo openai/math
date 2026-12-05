@@ -1,0 +1,198 @@
+\section{Skein evaluations on punctured manifolds}\label{sec:preliminaries}
+
+The knot exteriors specify where to place a surface representing a
+skein class. To compare spheres by an arbitrary diffeomorphism we
+need to retain the class after forgetting that decomposition. We
+recall from \cite{paperF} how to evaluate a filling by cutting and
+gluing, and how to change the cuts while keeping a coordinate ball
+and a family of weights fixed.
+
+\subsection{Fillings and tangle categories}
+
+An ordinary $\mathfrak{gl}_2$ skein lasagna filling in a
+four-manifold consists of finitely many disjoint input four-balls
+in the interior, a normally framed oriented surface in the
+complement of their interiors, and a label on each ball. The
+surface meets the boundary of each ball in a framed link, and the
+label belongs to the bigraded homology of that link. On the outer
+boundary we may prescribe a link and require product behavior in
+a collar. Take the span of the fillings modulo isotopy relative to
+the collar, multilinearity in the labels, and substitution of a
+filling into a ball whenever its evaluation equals the ball label.
+This gives the skein lasagna module of Morrison, Walker and Wedrich
+\cite{MWW}. For empty boundary data the empty surface with no input
+balls defines the \emph{vacuum}.
+
+We use the signed grading conventions of \cite{paperF}. In a
+bidegree $(h,q)$, $h$ is the homological degree, written
+cohomologically, and $q$ is the quantum degree. A sheet of Euler
+characteristic $\chi$ contributes $(0,-\chi)$ and a dot
+contributes $(0,2)$. The differential raises $h$ by one, and
+interchanging homogeneous factors introduces the sign $(-1)^{hh'}$.
+We also use the total degree $\delta=h+q$. Thus $H^{0,0}$ denotes a
+single bidegree, the bidegree of the vacuum, whereas $H^0_\delta$
+includes the whole diagonal $h+q=0$.
+
+To keep track of the surface at a cut along an oriented
+three-manifold $M$, one uses a category $C(M;p)$ whose generating
+objects are normally framed tangles. Their ends form a prescribed
+framed signed configuration $p$ on $\partial M$. A surface in
+$M\times[0,1]$ between two such tangles gives a cohomology class
+in the corresponding morphism complex. In this cylinder convention
+the quantum degree includes a correction of $m/2$ for the $m$
+vertical endpoint intervals.
+
+On a three-ball with fixed ends, $C(M;p)$ is the perfect disk
+category of Khovanov theory, described by planar cobordisms in
+Bar-Natan's formalism \cite{BarNatan}. On a general $M$ one allows
+input balls in a tangle diagram and composes their inputs by the
+disk operations. The derived construction retains the isotopies of
+the placements and the compositions of successive substitutions.
+The category is closed under finite sums, shifts, cones and retracts.
+Theorem~\ref{thm:integration} gives this construction and the
+functors for gluing, with the grading signs above.
+
+In the \emph{lifted} category one also trivializes the integral
+Thom cocycle of the tangle. Its oriented normal bundle gives a map
+$c:M\to K(\mathbb Z,2)$ representing the Poincar\'e dual of the
+tangle, with prescribed behavior on the collar. A lift is a path
+from zero to $c$ in the mapping space, fixed wherever a lift has
+already been prescribed. One restricts the path on cutting and
+matches the restrictions up to homotopy on gluing. Loops of
+choices of lifts thus remain part of the construction. We use
+lifts unless specified otherwise. For the empty tangle the
+constant path is the trivial lift.
+
+\subsection{Gluing along a cut}
+
+A four-dimensional piece $U$ assigns a complex $K_U(L)$ to a link
+$L$ on its boundary. This module over the boundary tangle category
+is called the \emph{cap} of $U$. On $M\times[0,1]$ the complex is
+the morphism complex between the two boundary tangles, shifted in
+quantum degree by $-|p|/2$ when their ends are joined at $p$.
+
+Suppose $U$ and $U'$ meet along an oriented three-face $M$.
+Reflection on one side lets us pair a right action with a left
+action. For $M$ closed, suppressing the other boundary variables,
+the glued complex is
+\[
+             K_U\otimes^{\mathbf L}_{C(M)}K_{U'}.
+\]
+Gluing along a face with ends $p$ carries the compensating quantum
+shift $+|p|/2$. In the two-sided bar construction for this tensor
+product, a term of length $s$ consists of $s$ composable arrows
+between the two module entries, with homological shift $-s$.
+The differential combines internal differentials, compositions
+and module actions. In particular, if the entries and a single
+arrow $f:L\to L'$ are cycles, the differential of this length-one
+term identifies the two actions of $f$ in cohomology. This is how
+one moves a cylinder across a cut. The construction uses direct
+sums in the bar length, so each chain involves only finitely many
+words. For a precedent for this form of gluing see the blob complex
+\cite[Theorem~7.2.1]{MorrisonWalker}.
+
+Gluing the product caps of a handle decomposition of a closed
+manifold $X$ gives a complex $V(X)$. Under a change of
+decomposition the comparisons of Theorem~\ref{thm:integration}
+identify the evaluations of each ordinary filling, including the
+vacuum. The comparisons also apply to relative caps. For the
+different systems of weights below we use the \emph{same} change
+of decomposition throughout, so that comparison commutes with
+changes of weights and lifts
+(Proposition~\ref{eval:pointed-sewing}).
+
+\subsection{The boundary action at a puncture}
+
+Remove the interior of a parametrized coordinate ball from $X$ to
+obtain $X^\circ$. Let $e$ be the empty link with trivial lift on
+the boundary $S^3$. Then
+\[
+       P(X)=K_{X^\circ}(e)
+       \quad\text{is a right module over}\quad
+       B=\operatorname{End}_{C(S^3)}(e).
+\]
+In the one-color theory over a field $k$ of characteristic zero
+or sufficiently large odd characteristic, $e$ generates the
+boundary category and the ball gives an augmentation $B\to k$
+of this differential graded algebra (Lemma~\ref{eval:boundary-class}).
+Filling the ball gives a map
+\[
+     F_X:P(X)\longrightarrow V(X)\simeq P(X)\otimes_B^{\mathbf L}k
+\]
+which takes the puncture vacuum to the closed vacuum.
+
+The class $b\in H^{-1,-2}(B)$ of Lemma~\ref{eval:boundary-class}
+acts on $H P(X)$. For an integral homology four-sphere,
+Proposition~\ref{eval:ghost-criterion} gives an operation $\beta$
+of bidegree $(2,2)$ on the filling ball. For $z\in H^{0,0}P(X)$,
+\[
+      zb=0\quad\Longrightarrow\quad
+      F_X(z)=\beta x\quad\text{for some }x\in H^{-2,-2}V(X).
+\]
+Consequently any further evaluation that commutes with $\beta$
+and has vanishing cohomology in degree $\delta=-4$ kills $F_X(z)$.
+This distinguishes $z$ from the vacuum if the latter survives
+the evaluation. Section~\ref{sec:punctured-sums} explains the
+implication in the bar construction and extends the test to
+connected sums.
+
+By isotopy extension an oriented diffeomorphism of closed connected
+manifolds can be adjusted to identify their coordinate balls,
+including the parametrizations. The induced comparison on punctures
+intertwines the boundary action. We can therefore transport the
+relation $zb=0$ before using the recipient's own cuts to test the
+image of $z$.
+
+\subsection{Collision and separation of weights}
+
+A color $i$ specifies a formal weight $z_i$ of bidegree $(2,-2)$
+on a strand. For a finite set $I$ of distinct colors the
+\emph{affine} evaluation uses the ring
+\[
+        k[z_i:i\in I][(z_i-z_j)^{-1}:i\ne j].
+\]
+There are two ways to compare this evaluation with ones involving
+fewer colors. At coincidence we merge colors. At a second
+specialization we obtain a tensor product with one color per factor.
+
+For a collision indexed by a surjection $f:I\to J$, write
+$z_i=y_{f(i)}+t_i$ and sum the lifts in each fiber of $f$. The
+increments $t_i$ are nilpotent at every finite order of
+approximation, so differences within a fiber cannot yet be
+inverted. Compare the theories at these finite orders, pass to
+formal series and only then allow the internal differences as
+denominators. This gives a collision expansion with coefficients
+in the cohomology for the centers $y_j$. Expanding in stages
+agrees with expanding once using the sums of the successive
+increments (Proposition~\ref{eval:collision}).
+
+For $f$ the identity, the coefficient of $t_i$ defines a
+covariant derivative $\nabla_i$ acting on scalars by
+differentiation in $z_i$. There is also a uniform change of origin
+for all weights, since the disk data depend on their differences.
+Subtracting the infinitesimal action of this change of origin from
+$\sum_i\nabla_i$ gives an operator $\partial$ linear over the weight
+ring. Call an affine class \emph{horizontal} if it is invariant
+under uniform change of origin and each $\nabla_i$ kills it.
+Over a field of characteristic zero, its collision expansion is
+constant in the increments and defines another horizontal class
+(Lemma~\ref{eval:horizontal}). Indeed, by composition of expansions,
+differentiation in $t_i$ expands the covariant derivative of the
+original class. An iterated Laurent series killed by all these
+derivatives is constant. Thus a horizontal class can be evaluated
+at coincidence despite the denominators of the affine theory.
+
+For the other specialization, put $z_i=\alpha_i/r$ for fixed
+distinct slopes $\alpha_i$. The \emph{lattice} model of
+\cite{paperF} extends the theory on this ray to $k[r]$. At
+$r=0$, keeping a separate lift for each color gives the tensor
+product of the one-color theories. With the slopes fixed, we use
+the simultaneous operator $\partial$ on the lattice and call a
+class horizontal there if $\partial$ kills it. At $r=0$ this
+operator acts by the sum of the one-color operators.
+
+The trace insertions used below give horizontal affine classes
+with compatible horizontal lattice lifts. For two inputs, collision
+multiplies their trace functions, while specialization at $r=0$
+places them in independent tensor factors. Section~\ref{sec:separation}
+uses both rules on the same transported class.

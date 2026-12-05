@@ -1,0 +1,130 @@
+\subsection{Removing the crossing in the relative count}\label{subsec:alignment}
+
+Aligning the two nonseparating curves of
+the bar $C$ joins $P_0$ and $P_1$ along the rectangle between its two
+folds. Denote the resulting disk cap by $P_{01}$. For an ordinary
+polygon $P$ with its exterior double-cusp collar, write $d(P)$ for
+its reduced, grade-zero Dirichlet degree, summed over the relative
+line bundles of square zero.
+
+\begin{proposition}[Alignment and factorization]\label{prop:alignment}
+For sufficiently large $W$ and $L=W^{3/2}$, the reduced degree of the closed
+crossed filling is
+\[
+                          \pm d(P_{01})\,d(P_2)\,d(P_3).
+\]
+The three factors may be computed with comparable strip widths, linear
+angular identifications, and canonical Dirichlet conditions at a large
+fixed depth in their exterior collars.
+\end{proposition}
+
+\begin{proof}
+The crossing acts by a mapping class of the punctured
+torus. We will not deform it to the identity on the closed
+manifold. Instead, we remove a block of absolute degree
+one, vary the Dirichlet data on the resulting boundary,
+and reattach a calibrated block using the aligned marking.
+
+\emph{Cutting near seam~$5$.}
+First choose the width of the buffers needed in
+Lemma~\ref{lem:cut-absorption} using the uniform product models.
+This width is measured by distance from the cut. The lemma allows
+Lipschitz cutoffs, so the tubular chart radius need only be
+uniformly positive. Likewise the calibration tolerance depends on
+the log canonical metric and the bounds for $|\theta|^{\pm1}$, and
+is unaffected by moving the splices farther out.
+
+Truncate the external cusp well beyond the support of the marking
+change, leaving room for these buffers. Apply the last construction
+of Section~\ref{subsec:crossing} at a still deeper fixed truncation
+so that the data are of product type on both sides of the cut.
+Over the first truncation of $F_W$ take the block formed by the axial
+depth interval $[D,D']$ and the axial circle (Figure~\ref{E:block}).
+Take $D$ and $D'/D$ sufficiently large and fixed. Round the corners
+where axial and transverse truncations meet, with a fixed rounding
+in log depth.
+\input{E-fig-block}
+
+The resulting cut has bounded area and uniformly controlled
+geometry on the local covers. The whole buffer is calibrated.
+Only the transverse sleeve requires unrolling with multiplicity
+growing in $W$, so the total multiplicity is at most $C_{D,D'}W$.
+By~\eqref{eq:crossing-cost} and the disk estimates, the product of
+multiplicity and exceptional volume tends to zero. This pins the cut.
+
+By Lemma~\ref{lem:cut-index} the block has index zero and absolute
+degree one. Its boundary is connected, so the remainder is connected.
+Index additivity and Theorem~\ref{thm:cutting} give the remainder
+index zero and the same absolute degree as the closed reduced problem.
+
+\emph{Moving the change of marking to the cut.}
+In fixed transverse coordinates the metric on the remainder starts
+at the product with $F_W$, follows the path of
+Section~\ref{subsec:crossing} in the thin middle interval, and
+ends with the transverse metric pulled back by the Dehn twist.
+Discard an initial fraction $\lambda\in[0,1]$ of this path and
+extend its new starting value back to the cut. Keep the terminal
+value unchanged. In particular, at $\lambda=1$ the whole change
+of marking has passed to the cut face.
+
+The path is constant near the external cusp, so the deformation
+extends by the identity around the rounded edge of the face.
+Moreover, each transverse metric on the path is locally close to
+a hyperbolic model. Held constant in the axial direction, it gives calibrated
+product data after polar correction. Thus any new failure of
+calibration is confined to the reserved middle interval over the
+fixed transverse truncation.
+
+As in Section~\ref{subsec:crossing}, parametrize the path with
+uniformly bounded rates of change on $[0,T]$, where $T=\tfrac1{10}\log W$. At axial
+distance $s$ use path time
+\[
+             T\bigl(\lambda+(1-\lambda)\chi(s/T)\bigr),
+\]
+where $\chi$ is a smooth step from zero to one on $[-1,1]$.
+Use this parametrization also for the original path at $\lambda=0$.
+The transverse part of the horizontal lift is multiplied by
+$(1-\lambda)\chi'(s/T)$. On the axial and transverse buffers the
+prescription before polar correction is a product. Moving into the
+exceptional region, interpolate back to the uncorrected metric,
+its Levi-Civita spin connection and the corresponding gauge
+connection. This gives smooth extensions over the family with
+uniformly bounded derivatives on the local covers.
+
+The transverse areas stay bounded, so the total volume is bounded
+and~\eqref{eq:crossing-cost} holds uniformly. At the cut the
+transverse surface either has sleeve width at most $W$ or belongs
+to the fixed family at width $N_0$. Hence the multiplicity bound
+still holds. The cut remains pinned, and the relative Dirichlet
+degree of the remainder is constant.
+
+\emph{Regluing in the aligned marking.}
+At $\lambda=1$ the transverse metric is constant throughout the
+deformation region. Interpolate the remaining exceptional data
+there to calibrated product data. The Dehn twist now identifies
+this end of the remainder, including the cut face, with the
+corresponding part of the aligned bar. Reattach the calibrated
+block with this boundary reparametrization. The combined spin and
+gauge structure carries the positive-spin reference across the
+identification. By index additivity and Theorem~\ref{thm:cutting},
+the aligned closed problem has index zero and the original absolute
+degree.
+
+The long axial strip was needed only to make the marking change
+at small volume. Decrease $L$ to $cW$ for fixed sufficiently
+large $c$. The disk fillings now account for the entire error,
+uniformly $O((1+\log W)^2W^{-2})$. A fixed ball on the core
+remains pinned, so solutions have trivial effective stabilizers
+and the reduced degree is unchanged.
+
+The folded cuffs of $C$ now give the ordinary matches $31:50$
+and $37:51$. Their collars have the ordinary product data to
+transverse depth $aW$ for small fixed $a>0$. Beyond these collars
+the rectangle between $P_0$ and $P_1$ belongs to a single disk
+filling in which both circle lengths are $O(W^{-1})$. Cutting at
+the ordinary depth $D_0$ therefore separates $P_{01},P_2,P_3$
+from a wholly calibrated piece. By Lemma~\ref{lem:cut-index}
+all three polygon indices vanish and the complementary piece
+contributes a single regular solution. The product formula gives
+the assertion.
+\end{proof}

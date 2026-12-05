@@ -1,0 +1,541 @@
+\section{The four-holed page and the horizontal classes of a filling}
+\label{sec:sewing}
+
+For torus detection the estimate of Theorem~\ref{thm:linkbound}
+suffices at the page. The reader interested in Theorem~\ref{X:detection}
+can proceed to Section~\ref{sew:changes}, where we restore seam~$3$
+and prove the injection of Theorem~\ref{sew:inj}.
+
+To distinguish connected sums in \cite{paperM} we also need the
+horizontal classes of the localized sewing. Recall that after
+vertical reduction the boundary algebra is $R$, the polygon and
+handle module is $N$, and the module of the opposite filling $O$
+is $K$. Write $n$ and $k_O$ for their vacua.
+Theorem~\ref{thm:positive-profiles} describes the horizontal
+classes on the $N$ side. Does tensoring with $K$ add any others?
+
+Here and in Section~\ref{X:horiz} the pin has a field of constants
+$k$ of characteristic zero. We use one color over $\mathbb B=k$ or
+a finite set $I$ of moving colors on a fixed separated ray over
+$\mathbb B=k[r]$, with $|r|=(-2,2)$ and independent lifts. In the
+first case $I$ is a singleton. Simultaneous translation over
+$\mathbb B[\eta]/(\eta^2)$, with $|\eta|=(2,-2)$, fixes $r$.
+Its coefficient $\partial$ preserves $\delta=h+q$ and raises $q$
+by two. Here \emph{horizontal} means killed by $\partial$.
+The affine collision comparison in Proposition~\ref{eval:collision}
+also uses a separate connection in each variable.
+
+As in Section~\ref{sec:positive}, the subscript $\mathrm o$ denotes
+ordinary localization and $\mathrm f$ the further inversion of first
+jets. Tensor products of complexes, categories and algebras are
+derived. We will prove the following theorem in
+Section~\ref{sew:finish}.
+
+\begin{theorem}\label{sew:profiles}
+Set $W^{\mathrm{fin}}=N_{\mathrm f}\otimes_{R_{\mathrm f}}K_{\mathrm f}$.
+Its cohomology is supported in $\delta\geq0$. The space of horizontal
+cohomology classes in bidegree $(0,0)$ is canonically the $k$-vector space
+\[
+     \bigotimes_{i\in I} k[v_i]/(v_i^2-1).
+\]
+The identification sends the cable profiles of
+Theorem~\ref{thm:positive-profiles} to their tensors with $k_O$,
+and sends $1$ to $n\otimes k_O$. In $H^0_\delta(W^{\mathrm{fin}})$
+there are no nonzero horizontal vectors of quantum degree $q<0$.
+\end{theorem}
+
+The difficulty is already visible at the four-holed page. The
+positive-length layers of its resolution have lower bound zero in
+$\delta$, so they can contribute to degree zero. We show that
+the derivative carries the leading term of any such class injectively
+into the next layer. This forces horizontal classes to come from the
+vacuum summand at length zero. The argument works with seam~$3$
+omitted. Reattaching the seam requires a different estimate, since
+there translation preserves the filtration.
+
+\subsection{Cutting the filling and testing its boundary modules}
+
+Remove the interior of seam $3$ from $Y$ to form $Y'$, and let $e$ be its
+vacuum with the trivial lifts. Set $R'=\operatorname{End}_{\mathcal C(Y')}(e)$.
+Reflection identifies $R'{}^{\mathrm{op}}$ with the endomorphism algebra
+at $e$ on $-Y'$. At the vacuum one may cut on empty, width-zero
+configurations and apply the vacuum sewing formula of
+Section~\ref{sec:charge}. It gives $R'_\ell=(R_{\widehat3})_\ell$, for
+$\ell=\mathrm o,\mathrm f$, where the latter expression sews every seam
+except seam $3$. The three exterior slots of $Y'$ act by its boundary
+collars, so all eleven slot actions are defined on $R'$. Putting the vacuum of seam
+$3$ in these collars sends their actions to the corresponding actions
+of $R$. Taking leg fractions and then joint fractions on the restricted
+$R'$-module $K(e)$ therefore computes $K_\ell$ restricted to $R'_\ell$.
+At stage $\mathrm f$ this uses the first-jet collar identifications of
+Section~\ref{sec:jets}. We thus have a map
+$R'_\ell\to K_\ell$ of left $R'_\ell$-modules sending $1$ to $k_O$.
+
+A left module has relative bound $j$ over an algebra if its tensor with
+every right module supported in $\delta\geq0$ has cohomology supported in
+$\delta\geq j$. In the following statement a translation on the test
+module means a comparison with its first-order translate over the
+translation of the algebra which reduces to the identity.
+
+\begin{theorem}[Elimination at the page]\label{sew:page}
+At either stage $\ell$, the modules $K_\ell$ and
+$\operatorname{cofib}(R'_\ell\to K_\ell)$ have relative bound zero over $R'_\ell$.
+For a right $R'_\ell$-module $X$ supported in $\delta\geq0$, there is an
+injection
+\[
+  H^0_\delta(X)\longrightarrow H^0_\delta(X\otimes_{R'_\ell}K_\ell),\qquad
+               x\longmapsto x\otimes k_O .
+\]
+If $X$ has translation, the map intertwines $\partial$ and identifies
+the horizontal subspaces in every quantum degree.
+\end{theorem}
+
+Recall from Section~\ref{subsec:linkpasting} that $\mathcal D$ is
+the page category, $\mathcal L$ acts at the three joining annuli,
+and $i:\mathcal D\to P$, $j:\mathcal D\to Q$ place the page on
+the two sides. The coend description \eqref{eq:linkcapcoend}
+applies also on the lattice and commutes with scalar extension.
+For the comparison involving $j^R$, test the defining Hom
+adjunction on extensions of compact objects. These generate the
+extended Ind-categories, and both right adjoints preserve colimits.
+
+Fix $X$ as in Theorem~\ref{sew:page}. We will resolve the identity
+of $\mathcal D$ inside \eqref{eq:linkcapcoend}. For any continuous
+$\mathcal L$-linear endofunctor $T$ of $\mathcal D$, set
+\[
+ \operatorname{Ev}(T)
+ =X\otimes_{R'_\ell}\operatorname{hom}_{P}(e_P,iTj^R e_Q)_\ell .
+\]
+Here the Hom is evaluated at the vacuum pair $(e_Q,e_P)$, and
+the fractions act at that pair by precomposition. This evaluation
+preserves colimits in $T$ by compactness of $e_P$ and continuity of
+localization and tensor product. In particular
+$\operatorname{Ev}(1_{\mathcal D})=X\otimes_{R'_\ell}K_\ell$.
+To bound the terms of the resolution we extend the link estimate
+\eqref{eq:linktest} to our coefficient rings and localizations.
+
+\begin{lemma}\label{sew:tests}
+Let $g_B,g_C$ be checkerboard planar page generators, or their
+bidegree-$(0,0)$ summands. For several colors take an ordered stack
+of such generators, separately liftable in each color, on either side.
+Then
+\[
+ V_\ell(g_B,g_C)=
+    \operatorname{hom}_{\mathcal C(-Y')}(e,g_B\cup g_C)_\ell
+\]
+has relative bound zero over $R'_\ell$. Fractions act by precomposition
+at $e$.
+\end{lemma}
+
+\begin{proof}
+At ordinary localization the one-color assertion is the estimate
+for \eqref{eq:linktest} proved in Section~\ref{sec:link}.
+
+On the ray we verify the three hypotheses of
+Lemma~\ref{lem:positive-ray} over $k[r]$. First, the seam and cable
+calculation on the ray gives $H(R'_{\mathrm o})$ in $h\leq0$.
+Second, after derived reduction at $r=0$, excision and ordinary
+localization identify the algebra and the vacuum Hom with tensor
+products of their one-color versions. For an arbitrary nonnegative
+module over the product algebra, tensor successively in the different
+colors. The one-color relative bound preserves nonnegativity at each
+step, and the unused actions remain available for the next step.
+
+Third, we need an upper bound on $h$ for $V_{\mathrm o}(g_B,g_C)$.
+Fix the placed link and induct on its total width.
+At width zero the unrooted sewing calculation
+expresses its vacuum Hom by a finite construction from
+$R'_{\mathrm o}$. If one color has width $m>0$ at a junction, the two
+oppositely oriented leading sweeps have product of bidegree
+$(2m,-2m)$ with zero lift displacement. Its cone is a finite
+construction from smaller total widths. On the Hom from $e$ the product
+acts locally nilpotently. Indeed, the corresponding coefficient at
+the vacuum end of the collar is zero. Comparing the actions at the
+two ends thus shows that the product lowers the skeletal filtration.
+Fractions at the source preserve this assertion.
+Above the bound for the cone the same product acts injectively.
+A nonzero class in this range would have nonzero iterates in strictly
+increasing $h$, contradicting local nilpotence. This proves the upper bound. The reduction
+criterion gives the ordinary estimate on the ray.
+
+In both settings, tensoring a localized test module with
+$V_{\mathrm f}$ is equivalent to restricting the test to
+$R'_{\mathrm o}$ and tensoring with $V_{\mathrm o}$. This proves
+the estimate after first-jet inversion. Finite summands preserve
+relative bounds throughout.
+\end{proof}
+
+\subsection{A resolution by annular placements}
+
+The peripheral resolution of Section~\ref{sec:relative} separates the annuli at the
+three chosen cuffs of the four-holed page \(F\) from its remaining curves.
+We use the same resolution to compute the action of translation. Its
+essential feature here is that translating a nonempty family of fixed
+curves produces a morphism independent of those coming from the cuffs.
+
+A block label \(w\) records, in each color, the nonempty parallel families away from these cuffs,
+with the highest-weight projector on each family, and the parities at the
+cuffs which complete the mod-two class to zero. The families away from
+the three cuffs may include parallels of the fourth boundary component.
+If there are no fixed curves in any color, the three cuff classes are
+independent in \(H_1(F;\mathbb F_2)\), so all the recorded parities are even. Denote this block by \(0\).
+
+Let \(\mathcal U_w\) be the tensor of the three variable cuff categories.
+On a given cuff and in a given color we use balanced powers with their
+lifts in even parity, and powers of fixed signed class \(1\) or \(-1\)
+in odd parity, the sign being prescribed by the checkerboard orientation.
+Thus \(\mathcal U_0=\mathcal L\). Placement of the variable powers beside
+the fixed families gives an \(\mathcal L\)-linear functor
+\[
+ f:\mathcal U=\bigoplus_w\mathcal U_w\longrightarrow\mathcal D.
+\]
+Here the sum is in presentable categories. On compact generators,
+choose disjoint depths for the different colors and take the unique
+lift of the completed link, unique since \(H_2(F\times[0,1])=0\).
+Resolving crossings and decomposing each parallel core power by its
+Temperley--Lieb projectors gives generators of \(\mathcal D\) in the
+image of \(f\).
+
+On the separated lattice we must justify testing an annular
+category on tuples of one-color powers. The juxtaposition functor
+from the tensor product of the one-color categories becomes an
+equivalence modulo \(r\).
+Cutting along a disk bounds the Homs between these powers above
+in \(h\). On the cone of the Hom comparison, multiplication by
+\(r\) is invertible because the reduction is zero. Since
+\(|r|_h=-2\), repeated division would take any nonzero class past
+the upper bound. Hence the cone vanishes.
+
+We may also reorder the powers in a cuff tube and take their
+simple summands over the lattice. Indeed, between parallel powers
+in any two orders, the reduced Hom vanishes in $h>0$.
+Repeated division gives the same vanishing on the lattice, and
+the reduction sequence then gives an isomorphism in $(0,0)$.
+Thus the reorderings and projectors lift.
+
+Write \(g\) for the right adjoint of \(f\), denoted by \(r\) in
+Section~\ref{subsec:linkpasting}. Here \(r\) is the ray parameter.
+Since \(f\) preserves compact objects, \(g\) commutes with colimits.
+It detects equivalences by generation and is \(\mathcal L\)-linear
+by duality on the compact annular inputs.
+
+\paragraph{The Hom comparison}
+Put \(d=\operatorname{cofib}(1_{\mathcal U}\to gf)\), using the unit of
+the adjunction. Testing \(d\) between two cuff labels takes the
+cofiber of the map from their block Hom to the Hom of their
+placements. In particular \(d_{00}=0\). Indeed, arcs with ends on the
+fourth cuff split \(F\) into the three cuff annuli. In computing a Hom
+between peripheral placements the arcs meet neither of the two links.
+The band category on an empty disk cut is generated by its vacuum with
+endomorphism algebra the coefficient ring. Disk excision then gives
+exactly the tensor of the peripheral Homs and proves full faithfulness
+on the block \(0\).
+
+\paragraph{The first-order change of the placement}
+We will single out a degree-one class in each nonzero diagonal block
+of \(d\). Put \(\sigma=\eta[1]\), a shift decreasing \(\delta\) by one.
+Write \(B^+=\mathbb B\oplus\eta\mathbb B\) for the dual numbers.
+Intrinsic simultaneous translation
+acts on both \(\mathcal D\) and the variable cuff categories over \(B^+\).
+For the latter assertion one may test on the full subcategory generated
+by powers in the prescribed signed sector. A translated power belongs
+to it after reduction. In the perfect quotient by the powers it
+therefore vanishes over \(B^+\) as well because reduction commutes with this
+quotient, and derived reduction detects zero across a square-zero ideal.
+Conjugating \(f\) by translation (inverse on the source, forward on the
+target) gives a deformation \(\widetilde f\) compatible with the cuff
+action. After restricting scalars to \(\mathbb B\) and evaluating on constant
+inputs, its extension triangle is
+\[
+    \eta f\longrightarrow \operatorname{Res}\widetilde f\longrightarrow f
+        \xrightarrow{t_f} (\eta f)[1].
+\]
+Thus \(t_f\) measures the first-order change of the placement after the
+cuff inputs have been translated back. The target shift
+\(\sigma=\eta[1]\) has bidegree \((1,-2)\), so the unshifted extension
+class has \(\delta=1\) and \(q=2\). Take the adjoint of \(t_f\) and project away
+the contribution of the variable cuffs. This gives
+\[
+ t:1_{\mathcal U}\longrightarrow gf
+       \xrightarrow{\,g t_f\,}\sigma gf\longrightarrow\sigma d .
+\]
+In shift notation $\sigma^{-1}$ and $\eta^{-1}$ denote the
+opposite bidegree shifts. Define a diagonal functor \(b\) with entry \(\sigma^{-1}1_w\) on
+\(w\ne0\) and zero at \(0\). Since \(d_{00}=0\), the shifted components
+of \(t\) give a map \(b\to d\). Set \(\bar d=\operatorname{cofib}(b\to d)\).
+The key estimate is that removing this copy of the shifted identity
+leaves the lower bound on \(d\) intact.
+
+\begin{lemma}\label{sew:letters}
+For each word \(L_1\cdots L_n\) in \(b,d,\bar d\), the page evaluation
+\(\operatorname{Ev}(fL_1\cdots L_ng)\) has cohomology in \(\delta\ge n\).
+One may prescribe all intermediate block indices.
+\end{lemma}
+\begin{proof}
+\emph{One letter.} For simple cuff tuples $p,p'$ in prescribed
+blocks, test $L$ on $\operatorname{hom}_{\mathcal U}(p,Lp')$. For \(d\), in one color the map defining
+the cofiber is an isomorphism in degree zero and injective in degree
+one by Proposition~\ref{prop:odd-planar-hom}. Between different blocks its target has zero degree-zero
+Hom. For \(b\) the shift gives the lower bound one, and degree one is
+spanned by the scalar identity on each equal pair in a nonzero block.
+For \(\bar d\) it suffices to prove injectivity on these identities in degree one, so that
+the cofiber still vanishes in degree zero.
+Under \(t_f\) the varying cuff labels have been translated back to their
+original positions. The extension is the sum of the extension classes
+of the fixed parallel families, placed with identities on the other
+factors. Each nonempty fixed family carries a top simple of positive
+\(SL_2\)-highest weight, whose first-order wire class is nonzero by the wire calculation and its tensor consequence in
+Section~\ref{jet:wire}. For pairwise nonisotopic axes the map
+from the tensor of the annular Homs to the page Hom is injective
+in degree one by Proposition~\ref{prop:odd-planar-hom}.
+It remains injective after applying the projectors. The contributions from fixed axes are consequently
+independent of all degree-one classes at the variable cuffs. Their
+sum survives projection from \(gf\) to \(d\), as required.
+
+Modulo \(r\), the several-color tests are tensor products. The map to
+the placed Hom is still an isomorphism in degree zero and injective in
+degree one, and the summands of the simultaneous extension from distinct
+colors are independent by K\"unneth. Over the lattice the complexes on
+both sides have an upper \(h\)-bound. To see this, cut the page into disks along a
+spine. For fixed source and target there are finitely many endpoints on
+the cuts and hence finitely many planar matchings. Internal Hom entries in the disk bars are in
+\(h\le0\), the end entries have an upper bound on these finitely many
+choices, and bar suspensions lower \(h\). This applies also to the finite
+cofibers defining the tests. The relative bound criterion of Lemma~\ref{lem:positive-ray} for \(\mathbb B=k[r]\)
+therefore gives relative bound one on the three tests over \(\mathbb B\).
+
+\emph{Composition.} As in Lemma~\ref{lem:surface-cells} and
+Proposition~\ref{prop:relative-sewing}, insert at each intermediate
+block the peripheral retraction through the regular \(\mathcal L\)-module
+of Proposition~\ref{prop:odd-planar-heart}. At each odd leg, tensoring
+with an opposite strand and then its dual gives such a retraction because
+the cup followed by the cap is twice the identity. These functors and
+their adjoints take simple tuples to finite sums of simple tuples. A
+linear functor between regular modules is right tensoring by its value
+at the unit. Resolve each such value by its enriched Yoneda bar on
+simple tuples. The last Hom, by the single-entry calculation, has
+relative bound one. Every internal Hom reduced by the scalar identities
+also has relative bound one, from the cuff calculation. In bar length $s$ the lower bound is therefore $s+1$
+before shifting and $1$ after the shift by $[s]$.
+
+Absorb the pure labels from right tensoring into the end placements.
+By co-Yoneda the remaining functor on boundary pairs is represented
+by the two placed labels. Indeed, its Hom is the balanced coend
+\eqref{eq:linksewnhom}. Evaluation at the vacuum
+and tensoring with the given test module is precisely the relative
+link test of Lemma~\ref{sew:tests}. Its lower bound is zero. The \(n\)
+coefficient bounds add, and the estimate passes to the sums, filtered
+extensions and retracts used in these resolutions.
+\end{proof}
+
+\paragraph{The skeletal filtration}
+The augmented counit bar for \(f\dashv g\) has \(n\)-simplices
+\((fg)^{n+1}\). Its augmentation realizes to \(1_{\mathcal D}\), since
+after \(g\) the unit supplies an extra degeneracy and \(g\) is continuous
+and conservative. Denote the skeleta after application of
+\(\operatorname{Ev}\) by \(\mathsf P_n\), with \(\mathsf P_{-1}=0\), and their colimit
+by \(\mathsf P=X\otimes_{R'_\ell}K_\ell\). A degeneracy inserts \(1_{\mathcal U}\to gf\) in one internal
+slot. Taking the iterated cofiber of these \(n\) insertions and then the
+simplicial suspension gives
+\begin{equation}\label{sew:layers}
+ \mathsf P_n/\mathsf P_{n-1}\simeq\operatorname{Ev}(fD^ng),
+ \qquad D=d[1].
+\end{equation}
+All these layers have lower bound zero by Lemma~\ref{sew:letters}.
+The summand of \(\mathsf P_0\) from block \(0\) is \(X\), since the two ends of the
+regular cuff placement give the representable of the vacuum pair,
+whose value at this pair is the regular module. Its counit map is the
+empty filling. The remaining summands of \(\mathsf P_0\) and all positive
+layers still have lower bound zero. This proves the bound on the unit
+cofiber and injectivity of \(H^0_\delta X\to H^0_\delta \mathsf P\).
+
+\subsection{Translation on the counit resolution}
+
+Now suppose $X$ has translation. To detect horizontal classes we need the action of the derivative on the
+filtration of \(\mathsf P\). Translation deforms the placement \(f\), so the
+derivative can increase the skeletal degree. We compare the deformed bar with the original bar by a simplicial
+homotopy. The prism on an $n$-simplex has dimension $n+1$.
+Its top simplices give one insertion of $t$ at each possible
+position, all with the same sign.
+
+\begin{lemma}\label{sew:prism}
+The derivative on \(\mathsf P\) is induced by a compatible family
+\(\mathsf P_n\to\eta \mathsf P_{n+1}\). With the order of the factors in
+\eqref{sew:layers}, its map from layer \(n\) to \(\eta\) times layer
+\(n+1\) is, up to a common sign depending on \(n\),
+\begin{equation}\label{sew:insertion}
+ \sum_{j=0}^{n}\operatorname{Ev}\bigl(fD^j\,t\,D^{n-j}g\bigr),
+ \qquad t:1_{\mathcal U}\longrightarrow\eta D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Extend the entire evaluated bar to \(B^+\). Translation identifies it
+with the bar of the conjugate adjunction \(\widetilde f\dashv\widetilde g\)
+evaluated by $\operatorname{Ev}$ extended to $B^+$. Indeed translation intertwines the
+two page placements, the vacuum, and annular balancing. It identifies
+their right adjoints by taking mates. It also carries each localization
+to itself, as can be tested after reduction. The semilinear comparison
+on \(X\) identifies the last relative tensor products. At the augmentation
+this comparison is the specified translation of \(\mathsf P\). Modulo \(\eta\)
+it is the identity.
+
+\emph{Describing the deformation by a gluing map.}
+We need a map back to the constant bar that induces the identity
+on the augmentation and raises the filtration by at most one.
+To construct it, express the deformation by an automorphism over
+the shifted dual numbers. Consider the
+homotopy pullback of square-zero algebras
+\[
+ B^+=\mathbb B\times_{B^\sigma}\mathbb B,\qquad B^\sigma=\mathbb B\oplus\sigma\mathbb B ,
+\]
+where both maps are the inclusions. The formula follows on underlying
+modules from \((\sigma\mathbb B)[-1]=\eta\mathbb B\) because the split square-zero construction
+on ideals preserves this limit. Given a deformation over \(B^+\),
+its two base changes to \(\mathbb B\) are identified with its
+reduction. The specified homotopy in the square compares their further
+scalar extensions to \(B^\sigma\), giving an automorphism of the
+extended reduction which is the identity modulo \(\sigma\).
+For a deformed complex with reduction \(Y\), its underlying
+\(\mathbb B\)-complex is the pullback of
+\[
+ Y\longrightarrow Y\otimes_{\mathbb B} B^\sigma\longleftarrow Y,
+\]
+where the first inclusion is followed by this automorphism. Indeed,
+tensor the algebra square over $B^+$ with the deformed complex. Tensoring in a stable
+category preserves finite limits. Writing the first arrow
+as the inclusion plus \(\theta:Y\to\sigma Y\) identifies the underlying
+extension triangle \(\eta Y\to\widetilde Y\to Y\to\sigma Y\), with
+connecting arrow \(\theta\) up to the convention for fibers.
+
+Apply this description pointwise to \(\widetilde f\) on constant inputs.
+The component \(\theta\) is \(t_f\) as a linear transformation since reduction,
+inclusion and the extension triangle are natural under the cuff action.
+Write \(\phi\) for the resulting gluing automorphism of \(f\).
+The automorphism on the right adjoint \(g\) is the mate of
+\(\phi^{-1}\). These two automorphisms induce a comonad automorphism
+\(\alpha\) of \(a=fg\) over \(B^\sigma\). On the whole augmented bar,
+the gluing is \(\alpha\) on every occurrence of \(a\) and the identity
+on the augmentation.
+
+\emph{The homotopy back to the constant bar.}
+The resulting bar automorphism is simplicially homotopic to the identity
+over the augmentation. For a weakly increasing list of $n+1$ tags in $\{0,1\}$,
+that is, an $n$-simplex of $\Delta^1$, apply \(\alpha\) exactly in the tagged-\(1\) positions
+of \(a^{n+1}\). A face applies a counit and deletes that tag. A
+degeneracy applies a comultiplication and repeats the tag. The two
+identities for a comonad map give the compatibilities with these
+operations. In the coherent bar, a composite of splittings and deletions
+replaces each input by an ordered list of copies of its tag, including
+the empty list. The coherent coalgebra maps \(1_a,\alpha\) act
+independently on these lists, which gives the same homotopy on the
+coherent simplicial diagram. The prism on an \(n\)-simplex uses
+simplices through degree \(n+1\). Its realizations therefore give
+compatible homotopies from each \(n\)-skeleton into the next one.
+
+To make the map back explicit, write $\iota$ for extension into
+the constant summand and $\alpha_n$ for the bar automorphism on
+the $n$-skeleton over $B^\sigma$. The deformed skeleton is the
+pullback of
+\[
+ \mathsf P_n \xrightarrow{\alpha_n\iota} \mathsf P_n\otimes_{\mathbb B}B^\sigma
+       \xleftarrow{\iota} \mathsf P_n .
+\]
+For the constant skeleton over $B^+$ both arrows are $\iota$.
+Map the three objects of the displayed span to the corresponding
+objects for the constant $(n+1)$-skeleton by the skeletal
+inclusions. The right square commutes, and the prism gives the
+homotopy filling the left square. Passing to pullbacks gives
+the desired map, which is the identity over the augmentation.
+Starting with $\mathsf P_n$ in the constant summand, apply translation
+into the deformed skeleton, then this map back, and project to
+$\eta \mathsf P_{n+1}$. On realization this is the derivative with its
+factor $\eta$.
+
+\emph{The map on successive layers.}
+On passing from layer \(n\) to layer \(n+1\) the three transition maps
+are canonically zero, since each factors through skeleton $n$
+of the target. The induced map of pullbacks consequently comes
+from the loop of the first-leg homotopy. Explicitly, project to the first reduction,
+apply the loop into the middle term, and project to the looped ideal
+\(\eta\mathbb B\). The original translation comparison acts as the identity
+on this first reduction. It thus remains to compute the \(\sigma\)-term
+of the prism from the suspended \(n\)-th layer to the next layer.
+Relative to its boundary, \(\Delta^n\times\Delta^1\) contributes the
+alternating sum of its \(n+1\) top simplices. The \(j\)-th one duplicates
+the \(j\)-th vertex with tags \(0,1\) on the two copies. The remaining
+proper faces land in the preceding skeleton. This calculation may be
+made on the full simplicial term and projected to the normalized term, since the projection is split by the normalized decomposition of a simplicial
+complex.
+
+The duplication $fg\to f(gf)g$ inserts the unit in the middle.
+A first-order variation elsewhere leaves this unit in place and
+vanishes on projection to the normalized term. Of the two copies
+of $fg$, only the right one has tag $1$. Of its two factors only
+$f$ belongs to the new middle slot. Its contribution
+is the unit followed by \(g t_f\) and then the projection to \(\sigma d\),
+which is \(t\). To distribute the suspension symbols in the output,
+move the suspension arriving with this \(t\) past \(n-j\) existing
+suspensions. This contributes \((-1)^{n-j}\), since the coefficient \(\eta\)
+is even. Combined with the simplex sign \((-1)^j\) the result is
+independent of \(j\). This proves \eqref{sew:insertion}.
+\end{proof}
+
+\subsection{Elimination of nonvacuum horizontal classes}
+
+\begin{lemma}\label{sew:elimination}
+On $H^0_\delta$ the map \eqref{sew:insertion} is injective
+on the complement of the summand \(X\) in length zero, and on every
+positive length. The map vanishes on that copy
+of \(X\), on which the derivative itself is the given derivative of the test
+module.
+\end{lemma}
+\begin{proof}
+Within a fixed skeletal layer, filter $D^n$ by the tensor
+filtration of $b[1]\to D$. Stage $s$ allows at most $s$ slots to
+use $D$ and uses $b[1]$ in all others. Its layers are words in
+\(b[1]\) and \(\bar d[1]\), and have lower bound zero after evaluation
+by Lemma~\ref{sew:letters}. The insertion respects this filtration because its new slot factors through \(b[1]\). On the layers it inserts the
+canonical \(1_w\to\eta b_{ww}[1]\) at \(w\ne0\) and is zero at \(w=0\).
+An element of lowest cohomology has a leading term in the cohomology
+of one of these layers, by the cohomology sequence of the filtration.
+It thus suffices to prove injectivity on the indicated layers.
+
+Delete all \(b[1]\)-slots from such a word, retaining the ordered
+\(\bar d[1]\)-slots and their incident block labels. Regard the remaining word as a path of block labels, including
+both ends (a single vertex if the word is empty). Index by $j$ the
+positions with nonzero label, counting repeated visits separately.
+Let $c_j$ count the slots deleted at position $j$. Each such slot was the shifted identity
+\(b_{ww}[1]=\eta^{-1}1_w\). Thus for fixed remaining word the terms
+are copies of one coefficient complex up to the indicated even shifts.
+Write $e_c$ for the copy indexed by $c=(c_j)_j$.
+Up to the common sign, insertion acts on the indices by
+\[
+ e_c\longmapsto\sum_j(c_j+1)e_{c+\mathbf e_j}.
+\]
+There are \(c_j+1\) places to insert at vertex \(j\), all with the
+same sign by Lemma~\ref{sew:prism}. Identifying shifted identities adds
+no Koszul sign. Choose one such vertex. Among the finitely many
+nonzero components of a vector choose one maximal in its count at
+this vertex. The output obtained by increasing this count receives
+only the corresponding nonzero coefficient multiplied by \(c_j+1\).
+Indeed a contribution from a different position would require a
+larger initial count at $j$. The coefficient survives in
+characteristic zero. If every vertex is zero, a
+positive-length remaining word vanishes because \(\bar d_{00}=0\), and no \(b[1]\) can occur there either. The only remaining term is the
+length-zero vacuum, on which the insertion is zero. Its map to
+$\mathsf P$ is given by the empty filling, which is preserved by translation.
+The derivative there is therefore the derivative on $X$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{sew:page}]
+The map \(H^0_\delta \mathsf P_n\to H^0_\delta \mathsf P\) is injective for every \(n\),
+since the subsequent layers have no negative combined cohomology, and
+the union of these subspaces is \(H^0_\delta \mathsf P\). For a nonzero
+horizontal vector choose its least skeletal degree \(n\). Its image in
+the \(n\)-th layer is nonzero. Its derivative vanishes already in the
+next skeleton by that injection, so the layer class belongs to the
+kernel in Lemma~\ref{sew:elimination}. It follows that \(n=0\) and the
+vector comes from \(X\) by empty filling. This inclusion intertwines
+translation and is injective on lowest cohomology, hence the preimage
+is horizontal as well.
+\end{proof}

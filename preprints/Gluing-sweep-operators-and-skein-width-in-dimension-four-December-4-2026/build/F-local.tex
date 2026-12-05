@@ -1,0 +1,895 @@
+\section{Support, localization and eigenvalue ratios}
+
+The two actions of a sweep coefficient on a Hom space need
+not agree. Their locally nilpotent difference nevertheless
+forces them to have the same value at every prime in the
+support. Indeed, localizing where the difference is invertible
+kills every class. A second consequence is that inverting
+the coefficient at one end inverts it at the other.
+
+We first ask how to use such support constraints in a derived
+pairing. The answer assigns compatible values to the symbols
+at every vertex of a contributing bar string. For the sweep
+symbols these values come from projective representations.
+We then localize the pairing at prescribed trace values.
+Finally, at a torus, we adjoin a square root that distinguishes
+an eigenvalue ratio from its inverse. To use the choice on both
+sides of a cut we must extend the monoidal structure of the band
+category. These extensions and their behavior under collisions
+enter \cite{paperX,paperM}.
+
+\subsection{Support under composition}
+
+Take a two-sided derived tensor product over a dg category with
+specified split-generators. For each such object $a$ choose a
+commutative ring of symbols $S_a$, in even homological degrees,
+and a map $S_a\to H^*\operatorname{End}(a)$. Each arrow factor
+in a bar string then has commuting actions in cohomology from
+its two ends. An end module can itself be a bimodule, in which
+case its exterior index and symbol action remain after the
+pairing. Take support on the direct sum of all cohomological
+degrees. Thus a prime belongs to the support if localization
+there gives a nonzero module.
+
+\begin{lemma}[Compatible primes along a bar]\label{F:support}
+Work over a field $k$. Let $S$ be the tensor product over $k$
+of the symbol rings at the retained exterior indices. If
+$\mathfrak p\in\operatorname{Spec}S$ belongs to the support
+of the cohomology of the pairing, then for some bar string
+$a_0,\ldots,a_n$ there is a prime $\mathfrak q$ of
+\[
+ S\otimes_k S_{a_0}\otimes_k\cdots\otimes_k S_{a_n}
+\]
+with $\mathfrak q\cap S\subseteq\mathfrak p$. Its restriction to
+the symbols acting on each module or arrow factor belongs to
+the support of that factor's cohomology. The same holds for
+a finite path of derived tensor products. In the case of
+categories linear over a graded coefficient ring over $k$,
+include the scalars among the symbols. Their values agree
+along the string.
+\end{lemma}
+
+\begin{proof}
+The symbols act only on cohomology. We use two bar constructions.
+The length spectral sequence of the first gives us ordinary
+graded categories on which the symbols act. To compute its
+second page, we use a relative bar that identifies the two
+occurrences of each interior symbol ring.
+
+Take the first bar over $k$, even when the categories are linear
+over a larger ring. The comparison with the bar over that ring
+is an equivalence on representable modules by the extra degeneracy,
+hence on all modules since both pairings preserve colimits and
+shifts. Filter by total length. By K\"unneth over $k$, the first
+page consists of strings in the cohomology categories, with
+end factors the cohomologies of the modules. Its differential
+is the ordinary bar differential. Thus the second page computes
+the derived pairing for these graded categories and modules.
+Higher components of the exterior actions lower length, so
+the action here is the ordinary module action.
+
+In each cohomology category use the functor from the disjoint
+union of the one-object categories $S_a$. The relative bar
+along this functor computes the same derived pairing. Indeed
+the resolution of a module by iterated restriction and extension
+of scalars has an extra degeneracy after restriction, and
+restriction detects equivalences because every index occurs.
+
+For a fixed string, start with the exterior tensor product over
+$k$ of its factors. At each interior vertex $a$ tensor over
+$S_a\otimes_k S_a$ with the diagonal bimodule $S_a$, using
+derived tensor products throughout. The resulting term carries
+one copy of each vertex ring. Invert $S\setminus\mathfrak p$.
+If the term has nonzero cohomology there, choose any prime in
+its support over the localized vertex ring. Its contraction
+$\mathfrak q$ satisfies $\mathfrak q\cap S\subseteq\mathfrak p$.
+Each factor must survive localization at the restriction of
+$\mathfrak q$, since localization is exact and commutes with
+the derived tensors. For nonhomogeneous primes we may retain
+only the parity grading. In the linear case the two scalar
+actions agree on each arrow, so their values in the residue
+field agree all along the string.
+
+If no such prime exists for any string, every relative bar term
+vanishes on localization. So does the realization, by its
+filtration by finite skeleta. Thus the second page of the original
+bar vanishes at $\mathfrak p$.
+
+Finally this vanishing transfers to cohomology without a boundedness
+assumption. Let $n$ be the highest length of a given cycle.
+Its length-$n$ component is an internal cycle and defines a
+second-page class. Some $s\in S\setminus\mathfrak p$ kills
+that class. After multiplying by $s$, the leading component
+is therefore a bar boundary on the first page. Represent its
+source by an internal cycle of length $n+1$ and subtract the
+total boundary of that cycle. What remains at length $n$ is
+an internal boundary, which we can cancel in the same way.
+Iterating at the shorter lengths produces a product of elements
+outside $\mathfrak p$ that kills the original class.
+\end{proof}
+
+The exterior point $\mathfrak p$ is a specialization of
+$\mathfrak q\cap S$. Any polynomial relation in the exterior
+symbols that holds at $\mathfrak q$ still holds at $\mathfrak p$.
+One source of such relations is the geometry of the caps. We
+will use two ways of transporting a sweep through a cap.
+
+\begin{lemma}[Transport and compression of sweeps]\label{F:path}
+At a geometric boundary argument of a cap, the following
+differences of centered paired sweep coefficients act locally
+nilpotently on the cohomology of the cap.
+\begin{enumerate}
+\item Two disjoint tori in the boundary are joined in the cap
+by a properly embedded $T^2\times I$. Compare corresponding
+coefficients at the two ends of this product.
+\item A boundary page $S^1\times Q$ extends into the cap as
+the product of $S^1$ with a thickening of $Q$ compressed
+along a belt. Compare coefficients for two words represented
+away from the belt that become freely homotopic on the
+compressed surface.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first comparison, take a regular neighborhood of
+$T^2\times I$. It is a torus times a rectangle. Two opposite
+edges carry the fixed arguments at the boundary tori. Cut along
+both remaining edges to separate the neighborhood from the
+rest of the cap. In each term of the sewing bar the rectangle
+sees exactly one band index on each of these edges, regardless
+of the lengths of the two strings.
+
+Read the rectangle as a product cap in the transverse direction.
+Bend the two fixed arguments onto the same side of its Hom,
+with one of the band indices between them. Theorem~\ref{eval:sweeps}
+moves the insertion along each fixed argument and across the
+intervening band. Thus the two insertions give the same arrow
+in cohomology on this side of the Hom. Up to terms of lower
+bar length, both exterior actions act on the rectangle factor
+in precisely this way. Their difference therefore lowers the
+length filtration on cohomology and is locally nilpotent.
+
+For the second comparison, start with the compressed page
+times an interval and attach a round one-handle at one end.
+The part of the uncompressed page outside the belt collar
+lies on the product face. The two feet of the handle complete
+this face to the compressed page. Cut off the handle and
+the rest of the cap simultaneously. In a bar term the
+indices at the feet are appended to the tangle on the
+product face. Both sweep insertions extend across these
+appendings, and on the resulting tangle they agree by free
+homotopy invariance. Again the difference lowers length.
+Equivalently, one can excise the product slab alone, leaving
+the handle attached to the rest of the cap.
+\end{proof}
+
+For the unlifted one-color calculation with single sweeps
+at the end of Section~\ref{eval:sweep-section}, the compression
+argument uses both insertions directly on the same product
+face. It requires no reflection of the tangle with the
+indices at the feet appended. The loop representatives miss
+the feet, so a pole bound for each on the original tangle
+still suffices after appending the indices.
+
+\subsection{From sweep coefficients to projective characters}
+
+Fix a geometric index on a page $S^1\times Q$ with
+$\partial Q\ne\varnothing$ and write $\Gamma=\pi_1(Q)$.
+Let a support prime as in Lemma~\ref{F:support} assign values
+in its residue field $\kappa$ to the centered paired
+coefficients of all $g\in\Gamma$. At any one center these
+values form Laurent series $P_g(v)\in\kappa((v))$, since
+each word has finite pole order there. We claim that over
+an algebraic closure of $\kappa((v))$ they are the values
+of $\operatorname{tr}^2/\det$ for a single projective
+representation of $\Gamma$. We refer to this function
+on projective matrices as the \emph{squared trace}.
+
+For any group the universal determinant-one trace algebra
+over $\mathbb Z[1/2]$ has a symbol $t_g$ for each group
+element, subject to cyclic invariance, the polarized
+identity of Theorem~\ref{eval:sweeps}, $t_1=2$ and
+$(t_g^2-t_{g^2})/2=1$. Let $B$ be this algebra for
+$\Gamma$ and $B'$ its subalgebra generated by the $t_g^2$.
+The point is to show that $t_g^2\mapsto P_g(v)$ respects
+all relations in $B'$.
+
+First work with the unlifted sweeps before taking values
+at a prime. In their commutative series algebra the
+determinants $d_g$ are multiplicative units. Adjoin a
+square root of $d_g$ for each free generator of $\Gamma$.
+This extension is faithfully flat. Since $\Gamma$ is free,
+the roots extend multiplicatively to elements $s_g$ with
+$s_g^2=d_g$ for every word. The normalized traces $T_g/s_g$
+satisfy the relations of $B$, and their squares are the
+paired sweeps. Thus every relation in $B'$ already holds
+for the paired sweeps before adjoining roots.
+
+Taking coefficients gives relations in unlifted cohomology.
+For a liftable tangle on the punctured page all paired expressions
+lie in the summand of deck displacement zero
+(Section~\ref{F:lifts}). Thus the
+relations hold also on prescribed lifts and after filling
+omitted disks disjoint from the pictures. They therefore
+hold at the support prime.
+Finally $B$ is integral over $B'$ because each $t_g$ satisfies
+a monic quadratic over $B'$. By lying over, the resulting
+map $B'\to\kappa((v))$ extends to a map from $B$ to the
+algebraic closure. The pseudocharacter theorem
+\cite{Rouquier,Chenevier} realizes this determinant-one
+trace by a representation. Its projectivization gives the
+claim.
+
+\subsection{Localization at a prescribed character}
+\label{eval:eye}
+
+A page cut carries residue operators for words in its surface group.
+We shall retain the part of the evaluation visible at prescribed values
+of their squared traces. The choice must work both when colors separate
+and when they coincide. We use the sums of residues, which are defined
+before separating the colors, to specify the localization.
+
+Fix one page or a tuple of pages and the words to be tested on each
+page. Write \(p_g\) for the prescribed value of the squared trace of a
+word \(g\), in a field extending the coefficients. We call the collection
+of prescribed values a \emph{pin}. For colors $I$ of weights
+$z_i$ and $j\in\mathbb Z^I$, let $R_{g,j}$ be the total
+residue of $\prod_{i\in I}(u-z_i)^{j_i}P_g(u)\,du$
+as in Theorem~\ref{eval:sweeps}. Tensor the page categories
+over their common weight base. As denominators take all
+bidegree-zero polynomials in the
+$R_{g,j}$ and the differences $z_i-z_{i'}$, over the chosen ground
+coefficients, whose value under the substitution
+\[
+ z_i-z_{i'}\longmapsto 0,\qquad
+ R_{g,j}\longmapsto
+ \begin{cases}
+ p_g,&\sum_i j_i=-1,\\
+ 0,&\sum_i j_i\ne-1
+ \end{cases}
+\]
+is nonzero. This substitution evaluates the polynomial expression
+even if some weight differences are units on the chart in use.
+Indeed, for the constant series $p_g$ at a common center the residue
+of $v^{\sum j_i}p_g\,dv$ is exactly the displayed value.
+We call the resulting construction \emph{total-residue localization}.
+For example, in one color the residue with exponent \(-1\) reads the
+constant coefficient of the paired sweep at the center. If its
+prescribed value is \(p_g\), the difference between this operator and
+a ground scalar \(c\) is inverted whenever \(c\ne p_g\).
+To impose a finite set of possible pins one requires a denominator to
+pass every test in the set. In the separated lattice there is also an
+individual test, using the bidegree-zero polynomials in the Laurent
+coefficients at each center and substituting the corresponding constant
+squared trace there. In the common chart of the lattice and the affine system
+we may impose both collections. Extensions of ground coefficients keep
+the previously specified denominators.
+
+For each geometric generating tuple $a$, a denominator $f$ gives
+a degree-zero endomorphism $f_a$. The localized category is the
+idempotent completion of the Verdier quotient by the thick subcategory
+generated by the cones of all \(f_a\). We recall how its morphisms and
+modules are computed.
+
+\begin{lemma}[Fractions on page morphisms and cap modules]\label{eval:fractions}
+On geometric generating tuples, the cohomology of the localized
+morphism complex is obtained by taking ordinary fractions with the
+target actions, or equivalently with the source actions. Kan extension
+of a cap module to the localized category takes the corresponding
+fractions of its values.
+\end{lemma}
+
+\begin{proof}
+For a single expression \(f\), form the telescope of
+\(b\xrightarrow{f_b}b\xrightarrow{f_b}\cdots\) in the Ind-category.
+Mapping a compact generator \(a\) into it computes the target fractions
+of \(H^*\operatorname{Hom}(a,b)\). On this module the target action
+\(L\) of \(f_b\) is invertible. The difference \(L-R\) from the source
+action \(R\) of \(f_a\) is locally nilpotent, by the end comparison for
+residues. For a tuple of pages, use the end comparison on each factor.
+Indeed a self-map locally nilpotent on cohomology has zero telescope,
+and derived tensoring with the other factors preserves this telescope.
+A sum of commuting locally nilpotent differences still acts locally
+nilpotently. The same holds for a polynomial difference by writing it
+as a sum of multiples of the individual differences.
+
+Consequently \(L^{-1}(L-R)\) is locally nilpotent on the localized
+module. Its geometric series inverts \(1-L^{-1}(L-R)\) element by
+element. It follows that the telescope is right orthogonal to every
+cone of the \(f\)-action on a generator. The natural map from \(b\) to the
+telescope becomes an equivalence on inverting these actions, so the
+telescope represents the localized target. The opposite construction
+computes the source fractions. For finitely many denominators use
+their product, since the actions at a given end commute on cohomology.
+The filtered colimit over finite collections imposes all the
+denominators. Mapping from a compact generator commutes with this
+colimit. Applying the colimit extension of a cap module to the same
+telescope, in the variance of the module, gives the assertion about
+its Kan extension.
+\end{proof}
+
+Let $E_L,E_R$ be complementary cap modules along a seam
+category $C$. Write $\Delta_{\rm loc}(a,b)$ for
+$\operatorname{Hom}_{C_{\rm loc}}(a,b)$ on the original indices.
+The map of diagonals induces a map of sewings
+\[
+ E_L\otimes_C E_R\longrightarrow
+ E_L\otimes_C\Delta_{\rm loc}\otimes_C E_R .
+\]
+All tensor products over categories here are derived. The target can also be
+computed by extending both modules and contracting them over
+\(C_{\rm loc}\), by the co-Yoneda formula. This description commutes
+with the actions of boundary bands. In fact appending a band carries
+\(f_a\) to the same denominator on the appended geometric generator
+by sweep placement. Hence the band action takes every inverted cone
+to zero after localization. Its balances and associativities descend
+by the universal property of the Verdier quotient in each variable.
+In particular a change of data in a cut presentation gives a forward
+map of these sewings whenever it takes denominators to invertible
+arrows in the target.
+
+\paragraph{Compatibility with changes of weights.}
+Inclusion of colors extends \(j\) by zero at each new color. The
+omission rule for residues identifies its action on the old indices
+and preserves the test. Summing lifts preserves all paired sweeps.
+When colors are identified at equal weights, one adds their exponents.
+The denominators thereby specialize onto the collection for
+the shorter list. Indeed, each tuple of exponents for that list
+lifts to the original one, as does each generating tangle, even
+with the requirement that it miss a prescribed cut. By
+Proposition~\ref{eval:pointed-sewing} and
+Lemma~\ref{eval:fractions}, the comparison at equal weights
+remains an equivalence after localization for the closed cuts
+and trivial ends used here. On the full subcategory of width
+zero the Hom comparison is unchanged.
+
+Next suppose the weights differ by nilpotent increments.
+Include the two lists of shades in their union, as in
+Section~\ref{eval:collisions}. Derived reduction modulo all
+increments detects the vanishing of a complex. Indeed the
+finite filtration of the coefficient ring by increment degree
+has graded pieces free over the reduced base. Tensor this
+filtration with the complex. Applied to the values of a right
+orthogonal module, the same argument detects generation.
+Thus both inclusions into the union are equivalences at each
+finite order wherever they are so at coincidence.
+
+For the individual test on the separated lattice, use the
+denominators that reduce to the prescribed ones at the primary
+center. Under the comparison with fixed primaries, the same
+filtration detects vanishing of their localized cones.
+All these comparisons commute with Kan extension and hence
+give the finite-order maps for collision and Taylor expansion.
+For successive expansions, truncate each set of increments
+independently. Both composites use the same functorial comparison
+in the union of the lists at these orders. They therefore agree
+after passing to ordered series and inverting the requisite
+differences. Uniform translation preserves the denominators,
+which use only differences of weights and centered residues.
+
+One direction of comparison will matter when we later restrict a
+sewing to width zero. Inclusion maps the restricted sewing to the
+full one, while a change of cap or band can map the restricted sewing
+forward to a new one. Wherever the inclusion is an equivalence, its
+inverse followed by the change of data maps the full sewing to the
+new one. To compare this composite under a change of weights, we
+need the inclusion to be an equivalence at both endpoints. Inverting
+the inclusions in the commutative comparison square then gives the
+required naturality.
+
+\subsection{Choosing eigenvalue ratios at torus bands}
+\label{eval:rootbands}
+
+The squared trace \(p\) at a torus band determines the eigenvalue
+ratio of its projective holonomy up to inversion. Indeed, if the ratio
+is \(a\), then \(a+a^{-1}=p-2\). We invert the discriminant
+\(D=p(p-4)\), so choosing a root \(d\) of \(D\) distinguishes
+\(a=(p-2+d)/2\) from its inverse. At a seam the two adjoining pieces
+must use the same choice. Even before sewing, an endomorphism
+of the monoidal unit acts on each band object
+both from the left and from the right. The next lemma constructs
+the extension in which the two actions choose the same sign modulo
+a nilpotent difference.
+
+\begin{lemma}[Adjoining roots to the band category]\label{eval:root}
+Let \(G\) be an idempotent-complete stable linear monoidal category
+of compact objects, with exact tensor product in each variable and
+the graded differential enhancement used here. Assume \(2\) is
+invertible in the base. Let \(D_1,\ldots,D_n\) be units of
+bidegree zero in \(H^*\operatorname{End}_G(\mathbf1)\). For every
+object \(x\) suppose the difference
+\(D_j\otimes 1_x-1_x\otimes D_j\) is nilpotent in
+\(H^*\operatorname{End}_G(x)\) for every \(j\).
+
+There is an exact strong monoidal functor \(i:G\to G^\circ\)
+and a choice of roots \(d_j^2=i(D_j)\) in the bidegree-zero
+endomorphism cohomology of the new unit. The images of \(i\)
+thickly generate \(G^\circ\), and
+\[
+ H^*\operatorname{Hom}_{G^\circ}(i(x),i(y))
+ \simeq\bigoplus_{J\subseteq\{1,\ldots,n\}}
+       d_J\, H^*\operatorname{Hom}_G(x,y),
+ \qquad d_J=\prod_{j\in J}d_j .
+\]
+One may use either left or right multiplication by the roots
+to give this decomposition. On every object the left and
+right actions of each root have nilpotent difference.
+
+
+For an idempotent-complete stable linear monoidal target \(H\) of the same
+kind, restriction along \(i\) identifies the space of exact strong monoidal
+functors \(G^\circ\to H\) with the space of such functors
+\(g:G\to H\) equipped with bidegree-zero square roots of \(g(D_j)\)
+in unit cohomology whose two actions differ nilpotently on \(g(G)\).
+The choices over a fixed functor are discrete.
+The construction respects derived base change and the specified
+rigid and pivotal structures whenever present.
+\end{lemma}
+
+\begin{proof}
+We first realize the quadratic extensions together as a separable
+algebra object on a sum of units. Its bimodules allow independent root
+actions on the two sides. We will select the summand where their signs
+agree, then use its free modules to identify the morphisms and prove
+the universal property.
+
+Write \(R=H^*\operatorname{End}_G(\mathbf1)\), with the graded sign
+rule for the homological degree. The graded-commutative \(R\)-algebra
+\[
+ A_0=R[t_1,\ldots,t_n]/(t_1^2-D_1,\ldots,t_n^2-D_n)
+\]
+is finite free and separable. A bimodule section of multiplication
+sends the unit to
+\(\prod_j \tfrac12(1\otimes1+D_j^{-1}t_j\otimes t_j)\).
+We realize it as an associative algebra object \(A\) on a sum of
+\(2^n\) copies of \(\mathbf1\), indexed by the square-free monomials.
+
+\emph{Realizing the separable algebra.} On a finite sum of units the
+cohomology of each complex of multilinear operations consists of
+matrices over \(R\), with composition given by the graded matrix rule.
+Use the nonsymmetric endomorphism operad of the enhanced
+multicategory, whose operations map an ordered tensor product
+to its output. The free planar tree resolution gives a chain model
+with cofibrant operations, using only ordered substitutions.
+
+Represent multiplication by a degree-zero cycle. Its associator has
+zero class, so choose a homotopy for associativity. Suppose
+the Stasheff identities have been solved through arity $m-1$,
+where $m\ge4$. The obstruction in arity $m$ has bidegree
+$(3-m,0)$. Its cohomology class is a Hochschild cocycle of
+$A_0$ over $R$. Indeed, inserting one further multiplication
+in the associator of the partial structure gives the Hochschild
+differential of that class, with disjoint insertions canceling
+in pairs. Adding a cycle to the $(m-1)$-ary homotopy changes
+the obstruction class by the corresponding Hochschild coboundary.
+
+The separability section makes $A_0$ projective over
+$A_0\otimes_R A_0^{\rm op}$, so all positive relative Hochschild
+cohomology vanishes. We can therefore adjust the preceding
+homotopy to make the obstruction exact, then choose a primitive
+for the arity-$m$ operation. Since the adjustment at step $m$
+only affects arity $m-1$, every operation stabilizes.
+The cohomology unit acts as the identity on both sides, so the
+quasi-unit theorem supplies the associated unital algebra object
+\cite[Theorem~5.4.3.5]{HA}.
+
+\emph{Lifting modules and algebra maps.}
+We need to realize actions given in the graded homotopy
+category and to compute maps between the resulting modules.
+For a graded left action on $x$, the action map $A\otimes x\to x$
+has a module section. Insert the separability element in the
+first two factors of $A\otimes A\otimes x$, then let the second
+factor act on $x$. This gives a splitting idempotent on the
+graded free module. By the enhanced free-module adjunction,
+\[
+ H^*\operatorname{End}_{A}(A\otimes x)
+ \simeq H^*\operatorname{Hom}_G(x,A\otimes x).
+\]
+The right side describes exactly the graded endomorphisms of
+$A\otimes x$ commuting with its free action. Thus we can split
+the idempotent in the enhanced module category to realize the
+prescribed action on $x$.
+
+By the same adjunction and retraction, maps out of this module
+are computed in every degree by the graded maps commuting with
+the actions. In particular any enhanced module realizing the
+given action is equivalent to our retract, by lifting the identity
+of the graded module. For bimodules use the
+free bimodule on the underlying object and the two separability
+sections. Relative tensor product is computed by the corresponding
+retract of ordinary product obtained by tensoring the bimodule
+splitting of multiplication with the two modules. These arguments in
+the Ind-categories restrict to compact underlying objects because
+the free objects involved are finite sums of such objects.
+
+For later use, if \(A,B\) realize finite free separable
+graded-commutative coefficient algebras on units, algebra maps
+\(A\to B\) form a discrete space with points the algebra maps in
+cohomology. Indeed such a map is a left \(A\)-action on the regular
+right \(B\)-module with its identification as a right module. The
+bimodule construction realizes each cohomology action. For two
+realizations of the same action, every graded right-module
+endomorphism of \(B\) is multiplication by a class of \(B\), hence
+commutes with that action. Forgetting the left action induces an
+isomorphism on Hom in every degree. The space of comparisons over
+the fixed right-module identification is therefore contractible.
+This also compares different realizations of the root algebra.
+
+\emph{Matching the two root actions.}
+On a compact \(A\)-bimodule \(M\) let \(a_j,b_j\) denote the
+commuting actions of \(t_j\) on the left and right. Their squares
+are the two actions of \(D_j\). In the commutative algebra generated
+by these endomorphisms the product
+\((a_j-b_j)(a_j+b_j)\) is nilpotent. The factors generate comaximal
+ideals since \(2a_j\) is a unit. Applying the Chinese remainder theorem
+to high powers gives the two sign summands on which one or the other
+factor is nilpotent. The projectors are bimodule maps by the graded
+description just proved. They commute for different \(j\). Maps in
+every degree between different sign summands vanish, since they
+intertwine the actions. This splits the enhanced bimodule category
+as a product.
+
+Take for \(G^\circ\) the \emph{diagonal} summand, on which
+each \(a_j-b_j\) is nilpotent. It contains the regular bimodule
+\(A\), the unit for \(\otimes_A\). On \(A\), multiplication by
+\(t_j\) gives the root \(d_j\). The left and right actions of
+\(d_j\) on a bimodule are exactly \(a_j,b_j\).
+On \(M\otimes_A N\) the action of \(b_j\) from \(M\) agrees
+with that of \(a_j\) from \(N\). The outer difference is thus the
+sum of the commuting differences from \(M\) and \(N\), so the
+diagonal summand is closed under \(\otimes_A\).
+
+Define \(i(x)\) by projecting \(A\otimes x\otimes A\) to this
+summand. The functor \(i\) is left adjoint to forgetting both actions.
+Forgetting just the right action identifies the summand with the
+category of left modules. Indeed on a left module the only possible
+right root commuting with the left action and agreeing with it
+modulo a nilpotent difference is
+\[
+ b_j=a_j\big(1+(D_{j,R}-D_{j,L})D_{j,L}^{-1}\big)^{1/2}.
+\]
+Here \(D_{j,L},D_{j,R}\) denote the two unit actions on the
+underlying object. The binomial expansion terminates and its
+coefficients belong to \(\mathbb Z[1/2]\). The formula gives commuting
+right actions satisfying all the relations, so they lift by the
+bimodule calculation above. Any other possible \(b'_j\) commutes
+with \(b_j\) by naturality of the unit actions and the bimodule
+axiom. Their sum is \(2a_j\) plus a commuting nilpotent, hence
+invertible, and annihilates their difference. This proves uniqueness.
+Every graded left-module map respects the displayed right actions,
+so forgetting the right action is also fully faithful. There is
+the same description with left and right interchanged.
+
+Under this equivalence \(i\) is left adjoint to forgetting
+a left action. Thus \(i(x)\) has underlying left module
+\(A\otimes x\). The forgetful functor \(G^\circ\to G\) is
+lax monoidal by projection to the balanced tensor product.
+Consider the resulting opmonoidal map
+\(i(x\otimes y)\to i(x)\otimes_A i(y)\). Its source is free
+on \(x\otimes y\) as a left module. Its target has the same
+description, since
+\[
+ i(x)\otimes_A(A\otimes y)\simeq i(x)\otimes y .
+\]
+Under these identifications the map is the identity on the
+free generator, by the two unit inclusions. The unit comparison
+identifies \(i(\mathbf1)\) with \(A\). Thus \(i\) is strong monoidal.
+
+By adjunction the Hom between \(i(x)\) and \(i(y)\) is
+\(\operatorname{Hom}_G(x,A\otimes y)\). The summands of \(A\)
+give the stated decomposition, and the same reasoning with right
+modules gives the other one. Every left module with compact
+underlying object is a retract of a free one, proving thick
+generation.
+
+\emph{The monoidal universal property.}
+It remains to verify that the construction can be used in diagrams
+of band functors. Given \(g\) and roots as in the statement, the
+discreteness result supplies a map of algebras \(\psi:gA\to\mathbf1_H\)
+realizing those roots, with contractible ambiguity. For a diagonal
+bimodule \(Y\) define the extension by
+\[
+ F_\psi(Y)=\mathbf1_H\otimes_{gA}g(Y)\otimes_{gA}\mathbf1_H,
+\]
+using its underlying bimodule actions. The relative tensors
+exist in the Ind-category and preserve the required compact objects
+by separability. Applying \(g\) on bimodules and extending scalars
+on both outer sides gives an opmonoidal functor. Its product
+comparison
+\[
+ F_\psi(Y\otimes_A Z)\longrightarrow F_\psi(Y)\otimes F_\psi(Z)
+\]
+inserts \(\psi:gA\to\mathbf1_H\) between the two middle factors.
+
+Applied to the full free bimodule \(A\otimes x\otimes A\),
+the two extensions of scalars give \(g(x)\). The inner left
+and right root actions now act by the chosen roots on \(g(x)\).
+Their differences are nilpotent by hypothesis, so the projector
+onto the diagonal summand acts as the identity. Projection
+therefore gives \(g(x)\simeq F_\psi(i(x))\). This comparison
+respects products, since both composites insert the units and
+contract the same balanced tensor products. In particular
+the product comparison is invertible on the generators.
+By exactness in each variable and thick generation, \(F_\psi\)
+is strong monoidal.
+
+Conversely, for the identity extension on \(G^\circ\), the relevant
+map \(i(A)\to\mathbf1\) is the counit, and
+\(i(UY)\to Y\), for \(U\) the underlying-object functor, is linear
+for the two actions through that map. It induces
+\(F_\psi(Y)\to Y\) after contraction, inversely to the preceding
+comparison on generators by the adjunction triangles. It respects
+the product comparisons because, in a simultaneous bar for the relative
+tensor products, the counits contract the same actions whether one
+first contracts an inner junction or first inserts \(\psi\) there.
+The comparison is an equivalence on generators, hence everywhere.
+Applying an arbitrary strong
+monoidal extension to this counit recovers that extension from its
+prescribed roots. The construction uses functorial bar tensors,
+projection to the specified summand and the contractible realization
+of \(\psi\). These unit and counit comparisons are natural in
+families of functors, giving inverse maps on mapping spaces.
+
+Sign changes of the roots consequently give an action of
+\((\mathbb Z/2)^n\). Dualizable objects are closed under perfect
+closure, so rigidity extends from the images. Double dual fixes unit
+endomorphisms and extends double dual on the original category.
+A pivotal comparison on the original category thus lifts by the
+mapping-space statement with the same roots, compatibly with its
+monoidal coherences. The same argument in opposite or
+tensor-reversed categories transports the two mate comparisons.
+Finally on generators the free sums, their Hom complexes and the
+sign projectors commute with derived base change. These generators
+and their perfect retracts give the asserted base-change comparison.
+\end{proof}
+
+\begin{remark}[Root tests on graded morphisms]\label{eval:graded-root-descent}
+There is a simpler calculation when one only seeks relations between
+morphisms or factorizations of identities in a graded cohomology
+category. Suppose its morphisms carry a central action of a
+commutative scalar ring \(A\) with \(2\) invertible. For discriminant
+units \(D_j\in A\), put
+\[
+ S=A[d_1,\ldots,d_n]/(d_j^2-D_j\mid 1\leq j\leq n).
+\]
+Keep the same objects, extend each graded Hom by
+\(S\otimes_A-\), compose by multiplication of the scalar factors,
+and split degree-zero idempotents. This construction makes sense
+over a discrete valuation ring as well as over a field. The
+square-free monomials \(d_J=\prod_{j\in J}d_j\) form a basis. In
+particular extension detects zero Homs, and the invariants between
+old objects under the independent signs of the \(d_j\) are their
+original Homs. A sum of mutually orthogonal projectors descends
+whenever it is invariant, for instance when the sign changes
+permute the projectors. A factorization
+of an identity through old objects descends through a finite direct
+sum of those objects. Indeed, expand both factors in this basis
+and extract the coefficient of \(1\) in their composite. Since
+\(d_Id_J=(\prod_{j\in I\cap J}D_j)d_{I\mathbin\triangle J}\),
+only coefficients with \(I=J\) remain, giving the required sum
+of original factorizations. This argument also applies with shifts.
+The enhanced comparison of Lemma~\ref{eval:root} supplies the
+additional monoidal and sewing data when those data are required.
+\end{remark}
+
+\paragraph{Changing colors at a rooted band.}
+Apply Lemma~\ref{eval:root} to the torus band with the trivial lifted
+empty configuration at each end. For each primary color \(j\),
+\(p_j\) is the paired product torus at that color, placed on the unit.
+We invert the prescribed degree-zero polynomials in these classes,
+including \(D_j=p_j(p_j-4)\), on every generator. The two end
+insertions agree on generators by moving the regular torus sweep
+across the band and specializing its auxiliary weight to \(z_j\).
+Tensoring a generator cone on either side gives the corresponding cone
+on the product. By exactness the thick subcategory of cones is a tensor
+ideal. The quotient is
+monoidal and its Hom fractions are given by Lemma~\ref{eval:fractions}.
+The difference of the two unit actions of $D_j$ is a natural
+endomorphism vanishing on the generators. It is nilpotent on
+every object. Indeed, in a triangle, exponents killing the
+difference on the outer two objects add to an exponent killing
+it on the middle object, by exactness and naturality. Nilpotence
+also passes to retracts. This verifies the remaining hypothesis
+of Lemma~\ref{eval:root}.
+An oriented change of band coordinates carries the paired tori and
+their roots by the universal property, using the chosen correspondence
+of root signs. Reflection uses the same comparison with the corresponding
+mate.
+
+A collision distinguishes two situations. We may already have
+one root per group of colors that will merge, or we may start
+with an independent root for each color. In the target choose
+one root \(d_c\) for each group \(c\). Let \(D_c=d_c^2\) be
+the discriminant at a chosen representative and \(D'_j\)
+the transported discriminant of a source color \(j\) in
+that group.
+
+The two discriminants agree after reduction to the common
+weight. Their difference is nilpotent at every finite
+order, by the filtration of the base by increment degree.
+Indeed, a power killing each graded piece gives, by
+iteration, a power killing the filtered object. Consequently the
+unique square root of \(D'_j\) reducing to the same root as \(d_c\) is
+\[
+ d_c\big(1+(D'_j-D_c)D_c^{-1}\big)^{1/2}.
+\]
+Its left and right actions differ nilpotently, by applying the same
+finite-layer test to their difference on each image object.
+Lemma~\ref{eval:root} therefore provides the comparison with these
+prescribed root images.
+
+In the first situation include one representative per group
+into the common list of shades, with one root per group throughout.
+This is an equivalence at coincidence and at each finite order.
+On generating Homs both sides have the same finite free
+extension, and generation follows by reduction to coincidence
+as in Section~\ref{eval:eye}. Uniqueness of the root with a
+given reduction identifies the constructions for different
+representatives. In the second situation we have a functor
+to the category with one root per group, sending each
+independent root to the displayed expression. For an iterated
+collision, truncate the two sets of increments independently
+and choose one root per final group. Both composites take
+every root to the unique one with the prescribed reduction.
+The mapping-space assertion of Lemma~\ref{eval:root} thus
+gives compatibility with composition of the expansions.
+
+\paragraph{Cutting a seam.}
+Consider a three-dimensional piece cut into pieces with categories
+\(X,Y\) along a torus band with category \(G\). We work on links of
+width zero at that cut, with trivial lifted configuration there, after
+inverting any prescribed leg denominators. Write
+\[
+ C=X\otimes_G Y,\qquad
+ C^\circ=X\otimes_G G^\circ\otimes_G Y .
+\]
+All balanced products here are derived. The comparison inserts
+\(i:G\to G^\circ\) at the cut. Equivalently one can put a copy of
+\(G^\circ\) at the end of each leg and contract the two legs over
+\(G^\circ\). The same cyclic balanced product applies to a cut
+whose two sides belong to one piece.
+
+\begin{lemma}[Sign invariants after cutting a seam]\label{eval:roots-sewing}
+For generating tuples $a,b$ of $C$, denote their images
+in $C^\circ$ by $a^\circ,b^\circ$. The comparison induces
+an equivalence
+\[
+ \operatorname{Hom}_C(a,b)\simeq
+ \operatorname{Hom}_{C^\circ}(a^\circ,b^\circ)^{(\mathbb Z/2)^n},
+\]
+where the group changes the signs of the $n$ roots.
+The full Hom cohomology in $C^\circ$ is the direct sum of
+copies of $H^*\operatorname{Hom}_C(a,b)$ obtained by
+multiplication by the square-free monomials in the roots
+at either end. Both assertions persist under further
+total-residue localization on these tuples. In a cap sewing
+with the diagonal of $C^\circ$ inserted at the seam, taking
+sign invariants recovers the original sewing.
+\end{lemma}
+
+\begin{proof}
+Apply the Hom formula \eqref{eq:integration-cut} to the two
+sides of the inserted band. For appended band indices $s,t$,
+the only changed factor in the coend is
+\(\operatorname{Hom}_{G^\circ}(i(s),i(t))\).
+This remains a single factor in the cyclic formula for a self-cut.
+Its sign-invariant part is
+\(\operatorname{Hom}_G(s,t)\) by Lemma~\ref{eval:root}. Invariants
+commute with the remaining bar realizations because the group has
+order a power of two and the averaging idempotent splits over our
+coefficients. On each old tuple a discriminant root is an invertible
+endomorphism that changes sign under its generator and is fixed by
+all the other sign changes. Multiplication by a square-free product
+of such endomorphisms identifies the invariant cohomology with the
+corresponding character summand. This proves the claimed direct sum.
+In particular an equivariant comparison on old tuples that respects
+the roots and is an equivalence on invariants is an equivalence in
+all character summands.
+
+To localize we must check that the roots commute with the
+denominators. First compare the end actions of a root on
+a Hom between old tuples. Moving the root across an
+appended band changes its action by a nilpotent
+difference (Lemma~\ref{eval:root}). Across the Hom
+at a fixed old index we use naturality of composition.
+On a tensor of the Hom coend these differences are therefore locally
+nilpotent on internal cohomology. This property survives derived
+tensoring, by the telescope argument of Lemma~\ref{eval:fractions}.
+On the direct-sum bar construction the higher components lower
+length. An individual cycle has finite maximal length. A power kills
+its top length on internal cohomology. Descending induction on the
+length of a representative finishes the comparison.
+
+In particular an old end denominator \(f\), which commutes with the
+discriminant, commutes with the corresponding root after the insertion.
+Indeed on the relevant Hom put \(N=L_d-R_d\) for the two indicated
+actions of a root. We have
+\((L_d+R_d)Nf=(L_D-R_D)f=0\).
+On the vectors generated from \(f\) by these commuting actions,
+\(L_d+R_d=2R_d+N\) is invertible by the elementwise finite
+geometric series. Thus \(Nf=0\). The differences between the two actions of the old
+denominators are locally nilpotent on the free extension, since
+they commute with its root multiplications. Lemma~\ref{eval:fractions}
+now computes fractions on all the character summands and is compatible
+with averaging.
+
+Finally, let \(\Delta^\circ\) be the diagonal of \(C^\circ\)
+restricted to the original tuples. The changed factor in the
+cap sewing \(E_L\otimes_C\Delta^\circ\otimes_C E_R\) occurs
+only once. Taking
+invariants at that one occurrence recovers the original coend.
+Kan-extending the two complementary cap modules and contracting
+them over the rooted category gives the same result by co-Yoneda.
+Distinct rooted cuts carry independent groups.
+\end{proof}
+
+\paragraph{One choice of roots for an entire polygon.}
+Several boundary slots of a polygon can occur in the same
+sewing. We show that the polygon contributes only one copy
+of the root algebra, on which sign changes at all its slots
+act simultaneously.
+
+Take the product of a torus with a disk whose boundary is
+divided into $d$ intervals, and use trivial lifts on the
+slots. Traverse the boundary in cyclic order. The cap
+evaluates the entries $g_1,\ldots,g_d$ by
+\(\operatorname{Hom}_G(\mathbf1,g_1\cdots g_d)\), where a reversed slot
+uses the corresponding adjoint. With roots we replace this by
+\[
+ \operatorname{Hom}_{G^\circ}
+   (\mathbf1,i(g_1)\cdots i(g_d)).
+\]
+Adjacent slots balance by multiplication and the last and first
+balance by pivotality. There is a single group of sign changes for
+this polygon, acting on the one Hom in this formula. Its invariants
+give the old cap by Lemma~\ref{eval:root}, including after sewing
+to unchanged outside pieces. Allowing the boundary entries
+themselves to range in \(G^\circ\) gives the same balances since
+\(i\) preserves products, units, adjoints and their triangles.
+When the polygon alternates between matches to other caps and
+boundary slots, this extends its module to the rooted width-zero
+boundary category. Restriction to old entries is the single
+polygon replacement just described. One may therefore sew along
+the new boundary category after Kan-extending the complementary
+module. Root signs at slots of that polygon act simultaneously.
+
+To see how this description behaves under subdivision,
+consider a slot matched to an outside cap. Keep the variable
+$v\in G$ of that cap, and let $g_L,g_R\in G^\circ$ be the
+adjacent boundary entries in the chosen traversal. Write
+$P(\ldots,m,\ldots)$ for the polygon cap, covariant in this
+occurrence of $m$. Reversing the traversal exchanges the
+adjoints. Introduce a variable $m\in G^\circ$ at the match
+by co-Yoneda,
+\[
+ \int^{m\in G^\circ}
+ \operatorname{Hom}_{G^\circ}(m,g_L i(v)g_R)
+       \otimes P(\ldots,m,\ldots)
+ \ \simeq\ P(\ldots,g_L i(v)g_R,\ldots).
+\]
+Place the displayed Hom on the side of the attached cap and keep
+its original coend in \(v\). To balance an old entry at the inner
+end of a leg, transpose its image under \(i\) across this Hom by the
+mate adjunction and use the old cap balance in the \(v\)-coend.
+To balance a rooted entry at the outer end of a leg, transpose it
+across the \(m\) end instead, where it acts on the polygon by
+multiplication or by its adjoint. Thus two extended seams meeting a
+slot balance by this second transposition at their respective
+matches and the polygon's original cyclic balance. For a string of
+such moves, write all the displayed kernels together in one coend.
+The unit and counit for a tensor product paste the individual units
+and counits in order. The triangle identities give the same
+transposition after grouping any adjacent moves. Co-Yoneda then
+contracts all the kernels, compatibly with subdivision of a slot.
+Although each match has its own integration variable $m$,
+after contraction only the single cyclic Hom of the polygon
+remains, with one simultaneous sign action.
+
+All the comparisons just used are induced by changes of bands,
+localized Hom bimodules, balanced products or Kan extensions.
+Derived base change preserves these coends, and on generating
+tuples the finite free root extensions and their projectors specialize
+with the prescribed discriminants. At finite Taylor order one uses
+the common-root prescription for each group of near-coincident
+colors before performing these operations. It follows that both
+the seam and polygon comparisons are compatible with the
+finite-order changes and their compositions established above.

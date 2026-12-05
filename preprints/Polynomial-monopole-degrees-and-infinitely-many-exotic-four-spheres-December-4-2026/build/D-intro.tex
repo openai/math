@@ -1,0 +1,286 @@
+\section{Introduction}\label{sec:introduction}
+
+Every smooth homotopy four-sphere is homeomorphic to $S^4$ by
+Freedman's theorem \cite{Freedman}. The smooth four-dimensional
+Poincaré conjecture asserts that every such manifold is diffeomorphic
+to $S^4$. We disprove it using scalar curvature. On the standard
+sphere the round metric has positive scalar curvature. On each of
+the smoothings we obtain, the negative part of the scalar curvature
+has a positive lower bound in $L^2$, independent of the metric.
+
+To state the result, let $R_g$ and $dV_g$ be the scalar curvature
+and volume form of a metric $g$ on a closed smooth four-manifold $M$.
+The Yamabe constant of its conformal class and the smooth Yamabe
+invariant of $M$ are
+\begin{equation}\label{eq:intro-yamabe}
+ Y(M,[g])=\inf_{u\in C^\infty(M),\ u>0}
+ \frac{\int_M(6|du|_g^2+R_gu^2)\,dV_g}
+      {(\int_M u^4\,dV_g)^{1/2}},
+ \qquad
+ Y(M)=\sup_{[g]}Y(M,[g]).
+\end{equation}
+By the Yamabe theorem each class has a unit-volume metric of constant
+scalar curvature $Y(M,[g])$
+\cite{Yamabe,Trudinger,Aubin,Schoen,LeeParker}. In particular,
+$Y(M)>0$ if and only if $M$ admits a metric of positive scalar
+curvature. Write $R_g^-=\max\{-R_g,0\}$.
+
+Our examples also include manifolds with finite cyclic fundamental
+group. Recall that the \emph{spin} of a closed oriented three-manifold
+$N$ is the boundary of $(N\setminus\operatorname{int}B^3)\times B^2$.
+
+\begin{theorem}\label{D:main}
+There are infinitely many pairwise nondiffeomorphic smoothings $X$
+of $S^4$ satisfying
+\[
+             Y(X)\le -8\sqrt2\,\pi,\qquad
+             \|R_g^-\|_{L^2}\ge 8\sqrt2\,\pi
+             \quad\text{for every metric }g.
+\]
+For each positive odd $n$ the same holds with $S^4$ replaced by
+the spin of $L(n,1)$, a rational homology four-sphere with
+fundamental group cyclic of order $n$.
+\end{theorem}
+
+The spin of each lens space in the theorem admits positive Ricci
+curvature \cite{ShaYang,Reiser}. Thus in each family the sign of
+the Yamabe invariant distinguishes the new smoothings from the
+standard one. To distinguish them from one another we construct
+a monopole degree and study how it varies under connected sum.
+A companion paper \cite{paperE} constructs a homotopy sphere $E$
+with nonzero degree and proves that $Y(E)=-8\sqrt2\,\pi$.
+We obtain the infinite families by taking connected sums with
+copies of $E$. With one copy the Yamabe bound is sharp in
+every family (Section~\ref{D:statement}).
+
+There is an independent disproof of the smooth
+four-dimensional Poincaré conjecture by Khovanov-type homology
+\cite{paperX,paperF}. Both methods enter the study of the
+connected-sum monoid in \cite{paperM}.
+
+\subsection{Scalar curvature and smooth structure}
+
+On a closed spin manifold the Lichnerowicz formula rules out
+harmonic spinors in positive scalar curvature. A nonzero Dirac
+index thus obstructs positive scalar curvature
+\cite{Lichnerowicz,Hitchin}. In dimensions at least five the
+surgery theorems of Schoen--Yau and Gromov--Lawson and the spin bordism
+calculation of Stolz give a complete answer for closed simply
+connected manifolds. In the spin case, vanishing of the real Dirac
+index suffices for the existence of a metric of positive scalar
+curvature \cite{SchoenYau,GromovLawson,Stolz}. In dimension four
+the spin index is determined by the signature and hence vanishes
+on every homotopy four-sphere.
+
+Witten's monopole equations couple a spinor to a connection whose
+self-dual curvature is prescribed by the spinor \cite{Witten}.
+When a solution exists, the twisted Dirac formula bounds scalar
+curvature in terms of the first Chern class. Taubes's nonvanishing
+theorem on symplectic four-manifolds and LeBrun's computations of
+Yamabe invariants illustrate the force of this argument
+\cite{Taubes,LeBrunYamabe}.
+
+Rosenberg conjectured that a closed simply connected four-manifold
+admitting no metric of positive scalar curvature must have either
+a spin index obstruction or both $b_2^+\ge1$ and a nonzero
+Seiberg--Witten invariant \cite[Conjecture~1.19]{Rosenberg}.
+For ordinary Seiberg--Witten invariants the nonspin connected sum
+$K3\mathbin{\#}K3\mathbin{\#}\overline{\mathbb{CP}}^{\,2}$
+already violates this criterion. Its ordinary invariants vanish,
+yet Ishida and LeBrun's argument using the Bauer--Furuta stable
+cohomotopy refinement gives Yamabe invariant zero
+\cite[Theorem~A]{IshidaLeBrun}. Theorem~\ref{D:main} gives spin
+counterexamples with strictly negative Yamabe invariant and
+$H^2(X;\mathbb Z)=0$. On a homotopy four-sphere every complex line
+bundle is trivial.
+
+\subsection{From one count to infinitely many smoothings}
+
+The second Chern number of an $SU(2)$ bundle on a homotopy four-sphere
+can be any integer. Can one use this number in the scalar curvature
+estimate and still force a solution to exist for every metric?
+Nonabelian monopole equations go back to work including that of
+Okonek and Teleman \cite{OkonekTeleman}. One difficulty is that
+curvature can concentrate at points. For $\mathrm{PU}(2)$ monopoles,
+Feehan and Leness \cite{FeehanLeness} construct an Uhlenbeck
+compactification and obtain transversality away from the instanton
+and reducible loci. Our connected-sum argument needs the solutions
+at each scale of concentration, as in the bubble tree compactification
+for instantons \cite{FeehanEnds}. It also needs to account for
+solutions with continuous stabilizers.
+
+We use generalized Seiberg--Witten equations
+\cite{Pidstrigach,Haydys} for $G=SU(2)^4$. Take the tensor
+product of the defining doublets of the first three factors
+and the adjoint representation of the fourth. The equations for a connection $A$ and a spinor
+$\psi$ are
+\[
+                      D_A\psi=0,\qquad F_A^+=\mu(\psi).
+\]
+The name \emph{Airy monopoles} refers to the Lagrangian tangent
+spaces of a distinguished orbit of the complexification of $G$
+in the tensor product representation (Lemma~\ref{lem:shell} of
+\cite{paperE}). The prefix E in a numbered reference denotes
+that paper.
+
+Two features of this representation are decisive. First, writing
+$q$ for the vector of second Chern numbers, the Fredholm index
+vanishes at $q_*=(-1,-1,-1,0)$. Second, the quadratic moment
+satisfies $|\mu(\psi)|^2\ge |\psi|^4/24$.
+At any $q\le q_*$ in the componentwise order, Chern--Weil theory
+gives $\|F_A^+\|_2^2\ge12\pi^2$. The Dirac identity and the moment
+estimate then force $\|R_g^-\|_2\ge8\sqrt2\,\pi$.
+Sections~\ref{sec:equations} and~\ref{sec:purity} give the index
+and moment calculations. Section~\ref{D:statement} derives the
+curvature inequality, including its equality conditions.
+
+When curvature bubbles off, the charge of the remaining solution
+decreases in at least one coordinate and increases in none.
+Thus a particularly useful situation is one in which there are
+no solutions at $q<q_*$ and the moduli space at $q_*$ is compact
+with trivial effective stabilizers. We call such a choice of metric
+and equations a \emph{clean endpoint}, allowing a zeroth-order
+modification of the Dirac equation. The moduli space then has a
+signed count. A path between two clean endpoints need not stay
+clean, so even independence of this count from the endpoint
+requires proof.
+
+Theorem~\ref{D:poly} supplies a rational invariant $\nu$ of oriented
+diffeomorphism type that agrees with the count at every clean
+endpoint. If a metric has no solution of the ordinary equations
+at any $q\le q_*$, it gives an empty clean endpoint and $\nu=0$.
+Hence $\nu\ne0$ gives the curvature bound for every metric, even
+on a manifold for which we know no clean endpoint.
+
+The theorem also makes $\nu$ polynomial in the multiplicities of
+homotopy spheres in a connected sum. In particular,
+$r\mapsto\nu(\#^r E)$ vanishes at $0$ and is nonzero at $1$.
+If two of these sums were oriented diffeomorphic, adding copies
+of $E$ would make this nonconstant polynomial eventually periodic.
+Section~\ref{D:statement} completes the deduction of
+Theorem~\ref{D:main}, including the lens-space case.
+
+The proof of Theorem~\ref{D:poly} is independent of \cite{paperE}.
+The clean count on $E$ in that paper uses our moment estimate and
+orientation conventions. Only after computing the count does it
+apply the degree theorem to obtain solutions for every metric.
+
+\subsection{A connected-sum law}
+
+The degree itself need not carry enough information to compute
+the degree of a connected sum. We first associate to a summand
+a series $C$ of equivariant cohomology classes indexed by charge.
+Within a finite collection of comparisons, connected sum
+multiplies the series. Evaluating the coefficient at $q_*$ gives
+a scalar. The key to polynomiality is that in evaluating a product
+of any length we need stabilizer information from at most four
+of its factors.
+
+Remove two balls from each summand and give it an incoming and
+an outgoing cylindrical end. A frame at the incoming end removes
+gauge isotropy. Changing that frame gives a $G$-action, and the
+choices of outgoing frame form a principal $G$-bundle. Joining two
+pieces uses the outgoing bundle of the first and the incoming
+action on the second. To recover a count, we must eventually
+divide by the action at the first incoming end.
+
+The target of integration records two kinds of data. One is a
+transport from the outgoing to the incoming frame. To extend
+transports from all the boundary faces we allow tuples of nonzero
+quaternionic polynomials in place of unit quaternions. The other
+is a list of auxiliary vectors in representations of $G$, also
+polynomial in the same variable. We call the list a \emph{tag}.
+It carries stabilizer information to the target of integration.
+In a product, transports multiply and each tag is transported
+to the first incoming frame. The tags still occupy separate
+summands there.
+
+There are two kinds of boundary to account for. An instanton can
+bubble off at a point, or a solution can break along a round
+cylinder. Section~\ref{D:trees} organizes the limits in trees, with
+a chain of pieces joining the two ends and branches of point
+bubbles. Each edge gives an independent gluing parameter.
+Sections~\ref{subsec:path-neck}--\ref{D:faces} construct local
+finite-dimensional stabilizations with corners and compatible
+orientations and connections. Integration uses Thom forms for the
+added parameters. On a point-bubbling face, the bubble problem is
+the fiber over a marked parent problem. The stabilized fiber has
+odd dimension because translations and dilation remove five dimensions
+from an even index and we add only even-dimensional parameters.
+The test forms come from the parent, and the connections make
+the Thom forms even in vertical degree. Thus this face contributes
+zero.
+
+Breaks along the chain do contribute. Before passing to cohomology,
+integration gives a series of currents $\Phi$ for a punctured
+manifold, $B$ for the round cylinder and $H$ for a path of problems.
+Section~\ref{D:corr} proves by Stokes' formula that
+\[
+ dB=B^2,\qquad d\Phi=B\Phi-\Phi B,\qquad
+ dH=\Phi_{\rm end}-\Phi_{\rm start}+BH+HB .
+\]
+When a path stretches the neck of a connected sum to infinity,
+$\Phi_{\rm end}$ is the product of the currents for the two pieces.
+
+The cylinder has no tag. On transports alone the current complex
+has no odd cohomology. In Section~\ref{D:cohom} we use this fact
+and $dB=B^2$ to solve $dU=BU$ successively in charge, with $U$
+invertible. Conjugation by $U$ preserves products, makes $\Phi$
+closed and makes the difference of the endpoint currents exact.
+The resulting classes $C=[U^{-1}\Phi U]$ thus agree along paths
+and multiply under connected sum.
+
+\subsection{Why the degree is polynomial}
+
+Evaluation requires local freeness of the incoming action.
+Lemma~\ref{D:removelem} gives two stabilizer bounds to encode
+in the tags. A negative coordinate forces the stabilizer
+to have finite projection to the corresponding gauge factor.
+When the coordinate sum is negative, we can also arrange
+that the intersection with the fourth factor is finite,
+by perturbing on fixed loci of negative index. At $q_*$ the
+projection of the stabilizer to the first three factors thus
+has finite image and finite kernel.
+
+On forgetting the tags, every coefficient with a negative
+coordinate vanishes. Indeed, on the space of transports and
+tags for such a charge, modulo outgoing frame changes,
+the incoming stabilizers have less than full rank.
+The equivariant cohomology with compact supports is then
+torsion over $H^*(BG;\mathbb R)$, while that of the space
+of transports alone is free over this ring. For a homotopy sphere the
+coefficient at zero becomes the unit.
+
+Forgetting all the tags would therefore erase the coefficient
+we want to evaluate. Instead, fix a decomposition of $q_*$
+among summands. For each of the first three coordinates
+choose a summand whose charge in that coordinate is negative.
+Choose also a summand of negative total charge. These choices
+specify at most four tags, which together ensure local freeness.
+Evaluation is then unchanged on forgetting all the others.
+
+A finite difference in a multiplicity replaces a sphere factor
+$C_Z$ by $C_Z-C_{S^4}$. Once its tag is forgotten, this difference
+contributes only in nonnegative charges of strictly positive sum.
+The initial manifold and the at most four factors whose tags we
+keep have lower charge bounds independent of the multiplicities.
+In a sufficiently high mixed difference at zero multiplicities
+the total charge sum would therefore exceed the prescribed $-3$.
+Such differences vanish, so the expansion in binomial coefficients
+terminates, giving a polynomial.
+
+Section~\ref{D:app} imposes these vanishings as linear equations
+over $\mathbb Q$ on the values of $\nu$, together with the
+prescribed clean counts and the connected-sum identities needed
+for the cyclic examples. The construction gives real solutions
+on every finite collection of equations. Linear algebra then gives
+a simultaneous rational solution. This last step avoids having to
+make the auxiliary geometric choices canonical.
+
+For a first reading of the connected-sum argument, one can take
+the corner charts, their orientations and stabilizations, and
+the two stabilizer bounds as given (Lemmas~\ref{lem:path-glue},
+\ref{D:orientlem}, \ref{lem:path-faces} and~\ref{D:removelem}).
+The description of the faces in Section~\ref{D:trees} then leads
+directly to the integration and algebra in
+Sections~\ref{D:corr}--\ref{D:app}.

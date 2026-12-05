@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**730 manuscripts covering 375 result families.**
+**736 manuscripts covering 376 result families.**
 
 [**Read the overview PDF**](overview.pdf).
 
@@ -9256,6 +9256,67 @@ We give a deterministic strongly polynomial algorithm for linear programming, an
 &emsp;[Superpolynomial graph diameter of simple polytopes](preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf)
 
 We disprove the polynomial Hirsch conjecture. For every sufficiently large $`n`$, we construct a bounded simple rational polytope with exactly $`n`$ facets whose graph diameter grows faster than every fixed power of $`n`$. Its dimension grows more slowly than every positive power of $`n`$. For any prescribed subpolynomial $`s(n)`$, two vertices can remain superpolynomially far apart even when a single step may cross any face of dimension at most $`s(n)`$.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+<a name="family-381"></a>**381. Exotic four-spheres and the smooth Poincaré conjecture.** The smooth four-dimensional Poincaré conjecture is false. Khovanov homology detects exotic four-spheres that require both one- and three-handles in every handle decomposition. It also detects a smoothly knotted two-sphere in standard $`S^4`$ with infinite cyclic knot group. Nonabelian monopole degrees give infinitely many pairwise nondiffeomorphic smoothings of $`S^4`$ with Yamabe invariant at most $`-8\sqrt{2}\,\pi`$. One has invariant exactly $`-8\sqrt{2}\,\pi`$, attained by no conformal class. This sphere generates a free cyclic submonoid of the connected-sum monoid of oriented smooth homotopy four-spheres. The full monoid is not finitely generated. In one infinite family, sums with no index in common are nondiffeomorphic unless both are empty, even when repetitions are allowed and orientations are forgotten. ([Lean](lean/docs/381.md))
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Exotic four-spheres detected by Khovanov homology](preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf)
+
+We disprove the smooth four-dimensional Poincaré conjecture. We construct homotopy four-spheres in which oppositely oriented pairs of parallel copies of a torus, taken in arbitrary multiplicity, give linearly independent classes in the rational skein lasagna module. Every handle decomposition requires both one- and three-handles. Removing the interior of a coordinate ball gives an exotic compact four-ball that admits no smooth embedding in standard $`S^4`$. The handle and embedding obstructions persist under connected sum with any homotopy four-sphere. We identify a tensor category in annular Khovanov theory with graded representations of the arc group of $`\mathrm{PGL}_2`$ and use this description to show that powers of a squared trace on the pieces remain independent after gluing.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Gluing, sweep operators and skein width in dimension four](preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf)
+
+We construct a derived gluing theory for framed Khovanov skein lasagna modules. If surgery on $`r`$ loops in $`\#^r(S^1\times S^3)`$ gives a four-manifold $`W`$ with finite first homology, the unlifted evaluation of its puncture at the empty link has cohomology of dimension $`|H_1(W;\mathbb Z)|`$ over $`\mathbb C`$. We deduce that if a homotopy four-sphere admits a handle decomposition without one-handles, the empty surface spans the cohomology of its puncture evaluation. The main tool is a family of operators obtained by sweeping auxiliary curves through the links on a cut. Torus sweeps satisfy rank-two trace identities. For tori and spheres, leading pole coefficients allow us to reduce the number of intersections with the sweeping surface. For manifolds with nonempty boundary we also bound the dimension of the subspace of the unlifted evaluation spanned in bidegree $`(0,0)`$ by fillings of bounded skein width.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[A smoothly knotted two-sphere with infinite cyclic knot group](preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf)
+
+We disprove the smooth unknotting conjecture for two-knots. We construct a sphere in the standard smooth $`S^4`$ with infinite cyclic knot group. It is topologically unknotted but bounds no smoothly embedded three-ball. Surgery on the sphere gives an exotic $`S^1\times S^3`$ that is not diffeomorphic to the connected sum of the standard product with any smooth homotopy four-sphere. The universal cover of the open knot complement is an exotic $`\mathbb R^4`$. The obstruction comes from a framed torus in the knot exterior. In each finite cyclic cover of the surgery manifold, a Khovanov skein evaluation distinguishes the framed lifts of this torus and shows that none lies in a smooth four-ball.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Polynomial monopole degrees and infinitely many exotic four-spheres](preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf)
+
+We prove that $`S^4`$ has infinitely many pairwise nondiffeomorphic smoothings with Yamabe invariant at most $`-8\sqrt{2}\,\pi`$. This gives a negative answer to the smooth four-dimensional Poincaré conjecture. On oriented rational homology four-spheres with odd-order first homology, we extend a signed count of nonabelian monopoles to a rational-valued invariant. It is polynomial in the multiplicities of homotopy spheres in a connected sum. This polynomiality lets us deduce infinitude from a single nonzero count computed in a companion paper.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[The exact Yamabe invariant of an exotic four-sphere](preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf)
+
+We construct a smooth homotopy four-sphere with Yamabe invariant $`-8\sqrt{2}\,\pi`$. Every conformal class has strictly smaller Yamabe constant. The sign distinguishes this sphere from the standard one, disproving the smooth four-dimensional Poincaré conjecture. For the upper bound we prove that a nonabelian monopole degree is nonzero modulo three and rule out equality in the resulting scalar curvature estimate by a holonomy argument. For the lower bound we construct metrics that agree on exhausting compact sets with a complete Kähler–Einstein metric on an open surface.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[The connected-sum monoid of smooth homotopy four-spheres](preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf)
+
+The connected-sum monoid of oriented smooth homotopy four-spheres contains a free cyclic submonoid and is not finitely generated. We exhibit a sphere whose connected-sum powers are pairwise nondiffeomorphic, and an infinite family in which two sums with no index in common are nondiffeomorphic unless both are empty. Repetitions are allowed, and both distinctions persist after forgetting the orientations of the sums. The result on powers follows from polynomiality of a monopole degree. To distinguish sums, we use collisions of weights in Khovanov theory to recover arithmetic information from knot exteriors even when the decomposition of the manifold is forgotten.
 
 </td>
 </tr></tbody>

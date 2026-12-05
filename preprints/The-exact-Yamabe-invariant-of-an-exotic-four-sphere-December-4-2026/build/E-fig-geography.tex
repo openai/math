@@ -1,0 +1,33 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+every node/.style={inner sep=3pt},>=Stealth,x=1cm,y=.85cm]
+\fill[blue!7] (0,0)--(10,0)--(12,2)--(10,4)--(0,4)--cycle;
+\fill[blue!14] (1,0) rectangle (8,4);
+\path[draw,semithick] (0,0)-- node[below]{$C$} (10,0)--
+ node[pos=.45,right=3pt]{$D'_0$} (12,2)-- node[pos=.55,right=3pt]{$A_0$}
+ (10,4)-- node[above]{$C$} (0,4)--node[left]{$A_1$} (0,0);
+\node[below] at (0,0) {$51$};
+\node[above] at (0,4) {$50$};
+\node[above] at (10,4) {$31$};
+\node[below] at (10,0) {$37$};
+\node[right] at (12,2) {$04$};
+\draw[densely dashed,semithick] (1,0)--(1,4) (8,0)--(8,4);
+\node at (.5,2){$P_1$};
+\node at (9.7,2){$P_0$};
+\fill[orange!70!black] (5.95,-.18) rectangle (6.05,4.18);
+\node[rotate=90] at (6.42,2){change of marking};
+\draw[<->] (3,.25)--node[midway,right]{sleeve} (3,3.75);
+\draw[->] (0,5)--node[above]{axial}(10,5);
+\end{tikzpicture}
+\caption{The aligned pentagon, drawn schematically with the two
+angular directions suppressed. The angles in the drawing have
+no metric significance. The dashed lines represent the two
+self-matches of Figure~\ref{fig:airy-crossing-bar}. The darker
+rectangle between them joins the cap disks $P_1$ and $P_0$.
+Over a vertical segment in this rectangle the transverse circle
+sweeps out an annulus (the sleeve). Joined to the pants, it
+forms the once-punctured torus whose marking changes in the
+crossed construction near the orange line.}
+\label{E:geography}
+\end{figure}

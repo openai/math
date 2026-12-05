@@ -1,0 +1,504 @@
+\section{Coherent stabilization}
+\label{D:faces}
+
+At a broken solution we want integration on the stabilized
+space to agree with iterated integration on its factors.
+This calls for a splitting of both the auxiliary parameters
+and their connections on each boundary face. A single global
+obstruction bundle would impose rank constraints on these
+splittings. Instead we keep local lists of bundles and allow
+the lists to differ by parameters with zero source.
+
+Over a neighborhood of a configuration take oriented Euclidean
+bundles $E_i$ of even rank. For each $i$ take a family of
+linear maps $a_i$ from $E_i$ to sources supported in thick
+regions of the components, as in Lemma~\ref{lem:path-glue}.
+Incorporate in $a_i$ a cutoff with closed support in the
+neighborhood. The stabilized equation has source
+\[
+                        \sum_i a_i(e_i),\qquad e_i\in E_i .
+\]
+The bundles, maps and cutoffs depend on the configuration
+alone and are smooth to the required orders on the reductions.
+A change of marked or framed description may permute
+the indices. Locally we include every index whose source
+can act there. If $a_i$ vanishes throughout a neighborhood,
+we call $e_i$ \emph{inactive} there. Adjoining this parameter
+amounts to taking the total space of the pullback of $E_i$
+to the old reduction. Integration of a normalized Thom form
+along the added fibers gives one. This is how we will compare
+integrals on charts with different lists.
+
+\begin{lemma}[Stabilization relative to the faces]\label{lem:path-faces}
+For the finite collection of problems of Section~\ref{D:trees},
+there are local auxiliary bundles and sources as above giving
+surjective stabilized linearizations along each stratum.
+There are invariant metric connections on the auxiliary
+bundles and invariant principal connections on all outgoing
+frame bundles, including those at marks. These choices can be
+made equivariantly under frame changes and permutations,
+with the following restrictions to faces.
+\begin{itemize}
+\item On a face described as an associated bundle, the list
+is the union of the lists for the factors, up to adjoining
+inactive parameters. The sources act on their respective factors.
+\item The bundles, metrics and connections split accordingly.
+For the child's connections, use the connection on the parent's
+frame bundle to form the associated connections.
+\item At a finite path endpoint the data restrict in the same
+way to those of the endpoint problem.
+\end{itemize}
+On isolated compact parts of the interior one may use ordinary
+equivariant stabilization with the same rank and support conventions.
+\end{lemma}
+
+\begin{proof}
+We work in the finite order of Section~\ref{D:trees}, so the
+factors of each face have already been treated. The main step
+is to extend their data to a neighborhood of the boundary.
+We first construct local retractions that break one neck at a
+time. These let us extend sections and forms from the faces
+while preserving agreement on intersections. We then extend
+the bundles themselves, keeping track of which labels must
+continue from chart to chart. Surjectivity near the faces
+will follow from that on the factors.
+
+\subsection*{Neighborhoods of the unperturbed solutions}
+
+The source formula must be available on fields before we
+impose the equation that uses it. We therefore define our
+data as germs on configurations near the compact solution
+set, without requiring the fields to solve the equations.
+We need continuity on these neighborhoods and enough
+derivatives on the families used in the reductions and
+subsequent extensions. We begin with the topology and
+the local cutoffs.
+
+Use the same tree types and normalized boxes as in
+Lemma~\ref{lem:path-glue}. On compact cut pieces require
+convergence in a fixed high Sobolev order $m$ modulo gauge,
+together with convergence of geometry, positions and frame
+identifications. On necks and ends impose the following
+uniform decay condition. Take $c>0$ strictly below the
+rates in the gluing proof. On a unit band at distance $d$
+from the nearer of two fixed reference cuts, weight the
+$H^m$ norm of the fields in cylindrical units by $e^{cd}$.
+Along a convergent sequence the supremum of the weighted
+norms over all its bands with $d\ge T$ must tend to
+zero as $T\to\infty$. Use the same convention on half-lines at
+breaks, ends and marks, with $d$ measured from the single
+cut and with limiting frames. The frame extensions define
+charges as before. By the Chern--Simons formula and the decay,
+these charges add under openings.
+
+Measure the band norms in gauges in which the full connection
+form is small. For frame comparisons we can pass to the
+slice gauge, allowing the loss of one order on the temporal
+component. Alternatively, we can test the curvature and
+spinor by covariant derivatives through orders $m-1$ and
+$m$, respectively. To see the equivalence on slightly
+narrower bands, start in local Coulomb gauges with the
+small-curvature bound. Kato's inequality and Sobolev embedding
+bound the lower curvature derivatives. Absorbing the small
+$L^4$ coefficient in the first-order curl-div estimate as
+in Proposition~\ref{D:puncture} gives a $W^{1,p}$ bound on
+the connection for $p>2$. Product estimates and comparison
+of ordinary with covariant derivatives then give the higher
+bounds. By the gauge transformation equation the transitions
+are close to constants to the corresponding order. On a
+fixed good cover of the simply connected band, propagate
+these constants from one patch to the next. Two paths in
+the nerve can be compared by finitely many triangles, so
+the mismatch has the same error bound. After these constant
+changes of frame, patch the gauges by a partition of unity,
+projecting back to the group in an equivariant tubular
+neighborhood.
+The resulting bound on the smaller band is uniform.
+
+A countable local basis is obtained by moving the compact
+cuts farther out and tightening the tolerances on the
+compact pieces, the frames and the weighted suprema beyond
+the cuts. Keep the reference cuts for the weights fixed.
+To see that strict bounds with a margin persist, continue
+the boxes near a configuration satisfying them, allowing
+further edges to open. On long necks the change of description
+shifts distances by bounded amounts. Indeed, at a change
+of scale we recenter the smaller box at the image of its
+center before allowing a bounded offset in its own units.
+The coordinate changes and changes of units thus have bounded
+derivatives on bands. Far out, the uniform decay absorbs the
+bounded change of weight. On any finite set of bands, use
+strong continuity of pullback in the given order. Frame
+comparisons persist as well, by continuity on finite bands
+and integrability of the exponentially decreasing transport
+coefficients on the tails. In particular the identification
+by residual constants in slice gauge has the prescribed
+limit at a break.
+
+These arguments show that a convergent sequence eventually
+satisfies every strict test passed with a margin by its limit.
+Conversely, if no test neighborhood of a point lies in a
+given set, the countable tests give a sequence outside the
+set tending to that point. The separation argument for
+solutions applies here too. Nonzero curvature detects
+positive-charge components, special positions detect ghosts,
+and smallness on the intervening bands rules out additional
+scales in a second description of the limit. The frame
+comparisons and the local uniqueness of the normalizations
+then identify the two descriptions. Thus the neighborhood
+germs are Hausdorff.
+
+For partitions of unity we need only separate \emph{solutions}
+by smooth observations on configurations. In a box we can
+use low-order tests of the fields in slices on compact pieces,
+together with frames, positions and inverse lengths. These
+distinguish the center solution from every other solution
+in the box, since even the kernel coordinates of the implicit
+chart can be obtained this way. In a compact neighborhood
+of the center in the solution set, finitely many tests
+therefore separate the center from the relative frontier.
+They give a cutoff equal to one near the center and zero
+near the frontier, which extends by zero as a germ.
+
+We will repeatedly use the following shrinking argument.
+Suppose a compatibility condition holds as a germ wherever
+two compact patches meet. The closure of the set of failures
+on the overlap, viewed in the product of the two charts,
+misses the product of the compact patches. Indeed, a limit
+in that product would lie over a common point by Hausdorffness,
+and compatibility holds on a neighborhood there. The tube
+lemma now gives neighborhoods of both patches on which the
+condition holds on the overlap. This works also for finite
+products and with a compact group as an additional factor.
+
+\subsection*{Breaking one neck while preserving the other faces}
+
+Let $D_j$ be the face of a tree chart where the $j$-th
+neck breaks. We construct a local retraction $r_j$ onto
+$D_j$ with the property
+\[
+                        r_j(D_i)\subset D_i\cap D_j
+                        \qquad(i\ne j).
+\]
+On a neck of length $L$, take a collar of fixed width
+about the middle. In a small cylinder gauge cut off the
+fields to the flat connection and zero spinor on both
+sides of the middle. Extend each half by the flat field
+with the corresponding frame. For a point insertion,
+express the fields on the child in its rescaled spinor
+and two-form units, pull back the gauge frames and
+normalize the spin frames by the metric. Changing the
+residual frame coordinate in this local construction
+acts on the result by the same constant frame change.
+On a stretch, take the lengths within each resulting
+factor from its remaining necks. At a finite path
+endpoint use the collar retraction in the path parameter.
+
+Use the original centered boxes with slightly smaller
+outer collars if necessary. Read the position and scale
+of each descendant of the cut edge in its own component
+coordinates. The operation then preserves all other
+breaks and the limiting frames there, as required.
+Set $r_j$ equal to the identity on $D_j$. The fields it
+produces need not satisfy the equations.
+
+We check continuity on configurations and then
+differentiability on the families used in the reduction.
+To cut off the connection on the middle collar, use
+a full annular Coulomb gauge relative to the flat
+connection. This preserves the Sobolev order, including
+that of the temporal component. As $L$ tends to infinity,
+the weighted norms tend uniformly to zero far out on
+each half, including the band where we cut the field
+off. On compact pieces the comparisons are strongly
+continuous, with a collar to spare. This proves continuity.
+
+For differentiability, start with the families of
+Lemma~\ref{lem:path-glue} in which the source on the thick
+regions varies freely. The neck equations are homogeneous.
+On the half measured from either cut, the fields in
+cylindrical units and their derivatives to any prescribed
+finite order on the reduction are bounded at distance $t$
+by $C e^{-\delta t}$ for some $\delta>0$. This
+estimate includes differentiation in the inverse lengths.
+Differentiating the middle cutoff in $1/L$ costs powers
+of $L$ multiplied by $e^{-\delta L/2}$. The comparison of end
+frames uses transport with integrable exponentially
+decreasing coefficients. The tails of this transport
+and their parameter derivatives satisfy the same estimates
+with a smaller exponent, including the terms from moving
+the endpoint at the middle. A change of centered boxes
+shifts logarithmic lengths by bounded smooth terms and
+changes component units to leading order by smooth
+similarities. The estimates thus hold simultaneously
+on all remaining open necks. Take the exponent $c$ in the
+configuration topology below the decay rates used here.
+
+It remains to check the Sobolev orders on compact
+pieces, since the pullback of a source will be used in
+the implicit equations themselves. Transfer supported
+sources in Coulomb frames on compact balls, using
+the units of the rescaled spinor derivative for the
+Dirac source and those of a rescaled two-form for the
+curvature source. Pullback by a fixed coordinate change
+preserves Sobolev order. Gauge comparison gains a derivative,
+by the gauge transformation equation or the Neumann
+slice construction on a slightly larger ball. In
+differentiating a composition of moving pullbacks once,
+each term loses at most one field derivative. Indeed,
+only one factor is differentiated, and all the others
+preserve both Sobolev orders. Low-order observations
+suffice to choose the remaining frame constants and centers.
+If a middle collar lies in a compact part of another
+box, use the full annular gauge comparison there as well.
+
+The cut fields thus retain the compact-part regularity,
+decay and frame estimates needed for another retraction,
+even in a different chart. For higher derivatives use
+a finite reserve of Sobolev orders as in
+Lemma~\ref{lem:path-glue}. Supports stay in thick
+regions after shrinking. Indeed, when a source is chosen on a
+marked problem, its support already avoids the attaching
+points of further factors.
+
+\subsection*{Extending sections and forms}
+
+Suppose the prescribed sections $b_j$ on the faces agree
+on intersections. In local frames, if $b$ already extends
+the data on $D_1,\ldots,D_{j-1}$, replace it by
+\[
+                       b+r_j^*(b_j-b|_{D_j}).
+\]
+The correction restricts to zero on every previous face
+because $r_j$ maps that face into the intersection.
+Thus the retractions need not commute. For supported
+sources use the local identifications on their compact
+supports. Patch the extensions by partitions of unity.
+
+The same formula works for forms, using tangential
+restriction to each face. Here we interpret a form
+by pullback to families on which the observations
+defining it and the frame changes are differentiable.
+This includes the reductions and their successive
+retractions. On each such family the formula preserves
+all earlier restrictions, as do partitions of unity
+and compact group averaging. No differentiable structure
+on the entire configuration space is needed.
+
+Metrics extend by convex combination near the faces.
+For connections use the extension formula on differences
+of connections in local frames. The transformation law
+preserves agreement after pullback. Projection to metric
+connections for the extended metric leaves the prescribed
+metric connections unchanged. The frame bundles at marks
+admit the required local trivializations by taking
+orthonormal spin axes in component units and comparing
+gauge frames by the limiting cylinder frames.
+
+\subsection*{Induction for the bundles and lists}
+
+On each face take the union of the factor lists. To
+associate a connection on a child's bundle, use the
+child's invariant connection in the fiber direction
+and the principal connection on the parent's frame
+bundle for horizontal transport. In a varying local
+frame the extra derivative in the group direction
+is cancelled by the principal connection. This
+description applies on every test family above.
+Horizontal lifting in successive associated bundles
+gives the same transport regardless of the order of
+association. Thus the prescriptions agree at corners,
+as can also be seen by retaining all frames on the
+product before taking the quotients.
+
+To use the extension formula, we must know which bundles
+to extend. A source may cease to act in one chart while
+its bundle and connection are still needed in an
+overlapping chart. We keep two margins around the
+locus where it can act.
+
+Locally, call the copy of the base carrying label $i$
+a \emph{sheet}. On overlaps common labels are identified
+by locally constant permutations. On the part of the sheet
+over solutions let $A_i$ be the locus where $a_i$ is
+nonzero as a germ on configurations. A zero germ means
+vanishing on a neighborhood, so $A_i$ is relatively closed.
+Keep an open set $V_i$ and a closed \emph{core} $K_i$
+on the sheet over solutions, with
+\[
+                      A_i\subset V_i\subset K_i.
+\]
+The union of the cores is compact with finite fibers over
+the solution set. The sheet, its identifications and
+its bundle data are defined on a full configuration
+neighborhood of the core, as germs. In particular
+overlap identifications hold also where some necks
+have opened and the fields no longer solve the original
+equations. By the shrinking argument above, it suffices
+to keep the cores themselves over solutions.
+
+We require all these choices to respect the group actions.
+On a face the open sets and cores must restrict exactly
+to those prescribed there, and the data must agree as
+germs along the prescribed cores. We carry out the
+induction in four steps.
+
+\paragraph{Agreement on the union of faces}
+Each core label at a corner comes from a single
+factor and continues to every incident face. Its
+identifications agree on intersections by associativity
+and the inductive agreement of germs, which includes
+partial openings and neighborhoods of the cores.
+After shrinking, no other core labels can occur nearby,
+by compactness of the cores. The prescribed $V_i$ fit
+together to give an open set on the union of incident
+faces. In particular a label active on even one face
+at a corner lies in the interior of its core on
+\emph{every} incident face. This is the reason for
+keeping $V_i$ separately from $K_i$.
+
+\paragraph{Continuation of the sheets}
+Cover the boundary solutions by finitely many compact
+patches inside charts in which the core labels are
+separate and defined with a margin. In each chart
+continue each sheet to a neighborhood in configurations
+of its portion of the core over the patch. Near a
+common point of two patches, the identification
+of labels is locally constant, as is the distinction
+between any two different labels. Hence it extends
+uniquely as a locally constant germ there.
+The shrinking argument makes the cocycle rule
+hold on triple overlaps, since it holds near every
+coincident triple of core points.
+
+The resulting sheets are Hausdorff near the cores.
+Indeed, near any base point one may use the finite
+list of sheets there and identify with it the sheets
+from other patches passing through the point.
+Compactness excludes any more core labels nearby.
+The same continuation over the product of the compact
+group with the cores gives an action as germs.
+Shrink until all translates and double translates
+of points near the cores are defined and satisfy
+the action law. Saturating a still smaller neighborhood
+then gives an invariant neighborhood with an action.
+
+\paragraph{Extension of the bundles}
+On the union of faces, first choose local frames
+compatible on intersections. In increasing order of
+face dimension, extend the frame matrices from the
+intersections by the linear extension formula and
+shrink to retain invertibility. A finite partition
+of unity now gives finitely many sections spanning
+the fibers near the compact core.
+
+For an equivariant construction, approximate these
+sections by convolving along the compact group
+with finite sums of matrix coefficients, using
+the Peter--Weyl theorem. The approximations still
+span the fibers over the core if sufficiently close,
+and their translates span a finite-dimensional
+representation. Evaluation gives an equivariant
+surjection from the trivial bundle with this
+representation as fiber. Taking its adjoint embeds
+the given bundle into a representation bundle.
+
+Extend the orthogonal projector onto the image by
+the linear extension formula, patch the extensions,
+symmetrize and average over the group. Near the
+prescribed data the resulting self-adjoint operator
+has no eigenvalue $1/2$. Its spectral subspace for
+eigenvalues above $1/2$ gives the desired extension
+of the bundle. Continue its orientation from the
+faces, and extend its metric, connection and
+source map $a_i$.
+
+\paragraph{Extension of the margins}
+On the continued sheets over solutions, extend the
+prescribed open set to a relatively compact invariant
+open set $V_i$ whose closure meets the boundary
+only in the old core. This can be done in any
+neighborhood of the old core. For example, take
+balls about points of the prescribed open set,
+with radii tending to zero at its frontier and
+small enough to preserve the restriction to the
+boundary. Here the sheets over the compact metrizable
+solution space admit invariant metrics.
+Take $K_i$ to be the union of $\overline{V_i}$ and
+the old core.
+
+On the boundary the loci of nonzero source germs
+are compact within the prescribed open sets. We
+can thus cut off the extended $a_i$ so that
+$A_i\subset V_i$, keeping the cutoff one near
+those loci. Elsewhere on the boundary the prescribed
+source germ is zero, so the cutoff preserves
+agreement there too. Average to make the choices
+invariant.
+
+\subsection*{Surjectivity near the boundary and in the interior}
+
+Extend the connections on outgoing frame bundles
+by the same procedure for forms. This completes
+the extension of the data. On each face, surjectivity
+along the stratum follows from the factor problems.
+To apply Lemma~\ref{lem:path-glue} we may temporarily
+add columns giving surjectivity with the geometry
+fixed. On the enlarged reduction the extra parameter
+map is transverse to zero along the face stratum
+by the surjectivity just proved, which allows geometry
+to vary. This transversality persists nearby, so we
+can set the extra parameters to zero and obtain
+surjectivity near the boundary.
+
+On the remaining compact part of the interior,
+choose thick columns spanning the cokernels and
+localize them by cutoffs. The same approximation
+by matrix coefficients gives equivariant source
+maps from finite-dimensional representations, since
+spanning the cokernels is an open condition.
+Doubling the representations gives oriented even
+rank. Choose their cores away from the boundary.
+This completes the induction.
+\end{proof}
+
+\subsection{Uniform parameter radii}
+
+The data so far have been specified as germs. In a
+fixed finite diagram we can take a common positive
+radius for the parameters on which the identifications
+needed for integration all hold.
+
+Indeed, cover the compact solution sets by finitely
+many charts with full local lists, including their
+margins. Near a solution on an overlap use the
+union of the lists, identifying the nearby core
+labels in a single chart about the solution.
+Any missing label is inactive where it is adjoined.
+In this common list the reductions agree, with
+free fiber variables for the added parameters.
+
+Choose smaller patches with relatively compact
+closures in the larger reductions, whose interiors
+still cover the solutions. Any sequence in these
+patches with parameters tending to zero has a
+subsequence converging in a larger chart to an
+unperturbed solution. Consequently, for small radii
+the interiors still cover the shrunk patches including
+their frontiers, after passage to common lists with
+room in the free variables. If an overlap identification
+failed for arbitrarily small radii, a subsequence
+would limit to an overlap of the compact solution
+patches, where the identification holds as a germ.
+Compactness of the group gives the same conclusion
+for translates. Applying the argument on both sides
+of each face identification shows that the face
+integrals use the full products of the factor
+neighborhoods at small parameters.
+
+We take the Thom forms supported within these radii
+and integrate out inactive parameters in a common
+list. The compactness argument concerns only the
+local reductions near the original solutions. It
+requires no bound on solutions of perturbed equations
+outside these neighborhoods.

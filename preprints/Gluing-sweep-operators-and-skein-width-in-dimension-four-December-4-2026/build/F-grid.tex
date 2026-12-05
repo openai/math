@@ -1,0 +1,37 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,line cap=round,
+ wire/.style={blue!60!black,line width=1.1pt},
+ slot/.style={teal!60!black,fill=teal!21,thick},
+ pad/.style={teal!8},
+ cut/.style={dashed,black!60}]
+\draw (0,0) rectangle (13,4.8);
+\path[fill=teal!9]
+ (1,0.5) rectangle (11,2)
+ (3,3) rectangle (7,4)
+ (8,2.8) rectangle (11,4.5);
+\draw[wire] (0,1.25)--(13,1.25);
+\draw[wire] (0,2.4)--(.9,2.4) .. controls (2,2.4) and (1.8,3.5) .. (2.8,3.5)
+ --(13,3.5);
+\draw[slot] (1.5,.5) rectangle (10,2);
+\draw[slot] (3.5,3) rectangle (6.2,4);
+\draw[slot] (8.4,2.8) rectangle (9.7,4.5);
+\foreach \x in {1,3,7,8,11}
+ \draw[cut] (\x,-.1)--(\x,4.9);
+% expand cut between A,B.
+\filldraw[fill=orange!28,opacity=.9] (4.5,0) rectangle (5.5,4.8);
+\draw (4.5,.5) rectangle (5.5,2) (4.5,3) rectangle (5.5,4);
+\draw (5,0)--(5,4.8);
+\foreach \x/\i in {4.75/1,5.25/2} {
+ \node at (\x,3.5) {$b_\i$};
+ \node at (\x,1.25) {$a_\i$};
+}
+\draw[->] (0,5)--(2,5) node[above] {time};
+\end{tikzpicture}
+\caption{A grid with time increasing to the right. Dark rectangles
+represent slots. Light rectangles extend them by product wires to
+the dashed cuts. The highlighted cut meets two slots and is expanded
+to show simplicial degree two. Its output string consists of $a_1$
+beside $b_1$, followed by $a_2$ beside $b_2$.}
+\label{F:gridpic}
+\end{figure}

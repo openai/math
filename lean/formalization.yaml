@@ -769,6 +769,11 @@ sources:
     id: ../preprints/The-Euclidean-Steinitz-Bergstrom-theorem-September-24-2026/The-Euclidean-Steinitz-Bergstrom-theorem-September-24-2026.pdf
     type: article
 
+  - title: "The exact Yamabe invariant of an exotic four-sphere"
+    authors: ["OpenAI"]
+    id: ../preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf
+    type: article
+
   - title: "The Exponential Time Hypothesis is False"
     authors: ["OpenAI"]
     id: ../preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf
@@ -1795,6 +1800,10 @@ status:
     - comparator_config: ComparatorChallenges/SingletonLoopMatching.json
       declaration: OAI.LoopMatching.fullEndpoint
       file: OAI/Computability/LoopMatching/Main.lean
+
+    - comparator_config: ComparatorChallenges/SmoothPoincare.json
+      declaration: OAI.Geometry.SmoothPoincare.smooth_dimension_four_false
+      file: OAI/Geometry/SmoothPoincare.lean
 
     - comparator_config: ComparatorChallenges/SmoothYau.json
       declaration: OAI.YauCounterexamples.sphere_three

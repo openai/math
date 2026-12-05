@@ -1,0 +1,49 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,
+   cut/.style={blue!50!black,line width=0.7pt}]
+   \foreach \s in {-1,1}{
+     \path[fill=blue!6] ({6*\s},3) -- ({2*\s},.96)
+       -- ({2*\s},-.96) -- ({6*\s},-3) -- cycle;
+     \draw[cut] ({6*\s},3) -- ({2*\s},.96)
+       -- ({2*\s},-.96) -- ({6*\s},-3);
+     \path[fill=blue!6] (-6,{3.6*\s}) rectangle (6,{4.5*\s});
+     \draw[cut] (-6,{3.6*\s}) -- (6,{3.6*\s});
+     \draw[densely dashed] (-2,{.96*\s}) -- (2,{.96*\s});
+     \node at ({4.9*\s},0){$K_O$};
+     \node at (0,{4.05*\s}){$F$};
+   }
+   \node at (1.25,2.2){$12$};
+   \node at (1.25,-2.2){$45$};
+   \node at (-3.9,1.5){2};
+   \node at (3.9,1.5){2};
+   \node at (-3.9,-1.5){4};
+   \node at (3.9,-1.5){5};
+
+   \node[left=3pt] at (-2,0){slot};
+   \node[right=3pt] at (2,0){slot};
+   \node at (.8,1.21){match};
+   \node at (.8,-1.21){match};
+   \node[below left] at (6,3.6){page};
+   \node[above left] at (6,-3.6){page};
+
+   \begin{scope}[red!52!black]
+     \draw (-2,0)-- (2,0) (0,3.6) -- (0,-3.6);
+     \foreach \p in {(-2,0),(2,0),(0,3.6),(0,.96),(0,0),(0,-.96),(0,-3.6)}
+       {\fill \p circle[radius=1.55pt];}
+     \node[above left] at (0,0){core};
+   \end{scope}
+\end{tikzpicture}
+
+\caption{The cuts near polygon $3$ in Figure~\ref{fig:short-polygon},
+with the torus directions suppressed. The shaded parts belong to
+$O$ (left and right) and to the positive handlebodies (top and
+bottom). The sloping edges are labeled by their seams in $Y$. The two
+upper edges belong to the same seam. The upper and lower white
+strips lie in bars $12$ and $45$, respectively. The white region contributes to $G_-$. The
+dashed cuts separate the central disk cap from the bars. Along
+the red paths a torus can be moved from the core to a slot or
+to a peripheral curve on a Heegaard page. The diagram omits
+the compression handles and the embeddings in those pages.}
+\label{X:polygon}
+\end{figure}

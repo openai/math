@@ -1,0 +1,252 @@
+\section{Coherent orientations}\label{D:orient}
+
+Section~\ref{sec:equations} gives two possible orientations for
+each manifold and charge. If we choose them independently, the
+connected-sum law will carry undetermined signs. We first show
+that gluing through a round cylinder gives a multiplication on
+these pairs of choices, even at charges for which there are no
+solutions. On the standard sphere it will suffice to choose
+orientations at four basis charges and extend multiplicatively.
+We then transfer the choices to every other manifold by placing
+all the charge in a ball. No multiplication rule is needed for
+point insertions, whose boundary integrals will vanish.
+
+\subsection*{Determinant and frame conventions}
+
+For a Fredholm operator $T$ we use the graded line
+\[
+  \det T=\det(\ker T)\otimes\det(\operatorname{coker}T)^*,
+  \qquad |\det T|=\operatorname{ind}T\bmod 2 .
+\]
+Equivalently, if adjoining a space $E$ of columns makes $T_E$
+surjective, then $\det T=\det(\ker T_E)\otimes(\det E)^*$.
+We take the auxiliary spaces to be oriented and even-dimensional.
+
+On the completion we use the gauge-fixed determinant of
+Section~\ref{sec:equations}. For a problem with one frame, include
+one copy of $\mathfrak g$ in the domain, in addition to any
+parameters. Fix an orientation of $\mathfrak g$ and use it
+whenever we add a frame or divide out a redundant frame.
+At a solution, the tangent sequence for the stabilized equation
+modulo gauge identifies this determinant with the one computed in
+a slice. With $E$ oriented, it gives an orientation of the
+stabilized solution space.
+
+This comparison extends over the whole space of fields. Indeed, one
+may compute the slice derivative on the completion by adjoining
+the slice condition and cancelling the gauge directions against
+it by the gauge-fixing isomorphism. Away from a zero, the
+derivative of the equations along an infinitesimal gauge
+transformation is the infinitesimal action on the residual,
+of order zero in the gauge variable. Changes of slice or of
+connection used to differentiate the equation section thus
+give lower-order terms in local gauge charts. Straight-line
+homotopies identify the orientations. The supported sources
+of Lemma~\ref{lem:path-glue} also leave the symbol unchanged.
+Their field derivatives are compact, since they depend on
+gauge comparisons and finitely many observations. Hence on
+the interior of a stabilized chart we have the completion
+orientation. It extends uniquely across the faces of the chart,
+as we see by taking a small corner box with connected interior.
+
+At charge zero, orient the framed anti-self-duality operator
+so that the trivial flat connection counts positively. Orient
+the Dirac operator there by its quaternionic symmetry. Indeed,
+quaternionic unitary coordinates on the constant multiplicity
+space $W$ identify the real twisted spinors with copies of the
+ordinary spin bundles. In each quaternionic pair of coordinates
+on $W$ the reality condition determines the second spinor from
+the first. The ordinary Dirac operator on these copies
+is quaternionic linear. Its kernel and cokernel carry their
+quaternionic orientations, with positive sign on an invertible
+block. The choices of quaternionic unitary coordinates form
+a connected space.
+
+\begin{lemma}[Multiplicative orientations]\label{D:orientlem}
+On every manifold under consideration and at every charge,
+one can choose a determinant orientation natural under oriented
+diffeomorphism and extending the charge-zero convention above.
+At fixed geometry, before quotienting by translations, gluing
+along a through neck takes the ordered product of the framed
+parent and framed child orientations to the chosen orientation
+of the glued problem framed at the parent's incoming end.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal O(X,q)$ for the two-element set of orientations
+of the framed determinant over the fields on $X$ at charge $q$.
+We construct a map
+\[
+  \mathcal O(X,q)\times\mathcal O(Y,q')
+          \longrightarrow \mathcal O(X\#Y,q+q')
+\]
+that reverses sign when either input is reversed.
+
+\subsection*{The product at a through break}
+
+At a pair of solutions, stabilize the cut operators of
+Lemma~\ref{lem:path-glue} with geometry fixed. At infinite
+length the transmission graphs split. The space of framed
+pairs is an associated bundle over the framed parent, with
+fiber the entire framed child. In particular the child's
+incoming frame contributes to the vertical determinant.
+Thus the two orientations, in the indicated order, orient
+the stabilized kernel at the break. Continue this orientation
+to large finite lengths and compare it with the two
+completion orientations. The one that agrees, after accounting
+for the stabilizing spaces, is the product.
+
+This comparison is locally constant in continuous families.
+To compare two stabilizations, use both sets of columns.
+The projection of the enlarged kernel onto the additional
+parameters is surjective, with kernel the previously stabilized
+kernel. Its determinant sequence cancels the additional
+orientation against that of the additional parameters.
+Moving the cuts within the small homogeneous collars also
+preserves the comparison, since restriction identifies the
+kernels for the same equations. If two extensions of the
+columns agree at the break, interpolate between them.
+Surjectivity at the break persists for sufficiently long
+necks throughout the interpolation.
+
+\subsection*{Defining the product without solutions}
+
+In each charge take a test field that is flat with zero spinor
+far out on the joining end. We may use arbitrarily small
+coordinate balls for the gluing, with round ends carrying
+the ASD and linear Dirac equations. To make the test field
+a solution, prescribe its equation residual as a supported
+source. We explain why the comparison just made applies to
+this forced equation and gives the same product for all test fields.
+
+Add an auxiliary gauge frame in the interior of each piece.
+Such a frame removes isotropy even on a connected compact
+subdomain containing it. We may therefore specify the source
+in a slice on that subdomain, for example by taking it constant
+in the slice and transporting it by gauge. Its field derivative
+is compact. Two such formulas with the same value at the
+test field can be interpolated while keeping the field a solution.
+The extra frames contribute oriented fibers on both sides of
+the determinant comparison and will be cancelled at the end.
+
+We still need thick columns spanning the cokernel on the
+completion. The source formula may be nonlocal, so we allow
+the thick regions supporting the columns to increase toward
+the punctures. A cokernel functional on the equation targets
+that annihilates all such columns is supported at the punctures.
+Outside the compact subdomains used in the formula, however,
+we may test against arbitrary field variations supported
+there, since regauging does not change the image at a zero.
+The functional thus solves the ordinary adjoint system near
+the punctures on the completion. The adjoint has injective
+symbol, so the functional is smooth there and must vanish.
+Finite dimensionality of the cokernel now gives finitely many
+columns. Place the cuts beyond both their supports and the
+subdomains defining the source. The kernel and range comparisons
+in Lemma~\ref{lem:path-glue} then use the same source derivative
+on the compact pieces and homogeneous equations on the collars.
+
+An actual solution can be joined to a test field of this kind.
+On each joining end, cut far enough out that the fields are
+small. Scale the prescribed spectral boundary data to zero
+and solve the homogeneous half-cylinder problem.
+Extend the resulting deformation into the core by a cutoff
+on a fixed collar where the half-cylinder fields are smooth.
+The residual stays supported in a fixed thick region, and
+we choose the source formula itself to be zero at the start.
+Other ends can be completed or flattened at the same time.
+Once the tails are flat, fix the bundle and its tail
+trivializations, interpolate the fields on the core, and
+again supply the residual as a source. The uniqueness of
+the framed bundle isomorphism class at each charge permits
+these identifications. Metrics and lower-order terms away
+from the joining cylinder can likewise be interpolated.
+Covering these deformations by local stabilizations proves
+independence of the test fields and agreement with the
+product at actual solutions.
+
+\subsection*{Associativity and frame changes}
+
+On a chain of pieces choose flat test tails and independent
+source formulas on the pieces, retaining the auxiliary frames.
+The test fields then glue exactly on any open neck. In the
+chart for the whole chain we may open all necks at once or open
+one at a time, treating each opened neck as interior in the next
+comparison. Both continuations give the same orientation.
+This proves associativity.
+
+To change the location of the incoming frame, use both
+locations and cancel the extra oriented frame fiber on
+either side. Likewise at a join we may restore the common
+neck frame by undoing the quotient by simultaneous constant
+gauge changes. There is then a frame on each side of the
+neck, so either piece can serve as parent. Adding and
+removing these frame variables commutes with continuation.
+Inversion of a frame coordinate preserves orientation
+because $\dim G$ is even, and neither the frame blocks nor
+the fixed-geometry determinants acquire a sign on permutation.
+In this argument all auxiliary frames used to define sources
+are retained throughout. Changing the incoming frame or
+restoring the neck frame thus requires no change of the
+source formula.
+
+The product is natural under transport of the ball gluing
+by oriented diffeomorphisms. Moving parametrized balls and
+their spin identifications by isotopy has no effect on the
+comparison. Indeed, isotopies of a fixed completion act
+trivially on orientations, gauge transformations preserve
+them, and a change of spin lift by a sign is realized by a
+central gauge transformation. At charge zero the product
+preserves our convention. Test at the trivial solution,
+where the framed ASD operator is surjective with zero
+kernel. In trivial frames the Dirac operator admits
+quaternionic stabilizations throughout the gluing, including
+on the cylinder.
+
+\subsection*{Transferring charge from the standard sphere}
+
+Identify connected sums of standard spheres with $S^4$ using
+concentric cylinder coordinates. The product on the sets
+$\mathcal O(S^4,q)$ is associative by the chain construction
+and variation of the cylinder lengths. It is also commutative.
+Reversing the cylinder and reflecting an angular coordinate
+interchanges the two pieces by a rotation of the completed
+sphere. This rotation is isotopic to the identity, and we
+have just checked that changing the parent introduces no sign.
+No isotopy assumption on general diffeomorphisms of $S^4$
+is needed.
+
+The preferred orientation at zero is idempotent.
+Multiplication by it is a bijection on each two-element set,
+hence acts as the identity. Choose one orientation for each
+positive basis vector of $\mathbb Z^4$. At the negative of
+each vector choose the unique orientation whose product with
+the first gives the preferred orientation at zero.
+Associativity and commutativity now extend the choices
+multiplicatively to the whole lattice.
+
+For general $X$, use standard ball replacement to identify
+$X\#S^4$ with $X$. Take the product of the preferred
+orientation at $(X,0)$ and the chosen one at $(S^4,q)$.
+This recovers the choice already made when $X=S^4$ and
+the charge-zero convention when $q=0$. It is natural under
+every oriented diffeomorphism, since the charge-zero
+orientation is natural and the parametrized ball can be
+moved by isotopy.
+
+Finally, in forming $(X,q)\#(Y,q')$, attach the two
+charge-carrying spheres away from the balls used to join
+$X$ to $Y$. By associativity and independence of the
+parent, we may first join the charge-zero pieces. Move the
+second sphere's attaching ball into the first sphere and
+use concentric annular coordinates for the nested ball
+replacements. The two spheres then combine with the
+orientation chosen at $q+q'$. This is precisely the
+prescription for $(X\#Y,q+q')$.
+\end{proof}
+
+By continuity the through-face rule holds on stabilized
+neighborhoods of solutions, with the factor orientations
+on the face. On a point-bubbling face the extended orientation
+and the product orientation differ at most by a locally
+constant sign.

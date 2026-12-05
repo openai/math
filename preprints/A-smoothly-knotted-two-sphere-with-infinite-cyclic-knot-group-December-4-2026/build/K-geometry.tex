@@ -1,0 +1,431 @@
+\section{The knot as a belt sphere}\label{sec:slab}
+
+We build $Y$ from the product of a circle with the exterior of a
+three-component link in $S^3$. Meridional fillings at all three
+components would give $S^1\times S^3$. We change two slopes and
+replace the third filling by the product of a circle with another
+knot exterior. The link is arranged so that moving a single framed
+surgery circle from one component to the next lets us undo all
+three changes. What remains is surgery on the circle factor of
+$S^1\times S^3$.
+
+\begin{proposition}\label{prop:surgery}
+There is a closed oriented smooth four-manifold $Y$ with a framed loop
+$\tau$ such that $\pi_1Y=\langle\tau\rangle\cong\mathbb Z$ and
+framed surgery on $\tau$ gives the standard $S^4$. The belt sphere
+$K$ of this surgery has exterior $Y\setminus\operatorname{int}\nu\tau$,
+and ordinary surgery on $K$ recovers $Y$.
+\end{proposition}
+
+\subsection{The marked slab}
+We first construct the link and compute its peripheral elements in
+the two three-manifolds obtained by filling its first component.
+Write $E_B$ for the exterior of a link $B$ in the indicated
+three-manifold. For a knot, $\mu_B$ denotes the positive meridian
+and $\lambda_B$ the zero longitude when one is specified.
+Path products are read in order of travel.
+
+Let $D$ be a disk with coordinates $(u,v)$ and let $p,q,r$ lie in that
+order on $v=0$, with $p$ to the left of $u=0$ and $q,r$ to its right.
+Orient the ball $D\times[0,1]$ by $(u,v,t)$. We call this ball a \emph{slab}. In the plane $v=0$
+place three boundary-parallel arcs. Take a bottom arc from $q$ to $p$,
+a top arc from $p$ to $q$, and the vertical arc at $r$ oriented upward.
+Let $C$ bound the patch $u\leq 0$ in the boundary sphere, with
+orientation opposite to the one induced by the patch. Push $C$
+slightly into the slab to obtain the drilling circle $L_0$. See Figure~\ref{fig:marked-slab}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.86,>=stealth,font=\small, line join=round]
+\begin{scope}
+  \draw[rounded corners=2pt,black!65] (-2.05,0) rectangle (2.55,2.85);
+  \draw[line width=.85pt] (-1.2,0) .. controls (-1.2,.72) and (.75,.72) .. (.75,0);
+  \draw[line width=.85pt,->] (.14,.47) -- (-.09,.52);
+  \draw[line width=.85pt] (-1.2,2.85) .. controls (-1.2,2.13) and (.75,2.13) .. (.75,2.85);
+  \draw[line width=.85pt,->] (-.3,2.31) -- (-.06,2.32);
+  \draw[line width=.85pt] (1.82,0) -- (1.82,2.85);
+  \draw[line width=.85pt,->] (1.82,1.28) -- (1.82,1.64);
+  \foreach \x/\l in {-1.2/p,.75/q,1.82/r}
+    {\fill (\x,0) circle (1.5pt); \fill (\x,2.85) circle (1.5pt);
+     \node[below] at (\x,0) {$\l$}; \node[above] at (\x,2.85) {$\l$};}
+  \foreach \y in {0,2.85}
+    {\draw[fill=white,line width=.7pt] (0,\y) circle (2.4pt);}
+  \node at (.25,-.86) {The arcs in $v=0$};
+\end{scope}
+\begin{scope}[xshift=6.9cm]
+  \draw[rounded corners=2pt,line width=.85pt] (-1.72,0) rectangle (1.72,2.85);
+  \draw[rounded corners=4pt,dashed,line width=.65pt] (-1.54,.16) rectangle (1.54,2.69);
+  \draw[line width=.85pt,->] (1.72,1.23) -- (1.72,1.75);
+  \node[right] at (1.72,1.55) {$C$};
+  \node[right] at (-1.54,1.4) {$L_0$};
+  \foreach \y in {.49,2.36} {\fill (0,\y) circle (2pt);}
+  \node[below] at (1.72,0) {$v>0$};
+  \node at (0,-.86) {The drilling circle in $u=0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two sections of $D\times[0,1]$, with $t$ increasing upward.
+The open dots on the left are the intersections with $C$. The solid dots
+inside the right panel are the intersections with the arcs. The top disk
+is identified with the bottom disk by a half twist interchanging $q$
+and $r$. In the right panel the solid curve $C$ is pushed into the
+ball to give the dashed curve $L_0$ before the disks are identified.}\label{fig:marked-slab}
+\end{figure}
+
+On each end disk choose the basepoint $*$ on the $v>0$ side of
+$\partial D$, just to the right of $u=0$. Approach the punctures
+$p,q,r$ from $v>0$ along paths for which the positive disk
+meridians $P,Q,R$ have product $\partial D$. Identify
+the top with the bottom by the half twist fixing $p$ and the outer
+boundary and acting by
+\[
+       (P,Q,R)\longmapsto(P,R,R^{-1}QR).
+\]
+It takes $q$ to $r$ on the $v>0$ side of the joining interval and
+preserves $PQR$. The three arcs close to one knot $A$. The mapping torus of the
+unpunctured disk is a solid torus, identified with the exterior of an unknot
+$U_0\subset S^3$. Fix the identification with
+\[
+ w=\partial D=\lambda_{U_0},\qquad
+ d=(\{*\}\times[0,1])/{\sim}=\mu_{U_0}.
+\]
+In particular, filling $d$ in dimension three restores $S^3$,
+whereas filling $w$ gives $S^1\times S^2$.
+
+\paragraph{Peripheral words.}
+Let $G_0$ be the fundamental group of the slab with the arcs and
+$L_0$ removed. Identify the basepoints of the two faces along
+$\{*\}\times[0,1]$. Write $x,y,z$ for the positive arc meridians
+reached at bottom $q$, top $q$ and bottom $r$, respectively, and
+$n=\mu_{L_0}$. Write $\mathbf b$ and $\mathbf h$ for the images
+of $(P,Q,R)$ under the bottom and top inclusions. Then
+\begin{align}
+ G_0&=\langle x,y,z,n\mid[n,xy^{-1}]=1\rangle, \label{eq:slab-group}\\
+ \mathbf b&=(nx^{-1}n^{-1},x,z),&
+ \mathbf h&=(ny^{-1}n^{-1},y,z).                 \label{eq:slab-faces}
+\end{align}
+The longitude of $L_0$ is $yx^{-1}$.
+
+To see the effect of drilling, first omit $L_0$. The three
+boundary-parallel arcs give the free group on $x,y,z$. By the
+orientations of the arcs, the disk meridians at the two $p$ punctures
+are $x^{-1}$ and $y^{-1}$. Starting on the $v>0$ side, the boundary
+of the left patch with its induced orientation (opposite to $C$)
+encircles bottom $p$ clockwise and then top $p$ counterclockwise
+in disk coordinates. Its word is $xy^{-1}$. A neighborhood of $C$
+in the slab is a product of $C$ with a half disk. Drilling $L_0$ removes a small interior disk from
+each half disk. Thus van Kampen adjoins the meridian $n$ commuting
+with $xy^{-1}$. The boundary sphere supplies the zero framing.
+Taking the longitude on the interior side of $L_0$ and orienting
+it along $C$ gives the inverse word $yx^{-1}$.
+
+The paths to $p$ now pass between $L_0$ and the boundary of the slab.
+Since $C$ points upward on the $v>0$ side, crossing left on the boundary
+and returning on the interior side gives the positive meridian $n$.
+This accounts for both conjugations in \eqref{eq:slab-faces}.
+The paths to $q,r$ miss the left patch.
+
+Identifying the two faces adds a generator $d$ and the relations
+\begin{equation}\label{eq:slab-hnn}
+ (ny^{-1}n^{-1},y,z)=d\,(nx^{-1}n^{-1},z,z^{-1}xz)\,d^{-1}.
+\end{equation}
+Here conjugation acts entrywise, and
+$w=nx^{-1}n^{-1}xz$ by the bottom face. We will need the effect
+of both fillings at $U_0$. In $S^3$ we have $d=1$, so
+\eqref{eq:slab-hnn} gives $x=y=z$. In $S^1\times S^2$ we have
+$w=1$, so the product on each face is the identity. Solving for
+$z$ gives
+\begin{equation}\label{eq:slab-w}
+ z=x^{-1}nxn^{-1}=y^{-1}nyn^{-1},\qquad xz=nxn^{-1}.
+\end{equation}
+
+\paragraph{The local knot.}
+Let $K_f$ be the figure-eight knot, the closure of
+$(\sigma_1\sigma_2^{-1})^2$. Put
+\[
+  K_*=K_f\mathbin{\#}(-K_f)\mathbin{\#}K_f\mathbin{\#}(-K_f),
+\]
+where the minus sign denotes the orientation-reversed mirror. Tie $K_*$
+locally into $L_0$ in the interior of the slab, obtaining $L$.
+The annulus at the connected sum identifies the meridian of $K_*$
+with $n$. Thus the group is obtained by amalgamating with $\pi_1 E_{K_*}$
+along this meridian, and the face words are unchanged. Base the
+longitude so that it traverses the $L_0$ side first. Then
+\begin{equation}\label{eq:slab-longitude}
+          \lambda_L=yx^{-1}\lambda_{K_*}.
+\end{equation}
+The longitude is defined inside the slab ball and hence gives the
+same framing in both ambient three-manifolds.
+
+\subsection{The three fillings}
+All torus gluings are linear in the indicated coordinates. Filling
+a primitive slope on a three-torus means attaching $T^2\times D^2$
+with that slope as meridian. A change of the two complementary
+coordinates, including addition of multiples of the meridian,
+extends over the filling. We use additive notation for slopes.
+
+Start with $S^1_s\times E_{U_0\cup A\cup L}$, taking the link
+exterior in $S^3$. Fill $w$ at $U_0$ to obtain $S^1_s\times H$,
+where $H$ is the exterior of $L\cup A$ in $S^1\times S^2$.
+At $A$ fill $s-2c$, where $c=\mu_A$. We call this the
+\emph{exceptional filling}. In the added solid torus over a fixed
+longitude coordinate of $A$, the regular fiber $s$ winds twice
+around the core.
+
+Let $J$ be a second copy of $K_*$ in $S^3$. At $L$ attach
+$S^1_a\times E_J$ by
+\begin{equation}\label{eq:slab-gluing}
+       a=\lambda_L+n,\qquad  s=\mu_J,\qquad n=-\lambda_J .
+\end{equation}
+Here $s,a$ orient the respective product circles. In the bases
+$(a,\lambda_J,\mu_J)$ and $(s,\lambda_L,n)$ the determinant is
+$-1$, so the product orientations fit.
+Denote the closed manifold by $Y$ and let $\tau$ be a parallel of
+$d$ on the $U_0$ interface, with the constant torus and collar framing.
+
+The interface at \(L\) has coordinates \((s,a,n)\) by
+\eqref{eq:slab-gluing}. Fix a point of its \(n\)-circle and mark the
+torus \(T=S^1_s\times S^1_a\) over this point. Its two normal directions
+are the \(n\)-direction in the interface and the normal of the
+interface in \(Y\). We use this product framing throughout,
+reversing one normal by a constant reflection when we reverse the
+orientation of the torus. The region between two oppositely
+oriented parallel copies in the collar specifies the lift
+in Theorem~\ref{thm:detector}.
+
+\begin{lemma}\label{lem:slab-cyclic}
+The group $\pi_1Y$ is infinite cyclic on $d$. The manifold $Y$ has
+the integral homology of $S^1\times S^3$.
+\end{lemma}
+\begin{proof}
+The exceptional filling will force the meridian of $J$ to square
+to the identity. We show that this kills the longitude of $J$
+and hence the meridian of $L$.
+
+In $\pi_1 Y$ we have $c^2=s$. Since $s$ commutes with the image
+of $\pi_1 H$, every positive meridian of $A$ has square $s$.
+In particular $x$ and $z$ do, as does $xz$ since it is
+conjugate to $x$ by \eqref{eq:slab-w}. From $(xz)^2=z^2$ we
+get $zxz^{-1}=x^{-1}$. Conjugating $x^2=s$ by $z$ now gives
+$s=s^{-1}$.
+
+Consequently $\mu_J=s$ has order dividing two. Each figure-eight
+summand group is generated by two conjugate meridians, as we
+also verify from the three-braid in
+Section~\ref{subsec:figure-eight}. If their images are involutions
+$b_1,b_2$, set $h=b_1b_2$. Every element of the image is $h^i$ or
+$h^i b_1$. Since $b_1$ inverts $h$, the conjugates of $b_1$ have
+the form $h^{2i}b_1$. One of these is $b_2=h^{-1}b_1$, so $h$ has
+odd order. The summand longitude maps into $\langle h\rangle$
+because it belongs to the commutator subgroup. It also commutes
+with $b_1$, so its image equals its inverse and is therefore trivial.
+The same conclusion holds when the meridians are trivial. Multiplying
+the summand longitudes gives $\lambda_J=1$.
+
+Now $n=\lambda_J^{-1}=1$, so the local knot group on the $H$ side
+has trivial image by normal generation. Equation~\eqref{eq:slab-w}
+gives $z=1$, and the last two entries of \eqref{eq:slab-hnn} give
+$y=x=1$. The filling and \eqref{eq:slab-longitude}--\eqref{eq:slab-gluing}
+give $s=a=1$. Normal generation by $s$ then kills the group of $J$.
+Only $d$ remains. Sending $d$ to $1\in\mathbb Z$ and all the other
+generators to zero respects the relations, so $d$ has infinite order.
+
+All pieces and interfaces in the decomposition have Euler
+characteristic zero. Thus $b_2(Y)=0$ by Poincar\'e duality.
+Since $H_1(Y;\mathbb Z)=\mathbb Z$, duality and the universal
+coefficient theorem give $H_2(Y;\mathbb Z)=0$ and
+$H_3(Y;\mathbb Z)=\mathbb Z$.
+\end{proof}
+
+\subsection{Two marked surgery moves}
+Figure~\ref{fig:K-track} records the remaining steps in the
+proof of Proposition~\ref{prop:surgery}. At each of the first two
+components we interchange the filling slope and the surgery circle. Between
+components we isotope the surgery circle, keeping track of its
+framing by a spin structure. At the last component we need a
+relative version of the fact that meridian surgery allows us to
+replace a knot by the unknot.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=-1cm,>=Stealth]
+\foreach \x/\name in {0/U_0,4/A,8/L} {
+\fill[black!5] (\x-1.75,-0.5) rectangle (\x+1.75,5.4);
+\node at (\x,-0.88) {$\name$};
+}
+\node[anchor=west] at (10,0) {$Y$};
+\node[anchor=west] at (10,4.8) {$S^1\times S^3$};
+\foreach \y/\u/\a/\l in
+{0/w/{s-2c}/{J},
+1.6/d/{s-2c}/{J},
+3.2/d/c/{J},4.8/d/c/n}{
+ \node at (-0.85,\y) {$\u$};
+ \node at (3.15,\y) {$\a$};
+ \node at (7.15,\y) {$\l$};
+}
+
+\begin{scope}[blue!40!black,every node/.style={draw,fill=white,
+rounded corners=2pt, minimum width=1cm}]
+ \node (l0) at (0.9,0) {$d=\tau$};
+ \node (l1) at (0.9,1.6) {$w$};
+ \node (l2) at (4.9,1.6) {$c$};
+ \node (l3) at (4.9,3.2) {$s-2c$};
+ \node (l4) at (8.83,3.2) {$s=\mu_J$};
+ \node (l5) at (8.83,4.8) {$s$};
+ \draw[->] (l0) to (l1);
+ \draw[->] (l1) to[bend right=20] (l2);
+ \draw[->] (l2) to (l3);
+ \draw[->] (l3) to[bend right=20] (l4);
+ \draw[->] (l4) to (l5);
+\end{scope}
+\end{tikzpicture}
+
+\caption{In each row the unboxed entries specify the fillings
+at \(U_0,A,L\), with \(J\) denoting the attached knot product.
+Choose one box in a row and perform the indicated framed loop
+surgery after the fillings in that row. The result is unchanged
+along every arrow. Horizontal arrows are framed
+isotopies. The first two vertical arrows interchange slopes and
+the last replaces \(J\) by the unknot.}
+\label{fig:K-track}
+\end{figure}
+
+\paragraph{Comparing framings.}
+We need an isotopy criterion for framed loops and, in the last move,
+for thickened graphs. Let $W$ be a connected four-dimensional
+one-handlebody and $V$ an oriented spin four-manifold. Two homotopic
+oriented embeddings of $W$ in $\operatorname{int}V$ are isotopic as
+parametrized embeddings if they induce the same spin structure on
+$W$. In the case $W=S^1\times D^3$, this compares the framings of
+two freely homotopic loops.
+
+To prove the criterion, present $W$ by one ball and one-handles.
+Shrink the two images of the ball, move one along the path of the
+basepoint in the homotopy, and match the oriented frames. Once the
+embeddings agree near the ball, corresponding handle cores are
+homotopic relative to their end collars in its complement, since
+removing an open ball preserves $\pi_1$. By general position we can
+keep the arcs embedded and mutually disjoint throughout the homotopy
+($1+1+1<4$). Isotopy extension then aligns the cores.
+
+Along each core the remaining difference of normal framings, relative
+to the ends, lies in
+$\pi_1\mathrm{SO}(3)\simeq\pi_1\mathrm{SO}(4)=\mathbb Z/2$.
+It is the difference of the two induced spin structures evaluated on
+the loop obtained by closing the core through the ball. These
+differences vanish, so uniqueness of tubular neighborhoods lets us
+match the embeddings near the ball and cores. We can shrink $W$ into
+this neighborhood by an isotopy of embeddings, proving the criterion.
+The entire isotopy takes place in $\operatorname{int}V$.
+
+For a flat torus with its constant framing, the difference between a
+spin structure and the Lie spin structure defines a homomorphism on its
+integral first homology with values in $\mathbb Z/2$. On a primitive
+slope its value is $1$ precisely when the induced spin structure is bounding. A spin
+structure extends over a torus filling precisely when this value is
+$1$ on the meridian. On a knot torus in $S^3$ with the restricted spin,
+both $\mu$ and $\lambda$ induce bounding spin structures with the torus framing. The
+meridian bounds its normal disk, and the zero longitude uses the framing
+of a Seifert surface, whose unique boundary component has bounding spin.
+
+\begin{lemma}[Interchange of slopes]\label{lem:slab-interchange}
+Let $(\alpha,\beta,\gamma)$ be coordinates on a three-torus.
+Filling $\alpha$ and doing framed loop surgery on a torus parallel of
+$\beta$ gives the same result, relative to the exterior of the filling
+and its collar, as filling $\beta$ and doing framed loop surgery on
+$\alpha$. Both framings are the torus framings.
+\end{lemma}
+\begin{proof}
+In $D^2_\alpha\times S^1_\beta\times S^1_\gamma$ move the surgery
+circle to the core over an interior point of a closed interval
+$I\subsetneq S^1_\gamma$. It has a product neighborhood
+$(D^2_\alpha\times I)\times S^1_\beta$, with the given framing.
+Surgery replaces this by
+$\partial(D^2_\alpha\times I)\times D^2_\beta$.
+Over $I$ there is now a $\beta$-filling, over the complementary
+interval an $\alpha$-filling, and at the endpoints the common corner
+blocks are $D^2_\alpha\times D^2_\beta$. The same description,
+with the complementary interval used for surgery, results from
+starting with the $\beta$-filling. The identifications preserve the
+outer coordinates. Smoothing the corners gives the claim.
+\end{proof}
+
+\begin{lemma}[Meridian surgery]\label{lem:slab-erase}
+For a knot $J\subset S^3$, suppose a four-manifold contains $S^1_a\times E_J$ attached along
+its boundary with coordinates $(a,\lambda_J,\mu_J)$. After loop surgery
+on $\mu_J$ with the torus framing, the result is independent of $J$
+up to a diffeomorphism fixed on the other side of the surgered interface.
+\end{lemma}
+\begin{proof}
+Split the surgery piece $D^2\times S^2$ along the equator of $S^2$.
+This assigns a two-handle $D^2\times D^2$ to each side of the
+interface, with common face $D^2\times S^1$. On the knot side the two-handle fills the
+meridian over one disk in $S^1_a\times J$. Thus that side is
+\[
+ (S^1_a\times S^3)\setminus\operatorname{int}(F\times D^2),
+ \qquad F=(S^1_a\times J)\setminus\operatorname{int}D^2.
+\]
+Use the zero framing of $J$ for the normal $D^2$. The parametrization
+of $F$ by the punctured $(a,\lambda_J)$-torus identifies the new
+boundary with $F\times\partial D^2\cup\partial F\times D^2$.
+In particular it records the entire attaching map.
+
+The abstract $F\times D^2$ is a four-dimensional one-handlebody.
+Its parametrized embeddings in $S^1_a\times S^3$ for different knots
+are homotopic because the spine is a graph and its two generators go to
+$a$ and $1$. Fix a product spin structure on $S^1_a\times S^3$. Its pullback
+is independent of $J$ on both generators. On $a$ it is fixed by
+the circle factor, and on the zero-framed longitude it is bounding.
+The isotopy criterion and isotopy extension therefore identify the
+complements with their full boundary markings. This diffeomorphism
+glues to the identity on the other side.
+\end{proof}
+
+\subsection{Return to the standard sphere}
+\begin{proof}[Proof of Proposition~\ref{prop:surgery}]
+Apply Lemma~\ref{lem:slab-interchange} at $U_0$. The $w$-filling
+followed by surgery on $d$ becomes the $d$-filling followed by surgery
+on $w$. Since $d=1$, we have $x=y=z$. In the complement of the
+$J$ piece, the bottom face word thus becomes
+\[
+        w=nx^{-1}n^{-1}x^2=nxn^{-1},
+\]
+since $x^2=s$ commutes with $n$. Thus the surgery loop is freely
+homotopic to the $A$-meridian $c$. To compare framings, take the spin
+structure of $S^3$ times the bounding spin structure on $s$. On
+$s-2c$ the mod-two homomorphism has the same value as on $s$, so
+this structure extends over the exceptional filling. Both
+$w=\lambda_{U_0}$ and $c=\mu_A$ induce bounding spin structures.
+We may therefore isotope the framed loop from $w$ to $c$ entirely
+on this side of the $J$ interface.
+
+The slopes $s-2c$ and $c$ are part of an integral basis at $A$.
+A second application of Lemma~\ref{lem:slab-interchange} now fills $c$
+and places the surgery on $s-2c$. The ambient manifold before this
+surgery is
+\[
+          (S^1_s\times E_L)\ \cup\ (S^1_a\times E_J),
+\]
+with both exteriors taken in $S^3$. On the first side $c$ bounds a
+meridian disk after filling, so $s-2c$ is freely homotopic to $s$.
+With the product spin structure as before, the two framed slopes
+again induce the same spin structure. Move the framed loop to $s$ on the remaining interface.
+
+There $s=\mu_J$. By Lemma~\ref{lem:slab-erase} we can replace $J$
+by the unknot. Its zero longitude bounds a meridian disk of its
+exterior, so \eqref{eq:slab-gluing} simply fills $\pm n$ in
+$S^1_s\times E_L$. This restores $S^1_s\times S^3$, with the surgery
+on the product-framed circle $s$. Removing its neighborhood and
+inserting $D^2\times S^2$ gives
+\[
+       (S^1\times D^3)\cup(D^2\times S^2)
+          =\partial(D^2\times D^3)\cong S^4_{\rm std}.
+\]
+
+The belt sphere is $\{0\}\times S^2$ in the new surgery piece.
+Its exterior is $Y\setminus\operatorname{int}\nu\tau$ up to a collar.
+Removal of the loop preserves $\pi_1$ by general position for loops
+and homotopies of loops in dimension four. Hence its group is
+$\mathbb Z$ by Lemma~\ref{lem:slab-cyclic}. The meridian of the belt
+sphere is the generator $d$. Replacing its normal disk bundle by
+$S^1\times D^3$ using the surgery coordinates recovers $Y$.
+\end{proof}

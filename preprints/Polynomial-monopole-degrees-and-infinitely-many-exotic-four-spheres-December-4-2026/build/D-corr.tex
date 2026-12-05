@@ -1,0 +1,422 @@
+\section{Correspondences and the boundary differential}\label{D:corr}
+
+On joining two framed problems, the outgoing frame bundle of the
+first becomes the principal bundle to which we associate the
+second. We want an integration formula that composes in just this
+way. It will take test forms involving the outgoing connection
+to expressions in the incoming connection. Since the spaces of
+integration have boundary, we first carry out the composition on
+currents, before passing to cohomology. Proposition~\ref{D:boundary}
+computes their differentials. For a related use of equivariant
+integration in Floer theory see \cite{AustinBraam}.
+
+One feature of the domain of integration must survive in the
+target of the current. At $q_*$ we need to divide by the group
+changing the incoming frame. To retain the stabilizer bounds of
+Lemma~\ref{D:removelem}, we record vectors in representations of
+this group. At a join, vectors from the second piece must then be
+expressed in the incoming frame of the first.
+
+\subsection{Decorations}
+
+Identify each $SU(2)$ with the unit quaternions. In chosen frames,
+parallel transport back from the output to the input gives a tuple
+of unit quaternions. We need to extend prescribed transports from
+all the faces simultaneously. For this purpose we allow a
+\emph{transport} $p$ to consist of four quaternionic polynomials
+in a real variable $t$, each nonzero as a polynomial. New
+coefficients can keep each polynomial nonzero while we extend
+its old coefficients. The right action of changes of input and
+output frames is
+\[
+                  p\cdot(g,h)=g^{-1}ph .
+\]
+Thus a transport on an incoming-framed problem is an equivariant
+map on its outgoing frame bundle.
+
+A \emph{tag} $\tau$ is a polynomial in $t$ with values in a direct
+sum of tensor products of the standard quaternion modules of the
+four factors, taken over $\mathbb R$. Its right action is
+$\tau\cdot(g,h)=g^{-1}\tau$. We use full tensor products so that
+the left action extends to arbitrary tuples of quaternions by
+tensoring the left multiplications on the individual modules.
+The extension is polynomial and multiplicative. In particular
+$p(t)\tau(t)$ is again a polynomial.
+
+The pair $(p,\tau)$ is the \emph{decoration}. For two successive
+pieces the composition rule is
+\[
+            (p,\tau)(p',\tau')=(pp',\,\tau\oplus p\tau').
+\]
+It is associative. Changing the first output frame and the second
+input frame by the same element leaves the product unchanged.
+We use finite lists of tag summands and finite polynomial degrees,
+enlarging them as necessary in a finite diagram.
+
+\paragraph{The stabilizer conditions.}
+For a through problem of charge $q$ we impose both conditions
+of Lemma~\ref{D:removelem} on the stabilizer of $\tau(t)$ for
+generic real $t$. Its projection to factor $i$ must be finite if
+$q_i<0$. Its intersection with factor $D$ must be finite if the
+sum of the charge coordinates and final mark weights is negative.
+Since the stabilizer of the polynomial fixes every evaluation,
+it too satisfies these conditions. In particular it has rank
+less than four if some $q_i<0$, and is finite at $q_*$ in the
+absence of final marks.
+
+Each condition is open on ordinary representation vectors by
+the slice theorem. For a polynomial tag it suffices to check a
+condition at a single $t$. Indeed the Lie algebra of the stabilizer
+is the kernel of $\xi\mapsto\xi\tau(t)$. The dimensions of this
+kernel, its projections and its intersections with the factors
+are constant off a finite set, as one sees by taking minors.
+A condition holding at one $t$ holds on an interval by openness,
+hence generically. This also proves openness in the polynomial
+coefficients.
+
+To see why the conditions pass to products, take $t$ outside
+the exceptional sets and the zeros of the transports. Each
+quaternion in $p(t)$ is then a positive scalar times a unit
+quaternion. Thus the stabilizer of $p(t)\tau'(t)$ is conjugate
+in $G$ to the stabilizer of $\tau'(t)$. The stabilizer of the
+direct sum is the intersection of this conjugate with the
+stabilizer of $\tau(t)$. If a coordinate of the total charge is
+negative, at least one piece has that coordinate negative.
+The same reasoning applies to the sum including mark weights,
+since the final marks are distributed between the two pieces.
+
+\begin{lemma}[Extension of decorations]\label{D:decor}
+On the through problems of a finite diagram, including marked
+problems, there are equivariant decorations satisfying these
+stabilizer conditions. They are defined on germs near the solution
+sets and are smooth on the reductions. They can be prescribed by
+composition on through faces, by the endpoint decorations at
+finite ends of paths, and by the decoration of the marked parent
+alone on point-bubbling faces. Cylinders use no tags.
+\end{lemma}
+
+\begin{proof}
+First arrange that the prescriptions agree at corners. Use one
+list of tag summands for each main problem, including each path
+or stretch, across all its charges and markings in the diagram.
+Embed the lists at finite endpoints by reindexing and padding
+with zeros. At a stretch splitting embed the two lists in
+disjoint summands. Two occurrences of the same problem can
+use different embeddings. Within a problem these placements
+are consistent at every corner. Cylinders and point insertions
+supply no tag summands, and a stretch has only two main pieces
+in a prescribed order. In particular, splitting on either side
+of an intervening cylinder gives the same decoration by
+associativity.
+
+Construct the decorations first on cylinders, then on single
+problems, then on paths and stretches, in each case treating
+the necessary marked face factors first. The prescribed
+decorations on through faces satisfy the stabilizer conditions
+by the product argument. On a point-bubbling face, removing
+the insertion can only decrease each charge coordinate of
+the parent. Its new mark carries the removed weight, preserving
+the augmented sum. Thus the parent's tag suffices.
+
+At an interior solution with stabilizer $H$, we can use a
+constant tag with stabilizer precisely $H$. Here is one
+construction. Functions on $G/H$ separate the identity coset
+from every other coset. By Stone--Weierstrass, approximate
+their lifts by polynomials in the real matrix coefficients of
+the standard modules and average on the right over $H$.
+These polynomials are sums of matrix coefficients of tensor
+representations of the form $g\mapsto\langle u,gv\rangle$
+with $v$ fixed by $H$.
+The common stabilizer of all these vectors $v$ is $H$, since
+the averaged functions still separate the identity coset
+from any prescribed other coset for sufficiently close
+approximation. The stabilizer equations are polynomial in
+the group coordinates, so by Noetherianity finitely many
+vectors suffice. Their direct sum satisfies the required
+conditions by Lemma~\ref{D:removelem}.
+
+An isotropy-compatible transport at an interior solution comes
+from actual parallel transport, since a parallel automorphism
+acts compatibly at the two ends. We may also impose mark
+permutation symmetry. The marks are distinct, and on a
+cylinder any translation preserving an instanton of positive
+charge or a nonempty finite marked set is trivial.
+
+Extend the prescribed boundary data by the face extensions
+and averaging of Lemma~\ref{lem:path-faces}. The open conditions
+persist near the boundary. On the remaining compact sets,
+extension from an orbit with a localized cutoff and averaging
+approximate any isotropy-compatible value there. Take finitely
+many such local choices. Put their tags, multiplied by cutoffs,
+in separate new summands, so that one valid tag at a point
+suffices. For transports use separate new polynomial
+coefficients in the same way. These additions can be supported
+away from the prescribed boundary.
+\end{proof}
+
+Compatible values can likewise be prescribed on isolated
+interior parts left unperturbed. By shrinking the germs, the
+open conditions hold throughout the neighborhoods on which
+we integrate.
+
+\subsection{Test forms and composition of currents}
+
+Write $W_G$ for the Weil algebra, with exterior connection
+generators $\theta$ of degree one, polynomial curvature
+generators of degree two, and differential given by the
+structure equations. We use right actions, acting on forms by
+pullback, so $\theta$ transforms by $\mathrm{Ad}_{g^{-1}}$.
+In $\Omega(N)\otimes W_G$, basic forms are invariant and
+horizontal for the simultaneous action and contractions.
+Substituting a connection on a principal bundle $P$ gives
+forms on the associated space $(N\times P)/G$. See \cite{GS}
+for the equivariant de Rham formalism.
+
+Let $T$ be a space of decorations with specified degree bounds,
+tag summands and open conditions. Distinguish the two copies of
+$G$ and their Weil algebras by subscripts. Define
+\[
+ \begin{split}
+ \mathcal T(T)&=(\Omega(T)\otimes W_{\rm out})_{
+                                  {\rm out}\text{-}{\rm basic}},\\
+ \mathcal C(T)&=\operatorname{Hom}_{G_{\rm in},\iota_{\rm in}}
+                      (\mathcal T(T), W_{\rm in}).
+ \end{split}
+\]
+A current $K$ of degree $|K|$ is a continuous graded map that
+commutes with the input action and satisfies
+$\iota_\xi K=(-1)^{|K|}K\iota_\xi$ for input contractions.
+Its differential is
+\[
+                dK=d_W K-(-1)^{|K|}K d_{\mathcal T}.
+\]
+We use the smooth topology on test forms, with no support
+restriction. Thus currents have compact support in each test
+degree. An equivariant smooth map pushes currents forward by
+pullback of tests. In particular we can compare classes in
+different finite spaces after pushing them to a common enlargement.
+
+Suppose $K_1$ and $K_2$ are currents on $T_1$ and $T_2$ in
+incoming-to-outgoing order, and $m:T_1\times T_2\to T$ is
+decoration composition. On a test $\omega$ set
+\[
+           (K_1 K_2)(\omega)=K_1\big((1\otimes K_2)m^*\omega\big).
+\]
+Here $K_2$ acts with the first coordinates as parameters.
+Moving it past a form of degree $a$ in those coordinates
+gives the sign $(-1)^{a|K_2|}$. Continuity of $K_2$ allows
+differentiation in the parameters.
+
+The crucial point is that $(1\otimes K_2)m^*\omega$ belongs
+to $\mathcal T(T_1)$. The pullback is basic for the simultaneous
+change of the two intermediate frames, since $m$ is constant
+on its orbits. Applying $K_2$ replaces the second input by the
+intermediate Weil algebra and preserves this basicness, by the
+action and contraction identities for $K_2$. The composite is
+continuous and satisfies the same identities at the first input.
+Composition is associative and the differential obeys the graded
+Leibniz rule. The unit evaluates at identity transport with no
+tags, identifying the output Weil algebra with the input one.
+Indeed the identity transport is fixed by the diagonal group,
+and on output-basic tests the input action and contractions
+may be taken simultaneously with those of the output.
+
+\subsection{Integration to currents}
+
+An unmarked through problem of charge $q$ will give a current
+of degree $-n$, where
+\[
+ n=
+ \begin{cases}
+ I(q)&\text{single main problem},\\
+ I(q)+1&\text{path or stretch},\\
+ I(q)-1&\text{cylinder}.
+ \end{cases}
+\]
+We first give the formula on a stabilized chart $N$ of
+Lemma~\ref{lem:path-faces}. Then we check why the formula
+can be integrated using different auxiliary bundles in
+different charts.
+
+\paragraph{Connections and Thom forms.}
+For every invariant connection on an auxiliary bundle or
+on the outgoing frame bundle, form the associated connection
+using the input Weil algebra. Concretely, given an input
+principal bundle with connection, the connection on the
+associated problem uses the given chart connection along the
+fibers and principal transport in horizontal directions. In
+the Weil formula we subtract the simultaneous fundamental
+component determined by $\theta_{\rm in}$ before applying the
+chart connection. This makes the connection input-basic.
+
+Identities involving these formulas may be checked after
+substitution of arbitrary input connections. Indeed, at a
+point the connection generators can be tested on vertical
+vectors, and one can prescribe arbitrary curvature on a
+horizontal space of arbitrarily large dimension. Such
+substitutions detect the Weil variables to any finite degree.
+
+Let $\alpha$ be the product of the Thom forms of the auxiliary
+bundles, pulled back by their tautological parameter sections.
+Use the associated metric connections and natural closed,
+normalized Thom forms of small fiber support. We take the
+Mathai--Quillen form \cite{MathaiQuillen}, pulled back by a
+radial diffeomorphism from a small open disk bundle onto the
+whole bundle. A pole in the radial function at the disk radius
+ensures smooth extension by zero.
+
+For $\omega\in\mathcal T(T)$, pull back along the decoration
+and substitute the associated outgoing connection and its
+curvature in $W_{\rm out}$. By output basicness the result
+$\widetilde\omega$ descends to $N$ with coefficients in
+$W_{\rm in}$. The formula for the current is
+\[
+                      K(\omega)=\int_N\alpha\wedge\widetilde\omega ,
+\]
+with forms on $N$ placed before Weil coefficients. The degree
+of $\alpha$ is the auxiliary rank, so integration has net
+degree $-n$. Pullback and substitution respect the input
+action and contractions, and $\alpha$ is input-basic and even.
+Contraction in an integrated direction cannot contribute to
+top degree. Moving the remaining contraction past the forms
+on $N$ gives the required graded sign.
+
+\paragraph{Agreement on overlaps.}
+Interpret the integral as a sum over relatively compact
+chart neighborhoods, with a partition of unity depending
+only on the configurations. On an overlap, pass to a common
+list of auxiliary bundles. Each added inactive parameter is
+free, its Thom factor integrates to one, and all other data
+pull back from the smaller list. Thus the local formulas agree
+on common patches. Refining two partitions to such patches
+shows that their sums agree. For Stokes' formula, terms with
+differentiated partition functions cancel on the common
+lists because the differentials sum to zero.
+
+The same comparison applies to changes of frames, which may
+permute the bundle labels. For infinitesimal actions, labels
+and bundle actions continue as germs across the margins of
+the chart. The contraction calculation is pointwise and is
+unchanged by multiplication by partition functions. For group
+elements, compare the two lists locally in both the group
+and the base. Compactness gives finitely many such comparisons,
+also for the product charts on faces. The uniform shrinking
+at the end of Section~\ref{D:faces} therefore gives a single
+choice of small radii for them all. Continuity of the current
+follows from the compactly supported integrals in those charts.
+
+\subsection{The two types of boundary integral}
+
+Since $\alpha$ is closed and substitution commutes with the
+differential, Stokes' formula gives $dK$ as $(-1)^{n+1}$ times
+the oriented boundary integral. For breaks we integrate over
+normalized faces, each of which remembers one edge. On each
+face we first integrate out inactive parameters to recover
+the lists of its factors.
+
+On a through face, integrate along the second piece first.
+Over the intermediate frame bundle this applies $K_2$ to the
+pulled-back test. Basicness allows the result to descend after
+substitution of the intermediate connection. By
+Lemma~\ref{lem:path-faces}, the connections on this face,
+including the outgoing connection, are exactly those obtained
+by successive association. The decorations compose by
+Lemma~\ref{D:decor}. Hence the face integral gives $K_1K_2$
+with the orientation of the second factor followed by that of
+the first. Moving the fiber forms to the front gives the sign
+in the graded extension of $K_2$. We compare this orientation
+with the boundary orientation below.
+
+On a point-bubbling face the integral vanishes. The face is
+associated to the principal bundle of frames at a mark on the
+parent. For an insertion of charge $v$ the fiber dimension is
+\[
+                      I(v)-5+\text{auxiliary rank},
+\]
+which is odd. The test form and the parent's Thom factors
+pull back from the base. It remains to check that the insertion
+Thom factors have only even vertical degrees.
+
+Use the horizontal splitting given by the connection at the
+mark. Horizontal transport preserves the insertion connections,
+so their curvature has no mixed component. It also preserves
+the tautological parameters, whose covariant differentials
+are therefore vertical. In each term of an even-rank
+Mathai--Quillen form these differentials occur in even number,
+and every curvature factor has vertical degree zero or two.
+The radial pullback preserves this parity. Thus no term has the
+required fiber degree. This reasoning applies after any
+substitution of the input connection, hence also with input
+Weil coefficients.
+
+\subsection{Boundary equations}
+
+To collect the currents into series, assign the formal charge
+monomial at $q$ degree $I(q)$. Write $B$ for the cylinder series,
+$\Phi$ for a main series and $H$ for a path or stretch series.
+Their total degrees are $1,0,-1$, respectively. The unmarked
+cylinders have nonzero nonnegative charge and carry transport
+alone. Products convolve charges and compose decorations, pushing
+forward to the open conditions for the total charge. We use the
+following identities only at charges for which all contributing
+factors are included in the diagram. Proposition~\ref{D:product}
+explains how to choose finite ranges.
+
+\begin{proposition}[Boundary differential]\label{D:boundary}
+For the unmarked problems in a finite diagram, in the range of
+charges just specified, the current series satisfy
+\begin{align*}
+ d B &= B^2,\\
+ d\Phi &= B\Phi-\Phi B,\\
+ d H &= \Phi_{\rm end}-\Phi_{\rm start}+BH+HB.
+\end{align*}
+At the infinite endpoint of a stretch from a connected sum to
+pieces $P,Q$ in that order, $\Phi_{\rm end}=\Phi_P\Phi_Q$.
+\end{proposition}
+
+\begin{proof}
+It remains to compute the orientation signs. By
+Lemma~\ref{D:orientlem} the fixed-geometry determinants multiply
+in incoming-to-outgoing order and have even index. Place a path
+parameter first. When dividing by cylinder translation, likewise
+place translation first, positive toward the outgoing end.
+
+At a cylinder break let $t_i$ be the two translation coordinates
+and $o_i$ the two reduced orientations, both odd. In orientation
+notation,
+\[
+ dt_1\,o_1\,dt_2\,o_2
+        = dt_1\,d(t_2-t_1)\,o_2\,o_1 .
+\]
+Remove overall translation and take increasing separation as
+outward. The result is the orientation of the product current, and
+$(-1)^{n+1}=+1$.
+
+At the incoming end of a main piece, translation is opposite
+to increasing separation. At the outgoing end it agrees.
+The two faces therefore give $-B\Phi+\Phi B$ before the
+Stokes sign $(-1)^{n+1}=-1$. For a path, moving the outward
+direction past the path parameter reverses both signs.
+At an outgoing break, moving the odd reduced cylinder ahead
+of the path parameter reverses the sign once more. Thus the
+two faces give $BH+HB$, now with positive Stokes sign.
+The finite ends have the usual signs. At a stretch splitting,
+increasing length is already the outward path direction,
+and the two main factors are even.
+
+These comparisons can be made away from corners, before
+imposing the translation normalizations in
+Lemma~\ref{lem:path-glue}. Keep the cuts fixed near a long
+open neck and include small cylinder translations as kernel
+directions. The normalization observations recover positions
+near the fixed cuts, with derivative in those directions tending
+to the translation identification at the break. Replacing
+positions by separation therefore has the sign computed above.
+Equivalently, one can shift the cuts by bounded amounts on
+the exact cylinder without changing the fixed-geometry
+comparison. For stabilized equations, keep the same extra
+translation variables and define the sources in normalized
+coordinates as in Section~\ref{D:faces}. At the break their
+formulas pull back from the translation quotient, leaving
+the translation direction free.
+\end{proof}

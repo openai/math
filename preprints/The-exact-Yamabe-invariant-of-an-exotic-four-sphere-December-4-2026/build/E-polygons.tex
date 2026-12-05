@@ -1,0 +1,353 @@
+\section{From polygons to a square}\label{sec:polygons}
+
+The three factors in Proposition~\ref{prop:alignment} are Dirichlet
+problems on a disk times a two-torus. The prescribed boundary data lie
+in a collar built from the strips of Section~\ref{Esec:geometry}.
+Following the strip directions around the collar gives
+a total turning angle in the Lie algebra of the torus. It can
+be an odd multiple of $\pi$ because the complex structure
+can return with the opposite sign. We deform the three collars
+to square collars while preserving this angle and the absolute
+degree. All degrees in this section are for the reduced equations
+at grade zero, summed over relative line bundles as in
+Section~\ref{sec:cutting}.
+
+\begin{proposition}[Square reduction]\label{prop:polygon-reduction}
+The triangle $P_2$ and the quadrilateral $P_3$ each have
+absolute degree one. Both reduce to the ordinary square with
+the product of two hyperbolic strip metrics, for which the
+canonical solution is unique and regular.
+
+The degree of the pentagon $P_{01}$, with orientation
+transported along the deformation, agrees up to sign with
+the following Dirichlet degree on a disk times the same torus.
+As one goes once around the disk, develop the boundary collar
+through three half-turns about the center of the unit square,
+keeping the torus coordinates fixed. Use the product of the
+two hyperbolic strip metrics on this collar. Take a smooth
+torus-invariant filling, flat near the center and invariant under
+the rotation of the disk by $2\pi/3$, which advances the
+developed angle by $\pi$.
+\end{proposition}
+
+\subsection{The directions along the rim}
+Develop the collar in the oriented Lie algebra of the angular
+torus. Choose a sign for the complex structure at the starting
+point and continue it along the circuit. Applying the complex
+structure to the directed depth vectors of the strip models
+gives angular vectors in this fixed plane. Changing the
+initial sign negates them all. At a match the angular sign is
+$\epsilon$, the complex sign changes by $-\epsilon$, and the
+depth coordinates run oppositely. The three signs therefore
+give the same vector $v_i$ at both ends of a directed edge.
+
+Orient the circuit so consecutive vectors have positive
+determinant. In lattice units the determinant at an original
+corner is its index $d$. Measure the turn there by the angle
+in $(0,\pi)$ from the incoming to the outgoing vector. The
+frame returns after one circuit with overall sign $+1$ or $-1$,
+so the total turn is $r\pi$ for some positive integer $r$.
+Its parity records the sign.
+
+With the seam labels of Section~\ref{sec:topology}, the slot circuits
+of the triangle and quadrilateral have respective end slots
+$(16,24,07)$ and $(46,67,25,23)$. The product of the complex signs
+$-\epsilon$ is positive on each. Their three and four turns therefore
+both total $2\pi$.
+
+Starting at $04$, the merged circuit visits
+$13,05,15,37,04$ in succession
+(Figure~\ref{E:geography}, with the two labels of a slot
+interchangeable). All five slots have index one and the
+overall sign is negative. To distinguish $\pi$ from $3\pi$,
+look at $A_1$. Its shear $k$ is zero, so the transverse
+circle at its source is carried to the transverse circle at
+its target. The two neighboring edges use opposite depth
+directions there. Thus
+\[
+           v_{\rm prev}+v_{\rm next}=-k v_{A_1}=0 .
+\]
+The two turns at the ends of $A_1$ add up to $\pi$.
+The remaining turns are positive and the total is an odd
+multiple of $\pi$ strictly less than $5\pi$. This gives $r=3$.
+
+\subsection{Deforming a collar on the fixed torus}
+Measure depth and angular coordinates in units of $W$. The
+torus lattice now has mesh of order $W^{-1}$. With the number
+of edges fixed, we wish to vary the vector lengths and strip
+widths through positive values and the turns in $(0,\pi)$
+subject only to their fixed sum. There are two issues. The
+new directions need not be lattice directions, and the
+developed edges need not close up in the plane.
+
+At each corner use the two incident vectors as a basis of
+the development plane. For an edge with vector $v$ and
+scaled strip width $l$, take the inward transverse vector $n$
+at either end to be the inward-pointing vector of the
+neighboring edge divided by the positive corner determinant.
+Thus $\det(v,n)=1$. At an original corner this is exactly
+the conversion $t_j=y/d$ from transverse pants depth to
+corner depth in Section~\ref{Esec:geometry}. The two choices
+of $n$ differ by a multiple of $v$. Interpolate between them
+by $n(a)$, keeping it constant near each end. Starting at
+vertex $o$, develop the edge collar by
+\[
+                    (a,y)\longmapsto o+a v+y n(a),\qquad 0<a<l .
+\]
+For $y$ small this gives local coordinates agreeing with the
+corner charts. We develop only the universal cover of the
+collar. After one circuit the development is allowed a
+translation in addition to the overall sign.
+
+On the fixed torus take the coframe dual to $(v,n(a))$ for
+the angular terms of the metric. These translation-invariant
+one-forms descend for every real basis, so the torus marking
+does not change. At the ends the metric agrees with the
+corner metrics. In the middle of the edge, changing $n$ amounts to a bounded
+shear of the angular forms. Its size, with derivatives on the
+unwrapped geometric charts, is $O(y/l)$ away from the ends. Thus a
+sufficiently thin collar and the strip end interpolation give data
+as close to K\"ahler--Einstein as required for cutting. The polar
+correction and connection transport of Section~\ref{Esec:geometry}
+then give the calibrated data along these homotopies. We transport
+the positive-spin reference and the relative marking of the
+abelian line along the path.
+
+\emph{Uniform pinning.}
+Fix a smooth filling of the scaled disk and a path of
+interior metrics and connections. Where we replace the
+K\"ahler--Einstein data by the ordinary equations, the volume
+including a fixed buffer is $O(W^{-2})$ because each torus
+period scales by $W^{-1}$. We must keep the covering
+multiplicity small compared with $W^2$ along the cut, even
+as the edge directions vary.
+
+Place the cut where the minimum depth from the edges is
+comparable to $\nu$. A unit chart on the angular cover
+projects in angular coordinates into a parallelogram of
+scales $a\asymp\nu$ and $L\le C$. Lattice cells meeting
+it lie in its $O(W^{-1})$ neighborhood. Comparing areas
+bounds their number by
+\[
+                   C(Wa+1)(WL+1)\le C'W^2\nu
+\]
+for $W\nu$ large, irrespective of the directions of the
+edges. Thus the product of exceptional volume and covering
+multiplicity is $O(\nu)$. The estimate holds throughout
+buffers of any prescribed fixed width, since a bounded
+metric displacement changes either scale by at most a
+fixed factor.
+
+The same bound holds as we move the cut from its original
+scaled depth $D_0/W$ to $\nu$, with $D_0$ sufficiently large
+and fixed as in Section~\ref{Esec:geometry}. Volumes and
+cut areas remain bounded by the cusp and strip integrals.
+Choosing $\nu$ sufficiently small and then $W$ sufficiently
+large, we can therefore transport the oriented Dirichlet
+degree through these changes by Theorem~\ref{thm:cutting}
+and Lemma~\ref{lem:cut-absorption}.
+
+\subsection{Creating an edge}
+A total turn $r\pi$ can be divided into $2r$ right angles.
+The quadrilateral already has the required number of edges.
+The triangle and the pentagon each need one more. Letting
+a strip shrink to zero width would destroy the uniform chart
+estimates. Instead we truncate a corner and use a family of
+K\"ahler--Einstein metrics throughout the creation of the
+new edge (Figure~\ref{E:turn}).
+\input{E-fig-development}
+
+Use affine coordinates $x,y>0$ in an old corner, with corresponding
+imaginary angular directions. Insert an edge by replacing the quadrant
+near its vertex by
+\[
+       \Omega_t=\{x>0,\ y>0,\ x+y>t\},\qquad t\geq0 .
+\]
+We need a metric that approaches the old quadrant metric
+away from the truncation and the strip and cusp models
+along the new boundary. Both limits will follow by comparing
+canonical potentials of convex domains.
+
+\emph{The canonical potential.}
+An open convex domain $U\subset\mathbb R^2$ is proper if
+its closure contains no affine line. On such a domain the
+Cheng--Yau theorem \cite{ChengYau} gives a canonical
+potential $F_U$ solving
+\[
+                        \det D^2F_U=e^{2F_U}
+\]
+with complete Hessian metric. By Fox's comparison theorem,
+every convex $C^2$ function $G$ on $U$ with
+$\det D^2G\ge e^{2G}$ satisfies $G\le F_U$. In particular,
+if $U\subset V$ then $F_V\le F_U$ on $U$
+\cite[Theorem~1.3 and Corollary~1.1]{FoxAffine}.
+In new affine coordinates given by $x=Az+b$, the
+potential is $F_U(Az+b)+\log|\det A|$.
+
+The tube metric with matrix $D^2F_U$ in
+both the real and imaginary coordinates has Ricci form $-\omega$.
+Indeed, writing $z_j=x_j+i\theta_j$, its K\"ahler form is
+$2i\partial\bar\partial F_U$ and its Ricci form is
+$-i\partial\bar\partial\log\det D^2F_U$. The half-line potential
+is $-\log x$ and the potential on $(0,b)$ is
+$\log((\pi/b)\csc(\pi x/b))$. Their sums give the potentials of
+product domains, in particular the old corner at $t=0$.
+
+\emph{Limits at the old edges and the two new vertices.}
+Work in affine coordinates scaled about the observation point.
+If the rescaled domains lie in the quadrant and eventually contain
+every compact subset of it, their potentials converge locally
+uniformly to the quadrant potential. Indeed, the latter bounds
+them from below. The potentials of open rectangles compactly
+contained in the quadrant bound them from above on those rectangles.
+As the rectangles exhaust the quadrant, their explicit potentials
+tend to the same lower bound.
+
+In fact the convergence is smooth. Convexity gives local Lipschitz
+bounds on the potentials and hence on the right-hand sides $e^{2F}$,
+which are also bounded away from zero on compact sets. Strict
+convexity of the limiting potential allows us to take local
+sections (sublevel sets above a supporting plane) compactly
+contained in the charts, uniformly along the sequence. Caffarelli's
+interior estimates \cite{CaffarelliMA} give local $C^{2,\alpha}$
+bounds. The determinant bound then gives uniform ellipticity,
+and elliptic bootstrapping yields convergence of all derivatives.
+
+We apply the quadrant comparison twice. First, if
+$(x+y)/t\to\infty$, scale $x,y$ by their respective values
+at the observation point. The inequality $x+y>t$ eventually
+holds on every compact subset of the rescaled quadrant.
+Thus we recover the old product metric far from the truncation.
+
+Second, near the new vertex $(0,t)$ use the incident facet
+coordinates $x$ and $s=x+y-t$. About $(x_0,s_0)$ set
+$x=x_0X$ and $s=s_0S$. The remaining inequality becomes
+$x_0 X<t+s_0 S$. It holds eventually on every compact subset
+of the quadrant if $x_0/t\to0$ or $x_0/s_0\to0$.
+This covers both the new vertex and the old open ray, with
+longitudinal distance measured from the new vertex. At $(t,0)$
+interchange $x$ and $y$.
+
+\emph{Limit along the new edge.}
+For $t>0$ dilate to $t=1$. At an observation point approaching
+the new edge away from its endpoints, let $\varepsilon$ be the value
+of $x+y-1$ and introduce the coordinate $s=(x+y-1)/\varepsilon$. The domain in coordinates $(s,x)$ is
+$\mathcal D_\varepsilon=\{s>0,\ 0<x<1+\varepsilon s\}$. In particular it contains
+$\mathcal D_0=(0,\infty)\times(0,1)$, so $F_{\mathcal D_\varepsilon}\leq F_{\mathcal D_0}$ there. The previous squeeze by rectangles gives no
+matching lower bound here because the width $1+\varepsilon s$
+is unbounded. We construct a barrier using the interval
+potential at this varying width. Put $w=1+\varepsilon s$, $u=x/w$,
+$g(u)=\log(\pi\csc(\pi u))$ and
+\[
+                     B_\varepsilon=-\log s-\log w+g(u).
+\]
+Then $(B_\varepsilon)_{xx}=g''(u)/w^2$ and
+\[
+  (B_\varepsilon)_{ss}-\frac{(B_\varepsilon)_{sx}^2}{(B_\varepsilon)_{xx}}
+   =\frac1{s^2}+\frac{\varepsilon^2}{w^2}\sin^2(\pi u).
+\]
+Since $g''=e^{2g}$, $B_\varepsilon$ is convex and
+$\det D^2 B_\varepsilon\geq e^{2B_\varepsilon}$. Hence $B_\varepsilon\le F_{\mathcal D_\varepsilon}$.
+As $\varepsilon\downarrow0$ the two barriers tend to
+$F_{\mathcal D_0}=-\log s+g(x)$. The interior estimates again give smooth
+convergence. Thus along the new open edge the limiting metric is the
+product of a transverse cusp and a longitudinal strip.
+
+\emph{The moving cut.}
+We check that the charts just constructed suffice uniformly
+as the edge appears. For $t=0$ we have the product corner.
+For $t>0$ scale to $t=1$. Along any sequence escaping to infinity
+we have the quadrant charts. On bounded sets away from the facets
+we have compact interior charts. Near a vertex use the two
+incident facet distances as scales, even if their ratio is
+unbounded, since the third facet stays away. Near an old ray
+use the normal distance and the longitudinal distance from
+the vertex. Near the new edge away from its endpoints use
+the normal distance and the edge length.
+
+In the original coordinates the smaller affine scale in
+each chart is comparable to the minimum facet distance, and
+the coordinate directions stay uniformly transverse. To
+round the cut continuously through $t=0$, take the level
+$h=\nu$ of
+\[
+             h=\big(x^{-1}+y^{-1}+(x+y-t)^{-1}\big)^{-1}.
+\]
+If $a=\min(x,y,x+y-t)$, then $a/3\le h\le a$ and the
+vector $a(\partial_x+\partial_y)$ has uniformly bounded norm
+in the chart. Moreover
+\[
+ d\log h\big(a(\partial_x+\partial_y)\big)
+      = ah\big(x^{-2}+y^{-2}+2(x+y-t)^{-2}\big)\ge 1/3 .
+\]
+Each incident facet distance varies by at most a fixed factor
+in the chart, with bounded derivatives after division by
+its value at the center. Thus the cut is locally a graph
+with uniform derivative bounds and a collar of uniform
+radius. Along the old rays we join it to the earlier cuts.
+In a fixed corner neighborhood the larger affine scale
+stays bounded, so the lattice count again gives multiplicity
+at most $CW^2\nu$. At fixed $\nu>0$ the retained bases and
+their graph boundaries form a compact family for $0\le t\le t_0$.
+Their angular quotients have volume and boundary area
+$O_\nu(W^{-2})$, hence satisfy the boundedness hypotheses of the
+cutting theorem once $W$ is chosen.
+
+\emph{Gluing the new corner.}
+Fix a small $b$ in the old product corner and take $0\le t\le
+t_0\ll b$. On $x+y\asymp b$ the quadrant limit makes the
+new metric arbitrarily close to the old one in the lifted
+charts. Interpolate there, keeping the exceptional regions
+of the interior away from the entire modification. At fixed
+$\nu>0$ the deformation on the retained domain is continuous
+through $t=0$ in all required norms.
+
+At $t=t_0>0$ the limits along the rays, vertices and new edge
+make the metric arbitrarily close, in a thin outer collar,
+to the strip and cusp models of a polygon with one more
+edge. Along each old ray the transverse line is unchanged.
+The longitudinal origin moves by $O(t_0)$, giving relative
+error $O(t_0/b)$ on the interpolation annulus. Adjust the
+strip length and interpolate the angular shear in the middle
+of each affected edge, leaving the other corners fixed.
+Throughout these collar interpolations apply the polar
+correction of Section~\ref{Esec:geometry}.
+
+Away from the collars, fix smooth interpolations of the metrics
+and connections on the scaled, marked disks. Their contribution
+to the exceptional volume is bounded by a fixed multiple of
+$W^{-2}$. With these choices made, take $\nu$ sufficiently
+small and then $W$ sufficiently large. The multiplicity bound
+$CW^2\nu$ now gives the smallness required in
+Lemma~\ref{lem:cut-absorption} throughout the deformation.
+Finally, the tangent to the new edge is a positive linear
+combination of the two neighboring directed tangents.
+It splits the old turn into two positive turns with the
+same sum. This proves that truncation preserves both $r$
+and the absolute degree.
+
+\begin{proof}[Proof of Proposition~\ref{prop:polygon-reduction}]
+After one truncation on the triangle and on the pentagon, the numbers
+of edges are $2r$ in all three cases. Interpolate the angles to
+$\pi/2$ keeping their sum fixed, and the lengths and widths to one.
+The resulting development is the rim of the unit square traversed
+through $r$ half-turns. In this rectangular frame one can remove the
+strip end patches, using the exact hyperbolic strip on both factors.
+For $r=2$ use this product throughout the whole square. It is
+everywhere calibrated. By
+Lemma~\ref{lem:cut-index} the canonical solution is unique
+and its linearization invertible. This gives absolute degree one.
+
+For $r=3$, let $\vartheta$ be the angular coordinate of the abstract
+disk, of period $2\pi$. On its outer collar develop at polar angle
+$3\vartheta/2$ about the square center. Advancing $\vartheta$ by
+$2\pi/3$ moves the development through a half-turn with the same
+torus coordinates. Thus the collar metric and its signed complex
+structure admit the required order-three symmetry. To extend the data smoothly and invariantly across the interior,
+use the ordinary equations and a flat product in a smaller central
+disk, then interpolate on the compact annulus with an invariant
+radial cutoff. The whole modification has cost $O(W^{-2})$
+and leaves the Dirichlet collar fixed. Transport of determinant
+orientations in Theorem~\ref{thm:cutting} gives the stated equality
+up to a common sign.
+\end{proof}

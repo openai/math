@@ -1,0 +1,65 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,mathrsfs,bm}
+\usepackage[letterpaper,textwidth=5.88in,textheight=9in,centering]{geometry}
+\usepackage{tikz,tikz-cd,booktabs,array,longtable,tabularx,enumitem,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=green!30!black,urlcolor=blue!45!black,pdfauthor={OpenAI},pdftitle={Polynomial monopole degrees and infinitely many exotic four-spheres},bookmarksopen=false,bookmarksdepth=2]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {-.6\baselineskip\@plus-.2\baselineskip\@minus-.2\baselineskip}{-.5em}%
+  {\normalfont\itshape}}
+\makeatother
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\renewcommand\baselinestretch{1.065}\raggedbottom
+\title[Monopole degrees and exotic four-spheres]{Polynomial monopole degrees and\\ infinitely many exotic four-spheres}
+\author{OpenAI}
+\date{}
+
+\input{D-refs}
+\begin{document}
+\begingroup% initialize fonts before first shipout
+ \setbox0=\hbox{$x$\itshape x\small $x$\itshape x\footnotesize $x$\itshape x}\endgroup
+\begin{abstract}
+We prove that $S^4$ has infinitely many pairwise nondiffeomorphic
+smoothings with Yamabe invariant at most $-8\sqrt{2}\,\pi$. This gives
+a negative answer to the smooth four-dimensional Poincaré conjecture.
+On oriented rational homology four-spheres with odd-order first
+homology, we extend a signed count of nonabelian monopoles to a
+rational-valued invariant. It is polynomial in the multiplicities
+of homotopy spheres in a connected sum. This polynomiality lets us
+deduce infinitude from a single nonzero count computed in a companion paper.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\input{D-intro}
+\input{D-eq}
+\input{D-purity}
+\input{D-thm}
+\input{D-trees}
+\input{D-compact}
+\input{D-local}
+\input{D-orient}
+\input{D-faces}
+\input{D-remove}
+\input{D-corr}
+\input{D-cohom}
+\input{D-app}
+\input{D-bib}
+\end{document}

@@ -1,0 +1,141 @@
+\section{The curvature estimate and its equality case}
+\label{sec:curvature}
+
+We deduce Theorem~\ref{thm:main} from three results proved below.
+The filling $X$ along the four base-circle meridians in
+Section~\ref{sec:topology} is a homotopy sphere
+(Theorem~\ref{thm:topology}). It admits a clean endpoint with
+nonzero degree (Theorem~\ref{thm:existence}) and metrics approaching
+the bound in~\eqref{eq:intro-strict} (Proposition~\ref{prop:recovery}).
+We begin with the consequence of nonvanishing for an arbitrary
+metric $g$ on $X$.
+
+Suppose the ordinary equations~\eqref{eq:airy-monopoles} for $g$
+had no solution at any $q\le q_*$ in the componentwise order.
+Then $g$ and these equations would give a clean endpoint.
+Its degree would be zero because its moduli space at $q_*$
+would be empty. By Theorem~\ref{D:poly}(1)
+this degree must agree with the nonzero degree of the modified
+equations. Thus for every $g$ there is an ordinary solution at
+some $q\le q_*$. The strict estimate below holds regardless
+of which such charge occurs.
+
+\begin{proposition}\label{prop:strict}
+Every smooth metric $g$ on $X$ satisfies
+\[
+                     \int_X (R_g^-)^2\,dV_g>128\pi^2,
+             \qquad R_g^- = \max\{-R_g,0\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $(A,\psi)$ be an ordinary solution at $q\le q_*$. Write
+$F^\pm$ for the self-dual and anti-self-dual parts
+of its curvature, with $|F^\pm|^2=\sum_i |F_i^\pm|^2$.
+Put $u=|\psi|^2$,
+$s=R_g^-$ and $R_g^+=\max\{R_g,0\}$. All integrals use $dV_g$.
+We recall identity~\eqref{eq:scalar-defect}
+to track the equality conditions. By the twisted Lichnerowicz
+formula \cite{Lichnerowicz,DonaldsonKronheimer} and the moment
+normalization~\eqref{eq:airy-clifford-moment},
+\[
+ \|\nabla_A\psi\|_2^2+4\|F^+\|_2^2
+                =-\tfrac14\int_X R_g u .
+\]
+Divide by two and put $d=\sum_i(q_{*,i}-q_i)\ge0$. By
+Chern--Weil~\eqref{eq:airy-cw}, one of the two remaining
+copies of $\|F^+\|_2^2$ is $\|F^-\|_2^2+4\pi^2(3+d)$.
+Use $\|\mu(\psi)\|_2^2$ for the other. Completing the square
+in $u$ gives
+\begin{align}
+ \frac{3}{32}\int_X s^2-12\pi^2
+  ={}&4\pi^2 d+\|F^-\|_2^2+\tfrac12\|\nabla_A\psi\|_2^2
+      +\int_X\left(|\mu(\psi)|^2-\frac{u^2}{24}\right)\nonumber\\
+    &+\tfrac18\int_X R_g^+u
+      +\tfrac1{24}\int_X\left(u-\tfrac32s\right)^2 .
+\label{E:defect}
+\end{align}
+By~\eqref{eq:intro-purity} each term on the right is
+nonnegative. This proves the weak inequality.
+
+Suppose equality held. Then $q=q_*$, $F^-=0$, and $\psi$ is parallel.
+It is nonzero since the first three Chern numbers force nonzero
+self-dual curvature. The fourth connection is flat, by $q_D=0$ and
+the Chern--Weil identity. Since $X$ is simply connected, choose a
+global parallel real orthonormal frame of its adjoint triplet. In this
+frame $\psi$ has three parallel components in the complex tensor
+product
+\[
+                     S^+\otimes U_A\otimes U_B\otimes U_C .
+\]
+Equality in the moment estimate forces the reduced density matrix on
+the triplet of the unit spinor $\psi/|\psi|$ to be $I_3/3$. This
+matrix is the Gram matrix of the three components after normalization.
+In particular the components are complex linearly independent.
+
+We bound the dimension of this space of parallel sections.
+The four doublet bundles, including $S^+$ by
+Section~\ref{sec:equations}, all have second Chern number $-1$.
+Let $H\subset SU(2)^4$ be the closure of the joint holonomy of the
+four connections. It is connected because $X$ is simply connected.
+Each projection of $H$ onto $SU(2)$ is surjective. A proper connected
+compact subgroup would preserve a complex line, yielding a splitting
+as $L\oplus L^{-1}$ with $c_2=-c_1(L)^2=0$ since $H^2(X;\mathbb Z)=0$.
+
+Let $\chi_i$ be the four doublet characters on $H$ and $\chi$ the
+defining character of $SU(2)$. The normalized Haar measure on $H$
+pushes forward to Haar measure on every factor. Character averaging
+and H\"older's inequality bound the dimension of the parallel tensor
+space by
+\[
+ \int_H \prod_i\chi_i
+    \ \le\ \prod_i\left(\int_H|\chi_i|^4\right)^{1/4}
+    =\int_{SU(2)}|\chi|^4=2 .
+\]
+The last equality is Schur orthogonality applied to the decomposition
+$\mathbb C^2\otimes\mathbb C^2=\mathbb C\oplus
+\operatorname{Sym}^2\mathbb C^2$. This contradicts the three
+independent parallel components.
+\end{proof}
+
+\begin{remark}[Near equality]
+Identity~\eqref{E:defect} also detects the charge of any
+solution near the optimal scalar-curvature energy. Indeed, the loss
+of one charge unit costs $4\pi^2$ on its right-hand side. Thus every
+solution with $q\le q_*$ has $q=q_*$ whenever
+$\int_X(R_g^-)^2\,dV_g<512\pi^2/3$. Along any sequence of metrics
+for which this integral tends to $128\pi^2$, choose any such solution
+for each metric. Then $\|F^-\|_2$ and $\|\nabla_A\psi\|_2$
+tend to zero, and $|\psi|^2-\tfrac32 R_g^-$ tends to zero in $L^2$.
+The fourth connection has $\|F_D\|_2\to0$, since eventually
+$q_D=0$ and $\|F_D^+\|_2=\|F_D^-\|_2$. Finally, the moment defect
+$|\mu(\psi)|^2-|\psi|^4/24$ is at least
+$\tfrac12|\psi|^4\|\rho_D-I_3/3\|_{\rm HS}^2$
+by~\eqref{eq:purity-sum-of-squares}. Here
+$\rho_D$ is formed from $\psi/|\psi|$ off the zero set, and
+the weighted expression is taken to be zero on that set.
+Its integral therefore tends to zero as well.
+\end{remark}
+
+\subsection{The Yamabe supremum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every conformal class has a unit-volume metric of constant scalar
+curvature equal to its Yamabe constant \cite{LeeParker}.
+Proposition~\ref{prop:strict} applied to that metric gives
+$Y(X,[g])<-8\sqrt2\,\pi$ for every class. For the reverse bound, write
+the Yamabe functional at $f^2g$ as
+\[
+  \frac{\int_X(6|df|_g^2+R_g f^2)\,dV_g}
+       {(\int_X f^4\,dV_g)^{1/2}}
+  \ \ge\ -\|R_g^-\|_2
+\]
+by H\"older's inequality. Taking the infimum over smooth positive
+$f$ gives $Y(X,[g])\ge-\|R_g^-\|_2$. By
+Proposition~\ref{prop:recovery} there are metrics $g_j$ on $X$
+with $\|R_{g_j}^-\|_2\to 8\sqrt{2}\,\pi$. Hence the Yamabe
+constants of their classes tend to $-8\sqrt{2}\,\pi$, proving
+the theorem. Both $\int_X(R_g^-)^2\,dV_g$ and
+$\int_X R_g^2\,dV_g$ have the unattained infimum $128\pi^2$,
+since the same sequence approaches that value for both functionals.
+\end{proof}

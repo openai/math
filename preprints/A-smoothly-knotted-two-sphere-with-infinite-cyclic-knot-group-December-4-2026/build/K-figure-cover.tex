@@ -1,0 +1,35 @@
+\begin{figure}[!hb]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.88cm,font=\small,
+    line cap=round,line join=round,
+    piece/.style={draw=black!75,line width=.55pt,rounded corners=2pt,
+      fill=black!3,inner xsep=7pt,inner ysep=3pt}]
+  \draw[fill=black!3,line width=.6pt] (0,0) rectangle (9,.86);
+  \foreach \x in {3,6}
+    \draw[densely dashed,black!80] (\x,0)--(\x,.86);
+  % Matching arrows on the two end faces record their cyclic identification.
+  \foreach \x in {0,9}
+    \draw[line width=.65pt] (\x-.075,.34)--(\x,.49)--(\x+.075,.34);
+  \foreach \j/\x in {1/1.5,2/4.5,3/7.5}{
+    \node at (\x,.43) {slab \(\j\)};
+    \node[piece] (j\j) at (\x,1.92) {\(S^1_{a_{\j}}\times E_{J,\j}\)};
+    \draw (\x,.86)--(j\j.south);
+    \fill (\x,1.25) circle (1.6pt);
+    \node[anchor=west,inner sep=2.5pt] at (\x,1.25) {\(T_{\j}\)};
+  }
+  \draw[decorate,decoration={brace,mirror,amplitude=3pt},black!70]
+    (0,-.12)--(9,-.12);
+  \node[inner sep=2pt] (h) at (4.5,-.53) {\(S^1_s\times H_3\)};
+  \node[piece] (fill) at (4.5,-1.47) {exceptional filling \(T^2\times D^2\)};
+  \draw (h.south)--(fill.north);
+\end{tikzpicture}
+\caption{The pieces of the threefold cover \(Y_3\). The strip depicts
+the cyclic order of the slabs in the base \(H_3\). Its two ends are
+identified. Adjacent slabs meet along a three-punctured sphere. Each
+vertical connector above the strip represents a gluing three-torus.
+Its dot denotes the two-torus \(T_j=S^1_s\times S^1_{a_j}\) at a fixed
+value of the \(L_j\)-meridian coordinate.
+The lift of \(A\) is connected, so there is one remaining boundary
+three-torus, filled along \(s-2c\).}
+\label{fig:cover-pieces}
+\end{figure}

@@ -1,0 +1,342 @@
+\section{Quantum degree zero in the solid torus}\label{X:weight}
+
+The squared trace of a projective holonomy is a function on a
+character variety. To see it as a surface insertion, we first
+identify parallel cores of a solid torus with tensor powers of
+the defining representation of $\mathrm{GL}_2$ and its dual.
+We do this with quantum-degree-zero morphisms. Cutting a surface
+into a disk with bands then gives a matrix of holonomy variables
+for each band. We use this calculation twice, to read a pair of
+tori and to split off regular fibers from sums of empty links on
+the Seifert pieces. Section~\ref{sec:annulus} returns to morphisms
+of higher quantum degree.
+
+\paragraph{The defining representation}
+Let $\mathcal T$ be the category on the solid torus, with
+product given by placement in the transverse disk. Use one
+color and initially forget lifts. In the web calculus
+of \cite{paperF}, blue denotes the ordinary strand and red
+the determinant strand. These names refer to the two strand
+types within a single weight color. Two parallel blue strands
+of the same orientation merge into a red strand of that
+orientation, so red counts twice in the signed winding.
+
+For a list $P$ of signs write $x_P$ for the parallel blue
+cores with the indicated orientations and product framings.
+They generate $\mathcal T$ under perfect closure. Indeed one
+resolves crossings and collects red strands on the axis using
+the local moves in the proof of
+Lemma~\ref{lem:bare-orientation-correction}. A red core is
+a summand of two blue cores by the digon splitting, which
+uses $1/2$.
+
+Cut the annulus across its core and write $\mathcal B(P,Q)$ for the
+disk category of tangles from $P$ to $Q$. The two entries at the cut for
+$x_P,x_Q$ are identities, so the Hom coend of
+Theorem~\ref{thm:integration} gives
+\[
+ \operatorname{Hom}_{\mathcal T}(x_P,x_Q)\simeq
+ \int^{a\in\mathcal B(P,Q)}\operatorname{Hom}_{\mathcal B(P,Q)}(a,a)
+ =\mathrm{HH}(\mathcal B(P,Q)).
+\]
+Here $\mathrm{HH}$ denotes the Hochschild chain complex. The classes $[1_a]$ compose by stacking
+their indexing webs, and their annular product juxtaposes the webs.
+The assertion follows either by fusion in the coend or by cutting the
+two annular closures of the identity fillings. Restrict the bar to the
+bare matching generators of Lemma~\ref{rat:disk-basis}, with all shifts
+provided by perfect closure. Their Homs are concentrated in $h=0$,
+with $q\geq0$ and with $q=0$ consisting of the scalar identity on
+each matching. A bar word of positive length contributes in negative
+homological degree. Thus $H^{h,*}=0$ for $h>0$, and $H^{0,*}$ has
+$q\geq0$. In bidegree $(0,0)$ we get one basis vector per matching,
+and none for incompatible boundary charges. In this calculation passing to the quotient of the matching algebra by its
+positive-degree ideal induces an isomorphism on $H^{0,0}$.
+There only scalar identities remain, so the trace of the identity
+of a complex is the alternating sum in $h$ of the classes of its
+terms, independently of their quantum shifts.
+
+Put $V=x_+$ and use the annular cups and caps to identify
+$x_-$ with $V^\vee$. Cutting the interchange of two positive cores gives
+the identity on the two-strand braid. Its two crossing-complex terms
+give $1-SM$ on $V\otimes V$, where $M$ merges the two strands to red and
+$S$ splits them again. Here $MS=2$ on the red core by digon splitting,
+so the double braiding $(1-SM)^2$ is the identity.
+This property passes to duals, products and summands, giving a
+symmetric braiding on the category of powers and their retracts. The symmetric dimension of $V$ is
+$2$. The cup, braid and cap that compute it compose to the trace of
+the identity of a curled unknot in the disk. Its two unknot generators
+are both in $h=0$ and a blue framing curl only changes $q$.
+
+Between powers the quantum-degree-zero Hom complexes are discrete.
+Indeed every positive-length word of the normalized bar has positive
+quantum degree. The twist is trivial as well. Turning the transverse disk through a full rotation
+computes the trace of the identity on an interval with a framing
+shift, which does not change $h$.
+
+The resulting tensor operations give an action of the oriented
+Brauer diagrams with loop value two. Bending and reordering reduce
+the spanning question to maps from the unit to an alternating list
+of cores. All the basis matchings above occur among the diagrams.
+
+To identify the relations, evaluate the same diagrams on the
+defining representation of $\mathrm{GL}_2$ and its dual. In
+characteristic zero closing a diagram computes the same trace
+pairing in the two categories. On the representation side the
+pairing is nondegenerate by semisimplicity and the diagrams span
+by the first fundamental theorem of invariant theory. Thus any
+annular relation also holds on representations. The dimensions
+agree, since Clebsch--Gordan gives the Catalan number of matchings
+for the alternating list. Hence the relations agree in both
+directions.
+
+This comparison works over our localization of $\mathbb Z$.
+Indeed the matching basis is free on the annular side, and the
+corresponding tensors are independent over every field. Using
+the alternating form to identify the defining module with its dual for $\mathrm{SL}_2$, expand each
+tensor in a basis labeled up and down. Its lexicographically leading
+word marks the first end of each arc up and the other down. Pairing
+each down with the last unmatched up recovers the matching. The first
+fundamental theorem gives spanning over every algebraically
+closed field. Equivalently, one can count invariants using
+the good filtration of the tilting powers for $\mathrm{SL}_2$,
+whose multiplicities are determined by the formal character
+\cite{Jantzen}. At fixed scalar character it suffices to use
+$\mathrm{SL}_2$, since this group and the scalars cover
+$\mathrm{GL}_2$. The interchange formula identifies the red projector $SM/2$ with
+antisymmetrization, so the red core represents the determinant.
+
+On powers, inclusion of the arrows of quantum degree zero
+and projection onto them respect the oriented disk operations. Indeed one can
+place the outputs on a line and return them to standard order
+using braid paths. Since Hom weights are nonnegative, a
+composite of total weight zero uses only weight-zero arrows.
+The comparisons extend to the perfect hull. With trivial lifts at the empty ends we retain precisely the powers
+of winding zero. Equivalently, scalar matrices act on the associated
+representations with weight zero. The arrow complexes are
+unchanged since the solid torus has $H_2=0$ \cite{paperF}.
+Translation in the longitudinal direction gives the identity
+cylinder of each directed core.
+Over a field of characteristic zero the additive idempotent
+completion of these lifted powers in bidegree $(0,0)$ is thus
+$\operatorname{Rep}(\mathrm{PGL}_2)$.
+
+\paragraph{Reading a pair of tori}
+We give two consequences in characteristic zero.
+First let $U$ be a connected compact oriented surface with
+nonempty boundary, let $g=b_1(U)$, and put parallel core powers or their bidegree-$(0,0)$ retracts
+$A,B$ over a disk in $U$. Write $x$ for the circle. In the unlifted category on $x\times U$ we have
+\begin{equation}\label{eq:charge-matrix-coefficients}
+ H^{0,0}\operatorname{Hom}(A,B)=
+ \bigl(\mathcal O(\mathrm{GL}_2^g)\otimes
+       \operatorname{Hom}_k(A,B)\bigr)^{\mathrm{GL}_2}.
+\end{equation}
+On the right, \(A,B\) denote the representations of the same
+names. The group acts on their Hom by source and target and on the
+\(g\) matrices by simultaneous conjugation. To see the formula, cut $U$ across the cocores of a
+disk-with-bands presentation. The cutting formula uses one coend over
+the solid-torus category for each cut. In $q=0$ these are matrix-coefficient
+coends over the semisimple representation category. The coend of
+$L^*\otimes L$ over the representations $L$ gives the regular functions on the group, with left and
+right transport, and the remaining vertex takes the simultaneous
+invariants. This also shows $h\le0$, $q\ge0$, with only $h=0$ in
+$q=0$, since all terms satisfy the first two bounds and the degree-zero
+matrix-coefficient coends have no higher derived terms.
+
+For $A,B$ of winding zero, take their standard lifts in the disk.
+Each band now uses the lifted category at trivial empty ends,
+giving the same formula with $\mathrm{PGL}_2$ in place of $\mathrm{GL}_2$. Forgetting lifts pulls the
+functions back. Transport about a band generator inserts its matrix
+$M$, and successive transports give the word in the matrices. Let $M$ denote the resulting holonomy around a loop.
+Closing the transport by annular evaluation and coevaluation
+takes its trace. Thus the product tori of the two orientations
+give the characters of the defining representation and its dual.
+Their product, with the lift bounded by the intervening region, is
+\begin{equation}\label{eq:charge-squared-trace}
+ t=\operatorname{tr}(M)\operatorname{tr}(M^{-1})
+   =\operatorname{tr}(M)^2/\det M .
+\end{equation}
+This expression is unchanged on rescaling $M$, so it defines a
+function of projective holonomy. Under a change of torus axes the
+paired insertion is carried to the paired insertion in the new
+coordinates. Under reflection it is carried to its mate
+(Theorem~\ref{eval:sweeps}).
+
+\paragraph{Generating regular fibers from the vacuum}
+On each boundary torus of a pants or cable seam the paired
+insertion $t_i$ acts centrally, as an endomorphism of the band
+unit. Fix its value at each free leg and invert the polynomials
+in these insertions that are nonzero at the chosen tuple.
+On a pair of pants assume that each value is transcendental
+and that
+\[
+                (t_1+t_2+t_3-4)^2-t_1t_2t_3\ne0
+\]
+at the tuple. On a cable take two algebraically independent
+values. These conditions and denominators are over the ground
+field, before extension of scalars. Use the centered grading of
+Lemma~\ref{lem:bare-orientation-correction}, in which the crossing
+resolutions have shifts $(\pm1/2,\mp1/2)$.
+
+\begin{lemma}\label{lem:seam-verticals}
+Let \(e\) denote the trivially lifted vacuum and \(x\) an oriented regular
+fiber with its fibration framing. Localize the free-leg parameters at the
+prescribed pinning. In a product seam, every even power of the bare fiber,
+oriented and corrected along the fiber to have central weight zero, is a
+summand of a finite sum of copies of \(e\) in bidegree \((0,0)\). The
+same holds in a cable seam. In a cable seam let \(X_x\) consist of one
+regular fiber with a red exceptional core oriented to cancel its weighted
+homology class. With the centered grading, \(X_x\) too is a summand of a
+finite sum of copies of \(e\) in bidegree \((0,0)\).
+\end{lemma}
+
+\begin{proof}
+Orient the three peripheral loops of the pair of pants so that their
+ordered product is one. For a product seam the degree-\((0,0)\) fiber
+calculation identifies maps between central-weight-zero fiber expressions
+with equivariant matrix-coefficient maps on pairs of \(PGL_2\) matrices.
+We can take $k=\mathbb Q$ for the calculation and extend scalars
+afterward. In particular the scalars obtained from the exceptional
+tube below belong to the ground field. Write \(t_i\) for the function \eqref{eq:charge-squared-trace} at leg \(i\). After a finite \'etale extension choose
+determinant-one lifts of the first two matrices and take the inverse of
+their product for the third. Denote their traces by \(A,B,C\), so that
+\(A^2=t_1,\ B^2=t_2,\ C^2=t_3\). If the first two matrices have a
+common eigenline, their commutator has trace two, hence
+\[
+ A^2+B^2+C^2-ABC=4.
+\]
+Consequently reducibility requires
+\[
+ (t_1+t_2+t_3-4)^2-t_1t_2t_3=0.
+\]
+This polynomial is a unit in the localization.
+Thus every pair on this locus is irreducible, whatever the signs of its traces.
+
+Diagonalize the first matrix after ordering its two eigenvalues, which
+are distinct at this pinning. The traces of the second matrix and of
+its product with the first determine both its diagonal entries. Its
+off-diagonal product is then determined by its determinant and is a
+unit by irreducibility. Diagonal conjugation in \(PGL_2\) normalizes
+one off-diagonal entry to one. This gives a section after the indicated
+\'etale extension. The projective stabilizer is trivial. Indeed a stabilizer
+must preserve both determinant-one lifts because their traces are
+nonzero, and a simultaneous centralizer of the irreducible pair is
+scalar. The representation space over the localized character space is
+therefore a \(PGL_2\)-torsor. Descending a central-weight-zero fiber
+representation along this torsor gives a vector bundle on the affine
+localized quotient. Its module of sections is finite projective, and the
+matrix-coefficient description realizes its splitting from a finite free
+module by maps in bidegree \((0,0)\). The trivial line represents \(e\).
+This proves the product assertion with the prescribed lifts in the fiber
+disk.
+
+To treat the cable, place the same expressions in the product
+and fill its third leg. In the filling solid torus the two oppositely
+oriented blue tori around the vacuum both have value two, since cutting
+in the longitude direction evaluates the contractible meridian by the dimension
+of the standard representation or its dual. Thus \(t_3=4\) on the
+filled image of these expressions. The reducibility polynomial there is
+\((t_1-t_2)^2\), a unit at the two independent free-leg parameters.
+The product calculation only diagonalizes the first, free-leg matrix.
+Its vector bundles are defined already on the affine open where
+$t_1t_2t_3(t_1-4)((t_1+t_2+t_3-4)^2-t_1t_2t_3)$ is invertible.
+This denominator remains invertible on the indicated placements
+because the cone-leg operator acts through the solid-torus vacuum. The splitting for an even power therefore passes to the cable.
+
+A single regular fiber in the cable requires a different argument.
+We first show that in the exceptional tube its endomorphisms
+of bidegree $(0,0)$ are scalar modulo maps through the vacuum.
+The two free-leg traces will then force even the identity to
+factor through a finite sum of vacua.
+
+Consider the corrected single fiber \(X_x\). We first forget the lift and
+use coordinates in which the regular fiber in the cone tube has slope
+\((2,1)\). Its positive two-strand half-twist has one additional positive
+curl in the torus framing, since the braid framing has self-linking one
+and the torus framing has self-linking two. Keep the compensating red core
+in a neighboring subannulus. In the centered crossing complex the through
+resolution is the corrected pair of parallel blue cores shifted by
+\((1,-2)\). It splits, with the same shift, into the corrected determinant
+summand and the spin-one summand
+\[
+            B=\operatorname{Sym}^2(V)\otimes\det(V)^{-1}.
+\] The turnback resolution
+deloops to copies of \(e\) in shifts \((0,-2)\) and \((0,0)\).
+The differential maps the first copy isomorphically onto the determinant
+summand. Indeed, writing \(j\) for the splitting web and \(m\) for its
+merge, the inclusion into the lowest-quantum-degree summand of the
+turnback uses the unit \(1\to mj\), and the switch to the through term uses
+the counit \(jm\to1\). Their annular composite on \(j\) is the identity
+by the triangle identity, up to the nonzero scalar in the choice of
+saddle generator. To see the scalar is nonzero, bend the disk diagram
+to alternating ends. The undotted merge there takes two undotted
+generators to the undotted generator. Cancelling the isomorphism
+gives a triangle
+\[
+ A_0\xrightarrow{\iota}X_x\xrightarrow{p}e\longrightarrow,
+ \qquad A_0=B[(1,-2)].
+\]
+The annular fiber calculation gives
+\(\operatorname{End}^{0,0}(A_0)=k\) and
+\(\operatorname{Hom}^{0,0}(A_0,e)=0\) by the homological bound.
+For a local endomorphism \(f\) of \(X_x\) of bidegree \((0,0)\),
+exactness of \(\operatorname{Hom}(A_0,-)\) gives
+\(f\iota=c_f\iota\) for some \(c_f\in k\). Exactness of
+\(\operatorname{Hom}(-,X_x)\) then factors \(f-c_f1\) through \(p\).
+Reflecting the tube gives the corresponding statement in the opposite
+category for the other cabling sign, preserving scalar endomorphisms and
+factorizations through \(e\).
+
+Let \(J_e\) be the ideal of bidegree-\((0,0)\) endomorphisms of \(X_x\)
+factoring through finite sums of \(e\) by bidegree-\((0,0)\) maps in the
+localized, unlifted cable category. Drag the blue regular fiber around the
+three legs, leaving the red correction in place. The product calculation
+gives operators \(M_i\) and commuting determinant functions \(d_i\)
+satisfying
+\[
+ M_1M_2M_3=1,\qquad d_1d_2d_3=1,\qquad
+ M_i^2/d_i+d_i M_i^{-2}=(t_i-2)1.
+\]
+The last identity follows by squaring the two-dimensional
+Cayley--Hamilton relation \(M_i+d_iM_i^{-1}=(\operatorname{tr}M_i)1\)
+and dividing by \(d_i\). Place \(x\) at the cone leg, so the third transport and its
+determinant are already endomorphisms in the filling solid torus. In the
+quotient by \(J_e\) they are therefore constants \(s,d\in k\).
+If the quotient is nonzero, both are nonzero by invertibility. Put
+\(c=d/s^2\), \(L=M_1^2/d_1\), \(u=t_1-2\), and \(v=t_2-2\). Since
+\(M_1M_2=s^{-1}1\) in the quotient, its two free-leg equations read
+\[
+ L+L^{-1}=u1,\qquad cL^{-1}+c^{-1}L=v1.
+\]
+Subtract $c$ times the first equation from the second,
+then repeat with $c^{-1}$ in place of $c$. This gives
+\((v-cu)1=(c^{-1}-c)L\) and
+\((v-c^{-1}u)1=(c-c^{-1})L^{-1}\). Multiplying yields
+\[
+ \bigl(u^2+v^2-(c+c^{-1})uv+(c-c^{-1})^2\bigr)1=0.
+\]
+The coefficient of \(u^2\) is one, so this polynomial is a unit at the
+algebraically independent pinning of the two free legs, for every
+\(c\in k^\times\). The quotient must vanish. Thus the identity of \(X_x\)
+factors through a finite unshifted vacuum sum.
+
+For fixed lifts, decompose the two factoring maps into homogeneous terms
+for lift change and retain in their composite the terms of total change
+zero. This yields the same identity factored through a finite sum of
+vacua with possibly different lifts. On each free leg a single oriented
+blue torus gives a bidegree-\((0,0)\) shift between vacuum lifts, with
+inverse supplied by the opposite torus divided by \(t_i\). The free-leg
+tori generate \(H_2\) of the seam, so all these vacua are isomorphic to
+\(e\) in bidegree \((0,0)\).
+
+\end{proof}
+For the applications in positive characteristic we need only two
+splittings, for a corrected pair and for the corrected single
+fiber in a cable. Each is a finite identity between maps, with
+denominators among the leg polynomials just displayed. The
+additional cable polynomial is nonzero at independent pins.
+Since the Homs on generators are computed by ordinary fractions
+and passage to the rationals is a flat localization, we can clear
+the finitely many scalar denominators in the maps and their identities.
+After excluding these primes, both splittings in the indicated
+degrees persist under every base change in which the leg denominators
+remain invertible.

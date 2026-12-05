@@ -1,0 +1,1069 @@
+\section{Knot parameters and simultaneous characters}\label{sec:parameters}
+
+The group calculation allowed arbitrary knots in bars $03$ and
+$12$. We now need representations of the three-manifold factors
+of $03,12,45$ for which the squared traces agree around each
+polygon. Bar $67$ simply transports the traces. We want every
+polygon trace to vary, but none to vary along a rational curve
+through a generic match.
+
+There are two obstructions to rational variation. Our knots are
+satellites. On the part of their character variety that we use,
+the pattern is governed by the character curve of a hyperbolic
+double-twist knot. Its positive genus prevents rational variation
+of the knot data. With those data fixed, two conics parametrize
+the possible traces on the two knot bars. Requiring them to
+match bar $45$ gives a double cover of this rational surface.
+The cover carries a nonzero regular two-form on a smooth
+projective model. This gives the second obstruction
+(Proposition~\ref{prop:matched-pins}). Both arguments concern
+characters on individual pieces. We remain free to vary the
+identifications along their common subgroups.
+
+The last two subsections choose a single residue characteristic
+for the whole family and construct Heegaard curves whose traces
+are determined by the individual pieces. We also record the
+surgery description and the finite set of traces on the braid
+axis needed for the comparison in \cite{paperM}.
+
+\subsection{A satellite and its two surgery curves}
+Take a four-plat with top caps $12,34$ and bottom caps $14,23$. Insert two
+full twists on strands $23$, followed by $n$ full twists on strands $12$,
+where a positive full twist conjugates the two based meridians by their
+ordered product. Write $D(n)$ for the knot so obtained. The twists on $23$
+slide into the bottom cap when $n=0$, so $D(0)$ is an unknot.
+Let $J$ be the crossing circle for the $12$ twists and let
+$L=D(0)\cup J$. The disk spanned by $J$ meets $D(0)$ with opposite signs.
+In particular $\operatorname{lk}(D(0),J)=0$, and the preferred longitude
+of $D(0)$ off this disk remains a preferred longitude after twisting.
+
+
+For an odd prime $p\ge5$, replace a neighborhood of $J$ by the exterior
+of $T=T(2,p)$, identifying its meridian and longitude by
+\[
+        \mu_J=\lambda_T,\qquad \lambda_J=\mu_T .
+\]
+The exterior of $J$ in $S^3$ is a solid torus with meridian
+$\lambda_J$. Thus the ambient gluing is meridional filling of
+$E(T)$ and gives $S^3$. Denote the image
+of the first component by $K(p)$. Its meridian and preferred longitude
+are represented by those of $D(0)$ on the link side. The construction
+also makes sense for $p=1$ and gives the unknot $K(1)$. Figure~\ref{fig:satellite-plat} shows the two uses of the crossing circle.
+\begin{figure}[tbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1.25cm,every node/.style={font=\small},
+      component/.style={line width=.67pt},
+      axis/.style={line width=.9pt},
+      choice/.style={-{Stealth[length=4.5pt]},line width=.55pt}]
+    \begin{scope}[xscale=1.38,xshift=-.6cm]
+    % The rear arc of J passes behind both strands; the front arc passes over both.
+    \draw[axis] (-.31,-.05) arc[start angle=180,end angle=0,
+       x radius=.63cm,y radius=.16cm];
+    \draw[component,preaction={draw=white,line width=2.8pt}] (0,-.85)--(0,1.65)
+      .. controls (0,2.26) and (.64,2.26) .. (.64,1.65)--(.64,1.31);
+    \draw[component] (1.28,1.31)--(1.28,1.65)
+      .. controls (1.28,2.26) and (1.92,2.26) .. (1.92,1.65)--(1.92,-.85);
+    \draw[component,preaction={draw=white,line width=2.8pt}] (.64,.57)--(.64,-.85)
+      .. controls (.64,-1.40) and (1.28,-1.40) .. (1.28,-.85)--(1.28,.57);
+    \draw[component] (0,-.85)
+      .. controls (0,-1.90) and (1.92,-1.90) .. (1.92,-.85);
+    \draw[component,fill=white] (.35,.57) rectangle (1.57,1.31);
+    \node[align=center,font=\scriptsize,inner sep=0pt] at (.96,.94)
+       {$+2$ full\\twists};
+    \draw[axis,preaction={draw=white,line width=2.8pt}] (.95,-.05)
+       arc[start angle=0,end angle=-180,x radius=.63cm,y radius=.16cm];
+    \draw[component,-{Stealth[length=3.6pt,width=2.8pt]}] (0,-.73)--(0,-.37);
+    \draw[component,-{Stealth[length=3.6pt,width=2.8pt]}] (.64,-.37)--(.64,-.73);
+    \node[anchor=east,inner sep=2pt] at (-.35,-.05) {$J$};
+    \foreach \x/\j in {0/1,.64/2,1.28/3,1.92/4}
+      \node[font=\scriptsize,inner sep=.8pt,fill=white] at (\x,1.53) {$\j$};
+    \end{scope}
+    \node[anchor=east] (base) at (3.55,.27) {$E(L)$};
+    \draw[choice] (base.east) -- (4.70,1.03);
+    \draw[choice] (base.east) -- (4.70,-.56);
+    \node[align=left,anchor=west] at (4.73,1.03)
+      {Fill the crossing circle to obtain $E(D(n))$.\\The first two strands receive $n$ full twists.};
+    \node[align=left,anchor=west] at (4.73,-.56)
+      {Glue in $E(T(2,p))$ to obtain $E(K(p))$.\\
+       $\mu_J=\lambda_T,\quad \lambda_J=\mu_T$.};
+  \end{tikzpicture}
+  \caption{The link $L=D(0)\cup J$ and the two uses of its crossing-circle
+    boundary. Strands are numbered from left to right. The box twists
+    strands $2,3$ and the circle $J$ surrounds strands $1,2$ below
+    the box. Filling that boundary by a solid torus gives the double-twist
+    knot exterior $E(D(n))$. Gluing in the companion exterior gives the
+    satellite exterior.}
+  \label{fig:satellite-plat}
+\end{figure}
+
+
+\paragraph{Realizing the change of companion}
+For the comparison in \cite{paperM} we also need the passage from
+the unknot to $K(p)$ as a surgery preserving the peripheral framing.
+Use two disjoint surgery circles in the companion region of $K(1)$, the
+two-strand braid axis and a small meridian at a different point of the
+braid. Twist by $m=(p-1)/2$ at the axis and by $-4m$ at the meridian.
+The first operation changes the closed braid $T(2,1)$ to $T(2,p)$.
+A twist of exponent $e$ changes the linking with the chosen parallel by
+$e$ times the squared linking number with its axis. The two contributions
+are $4m$ and $-4m$, so the original boundary framing is carried to the
+preferred one.
+
+Both circles are nullhomotopic in the initial knot
+exterior. Indeed its companion solid torus has generator $\lambda_J$,
+which dies in the infinite cyclic unknot group by linking number zero.
+The zero-framed parallels of the two surgery circles represent
+the cores after surgery. These cores give the braid axis and small meridian on the
+companion side, up to orientations. They may be placed on a stabilized
+Heegaard surface with their prescribed framings, by taking a neighborhood
+of the two annular ribbons and extending it to a Heegaard splitting.
+The same construction can be performed separately in the two knot bars.
+
+\paragraph{The trace of the braid axis}
+We now use the same presentation of the satellite to find a discrete
+invariant of representations.
+Write $r$ for the braid axis and $b_T$ for the other exceptional core of
+the torus knot complement. With the signs for which their linking
+numbers are $2$ and $p$, respectively, the usual torus-knot presentation
+and peripheral elements are
+\begin{equation}\label{eq:param-torus}
+ \pi_1 E(T)=\langle r,b_T\mid r^p=b_T^2=f\rangle,\qquad
+ \mu_T=b_T r^{-(p-1)/2},\qquad f=\lambda_T\mu_T^{2p}.
+\end{equation}
+The meridian formula uses $p-2(p-1)/2=1$ in the Heegaard splitting
+along the torus carrying the knot.
+
+\begin{lemma}\label{lem:active-marker}
+Let $p\ge5$ be prime and work over an algebraically closed field
+in which $2p$ is invertible. The restriction of any
+$\mathrm{SL}_2$ representation of $\pi_1E(K(p))$ to the companion
+is either trivial or
+absolutely irreducible with $f=-I$ and with $r$ having eigenvalues
+$z,z^{-1}$ for $z^p=-1$, $z\ne-1$. Accordingly the squared trace of the
+braid axis is $4$ in the first case, and in the second case lies in
+\[
+   \bigl\{2+\xi+\xi^{-1}: \xi\text{ a primitive }p\text{th root}\bigr\}.
+\]
+The two sets are disjoint. We call the second restriction active.
+\end{lemma}
+
+\begin{proof}
+A reducible restriction is triangular and kills the second derived
+subgroup. A Seifert surface lifts to the infinite cyclic cover,
+so its boundary, the lifted preferred longitude, vanishes in the
+abelianization of the first derived subgroup. Thus $\mu_J=1$, and the link representation factors through
+the group of $D(0)$. The latter kills $\lambda_J=\mu_T$, which
+normally generates the companion group. On an irreducible restriction
+the central element $f$ is scalar. If $f=I$, the determinant-one
+matrix $b_T$ is scalar, contradicting irreducibility. The equation
+$r^p=-I$ is separable and $r$ cannot be scalar either. Thus $z^2$ has
+order $p$, and the assertion follows by squaring its trace.
+\end{proof}
+
+\paragraph{Passing to the double-twist knot}
+At an active point the link representation satisfies
+$\mu_J=-\lambda_J^{-2p}$. Multiply it by the sign character which is
+negative on $\mu_J$ and positive on the first meridian. The result
+factors through the twist filling $D(n)$ with $n=2p$ or $-2p$,
+according to the sign of the filling convention. The sign is fixed for
+the whole family. Both preferred longitudes are null-homologous
+in $E(L)$, so neither changes under the sign character.
+
+Conversely, start with such a filled-knot representation,
+undo the sign change, and write $W$ for the image of $\lambda_J$. Given
+one of the permitted active traces of $r$, an irreducible representation of the companion with
+$\mu_T=W$ exists for all but finitely many values of
+$\operatorname{tr}W$. Indeed
+$\operatorname{tr}b_T=0$ and
+$b_T=W r^{(p-1)/2}$. Since $r^{(p-1)/2}$ has distinct eigenvalues,
+Cayley--Hamilton expresses it as a scalar plus a nonzero scalar multiple
+of $r$. Thus $\operatorname{tr}(Wr)$ is determined by
+$\operatorname{tr}W$ and $\operatorname{tr}r$. In an eigenbasis of
+$r$, the traces fix both diagonal entries of $b_T$. Its determinant fixes
+the product of its off-diagonal entries. This product is nonzero except
+at finitely many meridian traces (the reducible cases have diagonal
+entries of $b_T$ among the square roots of $-1$). When
+this product is nonzero, diagonal conjugation identifies all choices
+of the off-diagonal entries. Thus the two traces determine the
+companion character.
+
+If also $\operatorname{tr}W\ne\pm2$, we may identify the actual peripheral
+matrices by conjugation, because the longitude of $T$ is prescribed by
+\eqref{eq:param-torus}. Conjugating the companion by the centralizer
+of $W$ changes the gluing while keeping the two constituent characters
+fixed.
+
+\subsection{The double-twist character curve}
+We need coordinates on the character curve of $D(n)$ that record
+the trace of $\lambda_J$ and retain their meaning after reduction.
+Take $n=\pm2p$, with the sign fixed as above, and choose the
+meridians of the four strands at the top of
+Figure~\ref{fig:satellite-plat} to be $u,u^{-1},v,v^{-1}$.
+The two full twists conjugate the middle pair by $(u^{-1}v)^2$.
+Thus the ordered product on $12$ just before the $n$ twists is
+\[
+     w=(vu^{-1})^2(v^{-1}u)^2=[u,(u^{-1}v)^2].
+\]
+This word represents $\lambda_J$ up to conjugacy and inversion.
+The bottom cap $14$ imposes $w^nuw^{-n}=v$. Since the product
+of the four strand meridians remains trivial, the other bottom
+cap adds no relation.
+
+For determinant-one
+matrices satisfying $\operatorname{tr}u=\operatorname{tr}v=c$, put
+$t=\operatorname{tr}(uv^{-1})$, $s=\operatorname{tr}w$ and
+$d_0=(t-2)(t+2-c^2)$. Define $S_{-1}=0$, $S_0=1$ and
+$S_{j+1}(s)=sS_j(s)-S_{j-1}(s)$ for all $j\in\mathbb Z$.
+The first line below holds for every such pair of matrices.
+For $u\ne v$ the second line imposes the group relation.
+\begin{align}
+ s&=2+t^2d_0,\qquad
+ wu-vw=\bigl(1-t(t-1)(t+2-c^2)\bigr)(u-v),\label{eq:param-word}\\
+ S_{n-2}(s)&=S_{n-1}(s)\bigl(1-t(t-1)(t+2-c^2)\bigr)
+                 \qquad (u\ne v).\label{eq:param-cheb}
+\end{align}
+For the first equality use
+$\operatorname{tr}[u,v]-2=d_0$ and
+$(u^{-1}v)^2=t(u^{-1}v)-I$ in the commutator. For the second, expand
+the squares in $w$ as $t(vu^{-1})-I$ and $t(v^{-1}u)-I$ and
+replace $u^{-1},v^{-1}$ by $cI-u,cI-v$. Using
+$(vu)^2=(c^2-t)vu-I$, this gives
+\[
+ w=(2t-t^3)vu+ct(t-1)(u+v)+(1-t^2)I.
+\]
+Now $(vu)u-v(vu)=u-v$, while $(u+v)u-v(u+v)=c(u-v)$.
+Finally $w^n=S_{n-1}(s)w-S_{n-2}(s)I$, so for $u\ne v$ the
+relator is equivalent to \eqref{eq:param-cheb}.
+
+At an irreducible pair $d_0\ne0$. Consecutive Chebyshev polynomials
+have no common root, so $S_{n-1}(s)\ne0$. If $t=0$, then $s=2$ and
+\eqref{eq:param-cheb} would say $n-1=n$. Thus $s\ne2$ as well.
+Writing $y_t=1/t$, these equations become
+\begin{equation}\label{eq:param-double}
+ \begin{gathered}
+ y_t^2-(1+2L_n)y_t+L_n=0,\\
+ L_n=\frac{1-S_{n-2}(s)/S_{n-1}(s)}{s-2},\qquad
+ c^2=t+2-\frac{s-2}{t^2(t-2)} .
+ \end{gathered}
+\end{equation}
+Conversely, where these denominators are units and $c^2\ne4$,
+diagonalize $u$, give $v$ the required trace and the required product
+trace with $u$, set one off-diagonal entry equal to one, and impose
+determinant one. The product of the off-diagonal entries is nonzero
+by $d_0\ne0$. Equations \eqref{eq:param-word}--\eqref{eq:param-cheb}
+then give the matrix relator. This also describes the extensions of
+the ground field needed to construct matrices.
+
+\paragraph{Genus and peripheral traces}
+In characteristic zero the curve in $(s,y_t)$ is geometrically
+irreducible and its smooth projective model has genus $|n|-1$. To see
+this directly from the character-variety theorem of Macasieb, Petersen
+and van Luijk, take their generators $a=v$, $b=u$ in their presentation
+of $J(4,2n)$ \cite[\S2.3, equations (4)--(5)]{MPV}. The word and
+relation are exactly the ones above. The projective character field
+is generated by $t,c^2$. Indeed an irreducible pair is determined up to
+conjugation by $t,c$, and the two lifts differ by changing $c$ to $-c$.
+Equation~\eqref{eq:param-double} gives a birational identification of
+this field with our curve since every generic solution is realized by the preceding matrix construction.
+The genus and irreducibility now follow from \cite[Theorem~1.1]{MPV}.
+Since $|n|\ge10$, a map from an open rational curve to this
+locus is constant, even after extending the algebraically closed
+ground field.
+
+When the knot meridian has distinct eigenvalues, its commuting
+longitude $\lambda$ is a linear combination of the meridian and
+the identity matrix. Matching the bars will use the square of
+the meridian coefficient,
+\begin{equation}\label{eq:param-h}
+                h=\frac{(\operatorname{tr}\lambda)^2-4}{c^2-4}.
+\end{equation}
+The meridian trace is nonconstant. If $c^2$ were constant,
+$s=2+t^2(t-2)(t+2-c^2)$ would have degree four in $t$, whereas
+$[k(s,t):k(s)]\le2$. This argument applies in every characteristic on
+any component of \eqref{eq:param-double} dominating the $s$-line.
+
+To prove generic nonvanishing of $h$ in characteristic zero,
+we use the fact that $J(4,2n)$ is hyperbolic for the values of
+$n$ in question \cite[proof of Theorem~7.2]{MPV}. The
+group isomorphism above identifies the meridians. It takes our
+longitude to a nonzero power of the preferred longitude of $J(4,2n)$.
+Indeed, our knot group is noncyclic, so the Loop Theorem implies
+that its longitude is nontrivial. Its image centralizes the meridian
+and is thus peripheral, and it vanishes in the abelianization.
+At complete holonomy, the derivative of the logarithmic
+longitude eigenvalue with respect to the logarithmic meridian
+eigenvalue is nonreal \cite[Lemma~4.1]{NZ}. Hence the longitude,
+and also any nonzero power of it, has nonconstant trace there.
+Irreducibility of the projective character curve now gives generic
+nonvanishing of $h$. The longitude
+trace is polynomial in the meridian and product traces, and changing
+both meridian signs fixes it.
+
+\paragraph{Varying the prime}
+We shall impose open conditions jointly on the pairs $(c,h)$ from
+two independently chosen curves. To justify this freedom, approach
+$s=2$ on the branch of \eqref{eq:param-double} for which $y_t\to1/2$.
+Indeed $L_n$ has a simple pole, and clearing that pole gives a simple
+root $1/2$. Solving \eqref{eq:param-cheb} for $c^2$ before taking the limit gives
+$c^2=4-1/(2n)$. Here $t=2$, so $d_0=0$ and the semisimplification is abelian.
+Thus $\operatorname{tr}\lambda=2$ and $h=0$. The values $4-1/(2n)$
+are distinct as $p$ varies. If a nonzero polynomial in $(c,h)$
+vanished identically on infinitely many of the curves, divide out its
+largest power of $h$ and evaluate at these points. The resulting
+nonzero polynomial in $c$ would have infinitely many roots. Thus the union
+of the images in the $(c,h)$-plane is Zariski dense even after
+discarding any finite set of primes. Write $(C,H')$ for the
+coordinates of the second bar. Given a nonzero polynomial in all
+four coordinates, first choose a prime and a generic point $(c,h)$
+at which some coefficient in the expansion in $C,H'$ is nonzero.
+Apply the same density argument over the resulting field to choose
+the second prime and generic point. In this way we can meet any
+fixed nonempty Zariski open condition with distinct, arbitrarily
+large primes.
+
+\subsection{Matching the three bars}
+Let $a,b$ be the two free meridians in the first knot bar. We prescribe
+$ab=\mu$, the meridian of $K(p)$, and write $x=\operatorname{tr}a$,
+$y=\operatorname{tr}b$. The external circle is $[a,\lambda^{\pm1}]$
+up to conjugation and inversion. Since $\lambda$ commutes with the
+regular semisimple matrix $ab$, it is a linear combination of $I$ and
+$ab$. Comparing eigenvalue differences shows that the square of the
+second coefficient is $h$. Hence
+\[
+ \operatorname{tr}[a,\lambda]
+          =2+h(x^2+y^2+c^2-cxy-4).
+\]
+Indeed $\operatorname{tr}[a,B]-2=-\det(aB-Ba)$ for determinant-one
+matrices, and $\operatorname{tr}[a,ab]=\operatorname{tr}[a,b]$.
+The same formula on the second knot bar uses $X,Y,C,H'$ in place of
+$x,y,c,h$. On the remaining handle bar the two self curves give a
+punctured-torus basis, with commutator the external circle.
+To see which traces to equate, label each self circle by its
+seam and each external circle by its bar. In
+\eqref{eq:top-circuits} the cable bar transports the trace
+between its ends. The circles left to match are
+\[
+\begin{array}{c|c|c|c}
+ \text{polygon} &\text{self circles}&\text{external circle}
+ &\text{common trace}\\ \hline
+ 0&0,5&03&x\\
+ 1&3&12&y\\
+ 2&1,4&\text{---}&X\\
+ 3&2&45&Y
+\end{array}
+\]
+We first match ordinary traces. On bar $45$ the generators must
+then have traces $X,x$ and their commutator must have trace $Y$.
+Write $Z$ for twice their product trace minus $Xx$. The two
+commutator formulas on the knot bars and the Fricke equation
+on bar $45$ become
+\begin{gather}
+ \begin{aligned}
+ x-2&=h(x^2+y^2+c^2-cxy-4),\\
+ y-2&=H'(X^2+Y^2+C^2-CXY-4),
+ \end{aligned}\label{eq:param-conics}\\
+ Z^2=(X^2-4)(x^2-4)+4(Y-2).\label{eq:param-cover}
+\end{gather}
+The last equation is the Fricke equation written in discriminant
+form. It accounts for the two possible product traces on bar $45$.
+
+For the rigidity statement, we must work with squared traces and
+allow changes in how the pieces are glued. In each bar $S^1\times H$
+we represent $\pi_1 H$.
+By an \emph{external character} of a knot bar we mean the tuple of
+squared traces of all words on its link exterior, companion exterior
+and free pair. This includes the two gluing peripheral groups. We
+also retain the squared trace of the external circle. For bar $45$
+we retain all squared traces on the handlebody. These data are
+unchanged when a constituent representation is conjugated by the
+centralizer of the subgroup along which it is glued.
+
+\begin{proposition}[Deformation and rigidity of matched characters]\label{prop:matched-pins}
+For $(c,h,C,H')$ in a nonempty Zariski open set, the following
+properties hold at independent generic active
+knot characters and at a generic point of
+\eqref{eq:param-conics}--\eqref{eq:param-cover} above them.
+\begin{enumerate}
+\item The three bars admit matched representations. The image on every
+constituent is Zariski dense in $\mathrm{SL}_2$. With the two knot
+characters fixed, the equations cut out a smooth surface at this
+point and $x,y,X,Y$ each have nonzero differential. With the two
+knot characters varying independently, $x,y,X,Y$ are algebraically
+independent.
+\item Over any algebraically closed extension of the resulting field
+of characteristic zero, a family of external characters on any
+nonempty open subset of $\mathbb P^1$ through this point is constant
+if its squared traces are regular and its generic point comes from
+projective representations of the three bars with matching polygon
+squared traces.
+\item Part~(1) persists in the good reductions of
+Proposition~\ref{prop:prime-selection}. In those characteristics,
+part~(2) holds for families on the entire affine line $\mathbb A^1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Construction and infinitesimal variation.}
+For fixed knot data the first equation is a conic in $x,y$ and the
+second, over its function field, a conic in $X,Y$. Generically they
+are smooth and each has two distinct points at infinity. For explicit
+coordinates put $c=q+q^{-1}$, $C=Q+Q^{-1}$, and write
+\[
+ M(q)=\begin{pmatrix}1&-q\\1&-q^{-1}\end{pmatrix},\qquad
+ x_0=\frac{2}{h(4-c^2)},\quad y_0=\frac{cx_0}{2}.
+\]
+With independent parameters $T,U$ the conics are
+\begin{align*}
+ \binom{x}{y}
+ &=\binom{x_0}{y_0}+M(q)^{-1}\binom{T}{b/T},\qquad
+ \binom{X}{Y}=M(Q)^{-1}\binom{U}{B/U},\\
+ b&=(x_0-2)/h-(x_0^2+y_0^2+c^2-cx_0y_0-4),\\
+ B&=(y-2)/H'-C^2+4 .
+\end{align*}
+At the generic point with $q,Q\ne\pm1$ and $bB\ne0$, each of the first two
+coordinates has nonzero $T$-differential, and each of the second two
+has nonzero $U$-differential. This persists in odd characteristic.
+We verify below that the double cover is generically separable.
+Thus adjoining $Z$ is étale at the generic point and preserves
+smoothness and the four nonzero differentials.
+
+Allowing the first active knot character to vary sweeps out infinitely
+many distinct conics in the $(x,y)$-plane, since their normalized $xy$
+coefficient is $-c$. Their union is dense, since a proper closed
+subset of a plane contains only finitely many irreducible curves.
+Over the resulting function field the independent variation of $C$
+gives the same argument in the $(X,Y)$-plane. The stated algebraic
+independence follows.
+
+\emph{Realization and density.}
+A pair with prescribed traces and product trace
+is realized by the diagonal-basis construction above. Its product
+is regular semisimple at our point, so we may conjugate it to the
+prescribed meridian on the knot. At each of the free pairs and on
+bar $45$ the commutator trace is generically different from $2$,
+while both generator traces are nonzero. Each image is irreducible
+and cannot normalize a torus, since an element of the normalizer
+outside the torus has trace zero. The two generators of the filled knot group also form
+an irreducible pair with nonzero traces. Undoing the sign change
+preserves these properties on the link side. On the companion, $r$ has nonzero trace, and $b_T$
+outside the torus containing $r$ would force
+$\operatorname{tr}(b_T r^{-(p-1)/2})=0$. In each case there is a
+trace transcendental over the prime field, excluding finite image.
+An infinite proper algebraic subgroup of $\mathrm{SL}_2$ preserving
+no line normalizes a torus. Its connected component is solvable, and
+if it has unipotent radical the entire group fixes the line fixed
+by that radical. This proves density, also on the generic good
+reductions.
+
+\emph{The obstruction to rational variation.}
+The two conic parameters alone would allow rational curves through
+a general match. It is the remaining bar, $45$, that imposes the
+double cover \eqref{eq:param-cover}. We first prove the geometric
+obstruction on that cover and then show that a family of squared
+traces gives an actual map to it.
+
+Let $k$ be the algebraic closure of the characteristic-zero
+field of the chosen knot data, so $T,U$ are independent over $k$.
+Project the matching surface onto the $T$-line. We will show that
+the generic fiber has genus one and that the $j$-invariant of its
+Jacobian has degree $36$ in $T$. This degree forces the Jacobian
+surface to carry a regular two-form, which we can pull back to
+the matching surface.
+
+Over $k(T)$ the generic fiber has equation $(UZ)^2=F(U)$, where
+\[
+ F(U)=U^2\bigl((x^2-4)(X^2-4)+4(Y-2)\bigr).
+\]
+Write $X=\alpha U+\beta B/U$, $Y=\gamma U+\epsilon B/U$ as in
+the displayed inverse matrix and set $A=x^2-4$. The coefficients
+$(a_4,a_3,a_2,a_1,a_0)$ of $F$ in descending order are
+\[
+ (\alpha^2 A,\ 4\gamma,\ 2\alpha\beta AB-4A-8,\
+          4\epsilon B,\ \beta^2 AB^2).
+\]
+For a binary quartic with coefficients $(a,b_1,c_1,d,e)$ put
+\[
+ I=12ae-3b_1d+c_1^2,\qquad
+ J_4=72ac_1e+9b_1c_1d-27ad^2-27eb_1^2-2c_1^3.
+\]
+The poles of $A,B$ have orders at most $2,1$, respectively, at $0$
+and $\infty$, and there are no other poles. Thus $i=T^6 I$ and
+$j_4=T^9J_4$ are polynomials of degrees at most $12$ and $18$.
+We need $J_4^2/I^3=j_4^2/i^3$ to have degree $36$. It suffices
+that both degree bounds be attained and that the two polynomials
+be coprime. These are open conditions, so a single specialization
+will do.
+
+\emph{A specialization of the quartic invariants.} Substitute
+$(q,Q,h,H')=(2,3,1,2)$, for which
+\begin{align*}
+ x&=-T/3-8/9-169/(27T), & y&=-2T/3-10/9-169/(54T),\\
+ B&=-T/3-26/3-169/(108T).
+\end{align*}
+Reducing the coefficients of $i,j_4$ modulo $101$ gives, from
+highest degree to constant,
+\begin{align*}
+ i:\quad &(85,12,91,90,95,24,23,10,48,63,72,8,22),\\
+ j_4:\quad &(33,26,59,82,57,1,45,98,16,62,96,56,65,97,57,61,0,42,77).
+\end{align*}
+The Euclidean algorithm starting with $j_4,i$ has, from $i$ onward,
+successive degrees $12,11,\ldots,0$ and leading coefficients
+\[
+ 85,57,17,70,26,75,64,5,31,58,93,49,75 .
+\]
+Consequently $J_4^2/I^3$ has degree $36$ on a nonempty open set
+of the four parameters. Replacing either $q$ or $Q$ by its inverse
+merely changes the conic coordinate. We may require the same open
+tests on both choices by intersecting their translates. These are
+finitely many conditions on $(c,h,C,H')$ after taking the finite
+quotient. The binary quartic discriminant is proportional to
+$4I^3-J_4^2$, which is nonzero, so the generic cover has genus
+one. By Weil's formula for the Jacobian of a binary quartic
+\cite[\S2]{Fisher}, a Weierstrass equation for its Jacobian is
+\[
+                  \eta^2=\xi^3-27I\xi-27J_4 .
+\]
+Thus $j=1728\cdot 4I^3/(4I^3-J_4^2)$ is a fractional linear
+transformation of $J_4^2/I^3$ and also has degree $36$.
+
+\emph{A two-form on the matching surface.}
+On the relatively minimal Jacobian elliptic surface over
+$\mathbb P^1_T$, the minimal Weierstrass invariants $c_4^3$ and
+$\Delta$ are sections of the twelfth power of the fundamental
+line bundle, whose degree is $\chi(\mathcal O)$
+\cite[(II.5.2), (III.4.3)]{Miranda}. Thus
+$12\chi(\mathcal O)\ge\deg(j)=36$, and the Jacobian has nonzero
+geometric genus, since $p_g\ge\chi(\mathcal O)-1$. On the generic double cover, the rational degree-two
+divisor class $D$ from a fiber over $U$ defines the generically
+finite map $P\mapsto[2P-D]$ to the Jacobian. Resolve this rational map on a smooth projective model
+of the matching surface. Since the map is generically finite and
+separable, the pullback of a nonzero regular two-form is nonzero.
+This rules out uniruledness in characteristic zero. Indeed a
+surface dominated by a product of a curve with $\mathbb P^1$
+has no such form, by pullback and birational invariance. If a rational curve over an extension passed through
+its geometric generic point, spreading its parametrization would
+give a dominating family of rational curves over $k$. Thus any map
+from an open rational curve through the chosen generic point and into
+this fixed surface is constant.
+
+\emph{From projective traces to the matching equations.}
+It is important to avoid a ramified change of parameter. An
+algebraic extension suffices to realize a representation at the
+generic point, but our obstruction applies to a rational curve.
+We therefore recover the coordinates of the surface as rational
+functions on the original curve.
+
+Projective representations
+of each $\pi_1(H)$ lift over an algebraically closed field. Indeed the
+three-manifold is a homology handlebody, hence has vanishing
+$H^2(-;\mathbb Z/2)$, and the group cohomology in degree two injects
+there. For $g,h_0$ in a group write $a_0,b_0,z,z'$ for the traces of
+$g,h_0,gh_0,gh_0^{-1}$. The identity $z+z'=a_0b_0$ gives
+\begin{equation}\label{eq:param-square}
+                 2a_0b_0 z=a_0^2 b_0^2+z^2-(z')^2.
+\end{equation}
+In particular a commutator trace is polynomial in squared traces
+when two is invertible.
+
+\emph{Fixing the knot data.}
+By Lemma~\ref{lem:active-marker}, the squared trace of the braid
+axis has finite image. It is constant along the family and hence
+the generic restriction to the companion is active. After the sign change,
+the trace $s$ of the commutator $w$ is regular. Since $s\ne2$
+at the pin, the generic filled-knot pair is irreducible.
+Formula~\eqref{eq:param-square} with $u,v^{-1}$ recovers $c^2t$,
+and hence $t$ is rational since $c^2$ is nonzero at the pin.
+In characteristic zero variation of $s$ would now give a dominant
+map from a rational curve to the positive-genus curve
+\eqref{eq:param-double}.
+
+In residue characteristic the domain is $\mathbb A^1$. A nonconstant
+$s$ would attain a root of $S_{n-1}$, a polynomial of positive
+degree for the $n$ in use. Both $t^2$ and $c^2$ are regular, so after
+adjoining their square roots neither $t$ nor $c$ has a pole over
+that point. Equation~\eqref{eq:param-cheb} would give a common
+root of $S_{n-1}$ and $S_{n-2}$. This proves constancy of $s$ also
+in residue characteristic. In either case \eqref{eq:param-double}
+gives constancy of $t,c^2$. All projective link characters are fixed,
+as are the companion characters since the trace choices for $r$ are
+finite and the meridian trace is fixed. In particular $h,H'$ are
+constant.
+
+\emph{Recovering signs over the parameter curve.}
+To recover the external trace on the first knot bar, apply
+\eqref{eq:param-square} to the two free meridians. This recovers
+$cxy$ there as a polynomial in the free-pair squared traces. The
+external trace $2+h(x^2+y^2+c^2-cxy-4)$ is therefore regular and
+determined, even though the commutator with the longitude uses
+both the free pair and the knot piece. On the second bar use the
+same calculation with $H'$, and on $45$ use its ordinary commutator
+formula inside that one group.
+
+These three external traces give the
+regular functions $x,y,Y$. Their squares agree with the matched self
+squares, and their signs are fixed at the pin. On the first free pair
+choose lifts giving $x,y$. The sign of the product trace is
+determined generically by \eqref{eq:param-square} and agrees with
+$c$ at the pin. On the second pair choose the trace of the second
+meridian and of the product to be $Y,C$. The same identity recovers
+$X$ rationally, and it is regular since its square is regular.
+Here we use normality of the parameter curve.
+Likewise the two generator traces $X,x$ on $45$ recover its product
+trace rationally and regularly, hence give $Z$. Choices of lift with
+these signs are possible because the meridians on each free pair generate
+its mod-two abelianization, and for a knot bar they also form a
+basis of its first homology.
+
+We have recovered
+\eqref{eq:param-conics}--\eqref{eq:param-cover} with the prescribed
+value at the pin. In characteristic zero, non-uniruledness
+excludes a nonconstant map through this generic point. For the
+residue-field assertion on $\mathbb A^1$, the multiplicative
+coordinate $T$ of the first smooth conic must be an invertible
+polynomial, hence constant. With $T$ fixed, the same argument
+applies to $U$ on the second conic. Now $Z$ is constant
+as well. The generator and product traces determine each remaining
+character, proving the proposition.
+\end{proof}
+
+\subsection{A single residue prime and the fields of definition}
+The comparison in \cite{paperM} uses a single residue
+characteristic $\ell$ for all the prime pairs. It also requires
+control of the field generated by the knot data. Call the copies
+of the spheres whose data we adjoin the \emph{recipients}. For a
+prime $p$ from a different sphere, the orbit of an active squared
+trace of the braid axis must still have size divisible by $\ell$
+over the recipient field.
+
+Choosing $\ell$ after choosing infinitely many knots would give
+no control of good reduction. We use two auxiliary knots to find
+one prime of good reduction and two points at which the equations
+for the knot data are periodic in the twist exponent. This lets
+us impose the conditions for good reduction and for orbit size
+by simultaneous congruences on every new prime.
+
+\begin{proposition}[A common prime of good reduction]\label{prop:prime-selection}
+Fix a number field of coefficients $k_0$, a finite set of excluded
+primes, and a nonempty open condition over number fields on the two
+pairs $(c,h),(C,H')$. Include the conditions of
+Proposition~\ref{prop:matched-pins} in this open set.
+There exist an odd prime $\ell$ outside the excluded set and pairs
+$(p_{i1},p_{i2})$, $i\ge1$, of mutually distinct primes, with
+$v_\ell(p_{ij}-1)\ge i$, having the following properties.
+\begin{enumerate}
+\item For the bars of each $X_{p_{i1},p_{i2}}$ an active matched pin in characteristic
+zero has good reduction to a pin in characteristic $\ell$ satisfying
+Proposition~\ref{prop:matched-pins}. The knot characters, free-pair
+parameters, and their reductions are chosen generically with the
+independences specified there, also for independent copies of a bar.
+\item For any finite collection of recipient copies, their active
+knot data can be defined over a field $k$ in a tower of quadratic
+extensions of a rational function field over
+$k_0(\zeta_p:p\text{ a recipient parameter})$. This field carries
+a discrete valuation extending the one at $\ell$, with the stated
+generic reductions. The remaining free-pair and matching data can
+be added by independent variables and quadratic extensions. The
+choices of bases diagonalizing the regular peripheral matrices
+can be made in such towers as well.
+\item For a prime $p$ belonging to a member outside the recipient
+collection, the Galois orbit over $k$ of any active value from
+Lemma~\ref{lem:active-marker} has size divisible by $\ell$.
+\end{enumerate}
+Here any finite list of prime exclusions independent of the
+parameters may be included before fixing $\ell$.
+\end{proposition}
+
+\begin{proof}
+\emph{Choosing the common prime and the sequence.}
+Select two sufficiently large auxiliary primes $p_1^*,p_2^*$ so
+that the product of their character curves meets the prescribed
+open. This uses the successive choices established after
+\eqref{eq:param-h}. On each curve $s$ is dominant over the line. The
+traces $\theta+\theta^{-1}$ of roots of unity of orders prime to
+$p_j^*$ form an infinite set. Thus the pairs of points over such
+values are Zariski dense in the product of the curves. Choose a pair
+of algebraic points in the prescribed open, with $\theta_j$ of order
+$a_j$ and with $s\ne\pm2$, $t(t-2)S_{n-1}(s)\ne0$,
+$c(c^2-4)h\ne0$. Require also that the derivative of the left
+side of \eqref{eq:param-double} with respect to $y_t$ be nonzero.
+All these requirements hold generically.
+
+Take good reduction of these two points. Omit the finite set of
+primes at which an indicated inverse or nonvanishing test fails,
+a coefficient of the chosen models is undefined, or an order $a_j$
+is not preserved. Also omit the initially excluded primes and take
+$\ell$ larger than the degree of the normal closure of $k_0$.
+Only now choose all the primes of the sequence, using
+\[
+       p_{ij}\equiv p_j^*\pmod{a_j},\qquad
+       p_{ij}\equiv1\pmod{\ell^i}.
+\]
+We may and do take $\ell\nmid a_1a_2$. The indicated residue
+class is prime to its modulus and contains infinitely many primes
+by Dirichlet's theorem, so every new choice can avoid all the
+earlier primes and meet any prescribed lower bound.
+
+\emph{Periodicity at the auxiliary points.}
+We check that the two algebraic points and their reductions
+satisfy the required conditions for each new prime pair. On the link character before undoing the sign change,
+$w$ is regular semisimple with eigenvalue of order $a_j$, both in
+characteristic zero and after reduction. For $n=\pm2p_{ij}$ and
+$n^*=\pm2p_j^*$ with the fixed sign, $w^n=w^{n^*}$ there. Thus the
+same matrices on the link satisfy the new filling condition. In
+particular they give the same preferred-longitude trace for the first
+component. Equivalently, evaluating the Chebyshev polynomials by the
+two eigenvalues of $w$ gives the same $S_{n-1},S_{n-2}$ as for $n^*$.
+Therefore the tested root in $y_t$ stays simple, since only
+the derivative with respect to $y_t$ is needed.
+
+On the two new curves in residue characteristic, take independent
+generic $s$-values on the branches through those points. The equations
+for $y_t$ and $c$ are étale there, so the prescribed open condition holds
+generically. In particular $c$ varies by the degree-four argument
+after \eqref{eq:param-h}. For the companion take
+$r$ with an eigenvalue $-\zeta_{p_{ij}}^a$, $a\not\equiv0$ modulo
+$p_{ij}$. Distinct roots of order dividing $2p_{ij}$ remain distinct modulo $\ell$.
+The finitely many exceptional meridian traces for this $r$ are
+algebraic over the residue prime field, whereas $s$ is now
+transcendental. Hence the peripheral matching constructs the
+irreducible companion over both fields. The open conditions tested at the auxiliary points
+ensure that over the residue field the generic conics are smooth
+with two distinct points at infinity. The tests also preserve the
+nonvanishing of the quartic discriminant over the function field
+of the first conic. The double cover is therefore separable with
+four distinct geometric branch points, as used in
+Proposition~\ref{prop:matched-pins} and Lemma~\ref{lem:positive-match}.
+
+\emph{Lifting the generic points.}
+For the field bound, start with the indicated cyclotomic compositum
+and extend a valuation over $\ell$ by the Gauss valuation on the
+independent variables $s$. Select the branches of the quadratic
+equations \eqref{eq:param-double} whose residues are the chosen
+geometric generic points. Simple roots lift in a henselization with
+the appropriate unramified residue extensions, or equivalently in
+an algebraic closure with extended valuation. Keep only the fields
+generated by the roots actually used. The link matrix construction
+then needs at most quadratic eigenvalue extensions. The same holds
+for the companion and for matching the regular peripheral matrices.
+A free choice in a centralizer can be made with an independent
+variable in an eigenbasis.
+
+Work with the geometric generic points
+first when several copies are to be compared, so that the prescribed
+reductions use independent variables over common constants. The
+conic coordinates add two independent variables $T,U$ per matched
+surface, and the double cover adds a square root. Inverting functions
+nonzero at the residue generic points gives all these formulas over
+the valuation ring. Restriction of the valuation to each of the
+finite extensions of the Gauss field is discrete. In particular the
+auxiliary algebraic points and any points used to choose the
+topological markings need not be adjoined to $k$. For the final
+one-color comparison we use only the active knot data in the
+constant field and retain the free matching parameters as variables.
+
+\emph{Orbit size.}
+An active squared trace of the braid axis at $p$ generates
+$\mathbb Q(\zeta_p+\zeta_p^{-1})$, of degree $(p-1)/2$. A
+cyclotomic field at a product of primes distinct from $p$ is linearly
+disjoint from $\mathbb Q(\zeta_p)$ over $\mathbb Q$. Adjoining $k_0$
+can remove only a factor dividing its normal-closure degree, and
+adjoining independent variables preserves the degree. Each subsequent
+quadratic extension can remove only a factor of two. Thus the
+$\ell$-part of $(p-1)/2$ survives over $k$. An orbit of a tuple
+containing that active value has size divisible by the orbit size of
+the value itself. This proves the arithmetic assertion used when
+the donor and recipient sets of indices are disjoint.
+\end{proof}
+
+For each selected pair use the independent generic points supplied
+by Proposition~\ref{prop:prime-selection} and set
+$X_i=X_{p_{i1},p_{i2}}$. Discarding and reindexing a finite initial
+segment permits any additional fixed lower bound on
+$v_\ell(p_{ij}-1)$ in the transfer argument. One choice remains. We need a pants
+decomposition for which the rigidity of the constituent characters
+controls the cuff traces, even when the centralizer parameters vary.
+
+\subsection{Markings confined to the knot pieces}
+
+The localizations used below test traces of curves on Heegaard
+surfaces. Suppose that \(E(K)\) is obtained by gluing one boundary torus
+of a two-component link exterior to the exterior of a companion knot. We
+require the word for each cuff to come from a single piece. In
+\eqref{eq:knot-bar-group} the resulting three vertex groups are the
+free pair \(F(a,b)\), the link group, and the companion group.
+The first two share the knot meridian \(ab\), and the last two share
+the companion meridian on their common peripheral torus.
+
+A pin here means a chosen representation on each vertex group with
+the restrictions identified at the common subgroups. We use the following
+properties of the pins in Propositions~\ref{prop:matched-pins}
+and~\ref{prop:prime-selection}. The pins
+are defined in characteristic zero with integral matrix entries at a
+valuation over a good odd prime \(\ell\). At the residue pin each vertex
+group has Zariski-dense image in \(\mathrm{SL}_2\) and has a
+nonconstant squared trace. The two common meridians have
+transcendental traces. On bar \(45\) the two self traces and their
+commutator trace are algebraically independent in each characteristic.
+We prove the marking assertion under precisely these conditions.
+
+Section~\ref{sec:charge} uses the restriction on the cuff words
+to rule out poles in their traces and thus to reduce the sewing
+to tangles disjoint from the cutting tori. We also require
+multiplicative independence of the three eigenvalue ratios in
+each pair of pants. The ratio for a word is the quotient of
+the two eigenvalues of its matrix, in either order. For a
+reducible representation of the pants group the three cuff
+matrices preserve a common line. Reading the eigenvalues on
+this line first gives three ratios with product one. Thus
+independence rules out reducible trace triples.
+
+The Heegaard surfaces may be chosen compatibly with the knot
+exteriors. Indeed \(P\) is obtained from a collar of its outer cuff
+by adding one band. Thus \(H(K)\) is obtained from \(E(K)\) by adding
+one boundary one-handle. Start with a Heegaard splitting of \(E(K)\)
+having all its boundary on the negative side. Run the two feet of
+the boundary handle up the negative collar away from its handle
+attachments, and add that handle to the positive handlebody. The
+resulting surface splits \(H(K)\). All further stabilizations needed
+below can first be made in the splitting of \(E(K)\). In particular,
+start with the splitting carrying the two framed surgery curves of
+the satellite construction, stabilizing away from those curves. The
+changes of the pants marking below change only the chosen curves on
+the positive handlebody boundary. The surgery curves stay on this
+surface with their original surface framings.
+
+\begin{proposition}[Narrow Heegaard markings]\label{prop:narrow-marking}
+Let $H$ be the three-manifold factor of a knot bar with the matched pin in characteristic zero and its
+prescribed good reduction of odd characteristic $\ell$. The three vertex
+groups here are the free pair, the link group, and the companion group, in
+that order. After finitely many stabilizations, a Heegaard splitting with
+$\partial H$ on the negative side admits complete disk systems with
+nonseparating boundaries and a pants decomposition of its Heegaard surface
+having the following properties.
+\begin{enumerate}
+\item The conjugacy class of each pants curve has a representative in a
+single vertex group.
+\item In each pair of pants the three eigenvalue ratios at the pin are
+multiplicatively independent modulo algebraic constants. This holds both
+in characteristic zero and at the prescribed reduction. In particular each
+leg has transcendental trace in both characteristics.
+\item In the residue characteristic the squared traces for each pair of
+pants can also be required to belong to a prescribed nonempty Zariski
+open subset of $\mathbb A^3$ over the algebraic constants, with one such
+condition per pair of pants.
+\end{enumerate}
+When $H$ is a thickened once-punctured torus, one can take the
+Heegaard surface parallel to its genus-two boundary, without stabilization.
+\end{proposition}
+
+\begin{proof}
+Write $G=\pi_1 H$, and choose common base paths for the adjacent vertex
+groups. The boundary of each compression body on its negative side is
+connected or empty. Its co-cores give a disk system whose simultaneous
+compression is connected, using a ball as the starting manifold on the
+handlebody side. Thus each disk boundary is nonseparating. The disk systems
+can be chosen independently of the pants decomposition.
+
+The proof separates a topological prescription from a
+representation-theoretic one. We first arrange that each cuff
+word is a difference $x_i x_j^{-1}$ of two words assigned
+to the same piece. We then choose the words so that, in each
+pair of pants, the three discriminants of the word matrices
+have distinct square classes even after extending constants.
+This is a finite collection of conditions on words of unbounded
+length. We enforce them by choosing the images of the words at
+finitely many specializations of the residue pin. In the splitting
+field the three eigenvalue ratios will then transform by distinct
+characters of its Galois group.
+
+\emph{Realizing the cuff words.} Triangulate a sphere,
+and let $D$ be the planar trivalent graph dual to this triangulation. If
+the triangulation has $g+1$ vertices, the exterior of $D$ in $S^3$ is a genus-$g$
+handlebody. Its boundary has a pair of pants per vertex of $D$, bounded
+by edge meridians. The exterior retracts onto the graph with two vertices
+on opposite sides of the sphere and one intervening edge per face of $D$.
+Taking the crossing through face $0$ as reference gives a free basis
+$x_1,\ldots,x_g$ of the exterior group. Put $x_0=1$. The meridian for a
+triangulation edge $ij$ reads $x_i x_j^{-1}$ up to conjugation and
+inversion. The three legs of a pair of pants correspond to the sides of
+one triangle.
+
+Choose two disjoint embedded edge cycles dividing the sphere into three
+zones in the order of the vertex groups. Use triangulated collars on each
+side of each cycle, with each boundary edge incident on a triangle with
+interior third vertex, and with no other edges joining cycle vertices.
+In each zone reserve sufficiently many interior vertices, pairwise
+nonadjacent and at distance at least two from the cycles. These conditions
+are achieved by taking fine triangulations of the interiors and collars.
+Stabilize to the resulting genus, choosing sufficiently many new handles
+that there is one for each reserved generator position below.
+
+Assign the value $1$ to vertex $0$ in a zone interior. At other reserved
+interior vertices prescribe a finite generating set for each of the three
+vertex groups, and keep vertex $0$ apart from all these vertices as well.
+At the vertices of each cycle prescribe distinct powers of a single element
+common to its two zones, namely the knot meridian on the first cycle and
+the companion meridian on the second. Their traces at the residue pin are
+transcendental, so the same holds for every nonzero power. The other
+vertices will receive words in their zones. Every edge difference then
+belongs to a single vertex group.
+
+Identify the exterior of $D$ with the positive handlebody of the
+stabilized splitting. We can choose the identification so that all
+the $x_i$ have their prescribed images in $G$. Indeed the inclusion
+of the positive handlebody induces a surjection on fundamental
+groups, and new generators from stabilization map trivially. Identify the reserved generator positions
+with such new generators. Multiply each by a word in the original
+generators to give it its prescribed image. Their images now generate
+$G$, so each unreserved basis generator can in turn be multiplied by a
+word in the reserved ones to give it any target image. These are Nielsen
+moves realized by handle slides in the handlebody.
+
+\emph{Prescribing projective matrices at finitely many points.}
+We choose the remaining words by testing the residue representation at
+finitely many points. Work on a smooth geometrically integral model $S$
+over a finite field of characteristic $\ell$ for the residue pin, including
+the matrices for a finite generating set and eigenvalues of the two common
+meridians. Such a model is obtained by using the finite field of constants
+of the generated function field and taking its smooth locus. Enlarge the
+finite field to contain the coefficients of the prescribed opens. In each
+zone choose a word with nonconstant squared trace $f$. Each generic zone
+image is Zariski dense. Shrink $S$ so that no specialized zone group fixes
+a line or preserves an unordered pair of lines, and so that each contains
+a semisimple element of projective order greater than $5$. For the first
+condition use the closed incidence loci for a common invariant point in
+$\mathbb P^1$ or in $\operatorname{Sym}^2\mathbb P^1$. For the second,
+exclude the finitely many squared traces of semisimple elements of order
+at most $5$ in the projective group, as well as trace square $4$, using
+$f$. Ensure also that all cycle edge differences are split regular
+semisimple. Their eigenvalues are among the functions already adjoined.
+
+For any specified finite number $m$ choose a common sufficiently large
+extension $\mathbb F_q$ of the model's field and $m$ points of
+$S(\mathbb F_q)$ such that, separately in each zone, the $m$ values of $f$
+each generate $\mathbb F_q$ over $\mathbb F_\ell$ and are pairwise in distinct
+Frobenius orbits. Indeed, if $s=\dim S$, every fiber of $f$ has
+$O(q^{s-1})$ rational points, uniformly by the bounded degree of the
+fibers. The union of the proper subfields has
+$O(q^{1/2}\log q)$ elements and finitely many previously chosen orbits
+exclude $O(m\log q)$ more. The same count for each zone, together with
+the Lang--Weil estimate $q^s+O(q^{s-1/2})$ for $S$ \cite{LangWeil},
+allows these points to be chosen successively. One may impose finitely
+many further open restrictions at the individual test points.
+
+At each of the chosen points the projective image in every zone is
+$\operatorname{PSL}_2(q)$. Indeed Dickson's subgroup classification
+\cite[\S260]{Dickson} leaves only the line stabilizers, torus normalizers,
+exceptional groups, and subfield groups as possible proper subgroups.
+The open and order tests exclude the first three possibilities. For a
+projective subfield matrix represented by $M$ over the proper subfield,
+its squared trace after determinant-one normalization is
+$(\operatorname{tr}M)^2/\det M$, in that subfield, contradicting the
+choice of $f$.
+
+In each zone the simultaneous image on the $m$ points is
+the whole product of these simple groups. A proper subdirect product of
+copies of a nonabelian simple group links some pair of projections by an
+automorphism (induct on the number of factors using Goursat's lemma).
+By Steinberg's automorphism theorem, every automorphism of
+$\operatorname{PSL}_2(q)$ is projective semilinear
+\cite[Theorem~12.5.1]{Carter},
+so this linkage would identify the two squared traces $f$ up to
+Frobenius. Consequently a word at an unassigned vertex can realize arbitrary projective
+matrix prescriptions at all of the test points of its zone.
+
+\emph{Choosing the tests.}
+For each pair of edges of a triangle we need two specializations.
+At one we want the two edge matrices to have the same splitting
+type, and at the other we want different types. In both tests the
+matrices must be regular semisimple. Splitting means that both
+eigenvalues lie in $\mathbb F_q$, a condition independent of the
+choice of determinant-one lift. A cycle edge is always split.
+
+If at most one vertex of the triangle is assigned, we can prescribe
+the differences along any two edges independently and solve for
+the remaining vertex values. When
+two vertices are fixed, their difference is a split regular cycle element, since
+there are no other adjacent prescribed vertices. Up to a change of basis
+and choice of lifts it is $D_0=\operatorname{diag}(z,z^{-1})$, $z^2\ne1$.
+Prescribing the other two traces asks for $\operatorname{tr}M$ and
+$\operatorname{tr}(D_0 M)$ for a matrix $M\in\operatorname{SL}_2(q)$,
+up to inversion, signs and the choice of direction on the edge. The two
+diagonal entries are determined by a nonsingular linear system. Take the
+upper-right entry to be $1$ and choose the lower-left entry to obtain
+determinant one. The same construction works with $D_0^{-1}$. Thus both
+remaining traces can be prescribed. Since at most one edge of a triangle
+is a cycle edge, we can realize both splitting tests. At two
+further points per noncycle edge prescribe different squared traces. All these choices are possible over a sufficiently large common
+finite field.
+
+To impose the given open on a face, take an additional point, and fix a
+split regular element on one edge, choosing a cycle edge if present. In
+the cycle case its squared trace is a nonconstant function, so the point
+can be selected outside any prescribed finite set of values. Otherwise
+choose that element freely, fixing one incident vertex first if necessary
+(use an edge containing the prescribed vertex if the face has one).
+The diagonal calculation gives arbitrary remaining traces. To see that
+these choices meet the open over $\mathbb F_q$, take a nonzero polynomial
+defining a principal open inside it and substitute the squares of the
+three trace variables. This is still a nonzero polynomial. Exclude the
+finitely many first trace squares making it vanish identically in the
+other two variables. Split regular traces provide unboundedly many
+choices as $q$ increases. For a permitted first value the resulting
+nonzero polynomial in two variables cannot vanish on all of
+$\mathbb F_q^2$ for sufficiently large $q$, by its fixed degree.
+
+Choose distinct points for all these tests. Each vertex occurs
+in several triangles, but at any one test point we prescribe
+its value at most once. The simultaneous surjections give a
+single word for that vertex realizing all its prescriptions. Nonvanishing at the test point implies
+nonvanishing at the residue pin.
+
+\emph{From splitting types to multiplicative independence.}
+Let $F=\mathbb F_q(S)$ and let $F_{\rm geom}$ be the function field after
+extending constants to $\overline{\mathbb F}_\ell$. All edge traces are
+nonconstant, by the distinct-value tests or the cycle construction. Write
+$\Delta_e=(\operatorname{tr}e)^2-4$. For incident edges $e,e'$ of a
+face, $\Delta_e\Delta_{e'}$ is not a square in $F_{\rm geom}$. Otherwise
+its square root would generate over $F$ a subextension of the constant
+field extension, so $\Delta_e\Delta_{e'}$ would be a square in $F$ up
+to a factor in $\mathbb F_q^\times$. This follows also from uniqueness
+of the quadratic constant extension of a finite field. At the two test
+points the discriminants are units, so normality makes the square root
+after that correction a unit in both local rings. The two products would
+then have the same quadratic character in $\mathbb F_q$, contrary to the
+splitting tests.
+
+In the multiquadratic splitting field of the three edge polynomials over
+$F_{\rm geom}$, the Galois group acts on each eigenvalue ratio by that
+edge's quadratic character, using inversion for the negative sign. The
+three characters are pairwise distinct by the preceding test. Write $E$ for the splitting field.
+The three ratios give nonzero vectors in
+$(E^\times/\overline{\mathbb F}_\ell^\times)\otimes_{\mathbb Z}\mathbb Q$
+because the edge traces are nonconstant. Vectors belonging to distinct
+characters are linearly independent. This proves multiplicative
+independence modulo algebraic constants in the residue field. At the
+characteristic-zero pin the eigenvalues and their inverses are integral,
+as roots of the monic determinant-one characteristic polynomials with
+integral trace. A multiplicative relation up to an algebraic constant
+would therefore reduce to the same relation up to an algebraic residue
+constant, proving the characteristic-zero assertion as well.
+
+\emph{Bar $45$.}
+Here $H$ is a genus-two handlebody. Use a Heegaard surface
+parallel to its boundary and identify the inner handlebody with
+the exterior of a planar theta graph. As in the preceding
+construction, the three edge meridians give the pants curves. Choose the identification
+so that the two generators assigned to the nonreference faces are the
+self curves $A,B$. The three meridian traces are then those of
+$A,B,AB^{-1}$. Their field contains
+$\operatorname{tr}[A,B]$ by the Fricke equation and
+$\operatorname{tr}(AB)=\operatorname{tr}A\operatorname{tr}B-
+\operatorname{tr}(AB^{-1})$. At the matched pin the traces of the two
+self curves and the external commutator are algebraically independent
+in both characteristics. Hence all three edge traces and likewise their
+squares are algebraically independent. The eigenvalue ratios are also
+algebraically independent, since each trace square equals the corresponding
+ratio plus its inverse plus $2$. This gives all three conclusions on both
+pairs of pants with this single genus-two marking.
+\end{proof}

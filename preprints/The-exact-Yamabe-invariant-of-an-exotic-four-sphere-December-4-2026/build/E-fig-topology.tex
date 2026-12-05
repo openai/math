@@ -1,0 +1,41 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.86cm,font=\small,line join=round,
+  annulus/.style={fill=black!15,draw=none},
+  curve/.style={line width=.9pt},
+  comparison/.style={densely dashed,line width=.4pt,draw=black!64}]
+  \foreach \x in {0,5.6} {
+     \begin{scope}[shift={(\x,0)}]
+       \fill[white] (0,0) rectangle (3.4,3.4);
+     \end{scope}
+  }
+  \fill[annulus] (0,1.32) rectangle (3.4,2.08);
+  \fill[annulus] (6.92,0) rectangle (7.68,3.4);
+  \foreach \x in {0,5.6} {
+     \begin{scope}[shift={(\x,0)}]
+       \draw[semithick] (0,0) rectangle (3.4,3.4);
+       \draw[semithick,fill=white] (2.71,.63) circle (.26);
+     \end{scope}
+  }
+  \draw[comparison] (1.7,0) -- (1.7,3.4);
+  \draw[comparison] (5.6,1.7) -- (9,1.7);
+  \draw[curve] (0,1.7) -- (3.4,1.7);
+  \draw[curve] (7.3,0) -- (7.3,3.4);
+  \draw (0,1.32) -- (3.4,1.32) (0,2.08) -- (3.4,2.08);
+  \draw (6.92,0) -- (6.92,3.4) (7.68,0) -- (7.68,3.4);
+  \node at (.55,2.35) {$31$};
+  \node at (.55,1.01) {$37$};
+  \node at (2.71,1.09) {$32$};
+  \node at (6.59,2.76) {$50$};
+  \node at (8.02,2.76) {$51$};
+  \node at (8.31,1.10) {$52$};
+  \node at (1.7,-.42) {Seam $3$};
+  \node at (7.3,-.42) {Seam $5$};
+\end{tikzpicture}
+\caption{The two ends of the crossing bar $C$ in the same marked
+once-holed torus. Opposite sides of each square are identified.
+Removing the shaded annulus gives the attaching pair of pants. The
+solid core curve on either end is shown dashed on the other. The two
+curves meet once. The round boundary gives the external match $32:52$.}
+\label{fig:airy-crossing-bar}
+\end{figure}

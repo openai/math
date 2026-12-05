@@ -1,0 +1,1163 @@
+\section{Jets and vacuum algebras of the handles}\label{sec:jets}
+
+The vertical reduction (Theorem~\ref{thm:vertical-reduction}) gives
+a derived tensor product \(N\otimes_R^{\mathbf L} K\). We study
+the three handle coefficients entering \(N\) and the algebras
+acting on them. In bars \(03\) and \(12\) the local system on the
+knot exterior is fixed, leaving one transport between two specified
+fibers. In bar \(45\) there are two free holonomies up to simultaneous
+conjugation. These descriptions give the classical terms of the
+coefficients. The question is whether the higher terms can affect
+the lowest degree when we impose relations among boundary traces.
+
+We use the annular heart to replace the disk theory by representations
+of the arc group. Two calculations make the replacement useful.
+First, a displacement of the core color acts in characteristic zero
+by translation of the arc parameter. In particular the intrinsic
+derivative takes an ordinary squared trace to its first jet coefficient.
+Second, each occurrence of the cofiber of the disk comparison contributes
+at least two degrees in \(\delta\). On a graph the bar construction
+uses at most one degree per occurrence. On the handle charts this
+estimate survives tensoring over the classical ring
+(Corollary~\ref{jet:relative-handles}). Theorem~\ref{thm:jet-handle}
+analyzes the remaining degree-one terms when we attach collars or
+change their fiber directions. Only the comparison for all three
+cuffs of a pair of pants requires inverting first jet coefficients.
+
+\subsection{Realization on a transverse disk}
+
+Let $k$ have characteristic zero or good odd characteristic. In
+odd characteristic we work with one color. Use $m=1$ and $B=k$ for the
+one-color theory at a fixed weight. For the separated lattice on a ray
+with distinct slopes use $m$ colors and $B=k[r]$, with
+$(h,q)(r)=(-2,2)$. Thus $B$ is the common coefficient ring
+$\mathbb B$ of the vertical reduction. Put $G=\mathrm{PGL}_{2,k}$. For a commutative
+$k$-algebra $A$ let $P_i(A)=G(A[[u]])$ and
+$P=\prod_{i=1}^m P_i$. Its jet quotient through order $d$ is
+$P_{\le d}(A)=\prod_{i=1}^m G(A[u]/(u^{d+1}))$.
+A finite-dimensional rational representation of $P$
+factors through finite jets in each coordinate. The coefficient of
+$u^j$ in a function of an arc has weight $j$. On balanced parallel
+cores the quantum degree is even. In this section we use
+$\delta=h+q$ as cohomological degree and the grading-torus
+character $q/2$ as internal weight. The signs in the arc-algebra
+resolutions still use $h$.
+
+Write $\mathcal B$ for the perfect category on the transverse disk,
+in the balanced sector and with even quantum shifts. Its generating
+objects are placements of words of oppositely oriented parallel cores
+having total winding zero in each color. Let
+\[
+  \mathcal P=D^b(\mathrm{Rep}_{\mathrm{gr}}^{\mathrm{fd}}P)\otimes_k B .
+\]
+Here $\mathrm{Rep}_{\mathrm{gr}}^{\mathrm{fd}}$ denotes finite-dimensional
+graded rational representations. Scalar extension of a linear category
+includes its perfect hull, and exterior tensors use one common internal
+grading. On $P$ the subgroup $G$ changing the frame of a single
+geometric local system acts by constant arcs, diagonally in the colors.
+
+\begin{proposition}\label{jet:disk}
+There is an exact realization $L:\mathcal P\to\mathcal B$ compatible
+with oriented transverse disk placements, rotation of the circle
+fiber, and reflection with its two radial adjunctions. Restricting the
+constant-system evaluation along $L$ gives the graded fiber functor,
+with the indicated $G$-action. On underlying linear categories and
+functors this realization is the exterior tensor product of the one-color
+realizations, extended to $B$.
+\end{proposition}
+
+\begin{proof}
+For one color over an algebraically closed field this is the
+realization of Theorem~\ref{thm:odd-annular}. The augmentation
+evaluates a power in a constant frame. On the heart it restricts a
+representation to the constant arcs.
+
+Here is why we may use the result over the ground fields in the
+calculation. Over a perfect field the constant-group simples are
+split. Their tilting complexes give the same planar degree estimates,
+and their internal shifts generate the heart by extensions. Both
+extension and restriction of scalars along a finite separable extension
+preserve the heart, as one sees on these simples. Every object over
+the extension is a retract of the scalar extension of its restriction.
+Thus the coend of matrix coefficients of the augmented heart commutes
+with finite separable extension, and by finite presentation with
+passage to the algebraic closure. The group map defined by the wire
+is an isomorphism there, hence already over the perfect ground field.
+For further field extensions we use scalar extension of the resulting
+disk comparison. On the representation side, rational cochains
+computing Homs commute with field extension, and the split simples
+still generate the bounded derived category. Indeed the kernel of
+evaluation at $u=0$ acts trivially on simples. This argument also
+applies to transcendental extensions.
+
+In the separated lattice, juxtaposition in disjoint subdisks defines
+a functor from the tensor product of the one-color disk categories
+extended to $B$. Modulo $r$ it is the tensor equivalence on the
+separated special fiber. Thus on Homs between generating powers,
+multiplication by $r$ is invertible on the cohomology of the comparison
+cone. Both Homs are bounded above in $h$ by the bar estimate for
+parallel words. Since $r$ has $h=-2$, the cone is acyclic.
+The powers generate, so juxtaposition is a linear equivalence.
+
+For the classical categories rational cochains give the K\"unneth
+isomorphism on exterior tensors of finite representations. The simples
+of the product are exterior products because the positive jets
+act trivially on simples and the constant groups are split reductive. Extensions,
+shifts and summands generate $\mathcal P$ from the exterior tensors.
+These two equivalences construct $L$.
+
+It remains to compare the geometric structures on this functor. Test
+first on one heart object of each color in every input slot. Between
+the resulting tuples there are no negative-$\delta$ Homs, and
+degree-zero maps agree with classical maps by the one-color theorem
+and K\"unneth, also after extension by $B$ in $\delta=0$.
+The constant-frame evaluation is faithful on these maps. For a
+rectilinear placement, a path orders the inputs by color and then
+places the one-color tuples. The evaluated comparison is the usual
+symmetric tensor placement. For an oriented placement, transport from
+a rectilinear one. The evaluation of a loop is the corresponding
+permutation of factors and is the identity for a pure motion,
+including rotation of the circle fiber, by the constant-frame
+evaluation on disk placements. Faithfulness therefore identifies all
+composites with the same prescribed fiber comparison. Reflection is
+obtained first on a radial band by dualizing the tuple. Both units
+and counits there evaluate to the ordinary ones, so comparison with
+the left and the right mates follows from the same faithfulness.
+
+The comparisons are coherent on the hearts. Indeed the inputs
+belong to ordinary exact categories, and the vanishing of negative
+Homs makes the mapping spaces between the outputs discrete. Equality
+of composites therefore supplies all higher compatibilities. The stable-hull
+extension for exact categories, applied with diagram targets as in Section~\ref{sec:annulus}, extends transformations to bounded derived inputs,
+one variable at a time. Its contravariant version applies to the
+duality comparison. Extending scalars gives the required operations
+over $B$.
+\end{proof}
+
+The projection formula reduces the difference between the two
+disk Hom complexes to one coefficient object. Pass to Ind-categories,
+let $L^{\mathrm R}$ be the right adjoint, and
+put $D=L^{\mathrm R}(\mathbf1)$ and
+$D_+=\operatorname{cofib}(\mathbf1\to D)$. For a dualizable input
+$T$ the projection formula gives $L^{\mathrm R}L(T)=D\otimes T$.
+Thus the cofiber on inputs $X,Y$ is
+$\operatorname{hom}(X,D_+\otimes Y)$ in the classical Ind-category.
+Write $D_i,D_{i,+}$ for the one-color coefficients over $k$ and
+$M_i=H^2_\delta(D_{i,+})$.
+
+\begin{lemma}\label{jet:coefficients}
+The coefficient $D$ is $(\bigotimes_i D_i)\otimes_k B$.
+The cohomology of $D_+$ vanishes below degree $2$, has strictly positive
+internal weights and is extended from $k$. Its first term is
+\[
+ M=H^2_\delta(D_+)=\left(\bigoplus_i M_i\right)\otimes_k B.
+\]
+On $M_i$ only the group $P_i$ acts. One has
+$M_i^{P_i}=0$ and $H^1(P_i,M_i)=0$, in all internal weights.
+\end{lemma}
+
+\begin{proof}
+By adjunction and Proposition~\ref{jet:disk}, testing $D$ on
+exterior products of compact inputs gives the stated tensor formula.
+The right adjoints on Ind-categories commute with colimits because
+the realizations preserve compact objects. In one color,
+Theorem~\ref{thm:odd-annular} gives the lower bound and the
+vanishing of $M_i^{P_i}$. For bounded-below coefficients we can compute derived
+invariants by rational cochains. The hypercohomology spectral sequence
+for $D_{i,+}$ injects
+$H^1(P_i,M_i)$ into $H^3(P_i,D_{i,+})$. In fact at $(1,2)$ there
+is no incoming differential and all outgoing targets have second
+degree below $2$. The triangle for $D_{i,+}$ makes the latter total
+group zero. Indeed $H^3(P_i,D_i)=0$ by adjunction since the vacuum
+endomorphism complex is $k$, and $H^4(P_i,k)=0$. For the last vanishing see Lemma~\ref{an:arc-cohomology}.
+
+To prove positivity of the weights, let $W$ be an irreducible
+representation of the constant group in weight zero. By adjunction
+$\operatorname{hom}(W,D_i)$ is the Hom from $L(W)$ to the vacuum.
+Its normalized arc bars have nonnegative weights. In weight zero
+they compute derived Hom for the constant group by
+Proposition~\ref{prop:odd-planar-hom}. The same holds for
+$\operatorname{hom}(W,\mathbf1)$, since the augmentation ideal
+of the function ring of the positive-jet kernel has positive
+weights. In weight zero the comparison is the classical
+identification. Hence $\operatorname{hom}(W,D_{i,+})$ has cohomology
+only in strictly positive weights.
+
+Suppose $j$ is the first cohomological degree in which $D_{i,+}$
+has a nonpositive weight. Take a finite graded subrepresentation of
+$H^j_\delta(D_{i,+})$ containing a vector of that weight. The positive-jet
+kernel acts trivially on the lowest weight space, since all its
+nonconstant coaction terms lower weight. Hence this space contains
+a constant-group simple. Taking this simple for $W$ gives a nonzero
+class of nonpositive weight in column zero, row $j$ of the
+hypercohomology spectral sequence for $\operatorname{hom}(W,D_{i,+})$.
+There are no incoming differentials. All lower rows have positive
+weights, since rational cochains add only nonnegative weights.
+Thus the class survives, contrary to the Hom calculation.
+
+Finally filter the cofiber of $\mathbf1\to\bigotimes_i D_i$ by
+the nonempty subsets of factors in which $D_{i,+}$ occurs. This gives
+the first-term formula, all the degree and weight bounds, and the
+asserted extension of scalars.
+\end{proof}
+
+\subsection{Infinitesimal translation of a core}
+\label{jet:wire}
+
+Let $R=k[\eta]/(\eta^2)$, where $\eta$ has bidegree
+$(h,q)=(2,-2)$. In the affine disk calculation include the two
+colors $0$ and $\eta$. The inclusions of either one-color theory are
+equivalences at this order. Composing the inclusion at $\eta$ with the
+inverse of the inclusion at $0$ gives the infinitesimal translation. On an object
+$W$ it gives a deformation $W_\eta$ of $W$. The triangle obtained
+from $(\eta)\hookrightarrow R\twoheadrightarrow k$ has connecting
+class
+\[
+ t_W\in H^{1,2}_{\delta,q}\operatorname{Hom}(W,W).
+\]
+Its vanishing is equivalent to lifting the identity of $W$ to a
+map from the constant deformation to $W_\eta$. Such a lift is an
+isomorphism because its cone has zero derived reduction modulo $\eta$.
+
+In characteristic zero the adjoint summand $V_2$ of
+$V\otimes V^\vee$ gives a normalization for translation. Working in the annular
+category with all windings, we see that the pair translates to
+$V(\eta)\otimes V(\eta)^\vee$ by Theorem~\ref{thm:odd-annular}.
+The evaluation and coevaluation defining its projections are
+preserved. Thus on the translated $V_2$, a current $uY$ acts as
+$\eta\,\operatorname{ad}(Y)$. On the constant deformation it acts
+as zero. This proves $t_{V_2}\ne0$.
+
+More generally, $t_W\ne0$ for every simple constant-group label
+nontrivial on $\mathrm{SL}_2$. Indeed the Lie algebra action embeds
+the adjoint representation as a summand of $W\otimes W^\vee$.
+If $W$ translated constantly, so would this product, and naturality
+of $t$ under inclusion and projection would give $t_{V_2}=0$.
+
+\subsection{The translation on the arc group}
+\label{jet:translation}
+
+We now work in characteristic zero. We show that the calculation on
+$V_2$ determines the translation on every representation, including
+extensions between different weights. Start with one color, so
+$P(A)=\mathrm{PGL}_2(A[[u]])$. The one-color
+realization $L\colon\mathcal P\to\mathcal B$ identifies the
+heart and its constant-frame fiber functor with graded rational
+representations of $P$ and their underlying graded spaces
+(Theorem~\ref{thm:odd-annular}). After restriction of scalars from $R$ to $k$, a
+translated heart object is an extension in that heart by the
+$\eta$-shift of its reduction. It has an $R$-action and its
+constant-frame fiber is the original fiber tensored with $R$,
+with the original constant $\mathrm{PGL}_2$ action. Indeed the first-order
+comparison of Lemma~\ref{lem:vertical-constant-evaluation}
+monoidally identifies shifting the chosen colors and evaluating
+with evaluating and extending scalars. The
+comparison intertwines constant changes of frame.
+
+To apply Tannaka duality, we must realize the translated object
+together with its $R$-action. The color shift is defined over every
+truncated power series ring. The filtration by powers of the
+parameter and the comparisons for changes of color give compatible
+representation matrices on finite free fibers. The formal-family
+argument in Section~\ref{sec:annulus} therefore applies. In the
+Ind-completion, scalar extension to $R$ amounts to equipping an
+object with an $R$-action. On heart objects an ordinary equivariant
+isomorphism suffices, since the mapping spaces for the multiplication
+and unit of $R$ are discrete. Hence realization identifies the
+first-order representation over $R$ with the translated object.
+This identification respects tensor product over $R$ by the
+monoidality of realization and the comparison in a constant frame.
+
+On the heart this tensor functor preserves symmetry, since the two
+braidings have the same image under the faithful fiber functor. Neutral
+Tannaka duality with the grading torus adjoined identifies it, with its
+chosen fiber comparison, with pullback by a group map. Preservation of
+internal shifts preserves the quotient grading torus. Restricting to its
+kernel gives a graded endomorphism $\alpha$ of $P_R$.
+It reduces to the identity and fixes the constant subgroup. The
+first-order part on the Lie algebra commutes with the adjoint action
+of $\mathrm{PGL}_2$ and lowers loop order by one. Hence for
+$Y\in\mathfrak{sl}_2$ it has the form
+\[
+ \alpha_*(u^lY)=u^lY+c_l\eta u^{l-1}Y\quad(l\ge1),
+ \qquad \alpha_*(Y)=Y .
+\]
+Applying the Lie bracket to $u^iY$ and $u^j Z$ with $[Y,Z]\ne0$
+gives $c_{i+j}=c_i+c_j$. Thus $c_l=lc_1$. The substitution
+$g(u)\mapsto g(u+c_1\eta)$ integrates this formula. For uniqueness,
+compose with its inverse and project to an arbitrary finite jet
+quotient. The remaining first-order term is an algebraic crossed
+homomorphism to the Lie algebra of that quotient with zero
+differential. It factors through a connected smooth finite jet
+group. The crossed homomorphism identity transports its zero
+differential at the identity to every point, so in characteristic
+zero it is constant and its value at the identity is zero.
+
+On $V_2$ the formula for $\alpha_*$ gives the action
+$c_1\eta\,\operatorname{ad}(Y)$ of $uY$. The degree-zero fiber
+generators admit no correction proportional to $\eta$, which has
+negative weight. Section~\ref{jet:wire} thus gives $c_1=1$.
+The intrinsic shift on $L$ is then the pullback by
+$\tau(g)(u)=g(u+\eta)$. Since $\eta^2=0$, the jet of $\tau(g)$
+through order $d$ depends only on the jet of $g$ through order
+$d+1$. The comparison on the exact
+heart extends to the bounded derived realization. In the separated
+lattice over $B=k[r]$ the simultaneous shift commutes with inclusion
+of each pure color and with juxtaposition. The comparison on
+products of heart objects is therefore the tensor product of the
+individual comparisons. Its compatibility with disk operations
+holds on these tuples by the constant-frame comparison and
+discreteness of the mapping spaces on heart tests, also with the
+$\eta$-action retained. Extension to bounded derived inputs and scalar extension to
+$B$ give the comparison on the whole classical source.
+
+Finally, adjunction carries the shift to
+$D=L^{\mathrm R}(\mathbf 1)$ and its reduced cofiber $D_+$.
+Indeed $L$ preserves compact objects, so its Ind-right adjoint
+commutes with this finite scalar extension. On $H^j D_+$ the fiber
+comparison $\tau^*H^j D_+\to H^j D_+$ has the form
+$1+\eta\partial_{\mathrm{coeff}}$, with
+$\partial_{\mathrm{coeff}}$ raising weight by one. Intertwining
+the actions of $Y_l=u^lY$ gives
+\begin{equation}\label{jet:coefficient-current}
+ [Y_l,\partial_{\mathrm{coeff}}]=lY_{l-1}\quad(l\ge1),
+ \qquad [Y_0,\partial_{\mathrm{coeff}}]=0 .
+\end{equation}
+The same equations hold separately in each color. On
+$H^2 D_+$ the summand contributed by each color retains its own
+one-color operator, by the tensor description and preservation of
+the units in the other slots.
+
+\subsection{Two filtrations of the disk comparison}
+\label{jet-arrow-filtrations}
+
+On a single disk we know the cofiber of the comparison on Homs.
+To use this information on a surface, we first filter by the
+number $p$ of occurrences of $D_+$ in the sewing. We then
+filter the associated graded by the total cohomological degree
+$n$ of these coefficients. The order matters. On the first
+associated graded, the product of two occurrences on a single
+disk vanishes. We can then truncate each coefficient separately
+and still respect compositions.
+
+Use either coefficient ring $B$ of Proposition~\ref{jet:disk}.
+In the classical Ind-category form the square-zero extension
+\[
+ Q=\mathbf 1\oplus\bigoplus_{j\geq 2}H^j_\delta(D_+)[-j].
+\]
+Give the unit indices $(p,n)=(0,0)$ and $H^j_\delta(D_+)[-j]$
+indices $(1,j)$. Both scalar parameters $r$ and $\eta$ have
+$\delta$-degree zero.
+
+\begin{proposition}\label{jet-filtered-cap}
+The vertical vacuum complexes for surfaces with boundary, product caps and
+their pastings admit an exhaustive increasing filtration indexed by
+\(p\geq 0\). Its associated graded has an exhaustive increasing
+filtration indexed by \(n\geq 0\). Level \(p=0\) uses the classical
+symmetric disk category. The double associated graded uses the perfect hull of free
+\(Q\)-modules on classical objects. On a boundary
+at which the constant-system evaluation is prescribed, the
+evaluation on the double associated graded uses the augmentation \(Q\to\mathbf 1\).
+The filtrations respect collar actions, radial duality and,
+in characteristic zero, simultaneous first-order translation.
+\end{proposition}
+
+\begin{proof}
+\emph{Counting coefficients.}
+Use the assembly by transverse disks from
+Lemma~\ref{lem:vertical-constant-evaluation}. Keep the classical
+inputs as the list of disk objects and put
+\[
+ F_0=\operatorname{hom}_{\mathcal P}(X,Y),\qquad
+ F_p=\operatorname{hom}_{\mathcal B}(LX,LY)\quad(p\geq1).
+\]
+The transition out of level zero is induced by \(L\). Extending an
+arrow constantly after level one is lax symmetric monoidal for the
+pointwise tensor on arrows and the convolution tensor on
+filtrations. Indeed, to multiply levels \(a,b\) into level \(a+b\)
+one uses the classical operation when \(a=b=0\), and otherwise maps
+each input to the target of its arrow and uses the target operation.
+This prescription respects substitutions of any arity. It carries
+the disk comparison and its placement homotopies to filtered
+operations. The dual, unit and counit on classical objects map to
+those on their realizations. Thus bending a morphism by these
+level-zero unit and counit maps gives its filtered mate, with the
+reflection comparison supplied by the same arrow diagram.
+
+On the associated graded at a single disk, rigidity and adjunction identify the index-one
+bimodule with
+\[
+ (X,Y)\longmapsto
+ \operatorname{hom}_{\operatorname{Ind}\mathcal P}(X,D_+\otimes Y).
+\]
+The higher indices vanish on that disk, so its product on two
+index-one factors is zero. Call such an input marked. A placement with one mark
+amounts by enriched Yoneda to a transformation
+\[
+ f(Y_1,\ldots,D_+\otimes Y_i,\ldots,Y_s)
+       \longrightarrow D_+\otimes f(Y_1,\ldots,Y_s),
+\]
+where \(f\) is the classical placement, extended to ind-objects.
+Indeed, strings preceding and following the marked morphism give the
+two actions in its bimodule resolution. This description retains
+naturality in the other inputs. Substitution composes these
+transformations along the unique route from the marked input to
+the output. For a reflected morphism the rigidity identification is
+\[
+ \operatorname{hom}(Y^\vee,D_+\otimes X^\vee)
+     \simeq \operatorname{hom}(X,D_+\otimes Y).
+\]
+It bends the two classical arguments and leaves the coefficient
+unchanged.
+
+\emph{Filtering by coefficient degree.}
+Along the path of a mark in a composite, replace $D_+$ by its
+cohomological truncation $\tau_{\leq n}D_+$. To see
+that the replacement is coherent, first restrict the classical
+variables to finite heart objects. Tensoring with these objects and
+bending them commutes with truncation. Over \(B\), or after adjoining
+\(\eta\), the heart objects in this test are free over the scalar ring
+and the same assertion holds for their translates. On such inputs
+the truncated source has degrees at most \(n\), while the cofiber of
+the truncated target in the full target has degrees at least \(n+1\).
+Orthogonality for the cohomological \(t\)-structure gives a
+contractible space of lifts of the restricted transformation. The lifts are also
+natural in all the heart inputs. Indeed one computes the space of
+natural transformations by an end over the ordinary exact hearts.
+Resolving the end by strings of degree-zero arrows gives the same
+orthogonality term by term, also in the free-module resolution used
+to retain scalar actions.
+Hence the lifts respect substitutions,
+homotopies of placements, and transitions between truncations.
+Restriction to the exact hearts detects transformations of the
+separately exact functors on their bounded derived categories, by the
+universal property of the bounded derived stable hull, as in
+Section~\ref{sec:annulus}. This extends the lifts to the
+classical disk inputs. The reflection comparison obtained in this way
+agrees with taking mates, since the latter uses precisely the
+level-zero duality maps. The translation is pullback by \(u\mapsto
+u+\eta\) together with the coefficient comparison for \(D_+\). This
+pullback is exact on rational representations. It commutes with each
+truncation and on the successive quotient induces the comparison on
+\(H^n(D_+)\).
+
+The successive quotients of this filtration give exactly the
+symmetric operations on free \(Q\)-modules. With the mark in the
+first slot, tensoring on the right is the projection formula for
+\(L^{\mathrm R}L\). Tensoring on the left gives its symmetric
+conjugate by naturality of the braiding with the adjunction counit.
+On heart inputs the source and target on each cohomology
+quotient lie in the same translate of the heart. Their discrete mapping spaces
+identify the comparisons along paths of placements with these same
+symmetric shuffles. The duality formula above identifies the
+reflected operation as well.
+
+\emph{Sewing.}
+Take perfect hulls over the filtered scalar category and sew by
+excision. Passage to associated grading and passage to the
+exhaustive colimit are monoidal scalar changes, so commute with the
+relative tensors and coends defining the sewings. Equivalently, in a
+cut bar on placed generators the indices add, and every evaluation
+or coevaluation inserted at a cut has index zero. The designated
+constant-system evaluation carries the arrow of disk theories to
+the constant filtration on its target. Its positive associated
+indices therefore vanish. For a circular cut, present the annular
+band by angular intervals. Their bar is a diagram of monoidal
+categories for the radial product, since interval embeddings and radial
+placements form product rectangles. Geometric realization computes
+the underlying category and inherits this radial product. The
+interval reflection comparisons descend along the bar, since the
+monoidal functors preserve the duals and their evaluation and
+coevaluation maps. By generation and exactness they give the radial
+duality on the annulus. The cap pastings consequently use the same
+filtered mate even across a circular cut. Exhaustion on each chosen
+generator follows from \(\operatorname*{colim}_n\tau_{\le n}D_+
+\simeq D_+\) and generation by the realized disk objects.
+\end{proof}
+
+\subsection{Local systems on graphs and relative degree bounds}
+\label{jet-relative-graphs}
+
+Both the classical disk category and the category obtained on
+passing to the double associated graded are symmetric.
+We can therefore compute the vacuum of a handle on a graph
+to which it retracts. In the classical calculation each edge
+carries a transport and each vertex allows a change of frame.
+On the double associated graded we must also transport the
+coefficients of $Q$. We explain the two calculations together
+to keep track of the actions at a cut.
+
+\paragraph{Caps and their boundary actions}
+For a symmetric rigid disk category \(\mathcal T\), let \(\mathcal
+T_Z\) be its tensor indexed by the homotopy type of a space \(Z\).
+Symmetric factorization homology has this form, so cutting and
+gluing spaces gives relative tensor products of the categories.
+The presheaf for a product cap, and for caps pasted from products,
+takes a boundary input to its image \(y\) in \(\mathcal T_Z\) and
+then to \(\operatorname{hom}(y,\mathbf 1)\). On a product this is the
+ordinary Hom pairing by rigidity. To check pasting along a face \(H\),
+write \(y_1,y_2\) for inputs on the remaining faces in the two cap
+categories. The relative Hom formula at the unit reads
+\[
+ \operatorname{hom}\bigl((y_1,y_2),\mathbf 1\bigr)
+ \simeq
+ \int^{z\in\mathcal T_H}
+ \operatorname{hom}(y_1z,\mathbf 1)\otimes_B
+ \operatorname{hom}(z^\vee y_2,\mathbf 1).
+\]
+Here multiplication includes the placement into the appropriate cap.
+The map out of the coend inserts the coevaluation for \(z\) at the
+cut. Transferring a corner input \(a\) through this formula inserts
+the nested coevaluation for \(az\) and contracts the added pair
+\(a,a^\vee\). The triangle identity identifies this transfer with
+the relative tensor balance. This proves compatibility with the
+action of the exterior collars. It applies also when one of the
+functors out of \(\mathcal T_H\) is evaluation at a fixed system.
+
+\paragraph{A universal property of free modules}
+The following description will be used twice, for the functions
+of an edge transport and for $Q$.
+Let $\mathcal T$ be a rigid symmetric perfect
+category and $N$ a commutative algebra in $\operatorname{Ind}\mathcal T$.
+An exact symmetric functor from the perfect hull of free $N$-modules
+is specified by its restriction $F$ to $\mathcal T$ and a commutative
+algebra map $F(N)\to\mathbf 1$ in the Ind target. Given the map, apply
+the extension of $F$ to modules and extend scalars along that map. In
+the other direction apply the functor to the universal multiplication
+map $N\otimes N\to N$ in $N$-modules. The two constructions are
+inverse since extension along the inclusion of a factor in $N\otimes N$
+followed by extension along multiplication is the identity on
+$N$-modules. Free modules on compacts generate, and these constructions
+preserve their compact perfect hulls.
+
+\paragraph{The classical graph category}
+Fix a finite jet group $H=P_{\le d}$ and work over $k$. Denote its
+disk category by $\mathcal P_k$. Orient the edges of a graph $Z$.
+The stack of $H$-local systems is
+\[
+ \mathcal L_Z=[H^{\operatorname{Edges}(Z)}/H^{\operatorname{Vertices}(Z)}].
+\]
+A change of frame $(b_v)_v$ sends the transport $g_e$ from $v$
+to $w$ to $b_w g_e b_v^{-1}$.
+The universal local system defines a functor from $(\mathcal P_k)_Z$
+to perfect complexes on $\mathcal L_Z$. We prove full faithfulness
+by computing Homs on generators. This avoids any perfect-stack
+hypothesis (cf.\ \cite{BFN}). We retain the grading by simultaneous
+rotation of the arc parameters. Since invariants of the grading
+torus are exact, the groupoid bar computes graded rational
+cochains on finite-dimensional bounded inputs, and also on a compact
+source against bounded-below coefficients.
+
+As in Proposition~\ref{jet:disk}, the exterior tensor product
+identifies two copies of $\mathcal P_k$ tensored over perfect
+graded $k$-complexes with the graded representation category
+for $H\times H$. The K\"unneth formula for group cochains gives
+full faithfulness. For generation, finite representations have
+finite length. Since the positive jets act trivially on simples,
+each simple is an exterior product of constant-group simples
+up to an internal shift.
+
+Consider first a single edge with two distinct endpoints.
+Multiplication on \(\mathcal P_k\) is restriction
+along the diagonal. Its Ind right adjoint is continuous because
+restriction preserves compacts and is conservative because the
+restriction images generate. The projection formula and monadicity
+identify \(\operatorname{Ind}\mathcal P_k\) with the modules over the
+commutative algebra obtained by applying this right adjoint to \(1\).
+This identification is symmetric monoidal, as can be checked on free
+modules, which generate. The algebra is \(\mathcal O(H)\) with its two-sided
+action. In fact the diagonal subgroup has affine quotient \(H\)
+in \(H\times H\), and \(B(H_{\rm diag})\simeq[H/(H\times H)]\).
+Testing the resulting coinduction on finite representations identifies
+the bar cochains and ordinary multiplication. These tests use the
+bounded-below comparison of \S\ref{sec:annulus}.
+
+Present \(Z\) by vertices and oriented edges. Each edge contributes
+a copy of this function algebra on its transport with the two endpoint
+actions. Their tensor product is an algebra in the category of vertex
+representations. To glue the endpoints we push out the edge categories along the
+functor identifying the copies of each vertex. By the universal
+property above, pushout of the free-module hull transports its
+defining algebra by that functor. Thus the integrated category is
+the perfect hull of free modules over the tensor product of the edge
+algebras in vertex representations. Evaluating
+transports and pulling back vertex representations gives the canonical
+stack comparison. Indeed its edge map evaluates at the identity
+between the two restrictions to the diagonal. For vertex representations $X,Y$, both Homs between the corresponding
+free generators are
+\[
+ R\Gamma\bigl(H^{\operatorname{Vertices}(Z)},
+   X^\vee\otimes Y\otimes\mathcal O(H^{\operatorname{Edges}(Z)})\bigr).
+\]
+Full faithfulness follows by passage to the perfect hull.
+In particular the classical vacuum computes $R\Gamma(\mathcal L_Z,\mathcal O)$.
+
+\paragraph{Transport of the coefficients}
+To work at finite jet order, first take a finite-dimensional graded
+subrepresentation of the square-zero ideal of $Q$ over $k$ and choose
+$d$ large enough for it to factor through $H=P_{\le d}$. For now
+write $Q$ for the resulting square-zero extension of the unit.
+On the double associated graded, replace the structure sheaf by
+the commutative algebra
+\[
+ \operatorname*{colim}_{z\in Z}^{\mathrm{CAlg}} Q_z ,
+\]
+where \(Q_z\) denotes the coefficient on the fiber at \(z\).
+Indeed a symmetric functor on this hull of free \(Q\)-modules amounts
+to a symmetric functor on the classical category and an
+augmentation of the image of \(Q\) in its ind-target. Requiring
+these augmentations to agree along paths is the universal property
+of the displayed colimit. We form this colimit in the Ind-completion
+of the classical graph category. At fixed indices $(p,n)$ it
+admits the bounded bar presentation below. Its terms are free
+modules on bounded-below coefficients, for which the Hom calculation
+with compact vertex inputs commutes with filtered unions. Thus
+the vacuum on the double associated graded is the derived global
+sections of the displayed coefficient. Extend scalars from $k$
+to $B$ in the internal grading.
+
+\paragraph{Attaching a handle to an evaluated surface}
+For the cap with a fixed bottom surface, attach an interval at
+two feet of the evaluated surface. Fixing the system includes the
+identification at the bottom, hence a lift to the cap is precisely
+an isomorphism of the two specified fibers. Its parameter scheme
+at this stage is the isomorphism torsor, a copy of \(P_{\le d}\) after
+choosing frames. This description follows from the pushout for
+attaching the interval, so the only new tensor comparison uses the
+diagonal of \(BP_{\le d}\) over those two fixed fibers. The coefficient
+is the relative colimit with the augmentation already prescribed on
+the bottom surface. In the chosen frames the remaining edge has
+bar \(\mathbf 1\otimes^{\mathbf L}_{Q}\mathbf 1\), with transport
+through the universal isomorphism on gluing the far end. This
+presentation computes incoming collar maps by restriction of the
+extended local system. In particular an ordinary squared-trace
+insertion is the character of the classical pair
+\(V\otimes V^\vee\). Cutting a loop into intervals inserts
+coevaluations and evaluations at their ends, whose contraction is
+the trace of its holonomy. For a word represented by an immersed
+loop, the same interval calculation permutes the pair factors at
+its crossings by their ordinary symmetry.
+
+\paragraph{The degree estimate}
+On a chart where the stack of local systems is an affine scheme, let \(S\) be the
+classical ring, concentrated in \(\delta=0\). Use finite-dimensional
+subrepresentations of the coefficients and a jet stage through
+which they factor. Put \(Q\) at vertices and resolve the edge
+gluings by normalized two-sided bars. Every normalized slot contains
+a positive-index coefficient. At indices \((p,n)\), counting vertex factors as well, there are \(p\)
+such coefficients in all and their degrees sum to \(n\). If the
+sum of the edge-bar lengths is \(b'\), every term therefore has
+\begin{equation}\label{jet:graph-bound}
+ n\geq 2p,\qquad b'\leq p,\qquad \delta=n-b'\geq n-p.
+\end{equation}
+The same count applies to the relative edge because augmentation
+at its endpoints removes all marks there. At finite stages each
+term descends from a tensor of coefficient representations to a
+vector bundle on the affine chart. For \(p>0\) it contains a factor
+from \(H^j(D_+)\) for some \(j\geq2\), whose weights are positive.
+Projectivity of the finite-stage terms preserves the lower bound
+\(n-p\) under derived tensor with an ordinary test module.
+Now enlarge the finite-dimensional subrepresentations and the
+jet order together. At fixed \((p,n)\) the total bar
+length is bounded, and rational cochains in each degree use only
+finite tensor powers of the coordinate ring. Bounded-below
+coefficients leave only finitely many cochain columns in each
+total degree. Finally, restricting a test module for the colimit
+ring to its stage rings commutes with this calculation, by the
+two-sided bar and exactness of filtered colimits. This proves the
+relative bound over \(S\), including for the evaluated handle.
+
+\begin{corollary}\label{jet:relative-handles}
+At the exterior vacuum take the tensor of the coefficients
+\(L^{03},L^{12},L^{45}\) of Theorem~\ref{thm:vertical-reduction}.
+Its classical term is the arc ring \(S_{\rm H}\) of the two framed
+holonomies and the free-pair character variety on the prescribed irreducible
+chart, with the prescribed localizations and one factor per color
+over \(B\). On the term of indices \((p,n)\), a boundary squared
+trace and its jets act through their restrictions to this same
+classical chart. Derived tensor with any ordinary \(S_{\rm H}\)-module
+leaves this term in degrees \(\delta\ge n-p\). In particular every
+term with \(p>0\) has relative lower bound at least one. In characteristic zero the chart
+and these actions intertwine the simultaneous translation.
+\end{corollary}
+\begin{proof}
+In each of the bars \(03,12\), fixing the bottom system leaves the
+torsor of isomorphisms between the fibers at the two feet of the
+handle. Choosing frames gives one freely varying arc holonomy per
+color. The graph of the product handlebody \(45\) has rank two, so
+its classical term uses two holonomies modulo simultaneous conjugacy.
+On the prescribed chart this is a free quotient with the squared-trace
+coordinates described in the proof of Theorem~\ref{thm:jet-handle}
+below. For the tensor of the three coefficients, marks, coefficient
+degrees and bar lengths add. Applying \eqref{jet:graph-bound} on the
+product chart gives the stated relative estimate. Restriction of the
+universal system gives the collar actions, and the translation
+compatibility holds before taking the associated graded by
+Proposition~\ref{jet-filtered-cap}. Localizing the ordinary functions
+restricts the calculation to the corresponding open chart.
+\end{proof}
+
+\subsection{Strict extensions on the handle pages}\label{sec:modular-handles}
+
+The graph estimate controls the effect of replacing a classical
+disk by a full disk. We now compare this replacement on a page
+and on some of its boundary collars. We use the relative bounds
+from the beginning of Part~III. Recall that a left module $V$
+has \emph{bound $d$ over $A$} if
+$H^{<d}_\delta(L\otimes_A^{\mathbf L}V)=0$ for every right
+$A$-module $L$ with $H^{<0}_\delta(L)=0$, and similarly with the
+sides reversed. An extension $A\to A'$ is \emph{strict} if its
+cofiber has bound one over $A$ on both sides. All tensors in
+this subsection are derived. For ordinary algebras and flat
+extensions this agrees with the ordinary tensor product.
+
+Suppose $C$ acts centrally on an associative algebra $S$ and
+$C\to E$ is a map of $E_2$-algebras. The extension $E\otimes_C S$
+is the two-sided bar in associative algebras \cite{HA}. One can use concatenation in one direction as the
+associative algebra structure and in the second direction for the module
+structure. The underlying complexes compute the same bar because the
+forgetful functor preserves geometric realizations. In particular the
+underlying right $S$-module of $E\otimes_C S$ is obtained by tensoring
+$E_C$ with the bimodule \({}_CS_S\). Indeed restricting the algebra
+action to the unit in the auxiliary inputs gives an action on the free
+right module $S_S$, through the corresponding map
+$C\to\operatorname{End}_S(S_S)$. The opposite convention gives the left
+module assertion. We use these identifications consistently when the
+two annuli in a handle page act on opposite sides of composition.
+
+For an annular leg $i$, let $E_i$ be the algebra of vacuum
+endomorphisms on the torus band, and $C_i$ the algebra supplied by
+classical annular insertion with its chosen fiber direction. For a
+pair of pants or a once-punctured torus $U$, write $S$ and $R_U$ for
+the classical and full vacuum endomorphism algebras.
+For a projective arc holonomy $g(u)$ define $t_l$ by
+\[
+        t(g(u))=\operatorname{tr}(g(u))^2/\det(g(u))
+                      =\sum_{l\ge0}t_l u^l .
+\]
+This expression may be computed in any linear lift. We distinguish
+a color by a superscript $j$, $1\le j\le m$. Write $k_0$ for the
+original coefficient field over which trace denominators are tested.
+Before joint localization the ring of parameters on leg $i$ is
+\[
+ J_i=B\otimes_{k_0}(J_{i,1}\otimes_{k_0}\cdots\otimes_{k_0}J_{i,m}),
+ \qquad J_{i,j}=k_0(t^{(j)}_0)[t^{(j)}_1,t^{(j)}_2,\ldots] .
+\]
+The \emph{joint localization} inverts, in each color, the
+polynomials in the ordinary traces that are nonzero at the
+prescribed polygon tuple. In particular we invert the discriminants
+and norms computed below. If two entries of the tuple coincide,
+we use their common value to test denominators but keep the
+coordinates distinct. For the fraction field of a discrete
+valuation ring the test is nonvanishing at the generic residue
+tuple. For a single leg, divide a polynomial by its content
+before reduction. Genericity of the residue trace then gives
+precisely the trace field used in $J_{i,j}$.
+
+Two possible obstructions to strictness occur in degree one.
+One comes from changes of frame. In an ordered eigenbasis the
+automorphisms of a regular holonomy form the arc group of a
+torus. Its degree-one rational cohomology gives the \emph{gauge
+classes}. We must show that changing the fiber direction gives
+independent classes. The other obstruction comes from the
+first coefficient $M$ of the disk comparison. A relation among
+cuff cycles with coefficients in $M$ must be the boundary of
+a relative fundamental class with invariant coefficient. Such
+a relation meets every cuff. This explains the distinction
+between a proper subset of the cuffs and the full boundary.
+
+\begin{theorem}[Handle pages]\label{thm:jet-handle}\label{thm:modular-handles}
+Work with one color in characteristic zero or good odd
+characteristic, or with the separated lattice in characteristic zero.
+Assertions about translation and the derivative are in characteristic
+zero. Tensor subscripts $I$ denote products
+over $B$ indexed by a set $I$ of legs, with the ordinary trace
+localizations just described.
+\begin{enumerate}
+\item $J_i\to C_i\to E_i$ are strict and $H^0_\delta E_i=J_i$.
+On ordering the eigenlines, $C_i$ becomes the complex of rational
+cochains of the positive-order part of the arc torus in each color,
+with trivial coefficients in the corresponding extension of $J_i$.
+In one color and in either characteristic, moving the wire gives
+the coefficients $t_l$ in the expansion of the squared trace.
+This identification is preserved by all band comparisons,
+including reflection.
+In characteristic zero $H_\delta C_i$ is exterior over $J_i$ on one class of degree one
+and weight $l$ for each color and each $l\ge1$. At any primitive
+axis the inclusion $J_i\to E_i$ is the canonical degree-zero
+$E_2$-algebra map. A weight-zero (constant-group) parallel label
+in scalar degree zero is a retract on the localized torus
+band of a finite sum of unshifted balanced core powers.
+The jet map intertwines the simultaneous derivation, with
+$\partial t_l^{(j)}=(l+1)t_{l+1}^{(j)}$.
+\item The classical algebra $S$ of either page is finite \'etale
+and faithfully flat over the jointly localized ring of the three
+squared-trace jets in each color. For pants these are the traces
+on the cuffs, and $S\to R_U$ is strict. For the punctured torus
+the curves are two intersecting generators and the boundary.
+The generators act from opposite sides. As modules over the joint jet ring, $R_U$ has bound zero and
+the cofiber of $S\to R_U$ has bound one.
+\item For pants select a set $I$ of cuffs. On each choose an
+additional primitive axis linearly independent (over $k$) of the pants fiber
+and write $C_i^*$ for the corresponding classical collar algebra.
+The central actions give
+\[
+ S^*=C_I^*\otimes_{J_I}S\ \longrightarrow S^\#=E_I\otimes_{C_I}S\ \longrightarrow\ R_U .
+\]
+The extensions $S\to S^*$, $S\to S^\#$ and $S^*\to S^\#$ are
+strict. So is $S^\#\to R_U$ if $I$ is a proper subset of the
+cuffs. For the full boundary, $S^\#\to R_U$ is strict after
+inverting $t_1^{(j)}$ on one cuff for each color $j$. The cuff
+may depend on $j$.
+All these comparisons commute with the simultaneous first-order
+translation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first compute the classical charts and apply the graph
+estimate to prove parts~(1) and~(2). In part~(3) we test
+injectivity in degree one after tensoring with an arbitrary
+ordinary $S$-module. This allows relations among colors at a
+pin and keeps the parameter $r$ in the calculation.
+
+\emph{Classical charts.}
+At any finite jet stage, order the two eigenlines on each leg by adjoining
+$\alpha$ satisfying $\alpha+\alpha^{-1}=t_0-2$. Since
+$t_0(t_0-4)$ is a unit, the eigenline splitting lifts through the
+jet orders. In the diagonal frame the residual automorphisms are the
+jet torus. Taking constant-torus invariants is exact. After this ordering,
+$C_i$ thus computes rational cochains for the product over colors
+of the corresponding truncations of $A\mapsto 1+uA[[u]]$
+with trivial coefficients in the ordered base ring.
+These cochains are extended from $k$, with degree-zero
+cohomology the ordered base ring. Thus the unit cofiber has
+bound one after ordering, and $J_i\to C_i$ is strict by
+faithfully flat descent.
+In characteristic zero logarithm
+identifies the positive part of the torus with the additive group
+on its positive coefficients, whose rational cochains give the
+exterior algebra of their duals in degree one. Eigenvalue interchange
+negates each dual and $\alpha-\alpha^{-1}$, so their products descend
+to free generators. Apply this calculation to each color, then pass
+to the filtered union of jet stages.
+
+For the two-generator pages, work first at jet order zero.
+Locally take determinant-one lifts of the
+holonomies $A_1,A_2$ and set $a=\operatorname{tr}A_1$,
+$b=\operatorname{tr}A_2$, $c=\operatorname{tr}(A_1A_2)$,
+$x=a^2$, $y=b^2$, $z=abc$. On pants the third parameter is $w=c^2$,
+and the quotient adjoins $z$ with $z^2=xyw$. On the punctured
+torus put $d=\operatorname{tr}[A_1,A_2]$ and $w=d^2$.
+The quotient adjoins $d,z$ with relations
+\[
+ d^2=w,\qquad z^2-xyz+xy(x+y-2-d)=0 .
+\]
+These equations follow from $d=x+y+c^2-z-2$. On the irreducible
+locus, diagonalizing $A_1$ fixes the diagonal entries of $A_2$ by
+$b,c$. After diagonal conjugation one off-diagonal entry is $1$ and
+the determinant fixes the other. This gives the framing torsor and
+identifies the free quotient with the displayed chart.
+
+To check that the charts include the prescribed traces, recall
+that reducible pants pairs lie on $(x+y+w-4)^2-xyw=0$. For the punctured torus the
+second quadratic has discriminant $xy((x-4)(y-4)+4(d-2))$.
+The norm of the last factor is $((x-4)(y-4)-8)^2-16w$.
+The generic polygon trace assignments avoid these divisors, and each of $x,y,w$
+differs from $0$ and $4$. For pants the
+reducibility polynomial is still nonzero on any of the prescribed
+coordinate diagonals, since its constant term remains $16$
+after identifying any of $x,y,w$. For the punctured torus the two
+self traces and the external trace use three independent polygon
+coordinates. These tests also hold at the generic good residue.
+The displayed monic equations define extensions that are \'etale on their charts.
+Formal \'etaleness lifts the charts to all jet orders. Tensoring the
+single-color classical charts therefore gives the claimed finite \'etale,
+faithfully flat extensions on the specified localization.
+
+\emph{The first relative bounds.}
+The classical term has filtration index $p=0$. Each positive term on the double
+associated graded with $p$ marked coefficients and total coefficient
+degree $n$ has $n\ge 2p$ and relative bound $n-p\ge1$.
+On the free pair charts these are bounds over $S$ by the graph
+calculation. For the annulus, decompose each finite coefficient
+along constant-torus weights in its diagonal frame. The zero-weight
+part has a filtration with trivial positive-torus subquotients by
+unipotence. Consequently its derived sections are successive extensions
+of the classical collar algebra, with the shifts of the graph terms.
+All other weights have zero derived sections. This gives the bounds
+over $C_i$ as well. Taking the exhaustive filtrations and the
+filtered colimit of finite-stage tests preserves the bounds, also
+after testing against an arbitrary module. We obtain strictness of $C_i\to E_i$ and
+of $S\to R_U$ for pants. Flatness of the classical punctured-torus
+chart gives the stated bounds over its parameter ring.
+
+On the punctured torus we must also compare localization at
+opposite ends. On the double associated graded, both actions of
+an ordinary denominator multiply by the same classical function.
+Their difference therefore lowers the second filtration on the
+associated graded for the first. Some power of the difference
+takes any given class down one step in the first filtration.
+Iteration gives local nilpotence on cohomology, since both
+filtrations are exhaustive and start at zero. The two actions
+commute, so Lemma~\ref{eval:fractions} identifies the algebra and
+module localizations.
+
+\emph{Jets and labels on a band.}
+In particular $H^0_\delta E_i=J_i$. Nonpositive truncation of the
+$\delta$-nonnegative $E_i$ yields the canonical map from its ordinary
+degree-zero algebra. This gives a functorial $E_2$-algebra map
+because on discrete flat jet inputs the operation and coherence maps factor through
+nonpositive truncation by orthogonality.
+
+In one color translate the squared sweep by $v$ over $k[v]/v^s$.
+The cyclic insertion is the pair $V(v)\otimes V(v)^\vee$ with
+product framing. By the formal-family assertion of
+Theorem~\ref{thm:odd-annular}, the pair on the disk, with its
+scalar action, is realized by evaluation at $v$. The graph
+comparison takes it to the corresponding bundle on the stack
+of local systems. The map from classical vacuum endomorphisms to derived
+functions on that stack remains an isomorphism after this finite free base change, since affine
+cochains commute with it. Hence transport around the loop and
+contraction give
+\[
+  \operatorname{tr}(g(v))\operatorname{tr}(g(v)^{-1})=t(g(v)).
+\]
+Increasing $s$ recovers every coefficient, without division by
+factorials. The comparisons for placement and bending preserve
+the moving color, so the resulting coefficients agree in each
+reading of the band.
+
+On the ordered chart a pure label of scalar degree zero is a sum of constant-torus weight
+spaces with trivial positive-gauge action. The weights of
+$V\otimes V^\vee$ include both generators of the projective diagonal
+character lattice. Its powers therefore contain every required weight.
+Restriction of scalars along the finite free ordering algebra takes
+extended powers to sums of the original powers, and the original label
+splits from its extension followed by restriction by the normalized
+trace. Full faithfulness supplies the splitting in the classical
+category, and localized realization sends it to the full collar.
+
+On the classical chart the
+substitution $u\mapsto u+\eta$, $\eta^2=0$, gives the stated
+derivative. Axis transports preserve the ordinary trace insertion
+and commute with this substitution. Successive derivatives of $t_0$
+determine every $t_l$ in characteristic zero. Thus the jet map is
+the same under the two transports to a common band.
+
+\emph{Reduction to degree one.}
+Strict extensions compose and remain strict under central extension
+of scalars. Moreover, if $A\to A'$ is strict, an $A'$-module of
+bound $d$ over $A$ has the same bound over $A'$. Indeed in the
+normalized relative bar each suspension costs one degree and
+each copy of $A'/A=\operatorname{cofib}(A\to A')$ contributes at
+least one, on either side. The estimate passes from the layers
+to successive skeleta and their colimit.
+
+Thus $S\to S^*$ and $S\to S^\#$ are strict by the single-collar
+estimates. For the two remaining maps it suffices to test the
+cofibers over $S$. Since $S$ is discrete, we can tensor with
+ordinary $S$-modules $L$ and then pass to arbitrary nonnegative
+modules by truncations and filtered colimits. All three algebras
+have degree zero equal to $L$ after such a test, by strictness
+over $S$. Hence the bound one for either cofiber is equivalent
+to injectivity on degree-one cohomology.
+
+\emph{Inclusion of cuffs.}
+The map $S^\#\to R_U$ is the identity on the classical terms.
+On both sides the $(p,n)$ piece has bound $n-p$ over $S$.
+On the collar side use scalar extension of the relative collar
+bounds, with summed indices. All positive terms except $(p,n)=(1,2)$ have bound
+at least two. Their cofibers therefore have bound at least one.
+For $(1,2)$ the graph calculation has a single coefficient
+$M=H^2_\delta(D_+)$. A mark at a vertex lies in degree two
+and one on an edge in degree one. The two edge faces place
+the coefficient at its endpoints, with transport at the far
+endpoint. Thus the map on this term is inclusion of the selected
+boundary chains into the pants chains with local coefficients,
+with $H_1$ in cohomological degree one.
+
+The coefficient splits as the sum
+of the single-color $M_j$, each without arc-group invariants. Work
+with one summand at a time. To identify the boundary source on this
+summand, use a diagonal frame at each cuff. Base change
+of its derived gauge sections from $C_i$ to $S$ recovers
+the constant-torus weight-zero coefficient by its trivial-quotient
+filtration. On a nonzero torus weight of the single acting color the
+boundary holonomy minus one is invertible. Indeed, for $a\ne0$
+the norm of $\alpha^a-1$ is $2-\alpha^a-\alpha^{-a}$, a polynomial
+of degree $|a|$ in $t_0$ with leading coefficient $-1$.
+It is a unit by the single-leg localization, also in the residue
+field. The positive-order part of the torus acts unipotently at
+each finite coefficient stage.
+The other summands of the circle chain complex are therefore
+contractible. This comparison is natural under both inclusion
+of the cuff and translation.
+
+Write $N$ for the local system from a finite coefficient stage
+tensored with $L$. By the exact sequence of the pair, relations
+among the images of the cuff cycles in $H_1(U;N)$ come from
+\[
+ H_2(U,\partial U;N)\simeq N^{\pi_1 U}
+     \longrightarrow H_1(\partial U;N)\simeq\bigoplus_c N^{g_c},
+\]
+where $g_c$ is the cuff holonomy and the first identification uses
+oriented duality. Up to transport and boundary sign, the component
+at each cuff is the inclusion of invariants. A relation supported
+on a proper subset vanishes by looking at an omitted cuff.
+For the full boundary we show that $N^{\pi_1 U}=0$ after the
+stated inversion.
+
+\emph{Density in each jet group.}
+Work first on a geometric fiber of the chart. In the color acting on $M_j$, the reductions of the two holonomies generate a Zariski-dense
+subgroup of $\mathrm{PGL}_2$. Indeed the chart excludes a common
+invariant line and the transcendental leg traces exclude finite
+image. If the pair lies in a torus normalizer, both elements lie
+in the torus because their traces are nonzero. This too would
+give a common invariant line.
+
+In characteristic zero, at first jet order the kernel of the Zariski closure
+over the constant group is a submodule of the additive adjoint
+representation, hence zero or full. In the former case the closure
+is a Levi subgroup, conjugate to constants, so every first trace
+coefficient of a word is zero. The chosen unit first coefficient
+excludes this case. Fullness at all higher finite stages follows
+by lifting $uX$ and using brackets, since
+$[\mathfrak{sl}_2,\mathfrak{sl}_2]=\mathfrak{sl}_2$.
+
+In odd characteristic $\ell$, fix a jet order $s\ge1$ and
+diagonalize the boundary holonomy with nonzero first trace coefficient.
+Raising it to a power of $\ell$ greater than $s$ erases its positive terms and leaves
+an infinite-order constant diagonal. Its powers generate the constant
+torus in the reduced closure. Removing the constant part of the
+original element yields a nonzero diagonal first Lie coefficient
+$H_0$. The available first coefficients are additive and stable under
+arbitrary constant conjugations, since all constant terms lift to the
+closure. Conjugating $H_0$ by root elements and subtracting $H_0$
+gives the entire root lines as $2$ is invertible. Their conjugates
+generate all $\mathfrak{sl}_2$ additively. The commutator for leading
+terms $u^jX$ and $uY$ has coefficient $[X,Y]$ at depth $j+1$.
+The brackets generate $\mathfrak{sl}_2$, giving every successive
+coefficient above the identity and proving density through order $s$.
+
+Return to the chart. By density and $M_j^{P_j}=0$
+(Lemma~\ref{jet:coefficients}), on every finite subrepresentation
+of $M_j$ the simultaneous
+difference map $v\mapsto((A_1-1)v,(A_2-1)v)$ is injective on
+every geometric fiber. Its maximal minors give local left inverses.
+Thus it stays injective after tensoring by $L$. Passing to the
+union of stages proves the asserted vanishing and finishes the
+relative bound for the full boundary. This argument tests each
+color in its own jet group.
+
+\emph{Changing the axis on a single band.}
+To prove strictness of $S^*\to S^\#$ we must show that the
+transverse gauge classes survive extension from $C_I$ to $S$.
+We work on the ordinary trace localization throughout. First
+fix one leg $i$ and any ordinary $J_i$-module $L$. Put
+\[
+ V_L=H^1_\delta(L\otimes_{J_i}E_i).
+\]
+Since torus coordinate changes fix $J_i$ pointwise, they induce
+an $\mathrm{SL}_2(\mathbb Z)$ action on $V_L$. We will identify
+the part of this action on which $-I$ acts by $-1$ and show
+that it contains the gauge classes.
+
+For a primitive axis $x$, let $T_x$ be the elementary shear
+fixing it. Use $x$ as the fiber direction. In the constant
+framing $T_x$ translates the fibers over the identity of the
+transverse annulus. It therefore acts trivially on the classical
+and $(1,2)$ terms by Proposition~\ref{jet-filtered-cap}. Since
+all other positive terms have bound two, $(T_x-1)^2=0$ on $V_L$.
+Strictness embeds the classical gauge classes for $x$ in $V_L$,
+where $T_x$ fixes them.
+
+We claim that $-I$ negates these classes. It reverses both the fiber
+and the base. To determine its effect on the fiber, use all
+windings in one color. Choose the simultaneous reversal to
+preserve a stacking direction, so it is a tensor equivalence
+for the rectilinear product. It takes the parallel wire to its
+dual with product framing. In weight zero it acts on tilting
+complexes by the contragredient automorphism of the constant
+group and preserves the abelian category of representations.
+It therefore preserves the heart. Identify the augmented fibers
+of the reflected powers using dual bases and extend the comparison
+from the discrete weight-zero Homs. As in Proposition~\ref{jet:disk},
+faithfulness on the heart identifies the reflected symmetries.
+Graded Tannaka duality now gives a group automorphism.
+
+At every Artin order the moving wire is taken to its dual at
+the same color. Its free fiber has degree-zero generators, so
+the change of basis on these generators has constant entries.
+Thus on projective matrix arcs the automorphism is inverse
+transpose up to constant conjugation, hence inner. Reversal
+of the base inverts monodromy. Exchanging the eigenlines restores
+the ordered chart and inverts the diagonal centralizer. Every
+additive character of this group is therefore negated, also
+after base change. In several colors the descended gauge
+generators come from single-color insertions, so $J_i$-linearity
+gives the same sign.
+
+It remains to identify the shear actions on
+the $(-1)$-eigenspace of $-I$. On this eigenspace write
+$1+U_0,1+V_0$ for the actions of
+$\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}1&0\\-1&1\end{smallmatrix}\right)$.
+Their nilpotent parts square to zero. The braid relation gives
+$W=U_0+U_0V_0U_0=V_0+V_0U_0V_0$.
+The image of $W$ is killed by $U_0,V_0$, hence fixed by the group and
+also negated by $-I$. Thus $W=0$. The operators $-U_0V_0,-V_0U_0$
+are orthogonal idempotents with sum one, since the complement is
+likewise fixed. The maps $U_0$ and $-V_0$ identify the two summands
+in opposite directions as inverse isomorphisms. The representation
+on this eigenspace is therefore the standard two-dimensional one
+tensored with a multiplicity module. The fixed modules for squared
+shears about two independent axes have zero intersection, since their
+slope determinant is assumed invertible. This proves
+that the direct sum of the two gauge modules injects into $V_L$.
+
+\emph{Extending scalars on the selected cuffs.}
+Return to an ordinary $S$-module $L$ and set $T=J_I$, $A=C_I$, $A'=C_I^*$, and $F=E_I$. Testing the transverse
+comparison over $S$ gives $L\otimes_T A'\to L\otimes_A F$.
+Both terms receive the unit from $L$ and the comparison intertwines
+these units. On the target side $L$ is an $A$-module through $A\to S$.
+Exactness of derived tensor therefore gives
+\[
+ \operatorname{cofib}\bigl(L\longrightarrow L\otimes_A F\bigr)
+  \simeq L\otimes_A\operatorname{cofib}(A\longrightarrow F)
+  = L\otimes_A(F/A).
+\]
+The degree-one cohomology of the source consists of the
+transverse gauge classes. In $H^1_\delta(L\otimes_T F)$ they
+are independent of the original gauges from $A$. Indeed the
+single-leg injections persist on adjoining the other legs by
+the relative bound one for their unit cofibers. Classes from a
+given leg are odd under $-I$ there and even under $-I$ on
+every other leg. The involutions therefore separate the different
+legs. By the cofiber sequence the transverse classes still
+inject into $H^1_\delta(L\otimes_T(F/A))$.
+
+Passing to the tensor over $A$ preserves that injection. Indeed
+the positive-length quotients beyond the length-zero term are
+\[
+ \bigl(L\otimes_T(A/T)^{\otimes_T b}\otimes_T(F/A)\bigr)[b],
+                   \qquad b\ge1 .
+\]
+They have bound one, including the shift, so no degree-zero class in
+the quotient can kill a degree-one class of the length-zero term.
+Since $L$ is discrete, passing to the cofibers of the units preserves
+the degree-one groups of both terms. The transverse comparison thus
+induces an injection in degree one, and both units already identify
+degree zero with $L$. Its cofiber has bound one on these right-module
+tests. The opposite two-sided
+bar gives the same bound for left-module tests, with the same shifts
+and the reflected collar injections. Thus $S^*\to S^\#$ is strict.
+
+In this argument the central collar action makes the comparisons
+on each page maps of algebras over the incident jet ring. We use
+centrality only on individual pages, before sewing the legs.
+In characteristic zero the filtrations and placements respect
+simultaneous translation. A denominator invertible modulo
+$\eta$ remains invertible over the dual numbers, so translation
+extends through every localization used here.
+\end{proof}

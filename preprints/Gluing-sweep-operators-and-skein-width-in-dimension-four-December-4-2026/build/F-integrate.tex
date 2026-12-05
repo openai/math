@@ -1,0 +1,1236 @@
+\section{Integration from operations on balls}
+
+We work with oriented compact smooth manifolds equipped with
+collars, using product coordinates and roundings at corners.
+Initially \(k\) is a field of characteristic zero. We use the
+framed oriented \(\mathfrak{gl}_2\) skein lasagna fillings of
+\cite{MWW}, with the following grading conventions.
+
+Such a filling of a four-manifold, with prescribed framed oriented
+boundary link, consists of finitely many parametrized disjoint
+interior input balls and a normally framed oriented surface
+in the remainder, standard on collars.
+Each input ball carries a label in the link homology of its
+boundary link, with homological and quantum degrees $h,q$. Tensor products of label spaces use the symmetry with sign
+$(-1)^{hh'}$ in homological degrees $h,h'$. An exterior sheet contributes
+$(0,-\chi)$, and a dot contributes $(0,2)$. For a cylinder between tangles
+with $m$ endpoints, add $m/2$ to the quantum degree. The relations are
+isotopy, linearity in the labels and substitution. The last relation
+allows a labeled ball to be replaced by any filling of that ball
+whose evaluation is its label. The quotient is a bigraded
+vector space, also graded by relative surface class.
+
+We use a differential of degree $(1,0)$ and write
+$\delta=h+q$. Half-integral shifts will measure differences of diagram
+normalizations. Signs always use the original $h$ on an actual morphism.
+The enriched categories are $k$-linear, stable, and idempotent complete.
+Generation in such a category means generation under finite sums, shifts, cones and retracts. Tensor
+products and coends of complexes and enriched categories are derived.
+We realize bar constructions by direct sums, giving the term of simplicial degree $r$ a
+homological shift $-r$. When necessary we take an Ind completion for
+colimits. A functor exact in both coend variables allows the index
+category to be replaced by a full subcategory of perfect generators.
+
+\subsection{Lifts and the gluing theorem}
+
+
+In the lifted theory we keep a trivialization of the dual
+surface class. To restrict this trivialization to the faces
+of a cut, we work with cocycles. For a
+codimension-two submanifold its Poincar\'e dual is represented by
+a Thom cocycle \(c\), regarded as a map to \(K(\mathbb Z,2)\).
+Restriction to a transverse face gives the Thom cocycle of the
+intersection. This applies successively to sheets, tangles and
+signed point configurations. A \emph{lift} trivializes the cocycle
+by a path from zero to \(c\). We prescribe this path on fixed
+collared faces and allow compactly supported variations away from
+them. On a newly exposed face we take the restriction of the whole
+path. Two lifts are compared in their space of paths, including
+homotopies relative to prescribed faces.
+
+For an oriented collared three-manifold $M$ with endpoint configuration
+$p$ on its boundary, write $\mathcal C(M;p)$ for its enhanced tangle
+category. The points of $p$ carry signs and normal framings,
+and in the lifted theory $p$ also carries a lift. On a ball,
+admissibility of the ends means that the sum of their signs is zero. For a collared oriented surface $S$ write
+$\mathcal A(S)$ for the band bicategory. Its objects are configurations
+$p$ and its Hom category from $p$ to $p'$ is
+$\mathcal C(S\times I;p,p')$. Composition is by stacking in traversal
+order, so $ab$ means first $a$, then $b$. A placement inserts tangles in disjoint parametrized
+three-manifolds into a fixed exterior tangle, matching endpoint data on
+collars.
+
+\begin{theorem}[Signed integration with lifts]\label{thm:integration}
+Use oriented collared three-manifolds, product collars at cuts
+and corners, and reflected orientations on doubles. Over a field of characteristic zero the following
+assignments exist with the lift prescribed as above, and also with the
+lift omitted. In the former case every tangle, cylinder filling and
+exterior below carries a lift compatible with its prescribed ends.
+\begin{enumerate}
+\item Actual tangles generate $\mathcal C(M;p)$. A ball with admissible
+signed ends has the perfect Khovanov disk category. Spaces of placements
+act coherently by exact multilinear functors. Ordinary cylinder fillings
+between actual tangles give classes in $H^*\operatorname{hom}$,
+compatible with composition, placement, isotopy and reflection.
+Reflection into the reflected background is contravariant. A cylinder
+is reversed and the coorientation is carried through.
+\item For a band object $z:p\to p'$ write $\bar z$ for its reflected
+reversal and put $d=(|p|-|p'|)/2$, where the cardinalities forget signs.
+Its right and left adjoints are $\bar z\{-d\}$ and $\bar z\{d\}$,
+respectively, with $\{j\}$ denoting a quantum shift by $j$.
+\item If $M=M_1\cup_S M_2$, its category is the relative tensor product
+of the right and left families for $M_1,M_2$ over $\mathcal A(S)$.
+For objects \((x,y)\), \((x',y')\) with seam
+configurations \(p,p'\), respectively, a band \(a:p\to p'\)
+acts on the right of \(x\) and on the left of \(y'\). The Hom is
+\begin{equation}\label{eq:integration-cut}
+ \operatorname{hom}\big((x,y),(x',y')\big)
+ \simeq
+ \int^{a\in\mathcal A(S)(p,p')}
+  \operatorname{hom}(xa,x')\otimes\operatorname{hom}(y,ay').
+\end{equation}
+For a self-gluing, let the cut objects $m,n$ have configurations
+$(p,p),(p',p')$ on the two copies of $S$. Use the same coend
+with integrand $\operatorname{hom}(ma,an)$. A transverse ordinary arrow
+uses its actual cut tangle at bar length zero. Several cuts may be
+performed simultaneously or successively.
+\item For the product cap $M\times I$ the evaluation on the doubled
+boundary at $(y,\bar x)$ meeting in $p$ is
+$\operatorname{hom}_{\mathcal C(M;p)}(x,y)\{-|p|/2\}$.
+Let $E_1,E_2$ be evaluations already constructed by product caps and
+pasting. Paste along a common three-face $N$ with matching
+reflected backgrounds. For tangles $L,L'$ on the two remaining
+faces meeting in configuration $p$ on $\partial N$, the evaluation is
+\begin{equation}\label{eq:integration-paste}
+  \left(\int^{n\in\mathcal C(N;p)}
+        E_1(L\cup n)\otimes E_2(\bar n\cup L')\right)\{|p|/2\}.
+\end{equation}
+For self-pasting use the same formula with $n,\bar n$ in
+two entries of one evaluation. For each fixed decomposition
+the evaluation is a functor on the boundary category, called
+a \emph{cap}. There is a linear map from ordinary fillings
+(with lifts in the lifted theory) to its cohomology, natural
+for ordinary boundary cylinders. A transverse filling maps
+to the length-zero pairing at its actual cut tangle. Forgetting
+lifts intertwines the maps on fillings.
+
+Any two decompositions by product caps and pasting give
+equivalent boundary functors, by an equivalence intertwining
+the two maps on ordinary fillings. This also holds under
+oriented diffeomorphism, using the induced boundary
+equivalence.
+\end{enumerate}
+\end{theorem}
+
+For a fixed decomposition the map on ordinary fillings in
+part~(4) is defined directly by cutting and pasting. It
+requires no comparison between decompositions. For the
+last assertion we construct an equivalence by a sequence
+of moves and assert only its existence. We do not claim
+independence of the sequence.
+
+The proof occupies this section and the next. In this section we
+assume a coherent system of operations on three-balls, together
+with reflection, adjunctions and a marking by ordinary fillings.
+We first construct the categories and prove excision in dimension
+three. For dimension four the key step is
+Lemma~\ref{cap:product}. It identifies two ways of computing a
+thickened three-manifold, even when the dividing surface meets
+its boundary. This supplies the comparison needed for handle
+cancellation. We work first without lifts, then restore them in
+Section~\ref{F:lifts}. Section~2 constructs the disk data and
+verifies the local compatibility used in the lemma.
+
+\subsection{Tangle categories and excision}
+
+Here a disk category is the category of a three-ball. We work
+with homotopy-coherent algebras and enriched categories
+\cite{HA,HTT,GH,Heine,Haugseng}. In particular we use spaces
+of operations, which may be modeled by their singular complexes.
+The target of the disk algebra is the category of small stable
+idempotent-complete categories enriched in quantum-graded complexes
+and admitting grading shifts. We call these categories \emph{perfect}.
+Over a graded dg base we enrich in modules over that base.
+In these enriched categories we write $\operatorname{hom}$ or $\operatorname{Hom}$ for the
+full enriched Hom. Its values need not be perfect complexes.
+
+The tensor product of perfect categories represents exact
+multilinear functors, so it preserves colimits in each variable.
+We may calculate with enriched categories on generators and
+take their perfect envelopes. Equivalently, we can work in their
+module categories with colimit-preserving functors that preserve
+compact objects. In the enriching categories we use, the shifts
+of the unit are compact generators.
+
+\paragraph{The operad of balls with exterior tangles.}
+An \emph{aperture} specifies where to insert tangles and how
+to join their ends. The colors of the operad are oriented
+three-balls with boundary configurations of framed signed
+points. An operation with target a ball consists of disjoint
+oriented parametrized input balls in its interior and a
+normally framed oriented tangle in their complement, agreeing
+with all configurations on collars. The orientation of the
+normal bundle determines the induced orientations and signs.
+
+We use the smooth topology with product germs on collars.
+In smooth singular families one can straighten neat germs and
+choose collar sizes locally, shrinking and forgetting the sizes
+afterwards. Since colors vary in families, matching them at an
+interface means taking a homotopy fiber product. Strict matching
+models this product by isotopy extension in collars. Labeling
+the vertices of trees by such operations gives a Segal operad
+whose inner faces substitute one aperture into another.
+
+\paragraph{Units.}
+Call an operation \emph{proper} when all its inputs lie in
+the interior. A proper operation can compress a ball into itself
+by inserting a product collar, but the identity requires a collar
+of length zero. We explain why it suffices to construct the
+action on proper operations and check that collar compressions
+act by equivalences.
+
+At each color, adjoin the monoid $[0,\infty)$ of standard
+unary product collars to the proper operations by homotopy
+pushout along $(0,\infty)$. Use simultaneous input and output
+collars, with lengths varying in the product topology.
+Equivalently, use singular families locally in one of these
+presentations, subdividing where necessary. On trees make
+the same extension at each unary vertex. Base change along the
+matching colors commutes with the pushouts. Consecutive collar
+lengths add, and a string containing a proper operation composes
+to a proper operation. The two rules agree on positive lengths
+by nesting the standard compressions. Since
+$(0,\infty)\hookrightarrow[0,\infty)$ is a homotopy equivalence,
+adjoining units preserves the homotopy types of the operation spaces.
+
+For the extension of the action, use the category of operators
+over finite pointed sets. Its objects are lists of colors.
+An arrow assigns to each output an operation on a sublist of
+inputs, with disjoint sublists and unused inputs discarded.
+Strings of arrows are leveled forests, with outer faces allowed
+to discard entire subtrees. Using proper operations gives
+composition without degeneracies. Positive compressions are
+quasi-units, since varying the collar lengths gives the identity
+action up to homotopy on either side. An action carrying them
+to equivalences thus extends by the unitality theorem for
+semi-Segal spaces \cite{Harpaz}. For this extension to be
+operadic it must preserve the inert projections. Each projection
+retains a single color by a collar identity, which can be
+represented by a positive compression. It therefore suffices,
+on proper operations, to use the projections in the target to
+form the tuple of output operations, including along paths of colors.
+
+\paragraph{The category of a three-manifold.}
+Write \(\mathcal D\) for a disk algebra. Each aperture acts
+by an exact multilinear functor, compatibly with families and substitution.
+An operation with no inputs specifies an object, the value of
+its tangle. We require these objects to generate each disk
+category and reflection to give the opposite category.
+
+Use the same exterior data with target \((M,p)\) to form a right
+module \(\mathcal E_{M,p}\) over the operad. Precomposition inserts
+apertures into its input balls. In terms of the symmetric
+monoidal envelope of the operad, we define
+\[
+  \mathcal C(M;p)=
+     \int^{\mathbf b}\mathcal E_{M,p}(\mathbf b)
+                  \mathbin{\odot}\bigotimes_{b\in\mathbf b}\mathcal D(b).
+\]
+Here \(\mathbf b\) ranges over finite lists of colors, the arrows
+of the envelope use every input, and \(\odot\) denotes tensoring
+by a space. The coend identifies substitution in the exterior
+with application of the corresponding operation in \(\mathcal D\).
+Since tensor products preserve colimits, composition of exteriors
+induces placements for arbitrary compact collared input
+three-manifolds.
+
+On balls, Yoneda recovers $\mathcal D$ (proper inputs suffice
+by collar compression). In every term of the coend the disk
+factors are generated by tangles. Substitution sends each tuple
+of these generators to an actual tangle in $M$. By the colimit
+property, the identity of $\mathcal C(M;p)$ therefore factors
+through the full perfect subcategory generated by actual tangles.
+The construction extends to manifolds with ends using compact
+supports. Applied to $S\times I$, it gives the band bicategory,
+more precisely an algebroid on the configuration space enriched
+in perfect categories. Concatenation gives composition, and
+product collars give the units. The choices of collar lengths
+and relative speeds in these operations are contractible.
+
+\paragraph{Excision.}
+We obtain the bar for a cut along \(S\) by resolving
+\(\mathcal E_{M,p}\) \emph{before} pairing it with
+\(\mathcal D\). For a properly embedded $S$ with boundary,
+keep boundary configurations away from \(\partial S\) and
+use the band over the interior of $S$. An exterior in
+semisimplicial degree $r$ comes with $r+1$ strictly increasing
+levels in a collar of $S$. The tangle is transverse to each
+level, and the input balls miss them all. Restrict normal frames
+in transverse coordinates. We may straighten the tangle on
+product collars at the chosen levels, by relative straightening
+on compact families. Face maps forget levels and their collars.
+
+We claim that forgetting all levels after realization gives an
+equivalence in each arity. A ball of positive radius can obstruct
+a whole interval of levels. For the aritywise check, shrink the
+inputs to distinct framed centers, with the exterior tangle
+ending on the spheres of directions in the real blowup. In each
+input chart extend the tangle by product collars through
+concentric shells down to radius zero. The derivative identifies
+the limiting sphere, and the positive stretch of the derivative
+can be contracted away. This replacement is an equivalence
+both on the original exterior space and with levels fixed.
+Indeed, shrinking and straightening on compact families gives
+an equivalence on embedding spaces. On the fibers it just
+extends the exterior through extra collars. Isotopy extension
+makes the pullbacks over embeddings homotopy pullbacks. At
+fixed levels the centers and the extensions stay in their
+respective chambers.
+
+For these infinitesimal inputs the allowed levels form an open
+dense subset of the collar interval, by transversality. Admissibility
+is also open in families. Over a fixed exterior the space of
+strictly increasing lists of allowed levels has weakly contractible
+fat realization. Indeed, exhaust the interval by relatively
+compact open subintervals. Lists in any one are coned off by
+appending a fixed allowed level above it. Here and below a
+filtered union of opens computes a homotopy colimit degreewise
+and hence on realization.
+
+\emph{Open resolutions.}
+We use the following form of the microfibration argument
+\cite[\S2.2]{GRW}, here and again for disk descent. Suppose
+$X_r\subset B\times Y_r$ is open in each degree, with $B$
+Hausdorff and $Y_\bullet$ semisimplicial, and that the face maps
+preserve $X_\bullet$. If the fat realization over each point
+of $B$ is weakly contractible, then
+$\|X_\bullet\|\to B$ is a weak equivalence.
+
+Here is the reduction to discrete auxiliary sets in
+\cite[Proposition~2.8 and the microfibration lemma]{GRW}.
+In a second simplicial direction use pairs $(b,\sigma)$,
+where $\sigma$ is a singular simplex of $Y_r$ indexed discretely
+and $\{b\}\times\operatorname{im}\sigma\subset X_r$.
+This condition is open in $b$ by compactness. In each original
+degree, realization in the second direction recovers $X_r$ up
+to weak equivalence. Indeed on a rectangle $U\times V\subset X_r$
+it resolves just $V$. Such rectangles are closed under finite
+intersection and also cover the resolution degreewise, since
+every $\{b\}\times\operatorname{im}\sigma$ lies in one of them.
+Open cover descent gives the equivalence, also on each fiber.
+Now freely adjoin degeneracies in the first direction and
+take the diagonal. Its realization computes the iterated
+realization, and forgetting the simplicial degeneracies does
+not change this homotopy colimit. We are left with discrete
+auxiliary sets. For their fat realization, restriction to a
+point of $B$ gives exactly the realization of the fiber
+(by closed restriction of the quotient map).
+
+Applied to the allowed levels, this proves the claim. With
+discrete levels one can also use the ordered \v Cech resolution,
+since fixed good levels give local sections. To compare the two
+versions, use pairs of lists with the discrete levels strictly
+above the continuous ones. For a fixed continuous list the
+discrete choices resolve by open cover descent. For a fixed
+discrete list the continuous choices resolve by the same
+microfibration argument in the interval below its first level.
+
+\emph{Identifying the bar.}
+Fix the levels and distribute the input balls among the chambers.
+The exteriors glue by homotopy pullback over the configurations
+at the cuts. At fixed configurations, the distribution of
+inputs gives the Day convolution of the exterior modules of the
+chambers, since substitutions factor by chamber. Pairing with
+the disk algebra thus gives the tensor product of the chamber
+categories, followed by a colimit over the configurations.
+For a separating cut, the two outside chambers give the right
+and left families and the $r$ intervening chambers give the
+$r$ band factors. Collar transport identifies the terms as
+the levels vary over their contractible open simplex. Forgetting
+a level concatenates its two adjacent chambers. These are precisely
+the terms and faces of the relative tensor product over the band.
+Inserting units gives the same colimit. This argument works
+simultaneously for disjoint cuts. In particular, for a self-gluing
+we can use two cuts to split off a collar.
+
+\paragraph{Disk descent on bands.}\label{F:diskdescent}
+A band tangle need not project into a disjoint union of disks
+in the surface. After a small perturbation, however, we can
+cut it into short time intervals on each of which it does.
+We will prove descent for the \emph{algebroid}, so that even
+coherent comparisons between band actions can be checked on disks.
+
+Let $U$ range over relatively compact open unions of disjoint
+disks in the interior of $S$, ordered by inclusion. Then
+\[
+   \mathop{\rm colim}_{U} \mathcal A(U)\simeq\mathcal A(S)
+\]
+in algebroids, before the completion that identifies equivalent
+objects. In particular the object space itself is the colimit
+of the configuration spaces. One can restrict to a basis
+giving arbitrarily small neighborhoods of every finite subset,
+including inside finite intersections of basis elements.
+Disks may have collars, with support compact in their interiors.
+
+To prove this claim we extend a compatible family of maps from
+the local algebroids to a map from $\mathcal A(S)$. On object
+spaces the claim follows from open cover descent and the
+basis condition. With the object map fixed, the free-algebroid
+resolution describes what remains to be done. Multiplication
+of enriched graphs tensors the Homs along a string and
+integrates over intermediate configurations. A map of
+algebroids therefore requires coherent comparisons for strings
+and for flags of groupings of a string, including units.
+The idea is to subdivide each entry into local slabs and multiply
+their images in order. We show first that the choices of
+subdivision resolve each Hom, then that this prescription
+respects multiplication.
+
+\emph{Divisions into slabs.}
+In the exterior module of a band Hom choose a finite, possibly
+empty, set of transverse time cuts as for excision. For each
+slab between cuts choose a disk union $U$ from the basis,
+its \emph{carrier}. The projection of the entire support in
+that slab, including the input balls, must lie in $U$. Call
+these choices a division. A refinement adds cuts and restricts
+the carriers on the resulting subslabs. Take flags of refinements,
+initially with the cut times indexed discretely in a fixed
+interval. At proper inputs these conditions allow substitution,
+so we have an augmented resolution by right modules.
+
+To check the augmentation aritywise, straighten at all cuts
+of a flag and shrink the inputs within their assigned slabs
+and carriers. The coarser conditions then hold automatically.
+With infinitesimal inputs we may further assume that projection
+to time has finite fibers, counting each center just once.
+Here are the general position details for this reduction.
+Near a blown-up point use neat germs, with normal frames
+identified in transverse coordinates. Require that time
+along each incident strand have finite order of contact with
+the limiting level. In the radial Taylor expansion, at a
+direction where the linear time coefficient vanishes, variations
+of the direction jets vary the higher coefficients freely.
+Thus on any compact family parametrized by a disk, we can
+arrange that the first sufficiently many coefficients do not
+all vanish. At interior points jet transversality likewise
+gives finite order of contact. The conditions of bounded
+order are open, and the perturbations can be arbitrarily
+small and relative to parts of the family where the conditions
+already hold. This gives weakly equivalent spaces, also under
+the imposed slab and carrier conditions. By Taylor's theorem,
+intersections with each time level are isolated on each strand,
+including at its ends. Compactness gives finiteness.
+
+For such an exterior the poset of admissible divisions is
+nonempty and directed. Indeed, at each height choose a carrier
+around the finite fiber. By compactness it contains the
+projected support for a short interval of heights. We can
+therefore subdivide by transverse cuts into slabs with
+carriers. To refine several divisions, take the union of
+their cuts and repeat the construction on each resulting
+slab, using the intersection of the prescribed carriers
+there. The same compactness argument works one-sidedly at
+either end. Admissibility of a flag is open, so the open
+resolution argument proves the claimed presentation of the
+exterior module and hence, after pairing, of the band Hom.
+
+\emph{Multiplication on the resolution.}
+At a division, cut the exterior to map the paired term to
+the tensor of the local Homs, integrated over configurations
+lying in both carriers at each cut. Apply the local maps and
+multiply in the target algebroid. Under coarsening, the
+refined slabs are placed and multiplied in their parent
+carriers. Compatibility under inclusions and multiplication
+in each local algebroid therefore give comparisons along
+all flags. For a string of band Homs concatenate the divisions,
+keeping the cuts between entries. Multiplication of the images
+of the entries now agrees with multiplication on the
+concatenated division.
+
+To include changes of speed and length in this comparison,
+we need the same resolution with continuously varying cut
+times of fixed order and incidence. Again it suffices to
+check contractibility over a fixed finite-type exterior
+with infinitesimal inputs. To each continuous flag associate
+the resolution by discrete flags whose cuts avoid all the
+continuous cuts and whose carriers refine every continuous
+carrier on overlapping slabs. These conditions are open.
+Such discrete divisions again form a nonempty directed poset.
+In particular, a discrete slab straddling a continuous cut
+can be made short enough to lie over a common refinement
+of the carriers on either side of the finite transverse fiber.
+
+The projection from this double resolution to the continuous
+flags is therefore an equivalence on realization. It is
+homotopic to the projection to the discrete flags followed
+by forgetting discreteness. Indeed, on the diagonal, take
+the union of the two sets of cuts and use the discrete
+carriers on the resulting slabs. This common refinement
+gives a natural transformation to each projection, allowing
+repetitions of divisions as degeneracies. Since the discrete
+flags have contractible realization, so do the continuous
+ones. Thus we can retain the concatenated divisions under
+all rescalings and groupings of strings until after applying
+the local maps. This supplies the coherence required by
+the free-algebroid resolution.
+
+Finally, restricting the extension to a carrier recovers
+the original map there by taking the division without cuts.
+Comparisons with further divisions are given by multiplication
+in that carrier. Conversely, if the local maps are restrictions
+of a global one, multiplication in the global algebroid
+recovers that map on each division and on every coarsening.
+These two comparisons work in families and include the
+positive-length units, since a single carrier can cover the
+endpoint configuration. This proves descent on mapping
+spaces. For an application to module actions or transformations
+of actions, take as target the algebroid of the fiber
+categories and functors between them, or of diagrams of
+such categories.
+
+\paragraph{Bends and the Hom formula.}
+We now impose an adjunction condition on the disk algebra.
+On unions of surface disks, reflection must identify with
+both adjoints up to the shifts in Theorem~\ref{thm:integration}(2).
+We call this \emph{normalized ambidexterity}. The comparisons
+must be coherent on strings and under placement in larger
+disks. Inverse bends must match under reflection, and we
+require the corresponding comparisons under reversal of
+the band direction and the orientation of the surface.
+In our traversal convention, appending $a$ is left
+adjoint to appending $a^R$. Reflection passes to the opposite
+Hom category and takes external shifts to their negatives.
+
+To obtain adjoints on an arbitrary band, subdivide an actual
+tangle into slabs over disk unions as in the descent proof.
+Place the local adjoints in the band and compose in reverse
+order. Taking mates on arrows and reversing exact triangles
+extends the adjunctions to perfect objects. Adjoints and
+their comparisons under composition are canonical by
+representability. The identifications with reflection
+therefore descend from disks by the algebroid statement.
+
+To prove \eqref{eq:integration-cut}, fix the target $(x',y')$.
+A presheaf on the relative tensor product is a pairing on the
+opposite families balanced over the band. We first show that
+the proposed coend defines such a presheaf, then identify the
+object representing it.
+
+To compare the values at $(xb,y)$ and $(x,by)$, put
+$f(c)=\operatorname{hom}(xc,x')$. Co-Yoneda and adjunction give
+\[
+ f(ba)\simeq\int^c \operatorname{hom}(ba,c)\otimes f(c)
+       \simeq\int^c \operatorname{hom}(a,b^L c)\otimes f(c).
+\]
+Substitute this into the coend at $(xb,y)$ and contract over $a$.
+The other Hom becomes
+\[
+  \operatorname{hom}(y,b^L c y')
+       \simeq\operatorname{hom}(by,cy'),
+\]
+giving the coend at $(x,by)$. For a string of bands the same
+calculation uses the composite adjunction. It gives the
+coherent balance, also in the presence of other commuting actions.
+
+The map from this presheaf to the representable of $(x',y')$
+is composition in the glued category. On the term at $a$
+it takes the two arrows to
+\[
+   (x,y)\longrightarrow (x,ay')\simeq (xa,y')
+                 \longrightarrow (x',y').
+\]
+The middle equivalence is the tautological balance. In the
+calculation above, sliding $b$ through this composite inserts
+and cancels a pair of adjunction maps, so composition respects
+the balance on strings.
+
+By Yoneda, the reverse map is specified by the pair of identity
+arrows at $(x',y')$ indexed by the identity band. Their composite
+is the identity. To check the other composite, pull this pair
+back along the displayed string. Crossing the middle equivalence
+replaces the identity index by $a$ via the adjunction maps in
+the co-Yoneda calculation. The two outside arrows then give
+back the original tensor at $a$. This computation is natural
+and balanced in the arrow variables. Indeed, if we retain a
+string of arrows between indices in the bar, the intermediate
+contraction is composition of the string with the identity
+representable kernel. Thus the inverse holds on the derived
+coend. For self-gluing, split off the collar, take the two
+coends simultaneously and contract the representable from
+the collar. The resulting integrand is
+$\operatorname{hom}(ma,an)$ as asserted.
+
+\paragraph{Ordinary geometric classes.}
+A \emph{marking} of the disk algebra assigns cohomology classes
+to ordinary cylinder fillings between tangles, respecting
+the relations at the start of this section and composition.
+We require placement, reflection and bends to act geometrically
+on these classes, with the comparisons along isotopies given
+by the corresponding cylinders.
+
+To extend the marking to $M$, slice a cylinder filling by
+time. On isotopy intervals use the paths of nullary operations
+given by the tangles. At Morse events and input balls use
+the marked arrows in local charts, placed in the exterior.
+On a movie contained in a single chart this recovers the marked
+arrow, and moving the chart transports the arrow by isotopy.
+
+Here is why these local rules suffice for isotopies of the
+whole filling. Shrink the labeled balls, put the heights of
+their centers in general position and make the sheet heights
+generic. Straighten near each event and each label. A label
+can move in a slightly larger ball with its boundary strands
+continued through a product collar. Move the link on the
+sphere off a pole and direct the continued strands toward
+one end of the time interval. This confines the height
+changes at the label to the larger chart, with regular
+product levels above and below. Frames can be aligned with
+time locally during the isotopy. Changes of this choice
+and of the local movie are isotopies in the larger chart,
+where the marking includes transport of the sphere link.
+
+The remaining comparisons are one-parameter movie changes
+in a ball, isotopies of the exterior and exchanges of events
+in disjoint balls. They are respected, respectively, by the
+marking, the coherent placement action and Koszul interchange.
+Substitution is checked by shrinking inside a single chart.
+Placement respects each movie map, and subdivision into slabs
+identifies the pasted local bends with the global band bends.
+Finally, at length zero the excision map composes through
+the displayed balance. For ordinary cylinders this is
+geometric pasting with a bend.
+
+\subsection{Pasting evaluations}
+
+A \emph{cap} is an exact functor from the boundary category
+to complexes, with a distinguished class, the vacuum, at
+the empty link (with trivial lift when lifts are used).
+A marking of a cap evaluates ordinary fillings compatibly
+with isotopy, substitution and the full ordinary boundary
+action, including motion of the boundary link.
+
+To prove Theorem~\ref{thm:integration}(4), we first show
+that \eqref{eq:integration-paste} defines a cap on the
+glued boundary. Its values at transverse links are given
+by the formula. For the functor on the whole boundary we
+must supply a balance over the band at the edge of the
+pasting face. The key is to read a cap with two faces as
+a functor from the first face to the Ind-completion of
+the second. The balance then expresses module linearity,
+and pasting is composition.
+
+\paragraph{Caps as kernels.}
+Orient the three-faces so their categories form right
+families $U,W,D$ over the band of the common surface.
+A prime denotes the reflected, opposite left family.
+Write $UW'$ for the relative tensor product from excision
+and $s_p=|p|/2$. An exact functor $F$ from $UW'$ to complexes
+corresponds to a colimit-preserving module-linear functor
+$P:\operatorname{Ind} U\to\operatorname{Ind} W$. The
+correspondence on compact inputs $u\in U_p$, $w\in W_p$ is
+\[
+ F(u,\bar w)\simeq\operatorname{hom}_{W_p}(w,P(u))\{-s_p\},
+\]
+where we extend the Hom to Ind-objects in the second variable.
+Indeed, for each $u$ the shifted left side is an exact
+presheaf on $W_p$, hence determines an Ind-object $P(u)$.
+Extend $P$ by colimits.
+
+For $a:p\to p'$ and $w\in W_{p'}$, the balance
+$F(ua,\bar w)\simeq F(u,a\bar w)$ says exactly that
+$P(ua)\simeq P(u)a$. To see why the shifts work, use
+$a\bar w=\overline{w\bar a}$ and compute
+\[
+\operatorname{hom}(w,P(u)a)\{-s_{p'}\}
+\simeq\operatorname{hom}(w a^L,P(u))\{-s_{p'}\}
+\simeq\operatorname{hom}(w \bar a,P(u))\{-s_p\}.
+\]
+This correspondence also identifies the coherence data.
+Apply shifted Yoneda on each string of bands. The faces
+acting at the ends correspond by taking mates as above,
+and the internal faces use the mates of composites.
+For $P=1$ we get the product cap $E_M$, with the identity
+of the empty tangle as vacuum. Reading the kernel in the
+reverse direction uses its linear transpose, with the
+same comparison by the reflected right adjunction.
+
+\paragraph{Composition.}
+For a cap $G$ on $WD'$, the pasted value at $(u,\bar d)$ is
+\[
+  \left(\int^{w\in W_p} F(u,\bar w)\otimes
+                    G(w,\bar d)\right)\{s_p\}
+  \simeq G(P(u),\bar d),
+\]
+by Yoneda, extending $G$ by colimits in the first variable.
+This proves the formula and supplies the balance. We
+describe it directly on the coend, since we also need
+comparisons in which the index categories change.
+
+To move a band from one exterior entry to the other, first
+move it across $F$ to the index. Insert the identity bimodule
+of the index category by co-Yoneda, move the band across
+this Hom by adjunction as in \eqref{eq:integration-cut},
+then move it across $G$. Reflection with the adjunction
+shift converts $s_p$ to the new endpoint shift. If we
+contract $F$ first, the adjunction on the identity bimodule
+undoes the mate used to move the band across $F$. This
+recovers precisely the module linearity of $P$.
+
+The direct description is symmetric in the two sides.
+It is also natural for maps of the data preserving
+placements and adjunctions, since it only appends bands
+to indices and inserts the corresponding bends. In
+particular, under a functor of index categories, a
+compatible map of the values of $H$ induces a map from
+\[
+   \int^d H(d)\otimes\operatorname{hom}(d,b)
+\]
+to the corresponding coend at the image of $b$. This
+commutes with evaluation, even when the new index category
+is larger. The same applies with strings in the coend.
+Vacua paste at length zero. Self-pasting uses the same
+balance on two entries of a single cap. Disjoint pastes
+commute by simultaneous excision and Fubini, including
+on the strings giving the balances. Insertion of a product
+collar composes with the identity kernel.
+
+\paragraph{Reassociation at a surface.}
+Suppose three caps meet at a common closed surface.
+We can contract them in either order. To see the comparison,
+regard the third cap on \(DU'\) as a presheaf on \(UD'\).
+Pasting it with $F$ pushes that presheaf forward along the
+functor induced by $P$ on the $U$ factor. It suffices to
+check this on a representable with target $(x,\bar b)$.
+At $(w,\bar d)$, with $w\in W_p$, the required identity is
+\[
+ \int^{u\in U_p}
+   \operatorname{hom}_{W_p}(w,P(u))\otimes
+   \operatorname{hom}_{UD'}((u,\bar d),(x,\bar b))
+   \ \simeq\ \operatorname{hom}_{WD'}((w,\bar d),(P(x),\bar b)).
+\]
+Here the right side is extended by colimits in $P(x)$.
+Expand the second Hom on the left by excision. In the factor
+$\operatorname{hom}(ua,x)$ move $a$ off $u$ by right
+adjunction, then contract over $u$. The result in this
+factor is
+\[
+  \operatorname{hom}(w,P(xa^R))
+     \simeq \operatorname{hom}(w,P(x)a^R)
+     \simeq \operatorname{hom}(wa,P(x)).
+\]
+The remaining coend over $a$ gives the right side.
+
+The map in this identity applies the functor induced by
+$P$ to the second arrow and precomposes with the first
+on the $W$ factor. Moving a band across the first input
+appends it to the first arrow before composition, exactly
+as in the pasting balance, and the same holds for strings.
+Pairing the resulting presheaf with $G$ therefore gives
+the same answer as precomposing $G$ with $P$ and pairing
+with the original presheaf. This proves reassociation.
+Disjoint external edges can be retained as variables.
+Their mates act on disjoint factors and the endpoint
+shifts agree in both orders. Composition also identifies
+the length-zero vacuum tensors.
+
+For naturality under a change of data, use the map by
+composition on the bar of representables in the identity
+above. After applying $G$, this uses the comparison of
+$F$ in the first slot and naturality of evaluation on
+each representable. It requires no identification of the
+Ind-objects representing the two kernels.
+
+\paragraph{Marking.}
+For a transverse ordinary filling take the length-zero
+pairing of the two evaluations at its cut tangle. To
+compare parallel transverse cuts in the joining collar,
+regard the portion between them as a cylinder. Applying
+it on one side or its reflection on the other gives the
+same class by the coend relation. During an isotopy one
+can choose such cuts locally in the parameter and compare
+them on overlaps, keeping them fixed near a fixed boundary.
+To clear a level, shrink the labeled balls and extend
+the filling through their collars. Substitution preserves
+the class and can itself be checked with the ball off
+the cut.
+
+If the boundary link moves, its transverse motions act
+on the two factors. When the cut changes near the boundary,
+the region between levels is a cylinder with an extra
+band input from the boundary link. Append the band to
+the index and bend it on the opposite side to obtain a
+cylinder arrow. This comparison of the two length-zero
+representatives is exactly the external balance constructed
+above. Compatibility with arbitrary ordinary boundary
+arrows now follows by slicing them into movies with
+local events away from the edge.
+
+For the product cap itself, round a filling with transverse
+boundary into a cylinder in $M$. The boundary action and
+ordinary bends compare different transverse positions.
+Inserting a collar composes with its cylinders. For three
+caps, put the filling in general position down to the
+common surface. Reassociation then composes the transverse
+arrows in either order. This proves the assertions on
+ordinary fillings for any fixed decomposition.
+
+\subsection{Product caps and changes of decomposition}
+
+To compare different decompositions we need to join
+product caps across a thickened surface. At the edge
+of this surface a bend in one band direction may
+be read back in a second direction. We impose one
+more local condition on the disk algebra.
+
+On the Hom kernel of a three-ball with two variable
+entries, consider two ways of bending the ends,
+including capping them in a second band direction,
+and reading the arrow back. When the continued product
+ribbons are identified by straightening around the
+corner, the two Hom maps must agree after transport
+along this isotopy, including transport of the normal
+framings. We require this identification as a coherent
+comparison on the variable inputs, compatible with
+stacking and restriction to subdisks. We refer to this
+as \emph{compatibility of disk turns}. The proof below
+specifies the turn we use, and Section~2 verifies the
+condition for the Khovanov disk algebra.
+
+\begin{lemma}[Gluing two product caps]\label{cap:product}
+Let \(Q\) be a compact, properly embedded, two-sided surface in the oriented
+three-manifold \(M=M_-\cup_Q M_+\), with product collars, including along
+\(\partial Q\). Suppose the band categories carry the coherent placement,
+disk descent, excision and local adjunction data used above,
+with compatibility of disk turns. The paste of
+\(E_{M_-}\) and \(E_{M_+}\) along \(Q\times I\) is equivalent to \(E_M\) as
+a pointed evaluation on the rounded boundary of \(M\times I\).
+The comparison commutes with maps of these data preserving placements,
+the specified bends and the coend maps.
+\end{lemma}
+
+\begin{proof}
+On tangles transverse to the cuts the two evaluations are
+given by the same coend. The issue is naturality for the
+entire boundary category. In particular, a boundary tangle
+may move across \(\partial Q\), thereby changing which piece
+contains its endpoints. We first compare the coends at fixed
+ends and then construct the comparison for such moves.
+
+\emph{Fixed ends.}
+Write \(p\) for the ends on \(\partial M\) in the product-cap presentation
+and first keep \(p\) off \(\partial Q\). Cut the lower and upper entries
+into \((x,y)\) and \((x',y')\) at configurations \(i,j\) on \(Q\).
+Apart from the common external shift \(\{-|p|/2\}\), both evaluations are given by
+\begin{equation}\label{eq:cap-product}
+  \int^{u\in \mathcal C(Q\times I;i,j)}
+  \operatorname{hom}_{-}(xu,x')\otimes\operatorname{hom}_{+}(y,uy').
+\end{equation}
+Here the subscripts refer to the tangle categories of $M_-$ and $M_+$. For the paste, read the input \(u\) on the joining face on one
+bank and its reflection on the other. Moving these inputs to the
+indicated Hom arguments uses the band adjunctions. The two product
+shifts at the joining face contribute \(-(|i|+|j|)/2\), canceled by
+the shift of the paste. For \(E_M\), excision identifies
+\eqref{eq:cap-product} with the Hom between the glued entries. The
+comparison composes the two input arrows through the balance at \(u\).
+It respects balances at the cuts of the lower and upper entries.
+Indeed, appending a band to a cut entry multiplies \(u\) at that end, and the
+bend on the opposite bank is its mate. This statement holds on strings
+by composition of adjunctions. An external band placed on one side of
+\(\partial Q\) commutes with the same comparison by disjoint placement.
+
+\emph{Moving the cut past a boundary disk.}
+We must compare the external balances over the whole band
+of $\partial M$. As in the kernel description of caps,
+taking mates on one side turns a balance into a map of
+band modules. Disk descent applies to these maps and
+transformations between them, with the two module actions
+fixed by taking fibers. Thus in the presentation by
+slabs we need compatibility under carrier inclusions,
+stacking and the two actions at the ends of each string.
+
+The cut can be moved to any parallel level in a collar
+of $\partial Q$ in $\partial M$. Choose disk carriers
+whose closures miss at least one such level. Within the
+collar require also that their closures project into
+unions of intervals omitting a point of each circle of
+$\partial Q$. To obtain such a neighborhood of a finite
+set, first choose a level and points of the circles
+avoiding the respective coordinates of the set, then
+take small disks. This works inside finite intersections
+and persists under small motions, as required for disk
+descent.
+
+A carrier now admits the fixed-ends comparison at any
+level missed by its closure, after collar transport.
+To compare these choices, index the carrier also by
+a finite nonempty set of such levels. These sets
+form a filtered poset under union, with contractible
+nerve, and restriction to smaller carriers preserves
+each set. Resolving the diagram of carriers by these
+nerves leaves its limit unchanged. It therefore
+suffices to respect carrier inclusions at common
+levels and deletion of levels from an ordered list.
+
+Consider two successive levels. The disks between them change
+sides of the cut. In Figure~\ref{F:corner}, the cut moves
+past a disk containing a band input $b:p_0\to p_1$.
+This input may be the composite of an entire string in
+the disk. Suppose it acts on the upper entry in the product
+formula. Keep the old cut presentations of both Hom
+arguments, extending the $p_0,p_1$ wires through the
+strip on the rim so they cross the new cut. There they
+end beside the original cut configuration. Compress the
+old collars to reserve a disk patch disjoint from the
+joining index $u$. By excision it suffices to do the
+comparison on the two original bars with these wires
+appended.
+
+\input{F-corner}
+
+The question is how to carry a \emph{variable} disk input
+across the cut. Write $D(b)$ for a covariant occurrence
+of $b$ and resolve it by co-Yoneda,
+\[
+  D(b)\simeq\int^{d}D(d)\otimes\operatorname{hom}(d,b).
+\]
+For a contravariant occurrence reverse the Hom. On the
+pasting side the external balance is along the double of
+$Q$. Locally its band caps the extended wire ends with
+the disk input. Transfer this capping band at $d$ by its
+adjunction arrow, then apply the arrow $d\to b$. This
+leaves $D(d)$ on the original side, with the wire
+extensions. The new joining index is $u$ with $d$ placed
+beside it. On the other side the new exterior input $b$
+and the added part $d$ of the index are joined by the
+mate of $d\to b$. In a normal section the ends of the
+arrow turn from the outer strip onto the joining face
+and then onto the other outer strip.
+
+Now compose in the glued Hom. Outside the reserved
+patch this is the comparison at fixed ends. Inside it,
+the bend from the paste is read back through the bends
+in the product Hom and in excision. We need the result
+to act on $D(d)$ by the original arrow $d\to b$, so that
+the displayed coend contracts to $D(b)$. Here the bends
+use different band directions. The compatibility of
+disk turns identifies the rotated bend with the bend
+for the continued input in the new frame. The bend and
+its inverse then cancel by the triangle identity.
+Equivalently, by Yoneda the comparison on the disk Hom
+kernel is determined by the natural transformation on
+one free input obtained by taking the identity for
+$d\to b$. Its ribbon turns around the interval in
+$\partial Q$ and straightens with the extended wires
+attached. The product normal markings specify the
+straightening without a full twist. The shifts are
+those of the cap balances, also obtained from the Euler
+characteristics of the product ribbons. Since the disk
+comparison is an enriched one, this calculation applies
+to the whole morphism complex and to bar strings in
+both $d$ and $u$.
+
+\emph{Compatibility with refinement.}
+We must compare successive transfers with a single transfer
+across the union of the intervening strips. Compress the initial
+upper and lower cut presentations off all the reserved patches apart
+from their prescribed ends. We keep their full bar tensors and
+those of \eqref{eq:cap-product}. For a fixed increasing list of
+levels each transferred disk changes banks once. The successive
+strips occupy successive collar subintervals, so that even for
+overlapping projections to \(\partial Q\) their continuations
+occupy disjoint ordered substrips of the joining collar. Deleting
+an intermediate level replaces the two ordered substrips by their
+joint placement. To identify the composite with that placement,
+perform all transfers in their original substrips and change
+only the collar parametrization. Increasing parametrizations
+and ordered collar widths with these end conditions have
+contractible choices. Deleting the first level precomposes the
+later comparison with the coend map adjoining $d$ to $u$. Deleting
+the last level removes the last continued variable. These are
+the same faces obtained by substitution in the most subdivided
+list.
+
+Restriction to subdisks first places their free arguments in the
+larger disk and then applies its Hom comparison. For an internal
+stack face, consecutive disk inputs compose by stacking and their
+bent Homs compose by the mate of that stack. For an end face, the
+outermost input can be absorbed by the upper or lower cut
+presentation, or continued together with the rest. The balance
+on that presentation appends it at the end of the joining index
+and inserts its mate, which gives exactly the continuation just
+constructed. A balance involving the old joining index takes place
+off these reserved patches. For longer
+flags take the whole tensor of disk Homs before the Yoneda
+contractions. The faces then act by disjoint substitution for
+carrier inclusions, by composition for stacks, and by the
+corresponding mates of these composites at the ends. The composition and substitution simplices
+of placement and adjunction for this subdivided string therefore
+supply the comparisons for all its faces. Descent over
+the carriers and their lists of levels now identifies the two
+external balances.
+
+At the empty
+configuration the comparison composes identity arrows and so carries
+the pasted vacuum to the vacuum of \(E_M\). All the comparisons
+just used are placements, mates and coend maps, yielding the stated
+compatibility. On the transverse tensors of the ordinary marking
+the comparison composes the two cylinder arrows. By placement
+and ordinary bends this gives the original unsplit cylinder.
+\end{proof}
+
+\paragraph{Four-dimensional comparison.}
+We first compare absolute handle presentations, starting
+from the empty manifold and treating each handle as a
+four-ball cap with a specified incoming face. We then
+reduce product caps and arbitrary pastes to such presentations.
+
+Along a path of excellent Morse functions, choose small
+quadratic charts at the critical points and identify the
+regular collars by a gradient-like vector field. To
+compare charts, shrink to germs. Rescaling deforms a
+change preserving the quadratic function to its derivative,
+and the linear group preserving the form retracts to the
+block orthogonal group. Its elements reparametrize the
+handle. In oriented charts even simultaneous reversals
+in the two blocks preserve the boundary orientation.
+Any two oriented identifications of the rounded four-ball
+boundary differ by a diffeomorphism of $S^3$ isotopic
+to the identity \cite{Cerf,Hatcher}. This isotopy compares
+the cap functors on the entire boundary, so we can restrict
+the comparison to the attaching faces. For a fixed
+function the gradient-like fields interpolate, and
+inserting a regular collar acts by Yoneda. These
+equivalences preserve the vacuum.
+
+For the marking, extend the boundary isotopy over the
+ball. A remaining diffeomorphism fixed on a boundary
+collar also preserves the ordinary evaluation. Indeed,
+for each filling we can isotope the diffeomorphism
+to have support in a small interior ball disjoint from
+that filling, by conjugating along an isotopy that compresses the
+compact support into that ball.
+
+A generic path relative to the boundary has births,
+deaths and exchanges of two critical values \cite{Cerf}.
+At an exchange the critical charts have disjoint
+supports at the common level. Shrinking the regular
+collars identifies the two pastes by commutation on
+disjoint faces.
+
+At a birth of indices $j,j+1$, insert a product collar
+on a small ball in the regular level. Both attachments
+avoid the bottom of this collar, so we can attach the
+pair to it first. For $j=0,1,2$ the local birth has
+a spare positive quadratic direction. Thus it is the
+interval thickening of a three-dimensional canceling
+pair of the same indices. Apply Lemma~\ref{cap:product}
+successively at the thickened attaching surfaces to
+recover the original ball collar.
+
+For indices $3,4$ there is no spare positive direction.
+The three-handle attaches along $S^2\times I$ and splits
+off a three-sphere which the four-handle fills. The
+four-handle meets the initial ball collar and the
+three-handle in three-balls sharing a two-sphere.
+Reassociate the three caps at this sphere, taking the
+three-handle as $F$ in the kernel calculation above.
+This allows us to join the three-handle first to the
+four-handle along a ball, then to attach their union to
+the initial collar along a ball. Both pastes just
+enlarge a collar.
+
+To check this reassociation on the full boundary,
+fix the exterior entries on the initial collar
+and the three-handle. They meet at a configuration
+$r$ on the other boundary sphere of $S^2\times I$.
+Keep these additional ends fixed in the family on
+the attaching face over the band at the triple
+intersection. In each order precisely one paste
+reaches the other sphere, so each calculation has
+the same additional shift $\{s_r\}$.
+
+A band moving between the exterior entries at $r$
+acts on this family by appending, and on the
+opposite family by taking mates. It commutes with
+the actions and bends at the triple intersection.
+In the kernel identity for reassociation, it acts
+on a single index on one side and on a factor of
+a relative tensor product on the other. Expanding
+the latter Hom by excision makes its adjunction
+act on exactly the same Hom factor as on the
+former side. Thus the comparison respects the
+balance at $r$, also for strings of bands. This
+completes the birth comparisons. Deaths use
+their inverses.
+
+Finally, thicken a three-dimensional handle
+presentation to compute any absolute product
+cap by handles, using Lemma~\ref{cap:product}.
+Proceed by induction on pastes. Suppose each
+piece can already be computed by any absolute
+handle presentation. For the second piece use
+a product collar on its incoming face followed
+by relative handles. The collar itself has an
+absolute handle presentation by the preceding
+argument. Reassociation and the collar identity
+identify the paste with attaching the relative
+handles directly to the first piece. For a
+self-paste insert the intervening collar as a
+separate cap.
+
+We may therefore transport a presentation by
+an oriented diffeomorphism and use a generic
+path to compare it with the prescribed
+presentation relative to the boundary. All
+moves respect the markings. Using the same
+moves on both sides gives naturality for maps
+preserving the specified structure. In particular
+the formulas commute with scalar extension,
+since extension commutes with realization and
+on the exterior modules and categories the
+comparison can be checked on generators.
+
+\subsection{Integral lifts}\label{F:lifts}
+
+We now restore the lifts of the integral Thom cocycles.
+The argument also allows separate lifts for separately
+conserved species of strands. Two issues deserve
+attention. A band tangle supported over disks still
+has lift data on the whole surface. Also, forgetting
+lifts can change the endomorphism complexes, even
+for an object with a chosen lift.
+
+\paragraph{Extension and cutting.}
+Use tubular collapse, for example, to give the Thom
+map to $K(\mathbb Z,2)$ with its restriction comparisons.
+On a three-ball the cocycle on the boundary extends
+precisely when its total degree is zero. This is
+conservation of the signed number of ends. On a
+four-ball extension is automatic. In either dimension
+the space of extensions, when nonempty, is contractible.
+Indeed the relative mapping space for differences
+is $\Omega^n K(\mathbb Z,2)$ on an $n$-ball. With
+a prescribed boundary lift the lift likewise extends
+over the ball with contractible choice.
+
+Thus we use only admissible disk profiles, or assign
+the zero category to inadmissible ones. To see that
+these conventions agree in the operadic pairing,
+observe that actual strands conserve the signed
+number. A subtree with admissible inputs therefore
+has admissible output, so no such tree can factor
+through an inadmissible intermediate color. A
+tensor with an inadmissible input vanishes.
+
+Include the lift as a parameter in the exterior
+module and extend it over the disk inputs. The
+space of lifts on a union is the homotopy pullback
+of the lift spaces on the pieces over the lift space
+on the cut. In particular it records the matching
+homotopy there. Level configurations now carry
+lifts, and the open transversality and support
+conditions in the resolutions still concern only
+the underlying geometry.
+
+In disk descent, keep the background lift
+\emph{outside} the carriers. In a slab over a
+disk union the two configurations carry lifts
+on the whole surface. Off the disks, a path
+through the slab matches these lifts. Once we
+fix this path, the lift extends with contractible
+choice inside each compact carrier disk times
+the interval, for admissible local ends. Thus in the local algebroids
+the Homs are colimits over the space of
+outside matching paths, with the disk operations
+at each path. This follows by first presenting
+the exterior module over that space and then
+applying the ball calculation.
+
+Similarly, for the disk turn in
+Lemma~\ref{cap:product} keep the lift of the
+whole slab and restrict it at each new division.
+The coend carries the entire disk slot around
+the patch. Replacing its entry by a variable
+has contractible lift choices, and the outside
+path continues with the slot. Collar
+reparametrizations transport the paths, refinements
+restrict them further, and mates use the homotopy
+contracting a path followed by its reverse.
+These comparisons work on strings. For the
+marking use lifted cylinders and motions,
+including motions in the lift space. Carry
+the lift along a movie isotopy. For a fixed filling, the
+cohomology class depends only on the homotopy
+class of the lift relative to the boundary.
+
+\paragraph{The decomposition by changes of lift.}
+Forgetting lifts in the exterior modules and the
+markings induces maps compatible with all the comparisons. Suppose that each component
+of the three-manifold $M$ has nonempty boundary.
+With a boundary lift fixed, the lift space of
+a tangle is empty or homotopically discrete,
+with components a torsor for
+$H^1(M,\partial M;\mathbb Z)$. Indeed differences
+of lifts are relative maps to $K(\mathbb Z,1)$,
+and $H^0(M,\partial M;\mathbb Z)=0$.
+
+Tangles whose relative cocycles lie in different
+components have zero unlifted Hom, since
+substitution in apertures preserves the component.
+For liftable tangles $x,y$ choose lifts
+$\tilde x,\tilde y$. Then
+\[
+ \operatorname{hom}_{\rm unlifted}(x,y)\simeq
+ \bigoplus_{\xi\in H^1(M,\partial M;\mathbb Z)}
+      \operatorname{hom}_{\rm lifted}(\tilde x,\tilde y+\xi).
+\]
+The index records transport of the source lift.
+A cocycle on $M\times I$ extending the end
+cocycles and compatible with the boundary lift
+is a path between the end cocycles. It gives a
+bijection of lift spaces, and varying its path
+component realizes all translations. Fixing
+its component selects the corresponding summand.
+
+To prove the formula, take the quotient by
+simultaneous deck translation in the exterior
+presentation, then take the colimit defining
+the category. This exhibits the liftable part
+of the unlifted category as the orbit of the
+lifted category. Recall the enriched orbit
+construction for an exact group action. Sum
+Homs over translates of the target as above
+and take the perfect envelope. To compose
+arrows indexed by $\xi$ and $\eta$, translate
+the second by $\xi$, obtaining a composite
+indexed by $\xi+\eta$ in our additive notation.
+
+Indeed, restriction from this category gives
+an equivariant functor via the tautological
+transport isomorphisms. Conversely, extend an
+equivariant functor by applying it to each
+arrow and transporting the output from the
+translated target to the chosen one. On
+strings, use the coherent transports for
+the cumulative translations. Conjugation by
+the tautological transports compares the
+composites with the identities, also on
+natural transformations. This proves the
+orbit universal property. Equivalently, one
+localizes the enriched semidirect product
+at transport arrows, which are already
+invertible.
+
+One may similarly group aperture data by paths
+from an arbitrary reference cocycle. On closed
+pieces the lift space has loops measured by
+$H^0(M;\mathbb Z)$, which must be retained.
+We return to this distinction for punctures
+in Section~\ref{eval:ghost}.
+
+This proves Theorem~\ref{thm:integration}
+conditional on the disk data constructed next.
+We often suppress lifts in the notation,
+write $C$ for $\mathcal C$, and denote
+evaluations, particularly of closed
+manifolds, by $V(X)$.

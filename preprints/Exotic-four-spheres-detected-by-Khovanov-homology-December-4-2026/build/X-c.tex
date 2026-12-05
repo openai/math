@@ -1,0 +1,91 @@
+\part{The annular category and the polygon module}
+
+In $W^{\rm clv}=N\otimes_R^{\mathbf L}K$ we want to detect
+functions of the remaining holonomies as classes in $\delta=0$.
+This part studies $N$, the module on the polygon side. To show
+that a function survives, we must control the degrees from
+which boundaries can come. Even when both modules are supported in
+$\delta\ge0$, a bar term of length $s$ carries a shift by $-s$.
+To rule out negative degrees we need a bound that remains valid
+when tested against other modules. A left module $L$ has
+\emph{relative bound $d$ over $A$} if
+\[
+  H^{<d}_\delta(M\otimes_A^{\mathbf L}L)=0
+  \qquad\text{for every right module $M$ with } H^{<0}_\delta(M)=0.
+\]
+We call an algebra map $A\to A'$ \emph{strict} when its cofiber
+has bound one as a left and as a right $A$-module. For a strict map, suppose $M,L$ are
+right and left $A'$-modules, $M$ is supported in $\delta\ge0$,
+and $L$ has relative bound $d$ over $A$. In the relative bar
+for $M\otimes_{A'}^{\mathbf L}L$, tensoring $M$ over $A$
+with $s$ copies of the cofiber raises the lower bound to $s$.
+Tensoring next with $L$ raises it to $s+d$. Thus even after
+the bar shift the bound is $d$. Much of the argument consists
+in finding a sequence of strict comparisons, starting with
+algebras we can compute by representation theory.
+
+\paragraph{Recovering the group from the solid torus}
+There are two precedents for the calculation. Queffelec and
+Wedrich \cite{QW} constructed a categorification of a surface
+skein module with a nonnegative grading. Grigsby, Licata and
+Wehrli \cite{GLW} found an exterior current algebra action on
+sutured annular Khovanov homology. Here we seek the group whose
+representations describe the entire heart for $\delta=h+q$.
+The disk calculations use Khovanov's arc algebras and their
+extensions \cite{KhArc,BS1,BS3}. For related work on surface
+categories, positivity and tilting modules see
+\cite{HRW,Queffelec,STWZTilt}.
+
+In winding zero, summands of parallel powers in characteristic
+zero already give the representations of the constant group
+$\mathrm{PGL}_2$ (Section~\ref{X:weight}). Allowing extensions
+between different internal shifts gives a larger group.
+Section~\ref{sec:annulus} recovers it from two ways of placing a
+core at a radial strand. Each placement distinguishes a line
+in the defining representation. Interchanging the placements
+changes both the torus weight and the internal degree. This
+change produces elementary matrices at every jet order and
+constrains the kernel of the map to $\mathrm{PGL}_2[[u]]$.
+Theorem~\ref{thm:odd-annular} identifies the heart in
+characteristic zero and in good odd characteristic and bounds
+the cofiber of the derived comparison.
+
+\paragraph{From the disk to a boundary collar}
+In Section~\ref{sec:jets} we place these representations in
+disks transverse to the circle fibers. The resulting
+\emph{classical} model uses arc holonomies and changes of frame.
+Its vacuum algebra on a graph is the algebra of derived functions
+on the stack of local systems. The comparison with the full
+skein calculation has coefficients of degree at least two
+before the shift from gluing. This gives many of the required
+strict maps.
+
+One exception explains the first-jet localization. When all
+three cuffs of a pair of pants contribute, a relation among the
+boundary cycles can come from an invariant of the two generating
+holonomies. At the chosen ordinary
+characters, a nonzero first trace coefficient on one cuff
+forces the two holonomies to generate a Zariski dense subgroup
+at every jet order. The relevant coefficient
+of the annular comparison has no such invariants
+(Theorem~\ref{thm:jet-handle}). In characteristic zero,
+displacing a weight acts on an arc by translating $u$.
+In particular $\partial t_0=t_1$ for a squared trace
+$t(u)=\sum_{j\ge0}t_j u^j$.
+
+\paragraph{Survival on the polygon side}
+Section~\ref{sec:relative} handles a different gluing problem.
+When the cut uses a whole surface category, we resolve its
+identity by placements at selected boundary circles, retaining
+their actions throughout. We apply this construction to the
+cable space here and to the four-holed page in Part~IV.
+
+Section~\ref{sec:positive} combines these estimates.
+The matching equations give a smooth chart. Its ring
+$\mathsf A$ of functions on arcs is an integral domain
+(Lemma~\ref{lem:positive-match}). In one color, after inverting
+the first trace coefficients, the scalar ring injects into the
+lowest cohomology of the polygon module. In characteristic zero
+we also determine the kernel of translation in bidegree $(0,0)$
+(Theorem~\ref{thm:positive-profiles}). This second calculation
+retains a binary choice contributed by the cable in each color.

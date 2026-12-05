@@ -1,0 +1,1057 @@
+\section{Matched traces and horizontal classes on the polygon side}\label{sec:positive}
+
+The vertical reduction of Theorem~\ref{thm:vertical-reduction}
+gives a tensor product $N\otimes_R K$. We now compute on the polygon
+side $N$. The first question is whether powers of an individual polygon
+trace remain linearly independent after sewing the polygons
+to the bars. The answer comes from
+the length-zero term of the sewing bar. It contains the ring
+$\mathsf A$ of functions on the arcs of a smooth variety of matched
+holonomies. We will show that, in one color, this ring still injects
+in the lowest cohomology after the final localization
+(Theorem~\ref{thm:positive-profiles}). This is the polygon estimate
+needed for torus detection.
+
+The second question, in characteristic zero, is which classes
+in bidegree $(0,0)$ lie in the kernel of translation. Inverting first jets gives
+negative quantum degrees even in the scalar ring. We show that
+horizontal vectors have no poles along the first jets and that only
+length zero contributes. There the cable supplies an independent
+choice of sign in each color. Section~\ref{positive:pants} prepares
+for the analogous question after sewing to $K$. A change of pants
+algebra with cofiber $D$ of relative bound one contributes $D[1]$
+at bar length one. Thus $H^1_\delta D$ can contribute in degree
+zero. We will need control of translation in precisely this degree.
+
+\subsection{The scalar ring of the polygon matches}\label{positive:scalars}
+
+The scalar calculation has two stages. At order zero we recover the
+surface of Section~\ref{sec:parameters} with two additional framing
+parameters. We then show that matching at every jet order is
+transverse. This explains why a derived tensor product of the
+scalar rings gives an ordinary ring of functions.
+
+For the scalar and vacuum bounds we allow one color in characteristic
+zero or in good odd characteristic. All assertions involving
+translation or several colors are in characteristic zero. The
+coefficient field $k$ contains the matrix entries of the two active
+knot representations, the eigenvalues of their meridians and, for
+moving colors, their distinct slopes. The remaining polygon coordinates vary over this field.
+The coefficient ring $\mathbb B$ is $k$ for one color and $k[r]$ for
+the separated lattice, where $r$ has bidegree $(-2,2)$.  All tensor
+products of coefficient algebras use a single copy of $\mathbb B$.
+The translation fixes $\mathbb B$.
+
+Let $t_0,t_1,\ldots$ denote the coefficients of the squared trace
+at a slot, in one specified color.  The ordinary localization, denoted
+by $\mathrm o$, inverts joint polynomials in the $t_0$'s of the
+different slots in that color whose value at the polygon assignment
+is nonzero.  We first make this test over the original ground field,
+then extend the coefficients.  In comparisons over a discrete valuation
+ring we retain the tests over its ground ring with nonzero residue at
+the chosen assignment, also when we pass to the fraction field.  We
+keep the exterior localization $d$ used in cleaving, including the
+ordinary leg and seam-piece denominators.  After the knot holonomies
+have been fixed, further tests in $d$ may use exterior readings with
+coefficients in their field of definition.  We use only tests which
+remain nonzero at the residue assignment in a good-reduction
+calculation.  In the final localization $\mathrm f$ we also invert
+$t_1$ for every slot and every color.
+
+At either localization we localize $R$ and its two modules, then
+tensor over the localized algebra. On the cohomology of $R$ and of
+each module we can take ordinary fractions.  Indeed the slot classes at a fixed end commute with one
+another and are central on the incident seam factor in cohomology.
+The bar presenting the sewing identifies their actions from the two
+banks.  On a simplicial term one places a slot action at its fixed
+seam end.  Its commutator there is zero in cohomology, with the tensor
+filtration used when the ground ring is $k[r]$.  On realization the
+commutator is locally nilpotent by the skeletal filtration of the bar.
+The two-sided fraction calculation for algebras and modules
+(Lemma~\ref{eval:fractions}) therefore applies, first to finite products of the chosen
+denominators and then by filtered colimit.  In particular a localized
+module restricted to the original algebra has the usual cohomological
+fractions.  Translation over the dual numbers extends to both
+localizations, since the image of a denominator under the
+first-order substitution is a unit whenever its reduction is a unit.
+
+Let $T$ be the tensor product of all slot jet rings, with the joint
+ordinary localizations just specified, and $T_{\mathrm f}$ its
+first-jet localization.  The corresponding rings restricted to the
+legs of one pair of pants will be denoted by $T_{\rm inc}$ and
+$(T_{\rm inc})_{\mathrm f}$.  These rings are discrete for the
+$\delta$ grading.  Their translation differentiates all colors
+simultaneously, with $\partial t_j=(j+1)t_{j+1}$.  The $t_j$ have
+even quantum degree, so the two quantum parities of a discrete module
+can be tested separately.
+
+\paragraph{The two sides of the matching equations}
+Each match identifies a polygon coordinate with a trace on a handle
+or with a coordinate on a free cable leg.  Write $J_{\rm m}$ for the tensor of
+the rings at the matches before imposing joint denominators,
+$J_{\rm pol}$ for those of the four polygons with their leg and joint
+ordinary denominators, and $J_{\rm c}$ for those of the two free cable
+matches with their joint ordinary denominators.  Both slots and matches on one polygon use its single trace series.
+This gives maps $T\to J_{\rm pol}$ and $J_{\rm m}\to J_{\rm pol}$.
+
+For one color the classical handle data
+consist of two framed elements of $G_0=\mathrm{PGL}_2$, one in each
+of bars $03$ and $12$, and a free pair up to conjugacy in bar
+$45$.  In each framed bar the knot holonomy is fixed, so the free
+generator $a$ determines $b$ by $ab=\mu$, the fixed meridian.
+On the irreducible chart of the last bar we take the quotient by
+conjugacy.  Let $S_{\rm H}$ be the arc algebra of this product, tensored
+over colors with coefficients $\mathbb B$, with $d$ and the ordinary
+leg denominators imposed.  We include the joint tests on the triple
+of matches of bar $45$.  Sending a match to the squared trace of its
+curve and to all its jets, or to its own coordinate at a free cable
+leg, gives a map $J_{\rm m}\to S_{\rm H}\otimes_{\mathbb B}J_{\rm c}$.
+
+\begin{lemma}\label{lem:positive-match}
+After finitely many additional exterior tests in $d$ the derived tensor
+\[
+ \mathsf A =
+ J_{\rm pol}\otimes^{\mathbf L}_{J_{\rm m}}
+              (S_{\rm H}\otimes_{\mathbb B}J_{\rm c})
+\]
+is discrete in $\delta$ and is given by the ordinary tensor product.
+In each color the order-zero chart is a smooth geometrically integral
+fourfold over the fixed active data, the product of an open of the
+surface \eqref{eq:param-conics}--\eqref{eq:param-cover} with
+$\mathbb G_m^2$. The corresponding factor of $\mathsf A$ is its arc
+algebra with the remaining ordinary denominators inverted. Its four squared polygon
+traces $x^2,y^2,X^2,Y^2$ have nowhere vanishing differential.  The
+full ring $\mathsf A$ is a domain, its slot first jets are nonzero,
+and its translation is the total arc derivative.  The functions $x$
+and $X$ are expressions in ordinary exterior squared readings and
+the inverses in $d$.  The ordinary chart, the transversality of the matching equations and the
+nonvanishing of the indicated first jets can be retained at good
+reduction.
+\end{lemma}
+
+\begin{proof}
+Work first at order zero in one color.  Write $c,C$ for the chosen
+traces of the two lifted meridians and $h,H'$ for the fixed longitude
+parameters in bars $03,12$.  The commutator readings of the three
+exterior circles give $x,y,Y$, respectively.  They are regular
+functions of the exterior squared readings.  Indeed for determinant-one
+lifts $g_1,g_2$, the product of the three traces of
+$g_1,g_2,g_1g_2$ is one half of
+\[
+ (\operatorname{tr}g_1)^2(\operatorname{tr}g_2)^2
+ +(\operatorname{tr}(g_1g_2))^2
+ -(\operatorname{tr}(g_1g_2^{-1}))^2.
+\]
+Subtract this product and $2$ from the sum of the three squared
+traces to obtain the commutator trace by the Fricke identity.
+In the two framed bars the formula for the longitude commutator uses
+only the corresponding free pair and the fixed knot data.  Polygon
+matching gives the squares of $x,y,Y$ as the squared traces on their
+respective self legs.
+
+Shrink by exterior tests so that all traces used as divisors are
+units. In bar $03$ fix the lift of $ab=\mu$ with trace $c$, and lift
+$a$ with trace $x$.  A lift of
+a projective matrix has trace well defined up to sign, and choosing
+a specified unit square root of its squared trace selects one of the
+two lifts.  Then $b=a^{-1}\mu$ has trace whose square is $y^2$.
+The triple product for this pair is an exterior reading.  Its
+value, divided by $cx$, thus gives the trace of $b$.  Invert the sum of
+this function and $y$, which is nonzero at the pin.  The equality of
+squares now gives $\operatorname{tr}b=y$ in the coordinate ring.
+In bar $12$ prescribe the traces $Y,C$ for $b,ab$, and read the trace
+$X$ of $a$ by dividing the triple product by $YC$.
+
+With these choices of signs the two commutator equations are
+\[
+ \begin{aligned}
+  x-2 &=h(x^2+y^2+c^2-cxy-4),\\
+  y-2 &=H'(X^2+Y^2+C^2-CXY-4).
+ \end{aligned}
+\]
+In bar $45$ choose the self-leg traces $X,x$.  Its product trace
+$z$ is again read by the triple product.  The Fricke equation for
+its exterior commutator trace $Y$ gives
+\[
+ Z^2=(X^2-4)(x^2-4)+4(Y-2),\qquad Z=2z-Xx .
+\]
+Thus the conic and double-cover coordinates on the matched surface
+are regular functions of the exterior readings on this chart.
+
+We describe the inverse to this assignment.  Diagonalize the chosen
+meridian of a framed bar over $k$.  The trace of $a$ and the trace of
+$a^{-1}\mu$ give two independent linear equations for the diagonal
+entries of a determinant-one lift of $a$, since $\mu$ has distinct
+eigenvalues.  Its determinant fixes the product of its off-diagonal
+entries.  Irreducibility makes that product a unit, so one free
+invertible entry specifies the entire matrix.  This gives one
+$\mathbb G_m$ in each framed bar.  For bar $45$ the two traces and
+the product trace are coordinates on the irreducible free-pair
+quotient in these signs.  The four polygon variables are then
+specified, and the two cable matches simply acquire the values at
+their incident polygons.  These constructions are mutually inverse
+on coordinate rings.  Exterior denominators are independent of the
+two framing coordinates.  The chart may consequently be shrunk by
+exterior tests to the smooth locus of the matched surface where the
+four squared differentials are nonzero.  This locus contains the
+chosen pin by Proposition~\ref{prop:matched-pins}. In the proof of that proposition the double cover
+of the second conic over the generic point of the first has four
+simple geometric branch points. The resulting surface is therefore
+geometrically integral.
+
+\smallskip\noindent\emph{Matching to all orders.}
+Each of the three handles contributes three equations. They cut out
+the order-zero matching locus in a smooth ambient scheme of
+dimension $3+3+3+4=13$.  Their scheme of solutions has just been
+identified with a smooth fourfold.  The Jacobian of the nine equations
+therefore has rank nine along their common zero locus.  Adding the two free cable
+variables and their two defining equalities preserves full rank.
+In local \'etale coordinates, the equations at each order $m\ge1$
+are affine linear in the new order-$m$ variables with the order-zero
+Jacobian as coefficient matrix.  The Jacobian through any finite
+order is thus block lower triangular with full row rank on the
+common zero locus.  At each point of this locus the equations form
+part of a regular system of parameters in the ambient local ring.
+
+At finite order the match ring is a localized polynomial ring in
+the trace coefficients.  The differences between the two copies of
+these coefficients give a Koszul resolution of the diagonal.  Its
+pullback to the product of the two sides is the Koszul complex of
+the matching equations.  At points of their common zero locus it
+resolves the ordinary quotient by local regularity of the sequence.
+At every other point some equation is a unit, so the complex is
+contractible there.  Thus the derived tensor product agrees with the
+ordinary one at each order.  Passing to filtered colimits gives the
+assertion for arc algebras.
+
+The truncation to the preceding jet order is locally an affine bundle.
+It follows inductively that each jet scheme of this smooth, geometrically
+integral variety is geometrically integral.  The same holds for finite products over
+colors, for their arc algebras by passage to the limit, and for the
+indicated localizations. Adjoining $r$ preserves the domain
+property.  The first coefficient of a function with nonzero
+differential is a nonzero linear function on a tangent fiber.  This
+gives the required nonzero denominators.  Arc translation acts on the
+matching equations by differentiating their coefficients and hence
+induces the stated derivative.  Finally the coordinate constructions
+use finitely many tests for the sign choices, regular semisimplicity,
+irreducibility and full Jacobian rank.
+They can be taken on the pin charts with the same properties at the
+chosen generic residue points in good characteristic.  Further
+compatible ordinary localizations preserve each conclusion.
+\end{proof}
+
+\subsection{Horizontal vectors and localization}\label{positive:localization}
+
+We work in characteristic zero for the horizontal estimates. A vector
+is horizontal if it is killed by $\partial$. We use two ways of
+excluding horizontal vectors. One starts with a lattice before
+localization and removes poles one at a time. The other exhibits
+a filtration on which the leading action of $\partial$ is injective.
+We combine the two because the filtrations arising in sewing can
+contain both kinds of terms.
+
+In Definition~\ref{def:positive-modules} a module is discrete in \(\delta\), graded by
+\(q\), and carries a connection \(\partial\) for the simultaneous
+derivative on its scalar ring. The connection has quantum degree two.
+We use derived tensors. A complex \(Y\) has \emph{relative bound}
+\(a\) over a ring \(A\) if \(Z\otimes_A Y\) has
+\(H^i_\delta=0\) for \(i<a\) whenever \(Z\) has
+\(H^i_\delta=0\) for \(i<0\). All bounds below allow both quantum
+parities. On complexes with translation the connection on cohomology
+comes from the semilinear comparison over \(k[\eta]/\eta^2\) for
+the substitution \(1+\eta\partial\), where
+\(\deg_{h,q}\eta=(2,-2)\). On a tensor product we use the
+simultaneous comparison on the factors.
+
+\begin{definition}[Good and positive modules]\label{def:positive-modules}
+We specify two classes of modules over the slot ring \(T_{\rm f}\).
+The \emph{good} modules form the smallest class containing
+the two kinds of generators below and closed under differential
+submodules and filtered extensions. By the latter we mean
+modules with an exhaustive increasing filtration from zero by
+$\partial$-stable submodules whose successive quotients lie in
+the class.
+\begin{enumerate}
+\item A \emph{lattice} generator is the restriction to \(T_{\rm f}\)
+of \((H^0_\delta Y)_{\rm f}\), where \(Y\) has relative bound zero
+over \(\mathsf A\) and \(H^0_\delta Y\) is supported in \(q\geq0\).
+The connection on \(H^0_\delta Y\) satisfies the Leibniz rule over
+\(\mathsf A\) before localization.
+\item An \emph{increasing} generator has an exhaustive filtration by
+graded submodules \(0=F_{-1}\subseteq F_0\subseteq\cdots\)
+such that \(\partial F_j\subseteq F_{j+1}\) and the induced maps
+\(\operatorname{gr}_j\to\operatorname{gr}_{j+1}\) are injective.
+\end{enumerate}
+In (2) the filtration on a generator allows $\partial$ to
+raise the filtration index. In the closure under filtered extensions
+the filtration must be preserved by $\partial$.
+
+The second class, called \emph{positive}, is defined by the same
+operations and the same increasing generators, with \(q>0\) required
+for the lattice before localization.
+\end{definition}
+
+\begin{lemma}\label{lem:positive-lattice}
+A good module has no horizontal vectors in \(q<0\). A positive module
+has none in \(q\leq0\). For a lattice generator every horizontal
+vector belongs to the lattice before first-jet inversion.
+
+Let \(T_0\) be the slot ring for all the slots or for a selection of
+them, and let \(D_0\) have translation and relative bound zero over
+\(T_{0,{\rm f}}\). Whenever $X$ carries the full slot action, retain it on the
+tensor product through $X$. The functor on discrete modules
+\[
+           F(X)=H^0_\delta(X\otimes_{T_{0,{\rm f}}} D_0)
+\]
+is left exact, commutes with filtered colimits and carries increasing
+generators to increasing generators. If \(D_0\) is obtained by
+first-jet inversion from a complex over \(T_0\) with translation,
+relative bound zero, and all its cohomology in \(q>0\), then \(F\)
+carries good modules to positive modules.
+\end{lemma}
+
+\begin{proof}
+Write \(L=H^0_\delta Y\) for the original lattice. Each first jet
+\(s\) to be inverted is a nonzero divisor in \(\mathsf A\), and
+\(\partial s\) is a nonzero divisor modulo \(s\). In fact, on a
+smooth chart where the corresponding ordinary trace is an étale
+coordinate, the first and second jet coordinates are independent, and
+\(\partial s\) is twice the second coordinate. Lemma~\ref{lem:positive-match}
+allows such charts at every point. These regularity assertions persist
+after any preceding first-jet inversions, with a unit requiring no
+further inversion.
+
+Relative bound zero applied to \(\mathsf A/s\) gives injectivity of
+\(s\) on \(L\) from the multiplication triangle. The same triangle
+embeds \(L/sL\) in \(H^0_\delta(Y\otimes_{\mathsf A}\mathsf A/s)\).
+The base-changed complex has relative bound zero over \(\mathsf A/s\), so
+the same argument makes multiplication by \(\partial s\) injective on
+\(L/sL\). If \(y/s^m\) is horizontal with \(m>0\), then
+\[
+                      s\partial y=m(\partial s)y
+\]
+holds in \(L\) by the injectivity of \(s\). Reduction modulo \(s\)
+forces \(y\in sL\) since \(k\) has characteristic zero. Repeat until
+the denominator is removed, then undo the other inversions in reverse
+order. For an increasing generator, a nonzero vector in
+$F_j\setminus F_{j-1}$ has derivative in $F_{j+1}\setminus F_j$. These
+tests pass to differential submodules and to filtered extensions by
+taking the first filtration stage containing a given vector. This proves
+the two horizontal bounds.
+
+For an exact sequence of discrete input modules, tensor the associated
+triangle with \(D_0\). Relative bound zero kills the term in degree
+\(-1\) preceding the first \(H^0_\delta\), which proves left
+exactness. Cohomology of complexes of modules and tensor with \(D_0\)
+both commute with filtered colimits. If \(X\) is an increasing
+generator, the filtration by \(F(F_jX)\) exhausts \(F(X)\).
+Its \(j\)-th quotient injects in \(F(\operatorname{gr}_jX)\), and
+the leading connection on this submodule is the restriction of \(F\)
+applied to the leading connection of \(X\). Indeed translate over
+the dual numbers from \(F_jX\) to \(F_{j+1}X\), then project to
+\(\operatorname{gr}_{j+1}X\). The order-zero map on the input is zero
+after projection. Its first-order coefficient is the leading connection,
+which is scalar-linear because the Leibniz correction lies in \(F_jX\).
+Tensoring with the translated \(D_0\) leaves precisely this coefficient.
+Left exactness preserves its injectivity.
+
+For a lattice generator write \(D'_0\) for the complex before inversion.
+The complex \(Y\otimes_{T_0}D'_0\) has relative bound zero over
+\(\mathsf A\), by testing first with \(Y\) and then with \(D'_0\).
+The inclusion of the lowest truncation \(H^0_\delta Y\to Y\) induces
+an isomorphism on degree zero after this tensor product because its cofiber
+has total degree at least one and \(D'_0\) preserves that bound.
+Thus the connection on the lattice suffices to endow the resulting
+lowest cohomology with its connection. The tensor bar over \(T_0\)
+has nonnegative quantum degrees from \(H^0_\delta Y\) and \(T_0\)
+and strictly positive ones from \(D'_0\). The bar filtration therefore
+gives strictly positive quantum degrees on cohomology. Localization
+produces \(F(X)\). Finally, left exactness embeds the graded pieces
+coming from any filtered extension in the images of the original
+graded pieces. Closure under submodules and filtered extensions finishes
+the proof.
+\end{proof}
+
+\paragraph{Lifting a degree bound from the special fiber}
+The next argument uses only the gradings. On the separated ray, the fiber at \(r=0\) is a tensor of
+single-color calculations. The grading of $r$ lets us transfer a relative bound
+from that fiber to the full \(k[r]\)-module.
+
+\begin{lemma}\label{lem:positive-ray}
+Let \(A\) be an algebra over \(k[r]\) with cohomology in \(h\leq0\),
+and let \(M\) be a left \(A\)-module with cohomology bounded above in
+\(h\). If the derived reduction \(M/r\) has relative lower bound \(j\)
+in \(\delta\) over \(A/r\), then \(M\) has relative lower bound \(j\)
+over \(A\).
+\end{lemma}
+
+\begin{proof}
+Take a right \(A\)-module \(X\) with cohomology in \(\delta\geq0\).
+The fiber of \(X\to X[1/r]\) is the filtered colimit of the fibers
+of multiplication by \(r^n\), using the internal shifts that give
+the maps degree zero. Each fiber for \(r^n\) is filtered by shifted
+copies of the fiber for \(r\). These internal shifts preserve
+\(\delta\). The single fiber has \(\delta\geq0\) by the long exact
+sequence. It is an \(A/r\)-module since it is a shift of derived
+reduction. Tensoring it over \(A\) with \(M\) therefore computes its
+tensor over \(A/r\) with \(M/r\), which has the required bound.
+This proves the bound for the fiber of \(X\to X[1/r]\).
+
+Since \(A\) is \(h\)-nonpositive, its modules admit the upper
+truncations \(Y_l=\tau_h^{\leq l}X[1/r]\). They exhaust
+\(X[1/r]\), retain the lower \(\delta\)-bound, and have injective
+multiplication by \(r\) on cohomology. Hence \(Y_l/r\) has
+\(\delta\geq0\). The complex \(Z=Y_l\otimes_A M\) reduces to
+\((Y_l/r)\otimes_{A/r}(M/r)\), giving \(Z/r\) the bound
+\(\delta\geq j\). The ordinary tensor bar bounds \(Z\) above in \(h\),
+because the scalar ring and \(A\) are \(h\)-nonpositive and a bar
+suspension lowers \(h\). In a degree \(\delta<j\) the reduction
+triangle makes every class in \(Z\) divisible by \(r\).
+Repeated division would increase \(h\) by two at each step. The
+upper bound forces every such class to vanish. Take the filtered
+colimit over \(l\) to conclude.
+\end{proof}
+
+\subsection{The cable and its two boundary traces}
+
+Let \(R_{\rm c}\) be the endomorphism algebra of the vacuum on the cable
+seam. Its two boundary collars give it the central action of the cable
+jet ring \(J_{\rm c}\). Write \(t_{\rm L},t_{\rm R}\) for the two
+squared traces in one color. The union of one blue torus on each free
+leg, oriented as the boundary of the seam, has a lift bounded by the
+seam volume. Write \(b\) for this lift.
+For several colors put a color index on each such class.
+
+Define $b$ in the same way on a product seam, using all three free
+legs. In either case $b$ is central in seam cohomology, is unchanged
+by reversing all the orientations, and satisfies
+\[
+                     b^2=\prod_{i\text{ free}}t_i.
+\]
+Here is the calculation in one color before localization in
+characteristic zero. We may forget the bounding lifts, since
+forgetting is injective for a fixed lift on a seam with nonempty
+boundary \cite{paperF}. In the unlifted theory $b$ is a product
+of boundary placements, which gives centrality.
+
+On the pants the three boundary determinants multiply to one.
+Thus the product of the oriented traces of Section~\ref{X:weight}
+equals the triple product in determinant-one lifts respecting the
+boundary relation. By the polarization identity in the proof of
+Lemma~\ref{lem:positive-match}, this product is a polynomial in
+squared traces. The polynomial uses also the squared trace of
+$g_1g_2^{-1}$ for two of the boundary holonomies $g_1,g_2$.
+Thus $b$ comes from the classical algebra of the pants seam,
+where the same polynomial represents it after localization.
+
+On the cable, first consider the leg along which the tube is filled.
+After changing to longitude coordinates on the solid torus, the sheet
+there gives $2$ in either orientation. Since
+$\operatorname{tr}(g^{-1})\det g=\operatorname{tr}(g)$, the
+determinant on the filled leg is one. The determinants on the two
+free legs therefore multiply to one as well. In both cases reversing
+all orientations divides the trace product by the product of the
+free-leg determinants, and squaring gives the displayed formula.
+
+These identities on the fixed seams hold before localization, so
+they persist at good reduction after finitely many further prime
+exclusions. Placement in each color gives the identities on the
+separated lattice. Centrality there follows again from unlifted
+boundary placement and injectivity for a fixed lift.
+
+\begin{lemma}\label{lem:positive-cable}
+After ordinary localization, \(R_{\rm c}\) has cohomology in \(h\leq0\)
+and relative lower bound zero in \(\delta\) over \(J_{\rm c}\).
+In characteristic zero,
+in bidegree \((0,0)\) its ring is obtained by the same localization from the ring generated
+in each color by \(t_{\rm L},t_{\rm R},b\), subject to \(b^2=t_{\rm L}t_{\rm R}\). For several
+colors these presentations are tensored over \(k\).
+\end{lemma}
+
+\begin{proof}
+In one color the two bounds follow from Proposition~\ref{prop:cable-bound}.
+
+For the ring calculation in characteristic zero take the cut before ordinary localization.
+The algebra is the trace of the half-turn on the category of the
+pair of pants. Use planar multicurves and their summands as the
+objects of its trace bar. The surface Hom calculation of Proposition~\ref{prop:odd-planar-hom}
+puts their morphisms in \(h\leq0\) and \(\delta\geq0\), including
+morphisms into a transported object. Thus a class of total \(h=0\)
+is represented in length zero, with the ordinary twisted cocenter
+relations from length one. At \(q=0\) these relations use only the
+bidegree-zero category. This category is split semisimple. A simple label exchanged with
+a different one contributes zero to the twisted cocenter, while
+each fixed label contributes one line. The labels are
+the multiplicities on the three cuffs. The half-turn exchanges the
+first two. Liftability is the mod-two null-cycle condition on the pair
+of pants, hence the fixed labels are
+\[
+       (\nu,\nu;\lambda),\qquad
+       \nu,\lambda\geq0,\qquad \nu\equiv\lambda\pmod2 .
+\]
+The parallel tori for \(t_{\rm L},t_{\rm R}\) have highest labels \((2,2;0)\)
+and \((0,0;2)\), respectively, in a suitable ordering of the legs.
+The class \(b\) has highest label \((1,1;1)\). Every fixed label occurs
+exactly once as the highest label of a monomial
+\(t_{\rm L}^i t_{\rm R}^j b^\epsilon\), \(\epsilon=0,1\). Its coefficient is nonzero.
+Indeed, the highest Temperley--Lieb summand has multiplicity one,
+and the closing transport is an isomorphism on that summand.
+The product framing on the cuffs is preserved under their constant
+rotations. The cut has a unique lift at the indicated planar objects. The
+fixed-boundary cylinder has no closed-volume ambiguity, so closing
+its trace recovers the bounding lift on these tori.
+All other labels have smaller total multiplicity. Triangularity
+and \(b^2=t_{\rm L}t_{\rm R}\) give the presentation.
+
+On the separated ray, order the colors on the pair of pants.
+Stacks of planar multicurves in this order generate, by ordering
+the colors and reducing within each color. For each fixed pair of
+such generators the Hom is bounded above in \(h\). Cutting along
+transverse disks uses finitely many disk matchings in each color.
+The disk endomorphisms are \(h\)-nonpositive on sorted matchings,
+the remaining disk tests are perfect with a common upper bound for
+this finite set, and bar suspensions lower \(h\). This holds also
+with the half-turn on one generator. Derived reduction at \(r=0\)
+gives the independent one-color Homs, all in \(h\leq0\). In \(h>0\)
+the reduction triangle would make any class divisible indefinitely
+by \(r\), contrary to the upper bound. Thus the lattice Homs, and then
+the entire twisted trace, have \(h\leq0\). Its reduction is the tensor
+of the one-color traces by the separated-color comparison. Since
+multiplication by \(r\) lowers \(h\) by two, reduction induces an
+isomorphism in \(h=0\). The indicated generators lift by pure placement
+in their colors, with their square relations and commuting boundary
+actions. We obtain the presentation before and after the ordinary
+localizations. The reduction of \(R_{\rm c}\) has relative bound zero
+over the reduction of \(J_{\rm c}\) by applying the one-color bounds
+successively. Lemma~\ref{lem:positive-ray} gives the same bound on
+the ray.
+\end{proof}
+
+\subsection{The polygon module and its horizontal profiles}
+
+Let \(N\) denote the polygon vacuum module after ordinary localization and
+let \(N_{\rm f}\) denote its first-jet localization. Use the polygon
+trace coordinates of Lemma~\ref{lem:positive-match}. In each color
+the two cable parameters after matching are \(x^2,X^2\).
+The product \(xX\) is invertible, and its unsquared factors are given
+by the external trace formulas on the handles. Define the
+\emph{profile} \(v=b/(xX)\) in that color by placing the cable class
+and these external formulas in bar length zero. A product of profiles
+means their joint placement on the vacuum at the matches. This
+describes the vectors even when no multiplication has been specified
+on the sewn module \(N\).
+
+The cable sign must be distinguished from the eigenvalue of an
+involution on the sewn boundary. Fix a color \(j\). At seam \(i\), let
+\(b_{i,j}\) be the union of the free-leg tori in that color
+with their boundary orientations and bounding lift. Write \(t_{e,j}\)
+for the squared trace at slot \(e\). The seam-volume operator is
+\begin{equation}\label{eq:positive-volume}
+              u_j=\frac{\prod_i b_{i,j}}{\prod_e t_{e,j}} .
+\end{equation}
+The boundary trace formulas give \(b_{i,j}^2=\prod_{e\ {\rm incident\ to}\ i}t_{e,j}\)
+by the calculation preceding Lemma~\ref{lem:positive-cable}.
+Each slot occurs at two seam ends, giving \(u_j^2=1\).
+Section~\ref{sew:signs} proves centrality on the sewn algebra.
+The \emph{positive sector} is the simultaneous \(+1\) eigenspace
+of the \(u_j\).
+
+\begin{theorem}\label{thm:positive-profiles}
+Both \(N\) and \(N_{\rm f}\) have cohomology in \(\delta\geq0\).
+For one color in either characteristic, there is an injection of
+$\mathsf A_{\rm f}$ in $H^0_\delta N_{\rm f}$ at length zero,
+carrying $1$ to the vacuum and powers of polygon squared traces
+to their insertion on the vacuum. This image belongs to the
+positive seam-volume sector.
+
+Now take characteristic zero.
+The \(T_{\rm f}\)-module \(H^0_\delta N_{\rm f}\) with its translation
+operator \(\partial\) is good. Let \(I\) be the finite set of colors used in $N_{\rm f}$. The profile
+placements induce a vector-space isomorphism
+\[
+   \bigotimes_{i\in I}k[v_i]/(v_i^2-1)
+         \ \xrightarrow{\ \sim\ }\
+   \ker\bigl(\partial\mid H^{0,0}N_{\rm f}\bigr).
+\]
+On the left, evaluation at $v_i=\pm1$ identifies this space
+with functions on the set of sign choices. The constant function
+$1$ represents the vacuum. All cable profiles belong
+to the positive seam-volume sector, for every choice of their signs.
+\end{theorem}
+
+\begin{proof}
+We first prove nonnegativity and the scalar injection, then compute
+horizontal vectors in characteristic zero. The last step, common to
+both arguments, determines the seam-volume eigenvalues.
+
+\smallskip\noindent\emph{Actions on the polygon and handle factors.}
+Write \(E_{\rm m}\) for the tensor of the match algebras,
+\(J_{\rm m}\) for their scalar jet rings, \(P\) for the product of
+the polygon vacuum algebras, and \(Q_{\rm H}\) for the handle module
+at the exterior vacuum. The cleaved description gives
+\[
+                 N=P\otimes_{E_{\rm m}}
+                       (Q_{\rm H}\otimes_{\mathbb B}R_{\rm c}).
+\]
+To apply Lemma~\ref{lem:positive-match}, we need to know how the
+slot and match scalars act on the two sides of this tensor product.
+
+On $P$ the exposed slot insertions commute with the match insertions,
+so we can take the joint ordinary slot fractions there. On a given
+polygon both sets of jet actions factor together through its single
+jet ring. To see this, identify the torus coordinates and bend the
+insertions to one side of the vacuum Hom, taking mates where
+necessary. In the transverse disk they now occupy little intervals
+in cyclic order on the boundary. The vacuum cap computes
+endomorphisms of the unit cylinder in the torus band. Insertion
+there by composition and juxtaposition is the product of the
+annular $E_2$-algebra. On the jet rings it reduces to ordinary
+multiplication by Theorem~\ref{thm:jet-handle}(1).
+We use this factorization on the layers of the normalized bar,
+where we balance over scalar rings. It does not require moving
+slot insertions across arbitrary match endomorphisms.
+
+For $Q_{\rm H}$ use the two filtrations of
+Corollary~\ref{jet:relative-handles}. Restrict the exterior vacuum
+coefficient to the classical boundary algebra, including the match
+jets acting in their disjoint collars. This $E_\infty$-algebra acts
+in filtration index zero, and the exterior denominators come from
+it. Thus the restriction after localization is obtained by taking
+scalar fractions (Lemma~\ref{eval:fractions}), also on the
+filtered pieces. The zeroth piece is $S_{\rm H}$. On a graded piece with
+filtration indices $(p,n)$ and $p>0$, the match jets act through $S_{\rm H}$
+and the relative bound over $S_{\rm H}$ is $n-p\ge1$.
+These descriptions intertwine translation with the arc derivative
+on scalars.
+
+\smallskip\noindent\emph{Degree bounds and the scalar injection.}
+Use the normalized relative bar over \(J_{\rm m}\) for the tensor
+over \(E_{\rm m}\). Set \(C_{\rm m}=\operatorname{cofib}
+(J_{\rm m}\to E_{\rm m})\). Its two scalar actions agree by central
+annular placement. At the zeroth handle level the length \(s\) word,
+before the bar shift, is
+\[
+     P_{\mathsf A}\otimes_{\mathsf A}
+       (C_{{\rm m},\mathsf A})^{\otimes_{\mathsf A}s}
+              \otimes_{\mathsf A}R_{{\rm c},\mathsf A}.
+\]
+Subscripts denote derived scalar extension to \(\mathsf A\) from
+the polygon, match, and cable rings, respectively. Indeed, the
+scalar relations in the word form
+\(J_{\rm pol}\otimes_{J_{\rm m}}(S_{\rm H}\otimes_{\mathbb B}J_{\rm c})\),
+the discrete derived matching ring of Lemma~\ref{lem:positive-match}.
+A positive handle piece includes one further factor extended from
+\(S_{\rm H}\). Under these identifications translation differentiates
+the scalars by the total derivative on \(\mathsf A\).
+
+Each single annular unit \(J_i\to E_i\) has cofiber of relative
+bound one by Theorem~\ref{thm:jet-handle}(1). Tensor these units one
+factor at a time. The cofiber at each step is that single
+cofiber tensored with the other factors, all of relative bound
+zero. Thus \(C_{\rm m}\) has relative bound one. The polygon vacuum
+algebras are the torus vacuum algebras at the polygons, with one jet
+ring per polygon. The same argument gives \(P\) relative bound zero
+and \(\operatorname{cofib}(J_{\rm pol}\to P)\) relative bound one.
+The cable module has relative bound zero by Lemma~\ref{lem:positive-cable}. The unshifted
+word therefore has relative bound \(s\), increasing to at least
+\(s+1\) on the positive handle pieces. The shift \([s]\) lowers
+\(\delta\) by \(s\). Every shifted word is nonnegative, before and
+after first-jet localization. A positive handle piece has zero lowest
+cohomology. Replacing \(P\) by \(J_{\rm pol}\) likewise preserves
+the lowest cohomology because the polygon unit has cofiber of relative
+bound one. Thus the lowest cohomology of the shifted word comes from
+\[
+ V_s=\left((C_{{\rm m},\mathsf A})^{\otimes_{\mathsf A}s}
+             \otimes_{\mathsf A}R_{{\rm c},\mathsf A}\right)[s].
+\]
+Nonnegativity of the layers proves both bounds on $N$. It also
+makes the maps on $H^0_\delta$ from one bar skeleton to the next
+injective. In one color we therefore have
+\[
+ \mathsf A_{\rm f}\ \hookrightarrow\
+ H^0_\delta(V_{0,\mathrm f})\ \hookrightarrow\
+ H^0_\delta N_{\rm f}.
+\]
+The first arrow is injective because the cofiber of the cable unit
+has relative bound zero over $J_{\rm c}$ (Proposition~\ref{prop:cable-bound}),
+so it still has no degree $-1$ after extension to $\mathsf A_{\rm f}$.
+Every inclusion uses the vacuum. In particular the image of a polygon
+squared trace is the placement of a pair of oppositely oriented tori,
+and its powers insert parallel pairs.
+
+\smallskip\noindent\emph{Horizontal vectors in characteristic zero.}
+Before first-jet localization, \(V_s\) has relative bound zero over
+\(\mathsf A\) and cohomology in \(h\leq-s\). For the latter bound
+apply the ordinary tensor bar. Its scalar algebras are \(h\)-nonpositive,
+as are the cable by Lemma~\ref{lem:positive-cable} and the annular
+vacuum algebras by the disk cut at the parallel generators. The unit
+cofibers retain the same upper bound. On \(H^0_\delta V_s\) we thus
+have \(q=-h\geq s\). The localized lowest cohomology of each length
+piece is a lattice generator, positive for \(s>0\).
+
+The normalized bar filtration is preserved by the simultaneous
+translation on the match algebra and its two modules. The successive
+quotients of the induced filtration on $H^0_\delta$ embed in the lowest cohomology
+of the layers. Goodness follows by subobjects and exhaustive increasing
+filtrations. A horizontal vector in \(q=0\) lies in a finite skeleton.
+If its first occurrence were at positive length, its nonzero image in
+that layer would be horizontal in a positive generator, contrary to
+Lemma~\ref{lem:positive-lattice}. All these vectors can therefore be
+computed in length zero. The same lemma places a horizontal vector
+in the lattice before first-jet inversion.
+
+In length zero the cable contributes the algebra
+\(V_0=\mathsf A\otimes_{J_{\rm c}}R_{\rm c}\). The two cable legs
+act by disjoint boundary placements. In the expression by the vacuum
+Hom, balancing a leg attachment moves it from one end to the other
+with the adjoint convention. Both legs can thus act on one side,
+giving the central \(J_{\rm c}\)-algebra structure and its translation
+on this scalar extension. In bidegree \((0,0)\) the tensor is ordinary.
+Indeed the tensor bar at \(h=0\) gives the ordinary tensor of
+\(h=0\) cohomologies, and their lower bounds in \(\delta\) allow
+only \(q\geq0\). Hence
+\[
+ H^{0,0}V_0=
+    \mathsf A_{00}\otimes_k
+      \bigotimes_{i\in I}k[v_i]/(v_i^2-1),\qquad
+       \mathsf A_{00}=\mathsf A^{0,0}.
+\]
+By boundary centrality $b_i$ commutes with $\partial b_i$ already
+before scalar extension. Differentiating $v_i^2=1$ thus gives
+$2v_i\partial v_i=0$, so $\partial v_i=0$. For each choice of signs
+\(\epsilon\in\{1,-1\}^I\), put
+\[
+                   z_\epsilon=2^{-|I|}\prod_{i\in I}(1+\epsilon_i v_i).
+\]
+Each \(z_\epsilon\) is a nonzero horizontal idempotent. Multiplication
+by it embeds \(\mathsf A\) in \(H^0_\delta V_0\). Indeed every nonzero
+homogeneous scalar is regular on the domain \(\mathsf A\). Testing the
+relative bound of \(V_0\) on the quotient by this scalar shows by the
+cofiber sequence that it acts injectively in lowest cohomology.
+Consequently \(\sum_\epsilon a_\epsilon z_\epsilon\), with
+\(a_\epsilon\in\mathsf A_{00}\), is horizontal precisely when all
+\(\partial a_\epsilon\) vanish in \(\mathsf A\). The first jets test
+the full differential of every ordinary function on the smooth match
+variety. A function with zero differential on this geometrically
+integral variety over the characteristic-zero field \(k\) belongs
+to \(k\). On the ray \(r\) has positive \(q\) and contributes no
+further coefficient to \(\mathsf A_{00}\). This proves the stated
+identification, including the survival of the vacuum.
+
+\smallskip\noindent\emph{The seam-volume eigenvalues.}
+It remains to evaluate \eqref{eq:positive-volume} on the profiles (and on
+the one-color scalar injection, also in odd characteristic).
+It suffices to act on pure tensors. Indeed, the expressions are sums
+of length-zero placements, since $\mathsf A$ is generated
+by images from the polygon and handle factors and cable jet ring,
+and first-jet scalar inverses can be included on the polygon.
+Work in one color and suppress its index.
+On a product seam each numerator factor is the product of the
+three boundary traces in coherent determinant-one lifts.
+Their product is independent of the lifts because the boundary
+elements multiply to one. The polarized trace identity expresses
+it as an ordinary squared-trace reading. Its placement on the
+zeroth handle level is therefore multiplication by that classical
+function. For either of the two seam faces of a handle the function
+restricts to the squared self trace of the face times the unsquared
+external trace. In coherent lifts the holonomies of the two self circles on the
+face are conjugate up to inversion. The external circle gives
+the same commutator trace on both faces. Their product over the
+two faces is thus the product of the three squared match traces on
+the handle. This pointwise calculation determines the scalar on the
+reduced match variety.
+
+On the two ends of the cable the corresponding operators act by
+opposite-end composition on \(R_{\rm c}\). Reversing both boundary
+orientations preserves their product because the free-leg
+determinants multiply to one. Their joint placement acts on the
+ordinary cable readings by \(b^2=t_{\rm L}t_{\rm R}\). The full numerator
+therefore acts on each such vector at length zero by the product of all
+squared match traces. Each polygon has equally many matches and
+slots, and all of them read its polygon squared trace. The numerator
+acts as \(\prod_e t_e\), giving \(u=1\) on each. Pure placements
+give this equality independently in every color.
+\end{proof}
+
+\subsection{The degree-one contribution of a pair of pants}\label{positive:pants}
+
+We continue in characteristic zero. In Section~\ref{X:horiz} we
+will enlarge the algebra at one pair of pants at a time. For the
+cofiber $D$ of each enlargement, Lemma~\ref{lem:positive-pants}
+will show that after tensoring with a good module the degree-one
+cohomology is positive. Most terms admit a lattice in strictly
+positive quantum degrees. The exception comes from the relative
+chains of the pants and its boundary. There we will exhibit the
+second kind of generator in Definition~\ref{def:positive-modules}
+by proving injectivity of the leading derivative.
+
+\paragraph{Primitives in the disk coefficient}
+Consider the exceptional term. It uses the coefficient \(M\) in total degree
+two of the first nonclassical disk term. We recall its single-color structure from
+Lemma~\ref{jet:coefficients} and the current commutator
+\eqref{jet:coefficient-current}. It is a rational representation of
+\(P=G_0[[u]]\), \(G_0=\mathrm{PGL}_2\), with a bounded-below internal
+weight grading. Here $M$ denotes the summand for one fixed color,
+and $M_j$ denotes its subspace of weight $j=q/2$.
+For \(Y\in\mathfrak{sl}_2\) write \(Y_l=u^lY\),
+\(l\geq0\). Then \(Y_l\) lowers weight by \(l\), the disk
+translation \(\partial_M\) raises it by one, and
+\begin{equation}\label{eq:positive-current}
+  [Y_l,\partial_M]=lY_{l-1},\qquad
+              M^P=0,\qquad H^1(P,M)=0.
+\end{equation}
+For \(l=0\) the commutator on the right is zero. Cohomology here is
+rational group cohomology. We record how these three identities control
+divisibility by \(\partial_M\).
+
+\begin{lemma}\label{lem:positive-current}
+The map \(\partial_M\) is injective. If \(w\in M^{G_0}\) is
+homogeneous and \(Y_1w\in\partial_M M\) for every
+\(Y\in\mathfrak{sl}_2\), then \(w\in\partial_M(M^{G_0})\).
+\end{lemma}
+\begin{proof}
+Let \(\partial_M v=0\). All sufficiently high currents annihilate
+\(v\). If all currents of order \(l+1\) do so, their commutators
+with \(\partial_M\) imply that all currents of order \(l\) do so
+as well. Descending to zero shows that \(v\) is invariant, because
+the connected jet groups act rationally in characteristic zero. Hence
+\(v=0\).
+
+For the second assertion the idea is to adjoin a formal primitive
+of $w$. If we can extend the group action compatibly, vanishing of
+$H^1(P,M)$ will let us replace the formal primitive by one in $M$.
+Enlarge the graded vector space by a vector
+\(s\) of weight \(\mathrm{wt}(w)-1\), set \(\partial s=w\), let
+\(G_0\) fix \(s\), and put
+\[
+                  Y_1s=\partial_M^{-1}(Y_1w).
+\]
+The right-hand side is well-defined by the first assertion and
+\(G_0\)-equivariant as a function of \(Y\). These rules first give
+an action of the free Lie algebra on the order-one currents, with the
+constant Lie algebra acting by the adjoint action on its generators.
+The commutator of this action with \(\partial\) is induced by formal
+differentiation in \(u\). This holds on the generators, including
+on \(s\) because \(Y_0s=0\), and hence on their brackets by Jacobi.
+Differentiation takes every homogeneous current relation into relations
+one order lower, since it is a derivation of
+\(\mathfrak{sl}_2[u]\). If \(D\) is a relation of positive degree,
+then \(Ds\in M\), \(Dw=0\), and
+\(\partial_M(Ds)=Dw-[D,\partial]s=0\) by induction on degree.
+Thus \(Ds=0\). This constructs the current Lie algebra action,
+since every positive current is generated by order-one currents
+using \([\mathfrak{sl}_2,\mathfrak{sl}_2]=\mathfrak{sl}_2\).
+
+The finite-dimensional span of the vectors \(Y_1s\) lies in a
+finite-dimensional rational \(P\)-submodule of \(M\). Adjoining \(s\)
+gives a space stable under the generators. On \(M\) the action on
+this finite stage factors through a finite jet group. On \(s\), the
+current \(Y_l\) has image in weight \(\mathrm{wt}(s)-l\) of \(M\)
+for \(l>0\). This weight space is zero for all sufficiently large
+\(l\) by the lower weight bound. The enlarged action thus also
+factors through a finite jet Lie algebra. Positive currents lower weight and act
+nilpotently there, so their action integrates by exponentiation in
+characteristic zero. The equivariance already checked gives the action
+of the semidirect product with \(G_0\).
+We obtain a rational extension of the trivial representation by \(M\).
+Its class vanishes by \eqref{eq:positive-current}. Choose an invariant
+lift of the quotient generator and take its homogeneous component of
+the weight of \(s\), say \(s-w'\). Then \(w'\in M^{G_0}\), and
+all currents annihilate \(\partial(s-w')\) by the commutation rule.
+This vector belongs to \(M^P=0\). Consequently
+\(w=\partial_M w'\).
+\end{proof}
+
+\paragraph{Comparisons at the three cuffs}
+At a product pair of pants \(U\) let \(T_{\rm inc}\) comprise all
+three incident slot rings. Recall the local comparison algebras.
+\(S\) is the classical arc ring of the pants chart, \(S^*\) adjoins
+the transverse classical collars, \(S^\#\) adjoins the full collars
+over their fixed-axis classical algebras, and \(R_U\) is the full
+pants vacuum algebra. Here we take all three cuffs in Theorem~\ref{thm:jet-handle}(3).
+The maps between the algebras and their filtrations
+carry the simultaneous translation.
+\begin{lemma}\label{lem:positive-pants}
+At first-jet localization let \(D\) be the cofiber of one of
+\[
+ S\longrightarrow S^*,\qquad S\longrightarrow S^\#,\qquad
+ S^*\longrightarrow S^\#,\qquad S^\#\longrightarrow R_U.
+\]
+It has relative bound one over \(T_{{\rm inc},{\rm f}}\).
+For every good \(T_{\rm f}\)-module \(X\), using the action through
+the incident slots and retaining all slot actions from \(X\), the module
+\[
+         H^1_\delta(X\otimes_{T_{{\rm inc},{\rm f}}}D)
+\]
+is positive.
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{thm:jet-handle} gives the relative
+bound over the incident ring, using the étale flat chart
+\(T_{\rm inc}\to S\). For the first three maps it already gives
+this bound before first-jet inversion. All their terms there have
+\(h\leq0\). Indeed the positive toral gauge generators have
+\(\delta=1\), \(q\geq2\), the full annular terms have \(h\leq0\),
+and each tensor bar suspension lowers \(h\).
+The cofiber thus has \(q>0\) throughout its cohomology, since it
+also has \(\delta\geq1\). The shift \(D[1]\) has relative bound zero
+and preserves quantum degrees. Lemma~\ref{lem:positive-lattice}
+applied to \(D[1]\) gives positivity on its lowest tested cohomology,
+\(H^0_\delta(X\otimes D[1])=H^1_\delta(X\otimes D)\).
+
+\smallskip\noindent\emph{Isolating the exceptional coefficient.}
+For $S^\#\to R_U$, take the graph and coefficient filtrations on the
+comparison as a map of modules over the incident jets. Write \((p,n)\)
+for the number of positive coefficient insertions and their total
+coefficient degree. The estimate \eqref{jet:graph-bound} uses
+\(n\geq2p\). At \(p=0\) the comparison
+is an equivalence. When \(p>0\) and \(n-p\geq2\), the cofiber on
+this graded piece has relative bound one before first-jet inversion
+and strictly positive quantum degrees there. To see the latter claim,
+choose an étale chart of the ordinary holonomy frame and continue it to
+arcs. One boundary matrix is diagonal and a second has upper-right
+entry one in determinant-one lifts. The ordinary normalization of the frame has weight zero. Scalars
+on the chart and its jets have nonnegative weights, while every term
+with a positive coefficient insertion uses a positive-weight cohomology
+representation of the disk coefficient. On collars use the ordered
+eigenframe and the nonnegative-weight cochains for the positive toral
+gauges. Extension from these classical collars to \(S\) preserves the
+weight bound, as is seen by the tensor bar. The same calculation applies
+on the target graph. Lemma~\ref{lem:positive-lattice} again proves
+positivity on each such grade. In passing from the graded pieces to
+the entire comparison, every cofiber after testing has total degree
+at least one. Its degree-one cohomology therefore has a filtration whose
+successive quotients embed in the degree-one cohomology of the
+individual graded pieces. Both filtrations are exhaustive and preserved by translation.
+It remains to treat \((p,n)=(1,2)\).
+
+Here the local comparison identifies the cofiber with chains of the
+pants relative to its three cuffs, placed in total degree two, with
+coefficient \(M\) for one color at a time. Indeed at a single coefficient
+insertion the graph calculation is the chain complex of its vector
+local system, and collar inclusion gives boundary-chain inclusion.
+Transport and translation of this coefficient system commute with
+both inclusions. After the scalar test set
+\[
+         U_X=X\otimes_{T_{{\rm inc},{\rm f}}}S_{\rm f}.
+\]
+This module is discrete by flatness. In total degree one the local
+comparison and oriented Poincaré--Lefschetz duality give
+\[
+  H_1(U,\partial U;M\otimes U_X)\simeq H^1(U;M\otimes U_X).
+\]
+We prove it is an increasing generator even for arbitrary \(X\) with
+connection.
+
+\smallskip\noindent\emph{The weight filtration on pants cohomology.}
+Use the internal weight filtration on \(M\). In a faithfully flat
+étale frame \(S'\) on the arc chart, let \(g,h\) be the two holonomies
+of a spine of the pants, and put \(L=U_X\otimes_{S_{\rm f}}S'\).
+The frame is obtained at the ordinary level and continued on arcs,
+so substitution \(u\mapsto u+\eta\) uses the shifted frame. The
+connection on chains is the coefficient derivative plus the derivatives
+of the scalars and of the test. Only \(\partial_M\) raises internal
+weight. Changes of frame act through the jet group, preserving the
+increasing filtration because positive currents lower weight. The
+filtration on cohomology thus descends, and injectivity may be tested
+over \(S'\).
+
+The spine presents \(H^1\) as the cokernel of
+\[
+     B\colon M\otimes L\longrightarrow (M\otimes L)^2,
+        \qquad m\longmapsto ((g-1)m,(h-1)m).
+\]
+The difficulty is that $B$ can lower weight. To calculate the
+associated graded of its cokernel we must account for relations
+coming from higher weights. We show that only weight $j+1$ can
+impose extra relations at weight $j$.
+
+At internal weight \(j\), the associated graded map \(B_j\) uses only the
+constant holonomies \(g_0,h_0\) on \(M_j\). Its kernel is
+\(M_j^{G_0}\otimes L\). The ordinary cuff denominators are precisely
+those used in the pants chart of Theorem~\ref{thm:jet-handle}. As
+in its density argument, the inverted reducibility polynomial excludes a
+common invariant line, the transcendence of a cuff trace over the original ground field excludes a finite
+subgroup, and two elements of a torus normalizer with nonzero traces
+must both belong to the torus. Thus the constant holonomies generate
+a Zariski-dense subgroup on every geometric fiber of this chart.
+On a nontrivial simple summand the two difference maps together are
+therefore fiberwise injective, hence locally split injective on the
+corresponding finite vector bundles. Complete reducibility gives the
+assertion with arbitrary \(L\), including on infinite multiplicity
+spaces by taking direct sums.
+
+If the weight-$(j+1)$ term of $Bm$ vanishes for $m$ of weight at
+most $j+1$, the top component of $m$ lies in this kernel. By
+$L$-linearity it suffices to take a homogeneous invariant
+$w\in M_{j+1}^{G_0}$ and compute the weight-$j$ term of $Bw$.
+Consider the adjoint-valued
+cohomology class of the first variation of the pair,
+\[
+ z=[(g_1g_0^{-1},h_1h_0^{-1})]\in
+             H^1\bigl(U;(\mathfrak{sl}_2\otimes S')_{\mathrm{Ad}(g_0,h_0)}\bigr),
+\]
+where the expression denotes cohomology of the constant-term holonomy
+system over \(S'\), and \(g_1,h_1\) are derivatives in the arc
+parameter at zero. Put
+\[
+     \mu(w)\colon\mathfrak{sl}_2\longrightarrow M_j,
+                    \qquad Y\longmapsto Y_1w .
+\]
+This is \(G_0\)-equivariant. Applying \(B\) to the lift and reading
+one weight lower gives the class \(\mu(w)_*z\in\operatorname{coker}B_j\).
+Changing the lift adds \(B_j\) of the change, so this formula defines
+a connecting map \(K_j\colon M_{j+1}^{G_0}\otimes L\to
+\operatorname{coker}B_j\).
+
+The class \(z\) spans a split scalar line. Indeed the differential of
+the squared trace of a cuff vanishes on the coboundaries corresponding
+to infinitesimal conjugation. Choose the cuff represented by \(g\).
+The differential evaluates on \(z\) as the first jet of that squared
+trace, a unit in \(S'\), and dividing by this unit gives a retraction.
+The map \(\mu\) is injective because an invariant killed by every order-one
+current is killed by all positive currents, hence lies in \(M^P=0\).
+On the adjoint isotypic summand of \(M_j\), the connecting map is
+tensoring \(z\) with this injection of multiplicity spaces. Thus it
+remains injective for every test module \(L\).
+
+Filter \(\operatorname{coker}B\) by the images of the terms of weight
+at most \(j\). We have
+\begin{equation}\label{eq:positive-graded-cokernel}
+       \operatorname{gr}_j\operatorname{coker}B
+              =\operatorname{coker}B_j/\operatorname{im}K_j.
+\end{equation}
+In fact, if a relation has vanished at its leading weight \(k\), its
+symbol lies in \(\ker B_k\). Unless that symbol is zero, injectivity
+of \(K_{k-1}\) prevents the relation from dropping a second weight,
+even after adding a vector of lower weight. This accounts for every
+relation contributing at \(j\).
+
+\smallskip\noindent\emph{Injectivity of the leading derivative.}
+The leading derivative gives an injection from $\operatorname{coker}B_j$
+to $\operatorname{coker}B_{j+1}$. Indeed it is induced by $\partial_M$, a
+split inclusion of constant-group representations by
+Lemma~\ref{lem:positive-current} and complete reducibility. To pass
+to \eqref{eq:positive-graded-cokernel}, we must show that a class mapped into
+$\operatorname{im}K_{j+1}$ already lies in $\operatorname{im}K_j$. On adjoint multiplicity spaces the
+precise condition is
+\[
+ \mu(M_{j+2}^{G_0})\cap
+       \partial_M\operatorname{Hom}_{G_0}(\mathfrak{sl}_2,M_j)
+    =\partial_M\mu(M_{j+1}^{G_0}).
+\]
+If $\mu(w)$ belongs to the left-hand side, each \(Y_1w\) is divisible by
+\(\partial_M\), so Lemma~\ref{lem:positive-current} supplies an
+invariant primitive of \(w\). On such a primitive \(Y_1\) commutes
+with \(\partial_M\) since \([Y_1,\partial_M]=Y_0\). The same
+identity gives the reverse inclusion. These are vector spaces over
+\(k\), and the scalar line of \(z\) is split. Consequently the
+intersection identity still holds after including the holonomy and
+test coefficients \(L\). Outside the adjoint isotypic part there are
+no connecting images. Thus the leading derivative is injective on the
+successive quotients in \eqref{eq:positive-graded-cokernel}. The
+weight filtration is bounded below and exhaustive, giving the required
+increasing generator. Taking the sum over colors proves the lemma.
+\end{proof}

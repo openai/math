@@ -1,0 +1,62 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,mathrsfs,bm}
+\usepackage[letterpaper,textwidth=5.88in,textheight=9in,centering]{geometry}
+\usepackage{tikz,tikz-cd,booktabs,array,longtable,tabularx,enumitem,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=green!30!black,urlcolor=blue!45!black,pdfauthor={OpenAI},pdftitle={A smoothly knotted two-sphere with infinite cyclic knot group},bookmarksopen=false,bookmarksdepth=2]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {-.6\baselineskip\@plus-.2\baselineskip\@minus-.2\baselineskip}{-.5em}%
+  {\normalfont\itshape}}
+\makeatother
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\renewcommand\baselinestretch{1.065}\raggedbottom
+\title[A smoothly knotted two-sphere]{A smoothly knotted two-sphere\\ with infinite cyclic knot group}
+\author{OpenAI}
+\date{}
+
+\input{K-refs}
+\begin{document}
+\begingroup% initialize fonts before first shipout
+ \setbox0=\hbox{$x$\itshape x\small $x$\itshape x\footnotesize $x$\itshape x}\endgroup
+\begin{abstract}
+We disprove the smooth unknotting conjecture for two-knots.
+We construct a sphere in the standard smooth \(S^4\) with infinite
+cyclic knot group. It is topologically unknotted but bounds no
+smoothly embedded three-ball. Surgery on the sphere gives an exotic
+\(S^1\times S^3\) that is not diffeomorphic to the connected sum
+of the standard product with any smooth homotopy four-sphere.
+The universal cover of the open knot complement is an exotic
+\(\mathbb R^4\). The obstruction comes from a framed torus in the
+knot exterior. In each finite cyclic cover of the surgery manifold,
+a Khovanov skein evaluation distinguishes the framed lifts of this
+torus and shows that none lies in a smooth four-ball.
+\end{abstract}
+\maketitle
+\tableofcontents
+\input{K-introduction}
+\input{K-geometry}
+\input{K-consequences}
+\input{K-characters}
+\input{K-support}
+\input{K-sewing}
+\input{K-caps}
+
+\input{K-bib}
+\end{document}

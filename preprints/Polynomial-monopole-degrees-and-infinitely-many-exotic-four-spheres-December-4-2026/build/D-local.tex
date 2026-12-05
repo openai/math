@@ -1,0 +1,685 @@
+\section{Local Fredholm reductions at broken solutions}\label{subsec:path-neck}
+
+A broken solution need not deform to a solution on a finite neck.
+To obtain a space with corners we allow finitely many additional
+sources in the equations. The unperturbed moduli space will be the
+zero locus of the source parameters in this space. The main analytic
+issue is that changes of coordinates must remain differentiable
+when several necks open at unrelated rates.
+For background, see
+\cite{DonaldsonKronheimer} for classical instanton gluing and
+\cite{KMMon} for a boundary-value approach to monopole
+gluing in Floer theory.
+
+A \emph{thick region} is a compact subset of a vertex away from
+special points and ends. A \emph{defect} is a source in either
+equation supported in such a region. We call the smooth defects
+adjoined to the linearization as images of new parameter directions
+\emph{stabilizing columns}.
+
+\begin{lemma}[Gluing with stabilization]\label{lem:path-glue}
+Fix a solution tree and an integer $k\ge1$. On each vertex
+finitely many stabilizing columns suffice to make the linearization
+surjective with the geometry and path parameters fixed.
+Choose any such columns. Extend them near the tree using local
+gauge frames and coordinates on thick regions, allowing the
+dependence on the configuration described in the proof.
+
+The framed solution space with the additional parameters has
+local $C^k$ charts with corners. Each break gives an independent
+boundary coordinate $h=1/L$, with $h=0$ at the break.
+Here $L$ is the length between cuts. At a point opening of
+scale $\rho$ it is $-\log\rho$ plus a constant determined by
+the cuts. Setting any collection of these coordinates to zero
+gives the corresponding component equations and frame matchings.
+The stabilized derivative restricted to the resulting stratum
+is surjective. Path parameters, including finite endpoints,
+may also be included.
+
+For an unbroken main problem, the chart dimension is $I(q)$
+plus the path dimension (including the stretch parameter),
+four per mark, and the number of stabilizing parameters.
+For a cylinder subtract one for translation. For an insertion
+subtract five for translations and dilation. Each face has
+codimension one.
+\end{lemma}
+
+\begin{proof}
+We eliminate the fields on each neck by prescribing half of
+the spectral boundary data at each cut. The remaining traces
+give matching equations on fixed compact pieces. Two properties
+of these equations make an implicit function argument possible.
+They extend differentiably to any collection of breaks, and
+at a break their linearization recovers the completed deformation
+problems. We prove these properties first, then construct the
+charts and check changes of scale, gauge and source.
+
+\subsection*{Solving the mixed boundary problem}
+
+On a through neck the equations are exactly the ASD and Dirac
+equations in the round cylinder metric. For a point neck use
+polar coordinates in a smooth chart orthonormal at the center.
+Use cylindrical units for the connection and multiply the spinor
+by $r^\eta$, $\eta=1/2$, at running radius $r$. Under rescaling
+by $r$, the coefficients $f$ and $B$ acquire factors
+$r^{2-2\eta}$ and $r$, respectively. Both powers are positive
+and the same bounds hold after logarithmic differentiation.
+The metric in cylindrical units likewise approaches the round
+model exponentially in $-\log r$. The same descriptions on
+half-cylinders apply at final ends and marks.
+
+Fix a Sobolev order $m\ge 6$. Write the connection on a neck as $a(t)+\phi(t)\,dt$
+relative to the flat connection. On each round $S^3$ choose
+the small Coulomb slice $d^*a=0$. The slice gauge is unique
+up to a spatial constant and can be chosen continuously in
+$t$. An ODE for this constant makes $\phi$ mean zero,
+leaving only a single constant change of frame on the neck.
+
+Write the curvature equation in evolution form for
+$\partial_t a$ and apply the spatial $d^*$. Since
+$d^*\partial_t a=0$, this gives a scalar equation for
+$\phi$. At the trivial field in the round metric its
+solution operator on the projected source is
+$\Delta^{-1}d^*$, with $\Delta$ inverted on mean-zero
+functions. The perturbation of $\Delta$ has arbitrarily
+small relative norm when the fields and metric errors
+are small. The inverse gains one spatial derivative.
+For a source of order $m-1$, $\phi$ may have one fewer
+time derivative than $a$. This suffices because the
+evolution equation differentiates $\phi$ only in space.
+
+The remaining unknown $u=(a,\psi)$ satisfies an equation
+of the form $(\partial_t+H)u=w(u)$. Up to reversal of
+the end and Clifford identification, $H$ is curl on
+coclosed one-forms and the round Dirac operator on
+spinors. On point necks the spinor block is shifted by
+$\pm(3/2-\eta)$, with sign determined by the direction
+of the neck. This shift is the difference between the
+conformal Dirac weight and the scaling weight we chose.
+The Bochner formula bounds the square of curl away from
+zero on the round sphere, and the Dirac eigenvalues are
+$\pm(3/2+j)$, $j\ge0$ \cite[Theorem~1]{BarSphere}. In
+both models the absolute spectral gap is at least $\eta$.
+
+On unit bands the multiplication estimates and the slice inverse
+give a map $u\mapsto w(u)$ from $H^m$ to $H^{m-1}$.
+Its Lipschitz constant is arbitrarily small if we move
+the cuts far enough toward the break and restrict to
+sufficiently small fields.
+This includes the small first-order errors from variable principal
+coefficients. The defects vanish on these necks. In the
+estimates we can also allow field-independent terms with the
+exponential decay given by the scaling powers above. The
+estimates hold
+after small relative changes of center and frame, using affine center
+coordinates in a parent chart and metric normalization at the new center.
+
+Write \(P_\pm\) for the positive and negative spectral projections of \(H\).
+Prescribe \(P_+u(0)=b_+\) and \(P_-u(L)=b_-\) in \(H^{m-1/2}(S^3)\).
+For the linear equation with source \(w\) its solution is
+\begin{align*}
+ u(t)={}&e^{-tH}b_+ +e^{(L-t)H}b_-\\
+        &+\int_0^t e^{-(t-s)H}P_+w(s)\,ds
+          -\int_t^L e^{(s-t)H}P_-w(s)\,ds .
+\end{align*}
+The choice of halves makes both homogeneous terms decay as
+one moves away from the cut where they are prescribed.
+In an eigenmode of eigenvalue $\lambda$, the one-sided
+convolution kernel has $L^1$ norm at most $1/|\lambda|$.
+Thus convolution gains one spatial derivative in $L^2$,
+and the equation controls the time derivative. For the
+homogeneous terms, integrating $e^{-2|\lambda|t}$ from a
+cut accounts for the half-derivative in the trace norm.
+Localizing to unit bands, the operator from a source near
+$s$ to the solution near $t$ has norm bounded by
+$C_{\delta'} e^{-\delta'|s-t|}$ from $H^{m-1}$ to $H^m$,
+for any $0<\delta'<\eta$. Summing gives a bound independent
+of $L$ in the uniformly local norms (the suprema of the
+band norms), including a bound for the traces.
+
+Choose $0<\delta<\delta'$ also smaller than $1$ and the
+positive scaling exponents above. Weight the band norms by
+$e^{\delta\min(t,L-t)}$. The ratio of weights at $s,t$ is
+at most $e^{\delta |s-t|}$, so the kernel is still summable.
+For small boundary data the nonlinear integral equation is
+a contraction in a small unweighted ball. It is also a
+contraction in a small weighted ball, since the homogeneous
+terms and any field-independent sources have small weighted
+norm. The weighted solution lies in the unweighted ball.
+Uniqueness there matters because tree convergence guarantees
+only unweighted smallness. We conclude that every such neck
+solution decays exponentially away from the cuts.
+
+In particular the remaining traces $(P_-u(0),P_+u(L))$ are
+a function $\mathcal G_L$ of $b=(b_+,b_-)$. At a break we
+solve on two independent half-cylinders, with decay at
+infinity. Denote the resulting pair of trace maps by
+$\mathcal G_\infty$.
+
+\subsection*{Regularity in inverse length}
+
+We show that $\mathcal G_L-\mathcal G_\infty$, with
+derivatives, decays faster than any power of $1/L$.
+First fix the two input traces and the incident component
+data. Splice the decaying half-cylinder solutions with a
+cutoff in a band of fixed width around $L/2$. This gives
+the correct input traces, with two sources of error in
+the equation.
+\begin{itemize}
+\item On either half the coefficients differ from those of
+the corresponding limiting problem by $O(e^{-cL})$ for some
+$c>0$, also with logarithmic scale derivatives. For a
+through cylinder the coefficients agree exactly. On the
+inner half of a point neck the radius in parent units is
+$O(e^{-L/2})$, so Taylor expansion of the metric and the
+positive powers of $r$ in the rescaling give the estimate.
+On the outer half a displacement of the center by $O(e^{-L})$
+in parent units is at most $O(e^{-L/2})$ relative to the
+running radius.
+\item In the middle band the two fields are exponentially
+small by the weighted estimates, so the error from the
+cutoff is exponentially small as well.
+\end{itemize}
+The uniform inverse bound and small Lipschitz constant then
+give an $O(e^{-cL})$ bound in the unweighted band norms for
+the difference between the exact and spliced solutions,
+decreasing $c$ if necessary. This bounds the difference
+of the trace maps.
+
+To differentiate in $L$, identify nearby intervals by keeping
+distance from the respective cut fixed on each side and
+interpolating the resulting translations in the middle band.
+The terms from differentiating the interpolation there
+involve ordinary field derivatives. Interior elliptic
+regularity gives these derivatives with the same decay on
+slightly smaller bands. To see this in slice gauge, use
+the $H^{m-1}$ bound, including the temporal component, to
+pass to full Coulomb gauges on bands by Neumann inversion.
+After taking interior estimates, restore the slice gauge
+and the mean-zero temporal normalization. The only remaining
+gauge change is constant. For linearized estimates we fix
+this constant by comparison at one slice of each band.
+Each differentiation of a moving coordinate uses one extra
+field derivative.
+
+Differentiation in the input traces gives the linearized
+mixed problem, whose inverse has the same weighted and
+unweighted bounds by smallness of $D w$. At higher orders
+the forcing consists of products involving lower derivatives.
+Thus derivatives of the half-cylinder solutions with respect
+to the data still decay. In the equation comparing the
+finite and spliced solutions, the differentiated error
+contains either a coefficient difference, a lower-order
+difference of solutions, or a term supported in the middle
+band where the fields and their derivatives decay.
+Induction using the unweighted inverse gives, for any
+prescribed finite range of orders,
+\[
+  \big\|\partial_L^a D_b^j(\mathcal G_L-\mathcal G_\infty)\big\|
+                 \le C_{a,j}e^{-cL},
+\]
+possibly with smaller $c>0$. The same comparison holds
+in band norms on each half, measuring distance from its
+own cut, and allows derivatives in the incident component
+data. In particular at fixed data the length derivatives
+on each half have exponentially small error relative to
+the split problem. If the data vary, the derivatives of
+the half-cylinder solutions themselves must also be included.
+
+At a corner, consider the trace map for one neck, keeping
+its input traces and all centers and frames fixed in the
+coordinates of their respective components. The length of
+another neck can enter this map through the incident
+coefficients. In particular, if an ancestor point edge $e$
+breaks, the metric on its child becomes Euclidean and the
+coefficients $f,B$ there become zero. On a bounded child
+box the errors relative to these limits are $O(e^{-L_e})$.
+Indeed the normalized metric is evaluated at
+$x_0+\rho_e y$ with $\rho_e=O(e^{-L_e})$, and both rescaling
+powers for $f,B$ are one. Further rescaling about a center
+fixed in child units preserves these bounds. Spatial
+derivatives in the smaller units bring additional scale
+factors, and logarithmic scale derivatives preserve the
+orders of the Taylor estimates. Thus the same bounds hold
+on descendant bands, uniformly in the intervening lengths.
+Through lengths require only translations on exact cylinders.
+
+For a mixed length derivative let $J$ be the nonempty set
+of edges differentiated. For each $e\in J$ subtract the
+trace map obtained with $e$ broken. Its derivative in $L_e$
+is zero. For the map on $e$ itself, use the differentiated
+splice estimate. For a map on another edge, use the
+coefficient comparison just given and the uniform inverse
+bound for its mixed problem. In either case the mixed
+derivative is bounded by $C e^{-c L_e}$. Hence the bound
+$C\exp(-c\max_{e\in J}L_e)$ holds. Since
+$\partial_{h_e}=-L_e^2\partial_{L_e}$, this exponential
+absorbs every product of powers of the differentiated
+lengths. The graphs therefore extend to the stated order
+in all inverse lengths at once. There is no requirement
+that the lengths grow at comparable rates.
+
+\subsection*{Matching across the cuts}
+
+We can now replace each neck by an equation on traces.
+On the fixed compact cut domains take the fields in $H^m$
+and the equation targets in $H^{m-1}$. At each cut
+include a boundary gauge of order
+$m+1/2$ that puts the tangential trace in the small slice.
+In a common neck gauge, the two resulting traces $u_0,u_L$
+must satisfy
+\[
+           (P_-u_0,P_+u_L)-\mathcal G_L(P_+u_0,P_-u_L)=0
+                   \quad\text{in }H^{m-1/2}.
+\]
+Quotient the two boundary frames by simultaneous constant
+changes of neck gauge. At a break, replacing $\mathcal G_L$
+by $\mathcal G_\infty$ decouples the field equations but
+retains exactly this frame matching. At a single end retain
+the constant frame variable for a framed end and divide it
+out for an unframed end. Spin axes at point joins can be
+fixed locally.
+
+On the compact pieces use full gauge slices. The first-order
+estimate for the covariant derivative, with a compact
+lower-order remainder, gives closed range for the
+infinitesimal action of $H^{m+1}$ gauges on the fields
+with their boundary frames. The remaining constant frame
+redundancies are finite-dimensional. A stabilizer fixing
+the incoming frame is trivial on the first piece, hence
+on each successive piece by matching. The same holds
+infinitesimally. The gauge transformation equation gives
+local properness by extracting convergent gauges relating
+convergent fields. The implicit function theorem therefore
+gives smooth local quotient charts. Neumann Coulomb slices
+also suffice for comparisons on compact domains.
+
+We verify that the matching equation reconstructs an actual solution.
+Extend the boundary gauges into collars, choosing their normal
+derivatives to match the temporal connection components as well.
+The traces now agree across each cut. Even with the loss of one
+derivative in the temporal component the resulting fields are
+$W^{1,p}$ for some $p>2$ and solve the equations weakly.
+In Coulomb gauges they are smooth across the cuts. On compact
+pieces the gauge transformation equation recovers the comparison
+at order $m$ up to the boundary.
+
+We must also check extension at the ends of infinite tails.
+For a through end use the conformal completion of
+Section~\ref{D:trees}. At insertion infinity ASD removability
+applies, and in inverted coordinates of radius $r$ the spinor
+is $O(r^{-3+\eta})$. Indeed inversion contributes $r^{-3}$
+by the conformal Dirac weight, while undoing the cylindrical
+rescaling contributes $r^\eta$. Thus the boundary integral
+in the distributional Dirac equation tends to zero and
+the spinor extends smoothly. At a finite point of a general
+component the decay estimate in ball coordinates gives
+\[
+        A=O(r^{-1+\delta}),\qquad \psi=O(r^{-\eta+\delta})
+\]
+in the neck trivialization, with corresponding differentiated
+bounds. Since $\delta>0$ these fields belong to $W^{1,p}$
+for some $p>2$. They extend smoothly after a gauge change
+with a limit at the point.
+
+\subsection*{Comparison with the completed operators}
+
+At a break fix the geometry, mark positions and path parameters,
+leaving the translations and dilations unquotiented. On each
+completed component smooth defects supported away from the
+special points span the cokernel. Indeed any adjoint kernel
+element annihilating them vanishes away from those points,
+hence everywhere by smoothness. Choose finitely many columns
+that suffice and cut beyond their supports. We show that
+the stabilized cut operator with the split trace maps
+$\mathcal G_\infty$ is surjective and has the kernel of
+the stabilized completed problem with the specified frame
+matching. This transfers the Fredholm index and the effect
+of stabilization to the cut description.
+
+\paragraph{Kernel}
+A vector in the kernel extends down the tails by solving
+the linearized mixed problems. Linear Coulomb gauge and
+weak matching across cuts work as for the fields themselves.
+In completion coordinates the connection variation is
+$O(r^{-1+\delta})$ with differentiated bounds, hence
+$W^{1,p}$ for some $p>2$. This remains true in a removable
+background gauge, since the background connection satisfies
+the same estimate and the equation for the gauge change
+gives it a limiting value. The spinor variation has the
+growth bounds just obtained for the fields, with
+$O(r^{-3/2+\delta})$ on a through end. In each case the
+linearized equations hold distributionally across the
+point. A $W^{2,p}$ infinitesimal gauge transformation
+puts the variation in linear Coulomb gauge, where elliptic
+regularity gives smooth extension.
+
+Conversely, a solution of the stabilized linear equations
+on the completion has a decaying small-slice representative
+on each tail. Uniqueness for the linearized mixed problem
+gives the trace matching equation on restriction. These
+operations respect the gauge quotients in both directions.
+On compact pieces the infinitesimal gauge equation gives
+order $m+1$ from connections of order $m$. On the neck the
+slice normalization leaves only the common constants, and
+at punctures the limiting gauge values act on the frames.
+
+\paragraph{Surjectivity}
+Given arbitrary interior forcing and trace residuals, we
+first realize the trace residuals by a variation supported
+in the collars. In the boundary slice take the two free
+half-traces to be zero and the remaining halves equal to
+the prescribed residuals. The derivative of the graph
+on the free halves then contributes nothing. We also
+choose the normal derivatives of the variation, in order
+from $1$ to $m-1$, to match the interior forcing and its
+first $m-2$ normal derivatives at the cuts. At each step
+the normal symbol maps the next jet onto the corresponding
+equation target. Sobolev trace extension realizes these
+jets, and we can regauge into the compact-piece slice
+without changing the image under the linearized equations.
+
+Subtract this image from the given right-hand side. The
+remaining interior forcing extends by zero in $H^{m-1}$
+to the completion, since its traces through order $m-2$
+vanish. Solve there using the chosen stabilizing columns
+and restrict the solution. It satisfies homogeneous
+equations on the tails and therefore the zero trace
+residuals. Even if the data at the cut are nonsmooth
+the tangential fields have order $m$ in the slice gauge.
+Indeed the spatial gauge inverse remains bounded with
+time derivatives by differentiation of the slice equation.
+Integrating the mean temporal component to fix the residual
+constant also gives order $m$. Adding back the collar
+variation proves surjectivity.
+
+Both comparisons work with some necks held open at fixed
+length, using transmission along those necks and completion
+at the remaining punctures.
+
+\subsection*{Constructing the charts}
+
+For the moment use fixed columns on thick regions in local
+slices. On compact pieces the maps defining the equations
+extend smoothly in each $h$, since the scale at a point
+opening is a constant times $e^{-1/h}$. We have shown
+regularity of the trace maps and surjectivity of the
+stabilized operator at the break. The implicit function
+theorem therefore gives a local reduction in which the
+inverse lengths and mark positions vary freely. Every
+nearby solution occurs in it by smallness on the necks
+and uniqueness for the mixed problems. In particular
+there is no constraint linking the lengths on a stretch.
+Near its infinite end the total length is free and the
+equations have no further dependence on it. We need
+no differentiability of a projection to a compactification
+of the total length.
+
+So far the cuts are fixed in the coordinates of the
+components. Translating a cylinder changes the distances
+to its neighbors. Similarly, changing coordinates on an
+insertion frees us to move its center and change its
+scale. To obtain charts on actual configurations we
+must fix these choices, even at open edges.
+
+\paragraph{Normalizing the components}
+On a nonflat component we use finitely many integrals of
+smooth compactly supported test functions against curvature
+energy, on thick regions. We can choose them transverse
+to the translation orbit of a cylinder or the translation
+and dilation orbit of an insertion. Indeed the finite
+nonzero energy measure is preserved by no nonidentity
+translation or positive homothety. Under iterates of
+a translation a suitable strip of positive mass has
+disjoint images, and under iterates of a homothety the
+same holds for a suitable annulus about its fixed point.
+An infinitesimal motion annihilating all the test integrals
+would preserve the smooth density under its flow, so
+finitely many tests detect all orbit directions.
+
+On a ghost the positions of marks give transverse
+observations. One position suffices on a cylinder, and
+two distinct positions suffice on an insertion. Even
+for unordered positions the diameter and barycenter of
+the set on an insertion rule out dilation and translation.
+When a mark is an attachment site we continue its
+position on the parent by the gluing center after opening.
+
+To understand the normalizations on overlapping boxes,
+consider a change of parent coordinates $x\mapsto F(x)$.
+For a child centered at $x_0$ with scale $\rho$ in parent
+units, first recenter at $F(x_0)$. In child units the
+resulting change is given by
+\[
+               y\longmapsto
+     \frac{F(x_0+\rho y)-F(x_0)}{\rho}.
+\]
+It extends smoothly to $D F(x_0)y$ at scale zero.
+In normalized spin axes the limiting map is a similarity.
+We can now adjust the center by $\rho$ times a bounded
+offset and the scale by a positive factor. Repeating
+this procedure from parent to child keeps even the
+innermost coordinate changes bounded with derivatives.
+On a through chain the corresponding adjustments are
+bounded translations, redistributing length between
+adjacent necks.
+
+Use the offsets in child units, the relative scale factors
+and the cylinder translations as variables in the
+normalization conditions. At a break the derivative of the parent
+position with respect to the child offset vanishes,
+since the offset enters with a factor $\rho$. Thus the system is block triangular
+in tree order at the central tree, with invertible diagonal
+blocks by the transverse choices of observations. The
+finite-dimensional implicit function theorem fixes these
+variables uniquely nearby. A change of scale by a smooth
+positive factor or a shift of cuts adds a bounded smooth
+term $b$ to $L$. In inverse lengths the change is
+\[
+                    h\longmapsto \frac{h}{1+bh},
+\]
+which is regular at zero.
+
+The dimension count now follows from additivity of $I$.
+Each additional cylinder removes one translation, and
+splitting a stretch removes one length parameter. Each
+insertion removes five parameters while adding four for
+its attachment site. Thus each additional break costs
+one dimension, recovered by opening that edge. The
+normalizations are transverse also on the strata where
+some of the edges remain broken.
+
+\paragraph{Frame comparisons}
+We check regularity of the frame change under these
+reparametrizations. First compare the slice frames to
+parallel transport along a common generator of the neck.
+In either description the correction satisfies a transport
+ODE with coefficients exponentially decaying into the two
+halves. For a change of slicing, solve the small Coulomb
+slice equation locally on overlapping bands, choosing
+the residual constant near the identity. Removing the
+mean temporal component then requires an ODE with the
+same decay. Along the comparison line the speed in the
+other cylindrical coordinates stays bounded. At fixed
+component data its deviation from the limiting paths on
+either half is exponentially small in $L$, by the estimate
+for the relative shift of center.
+
+On a half measured from its own cut, the coefficient
+of the transport ODE and its data derivatives decay
+exponentially in distance from the cut. Its difference
+from the limiting coefficient, with derivatives, is
+exponentially small in $L$ by the splice and coordinate
+estimates. Integration up to $L/2$ costs at most a factor
+of order $L$ in the latter estimate. The omitted tail of
+the limiting transport is exponentially small, as are the
+endpoint terms from differentiating at the moving middle.
+The differentiated ODE thus gives the split frame
+comparison up to exponentially small errors, also after
+differentiating in $h$. When the data vary we also
+differentiate the split transport and the initial frames
+at the cuts. Their contributions are regular by the
+integrable decay and the compact-piece comparisons.
+At a puncture the resulting frame is the limiting frame.
+For spin frames orthonormalization removes the positive
+scale factor.
+
+\paragraph{Uniqueness on overlaps}
+Openings of fixed finite length simply give extra cuts
+on an unbroken component. If one description uses
+additional normalizations there, transversality persists
+by openness from the nearby broken description.
+It remains to exclude identifications outside the local
+uniqueness neighborhood. Suppose two sequences of
+descriptions tend to the central tree and represent
+the same configurations. The uniqueness argument of
+Section~\ref{D:trees} matches their nonflat scales and
+marks. The identifications converge along a
+subsequence to an automorphism of the central framed tree,
+which is trivial. Gauge comparison on compact sets and
+the neck estimates then put the changes inside the local
+uniqueness neighborhood. This argument works also with
+defects tending to zero, since detection of scales used
+only convergence on compact sets and smallness on necks.
+
+\subsection*{Topology of the solution space}
+
+Restricted to the unperturbed solutions, these charts give
+precisely the convergence of Section~\ref{D:trees}. Indeed,
+convergence on compact sets gives Sobolev convergence on
+the cut domains modulo gauge, and frame convergence
+identifies the limiting boundary frames up to the common
+constants. Conversely, convergence of the cut data gives
+convergence on compact subsets and uniform smallness on
+the necks by the mixed problem.
+
+Using increasing compact cut domains and decreasing
+tolerances in the tests gives countable local bases.
+A box with stricter bounds lies in the interior of a
+box with looser ones. Indeed, near a point of the smaller
+box, further openings change the existing compact pieces
+by ordinary coordinate changes, and the length, frame and
+neck estimates persist within the looser bounds.
+First countability and uniqueness of limits now give
+Hausdorff separation. Each fixed tree stratum has a
+countable base from the ordinary elliptic configuration
+quotients with frames, marks and the group normalizations.
+The union over our finitely many types is therefore
+Lindelöf. Together with sequential compactness this
+gives compactness.
+
+\subsection*{Configuration-dependent sources}
+
+So far we have used fixed columns. To arrange agreement
+on faces, we must transport columns by gauges and
+coordinate changes that depend on the unknown field.
+Pullback by a moving diffeomorphism loses a derivative.
+We therefore solve the equations with a free source
+first and only then impose the desired formula for the
+source. The loss of regularity occurs in a map whose
+target already has one derivative fewer than the fields.
+
+Here are the operations allowed in forming a source.
+In fixed boxes take smooth local slices on compact pieces,
+use finite-dimensional observations of fields, positions
+and frames, and transport smooth defects in local gauges.
+For example, one can write the columns on relatively
+compact balls in Neumann Coulomb gauges, fixing the
+remaining constants by comparison with the configuration
+in a local slice. This comparison gains a derivative
+in the gauge transformation. The scalar observations
+can use low Sobolev orders. We also allow pullback by
+smooth moving coordinate changes, keeping the support
+in the interior of the boxes throughout.
+
+At fixed coordinates the slice operations are smooth
+on fields of sufficiently high order. Pullbacks in
+varying coordinates are strongly continuous at the same
+Sobolev order, continuous in operator norm one order
+down, and jointly $C^1$ in the coordinates and the
+field one order down. In particular the transported
+sources are $C^1$ into order $m-1$ for fields of order
+$m$. Each further differentiation of a moving pullback
+may cost one more derivative. On the necks and on
+collars free of defects, interior estimates on smaller
+bands give as many derivatives as needed.
+
+\paragraph{Elimination of the free source}
+In the fixed cut domains choose columns identifying a
+finite-dimensional space $E$ with a complement to the
+range of the linearization at the base solution. Split
+the space of $H^{m-1}$ sources supported in fixed thick
+regions containing all the columns as $E\oplus F$
+using projections defined by smooth tests. For arbitrary
+small $w\in F$ write the source as $e+w$, $e\in E$.
+With $e$ as an unknown the linearization is surjective.
+The implicit function theorem now gives smooth functions
+$x=x(z,w)$ and $e=e(z,w)$ where $x$ denotes the fields
+and $z$ collects kernel and geometric parameters.
+These fields already solve the homogeneous equations
+near every cut, so all the frame and neck comparisons
+are available.
+
+Let $a(x,\lambda)$ be the prescribed source with
+parameters $\lambda$ and $a(x,0)=0$. We must impose
+\[
+       w=P_F a(x(z,w),\lambda),\qquad
+       e(z,w)=P_E a(x(z,w),\lambda).
+\]
+Since $D_x a(x,0)=0$, the first residual has identity
+derivative in $w$ at $\lambda=0$. Solve it for $w$
+and substitute in the second equation. With geometry
+fixed this finite-dimensional residual has surjective
+derivative exactly when the columns of $D_\lambda a$
+span the original cokernel. Indeed solving with a free
+source has eliminated the range of the original
+linearization, leaving the obstruction in $E$. Thus
+both steps use the ordinary $C^1$ implicit function theorem.
+
+\paragraph{Higher derivatives and changes of charts}
+Perform the reductions at successive Sobolev orders
+with the same finite-dimensional kernel coordinates.
+Smooth tests on thick regions, together with geometric
+and frame data, separate the linearized solutions by the
+cut description and hence suffice to choose these
+coordinates. By uniqueness the reductions at different
+orders agree near the center.
+
+To gain a parameter derivative, take difference quotients
+of the differentiated implicit equations. One Sobolev
+order down, the terms involving known derivatives
+converge by the composition estimates. The remaining
+term is the linearized operator applied to the new
+difference quotient. With kernel coordinates prescribed,
+this operator has a bounded inverse at the lower order,
+so the difference quotient converges there as well.
+Starting at sufficiently high order and shrinking the
+neighborhood at finitely many steps gives $C^k$
+regularity. Changes of chart or cut can be treated
+the same way, or by reading off the new kernel
+coordinates directly. Across a cut the equations
+are homogeneous. Interior Coulomb gauges there, elliptic
+regularity and the gauge transformation equation give
+the required orders in smaller boxes, also for
+differentiated observations.
+
+Finally, on an unbroken stratum we may compare these
+reductions with reductions on the completion, including
+at infinite tails. Differentiated decay gives regular
+dependence of the connections in $W^{1,p}$ for some
+$p>2$ in completion coordinates. Put them in a small
+Coulomb slice by $W^{2,p}$ gauge transformations.
+At a finite point the spinors obey the same Sobolev
+bound. At through ends and insertion infinity, first
+bootstrap the ASD connection, then apply interior
+Dirac estimates starting from the growth bounds used
+for removability, which hold also for parameter
+derivatives. This gives regular dependence of the
+smooth completed fields to the required orders.
+Conversely, restriction of completed fields gives
+regular observations up to the ends, with differentiable
+frame comparisons by exponential decay. Thus source
+formulas involving observations on the necks can also
+be used in local reductions on completions by restricting
+them to fields of sufficiently high order.
+\end{proof}

@@ -1,0 +1,215 @@
+\subsection{Compactness and separation}
+
+A limit records the scale at which each group of bubbles separates
+and the identification of frames across each break. We first specify
+convergence with these data and prove subsequential compactness
+and uniqueness of limits. Section~\ref{subsec:path-neck} constructs
+local charts for this convergence and deduces compactness and
+Hausdorff separation.
+
+\paragraph{Opening a tree}
+To compare a sequence with a given tree, choose coordinate
+neighborhoods, or \emph{boxes}, centered on its vertices.
+We allow some edges to open. Opening a through edge joins two
+fixed cuts by a cylinder of length $L$, using translations on
+cylinder vertices. When all the edges between the two summands
+of a stretch open, the stretch length is the \emph{sum} of their
+lengths, up to offsets determined by the cuts. As long as one
+of these edges remains broken the stretch is infinite and the
+other lengths are unrestricted.
+
+To open a point edge, view a neighborhood of the attachment
+site at a scale $\rho$ small in parent units. In a parent chart
+with axes given by the spin frame, the child coordinate $y$
+corresponds to $x=x_0+\rho y$. For descendants we repeat this
+operation in child coordinates, orthonormalizing for the
+rescaled metric. We read marks in the coordinates of their
+own vertices. Centers, scales and cylinder translations used
+to describe open edges are choices of coordinates. The
+configuration itself consists of the fields and marks on each
+unbroken portion and the frame identifications at the remaining
+breaks, modulo the symmetries specified above.
+
+After passing to subsequences we can keep fixed the set of
+edges that open. For convergence to the tree we require
+$L\to\infty$ at through openings and $\rho\to0$ at point
+openings. In the corresponding boxes the fields must converge
+smoothly modulo gauge on compact subsets away from special
+points, and the marks and frame identifications must converge.
+At a point opening the spinor in child units is $\rho^\eta$
+times its value in parent units, where $\eta=1/2$. This
+scaling makes the coefficient of the curvature prescription
+tend to zero, as required for the insertion equation.
+
+There must also be no concentration between the boxes. On any
+unit band receding from both cuts, the fields must converge
+in local gauges to the flat connection and zero spinor.
+For point necks use logarithmic radial coordinates and multiply
+the spinor by the running radius to the power $\eta$. Impose
+the same smallness far out on end tails and near final marks.
+
+\paragraph{Comparing frames}
+Across an opening, compare the two frames by parallel transport
+along a generator of the cylinder, between cuts deep in the two
+ends. Use gauges converging locally to end gauges of the limiting
+components. First take the limit along the sequence at fixed
+cuts, then move the cuts to infinity. On a tail use transport
+to the end. Lemma~\ref{lem:path-glue} proves exponential decay
+away from the cuts for small solutions on a neck in a common
+frame. In particular the transport error beyond depth $T$ on
+either half is $O(e^{-cT})$, uniformly in the length. Together
+with compactness of the frame group this gives convergence
+along a subsequence. Changing the generator amounts in the
+limit to identifying points by flat transport within each slice.
+
+We can thus test closeness on large compact pieces, smallness
+in gauges on intervening unit bands, and agreement of frames
+by these transport comparisons. By interior regularity,
+sufficiently high finite Sobolev orders suffice for the tests.
+
+\paragraph{Extracting the through chain}
+Within the charge and mark bounds above, consider first a
+sequence of unbroken solutions. Pass to a subsequence on which
+the geometry parameters converge, allowing infinite stretch
+length. The spinor and energy bounds give smooth local
+convergence modulo gauge away from finitely many concentration
+points, and the limit extends across them by the argument of
+Proposition~\ref{D:puncture}. On an infinite autonomous end
+the limiting spinor is bounded and satisfies
+$\Delta |\psi|^2+c|\psi|^2\le 0$ for some $c>0$.
+Comparison with exponential barriers on finite subcylinders
+gives decay. Finite energy gives ASD removability at the end,
+and even boundedness of the cylindrical spinor suffices for its
+extension. An entire cylinder obtained as a translated limit
+therefore extends at both ends and has zero spinor.
+
+On the ends and the stretching neck, choose a maximal list of
+translations escaping the main pieces and each other for which
+the translated limit is nonflat, has a concentration point, or
+carries a mark. Here and below we allow further subsequences
+in forming a maximal list. Each translation accounts for a
+mark or for at least a fixed amount of energy on a bounded
+interval. For a concentration this follows from the
+small-energy threshold, and for a nonflat limit from energy
+quantization on the round completion. The intervals become
+disjoint, so the list is finite. For a cylinder problem on
+its own we allow all translations before quotienting by the
+common translation. Ordering the resulting levels by time
+gives the through chain.
+
+By maximality, bands receding from the selected levels and
+main pieces converge locally to flat with zero spinor.
+Small energy on each unit band alone would allow a positive
+amount of energy to spread out over a long gap. To exclude
+this, take a continuous lift of the Chern--Simons function
+on the slices, normalized in each gauge factor to have integer
+ambiguity. Deep in a gap its values are uniformly close to
+integers. By continuity they stay close to the \emph{same}
+integer throughout that gap. The difference of the values
+at its two deep cuts therefore tends to zero, independently
+of the distance between them. By Chern--Weil transgression
+this difference, up to sign, is
+\[
+  \frac{1}{4\pi^2}\int_{\text{gap}}
+        (|F_i^-|^2-|F_i^+|^2)
+\]
+for the $i$th factor. On an autonomous cylinder $F_i^+=0$,
+so there is no energy loss. In particular the list for a
+cylinder on its own cannot be empty. An empty list would
+exclude both marks and positive charge, contrary to stability.
+
+\paragraph{Extracting the insertion trees}
+At each concentration we look for rescalings
+$x=x_n+\rho_n y$, with $\rho_n\to0$, on which the limiting
+connection is nonflat. Two rescalings are distinct for this
+purpose if their relative translations and dilations leave
+every compact subset of the translation-dilation group.
+Choose a maximal list of pairwise distinct rescalings in this
+sense. On each, the rescaled spinor tends to zero and the
+equations converge smoothly in their coefficients to the
+autonomous equations. The same compactness estimates apply
+away from concentrations. By removability each ASD limit
+extends over those points and infinity. Each nonflat limit
+thus accounts for a quantized amount of energy. These amounts
+add, since one can measure them up to arbitrarily small
+errors on compact regions away from concentrations, disjoint
+in the original manifold for large $n$. This bounds the
+size of the list.
+
+Every concentration seen at any scale must contain a listed
+nonflat rescaling at a finer scale. Indeed, isolate it within
+a collar of smooth convergence. In the enclosed region take
+a ball of least radius carrying a fixed positive energy below
+the small-energy threshold. Its radius tends to zero in the
+current units and its center approaches the concentration.
+In its own units, minimality excludes concentration on
+compact sets, while the energy on the unit ball gives a
+nonflat limit. If the list contained no such finer scale,
+we could add this one.
+
+We now place the listed centers and marks on a tree. Pass to
+subsequences giving limiting positions. Group together those
+that coincide on the parent, and view each group at the
+largest of its diameter and its listed scales. A single mark
+can simply remain on the parent. If a listed scale is
+comparable to the new radius, use its nonflat component.
+Otherwise the diameter determines the radius and at least
+two positions are distinct in the new units. This gives
+a stable ghost. Repeat for the remaining coincidences at
+finer scales. At each step we either use a listed component
+or separate a group, so the procedure terminates.
+
+The fields are small on the intervening annuli far from
+both cuts. Failure would give a further nonflat limit, or
+a concentration away from the listed finer scales, both
+excluded above. The Chern--Simons argument on these annuli
+shows that charge adds across point breaks as well. Since
+$F^+$ is bounded in the original metric, its energy on the
+shrinking annuli tends to zero. Hence the anti-self-dual
+energy there tends to zero too.
+
+For an insertion problem on its own we first normalize
+translations and scale so nothing escapes to infinity. In
+the nonflat case choose $\varepsilon>0$ below the small-energy
+and quantization thresholds. Map to the unit ball a ball of
+least radius containing all the marks and all but
+$\varepsilon$ of the curvature energy. On the round completion
+there can now be no concentration at infinity. If the limit
+is flat, there must be at least two distinct special points
+in $\mathbb R^4$. Otherwise all marks and energy converge to
+one point, by smooth ASD convergence off that point, and a
+smaller ball would eventually suffice. For a ghost we center
+the marked set and normalize its diameter to one.
+
+\paragraph{Uniqueness}
+The construction, including the frame comparisons, proves
+subsequential compactness. For an already broken sequence
+we first fix its tree type by passage to a subsequence and
+apply the construction vertex by vertex, treating attachment
+sites as marks.
+
+To compare two limiting descriptions, observe that each
+nonflat component is detected on an open set away from
+special points. A translation or rescaling escaping all
+the listed ones gives a flat limit off any finer
+concentrations. Indeed, compact regions away from the finer
+scales either lie in the small-field bands or shrink inside
+a region of smooth convergence. Thus the two descriptions
+match at all nonflat scales. The finer scales and marks
+also locate the through levels that support them. The
+remaining ghost levels are forced by separation of the
+marked and attaching positions.
+
+On corresponding boxes the relative translations and
+dilations are now bounded, with dilation ratios bounded
+away from zero. After passage to a subsequence they converge
+to coordinate changes on the components. On compact sets
+the gauges relating the two descriptions also subconverge
+by the first-order gauge transformation equation. Exponential
+decay in the frame comparison makes these limiting gauge
+changes compatible across each break. This gives an isomorphism
+of the limiting trees. In an already broken sequence, each
+persistent break corresponds to a break in either limit.
+There are only finitely many assignments of the persistent
+breaks, so after a further subsequence the comparison applies
+component by component.

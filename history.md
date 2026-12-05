@@ -2,6 +2,21 @@
 
 For any withdrawn papers, their README files explain the gap and link to the retracted manuscript. For any updated papers, previously published editions remain accessible through the version notes in their README.
 
+## December 4, 2026
+
+**New Results Added**
+
+*Exotic four-spheres and the smooth Poincaré conjecture* ([family 381](CONTENTS.md#family-381)). Six manuscripts give two approaches to constructing exotic four-spheres, one using Khovanov homology and the other using nonabelian monopoles. They also establish results on smooth knotting, the Yamabe invariant, and connected sums.
+
+- [Exotic four-spheres detected by Khovanov homology](preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf)
+- [Gluing, sweep operators and skein width in dimension four](preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf)
+- [A smoothly knotted two-sphere with infinite cyclic knot group](preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf)
+- [Polynomial monopole degrees and infinitely many exotic four-spheres](preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf)
+- [The exact Yamabe invariant of an exotic four-sphere](preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf)
+- [The connected-sum monoid of smooth homotopy four-spheres](preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf)
+
+The accompanying Lean proof establishes that a smooth four-manifold exists which is homeomorphic but not diffeomorphic to the standard four-sphere.
+
 ## November 24, 2026
 
 **New Results Added**

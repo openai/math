@@ -1,0 +1,351 @@
+\section{Extracting polynomial degrees}\label{D:app}
+
+Proposition~\ref{D:product} gives multiplicative classes for each
+finite diagram. The choices in two diagrams need not agree.
+We will express all the requirements on $\nu$ as linear
+equations over $\mathbb Q$. It will suffice to realize any
+finite set of these equations by real numbers from a single
+diagram.
+
+For a twice-punctured problem on $X$, put
+\[
+               v_X= 8\,\operatorname{ev}(C_{X,q_*}).
+\]
+Since $I(q_*)=\dim G$ and the tag condition gives local freeness,
+this evaluation is defined by Lemma~\ref{D:current}(3).
+The factor eight compensates for the ineffective center.
+The notation $v_X$ suppresses both the diagram and the choice
+of problem on $X$. To equate values for two occurrences of the
+same oriented diffeomorphism type, include a path joining the
+two problems. To evaluate on an ordered connected sum, include
+the stretches that form it two pieces at a time. Repeated
+factors use the same series with separate copies of the tag
+space.
+
+If we puncture a clean endpoint as in Proposition~\ref{D:puncture},
+$v_X$ equals its degree. Indeed, without final marks, a nontrivial
+break requires some positive charge on a cylinder or insertion
+by stability. At total charge $q\le q_*$ this leaves the main
+piece with charge strictly below $q_*$, which is impossible.
+The only contribution to $C_{X,q_*}$ is therefore the unbroken
+problem at $q_*$, with the constant terms of $U$ and $U^{-1}$.
+Leave this problem unperturbed in Lemma~\ref{D:removelem}.
+The comparison with the completion and the remark following
+Lemma~\ref{D:current} identify its evaluation with the clean
+degree divided by eight.
+
+\subsection{After forgetting the tags}
+
+\begin{lemma}\label{D:untag}
+Let $\overline C$ denote the image of $C$ in cohomology on
+transports alone. Then $\overline C_{X,q}=0$ if $q$ has a
+negative coordinate. For any homotopy spheres in the diagram,
+we may arrange that $\overline C_{X,0}=1$.
+\end{lemma}
+
+\begin{proof}
+On the quotient of decorations by the output action, every
+input stabilizer is contained in the stabilizer of the tag.
+A negative coordinate forces the latter to have rank less
+than four. Lemma~\ref{D:current}(2) gives the first assertion.
+
+At charge zero on a homotopy sphere we will separate out a
+single framed point with full stabilizer. It contributes the
+unit. We then need a stronger tag condition on the rest of the
+problem to apply the same vanishing argument. We may choose
+a separate punctured problem for this calculation and include
+paths to the other occurrences of the sphere. The comparison
+of Proposition~\ref{D:product} commutes with forgetting
+the tags, since embeddings of tag lists leave transports
+unchanged. Thus the original problems may still be used in
+products, with their original lower charge bounds.
+
+\emph{The trivial flat point.}
+On the completion, make the spin Dirac operator invertible
+by a quaternionic-linear zeroth-order perturbation in a ball
+away from the punctures where $f>0$. To see that this is
+possible, recall that the index is zero. If the kernel is
+nonzero, choose nonzero elements of the kernel and cokernel.
+By unique continuation both are nonvanishing on dense open
+sets \cite{Aronszajn}, as follows by composing each equation
+with its formal adjoint. At a common nonzero point in the
+ball choose a quaternionic-linear variation taking the first
+value to the second. Localize it there to obtain a nonzero
+pairing. The induced map from kernel to cokernel is the first
+variation of the finite-dimensional reduction, so a small
+perturbation decreases the nullity. Repeat until it is zero.
+Twist this modified operator for our equations. At the trivial
+connection the quaternionic orientation of
+Lemma~\ref{D:orientlem} is preserved.
+
+An interior solution fixed by a maximal torus has zero spinor.
+Indeed the torus contains the central sign in the first factor,
+which acts as $-1$ on spinors. The connection is then ASD, and
+at zero charge it is flat. Since $X$ is simply connected the
+framed flat locus is one point. The framed ASD operator there
+is regular, and the spinor operator is now invertible. Thus
+the point is isolated and has sign $+1$. Leave it unperturbed,
+with no stabilization, zero tag and the transport given by
+flat identification of the two frames. In equal frames its
+current identifies the output and input universal connections,
+as follows by making the outgoing connection input-basic.
+After forgetting the tag this is the unit.
+
+\emph{The remaining cycle.}
+At a broken solution of total charge zero, stability forces
+positive charge in at least one coordinate away from the main
+vertex. That vertex therefore has a negative coordinate and
+the stabilizer of the tree has less than full rank. Together
+with the interior calculation this gives the rank bound
+everywhere except at the isolated point. It persists under
+sufficiently small perturbations on the compact remainder.
+
+On this remainder require also that the stabilizer of
+$\tau(t)$ have rank less than four for generic $t$. To use
+Lemma~\ref{D:decor} we check openness and compatibility with
+the boundary prescriptions. For ordinary vectors the rank
+condition is open by the slice theorem. Away from finitely
+many values of $t$, the stabilizer Lie algebra has a basis
+rational in $t$, by row reduction. Its rank is the minimum
+dimension of the centralizer of an element. In the rational
+basis, the matrix of the adjoint action of an element is
+linear in its coordinates. The largest size of a minor that
+is not identically zero in those coordinates is constant off
+a finite set of $t$'s. Hence the rank is generically constant.
+As in Section~\ref{D:corr}, it suffices to check the condition
+at one value, proving openness for polynomial tags.
+
+At a through break the separated cylinder with all its breaks
+has positive charge in some coordinate. At a point break
+the insertion with its breaks does too. In either case the
+complementary piece has a negative coordinate, so its
+prescribed tag already enforces the rank condition.
+
+Subtract the isolated point's current from $(U^{-1}\Phi_X U)_0$.
+Every remaining term is a current on the open subset with the
+stronger tag condition. Indeed, a nonconstant term from $U$
+or $U^{-1}$ requires a negative coordinate on the main factor,
+and transport preserves the rank condition. The sum is closed
+even as a current on this smaller open set. To see this, note
+that pushforward by open inclusion is injective on currents.
+In each test degree a current has compact support, so one
+may multiply a test by an output-invariant cutoff equal to one
+near that support and extend by zero. Lemma~\ref{D:current}(2)
+now kills the remaining class upon forgetting the tags.
+\end{proof}
+
+\subsection{Vanishing of high mixed differences}
+
+Forgetting all the tags kills the very coefficient at $q_*$
+that we wish to evaluate. The key is that for each decomposition
+of $q_*$ among the factors, at most four tags are needed for
+local freeness. We can therefore use Lemma~\ref{D:untag} on
+all the other factors.
+
+Fix a tuple $M,Z_1,\ldots,Z_k$ as in Theorem~\ref{D:poly}
+and put $S=S^4$. Choose one punctured problem for each factor,
+including $S$. Let $-L$, with $L>0$, bound from below the
+sum of the four coordinates of every charge occurring in
+any of these single problems. Proposition~\ref{D:product}
+preserves this bound as the diagram is enlarged. Write
+$\Delta_j f(n)=f(n+e_j)-f(n)$ for forward difference in the
+$j$th multiplicity.
+
+\begin{proposition}[Bound on finite differences]\label{D:order}
+For the fixed choices above, any finite collection of mixed
+forward differences of order $r>5L+1$ at zero multiplicities
+can be made to vanish simultaneously for the values $v$.
+\end{proposition}
+
+\begin{proof}
+For a difference $\Delta_{j_1}\cdots\Delta_{j_r}$ at zero, include
+the $2^r$ ordered sums
+\[
+                   M\# Y_1\#\cdots\# Y_r,\qquad
+                    Y_i=Z_{j_i}\ \text{or } S.
+\]
+The two choices count separately even if the manifolds agree.
+Choosing $S$ leaves the diffeomorphism type unchanged and
+gives a minus sign at that position. Include paths from these
+sums to the problems with the standard spheres omitted. This
+identifies the values without requiring $C_S$ to be the unit.
+By the connected-sum law, the difference is eight times the evaluation of the coefficient
+at $q_*$ in
+\[
+                 C_M\prod_{i=1}^r(C_{Z_{j_i}}-C_S).
+\]
+Embed the two tag lists in each difference in a common list,
+keeping the lists at different positions separate.
+
+Fix a decomposition of $q_*$ into charges for the $r+1$
+positions. Choose a position with negative $A$-coordinate, one
+with negative $B$-coordinate, one with negative $C$-coordinate,
+and one with negative coordinate sum. These exist since the
+three coordinates of $q_*$ are $-1$ and its sum is $-3$.
+They occupy at most four positions, and the same choices work
+for every term in the expansion at this decomposition.
+
+We claim that the scalar is unchanged if we forget the tags
+at all other positions \emph{before} multiplying. Indeed, first
+multiply into the open set of decorations where the chosen
+tag summands alone enforce the conditions at $q_*$. Composition
+lands there because transports act by conjugation on the
+stabilizers at generic $t$. From this open set there are two
+maps. Inclusion gives the usual target for the product.
+Projection discards the unchosen tag summands. All three
+spaces have locally free input action after quotienting by the
+output group, so both maps preserve evaluation by
+Lemma~\ref{D:current}(3).
+
+Under projection the product factors through the corresponding
+forgetful maps on the individual factors. Indeed the transport
+is $p_0\cdots p_r$ and the tag at position $i$ enters only
+through the summand $p_0\cdots p_{i-1}\tau_i$. Pulling a test
+back by this formula and applying currents from last to first
+gives the iterated product by intermediate basicness, as in
+Section~\ref{D:corr}. If the test ignores a tag at the output
+of this formula, its pullback ignores the corresponding input
+tag. All transports are retained. For this fixed decomposition
+we use the composition map for all positions at once. There
+is no requirement on the stabilizers of partial products after
+forgetting. The graded Leibniz rule gives a
+multilinear map on the cohomology of the individual targets,
+with tags only at the chosen positions.
+
+By Lemma~\ref{D:untag}, every unchosen difference factor
+therefore vanishes in charges with a negative coordinate, and
+its coefficient at zero is $1-1=0$. Each such factor in
+a nonzero contribution must have coordinate sum at least one.
+There are at least $r-4$ of them. The initial factor and at
+most four chosen differences have sum at least $-L$ each.
+Consequently
+\[
+                         -3\ge -5L+(r-4),
+\]
+which proves the bound. A finite collection uses the same
+single problems and a diagram containing all words needed
+for the differences.
+\end{proof}
+
+\subsection{The factor from a cyclic fundamental group}
+
+In Theorem~\ref{D:poly}(3), take the pieces in the order
+$Z,M$, with the punctured clean endpoint on $Z$. This puts
+the frame action by which we must divide on the clean piece.
+On $M$ use the positive scalar curvature neck construction
+\cite{GromovLawson} to choose a metric with positive scalar
+curvature and cylindrical ends. Use no Dirac modification.
+The Dirac-square identity with $f\ge0$ forces the spinor to
+vanish, so the connection is ASD and its charge is nonnegative.
+
+Consider the coefficient at $q_*$ of the product. If the
+problem on $M$ or a term in the conjugation contributes
+positive charge in any coordinate, the charge on $Z$ is
+strictly below $q_*$, which cleanness excludes. Thus the
+only charges are $(q_*,0)$ and the conjugation contributes
+only constant terms. At zero charge on $M$ there are no
+breaks and all solutions are flat. We may leave both interior
+problems unperturbed.
+
+\emph{Which degree occurs on $M$?}
+The geometric product is the bundle of stabilized framed
+spaces for $M$ associated to the outgoing frame bundle on
+the stabilized space for $Z$. As in Proposition~\ref{D:order},
+we can evaluate on the open target where the tag from $Z$
+alone ensures local freeness. Pull back a connection for the
+input action from this tag space. Both the orbit volume and
+the Thom factors of $Z$ then come from the base. Since
+$I(0)=0$, the total Thom degree for $M$ equals the stabilized
+fiber dimension. Fiber integration takes only the vertical
+part of these Thom forms and gives the ordinary \emph{framed}
+degree on $M$, with no sign since the dimensions are even.
+Denoting this integer by $\eta_M$, we obtain
+\[
+                     v_{Z\# M}=\eta_M v_Z.
+\]
+
+\emph{Parity of the framed degree.}
+The framed flat locus is $\operatorname{Hom}(\pi_1 M,G)$.
+The group $\pi_1 M$ is cyclic and hence equals its
+abelianization, which has odd order. In each $SU(2)$ factor
+the image of a generator belongs to one of finitely many
+conjugacy orbits. These are the identity point and two-spheres.
+The components of the framed locus are products of these orbits.
+
+At a flat connection, the Dirac kernel vanishes by positive
+scalar curvature on the cylindrical manifold. The comparison
+with the completion in Lemma~\ref{lem:path-glue} identifies
+the kernels, and index zero then gives zero cokernel as well.
+It remains to consider the framed ASD deformation operator.
+An infinitesimal ASD deformation $a$ satisfies $d_A^+a=0$
+and hence $d_Aa=0$, since the integral of
+$\operatorname{tr}(d_Aa\wedge d_Aa)$ vanishes by flatness
+and Stokes' formula on the completion. First cohomology with
+the adjoint local system vanishes. Indeed, on the finite
+universal cover the system is trivial and the first cohomology
+vanishes. Averaging a primitive over the deck group gives a
+primitive downstairs. Thus the framed kernel is exactly the tangent to the framing
+orbit.
+
+The degree on each orbit is therefore the integral of the
+Euler class of the cokernel bundle, with relative orientation
+from the determinant. Indeed, in a surjective stabilization
+the derivative of the parameter section identifies the normal
+bundle of the orbit with its image in the parameter bundle.
+The quotient by this image is the cokernel, whose Euler
+class remains after integration in the normal directions.
+
+Each gauge factor has framed ASD index zero at charge zero.
+Over an orbit $S^2$ its cokernel is consequently a homogeneous
+real plane bundle. The circle stabilizer acts on the oriented
+plane with even weight, since $-1$ acts trivially throughout
+the ASD complex. The Euler number is, up to sign, this weight
+by the Hopf fibration $SU(2)\to SU(2)/S^1$. Over a point
+orbit the cokernel is zero. On products of orbits the
+cokernel is the direct sum of the bundles from the factors.
+Thus every component containing a two-sphere contributes
+an even number, and the trivial representation contributes
+one modulo two. This proves that $\eta_M$ is odd.
+
+\subsection{A simultaneous rational extension}
+
+Use one unknown per oriented diffeomorphism type in the domain
+of Theorem~\ref{D:poly}. Fix the test problem giving $\eta_M$
+for each eligible $M$, and the choices giving $L$ for each
+tuple in Proposition~\ref{D:order}. Prescribe the clean degrees,
+the equations for the cyclic factors and the vanishing of the
+mixed differences in that proposition. These are linear
+equations with rational coefficients and right-hand sides.
+
+For any finite subsystem, combine the diagrams just constructed
+and include paths equating values for all repeated occurrences
+of a diffeomorphism type. If different calculations call for
+different parts of a problem to be left unperturbed, take
+separate copies joined by a path. Make all auxiliary choices
+simultaneously on the resulting diagram. Its values $v_X$
+give a real solution of the subsystem.
+
+Let $V$ be the free rational vector space on the oriented
+diffeomorphism types. Each equation prescribes the value of
+a linear functional on a vector of $V$. Any linear relation
+among these vectors uses only finitely many equations, so
+the real solution of that subsystem forces the same relation
+among the prescribed rational values. We obtain a
+$\mathbb Q$-linear functional on their span. Extend it to
+$V$ and denote its value on the basis vector of $X$ by
+$\nu(X)$.
+
+Finally, write $f(n)$ for the restriction of $\nu$ to the
+connected sums of a fixed tuple, and $\Delta_j$ for the
+forward difference in $n_j$. Expanding the shift operators
+$(1+\Delta_j)^{n_j}$ gives
+\[
+              f(n)=\sum_{0\le \alpha\le n}
+              (\Delta^\alpha f)(0)\prod_{j=1}^k
+              \binom{n_j}{\alpha_j}.
+\]
+All terms with $|\alpha|>5L+1$ vanish by the imposed
+equations of Proposition~\ref{D:order}. The remaining finite
+sum, extended to all $\alpha$ in this degree range using
+$\binom{n_j}{\alpha_j}=0$ for $\alpha_j>n_j$, is a polynomial
+over $\mathbb Q$. This proves Theorem~\ref{D:poly}.

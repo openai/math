@@ -1,0 +1,955 @@
+\section{Separation and collision of weights}
+
+Giving different strands different weights allows them to
+pass through one another. We need to control two limits of
+this operation. At coincident weights we recover the original
+theory. In a suitable family with widely separated weights,
+a special fiber gives a tensor product of independent theories.
+The local crossing calculation will exhibit the difference of
+the two weights as the only possible denominator of a passage.
+
+The comparison after gluing is more subtle. A bar may involve
+infinitely many indices, with no uniform bound on the number
+of passages. We compare the systems at finite orders in the
+increments of the weights, where the comparisons commute
+with gluing, and take inverse limits only afterward.
+\subsection{The affine disk calculation}\label{eval:disk}
+
+The weight-difference deformation of a link complex goes back to
+Batson and Seed \cite{BatsonSeed}. Its link-cobordism formulation
+was developed by Gujral and Levine \cite{GujralLevine}. We work on full disk categories. The two local operations we need are identifying equal weights
+and interchanging strands whose weights have invertible difference.
+
+Fix a finite nonempty set $I$ and write
+$S_I=\Lambda[w_i\mid i\in I]$, where $\Lambda$ is the coefficient
+ring of the integral disk construction and each $w_i$ has bidegree
+$(2,-2)$. We also allow base change of that construction.
+Write $J=(w_i\mid i\in I)$. Order zero means reduction modulo $J$,
+and order $m$ refers to the layer $J^m/J^{m+1}$.
+At an end $e$ use the algebra $\Lambda[X_e]/(X_e^2)$, with
+$|X_e|=(0,2)$. A collar identifies its action with stacking a dot on
+the through strand. The tensor product of these algebras is the
+\emph{port algebra}. For a disk with blue ends of total signed count zero, define
+the potential
+\begin{equation}\label{eval:potential}
+ W=\sum_e \epsilon_e w_{i(e)}X_e ,
+\end{equation}
+where $\epsilon_e=1$ at an outgoing end and $\epsilon_e=-1$ at an
+incoming end, and $i(e)$ is its color in $I$. Throughout this
+construction the colors in $I$ distinguish weights on blue
+strands, independently of the web labels.
+
+A disk object will have a differential whose square is $W$.
+We need objects that allow the color to change at a slot.
+Give a short oriented arc incoming color $i$ and outgoing color $j$.
+On two copies of the arc use the entries $X$ and $w_j-w_i$ in
+opposite directions, shifting the two copies relative to each other
+so that both entries have degree $(1,0)$. We call this disk object a
+\emph{bead}. Its differential squares to $(w_j-w_i)X$, as required by
+\eqref{eval:potential}. A wire has constant color between consecutive
+disk inputs. Allow arbitrary such wires and bead insertions, their
+placements, and their perfect closure.
+
+\begin{proposition}[The disk category at finite weights]\label{eval:affine}
+These disk categories over $S_I$ admit oriented placement, both
+reflected adjunctions, and the coherent assignment of uniformly colored
+wires. Permutation and inclusion of color lists and simultaneous
+translation $w_i\mapsto w_i+a$, with $|a|=(2,-2)$, respect the operations. At fixed ends,
+identifying some weights by base change and identifying their colors
+induces an equivalence. Configurations in which a point has either of
+two identified colors are related by invertible adapters, meaning
+mutually inverse band objects under composition. For one color the
+category is the ordinary disk category extended by the weight variable.
+These statements allow nilpotent coefficient specializations.
+\end{proposition}
+
+\begin{proof}
+Work first modulo powers of $J$. Represent objects by finite
+matrices on shifted planar webs and take perfect closure after
+specifying the generators. To deform an ordinary differential
+$d_0$, add an endomorphism $\alpha$ of degree $(1,0)$ vanishing
+modulo $J$. The curvature equation is
+\[
+ [d_0,\alpha]+\alpha^2=W.
+\]
+At fixed ends the potential is the same on every object, so the
+graded commutator with the deformed differentials squares to
+zero on Hom matrices. In stacking, matched ends carry the same
+dot with opposite signs in the potentials. Thus stacking and
+juxtaposition with the usual tensor signs give dg operations.
+
+For a common weight, $W$ acts by zero. Indeed, along a bare
+matching arc the dot changes sign each time the blue direction
+reverses, by dot migration at trace-zero parameters. The two
+signed endpoint contributions therefore cancel. This also explains
+invariance under translating all weights. Reflection and passage
+to mates use the negative transpose of the perturbation, with
+the signs for dual complexes. They negate the potential and
+leave the bends given by identity matrices closed.
+
+\emph{Crossing matrices.}
+Take two upward strands with colors $i,j$ from left to right
+at the bottom, and put $z=w_i-w_j$. Order the resolutions as
+$A,B$, the nonoriented and oriented smoothings respectively.
+The shifts of these two webs are $((-1,1),(0,0))$ at a positive
+crossing and $((1,-1),(0,0))$ at a negative crossing. Write
+$s:A\to B$ and $t:B\to A$ for the ordinary saddle differentials.
+In matrix products we compose arrows from right to left.
+We claim that for a common unit $a$ the matrices
+\[
+ d_+=\begin{pmatrix}0&azt\\s&0\end{pmatrix},\qquad
+ d_-=\begin{pmatrix}0&t\\azs&0\end{pmatrix}
+\]
+both square to $W$.
+
+Here is the sign in the neck-cutting calculation. On $B$,
+$W/z$ is the right through dot minus the left through dot.
+The two dots migrate with opposite signs along the cap of $A$,
+so their sum annihilates $st$. In quantum degree two this makes
+$st$ proportional to their difference. The coefficient is a
+unit by the cup pairing, closing after one dot. On $A$ take
+the bottom left and top left dots as coordinates. They agree
+on the saddle, so their difference annihilates $ts$. Here $W/z$
+is minus their sum, and $ts$ is again proportional to $W/z$.
+
+To compare the constants, use $(st)s=s(ts)$. On the saddle,
+$W/z$ in either set of coordinates gives minus twice the
+left dotted saddle. Since $2$ is invertible, the constants
+agree. Taking $a$ to be their common inverse proves the claim.
+Bending gives the crossings in the other orientations.
+
+Take as generators all diagrams assembled from these elementary
+wires and beads. Including their reflected matrices gives the
+same perfect subcategory, by adjunction for elementary wires
+and the bead formula. The dual factorization of a bead agrees
+up to shift with the bead with reversed colors.
+
+\emph{Specialization and coalescence.}
+For these finite planar matrices, ordinary scalar extension computes
+derived scalar extension. To see this, choose the shifted dotted
+bases in their matrix entries. The coefficient ring is concentrated
+in $\delta=0$, and the Hom differential raises $\delta$ by one.
+Filter by the span of basis elements of $\delta$-degree at least $s$.
+This is a finite differential filtration, split on underlying graded
+modules, with quotients finite sums of shifts of free coefficient
+modules carrying zero differential.
+
+After identifying two weights, forgetting the duplicate color
+is fully faithful on generators by the Hom matrix formula.
+For essential surjectivity we must be able to change the color
+representative of an end while keeping the rest of the diagram. A bead whose
+colors coalesce becomes, up to shift, the cone of $X$. The octahedral triangle
+for two successive dot maps, with the appropriate shifts, puts $\operatorname{Cone}(X^2)$ in the
+thick subcategory generated by $\operatorname{Cone}(X)$. Since $X^2=0$, the bare
+arc is a summand of $\operatorname{Cone}(X^2)$ up to shift. Insert this construction
+in a small end disk for every changed representative, keeping the
+rest of the tangle fixed. This proves generation and applies also
+in the presence of beads between surviving colors. At a band between
+one-point configurations it lifts the identity wire in both
+directions. The two composites map to the units and full faithfulness
+identifies them with the original units.
+
+\emph{Lifting the comparisons.}
+The matrices specify objects and planar compositions. To
+construct a coherent action we lift the comparisons of the
+ordinary theory one order in \(J\) at a time. The key point is the sign
+of the homological degree of the parameters.
+\begin{enumerate}
+\item On elementary wires and braids the Hom between the two
+objects to be compared has cohomology concentrated in $h=0$
+modulo $J$. Indeed, up to endpoint braids the computation is
+on matchings. The $j$-th layer of the Hom therefore has cohomology
+only in $h=2j$. For $j>0$ the obstruction in $h=1$ vanishes,
+as do the groups in $h\le 0$ governing choices and higher
+homotopies. Thus a prescribed ordinary comparison lifts with
+contractible choice. An equivalence stays an equivalence by
+the filtration. In particular this gives inverses for braids.
+
+\item For the slide \eqref{rat:e4} we must lift a transformation
+on all the free inputs at once. By coalescence, the categories
+modulo $J$ are the ordinary ones. There the end computing
+transformations has no negative cohomology, by the calculation
+on tangle generators for a single slide and on aligned planar
+webs for strings of operations.
+
+For two specified functor lifts, the $j$-th layer of the end is
+the reduced end tensored with $J^j/J^{j+1}$. Indeed, compute
+the end by mapping out of bar strings on finite-cell generators.
+The formula holds on each string and commutes with totalization
+since the order layer is finite free. Thus cohomology of this
+layer starts in $h=2j$. As for a single arrow, the spaces of
+relative lifts are contractible. This applies also to diagrams
+with prescribed faces once the functors at the vertices are
+given.
+
+Passing to the limit gives comparisons over the polynomial ring
+itself. The finite generator matrices are degreewise complete
+since every parameter has positive $h$-degree. For ends we
+take the limit also over the strings of arrows.
+
+\item These lifts give the planar operations and, by elementary
+subdivision, the tangle assignment. For reflection and both
+adjunctions use the planar foam bends on twisted matrices in
+stacking coordinates. Comparisons with reflected elementary
+tangles, compatibility with the tangle assignment, and disk
+turns on free inputs lift by the same calculation with their
+prescribed reductions.
+
+\item Apply grid recovery and rotation descent relative to the
+ordinary algebra. For the contraction of automorphisms, paths
+to the identity on the reduced slot functors and operation
+strings lift uniquely up to contractible choice by the calculation
+of the end. Compatibility on nullary operations is checked on
+elementary tangles. The matrix formulas respect the stated
+changes of color lists and weights. For comparisons between
+lists the same lifting argument tests transformations on the
+source slots with their specified ends. The grid construction
+carries the words of ends forward under the change of lists.
+\end{enumerate}
+\end{proof}
+
+Uniformly colored tangles alone need not generate the deformed
+categories. In applying Section~1 we use tangles with disk inputs,
+including beads, as generators. For example, to extend band
+adjunctions by disk descent, shrink the slots to centers and
+cut into short slabs. This exhibits generation under stacking
+by slabs with disk inputs. The vacuum comparisons use no
+marking on ordinary fillings. Local one-color arrows, including
+wire bends, retain their ordinary comparisons.
+
+\begin{lemma}[Ordered passage of two colors]\label{eval:passage}
+When the weights of two colors have invertible difference, wires of
+those colors can pass through one another. With an ordering of the
+colors and a fixed normalization of the leading arrow, the passage is compatible with
+homotopies of paths relative to embedded ends. A writhe-increasing
+passage is regular before inversion. A writhe-decreasing passage
+becomes regular after multiplication by one weight difference. At
+coincidence the two regular maps factor by projection and inclusion
+through complementary resolutions, up to constant units.
+\end{lemma}
+
+\begin{proof}
+Passage from positive to negative in the matrix chart uses
+\[
+ c=\operatorname{diag}((az)^{-1},1).
+\]
+This is an isomorphism of bidegree zero by the matrix computation.
+At $z=0$, $zc$ has only its $A$-entry $a^{-1}$ and $c^{-1}$
+only its $B$-entry $1$. These give the asserted factorizations
+with the indicated shifts.
+
+We must show that changing the chart at a double point
+preserves the normalization, both for the passage and for
+the arrow with its denominator cleared. The local Hom between
+the two braids has no chains in $\delta<0$. Indeed the smoothing
+webs are matchings, and the crossing shifts have $\delta=0$.
+There are therefore no boundaries in $\delta=0$. After inverting
+$z$, two bidegree-zero isomorphisms differ by a constant unit.
+To see this, cancel one braid. The endomorphisms of the resulting
+straight wires have the polynomial dotted basis. Only the
+undotted term can have $\delta=0$, and the degree-zero units
+of the universal polynomial ring with $z$ inverted are constant.
+It therefore suffices to check that transport around a loop
+preserves the nonzero cleared arrow after setting the weights
+to zero over the rationals.
+
+Order the two transverse oriented tangent lines by color, fix
+the crossing direction and keep both normal frames. Loops of
+these data are generated by rotating the whole chart and rotating
+an individual normal frame. Oriented placement preserves the
+arrow under whole-chart rotations. After rounding the ordinary
+Hom, a rotation of one normal frame is an isotopy of the framing
+of a link component with the underlying link fixed. Its transport
+is the identity, since we compute it by the unframed movie maps
+of \cite{ETW} with shifts determined by the boundary framings.
+
+We explain why this calculation on tangent lines suffices.
+Near a double point, two components of the difference of the
+branch positions determine the pair of arc parameters by
+transversality. The remaining normal component gives a signed
+separation coordinate, zero on the wall of double points.
+Shrinking and straightening the branches remove the higher jets
+without introducing new loops. On a compact patch of the wall
+we can take uniformly small balls and separations on either
+side. To compare two radii, make the change of separation in
+the smaller ball and transport the ends through the surrounding
+shell. Varying radius and separation continuously and applying
+naturality of placement identifies this arrow with the one in
+the larger chart.
+
+Finally, in a generic homotopy of paths the only intersections
+of walls come from independent double points. Triple points
+and double points with parallel tangents have codimension
+greater than two. Arrows at disjoint crossings commute, and
+a crossing followed by its reverse cancels. Together with
+transport along a wall, this proves homotopy invariance.
+If disk inputs are kept free and away from the events, insertion
+of the local arrows gives the same identities on transformations
+of the placement functors.
+\end{proof}
+
+\subsection{The disk model at separated weights}\label{eval:separated-disks}
+
+Fix an ordered finite set of colors \(I\). Give color \(i\) the
+weight \(w_i=a_i/r\), where the slopes \(a_i\) have degree zero and
+\(|r|=(-2,2)\). We may construct all comparisons over the domain
+\[
+ R=\Lambda[a_i\mid i\in I][(a_i-a_j)^{-1}\mid i\ne j]
+\]
+and then specialize the slopes with all differences units. The affine
+disk theory is already defined over \(R[r,r^{-1}]\). To compare
+different colors we need a model over \(R[r]\) whose derived fiber at
+zero separates them. We call this model the lattice. Its overlap
+with the affine calculation is the open set \(r\ne0\). We say that a
+disk boundary is sorted if each color occupies its own block of
+consecutive ends, in the given order of the colors. For a tangle
+with colors in \(I\), its deletion
+at \(i\) retains just the \(i\)-colored tangle with its induced normal
+framing and its boundary configuration. The independent disk operations
+place and stack these deletions one color at a time and then take their
+tensor product, with total bidegree.
+
+\begin{lemma}[Separated disk comparison]\label{eval:lattice}
+For exterior wires of uniform color between consecutive disk slots, the
+affine disk theory over \(R[r,r^{-1}]\) admits an \(R[r]\)-linear
+model with the following properties. At a disk whose ends are sorted
+by color its category is the perfect hull of the tensor of the
+one-color matching systems extended over \(R[r]\). A nonzero signed
+count of ends in any color gives the zero category. The derived fiber
+at \(r=0\) identifies with the independent disk operations, including
+the assignments on tangles, oriented placements, pure-color inclusions,
+reflection and both adjunctions. A passage of wires of distinct colors
+lifts to the model and becomes the deletion comparison at \(r=0\),
+using the same ordered normalization for every occurrence of its germ.
+\end{lemma}
+
+\begin{proof}
+Over $r\ne0$, sorting by color identifies the categories and
+gives a comparison for each placement separately. The difficulty
+is to extend the \emph{coherences} of the affine theory across
+$r=0$ and identify them there. We do this first on bands, where
+the grading controls comparisons on stacks of planar generators.
+Lemma~\ref{F:grid} will then give the result for spatial
+placements, even those with knotted exteriors.
+
+\emph{The category over \(r\ne0\).}
+A bead changing \(i\) to \(j\ne i\) has an invertible matrix
+entry \((a_j-a_i)/r\). Its inverse in the opposite off-diagonal
+position contracts the bead. On the remaining generators, the passages of
+Lemma~\ref{eval:passage} separate the colors into disjoint
+balls, keeping each one-color bead in its slot. On planar matchings in these balls
+the differential is zero and the curvature acts by zero. The closure
+of a pair of juxtaposed matchings is the disjoint union of the pure
+closures, so the dotted basis is the tensor product of their bases.
+Consequently juxtaposition is fully faithful on these generators.
+The separated diagrams
+belong to the perfect hull of these generators by the one-color
+calculation, so juxtaposition also gives generation. If a color is unbalanced there are no
+uniform matching generators. At a disk with an unsorted boundary,
+extend the ends by a fixed sorting braid, using its deletion in
+each pure factor.
+
+\emph{Independence of the sorting paths.}
+Fix the boundary after appending the sorting braids. For each
+color choose a path taking the corresponding deletion of a
+tangle into its prescribed ball. Put the paths together. After
+a generic perturbation, this gives ordinary motions interspersed
+with mixed passages. Follow the assembled path using the affine
+passage arrows, identify the separated value by juxtaposition,
+and transport back along the individual paths in the independent
+categories. The result compares the original tangle with the
+tensor of its deletions in the cohomology category.
+
+To compare two choices, traverse the first path backwards
+and the second forwards. Both endpoints are now separated.
+In a single color, compressing tangles into the prescribed
+ball and continuing their ends to the common boundary gives
+a subspace whose inclusion is a homotopy equivalence. Indeed,
+add a product collar at the ends and compress the remainder
+into the ball. Varying the collar gives the homotopies of
+both composites to the identity, also on compact families.
+Thus in the product of the one-color spaces the path
+between separated endpoints is homotopic relative to its ends
+to a path staying separated. Along this latter path the assembled
+transport agrees with the tensor product of the one-color
+transports by juxtaposition. Lemma~\ref{eval:passage} extends
+the equality to the original path. This proves independence
+of the comparison, including for loops.
+
+For a single placement or stack we need a comparison natural
+in the inputs. In sorting coordinates these inputs are tensors
+of one-color variables. Leave their slots free, attach short
+continuations of the wires, sort the output ends and separate
+the colors as above. The balls for mixed passages can be kept
+clear of the free slots. Indeed shrink the slots, move their
+centers and the exterior wires in general position along the
+path, then take sufficiently small neighborhoods of the centers.
+Inserting a passage arrow in an exterior disk gives a natural
+transformation of enhanced functors on the free inputs. Deletion
+along the same path now compares the operation with the
+independent one. On actual tangles this amounts to first sorting
+the inputs and then moving the exterior of the filled diagram.
+For moving configurations, continue the wires along endpoint
+braids. Consecutive inverse braids cancel, reducing loops in
+pasting diagrams to loops at fixed outer boundary.
+
+\emph{Lifting the planar comparisons.}
+Over $R[r]$ take the independent band categories in sorting
+coordinates. For stacking, change of configurations, disk
+juxtaposition and pure-color inclusions, use the independent
+functors as individual lifts. Over $R[r,r^{-1}]$ the comparisons
+just constructed identify them with the corresponding affine
+functors. Transport the affine composition comparisons and
+higher homotopies along these equivalences. We claim that on
+strings of these planar operations the transported data lift
+over $R[r]$ with contractible choice.
+
+To see this, align the planar generators along a string. At
+each internal configuration the sorting braid from one operation
+cancels the inverse braid from the next. After removing the
+common outer transport, both the inputs and the composite
+outputs are planar webs in each color. Their Hom modules
+before adjoining $r$ are free in $h=0$. Consider the map on
+spaces of comparisons induced by inverting $r$. In the
+free-word resolution an $m$-arrow component of a transformation
+of degree $d$ has internal homological degree $d-m$. For $d\le0$
+it can involve only nonnegative powers of $r$, since $h(r)=-2$.
+Equivalently, on each term of the end computing transformations
+the cofiber of extension to Laurent coefficients has strictly
+positive $h$, coming from negative powers of $r$. Totalization
+adds the nonnegative arity to the internal degree. Thus extension
+induces an equivalence on spaces of comparisons, including
+higher homotopies. With object values prescribed, the same
+argument works for functors. For $m\ge1$ an $m$-arrow component
+has degree $1-m$, so its only possible power is $r^{(m-1)/2}$,
+and it vanishes if the exponent is nonintegral. The equations
+hold before inversion by injectivity on free target Homs.
+Exactness extends the calculation to the perfect hulls.
+
+The test still works if an intermediate perfect object is only
+known to have the indicated planar reduction modulo $r$.
+Indeed, compare it with the constant lift of its reduction.
+Starting with the identity modulo $r$, lift the comparison through
+successive powers of $r$. The obstruction in degree one vanishes
+because the reduced Hom has cohomology in $h=0$ and the $j$-th
+layer shifts it to $h=-2j$ for $j>0$. Homs of finite cells on
+these generators are degreewise derived complete, since only
+finitely many powers occur in any degree. The same holds for
+retracts. Hence the lifts give a map over $R[r]$, and completeness
+applied to its cone shows that it is an equivalence.
+
+On each string we can now lift the specified Laurent simplices
+relative to their faces. The relative spaces of lifts are
+contractible by the equivalence on spaces of comparisons.
+Taking their limit gives all substitution coherences in the
+planar diagram. This argument uses the grading only where
+internal braids cancel and the outputs reduce to planar webs.
+
+\emph{Identification of the special fiber.}
+It remains to identify the composition comparisons after reduction.
+Compare the two routes around a pasting diagram with the independent
+ones, transporting operands before their enclosing operations. The
+discrepancy on a tuple of actual disjoint tangles becomes the identity
+after Laurent extension by the path-independence argument. These values
+are endomorphisms of constant independent objects. Extending Hom
+complexes by the free variable \(r\) and then inverting \(r\) is
+injective on their cohomology. Consequently the discrepancy at
+\(r=0\) is the identity on actual tuples.
+
+To pass from actual tangles to the planar generators, repeat
+the argument for marked automorphisms in Section~2.
+The actual tuples contain split-generators. Unipotence of a natural
+automorphism extends under shifts, retracts and cones in each input. In a triangle one may add the exponents that kill the difference
+from identity on the end terms. Hence the discrepancy is unipotent
+on aligned planar tuples. Every extra output circle in a stacking or
+placement of circle-free generators contains an input segment. The
+discrepancy commutes with its dot. The multiplicities of the matching
+in that output form, up to shift, the regular module over the tensor
+of the square-zero dot algebras of the circles. An endomorphism
+commuting with these dots is consequently determined by its value
+on the undotted generator, with coefficients in the endomorphisms
+of the matching. In each color both algebras have nonnegative quantum
+degrees and degree zero just the scalars. The same holds for their
+tensor. A unipotent scalar over \(R\) is one since \(R\) is a domain.
+We specialize the slopes only after making this comparison. The transformation end
+on the aligned planar tuples has discrete mapping spaces, since
+source and output Homs are free at \(h=0\). Thus equality on these
+tuples detects equality of the comparison and gives its coherent
+identification on reduction. Multiple outputs use the product of
+these tests.
+
+\emph{Tangles and adjoints.}
+As in Section~2, resolve the tangle assignment by flags
+of subdivisions into elementary rows. In each color the
+deletion of such a row is a matching up to endpoint braids
+and shifts. Lift the row by the tensor of these objects,
+using the prescribed comparison over $r\ne0$. For a
+subdivision inside an elementary parent, the stack of the
+lifted rows reduces modulo $r$ to the independent value
+of the parent, by the operation comparisons just proved.
+The calculation for objects with planar reduction therefore
+lifts the subdivision comparison relative to its faces.
+The path comparison on actual tangles fixes its value in
+degree zero modulo $r$. Using these subdivisions in the
+free-word resolution gives the assignment on all band
+tangles, compatibly with families, stacking and disjoint
+disk embeddings.
+
+Reflection transports these same planar systems. Lift units and
+counits with their prescribed quantum shifts on generators. The
+triangles hold after localization and are detected on the planar
+tests, giving the adjunctions on perfect objects. To identify their
+reductions on wire bends, decompose a product bend into pure elementary
+extrema and continuations along endpoint braids. In the latter pieces
+the bend is the movie canceling the braid with its inverse, which
+compares with deletion by the path comparison. Pure extrema compare
+by pure inclusion. The mate comparison fixing the counit is unique,
+so the two reflected readings agree with their prescribed left and
+right mates and with the comparison between them.
+
+\emph{Spatial recovery and descent.}
+Apply Lemma~\ref{F:grid} to the resulting band data over
+$R[r]$. By naturality of recovery, inverting $r$ gives the
+affine spatial operations and reducing modulo $r$ gives the
+independent ones. On a slot the comparison is the Yoneda
+identification using its collar. On a nullary tangle it is
+subdivision along the grid and reparametrization in product
+collars. Retiming commutes with reflection, and restriction
+recovers the band comparisons, including both adjunctions.
+This is how the planar lifting argument gives coherent
+comparisons for arbitrary spatial exteriors.
+
+For rotation descent take the component of the reconstructed
+data equipped with both comparisons, on $r\ne0$ and at $r=0$.
+Consider a self-equivalence with prescribed paths to the identity
+on both bases. On the bands, the Laurent path lifts with
+contractible choice by the calculation on slots, planar strings
+and elementary parents. Its reduction agrees with the prescribed
+path up to contractible choice. Indeed, compatibility with
+the tangle assignment fixes the comparison on actual generating
+tuples. The preceding unipotence and discreteness argument
+then determines it on the independent system. Recovery carries
+this contraction of the relative automorphism space to the
+balls. Rotations preserve the resulting contractible component
+by connectedness, and reflection preserves it by the comparison
+of mates. Homotopy fixed points give the oriented structure
+with both specified base changes.
+
+For a mixed crossing each deletion is elementary. The local
+Hom calculation therefore lifts the normalized Laurent arrow
+and its inverse, and detects the identities under changes of
+its germ after localization. The path comparison identifies
+the arrow on reduction with deletion. Finally, for the disk
+turns of Lemma~\ref{cap:product} straighten the product bends
+and align the ends, both on the overlap and modulo $r$.
+As in Section~2 this reduces the comparison on free inputs to
+the identity functor and its planar stacks and placements.
+The same lifting calculation gives the required compatibility.
+\end{proof}
+
+
+\subsection{Infinitesimal changes of separated weights}
+\label{eval:thickenings}
+
+Two weights may approach each other even as their common center
+separates from all the other weights. We extend the lattice so that
+separation of the centers and coincidence of the weights at each
+center can be studied in the same family.
+
+Keep the ordered colors of Lemma~\ref{eval:lattice}, now called
+\emph{primary colors}, with slopes \(a_i\) over \(R\). All
+\(a_i-a_j\) for \(i\ne j\) are units. Replace each color \(i\) by a
+finite list of \emph{shades} \((i,\alpha)\), with weights
+\[
+                  w_{i,\alpha}=a_i/r+t_{i,\alpha}.
+\]
+Here \(|t_{i,\alpha}|=(2,-2)\), and the unchanged primary color
+may be included with increment zero. The weights themselves are
+defined for \(r\ne0\). To extend the operations to \(r=0\), put
+\(\mathfrak t=(t_{i,\alpha})\) and work over
+\[
+ B_N=R[r,t_{i,\alpha}]/\mathfrak t^{\,N+1},\qquad N\geq 0 .
+\]
+Allow beads only between shades of the same primary color. Their
+reverse entries are differences of increments. Wires of distinct
+primary colors can still cross.
+
+There are two quite different passage rules in this family. Within
+one primary color, the difference of two weights is nilpotent in
+\(B_N\), so we can invert it only after passing to formal series.
+For \(i\ne j\), on the other hand,
+\[
+ (w_{i,\alpha}-w_{j,\beta})^{-1}
+ =\frac{r}{a_i-a_j+r(t_{i,\alpha}-t_{j,\beta})}.
+\]
+The right side belongs to \(B_N\) for every \(N\). We must show that
+the passage and its inverse both extend as maps of lattice objects.
+
+\begin{lemma}[Thickening the disk comparison]\label{eval:shades}
+The disk system of Lemma~\ref{eval:lattice} extends compatibly to
+the rings \(B_N\). At a disk whose ends are sorted by primary
+color, juxtaposition gives an equivalence from the perfect hull
+of the tensor product of the affine disk categories, one for each
+primary color \(i\), with shade weights \(t_{i,\alpha}\).
+The two derived restrictions have the following descriptions.
+\begin{itemize}
+\item At \(r=0\) the operations are the independent operations on
+these factors.
+\item At \(\mathfrak t=0\) the shades of each primary color coalesce.
+One obtains the equivalences at fixed boundaries and the mutually
+inverse adapters between ends of coinciding shades.
+\end{itemize}
+Over \(B_N[r^{-1}]\) the system agrees with the affine system at the
+weights \(w_{i,\alpha}\). A passage between different primary colors
+extends with its inverse over \(B_N\) and reduces at \(r=0\) to the
+independent passage. Within one primary color the affine passage
+rule applies after completion in \(\mathfrak t\) and inversion of the
+required differences. The comparisons respect inclusion of the
+unchanged colors, replacement of each primary color by a chosen
+shade, and composition of these substitutions.
+\end{lemma}
+
+\begin{proof}
+\emph{Sorting by primary color.}
+Over \(B_N[r^{-1}]\), the inverse displayed above contracts any
+bead between distinct primary colors and allows wires of those
+colors to pass through one another. We can therefore sort the
+wires as in Lemma~\ref{eval:lattice}, keeping the remaining beads
+in slots disjoint from the passages. On juxtaposed planar
+diagrams the Hom matrices still tensor, so juxtaposition is fully
+faithful. Sorting gives generation. Within each primary color,
+uniform translation removes \(a_i/r\) from all the weights.
+
+On the overlap \(r\ne0\) the same exterior sorting paths as before
+compare each individual stacking, placement and braid transport
+with the independent operation. At sorted boundaries take the
+independent categories over \(B_N\), with these operations as
+vertices of the comparison diagram. For elementary tangles take
+the corresponding wires with their shade labels in the sorted
+coordinates. In particular the inclusions of the individual
+factors and their juxtaposition are unchanged there. It remains
+to lift the comparisons, with their compositions, off the overlap.
+
+\emph{Lifting one order at a time.}
+At order zero we have Lemma~\ref{eval:lattice}. Consider the
+layer \(\mathfrak t^j/\mathfrak t^{j+1}\) for \(j>0\), first for
+a passage between different primary colors. At order zero the
+ordered passage identifies the two elementary objects. Their Hom,
+in the resulting coordinates, is \(E\otimes_R R[r]\) with \(E\)
+concentrated in \(h=0\). For a monomial \(t^\nu\) of order \(j\),
+\[
+                  h(t^\nu r^d)=2j-2d.
+\]
+Localization adds only terms with \(d<0\), all in \(h\geq 2j+2\).
+It thus induces an isomorphism through degree two on this layer.
+The degree-one obstruction to lifting the arrow vanishes on the
+overlap and hence vanishes over \(B_j\). The degree-zero choices
+and the homotopies in negative degrees lift relative to their
+prescribed values on the overlap. Applying this argument to the
+inverse and both composites gives an equivalence, compatible
+with transport along ordered crossing germs.
+
+For a string of planar operations, compute the order-\(j\) layer
+of the end of natural transformations on finite generators as
+in Proposition~\ref{eval:affine}. This gives the end on reduction
+tensored with the order layer. On reduction the shades of each
+primary color coalesce, so perfect generation allows us to use
+the aligned planar generators of Lemma~\ref{eval:lattice}.
+The simplicial degree in the end only raises the lower bound
+\(2j+2\) on the degrees added by localization. Thus, for
+stackings, planar placements and bends, the specified comparisons
+on the overlap lift coherently relative to order zero and all
+prescribed faces. The same argument applies to the subdivision
+comparisons inside elementary tangles. At \(r=0\) the entire
+order-\(j\) end on these generators starts in degree \(2j\).
+Consequently the comparisons there are uniquely determined up
+to contractible choice by their order-zero values. They agree
+with those of the independent operations.
+
+As in Lemma~\ref{eval:lattice}, the planar tests also apply to
+reflections, turns and the paths used in descent to oriented disks.
+Lemma~\ref{F:grid} recovers spatial placements and their comparisons
+from the band operations. This gives both stated restrictions of the
+disk system. For shades of the same primary color the passage rule
+is already the affine one in that factor.
+
+\emph{Changing the chosen center.}
+Choose a shade \(\alpha_i\) of each primary color. In the system
+with variable slopes make the substitution
+\[
+       a_i\longmapsto a_i+r t_{i,\alpha_i},\qquad
+       t_{i,\alpha}\longmapsto t_{i,\alpha}-t_{i,\alpha_i}.
+\]
+The slope differences remain units by finite geometric expansion.
+For fixed slopes, specialize after this substitution. The chosen
+shades now have increment zero, and every actual weight on the
+overlap is unchanged. The sorted categories on the chosen sublist
+agree. At order zero coalescence identifies the fixed-boundary
+categories and their comparisons for disk inputs with the primary ones.
+The comparison of the two systems thus has, on each successive
+layer, the same shifted transformation complex as above.
+Lifting relative to the overlap and to order zero gives a
+contractible space of comparisons, also for strings of
+substitutions. This proves compatibility with successive changes
+of center. These comparisons are compatible in \(N\) and pass to
+the completed system.
+\end{proof}
+
+\subsection{Gluing with several colors}
+
+We can keep a separate integral lift for a group of colors if its
+ends have total signed count zero at every admissible disk
+(Section~\ref{F:lifts}). Invertible differences of weights between
+groups allow us to impose this condition. On the separated
+lattice with one lift per primary color, each factor at
+\(r=0\) retains its own lift. To coalesce colors, we first
+add their lifts.
+
+\begin{proposition}[Gluing at separated and coincident weights]\label{eval:pointed-sewing}
+The affine, separated and infinitesimally thickened disk systems
+integrate to evaluations with a distinguished vacuum. The changes
+of decomposition in Theorem~\ref{thm:integration} can be made
+simultaneously for these systems, compatibly with maps of color
+lists, maps of lifts and derived scalar extension.
+One may keep a lift for each block of colors when weight
+differences between blocks are units, or on the corresponding
+lattice. There are forward maps for merging groups of lifts and
+for adding unused colors. At a split fiber with separate lifts,
+the evaluations and their comparisons are tensor products of
+those for the individual factors.
+\end{proposition}
+
+\begin{proof}
+A disk with nonzero signed count in some block has zero category,
+by sorting or contraction of beads between blocks. Thus the
+admissibility rule of Section~\ref{F:lifts} applies. The
+compatibility with forward maps follows from the construction
+of Theorem~\ref{thm:integration}.
+
+We explain why the tensor decomposition at \(r=0\) persists
+through gluing. The disk comparison acts by deleting all other
+colors in each factor. In the independent theories a tuple of
+configurations on a cutting surface may have points of different
+colors at the same location. Move the finite sets apart and
+transport the lifts along these motions. The full subcategory on
+disjoint tuples therefore suffices to compute the relative tensor
+product. For disk cuts the Homs on those tuples are tensor products
+by the disk comparison. Cutting a band along proper disks now
+proves the assertion for surfaces with boundary. Gluing a disk
+back along an annulus gives it for closed surfaces. Attaching
+three-dimensional handles extends the comparison to the remaining
+pieces by the same excision formula.
+
+In each gluing, the diagonal realization of the tensor product
+of the simplicial bars computes the tensor product of their
+realizations. Although the factors use a common subdivision,
+the homotopy pullback describing lifts applies separately in
+each factor, even where that color has no strands. The turns
+also factor, since they are built from product collars and
+the disk turns at \(r=0\).
+
+For coincidence of weights the same excision argument uses one
+lift per group being merged. At each disk use the fixed-boundary
+equivalence and the adapters between coincident ends, transporting
+the lift along the continued wire. In both calculations derived
+scalar extension commutes with the bar realizations.
+\end{proof}
+
+\subsection{Expansion at a collision of weights}\label{eval:collisions}
+
+Fix a derived evaluation \(V\) of the undeformed theory over \(k\).
+Write \(z_i\) for the actual weights, denoted by \(w_i\) in
+the disk construction. Suppose we want to bring the weights in
+each of several groups to a common center. At distinct weights
+a class may have poles in \(z_i-z_{i'}\), so direct substitution
+is impossible. We will expand the class in independent increments
+about the centers. The coefficients will belong to the evaluation
+with one color per center, and the only remaining poles will be
+in differences of increments within a group. In characteristic zero, for
+classes invariant under translation and horizontal under
+changes of weight, the expansion will in fact be constant.
+
+For a nonempty finite color set \(I\) and a partition \(\pi\) of
+\(I\), put
+\[
+  D_{I,\pi}
+   =k[z_i\mid i\in I]\big[(z_i-z_j)^{-1}
+                   \mid i,j\text{ in different blocks of }\pi\big],
+   \qquad |z_i|=(2,-2).
+\]
+Let \(V_{I,\pi}\) be the affine evaluation over this ring with
+one lift per block. The same notation and arguments apply without
+lifts or to a specified gluing with prescribed empty ends.
+Write \(V_I\) for the discrete partition. For a singleton,
+uniform translation identifies \(V_{\{*\}}\) with \(V[z_*]\).
+
+\begin{proposition}[Collision expansion]\label{eval:collision}
+Let \(f:I\to J\) be a surjection of nonempty finite color sets,
+and write \(y_j\) for the weights on \(J\). There is a homomorphism
+\[
+   e_{I,J}:H V_I\longrightarrow
+       (H V_J)[[t_i\mid i\in I]]
+          \big[(t_i-t_{i'})^{-1}\mid i\ne i',\ f(i)=f(i')\big],
+\]
+semilinear for \(z_i\mapsto y_{f(i)}+t_i\). The weight and lift
+comparisons of Proposition~\ref{eval:pointed-sewing} intertwine
+these maps, which also commute with permutation and insertion
+of unused colors.
+
+For surjections \(I\xrightarrow{f}J\xrightarrow{g}K\), write
+\(y_j=w_{g(j)}+s_j\) and \(z_i=w_{g(f(i))}+u_i\).
+Expanding first at \(J\) and then expanding the coefficients at
+\(K\) gives the same result as expanding directly at \(K\) and
+substituting \(u_i=s_{f(i)}+t_i\). Both sides are read in
+\[
+     \big((H V_K)[[s]][S_g^{-1}]\big)[[t]][T_f^{-1}],
+\]
+where \(S_g\) consists of the differences \(s_j-s_{j'}\) for
+distinct indices in a fiber of \(g\), and \(T_f\) consists of
+the corresponding differences in \(t\) for \(f\).
+\end{proposition}
+
+\begin{proof}
+\emph{Comparison at finite order.}
+Take \(\pi\) to be the partition into fibers of \(f\). Adding
+lifts within each fiber maps \(V_I\) to \(V_{I,\pi}\) with
+all differences still inverted. We first construct the expansion
+on \(V_{I,\pi}\) itself. The order of operations matters because
+a difference within a fiber becomes nilpotent at every finite
+order.
+
+Write \(R=D_{J,\mathrm{disc}}\) in the \(y\)-coordinates and
+\(R_a=R[t_i\mid i\in I]/(t)^a\) for \(a\ge1\). The substitution
+in the proposition defines a map \(D_{I,\pi}\to R_a\), since differences
+between fibers are units modulo \((t)\). Over \(R_a\) form the
+evaluation \(U_a\) for the list \(I\sqcup J\), adding the color
+\(j\) of weight \(y_j\) to the block \(f^{-1}(j)\). Inclusion
+of the two shorter lists gives
+\[
+  V_{I,\pi}\otimes^{\mathbf L}_{D_{I,\pi}}R_a
+        \longrightarrow U_a
+        \longleftarrow V_J\otimes^{\mathbf L}_R R_a .
+\]
+After derived reduction to \(R\), both arrows are equivalences by
+coalescence and excision with lifts. They are therefore equivalences
+over \(R_a\) as well. Indeed each layer of the finite \((t)\)-adic
+filtration of \(R_a\) is a finite sum of graded shifts of \(R\).
+Tensoring the cone of either arrow with the successive layers
+gives zero, hence the cone itself is zero.
+
+The same argument compares the cap modules and the Homs in cut
+categories. To see that the images generate, take a module right
+orthogonal to the image. Its reduction vanishes on the reduced
+generators and hence everywhere. Applying the filtration to each
+value of the module shows that it vanishes over \(R_a\). The images
+are compact, so the inclusions are Morita equivalences. These
+comparisons use only empty ends or fixed ends belonging to the
+shorter list. In particular, we have used adapters only on
+reduction, where the weights agree exactly.
+
+\emph{Completion and localization.}
+On the \(J\) side the tower consists of finite sums of copies
+of \(V_J\) shifted by the monomials in \(t\), with split projections.
+Its derived inverse limit is the product over all monomials.
+Products of modules are exact, so the cohomology is
+\((H V_J)[[t]]\). This gives an expansion on \(H V_{I,\pi}\).
+Now invert the differences within each fiber and precompose with
+addition of lifts to obtain \(e_{I,J}\). In this construction
+we can thus compare gluings before completion and clear finitely
+many denominators for each individual input class.
+
+\emph{Successive collisions.}
+Keep one lift per final \(K\)-block and at first invert no
+differences within a final block. Work modulo \((s)^b\) and
+\((t)^a\) simultaneously. The inclusions into \(I\sqcup J\sqcup K\)
+compare all three systems there by the same finite filtration
+argument. Both routes use the common substitution
+\[
+                 z_i\longmapsto w_{g(f(i))}+s_{f(i)}+t_i
+\]
+and agree by composition of the list inclusions.
+
+The two kinds of denominators explain the order of the series
+in the statement. First keep \(a\) fixed, take the limit in \(b\)
+and invert \(S_g\). For distinct \(j=f(i)\), \(j'=f(i')\) in the
+same final block, the inverse of \(z_i-z_{i'}\) is now the finite
+sum
+\[
+  \sum_{\ell=0}^{a-1}
+       \frac{(-1)^\ell(t_i-t_{i'})^\ell}{(s_j-s_{j'})^{\ell+1}}.
+\]
+For \(j=j'\) the difference is simply \(t_i-t_{i'}\). Take the
+limit in \(a\) and only then invert \(T_f\). Both routes send
+every denominator to the same inverse. Addition of lifts in
+stages agrees with addition in one step by the mapping-space
+description of lifts. Clearing the denominators of each input
+therefore gives the asserted equality. Adding unused colors
+to the common list proves compatibility with their insertion,
+and permutations just rename the indices.
+\end{proof}
+
+\begin{lemma}[Horizontal collision]\label{eval:horizontal}
+Suppose \(k\) is a field of characteristic zero. In the expansion
+\(e_{I,I}\) for the identity of \(I\), let \(\nabla_i\) denote
+the coefficient of \(t_i\) with all other increments zero.
+These operators of bidegree \((-2,2)\) are the commuting
+covariant derivatives of a connection. Subtracting the derivative
+of the uniform-translation identification from \(\sum_i\nabla_i\)
+gives an operator \(\partial\) linear over the weight ring.
+
+Let \(a\in H V_I\) be invariant under uniform translation and
+horizontal, that is, \(\nabla_i a=0\) for all \(i\). For every
+surjection \(I\to J\), the expansion \(e_{I,J}(a)\) is constant
+in the increments. Its value in \(H V_J\) is again invariant
+under uniform translation and horizontal. At full coincidence,
+its specialization at center zero is killed by the one-color
+operator \(\partial\).
+\end{lemma}
+
+\begin{proof}
+Semilinearity gives the Leibniz rule. In particular,
+\(\sum_i\nabla_i\) and the uniform-translation derivative
+differentiate scalars in the same way, so their difference is
+linear over the weight ring. By Proposition~\ref{eval:collision},
+successive shifts add. Comparing coefficients shows that the
+\(\nabla_i\) commute and that the coefficient of \(t^\nu\) in
+\(e_{I,I}\) is \(\nabla^\nu/\nu!\).
+
+Shifting one source coordinate before the collision translates
+its increment \(t_i\). An inverted difference remains invertible
+under an infinitesimal shift, so comparison to first order gives
+\[
+         \frac{\partial}{\partial t_i}e_{I,J}(a)
+               =e_{I,J}(\nabla_i a)=0 .
+\]
+To see why these identities rule out even poles, order the variables
+and expand each inverse difference in the later variable. This
+embeds the target in an iterated Laurent-series module. Indeed
+ordinary series embed coefficientwise, and every inverted
+difference becomes a unit in the scalar Laurent-series ring.
+In characteristic zero the partial derivatives detect every
+monomial with a nonzero exponent. Only a constant in \(H V_J\)
+can remain.
+
+Finally, shifting a center \(y_j\) by \(u_j\) is equivalent by
+the composition formula to adding \(u_j\) to every increment
+over \(j\). The latter substitution leaves the constant unchanged.
+Thus the center derivatives kill its value. Uniform translation
+commutes with all the comparisons, so the value also inherits
+translation invariance. Both terms defining the one-color
+\(\partial\) vanish on it, and linearity over the weight ring
+allows specialization at zero.
+\end{proof}
+
+On the separated ray \(z_i=a_i/r\), shifting \(z_i\) by \(t_i\)
+changes the slope to \(a_i+rt_i\). By Lemma~\ref{eval:shades}
+the resulting Taylor transport extends to the lattice. A
+simultaneous shift preserves every weight difference. Subtracting
+the uniform-translation derivative therefore defines
+\(\partial\) at fixed slopes. At \(r=0\) the transport is the
+tensor product of the one-color transports, so its derivative
+acts by the sum of the derivatives on the factors. In obtaining
+these formulas we used the finite-order equivalences of the cut
+categories and cap modules, with their balancing maps. Transport
+can change the objects indexing a bar as well as the coefficients
+of its morphisms.

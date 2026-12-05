@@ -1,0 +1,160 @@
+\section{The polynomial degree theorem}\label{D:statement}
+
+Fix a closed oriented rational homology four-sphere $X$ with
+$|H_1(X;\mathbb Z)|$ odd. A \emph{closed endpoint} is a choice of
+metric and equations
+\[
+           D_A\psi+B\psi=0,\qquad F_A^+=\mu(\psi),
+\]
+where $B$ is smooth, gauge-equivariant, of order zero, linear in
+the spinor and independent of $A$. Taking $B=0$ gives the ordinary
+equations~\eqref{eq:airy-monopoles}. Use the componentwise order
+on charges, with $q<q_*$ meaning $q\le q_*$ and $q\ne q_*$.
+An endpoint is \emph{clean} if it satisfies both of the following
+conditions.
+\begin{enumerate}
+\item At $q_*$ the moduli space is compact and all effective
+stabilizers are trivial.
+\item At every $q<q_*$ there are no solutions.
+\end{enumerate}
+Since $d(q_*)=0$, a clean endpoint has an integer Fredholm degree
+at $q_*$, computed on the quotient by the effective gauge group.
+We use the determinant orientations of Section~\ref{D:orient},
+which are natural under oriented diffeomorphisms. One can compute
+the degree by a small transverse perturbation near the compact
+zero set or by stabilization and integration of a relative Euler
+class. For example, one can take Coulomb slices with fields in
+$W^{1,p}$ for $2<p<4$, or work at higher Sobolev orders
+\cite{DonaldsonKronheimer}.
+
+\begin{theorem}[Polynomial extension of the monopole degree]\label{D:poly}
+On oriented diffeomorphism classes of rational homology four-spheres
+with odd-order first homology there exists a rational-valued function
+$\nu$ with the following properties.
+\begin{enumerate}
+\item For every clean endpoint on $X$, its degree is $\nu(X)$.
+\item For any fixed such manifold $M$ and oriented smooth homotopy
+spheres $Z_1,\ldots,Z_k$,
+\[
+    (n_1,\ldots,n_k)\longmapsto
+    \nu\big(M\#(\#^{n_1}Z_1)\#\cdots\#(\#^{n_k}Z_k)\big)
+\]
+agrees with a polynomial on $\mathbb Z_{\ge0}^k$.
+This includes the case $M=S^4$.
+\item For any $M$ in the domain admitting positive scalar curvature and having finite cyclic
+fundamental group there is an odd integer $\eta_M$ such that,
+for every $Z$ in the domain with a clean endpoint,
+\[
+                        \nu(Z\# M)=\eta_M\nu(Z).
+\]
+\end{enumerate}
+\end{theorem}
+
+We call any such $\nu$ a \emph{monopole degree}. Its values at
+manifolds with clean endpoints are prescribed. Elsewhere we prove
+existence by solving finite systems of linear constraints, without
+claiming uniqueness. The bound on the total degree of the polynomial in (2) may
+depend on the tuple $(M,Z_1,\ldots,Z_k)$.
+
+We deduce the geometric consequences here. The rest of the paper
+proves Theorem~\ref{D:poly}.
+
+\begin{corollary}\label{D:monopole}
+If $\nu(X)\neq 0$, for \emph{each} metric $g$ on $X$ there is a solution
+of~\eqref{eq:airy-monopoles} at some $q\le q_*$.
+Every such metric satisfies $\|R_g^-\|_2\ge 8\sqrt2\,\pi$, and
+$Y(X)\le -8\sqrt2\,\pi$.
+\end{corollary}
+
+\begin{proof}
+If a metric admitted no such solution, the ordinary equations
+for that metric would give an empty clean endpoint, forcing $\nu(X)=0$.
+
+We prove the curvature estimate by expressing the excess over
+the lower bound as a sum of nonnegative terms. This also gives
+the criterion for equality used in \cite{paperE}.
+
+Fix an ordinary solution $(A,\psi)$ of charge $q\le q_*$.
+Put $u=|\psi|^2$, $s=R_g^-$ and $R_g^+=\max\{R_g,0\}$, and write
+$F^\pm$ for the self-dual and anti-self-dual parts of the curvature
+in all four factors together. Norms and integrals use $g$.
+By~\eqref{eq:airy-clifford-moment} and $F^+=\mu(\psi)$, the
+integrated twisted Lichnerowicz formula
+\cite{Lichnerowicz,DonaldsonKronheimer} gives
+\[
+ \|\nabla_A\psi\|_2^2+4\|F^+\|_2^2
+                =-\tfrac14\int_X R_g u .
+\]
+After dividing by two, we use the two copies of $\|F^+\|_2^2$
+in different ways. Set $d=\sum_i(q_{*,i}-q_i)$. By Chern--Weil
+theory~\eqref{eq:airy-cw}, one copy is
+$4\pi^2(3+d)+\|F^-\|_2^2$. The other is
+$\|\mu(\psi)\|_2^2$. Separating off $u^2/24$ from $|\mu(\psi)|^2$
+and completing the square in $u$ gives
+\begin{align}
+ \frac{3}{32}\int_X s^2-12\pi^2
+  ={}&4\pi^2 d+\|F^-\|_2^2+\tfrac12\|\nabla_A\psi\|_2^2
+      +\int_X\left(|\mu(\psi)|^2-\frac{u^2}{24}\right)\nonumber\\
+    &+\tfrac18\int_X R_g^+u
+      +\tfrac1{24}\int_X\left(u-\tfrac32s\right)^2 .
+ \label{eq:scalar-defect}
+\end{align}
+Theorem~\ref{thm:moment} makes the moment term nonnegative, and all
+other terms on the right are nonnegative when $q\le q_*$.
+Thus $\|R_g^-\|_2\ge 8\sqrt{2}\,\pi$, with equality precisely
+when all terms on the right of~\eqref{eq:scalar-defect} vanish.
+
+In each conformal class choose a unit-volume Yamabe metric.
+Its scalar curvature is constant, so the bound just proved forces
+that constant to be at most $-8\sqrt2\,\pi$. Taking the supremum
+over conformal classes proves the assertion about $Y(X)$.
+\end{proof}
+
+\subsection{Infinitely many smoothings}
+
+\begin{proof}[Proof of Theorem~\ref{D:main}]
+Let $E$ be the oriented homotopy sphere denoted by $X$ in
+\cite{paperE}. The input from that paper is Theorem~\ref{thm:existence},
+which gives a clean endpoint of nonzero degree on $E$.
+Thus $\nu(E)\ne 0$,
+whereas $\nu(S^4)=0$ by Corollary~\ref{D:monopole}.
+
+For positive odd $n$ let
+\[
+ M_n=\partial\big((L(n,1)\setminus\operatorname{int}(B^3))\times B^2\big).
+\]
+In $L(n,1)\times S^1$ this construction replaces $B^3\times S^1$
+by $S^2\times B^2$ along their common boundary. It kills the
+$S^1$ generator of the fundamental group and gives
+$\chi(M_n)=2$. Thus $\pi_1(M_n)=\mathbb Z/n$ and $M_n$ is a
+rational homology four-sphere. In particular $M_1=\partial(B^3\times
+B^2)=S^4$ after rounding corners. The surgery on $\{\mathrm{pt}\}\times
+S^1$ has product framing and codimension three, so $M_n$ admits
+positive scalar curvature by the surgery theorem
+\cite{GromovLawson}. In fact it admits positive Ricci curvature
+\cite{ShaYang,Reiser}.
+
+The polynomial
+\[
+                    r\longmapsto\nu(M_n\#(\#^r E))
+\]
+vanishes at zero by Corollary~\ref{D:monopole}. At one it
+equals $\eta_{M_n}\nu(E)\ne0$ by Theorem~\ref{D:poly}(3).
+It is therefore nonconstant. All these connected sums are
+homeomorphic to $M_n$, since $E$ is homeomorphic to $S^4$
+\cite{Freedman}. Suppose the sums for $r_1<r_2$ were oriented diffeomorphic.
+Adding $k$ copies of $E$ would give equal polynomial values
+at $r_1+k$ and $r_2+k$ for every $k\ge0$. This would make the
+nonconstant polynomial eventually periodic, which is impossible.
+
+Forgetting the orientation identifies at most two oriented types.
+Moreover, the polynomial vanishes for only finitely many $r$.
+Corollary~\ref{D:monopole} therefore gives both curvature estimates
+for all but finitely many $r$, and in particular for $r=1$.
+\end{proof}
+
+At $r=1$ the Yamabe bound is sharp. Indeed the metrics constructed
+in Proposition~\ref{prop:recovery} give $Y(E)\ge -8\sqrt2\,\pi$. Since $Y(M_n)>0$,
+Kobayashi's connected-sum inequality \cite{KobayashiYamabe}
+gives $Y(M_n\# E)\ge Y(E)$. This argument gives no uniform lower
+bound as $r$ varies.
