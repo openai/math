@@ -1,0 +1,32 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=17cm,y=4.80cm,font=\small]
+ \draw[gray] (0,0)--(.54,0);
+ \draw[gray] (0,-.49)--(0,.51);
+ \node[left] at (0,.5) {$1/2$};
+ \node[left] at (0,.3333) {$1/3$};
+ \node[left] at (0,0) {$0$};
+ \node[left] at (0,-.3333) {$-1/3$};
+ \node[left] at (0,-.5) {$-1/2$};
+ \node[above] at (0,.53) {$y$};
+ \draw[->,thick,shorten >=2pt] (.16667,.33333)--(.2475,.495);
+ \draw[->,thick,shorten >=2pt] (.16667,0)--(.246,0);
+ \draw[->,thick,shorten >=2pt] (.16667,-.33333)--(.2475,-.495);
+ \draw[->,thick] (.5,.33333)--(.5,.024);
+ \draw[->,thick] (.5,-.33333)--(.5,-.024);
+ \foreach \Y in {-.33333,0,.33333}
+ {\fill (.16667,\Y) circle[radius=1.65pt]; \fill (.5,\Y) circle[radius=1.65pt];}
+ \foreach \Y in {-.5,0,.5} {\draw[fill=white] (.25,\Y) circle[radius=2pt];}
+ \node[below] at (.16667,-.54) {$1/6$};
+ \node[below] at (.25,-.54) {$1/4$};
+ \node[below] at (.5,-.54) {$1/2$};
+ \node[right] at (.537,0) {$x$};
+\end{tikzpicture}
+\caption{Continuation of the six order-three sectors (solid points).
+Along the vertical arrows $\beta=1/3$ and all three
+signed degrees agree. Along the arrows from $x=1/6$,
+$\beta=2x$. The open points at $x=1/4$
+represent order-two sectors. The top and bottom points give the
+same line twist since $y$ is taken modulo one.}
+\label{fig:cone-paths}
+\end{figure}

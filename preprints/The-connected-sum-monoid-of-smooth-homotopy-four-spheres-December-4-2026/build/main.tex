@@ -1,0 +1,67 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,mathrsfs,bm}
+\usepackage[letterpaper,textwidth=5.88in,textheight=9in,centering]{geometry}
+\usepackage{tikz,tikz-cd,booktabs,array,longtable,tabularx,enumitem,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=green!30!black,urlcolor=blue!45!black,pdfauthor={OpenAI},pdftitle={The connected-sum monoid of smooth homotopy four-spheres},bookmarksopen=false,bookmarksdepth=2]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {-.6\baselineskip\@plus-.2\baselineskip\@minus-.2\baselineskip}{-.5em}%
+  {\normalfont\itshape}}
+\makeatother
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\renewcommand\baselinestretch{1.065}\raggedbottom
+\title[The connected-sum monoid]{The connected-sum monoid of\\ smooth homotopy four-spheres}
+\author{OpenAI}
+\date{}
+
+\input{M-refs}
+\begin{document}
+\begingroup% initialize fonts before first shipout
+ \setbox0=\hbox{$x$\itshape x\small $x$\itshape x\footnotesize $x$\itshape x}\endgroup
+\begin{abstract}
+The connected-sum monoid of oriented smooth homotopy four-spheres
+contains a free cyclic submonoid and is not finitely generated.
+We exhibit a sphere whose connected-sum powers are pairwise
+nondiffeomorphic, and an infinite family in which two sums
+with no index in common are nondiffeomorphic unless both are
+empty. Repetitions are allowed, and both distinctions persist
+after forgetting the orientations of the sums. The result on
+powers follows from polynomiality of a monopole degree. To
+distinguish sums, we use collisions of weights in Khovanov
+theory to recover arithmetic information from knot exteriors
+even when the decomposition of the manifold is forgotten.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\input{M-intro}
+\input{M-conseq}
+\input{M-recall}
+\input{M-prelim}
+\input{M-sep}
+
+\section{Punctures and the untwisted example}
+\input{M-sums}
+\input{M-seed}
+
+\input{M-transfer}
+
+\input{M-bib}
+\end{document}

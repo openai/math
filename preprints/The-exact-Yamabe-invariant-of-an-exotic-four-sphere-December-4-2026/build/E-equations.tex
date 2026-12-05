@@ -1,0 +1,144 @@
+\section{The Airy monopole equations}\label{sec:equations}
+
+We recall the equations of \cite{paperD} on an oriented smooth
+homotopy four-sphere $X$. Two descriptions of the spinor moment
+will be useful. Its Clifford formula fixes the constant in the
+curvature estimate, and its decomposition in a complex frame
+will allow us to construct a local model for the degree calculation.
+
+Let $U_A,U_B,U_C$ denote the fundamental complex doublets of three
+copies of $SU(2)$. A fourth copy acts on $\mathbb R_D^3$ by its
+adjoint representation. Set
+\[
+  \widetilde G=SU(2)_A\times SU(2)_B\times SU(2)_C\times SU(2)_D,
+  \qquad
+  W=(U_A\otimes_{\mathbb C}U_B\otimes_{\mathbb C}U_C)
+                       \otimes_{\mathbb R}\mathbb R_D^3 .
+\]
+The product $j$ of the three quaternionic structures gives $W$ its
+invariant quaternionic structure. The effective group $G$ is the
+quotient of $\widetilde G$ by the central signs
+$(\epsilon_A,\epsilon_B,\epsilon_C,\epsilon_D)$ with
+$\epsilon_A\epsilon_B\epsilon_C=1$. Our $G$ and $\widetilde G$
+are denoted by $G_{\mathrm{eff}}$ and $G$, respectively, in
+\cite{paperD}. Since $H^2(X;\mathbb Z/2)=H^1(X;\mathbb Z/2)=0$,
+all $G$-bundles and all gauge transformations lift. We work with
+the four lifted factors and divide the gauge group by the
+central subgroup acting trivially. The spin structure is unique.
+
+Let $S^\pm$ be the spin bundles and $P$ the lifted gauge bundle. The
+fields are a connection $A$ on $P$ and a spinor $\psi$ in the real
+form of $S^+\otimes_{\mathbb C}W_P$, where $W_P$ denotes the
+associated bundle with fiber $W$. This real form is fixed by the tensor product of the two
+quaternionic structures. The ordinary equations are
+\begin{equation}\label{eq:airy-monopoles}
+                      D_A\psi=0,\qquad F_A^+=\mu(\psi).
+\end{equation}
+They are generalized Seiberg--Witten equations in the sense of
+Pidstrigach and Haydys \cite{Pidstrigach,Haydys}. At the modified
+endpoint we add to $D_A\psi$ a smooth gauge-equivariant zeroth-order
+term, linear in $\psi$ and independent of $A$. The curvature
+equation is unchanged.
+
+Give each Lie algebra the metric
+$\langle \xi,\eta\rangle=-\tfrac12\operatorname{tr}_{\mathbb C^2}(\xi\eta)$,
+so a coroot has norm one. With $c$ denoting Clifford multiplication,
+the normalization of the moment is
+\begin{equation}\label{eq:airy-clifford-moment}
+ \langle\mu(\psi),u\otimes\xi\rangle
+       =\tfrac14\operatorname{Re}\langle c(u)\xi\psi,\psi\rangle,
+       \qquad u\in\Lambda^+,\quad \xi\in\mathfrak g .
+\end{equation}
+Thus, when $F_A^+=\mu(\psi)$, the gauge curvature term in
+the twisted Lichnerowicz formula pairs with $\psi$ to give
+$4|\mu(\psi)|^2$.
+
+We will need the equality case of~\eqref{eq:intro-purity}.
+For a unit spinor let $\rho_I$ denote its reduced density
+operator on tensor factors $I$. It is the partial trace of
+the orthogonal projection onto the complex span of the spinor
+over all factors outside $I$. Use $0$ for the spin factor and
+$D$ for the complexified triplet. By Theorem~\ref{thm:moment}, equality for a unit spinor implies
+\[
+               \rho_{iD}=I_6/6\qquad (i=0,A,B,C).
+\]
+In particular, tracing out any one of these doublets gives
+$\rho_D=I_3/3$. The proof uses the fact that $\rho_I$ and
+$\rho_{I^c}$ have the same nonzero eigenvalues. Expanding
+their squared Hilbert--Schmidt norms using Pauli matrices
+yields an identity with a nonnegative remainder. More generally,
+if the triplet is replaced by the defining real representation
+of $SO(r)$, this argument gives the optimal moment bound. It
+is positive on the unit sphere precisely for $1\le r\le3$.
+
+\subsection{The two moments in a complex frame}
+At a point choose an orthogonal complex structure inducing the
+given orientation, and let $K=\Lambda^{2,0}$. In the description
+$S^+=K^{1/2}\otimes(\Lambda^{0,0}\oplus\Lambda^{0,2})$,
+a real spinor has components $\psi=(v,jv)$ in unitary frames, with
+$|\psi|^2=2|v|^2$. Use the Hermitian form linear in the second
+argument and set $\Omega(v,w)=\langle jv,w\rangle$. The Hermitian
+and complex moments are defined by
+\[
+ \langle M(v),Z\rangle=\langle Zv,v\rangle
+     \quad (Z\in i\mathfrak g),\qquad
+ \mu_{\mathbb C}(v)(\xi)=\Omega(v,\xi v).
+\]
+Write $\Lambda$ for contraction with the fundamental two-form
+of the complex structure. Give $i\mathfrak g$ the metric transported
+from $\mathfrak g$ by multiplication by $i$. In a unitary coframe
+the curvature equation becomes
+\begin{equation}\label{eq:airy-curvature-frame}
+ i\Lambda F_A=-M(v),\qquad
+ \langle (F_A)_{\bar1\bar2},\xi\rangle
+                   =\tfrac12\overline{\Omega(v,\xi v)}
+                   \quad (\xi\in\mathfrak g).
+\end{equation}
+Indeed $c(e^j)$ and $c(\bar e^j)$ are respectively $-\sqrt2$ times
+annihilation and $\sqrt2$ times creation on $\Lambda^{0,*}$, where
+$e^j=(dx^j+i\,dy^j)/\sqrt2$. The K\"ahler form acts as $-2i$ on
+the first component, and the two other real self-dual forms exchange
+the components. Substitution into~\eqref{eq:airy-clifford-moment}
+gives~\eqref{eq:airy-curvature-frame}. On the zero set of the
+complex moment it follows that $|\mu(\psi)|^2=|M(v)|^2/2$.
+
+\subsection{The bundles and index at the counting charge}
+Write $q_i=\langle c_2(U_i),[X]\rangle$ for the second Chern number
+of the doublet of the $i$th gauge factor, including the fourth
+doublet. In the chosen metric, Chern--Weil gives
+\begin{equation}\label{eq:airy-cw}
+           \|F_i^+\|_2^2-\|F_i^-\|_2^2=-4\pi^2 q_i .
+\end{equation}
+The four numbers classify the lifted $SU(2)$ bundles on $X$, since
+$BSU(2)$ is $3$-connected with fourth homotopy group $\mathbb Z$.
+We count at
+\[
+                         q_*=(-1,-1,-1,0).
+\]
+We can take each of the first three doublet bundles to be the
+positive spin bundle $S^+$ and the fourth to be trivial. Indeed
+the oriented two-plane roots $x,y$ of $TX$ give positive spin
+weights $\pm(x+y)/2$. By the splitting principle
+\[
+ -4c_2(S^+)=p_1(\Lambda^+)=p_1(TX)+2e(TX),
+ \qquad
+ \langle c_2(S^+),[X]\rangle
+       =-\tfrac14(3\sigma(X)+2\chi(X))=-1.
+\]
+
+The symbol of the gauge-fixed system is the sum of four
+anti-self-duality symbols and a real chiral Dirac symbol. Each
+anti-self-duality complex has index $8q_i-3$ on $X$
+\cite{DonaldsonKronheimer}. The real Dirac index equals the complex
+index of its complexification. Since $\widehat A(X)=0$, only the
+second Chern character contributes. On restriction to any of the
+first three factors, $W$ is twelve copies of its fundamental. On the
+fourth it is eight copies of the complexified adjoint, of Dynkin
+index four. The Dirac contribution is therefore
+$-12(q_A+q_B+q_C)-32q_D$. Adding the four gauge indices gives
+\begin{equation}\label{eq:airy-index}
+     d(q)=-12-4(q_A+q_B+q_C)-24q_D,\qquad d(q_*)=0.
+\end{equation}
+
+We orient the determinant line as in Section~\ref{D:orient}. This orientation is invariant under every component
+of the gauge group.

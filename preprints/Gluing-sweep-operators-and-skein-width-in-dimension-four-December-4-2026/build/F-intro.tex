@@ -1,0 +1,246 @@
+\setcounter{section}{0}
+\section*{Introduction}
+
+How can one tell whether two surfaces in a four-manifold represent
+different classes in its skein lasagna module? The relations
+defining the module are local. Inside any four-ball a piece of
+surface can be replaced by its value in the link homology of
+the boundary. Yet a sequence of such replacements can pass
+through arbitrarily complicated surfaces. If we cut the
+four-manifold in two, a relation can involve any admissible
+link on the cut, even when both of the original surfaces miss
+the cut altogether.
+
+Morrison, Walker and Wedrich introduced skein lasagna modules
+and used them to define invariants of surfaces
+\cite{MWW,MWW24}. Ren and Willis distinguished smooth
+structures on compact four-manifolds with boundary
+\cite{RW}. Nahm distinguished exotic Mazur manifolds
+by a direct application of Khovanov homology \cite{Nahm}. In Bar-Natan theory, Sullivan used
+connected-sum gluing under a nonvanishing hypothesis to
+distinguish surfaces with boundary \cite{SullivanBN}.
+See also Manolescu's survey \cite{Manolescu}.
+
+We construct a derived gluing theory for framed Khovanov homology
+and a map from the skein lasagna module to the cohomology of
+the resulting complex. To distinguish ordinary surface classes
+it suffices to distinguish their images. Our main tool for doing
+so is a family of operations on the links that index the gluing.
+By sweeping an auxiliary curve through a link, we obtain an
+operator whose poles reflect the number of intersections of the
+link with a chosen surface in the cut. Relations among sweeps
+can then eliminate all links with positive intersection count
+from the calculation.
+
+\subsection*{A surgery calculation}
+Let \(W\) be obtained by framed surgery on \(r\) disjoint loops
+in \(\#^r(S^1\times S^3)\). Choose orientations and write their
+homology classes as the columns of an integral matrix \(A\) in
+the standard basis. Write \(W^\circ\) for \(W\) with an open
+coordinate ball removed and \(K_{W^\circ}(e)\) for its evaluation
+at the empty boundary link \(e\). Here and in the area estimate below we use the
+unlifted theory, with no trivialization of the dual surface class. The empty surface
+defines a distinguished class, the \emph{vacuum}.
+
+Over \(\mathbb C\), if \(\det A\ne0\), Theorem~\ref{thm:derived-surgery-exclusion}
+gives
+\[
+  \dim_{\mathbb C}H^*K_{W^\circ}(e)
+  =|\det A|=|H_1(W;\mathbb Z)|.
+\]
+All the cohomology lies in bidegree \((0,0)\). Products of
+dotted meridian spheres represent a basis indexed by
+\(H_2(W;\mathbb Z)\). Thus, although the loops may represent
+complicated words in the fundamental group, only their
+abelianizations enter the dimension formula.
+
+There is a consequence for handle decompositions. Suppose a
+homotopy four-sphere has a decomposition without one-handles.
+Turning it upside down gives a presentation of its puncture
+\(P\) with handles of indices at most two. The boundary of
+\(P\times I\) is the double of \(P\), and the thickened handles
+present it as a loop surgery with \(A\) unimodular. Puncturing
+the double on the dividing three-sphere gives a boundary
+connected sum of \(P\) and \(-P\). Its evaluation is the tensor
+product of the two evaluations, and the surgery formula says
+that the tensor of their vacua spans its one-dimensional
+cohomology. The vacuum must therefore span the cohomology
+of each factor. By handle duality, if the puncture cohomology
+differs from the vacuum line, \emph{every} handle decomposition
+of the sphere has both one- and three-handles
+(Theorem~\ref{eval:seed}).
+
+In \cite{paperX} parallel copies of a torus give infinitely
+many independent surface classes on a homotopy four-sphere.
+That paper applies the handle obstruction to distinguish the
+sphere from the standard one. The gluing and sweep calculations
+also enter the construction of a smoothly knotted two-sphere
+with infinite cyclic knot group \cite{paperK} and the separation
+of families of connected sums of homotopy spheres \cite{paperM}.
+
+\subsection*{Gluing along surfaces and three-manifolds}
+Theorem~\ref{thm:integration} gives two gluing formulas.
+A cut of a three-manifold along a surface \(S\) gives a relative
+tensor product over the \emph{band} of \(S\). This bicategory has
+point configurations on \(S\) as objects and tangle categories
+in \(S\times I\) as morphism categories. Formula~\eqref{eq:integration-cut}
+computes the morphism complex between two glued tangles.
+A cut of a four-manifold along a three-manifold \(M\) gives a
+pairing of two modules over the tangle category of \(M\), as
+in \eqref{eq:integration-paste}. A bar construction for the
+pairing uses strings
+\[
+ z_0\longrightarrow z_1\longrightarrow\cdots\longrightarrow z_n
+\]
+of tangles in \(M\), with a module evaluated at each end.
+An ordinary transverse filling gives a class represented at
+length zero. Differentials from longer strings can impose
+relations there. The use of complexes allows us to resolve
+tangles locally and to compute the pairing on any full
+subcategory of generators.
+
+For example, gluing along a three-ball with empty ends gives
+the ordinary tensor product on cohomology over a field. For
+gluing along the whole three-sphere the empty link still
+generates, but we must tensor over its endomorphism algebra.
+In the version of the theory with a trivialization of the
+dual surface class, this algebra has a class \(b\) of bidegree
+\((-1,-2)\). If a class \(z\) on a punctured integral homology
+four-sphere satisfies \(zb=0\), then its image after gluing back
+the ball belongs to the image of a degree-\((2,2)\) operation on
+the ball factor (Proposition~\ref{eval:ghost-criterion}).
+Thus we can rule out \(zb=0\) by showing that the filled class
+lies outside the image of this operation. If a homotopy sphere
+admits a decomposition without one-handles, the lifted vacuum
+of its puncture \(P\) satisfies \(\operatorname{vac}_P b=0\)
+also in all but finitely many prime characteristics (Theorem~\ref{eval:seed}).
+
+\subsection*{Sweeps and width reduction}
+Take \(M=S^1\times Q\), where \(Q\) is an oriented surface with
+boundary. For a simple oriented loop \(g\subset Q\), move an
+auxiliary copy of \(g\) once around \(S^1\). Give it weight
+\(w\) and the strands of the original link weight zero.
+After inverting \(w\), a crossing-change map lets the auxiliary
+loop pass through each strand it encounters. Closing the motion
+gives a Laurent series \(T_g(w)\) of endomorphisms of the
+original link. The construction extends to free homotopy
+classes of loops in \(Q\). The coefficients of the sweeps
+commute, and at a common weight the series satisfy the trace
+identities of \(\mathrm{GL}_2\).
+
+For simple \(g\), let the \emph{width} \(m\) be the number of
+transverse intersections of the link with \(S^1\times g\), and
+suppose the two signs occur equally often. The paired sweep
+\[
+                   P_g(w)=T_g(w)T_{g^{-1}}(w)
+\]
+has pole order at most \(m\). At width zero its constant term
+inserts a pair of oppositely oriented tori. At positive width
+the coefficient of \(w^{-m}\) is an isomorphism up to grading
+shift in the Verdier quotient by the thick subcategory generated
+by tangles factoring through fewer intersections
+(Theorem~\ref{eval:sweeps}). The proof rewrites the cyclic
+sweep as a trace for stacking tangles in the torus collar. At each passage the leading
+map factors through a smoothing. Between consecutive passages
+the cones of the comparison maps turn back two strands, leaving
+fewer strands through the torus.
+
+Suppose geometric relations on the pieces force this same pole
+coefficient to act locally nilpotently. In a quotient where it
+is invertible, any class killed by a power of it must vanish.
+This gives an induction on width.
+
+Local nilpotence also explains how to use sweeps on both sides
+of a cut. On the cohomology of a morphism complex the actions
+of a paired sweep coefficient at the two ends can differ.
+A power of their difference shortens any given bar cycle
+up to a boundary. Since each cycle has finite length,
+successive powers eventually kill its class. Regard this
+cohomology as a module over the tensor product of the two
+rings of sweep coefficients. At any prime in its support,
+the two copies of the coefficient have the same value in
+the residue field.
+
+In the surgery calculation the transverse surfaces are spheres.
+Here the matrix \(A\) enters twice. Over the field, its
+nonsingularity forces the undotted sphere sweeps to vanish on
+the second page of the gluing bar. The argument just described
+reduces the outer gluing to the empty link. Over the integers,
+the rows of \(A\) give the relations on the exponents of the
+dotted spheres. To see that these account for the entire
+cohomology, we use the Hopf algebra of the empty link in
+\(S^2\times I\). It splits into a Laurent polynomial factor
+generated by the dotted sphere and a factor on which every
+positive power map is invertible. Smith normal form then
+reduces the calculation to relations of the form \(t^d=1\).
+
+Width also gives a quantitative measure of the complexity of
+a surface presentation. Fix a triangulation of a compact
+connected oriented four-manifold \(W\) with nonempty boundary. Counting
+intersections with its triangles defines the \emph{skein width}
+of a filling in general position. Let \(D_W(n)\) be the dimension
+of the span in the evaluation of bidegree-\((0,0)\) classes
+represented at width at most \(n\). We prove that
+\[
+                    \log(1+D_W(n))=O(n^2\log(2+n)).
+\]
+For a closed framed surface in this bidegree the width of
+a suitable presentation is bounded by a constant times its
+area. When the ambient vacuum is nonzero, these estimates
+constrain disjoint embeddings of punctured manifolds carrying
+a surface class independent of their own vacuum (Theorem~\ref{F:width} and its corollary).
+
+\subsection*{Construction and organization}
+The closest precedents for our gluing formulas are the handle
+calculations of Manolescu and Neithalath \cite{MN} and
+Manolescu, Walker and Wedrich \cite{MWW2}, and the theory of
+gluing at corners of Blackwell, Krushkal and Luo \cite{BKL}.
+Martin, Stelow and Wattal give handle attachment formulas
+for general functorial link theories \cite{MSW}. Another
+approach enlarges the allowed inputs to include links in
+connected sums of \(S^1\times S^2\) \cite{Inputs,MontagueSullivan}.
+
+Our construction draws on the blob complex and factorization
+homology \cite{MorrisonWalker,AF}, with related constructions
+of surface categories in \cite{QW,HRW}. We start with
+complexes of tangle morphisms on balls and derive both
+gluing operations. As the class \(b\) illustrates, the bar
+degrees introduced by one cut can contribute to the relations
+at the next. We do not identify the resulting complex with
+other derived versions of the skein lasagna module.
+
+Sections~1 and~2 prove the integration theorem. Section~1
+deduces the gluing rules and comparisons between decompositions
+from coherent operations on three-balls. Section~2 constructs
+these operations from Khovanov's link and tangle theories and
+Bar-Natan's cobordism calculus \cite{Kh,KhArc,BN}, using the
+movie maps of \cite{ETW} and the web and foam bases of \cite{BHPW}. A difficulty here is
+that the tangle outside the input balls of an operation can
+be knotted. By subdividing the ambient ball into slabs, we
+recover spatial operations from planar ones, for which the
+maps and their coherences can be tested on crossingless webs.
+We compare with ordinary fillings in characteristic zero.
+The derived construction and its elementary maps have an
+integral form after finitely many primes are inverted.
+
+Section~3 extends the weight deformation of Batson and Seed
+and the cobordism maps of Gujral and Levine
+\cite{BatsonSeed,GujralLevine} to these gluing operations.
+The two limiting cases have different uses. Widely separated
+weights give a family with a fiber on which the colors act
+independently. At a collision we expand in the differences
+from common centers. The bar has no uniform bound on the
+complexity of its tangles, so we compare gluings at finite
+orders in these differences before taking the limit. The
+resulting expansions compose under successive collisions
+and, in characteristic zero, are constant on horizontal classes
+invariant under uniform translation
+(Proposition~\ref{eval:collision} and Lemma~\ref{eval:horizontal}).
+
+Section~4 proves the sweep theorem. Section~5 uses support
+to track compatible trace values through a gluing, localizes
+at prescribed characters and adjoins discriminant roots
+to choose eigenvalue ratios at the torus bands. The surgery and handle calculation in Section~6 uses
+the local crossing and width arguments of Section~4 directly.
+The area and packing estimates in Section~7 require only
+gluing and the disk calculation.

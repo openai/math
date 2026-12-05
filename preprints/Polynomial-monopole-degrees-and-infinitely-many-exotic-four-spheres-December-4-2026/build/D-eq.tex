@@ -1,0 +1,138 @@
+\section{The Airy monopole equations}\label{sec:equations}
+
+\subsection{Fields and normalization}
+
+Let $U_A,U_B,U_C$ denote the fundamental complex doublets of three
+copies of $SU(2)$. A fourth copy acts on $\mathbb R_D^3$ by its
+adjoint representation. Set
+\[
+  G=SU(2)_A\times SU(2)_B\times SU(2)_C\times SU(2)_D,
+  \qquad
+  W=(U_A\otimes_{\mathbb C}U_B\otimes_{\mathbb C}U_C)
+                       \otimes_{\mathbb R}\mathbb R_D^3 .
+\]
+The product $j$ of the three quaternionic structures gives $W$ its
+invariant quaternionic structure. The effective group $G_{\rm eff}$ is the
+quotient of $G$ by the central signs
+$(\epsilon_A,\epsilon_B,\epsilon_C,\epsilon_D)$ with
+$\epsilon_A\epsilon_B\epsilon_C=1$.
+
+We work on a closed oriented rational homology four-sphere $X$
+with $|H_1(X;\mathbb Z)|$ odd. Duality and the universal coefficient
+theorem give $H^1(X;\mathbb F_2)=H^2(X;\mathbb F_2)=0$.
+Thus the spin structure exists and is unique. The kernel of
+$G\to G_{\rm eff}$ is $(\mathbb Z/2)^3$, so the same vanishings show
+that every $G_{\rm eff}$-bundle lifts to a $G$-bundle, uniquely up
+to isomorphism, and every gauge transformation lifts. We retain
+this kernel of order eight when we work with frames and divide
+it out for the closed count.
+
+Let $S^\pm$ be the spin bundles and $P$ the lifted gauge bundle. The
+fields are a connection $A$ on $P$ and a spinor $\psi$ in the real
+form of $S^+\otimes_{\mathbb C}W_P$, where $W_P$ denotes the
+associated bundle with fiber $W$. This real form is the subbundle
+fixed by the tensor product of the two quaternionic structures.
+Write $D_A$ for the coupled Dirac operator and $F_A^+$ for the
+self-dual part of the curvature. The ordinary equations are
+\begin{equation}\label{eq:airy-monopoles}
+                      D_A\psi=0,\qquad F_A^+=\mu(\psi).
+\end{equation}
+They are generalized Seiberg--Witten equations in the sense of
+Pidstrigach and Haydys \cite{Pidstrigach,Haydys}. We also use equations
+in which a smooth gauge-equivariant zeroth-order term is added to
+$D_A$. The curvature prescription at the closed endpoints is
+the one in~\eqref{eq:airy-monopoles}.
+
+Give each Lie algebra the metric
+$\langle \xi,\eta\rangle=-\tfrac12\operatorname{tr}_{\mathbb C^2}(\xi\eta)$,
+so a coroot has norm one. With $c$ denoting Clifford multiplication,
+the normalization of the moment is
+\begin{equation}\label{eq:airy-clifford-moment}
+ \langle\mu(\psi),u\otimes\xi\rangle
+       =\tfrac14\operatorname{Re}\langle c(u)\xi\psi,\psi\rangle,
+       \qquad u\in\Lambda^+,\quad \xi\in\mathfrak g .
+\end{equation}
+Thus the gauge curvature term in the twisted Lichnerowicz formula
+for $D_A^*D_A$, paired with $\psi$, is
+$4\langle F_A^+,\mu(\psi)\rangle$. On a solution it gives
+$4|\mu(\psi)|^2$.
+
+\subsection{Charge and index}
+
+For $i=A,B,C,D$ use $U_i$ also for the associated rank-two bundle
+in the defining representation, even though the fourth factor acts
+on the spinor through its adjoint representation. Set
+$q_i=\langle c_2(U_i),[X]\rangle$ and let $F_i$ be the curvature
+in this factor. With our Lie algebra metric, Chern--Weil theory gives
+\begin{equation}\label{eq:airy-cw}
+           \|F_i^+\|_2^2-\|F_i^-\|_2^2=-4\pi^2 q_i .
+\end{equation}
+The four numbers classify the lifted $G$-bundles on $X$, since
+$BSU(2)$ is $3$-connected with fourth homotopy group $\mathbb Z$.
+We count at
+\[
+                         q_*=(-1,-1,-1,0).
+\]
+In fact $-4c_2(S^+)=p_1(\Lambda^+)=p_1(TX)+2e(TX)$ in degree four,
+so $\sigma(X)=0$ and $\chi(X)=2$ give
+$\langle c_2(S^+),[X]\rangle=-1$. The bundles for the first three
+factors at $q_*$ can thus all be taken to be $S^+$.
+
+The symbol of the gauge-fixed system is the sum of four
+anti-self-duality (ASD) symbols and a real chiral Dirac symbol.
+Each ASD deformation operator has index $8q_i-3$ on $X$
+\cite{DonaldsonKronheimer}. The real Dirac index equals the complex
+index of its complexification. Since $\widehat A(X)=0$, only the
+second Chern character contributes. On restriction to any of the
+first three factors, $W$ is twelve copies of the defining representation.
+On the fourth it is eight copies of the complexified adjoint, whose
+Dynkin index is four. Since $\operatorname{ch}_2(U_i)=-c_2(U_i)$,
+the Dirac contribution is
+$-12(q_A+q_B+q_C)-32q_D$. Adding the four ASD indices gives
+\begin{equation}\label{eq:airy-index}
+     d(q)=-12-4(q_A+q_B+q_C)-24q_D,\qquad d(q_*)=0.
+\end{equation}
+
+\subsection{Orientability}
+
+We first show that the real determinant line of the gauge-fixed
+linearization admits a gauge-invariant orientation.
+Section~\ref{D:orient} will make a choice compatible with connected
+sum. The space of connections and spinors is affine, so the line
+over it is orientable. The action on its two orientations defines
+a sign character on the group of components of the gauge group.
+We may compute this character after deforming the linearization
+equivariantly to the direct sum of the ASD and Dirac operators
+by scaling the zeroth-order coupling terms to zero.
+
+We reduce to transformations supported in a ball.
+The complement of an open ball has the homotopy type of a
+three-complex. There the bundles trivialize, and in each factor
+homotopy classes of gauge transformations are classified by integral
+third cohomology, with multiplication corresponding to addition.
+This cohomology group is $H^3(X;\mathbb Z)\simeq H_1(X;\mathbb Z)$,
+of odd order. Raising a transformation to that order preserves
+its determinant sign and makes it null-homotopic on the complement
+of the ball. Extending the homotopy over a collar gives the
+desired reduction.
+
+The ASD determinants have their usual gauge-invariant orientations
+\cite{DonaldsonKronheimer}. For the Dirac determinant we can enlarge
+the structure group to $Sp(W)$. The space of symplectic connections
+is again affine, so it suffices to show that a transformation supported
+in the ball becomes null-homotopic relative to its boundary in
+$Sp(W)$.
+
+The inclusion of the first $Sp(1)$ block induces isomorphisms on
+$\pi_3$ and $\pi_4$ by the fibrations
+$Sp(k)\to Sp(k+1)\to S^{4k+3}$. On $\pi_3$ the map
+$SU(2)_i\to Sp(W)$ multiplies by the Dynkin index of the restricted
+representation, as one sees by clutching on $S^4$. Precomposition
+with a generator of $\pi_4(S^3)=\mathbb Z/2$ takes the generator
+of $\pi_3(Sp(W))$ to that of $\pi_4(Sp(W))$ and respects addition
+by pointwise multiplication of maps. Our four Dynkin indices are
+$12,12,12,32$, so all four factors induce zero on $\pi_4$.
+This proves the required null-homotopy and hence gauge invariance.
+For a general approach to local comparisons of determinant
+orientations see Upmeier's excision theorem
+\cite[Theorem~2.10]{UpmeierExcision}.

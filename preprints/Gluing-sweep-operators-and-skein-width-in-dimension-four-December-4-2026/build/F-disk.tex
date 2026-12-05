@@ -1,0 +1,798 @@
+\section{Constructing spatial disk operations}
+
+A movie of tangles gives a chain map up to homotopy. To use
+derived gluing we also need coherent comparisons among the
+maps for different movies and for composite placements. In
+a ball with a knotted exterior there is no immediate reason
+for the spaces of such comparisons to be discrete.
+
+We reduce this problem to two calculations in a disk. Actual
+tangles provide generators on which isotopy specifies the
+comparison for a single motion. Planar webs provide generators
+on which the transformation spaces remain discrete under
+stacking. At the Lee specialization,
+where the theory is semisimple, we can compare the calculations
+on the two systems. Homogeneity and freeness let us deduce
+equalities in the equivariant theory from this comparison.
+Lemma~\ref{F:grid} recovers spatial operations from the planar ones.
+Finally, uniqueness relative to the ordinary movie maps lets
+us dispense with tangent framings of the ambient charts.
+
+\subsection{Interval grids}\label{F:recovery}
+
+For now we work with tangent-framed apertures. The framing data
+include, for each input ball, a homotopy from its tangent framing
+to the one induced by the embedding. We may use cylinders $D\times I$
+as balls, with all ends on the two end disks. In these coordinates
+we may take the slots to be products of positive homotheties
+in $D$ and increasing affine embeddings in $I$, with their canonical
+framing homotopies.
+
+Indeed, the restriction on ends gives an essentially surjective
+inclusion on colors. Move the ends to the two disks along a path.
+The collars for this path and its reverse compose to the unit.
+At fixed colors, both the rectilinear and the tangent-framed
+embedding spaces are equivalent to the configuration space of
+the centers, by shrinking the embeddings to their derivatives.
+Isotopy extension identifies the corresponding spaces of exteriors
+over these bases. This gives full faithfulness. Throughout, one
+may round the cylinders away from their ends, or use compact
+embeddings and product collars before rounding.
+
+By \emph{planar data} we mean the following structures, obtained
+by restriction in the case of a tangent-framed spatial algebra.
+\begin{itemize}
+\item On each surface disk we have a band algebroid indexed by
+endpoint configurations. Tangent-framed embeddings act on these
+algebroids, with tensor product for disjoint unions of disks.
+\item A tangle in a band determines an object of the corresponding
+Hom category, and motions determine equivalences. This assignment
+respects stacking, disjoint placement and transport of configurations.
+Equivalently, it maps the geometric band algebroids, whose
+Homs are spaces of tangles, to the algebroids obtained by taking
+cores of the Hom categories.
+\end{itemize}
+Here the restriction uses the exterior modules of Section~1 and the
+product framing homotopy on a band embedding. Surface embeddings,
+too, may be taken rectilinear by shrinking. Transport of endpoints
+amounts to appending braids. Indeed, in the geometric algebroid it
+is composition with the transported unit, and the tangle assignment
+preserves this description. Thus one may work on standard
+configurations provided one retains all the braids between them
+and their transports.
+
+\begin{lemma}[Recovery of spatial operations]\label{F:grid}
+Planar data extend to tangent-framed spatial operations. Extension
+and restriction are inverse up to equivalence, naturally in coherent
+families of the data.
+\end{lemma}
+
+\begin{proof}
+A time slice can meet several input balls. We will place the inputs
+side by side with the exterior strands in each slice, then stack
+the slices. There are two difficulties. The region left for the
+exterior in a slice need not be a disk, and an arbitrary object
+in an input category need not come with a decomposition into
+slices. We handle the first by disk descent and the second by
+a bar resolution of composition.
+
+\emph{The exterior of a slice.}
+Extend the planar data to open subsets of $D$ by left Kan extension
+over unions of disks. We recall why this preserves the operations
+and the tangle assignment. Take the colimit in algebroids with
+varying object space. The object space is itself the colimit of the
+object spaces, as one sees by mapping to algebroids with terminal
+Homs. The tensor for juxtaposition preserves these colimits in
+each variable. Indeed, a functor out of $\mathcal A\otimes\mathcal B$
+is a functor from $\mathcal A$ to the algebroid of enriched functors
+out of $\mathcal B$, with Homs given by ends computing
+transformations. One can form these ends in larger categories.
+
+Using all tangent-framed embeddings in the Kan extension retains
+isotopies. To compute it, one may instead use a basis of disk unions
+ordered by inclusion \cite{AF}. Indeed, by shrinking to centers
+and applying open descent, the space of embeddings of $j$ disks
+into an open set is the colimit of the embedding spaces over
+the basis. For geometric band algebroids the extension gives the
+usual tangle spaces by the proof of disk descent in Section~1,
+using carriers for slabs with no slots. Thus the objects are still
+indexed by configurations, and we have both juxtaposition on
+disjoint opens and a coherent tangle assignment. For data restricted
+from a spatial algebra, disk descent identifies this extension
+with the integrated bands on the open sets.
+
+\emph{A grid for nested inputs.}
+Represent a tree of substitutions by nested cylindrical slots.
+Cut the outer time interval at regular levels away from the
+times when slots start or end. Call the interval between consecutive
+cuts a \emph{row}. A slot occupies a row if its time interval meets
+the row. Its projection to $D$ is its \emph{footprint}.
+
+At each vertex, the children occupying a row must have disjoint
+closed footprints. In the portion of such a footprint outside
+the child slot we allow only the product continuations of its ends.
+This lets us extend the slot to the ends of the row and read the
+remaining exterior in the open complement of the closed footprints.
+Require cuts separating each end time of a slot from the corresponding
+end time of its parent. Impose these conditions in every subtree
+and after every contraction, leaving room so that admissibility is
+open.
+
+More precisely, include the widths of product collars at the slot
+ends among the parameters. Each collar extends over the footprint,
+inside the parent and clear of all other slots. When a parent is
+forgotten, keep these widths, rescaled by the affine time embedding.
+By straightening and shrinking collars this choice preserves the
+space of operations up to equivalence. Require all extensions at
+the ends of a row to lie in the specified collars. Compactness
+and disjointness of the slots now guarantee that sufficiently
+short rows work.
+
+Resolve the space of operations on each tree by flags of admissible
+grids ordered by subdivision. Regular cuts exist by Sard's theorem,
+and the union of two cut sets gives a common refinement. Hence the
+open resolution of Section~1 applies, including the comparison
+between continuous and discrete choices of cuts. On contracting
+a tree keep the extra cuts. On restricting to a subtree retain
+only cuts inside the new root and rescale time. At each transverse
+cut straighten the wires in transverse coordinates. For a flag,
+collar widths small enough to straighten all its cuts are cofinal.
+As in Section~1 we use quasi-units.
+
+\emph{Resolving the inputs.}
+For a slot with fixed ends, resolve its band Hom category by the
+multisimplicial bar for composition. Use one Hom factor per row
+occupied by the slot. At each cut internal to the slot insert a
+two-sided bar, with $n$ additional composable Hom factors in
+simplicial degree $n$. Tensor the factors in order and take the
+colimit over the spaces of configurations at their junctions,
+retaining transport along braids. Composition
+augments the realization to the original Hom category, an equivalence
+by Yoneda. At cuts outside the slot use a constant simplicial direction.
+
+At each cut use the \emph{same} simplicial degree for every slot and
+for the output. This diagonal realizes to the tensor product of the
+individual realizations, since geometric realization is sifted.
+Figure~\ref{F:gridpic} shows the resulting map of bars.
+\begin{itemize}
+\item In a row place each input factor in its footprint and adjoin
+the tangle in the complementary open set. If a slot begins or ends
+inside the row, continue the end configuration by product strands
+to the corresponding row boundary.
+\item At a cut in degree $n$, form a string of $n$ output factors.
+In position $i$ juxtapose the $i$-th factors of all slots cut there.
+On the other wires, including the continued ends, use units.
+\end{itemize}
+\input{F-grid}
+The configurations agree at every junction. Composing a cut factor
+with a neighboring row commutes with juxtaposition because the
+latter is a functor on bands. The same holds for any word of cut
+factors on either side of a row, with units on the exterior wires.
+This gives compatibility with all simplicial maps, including
+the outer faces. The construction varies with the footprints by
+functoriality for embeddings of the disjoint opens. Locally one
+may also trivialize these placements using the room left around
+the footprints.
+
+\emph{Substitution and removal of cuts.}
+At a fixed grid, substituting one slot into another just nests
+the placements in each row and composes the exterior tangles.
+The factors at the cuts use the same inclusions of opens.
+Restriction to a subtree drops the unused bar directions.
+Removing a cut augments its bar direction, multiplying the row
+factors on either side with the intervening cut factors.
+
+To compare substitution with removal of cuts, work throughout a
+coarse row with the footprints of \emph{all} slots in that row,
+including intermediate slots about to be forgotten. Use product
+continuations in the finer rows where a footprint is temporarily
+unoccupied. This is possible because a flag on a tree uses
+only grids admissible for the entire tree, even when it also
+maps to a flag on a contraction. Start with the factors of the
+finest grid and their nested placements in the coarsest rows.
+Every intermediate grouping is now obtained by inclusions of
+opens, placement of strings, and composition of consecutive
+blocks in the strings. In particular an unused footprint can be
+joined to the exterior by inclusion. All comparisons over the
+flag thus come from the planar operations and tangle assignment.
+They agree on faces and give the coherent substitution maps on
+realization. Collar compression acts by equivalences, by the
+unit law and isotopy to the identity.
+
+\emph{Restriction after extension.}
+For disjoint disks extending through time, the map on bars followed
+by augmentation is juxtaposition. For slots stacked in time it
+is composition. The same computation works on strings of these
+operations, inserting cuts at product levels between stacked
+factors. For a nullary operation, composition of the cut tangles
+returns the given tangle assignment.
+
+To perform this check with proper slots, use the Yoneda
+identification of the value on a ball. Leave short product collars
+and shrink the footprints, moving the ends with them. Insert
+the braids returning the ends to their prescribed configurations
+in separate rows. Shrinking to any intermediate scale gives the
+isotopy comparison, and the braids for successive shrinkings
+compose to the braid for the total shrinking. Adjacent stacked
+slots can have the same footprint, so inverse transports at their
+junction cancel. These comparisons all belong to the planar data.
+
+\emph{Extension after restriction.}
+Suppose instead that we start with a spatial algebra. On a bar
+word the original action after augmentation first stacks the
+letters of each input and then inserts the resulting stacks.
+The reconstructed action groups the same letters by output slab
+and stacks the slabs. To compare the two groupings, place the
+letters in their respective slabs and in thin collars of the cuts,
+together with the residual exterior. Wherever a row extends beyond
+a slot, continue the slot volume by product. Touching slab boundaries
+are interpreted using collars and compression to proper inputs.
+
+Both groupings factor this one spatial placement. They differ
+only in the speeds in the slabs and collars, with product framings.
+Increasing reparametrizations with the given end conditions form
+a contractible space. For a string of bar maps or groupings one
+uses the letters in the finest slabs and collars throughout.
+This gives the inverse comparison in families and proves the lemma.
+\end{proof}
+
+\subsection{Webs, tangles and the ordinary marking}
+We now construct the planar data of Lemma~\ref{F:grid}.
+Complexes of webs resolve crossings, and foams between webs
+represent the differentials. A web is an oriented trivalent
+diagram with edges labelled $1$ and $2$. At each vertex the
+incoming and outgoing labels have equal sums. Erasing the edges
+of label $2$ and smoothing at the vertices gives the underlying
+or \emph{bare} diagram. A foam is a singular cobordism of webs.
+We use the $\mathfrak{gl}_2$ foam relations \cite{RWfoam,ETW}
+and functoriality for framed web movies \cite{QFoam,Inputs}.
+
+Let $D$ be an oriented disk. The objects of the bicategory $\mathcal B$ are
+words of signed points of labels $1$ (blue) and $2$ (red).
+For its Hom categories start with the quantum-graded categories
+of disk webs and foams in homological degree zero. Take their
+perfect closures by adjoining both shifts, finite cones and
+retracts. Planar composition and juxtaposition extend by exactness. Denote by
+$\mathcal B_b$ the full sub-bicategory on blue words. We use
+$k=\mathbb Q$ here, and write $\mathcal B_A$ for the same construction
+over $A=k[T]$, with $\deg_q T=4$. The equivariant parameters are
+specialized so that the blue dot satisfies $X^2=T$. The fibers at
+$T=0,1$ are the undeformed theory $\mathcal B$ and Lee's deformation \cite{LeeDeformation}, respectively.
+In the family and its fibers, the subscript $b$ restricts to blue words.
+At $T=1$
+we may forget the quantum filtration. We write $q^j$ for the
+shift $\{j\}$ raising quantum degree by $j$.
+
+\begin{lemma}[Matching generators and their morphisms]\label{rat:disk-basis}
+For a fixed boundary of total signed label zero, erase the red edges
+of a web and smooth the blue edges at the vertices. For each
+noncrossing matching $a$ on the remaining $2m$ points there is a web
+$z_a$ with this matching and no closed blue curves. These
+$z_a$ split-generate the perfect disk category. If closing $a$ against $b$ gives
+$c(a,b)$ circles, then
+\[
+ \operatorname{Hom}(z_a,z_b)\ \cong q^{m-c(a,b)}\bigl(A[X]/(X^2-T)\bigr)^{\otimes_A c(a,b)}
+\]
+as graded $A$-modules, with $X$ of degree $2$ and unit of degree zero.
+In particular at $T=0$ there are no negative quantum degrees, and in
+degree zero only scalar identities of the individual matchings occur.
+A web with matching $a$ and $j$ bare blue circles is a direct sum of copies of
+$z_a$ with graded multiplicity $(q+q^{-1})^j$.
+\end{lemma}
+
+\begin{proof}
+The shading construction extends every matching of the blue points
+to a web with the prescribed boundary \cite[Proposition~3.4]{BHPW}.
+For any closed web with $c$ bare blue circles, the state space is
+graded-free of rank $2^c$ by the equivariant foam and MOY evaluations \cite{RWfoam,ETW}.
+
+Choose a cup foam whose blue sheets are $c$ disks, as in
+\cite[Proposition~3.4 and Theorem~2.11]{BHPW}, and mark a regular point on each sheet.
+Dot any subset of the marks. To check that these $2^c$ cups give a
+basis in the movie convention, pair them with their reflections.
+At zero parameters, any repeated dot on a sheet kills the
+evaluation. Fewer than $c$ dots give negative degree. In complementary
+degrees, the sole possible nonzero entry thus has one dot on each
+glued blue sphere. Its value is $\pm1$. Indeed, in the two-pigment evaluation
+the common denominator is $(X_1-X_2)^c$ up to sign, and exactly one
+coloring contributes $X_1^c$ to the numerator, by assigning pigment
+$1$ at every mark. The evaluation has degree zero. Ordering caps by the subsets complementary to
+those indexing the cups therefore gives unit determinant at zero
+parameters. The determinant of the pairing matrix over $A$ is
+homogeneous of degree zero, hence is the same unit. The cups split off a free summand of full rank
+and its complement in the state space is torsion-free, so the cups
+are a basis. An undotted cup has degree $-c$, and each dot adds $2$.
+Bending a morphism from $z_a$ to $z_b$ gives this state space for
+$c=c(a,b)$, shifted by $m$. The formula follows, with only the
+scalar identities in degree zero at $T=0$ since $c(a,b)\le m$
+with equality exactly when $a=b$.
+
+For split-generation, fix $z=z_a$. Its endomorphism algebra is a tensor
+of $m$ dot rings. The identity spans in degree zero, and dotting on
+the $z$ side gives the cup basis. If $w$ has the same matching and
+$j$ extra circles, $\operatorname{Hom}(z,w)$ is free over $\operatorname{End}(z)$ on generators
+with graded multiplicity $(q+q^{-1})^j$. Indeed $m$ of the
+$m+j$ circles of the closure meet the $z$ side. The dots on
+the other $j$ circles index the generators. Composition identifies
+$\operatorname{Hom}(w,z)$ with the $\operatorname{End}(z)$-dual of this free module. Indeed,
+composing functionals with the closing trace identifies this dual
+with the $A$-dual up to the degree of the trace, since the trace induces a perfect Frobenius
+pairing on $\operatorname{End}(z)$. Composition followed by this trace is the
+perfect pairing of cups and caps just calculated. Dual generators therefore split
+the indicated shifted copies of $z$ off $w$. The endomorphisms of
+these copies account for the entire $A$-rank $2^{m+2j}$ of
+$\operatorname{End}(w)$. The identity of a complementary summand would lie in a
+rank-zero direct summand of this free module, hence is zero.
+\end{proof}
+
+Adjoints of webs are given by reflection, with the unit and counit
+obtained by bending the identity. Their unshifted degrees cancel by
+the snake identities, so a quantum shift of the reflection makes
+both maps degree zero. For an unshifted blue tangle $a:P\to Q$ the
+right adjoint is $q^{(|Q|-|P|)/2}$ times its reflection. In fact the
+unit cobordism has Euler characteristic $(|P|+|Q|)/2$ and the
+boundary correction at $P,P$ adds $|P|$. Shifts of $a$ contribute the
+opposite shifts to its adjoint. Adjoints extend to finite twisted
+complexes by taking dual complexes, and to retracts by taking the
+mate idempotents. Words have duals by cups and caps.
+
+\paragraph{Geometric generators and the Lee specialization.}
+Over $A$ and in each fiber, a nonzero Hom category between
+blue words also admits a family of split-generators represented
+by actual blue tangles. Bend the ends to a single
+cyclic boundary, and use a fixed endpoint braid to make the signs
+alternate. The transport is an equivalence, by the tangle
+Reidemeister maps. At this boundary all bare matchings admit
+crossingless blue representatives. Transporting them back gives
+generators with Hom cohomology graded-free over $A$, all in $h=0$.
+At $T=1$, after forgetting $q$, their additive idempotent completion
+is semisimple. Indeed, split each arc by the idempotents $(1\pm X)/2$.
+A matching summand fixes its endpoint colors. Closing two summands
+gives zero if their colors disagree and a line otherwise. In the
+latter case the perfect closing pairing restricts nondegenerately
+to the two opposite lines, since all other idempotent blocks pair
+to zero. Opposite nonzero maps thus compose in each order to a
+nonzero multiple of the identity, so the two summands are isomorphic. Every perfect complex in this fiber
+is consequently a retract of a finite sum of homological shifts of
+the actual tangle generators.
+
+\paragraph{Grading and the map on ordinary fillings.}
+Apply the signed equivariant tangle movie functor
+\cite[Theorem~4.5 and Remark~4.21]{ETW} to the mirrored diagrams
+and movies as in \cite[Equation~(2.3)]{MWW}. It takes values in
+the homotopy category of complexes of foams and commutes with planar
+substitution and specialization. For the framed grading of
+\cite{MWW,RW} apply the additional quantum shift by minus writhe
+relative to the unframed normalization. For
+the rounded Hom boundary the target and reflected source contribute
+with opposite writhes. On a framed cobordism their difference equals
+the sum of input writhes, by intersection with a normal push-off.
+Thus its unlabelled part has quantum degree
+$-\chi+(|P|+|Q|)/2$ between tangles with ends $P,Q$ (add $2$ per
+dot). For an upward positive braid crossing the oriented smoothing
+is the term at $h=0$ and the other term is at $h=-1$. In particular
+a positive framing curl shifts by $q^{-1}$ in the uncentered
+convention, with no shift in $h$. Interchanging two homogeneous
+complex factors uses $(-1)^{h_1h_2}$, including for formal shifts.
+
+
+On the undeformed fiber, with $H$ denoting bigraded cohomology, the
+movie gives a locally fully faithful map of planar bicategories
+\[
+                  i:\mathcal L(D)\longrightarrow H\mathcal B_b .
+\]
+Here $\mathcal L(D)$ uses tangles and ordinary cylinder arrows in the band, all boundary ends blue.
+Represent the blue words by standard configurations in the disk.
+They form a full sub-bicategory equivalent to $\mathcal L(D)$, since
+a point braid carries any configuration to such a representative.
+Thus we can use these objects throughout while keeping all braids
+between them. On tangles $i$ takes the movie complex. Insert the labels of a filling
+as homology classes on the small ball boundaries and apply the movie
+map. To verify this prescription, bend the Hom between its boundary
+tangles to a Hom from the empty diagram to the rounded closed link,
+with the above shift. The two bends agree by the movie functor's
+snake identities. On the foam side the Hom from empty into a closed
+link complex computes its link homology. On the geometric side
+rounding produces a ball with precisely that link on its boundary.
+The bent map is the ball evaluation of \cite{MWW}. This proves
+independence of the bending and of choices of the input ball
+presentations, as well as the isomorphism on the Hom spaces.
+Substitution gives compatibility with composition. The same test
+applies to the unfiltered Lee theory by \cite[Section~2]{RW}. In
+both fibers, the slide obtained by moving a disk past an actual blue
+tangle is natural for every homogeneous morphism between such
+tangles. Indeed, represent the morphism by a labelled filling and carry the
+whole filling, including its input balls, along the motion.
+
+\subsection{Planar action}
+At this stage we work with enriched categories up to fully faithful,
+essentially surjective equivalence. Paths between functors are
+then natural equivalences. We recover the algebroids by specifying
+the maps of the object spaces into the cores. On the geometric side
+we use $\mathcal L(D)$ with its graded $k$-linear Hom categories,
+before perfect closure, and the geometric transport under disk
+motions. On the enhanced side we seek an action on $\mathcal B_b$
+lifting this transport along the marking $i$.
+
+An isotopy of disks prescribes a movie on each tuple of tangles.
+To lift it from homotopy classes to an equivalence of exact functors
+we shall use two generating sets. Actual tangles determine the lift
+of one motion. Planar webs keep the Hom groups concentrated in
+degree zero when several motions are pasted.
+
+We model the oriented disk operad by parenthesized ribbon-braid groupoids.
+Indeed placements of $n$ oriented disks have the homotopy types of
+ordered configurations of $n$ centers with a rotation at each center.
+The configuration spaces of the centers are aspherical by
+induction, since forgetting a center is a fibration with
+punctured disk fiber. The rotations contribute circle factors. Standard
+parenthesized placements on a line give representatives, with paths
+the ribbon braids. We first work on $\mathcal B_b$, where the
+geometric marking sees every word. Fix a ribbon motion $F\leadsto G$
+between two such planar operations. At a tuple of words $\mathbf P$
+use the braid complex $\beta_{\mathbf P}$ traced by its points and
+framings. It is an equivalence. For $\mathbf P,\mathbf Q$ we need
+a natural equivalence of exact functors on the tensor product of
+the Hom categories,
+\begin{equation}\label{rat:e4}
+       F(-)\beta_{\mathbf Q}\ \simeq\ \beta_{\mathbf P}G(-).
+\end{equation}
+
+\smallskip\noindent\emph{Lifting a motion.}
+For exact functors out of
+perfect categories it suffices to calculate their space of natural
+transformations on full split-generating subcategories, by the
+universal property of perfect closure. For restricted functors $U,V:C\to C'$ the end computing
+their transformations is a totalization whose terms are
+products, over strings $a_0,\ldots,a_s$, of mapping spaces from
+\[
+  C(a_{s-1},a_s)\otimes\cdots\otimes C(a_0,a_1)
+       \quad\text{to}\quad C'(U a_0,V a_s).
+\]
+All quantum degrees are retained. When these tensor products of inputs are
+free in $h=0$ and outputs have cohomology only in $h=0$, the terms
+are discrete. The end then gives precisely ordinary natural
+transformations of degree $(0,0)$ on the generators, including
+naturality for every quantum degree. Equivalences form a union of
+components.
+
+Over $A$ we also use the following observation. An
+element of fixed quantum degree in a graded-free $A$-module is
+detected by evaluation at $T=1$. Indeed, each coefficient in a homogeneous
+basis is a scalar multiple of a single power of $T$. Whenever we
+apply this test to cohomology, the relevant complex has free
+cohomology concentrated in one homological degree, so specialization
+also computes the cohomology of the specialized complex.
+
+Construct \eqref{rat:e4} over $A$ using the motion movie on
+tuples of actual blue tangle generators. The Homs between the
+resulting functor values are graded-free in $h=0$. To see this,
+identify the two values on each tuple by the motion movie, cancel
+the common outside braid and bend the remaining disjoint diagrams.
+Their closures are split, giving the tensor product of the individual
+Hom complexes, whose cohomology was computed above. For any tuple
+of homogeneous maps between generators the naturality difference
+therefore lies in a graded-free module. At $T=1$ it vanishes by
+naturality on actual tangles with the Lee marking. The detection
+property gives naturality over $A$, and the discrete end calculation
+extends the motion movie to the equivalence of exact functors
+\eqref{rat:e4}.
+
+\smallskip\noindent\emph{Pasting slides.}
+We must compare sliding a composite with
+sliding its factors in succession. Stacks of the actual tangle
+generators need not have Homs concentrated in $h=0$. Instead,
+use planar web generators in each input. By \eqref{rat:e4} we
+can move each intermediate braid to the outside. The resulting
+stacks are webs, so canceling the common outside braid leaves
+Homs with graded-free cohomology in $h=0$. Thus the space of
+transformations in which we compare the two pastings is discrete.
+It suffices to check a homogeneous equality on tuples of webs
+at $T=1$.
+
+At $T=1$ the slide we constructed agrees with the motion movie
+on \emph{every} tuple of actual tangles. Indeed, in the Lee fiber
+each tangle is a retract of a sum of shifts of tangle generators.
+The movie is natural for the entries of the inclusion and
+projection by local full faithfulness in all homological degrees,
+with Koszul symmetry on the formal shift lines. The lifted slide
+is natural for the same maps and agrees with the movie on the
+generators. Hence the two pastings agree on stacks of actual
+tangles by geometric isotopy. Each web in the Lee fiber is
+itself a retract of a sum of shifted actual generators.
+Naturality of the two pastings in each input gives the required
+equality on webs. Freeness and homogeneity now give equality
+over $A$. For the unit at a word, the moving identity tangle
+traces the product cylinder on the point braid, hence gives
+the identity map on that braid.
+
+Pass now to the end for enriched
+transformations between the bicategorical functors $F,G$. At stage
+zero its points are components on tuples of words. A stage-one
+simplex between the prescribed faces is precisely the slide
+\eqref{rat:e4}. At stage $s\ge1$ the terms are cores of
+exact functor categories out of tensors of $s$ Hom categories, one
+for each string of words. Near the functors occurring on its faces
+their path spaces are discrete by the preceding web-generator test.
+Consequently the only further boundary condition is equality of
+the two pastings at $s=2$. Once it holds, extension over each higher
+simplex is contractible, since the relevant components are
+$1$-truncated. This proves a coherent transformation and permits its
+specialization at $T=0$.
+
+\smallskip\noindent\emph{The geometric marking.}
+At $T=0$ we still have to identify
+the slide with the motion movie on tangles other than the chosen
+generators. Start with elementary blue tangles, namely crossings,
+framed identity strands, and cups and caps with identity strands.
+For a tuple of these, the endomorphism cohomology of their
+juxtaposition is graded-free in $h=0$ over $A$. Indeed, cancel
+endpoint braids and framing shifts, apply the matching calculation
+and tensor over the disjoint inputs. The movie identifies the
+source and target of the slide, so after canceling the outside
+braid the same calculation applies to the Hom containing the
+slide and the movie. Their equality at $T=1$ lifts to $A$ and
+then specializes at $T=0$. Subdivide all input tangles by regular
+heights into elementary pieces, inserting identities between
+successive moves. Compatibility with composition and the movie
+relations now identify the specialized comparison with the
+prescribed slide on all actual blue tangles.
+
+It remains to assemble the transformations for the different ribbon
+motions. In arity $n$ take the space of pairs of operations
+$U$ on $\mathcal L(D)$ and $V$ on $\mathcal B_b$, equipped
+with an equivalence
+\[
+ i\circ U \simeq H(V)\circ i^{\otimes n}.
+\]
+These homotopy pullbacks form an operad by pasting. Between chosen planar
+operations the fiber of its path space over a prescribed geometric
+motion is contractible. It is nonempty by the construction above.
+The identification on the marking specifies the component at
+\emph{every} word up to marked equivalence, and its possible higher
+ambiguities vanish. Indeed for two choices identified with
+$\beta_{\mathbf P}$, the space of isomorphisms of the components
+is discrete, since canceling the invertible braid reduces its
+endomorphisms to those of the identity web in $h=0$. The marked
+identification fixes the component isomorphisms in this discrete
+space. With these fixed, the discrete space of choices of
+\eqref{rat:e4} injects into its values on the marking, which
+contains the tangle split-generators. The higher boundary tests
+are precisely those just verified. Pull back this operad to the
+ribbon-braid model along its action on $\mathcal L(D)$ and take the
+full subgroupoids on the chosen planar lifts. They are closed under
+substitution, permutations and units, with the planar identifications.
+The projection is essentially surjective and an equivalence on path
+spaces in every arity. Its operadic inverse gives the marked action
+on $\mathcal B_b$.
+
+
+\paragraph{Moving the configurations and the tangles.}
+We have constructed the action on standard configurations. To use
+Lemma~\ref{F:grid} we must lift two maps to the enhanced
+bicategory, one from the full configuration space and one from
+the spaces of tangles. For the first, take the point braids traced
+by motions and the movie classes for homotopies of motions.
+After canceling braids the spaces of comparisons reduce to the
+discrete spaces of isomorphisms of identity wires. This gives
+the unique coherent lift with the specified classes, also on
+strings involving disk placements.
+
+For the second map, the discreteness argument applies locally
+in time. Call a row elementary here if its tangle is a matching
+without circles up to endpoint braids and framing shifts. Such
+a tangle has no endomorphism cohomology in negative $h$.
+Resolve the tangle space by flags of subdivisions into elementary
+rows, requiring every subrow with regular ends to be elementary
+as well.
+
+To see why such subdivisions exist locally in families, use
+the finite-type height functions from the proof of disk descent.
+At a given height take disjoint spatial disks about the finitely
+many points of the tangle. Near a transverse point the strand
+is a graph over time. Near a horizontal tangency choose a spatial
+coordinate strictly monotone along the strand. Projection to
+this coordinate and height gives a crossingless arc. These local
+conditions hold in a sufficiently short row and persist in a
+neighborhood of the tangle. In any subrow they give matchings
+up to braids of the ends and the framing shifts. The conditions
+allow changes of disk coordinates and are preserved by disjoint
+placements. Thus the open resolution by cut flags applies.
+As in disk descent, general position allows the finite-type
+restriction on families, also on composable strings since the
+product collars have regular height.
+
+Now compare a subdivision with its parent row. Once the ends
+have been transported, the marking prescribes the class of the
+equivalence for subdivision or motion. If the parent is elementary,
+the component of that equivalence is contractible by vanishing
+in negative $h$. For an entire flag, lift comparisons within
+each elementary parent before composing across parents. Inside
+a parent the faces already lifted specify a boundary in the
+contractible component for the next comparison. This gives
+coherence over all flags. Concatenating subdivisions realizes
+stacking. Taking common regular cuts in disjoint tangles realizes
+disk placement, since their juxtaposition still has elementary
+rows. This constructs the required tangle assignment.
+
+Lemma~\ref{F:grid} now gives tangent-framed spatial operations.
+To check the marking on an ordinary graded arrow in a slot,
+represent it in a single row of the composition bar, with units
+in the other rows. This amounts to retiming the tangles in the slot.
+The planar marking then gives ordinary placement of the arrow
+with the collar comparisons. The nullary comparisons identifying
+a stack of rows with the original tangle have precisely the
+prescribed movie classes by the subdivision construction.
+Thus the spatial operations induce the required ordinary maps.
+
+\subsection{Orientation and reflection}
+To remove the tangent framing on a chart we must compare
+the algebra with all its rotations, coherently in the rotation.
+We show that its component in the space of marked algebras
+is contractible by contracting the space of its automorphisms.
+
+\paragraph{Automorphisms preserving the marking.}
+Once the nullary tangle assignment is given, the additional
+marking consists of discrete data on ordinary graded arrows
+compatible with the nullary comparisons. By Lemma~\ref{F:grid}
+it suffices to identify every marked planar automorphism with
+the identity, coherently in families.
+
+On a Hom category, the marking prescribes this identification on
+the actual tangle generators. It is natural on all graded arrows
+between them by local full faithfulness. The discrete end
+calculation therefore extends it uniquely to the whole category.
+On an arbitrary actual tangle $x$ we now have two identifications,
+one by extension and one by the marking. Their ratio $u_x$ is
+unipotent. Indeed $u_x-1$ kills maps of every degree from the
+actual generators. A composite of sufficiently many maps with
+this property kills maps from $x$, since $x$ is built from
+the generators in finitely many steps by shifts, triangles
+and retracts. Applying this to the identity of $x$ proves
+nilpotence. On an elementary tangle, $u_x$ is already the
+identity since the only endomorphisms in bidegree zero are scalars.
+
+We next show that the identifications on Hom categories commute
+with stacking and disk placements. For a string of such operations
+at fixed configurations, compare the identification at the output
+with those applied to the inputs, using the structure maps of the
+automorphism. Their ratio is a natural automorphism of the composite
+functor. On actual generators the input identifications agree with
+the marking, so the ratio is unipotent by the calculation at $x$
+above. Unipotence extends by generation in each variable. In a
+triangle, exponents that kill the differences from the identity on
+the two end terms add to an exponent that works on the middle term.
+
+Now use circle-free planar matchings as generators in every input,
+aligning the boundaries so that the output is a web up to common
+braid transport. Every bare circle in that web contains an input
+segment. By naturality the ratio commutes with the dot on each
+such segment. By the cup basis in Lemma~\ref{rat:disk-basis},
+the copies of the output matching form, up to shift, the regular
+module of the dot algebra of the circles. Thus the ratio is
+determined by its value on the undotted copy, the one of lowest
+quantum degree. A degree-zero map from that copy to a higher
+one would have negative degree on the underlying matching.
+Only a scalar on the undotted copy remains, and a unipotent
+scalar is the identity.
+
+The end on these planar generators is discrete. We have therefore
+proved compatibility on strings, with unique higher comparisons.
+Units require only the elementary tangle calculation. To check
+the remaining compatibility with the nullary assignment, subdivide
+into elementary rows as above. The identifications agree on each
+row and the relative lifts inside each elementary parent are
+contractible. The construction works in families, giving the
+claimed contraction.
+
+\paragraph{Descent along rotations.}
+Return to round balls, using positive homotheties for the
+tangent-framed charts. Rotations act on the colors and operations.
+Oriented algebras are homotopy fixed points for this action on
+tangent-framed algebras. Indeed, take homotopy orbits in the
+dendroidal nerve. The Segal identities for gluing trees persist
+by base change over the classifying space of the rotation group.
+Mapping out of this colimit of Segal operads \cite{CM} gives
+homotopy fixed points.
+
+To identify the operad so obtained, trivialize at the output.
+At fixed colors each input now has an independent rotation.
+Substitution multiplies rotations and rotates the inserted exterior.
+All colors in the homotopy quotient are represented by the original
+colors up to equivalence. By shrinking embeddings, the operations
+with rotations model all oriented apertures. The same description
+applies to marked algebras, since ordinary fillings already have
+geometric transport under rotations, and to rotations of surface
+disks. Connectedness of the rotation group preserves the
+contractible component of our marked algebra. Its space of
+homotopy fixed points is therefore contractible. This gives
+oriented spatial operations restricting to the prescribed
+marked planar action with rotations.
+
+\paragraph{The reflected adjunctions.}
+In the planar data, reflection reverses the stacking direction,
+takes opposite categories and reflects tangles, ordinary arrows
+and placements. For cylinder arrows the cylinder direction is
+reflected as well, so the geometric comparison preserves orientation.
+To show that reflection preserves the marked component, we identify
+it with each of the two normalized adjunctions.
+
+Taking normalized right mates compares the planar algebroids
+compatibly with stacking and disjoint placement by canonicity
+of adjunction. On actual tangles the geometric bends identify
+this operation with reflection. The shifts cancel the degrees
+of the two bends, the marking gives the triangle identities,
+and taking the mate of an ordinary cylinder rotates its marking
+by the two reflections. This gives the comparison on cohomology.
+It lifts on the nullary assignment by elementary subdivision,
+since the bends compose and reflected elementary tangles still
+have contractible components of comparisons. By recovery we
+obtain a comparison of marked spatial algebras. Left mates give
+the other comparison by the same reasoning.
+
+After rotation descent, reflection thus acts on a contractible
+component. Its equivariant structures form a contractible space,
+giving an involutive reflection with the stated planar identifications.
+In particular, the comparison formed by reflecting and identifying
+by bends agrees coherently with the inverse comparison using the
+opposite bends. Both have the prescribed planar marking, which
+determines the comparison uniquely. Changing band direction and
+reversing surface orientation transports product bends to product
+bends, so the normalized adjunctions in the new direction have
+the same compatibility.
+
+Finally consider the disk turns of Lemma~\ref{cap:product}.
+By Yoneda, the comparison on the Hom kernel reduces to a
+comparison of the identity functor on a disk with itself, after
+straightening the bend and transporting the product ends.
+On each actual tangle the comparison is the identity by the
+marking. Removing product ends or transporting them by braids
+allows us to use the discrete end on actual generators. This
+proves the enhanced identity with the disk input left free.
+Compatibility on stacks and disjoint disks follows from the
+planar matching and unipotence argument for comparisons with
+the same marking. This completes the proof of
+Theorem~\ref{thm:integration}.
+
+\subsection{Integral coefficients}\label{F:integral}
+The derived formulas, the vacuum, dots, and the local Morse maps
+including bends admit a common integral form over
+$\Lambda=\mathbb Z[1/b_0]$ for a fixed even integer $b_0$.
+Here compatibility with the rational construction replaces the
+marking on arbitrary ordinary labels.
+
+Closed foam evaluation is integral and the cup pairings are perfect,
+so the lattices spanned by dotted foams are preserved. For crossings and motion use the
+Ehrig--Tubbenhauer--Wedrich movie maps \cite{ETW}. There are finitely many local
+oriented models for a Reidemeister equivalence, its inverse and their
+homotopies, the elementary Morse maps, framing changes, and the
+local movie relations between these choices. Each chosen rational
+matrix and homotopy is finite. Invert their common denominators in
+$b_0$, including those of the elementary bends. The same choices in
+an arbitrary diagram are obtained by inserting these local models
+and composing. The number of crossing sites, input disks, or movie
+events therefore imposes no new restriction on $b_0$. Interchange of
+two homogeneous maps uses the sign $(-1)^{h_1h_2}$, also on shifted
+complexes. In this normalization a blue framing curl has only a
+quantum shift.
+
+We carry out the coherence construction relative to the given
+rational algebra. The integral movies give the comparisons on
+tuples of tangle generators. Equations on elementary tangles,
+tangle generators and planar webs hold in free Homs because they
+hold after rationalization. For the contraction of automorphisms,
+the comparison on actual generators is already defined integrally
+by transport on the nullary assignment. Its naturality and the
+equations on strings are again detected rationally in free Homs.
+Thus grid recovery and rotation descent apply, with reflection,
+both adjunctions and disk turns. Bends for general tangles are
+composites of elementary bends.
+
+When using an elementary geometric arrow, keep its event disk
+until the local relation has been applied. For cups, caps and
+saddles in standard position the comparisons under chart changes,
+transport and bending take place in free local Homs. Continuing
+product ends or transporting them by braids preserves this
+property. Hence the comparisons hold over $\Lambda$ and can
+then be placed in arbitrary exteriors. All these operations
+admit arbitrary scalar extension.

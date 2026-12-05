@@ -1,0 +1,699 @@
+\section{Cutting at finite distance}\label{sec:cutting}
+
+The stabilizer of the canonical spinor in the reduced theory is trivial.
+Consequently a solution close to that orbit on a collar identifies its own
+gauge bundle there. This permits a cut through a closed solution without
+introducing a boundary holonomy parameter. We describe how to replace the
+matching conditions along the cut by separate Dirichlet conditions.
+
+Throughout this section the group and matter are the reduced ones of
+Section~\ref{sec:orbit}. On a compact piece $Z$ we fix the
+identification with the canonical bundles on a collar of $\partial Z$.
+The \emph{grade} is a pair of integers. To define the first,
+compare the lift of the oriented frame bundle to
+$\mathrm{Spin}(4)\times_{\pm1}SU(2)$ with the reference lift
+from positive spin. Pair their relative difference class in
+$H^4(Z,\partial Z;\mathbb Z)$ with $[Z,\partial Z]$
+(see the proof of Lemma~\ref{lem:cut-index}). In the spin
+case this measures the difference in second Chern numbers.
+The second integer is
+$\langle c_1(L)^2,[Z,\partial Z]\rangle$, with $c_1(L)$
+taken relative to the boundary trivialization. At grade zero
+both integers vanish. The line itself can still vary, and
+we sum the degrees over all allowed relative bundle classes.
+On a solution the collar identification is the one furnished by the
+spinor, so a framing introduces no multiplicity in the count.
+
+In this section $B$ denotes an upper bound for the volume of the
+exceptional region including its buffers. We call this bound
+the \emph{cost}. We say that a cut has a \emph{pinned collar}
+under the following quantitative assumptions.
+\begin{itemize}
+\item On fixed-size local covers, the metric and equation data
+are close to the canonical K\"ahler--Einstein data through
+a sufficiently large fixed number of derivatives. The cut
+has bounded geometry and a uniformly positive tubular radius
+in these charts.
+\item These bounds hold to a large fixed distance on either
+side of the cut, with a further buffer for interior estimates.
+The multiplicity of each covering chart is comparable to that
+of its enlargement, and the product of the multiplicity with
+$B$ is sufficiently small throughout this region.
+\item The volumes of the pieces and the areas of their
+boundaries downstairs are bounded. At a paired cut the two
+collars have the metric, canonical fields and tensor
+identifications induced by common smooth data across the cut.
+\end{itemize}
+We first fix the geometric bounds and the required width,
+then impose the smallness conditions on the cost.
+
+In the relative problem we count only solutions close to the
+canonical field modulo gauge on the collars, in a fixed high
+$C^k$ norm on the covers. We call this open part of the
+configuration space the \emph{near-canonical branch}. Its
+degree with canonical spinor values prescribed on the
+boundary is the \emph{relative Dirichlet degree}. We will
+show that every uncut closed solution lies on this branch and
+that no solution reaches its boundary during the homotopy.
+
+\begin{theorem}[Dirichlet cutting]\label{thm:cutting}
+Consider a compact family of reduced equations satisfying the calibration
+estimate of Section~\ref{sec:calibration}. Suppose the cost is sufficiently
+small, the cutting hypersurfaces have pinned collars, and each counted
+piece meets a cut or pinned Dirichlet boundary. At grade zero,
+transmission across the cuts and the condition that the spinor equals
+its canonical value on each cut are joined by a Fredholm homotopy
+with compact zero set on the indicated branch. If the pieces have index zero, the closed degree is
+the product of their relative Dirichlet degrees, up to a common
+orientation sign. This sign is independent of the relative line
+classes. The same conclusion holds with Dirichlet conditions already
+imposed at other boundaries. In particular, a wholly calibrated piece
+with pinned Dirichlet collars can be exchanged for another such piece
+with the prescribed boundary identification, provided the cost and
+pinning bounds also hold after regluing.
+\end{theorem}
+
+We first eliminate the connection near the cut and rotate
+the boundary conditions for the resulting second-order system.
+A coercive estimate on a wide collar absorbs the boundary error
+in Proposition~\ref{prop:calibrated-energy}. This isolates the
+branch and shows that each piece separately has grade zero.
+For the signed product formula we must also compare
+orientations across different line classes, even when they
+give the same line after gluing. We do this by excision away
+from the cut.
+
+\subsection{Eliminating the connection on a collar}
+
+Write $\mathfrak g$ for the reduced Lie algebra in this section.
+By Section~\ref{subsec:cyclic-reduction}, the map
+$\mathbb H\otimes_{\mathbb R}\mathfrak g\to W^s$ at $v_*$ is
+an isomorphism. The real multiples of $\mathfrak g v_*$ give
+the tangent to the gauge orbit. The imaginary quaternions give
+a complementary slice
+\[
+       v=v_*+Jx,\qquad
+       x\in\Lambda^+\otimes\mathfrak g,\qquad
+       J(u\otimes\xi)=c(u)\xi v_* .
+\]
+Here $c$ is Clifford multiplication on the real spinor,
+written in terms of its first component. In this section
+$J$ denotes the displayed slice map. The inverse function theorem and
+the trivial stabilizer give a unique smooth gauge into this slice near the
+orbit. Fix a unit covector $e$. On identifying the two spinor
+chiralities by $c(e)$, Clifford multiplication by one-forms
+ranges over the quaternionic scalars. The same isomorphism
+therefore makes $a\mapsto c(a)v_*$ invertible on connection
+variations. It remains invertible at nearby $v$.
+
+Writing $a=A-A_*$, we solve
+$c(a)v=-D_{A_*}v$ for $a$ pointwise, where $D$ includes the
+prescribed spin connection. Thus $a$ depends on $x$ and its
+first derivatives. Substitution in the curvature equation
+gives a second-order equation for $x$. On the exact K\"ahler--Einstein
+model its linearization, with positive choices of normalization, is
+\begin{equation}\label{eq:cut-linearization}
+             P x=2d_{A_*}^+(d_{A_*}^+)^*x+Qx,
+             \qquad Q=\kappa J^*J\ge q_0 I,\quad q_0>0 .
+\end{equation}
+Indeed, $D_{A_*}(Jx)$ is a positive multiple of
+$c((d_{A_*}^+)^*x)v_*$, since the canonical spinor is parallel
+and the reference spin connection is Levi-Civita. Thus the
+linearized Dirac equation gives $a$ as a negative multiple of
+$(d_{A_*}^+)^*x$. By \eqref{eq:airy-clifford-moment},
+$\langle d\mu_{v_*}(Jx),y\rangle$ is a positive multiple of
+the real inner product of $Jx$ and $Jy$. Substituting in
+$d^+_{A_*}a=d\mu_{v_*}(Jx)$ and rescaling gives
+\eqref{eq:cut-linearization}, with principal symbol
+$|\xi|^2 I$. The strict positivity of $Q$ uses injectivity of $J$.
+
+For nearby calibrated data the canonical field is still an
+exact solution. The equation for $x$ is therefore homogeneous
+when written with coefficients depending on $x,\nabla x$.
+For small $x,\nabla x$ the coefficients at each order through
+two differ only slightly from those of
+\eqref{eq:cut-linearization}, now formed using the actual
+collar metric and reference connection.
+
+\subsubsection*{Rotating the boundary conditions}
+Ordinary transmission leaves one free common trace, whereas
+separate Dirichlet conditions leave none. We add an invertible
+problem on a third collar so that the free trace can pass to
+this auxiliary field during the homotopy.
+
+Cut along a hypersurface $Y$. Use subscripts $1,2$ for the two physical
+sides and introduce on $Y\times[0,1]$ a field $z$ in the pullback of
+the bundle of $x|_Y$. Give it the product bundle metric and connection and set
+$(\nabla^*\nabla+1)z=0$, $z|_{Y\times\{1\}}=0$. With $c,s\ge0$ and
+$2c^2+s^2=1$, impose at $Y$ the equations
+\begin{align}
+ (x_1,x_2,z)|_Y&=(c b,c b,s b) \quad\text{for a free trace }b,\label{eq:cut-trace}\\
+ c\nabla_{\nu_1}x_1+c\nabla_{\nu_2}x_2+s\nabla_{\nu_3}z&=0,
+                                                        \label{eq:cut-normal}
+\end{align}
+where every normal points out of its piece. At $s=0$ these are ordinary
+transmission for $x$ and Dirichlet for $z$. At $c=0$ they are separate
+Dirichlet conditions for $x_1,x_2$, and Neumann for $z$ at $Y$.
+The auxiliary problem is invertible at both ends. For $c>0$ one can
+also eliminate $z$. Its positive Dirichlet-to-Neumann map, multiplied
+by $(s/c)^2$, acts on the common trace of $x_1,x_2$. Retaining $z$
+keeps the problem elliptic even at $c=0$.
+To see this for the reference symbols, flatten the collars and choose $(c,c,s)$ as the first vector of an
+orthonormal basis of the three copies. The first coordinate
+has Neumann data and the other two have Dirichlet data. These complementing conditions
+hold uniformly along the entire arc of rotations.
+
+\subsection{Absorption and compactness}
+
+The boundary flux involves the connection and one derivative
+of it, hence two derivatives of $x$. To absorb this flux
+we need an estimate for the traces of these derivatives with
+a constant that becomes small as the collar widens.
+
+\begin{lemma}[Uniform estimate at a cut]\label{lem:cut-absorption}
+On the near-canonical branch of
+\eqref{eq:cut-trace}--\eqref{eq:cut-normal}, a physical collar of
+width $D$ on each side gives
+\[
+    \|x\|_{H^1(\mathrm{inner})}^2+\|z\|_{H^1}^2
+                 \le C D^{-2}\int_{\mathrm{collars}}|x|^2 .
+\]
+Here $x$ denotes both physical fields and the inner region contains a
+fixed neighborhood of the cut. The same bound holds for the sum of the squared $L^2(Y)$ norms of
+$\nabla^j x_i|_Y$ for $0\le j\le2$ and $i=1,2$.
+The constants are uniform in the rotation and in the allowed local
+covers. Pure Dirichlet faces satisfy the same estimates.
+\end{lemma}
+
+\begin{proof}
+Take a cutoff $\chi$ equal to one on the inner collar, constant near
+$Y$, supported a little short of the outer boundary, with
+$|d\chi|\le C/D$. Extend it by one onto the auxiliary collar.
+In the Laplace form of the reference operators, all normal terms in
+integration against $(\chi^2x_1,\chi^2x_2,z)$ cancel by
+\eqref{eq:cut-trace}--\eqref{eq:cut-normal}. To recover the positive
+form in \eqref{eq:cut-linearization}, use the Weitzenb\"ock identity
+for $2d^+(d^+)^*$ on the two physical sides together. The sections
+$\chi x_1$ and $\chi x_2$ have the same trace, so they define one
+$H^1$ section across the cut and yield no tangential interface term
+in this identity. With zero Dirichlet trace the same argument uses
+extension by zero. The identity, bounded reference curvature and the
+positive lower bound on $Q$ show that the reference quadratic form
+controls $\|\chi x\|_{H^1}^2+\|z\|_{H^1}^2$. For example the first
+term $2\|(d^+)^*(\chi x)\|_2^2$ controls
+$\|\nabla(\chi x)\|_2^2-C\|\chi x\|_2^2$, and a small fraction of
+this term suffices for the derivative estimate. The cutoff error in passing to this quadratic form
+is $\||d\chi|x\|_2^2\le C D^{-2}\|x\|_2^2$.
+
+For the variable leading coefficients one also needs a derivative
+estimate before absorbing their errors. The interior and complementing
+boundary estimates on unit-size charts give
+\[
+ \|\chi\nabla^2x\|_2\le C\bigl(\|\chi x\|_2+\|z\|_2+
+                                      D^{-1}\|x\|_2\bigr).
+\]
+Indeed the local homogeneous $H^2$ estimates on slightly smaller
+charts are uniform by the rotation of the frozen principal symbols and
+smallness of the leading coefficient errors. Weight each local
+estimate by the value of $\chi$ on the chart. Its oscillation on the
+enlarged chart is $O(D^{-1})$. Interior charts near the support of
+$d\chi$ stay away from the outer boundary. This gives the displayed
+estimate after bounded-overlap summation. The local boundary estimates
+are those of Agmon, Douglis and Nirenberg \cite{ADN}. The error in the
+quadratic form is at most a small multiple of
+\[
+     \|\chi x\|_2
+       \bigl(\|\chi\nabla^2 x\|_2+\|\chi\nabla x\|_2+\|\chi x\|_2\bigr).
+\]
+Cauchy's inequality and the preceding bound absorb it into the
+coercive form, with the same cutoff cost. This proves the first
+inequality. Higher interior and boundary estimates on smaller charts,
+followed by the trace theorem, prove the assertion about boundary
+norms. For these estimates one can first work on a branch with a
+fixed small $C^k$ bound on $x$, $k$ large, so that the coefficients
+have all the required bounds, and then bootstrap the equations.
+On a collapsed collar divide each integrated lifted estimate by its
+covering multiplicity. This is uniform because the multiplicities on
+the inner and enlarged fixed-size charts are comparable.
+\end{proof}
+
+In canonical gauge the quadratic boundary flux of
+Proposition~\ref{prop:calibrated-energy} is bounded by the trace norms in
+Lemma~\ref{lem:cut-absorption}. Indeed the transgression uses the
+connection and one derivative, and the Dirac elimination expresses
+these through two derivatives of $x$. Near the canonical orbit the slice coordinate $|x|$
+is bounded by a constant times the distance to the orbit.
+Writing $\mathcal E_{\rm tot}$ for the sum of the defect energies
+of the pieces, at total grade zero we therefore have
+\[
+       c\mathcal E_{\rm tot}\le CB+C'D^{-2}\mathcal E_{\rm tot}.
+\]
+Choose the collar width $D$ so that $C'D^{-2}<c/2$. This gives
+$\mathcal E_{\rm tot}\le 2CB/c$ throughout the rotation.
+
+\emph{Isolation of the branch.}
+Choose the collar neighborhood small enough that the estimates
+hold on its closure. On each inner chart of multiplicity $m$,
+the squared $L^2$ norm of the lifted $x$ is bounded by $CmB$,
+and the collar estimate gives the corresponding bound for $z$.
+Uniform elliptic estimates for the homogeneous system give
+arbitrarily small $C^k$ norms on smaller charts as $mB$ tends
+to zero. Away from the cut, including at the outer edge of the
+collar, the additional buffer allows us to apply the interior
+argument in the proof of Corollary~\ref{cor:charge-pinning}.
+That argument needs only the bound $CmB$ on the lifted
+energy and the pointwise curvature bound on $F^+$. Both
+hold before we know the grade of each piece. Thus, after
+fixing $D$, we can make $mB$ small enough that every solution
+in the closure lies strictly inside the neighborhood.
+
+\emph{Grade on each piece.}
+So far we have used only the vanishing of the total grade.
+To rule out cancellation between pieces, compare each
+factor's relative Chern--Weil integral with its reference integral.
+The curvature prescription bounds the difference of the squared
+self-dual curvatures on the calibrated part by a constant times the distance
+of the spinor to its orbit, since the spinor is bounded. The anti-self-dual energy and the exceptional-region
+contributions are $O(B)$. On the boundary the terms linear
+in the transgression contribute at most a constant times the
+square root of the area times $\sqrt B$, by the trace estimates. For
+a piece of volume $V$ and boundary area $A$, the discrepancy is
+therefore bounded by
+\[
+                C\bigl(\sqrt{VB}+B+\sqrt{AB}\bigr).
+\]
+Each discrepancy belongs to a fixed discrete subgroup once its boundary
+transgression is included. It is consequently zero for small enough
+$B$. Thus restriction lands in grade zero on each piece.
+Conversely all such relative bundles glue in the canonical
+collar gauges and have total grade zero.
+
+\emph{Compactness.}
+The total anti-self-dual energy is below the small-ball concentration threshold,
+and the curvature prescription bounds $F^+$ pointwise. Interior
+small-energy gauges and elliptic estimates therefore exclude bubbles.
+Together with the collar estimates they give compactness up to gauge,
+uniformly on compact parameter intervals. Convergent fields identify
+the bundles and their canonical collar gauges along a subsequence, so
+this compactness applies also to the union over relative line classes.
+
+\subsection{The determinant at a cut}\label{subsec:cut-det}
+
+We now justify the degree comparison. Transmission must give
+the same local degree as the smooth equation, even at singular
+solutions. We must then transport this identification of
+orientations between configurations and across changes of the
+relative line. Agreement of signs at a single solution would
+not suffice for a sum over all line classes.
+
+\subsubsection*{Ellipticity and agreement at transmission}
+Use Sobolev order $r$ for spinors and gauge transformations,
+$r-1$ for connections and the Dirac equation, and $r-2$ for the
+self-dual curvature equation, taking $r$ sufficiently large.
+The value and normal derivative conditions on $x$ take values in
+$H^{r-1/2}$ and $H^{r-3/2}$ on the cut. In these orders the
+interior gauge-fixed symbol is triangular, with diagonal blocks given by Dirac and $d^*\oplus d^+$.
+In a collar use the spinor gauge coordinate, eliminate the connection
+by the Dirac row and apply the second-order boundary problem above.
+To combine the two descriptions, let
+$T$ denote the infinitesimal gauge action at a base configuration.
+Impose
+$T^*(a,\dot v)=0$ in the interior and set the spinor gauge coordinate
+to zero at the boundary. On gauge directions the resulting operator is
+$T^*T$, a covariant Laplacian plus the nonnegative spinor-action
+potential, with prescribed Dirichlet trace. To check the boundary symbol,
+decompose a variation into a spinor slice variation and an
+infinitesimal gauge variation. In the principal system the
+equations annihilate the latter, while the gauge rows on it
+give the Dirichlet Laplacian. This gives a triangular system
+whose other block is the second-order slice problem already
+treated. Thus the mixed-order problem is elliptic including
+at the boundary \cite{ADN}. The resulting Laplacian on gauge
+parameters is invertible. A kernel element would be parallel
+and would annihilate the spinor, hence would vanish by the
+Dirichlet condition or, on a closed component, by freeness at
+a pinned point. This gives local slices for the gauge quotient.
+Viewing the collars as copies of a single half-collar, we
+therefore have a Fredholm problem throughout the rotation.
+
+\emph{Stabilization by interior sources.}
+We want a common finite-dimensional reduction that leaves the
+equations homogeneous near the cut. At a solution, smooth
+sources in the Dirac and curvature equations supported in the
+interiors of the pieces span the cokernel for both the smooth
+and the transmission problems. To see this at
+the cut, take a functional on the cokernel annihilating all
+interior sources. Its Dirac and curvature components are
+distributions supported on the boundary. It may also have
+multipliers for the trace rows. Work on the gauge slice and first solve for the connection
+variation so that the linearized Dirac row vanishes. In the
+remaining equation the coefficient of the second normal
+derivative of $x$ is invertible. If the boundary distribution
+in this row has normal order $j\ge0$, prescribe the normal
+jet of order $j+2$ of $x$ freely, setting lower jets to zero.
+The trace rows do not see this jet. Thus the coefficient of
+order $j$ in the distribution vanishes. Descending in $j$
+eliminates the distribution. The independent
+values and first normal derivatives on the two sides then eliminate
+the multipliers of the value and derivative jumps. The same argument
+works at an outer Dirichlet boundary using its value row alone.
+Finally, allowing an arbitrary source in the algebraic
+equation for the connection variation eliminates the Dirac
+multiplier as well.
+
+Choose a common finite list of interior sources spanning both
+cokernels. Extend the sources from the cut slices to the smooth
+problem by restriction of configurations and extension of the
+source values by zero near the seam. Adjoining their coefficients
+as variables makes both equations submersive. Near the cut the perturbed equation is homogeneous. Equality of
+the values and the opposite outward derivatives glues its solutions
+weakly in $H^1$ in the eliminated coordinates, hence smoothly by
+elliptic regularity. The same reasoning applies to the linearized
+equation. Restriction is a smooth map from the smooth stabilized
+zero set to the transmission zero set, bijective locally with
+isomorphic derivative. It thus identifies their germs, their auxiliary
+parameter maps and their determinant lines. In particular it preserves
+the local oriented degree even at singular zeros. Near a compact zero set finite stabilization and a transverse
+perturbation of the auxiliary parameter map compute the degree,
+with the added source parameters paired with the corresponding
+components of the parameter map in the determinant line.
+This construction gives homotopy invariance for the compact rotations
+and the product rule at the separated endpoint.
+
+\subsubsection*{Comparison away from the zero set}
+To compare signs at distinct solutions we transport the
+determinants to reference configurations. Along such a path
+the equations need not hold. If $s$ is their value at a smooth
+configuration and $D$ is their linearization, gauge covariance
+gives $DT\xi=\xi\cdot s$. Thus $D$ need not descend to the
+quotient by infinitesimal gauge transformations. For a bounded
+left inverse $P$ of $T$, replace $D$ by
+\[
+                        u\longmapsto Du-(Pu)\cdot s .
+\]
+This operator kills gauge directions, agrees with $D$ at solutions
+and differs from $D$ by a compact operator in the Sobolev orders
+above.
+
+We need the correction to commute with restriction to the two
+sides of the cut. In a collar take $P$ to extract the gauge
+component of the spinor variation pointwise. On each side
+truncate the piece within this collar, leaving a smaller collar
+of the seam disjoint from both truncations. On each truncated
+piece use the weak Neumann realization of $(T^*T)^{-1}T^*$.
+It takes a variation to the gauge parameter of its orthogonal
+projection onto $\operatorname{im} T$, allowing arbitrary
+boundary gauges. The image is closed by the elliptic estimate
+for $d_A$, and $T$ has trivial kernel by freeness on the
+part of the pinned collar retained in the truncation.
+Patch the left inverses by a partition of unity. Use exactly
+these same truncations and cutoffs for the smooth problem.
+
+On either side the resulting interior correction uses data
+from that side alone. On the smaller collar it vanishes if
+the base field is canonical, and for nearby base fields it
+still vanishes on variations in the pointwise spinor slice.
+Since the quotient is by all infinitesimal gauges, we can
+represent variations in this slice near the seam. The cut and
+smooth representatives then agree there under restriction.
+In particular, the test variations with arbitrary normal
+jets used above can be supported entirely in the smaller
+collar, where they do not affect either Neumann projection.
+The same comparison of stabilized kernels and cokernels
+therefore identifies the determinants continuously along
+the path. Away from the cut we may also deform the triangular
+symbol to its block diagonal part, leaving a smaller collar fixed.
+
+\subsubsection*{Gauge invariance of the orientation}
+With the bundle fixed and the collar fields in a small ball
+in canonical gauge, the space of fields before taking the
+gauge quotient is contractible. To descend an orientation
+we must check invariance under gauges equal to the identity
+near the boundary. The argument also covers closed manifolds
+and the combined spin--$SU(2)$ structure. For the orientation
+and excision questions involved, see
+\cite{DonaldsonKronheimer,UpmeierExcision,WangWenWitten}.
+
+Join a configuration to its gauge transform and identify the
+ends of the path by the gauge transformation. The sign we seek
+is the orientation transport around this loop. We may include
+the gauge-fixing rows. At solutions the operator on gauge
+directions is invertible, and off the zero set we interpolate
+by compact operators to the corrected linearization above.
+
+We can compute the sign from the decoupled operators near
+the support of the gauge transformation. Turn off the couplings
+there, including the off-diagonal entries of the triangular
+symbol, and keep the family constant outside this neighborhood.
+To see why the rest of the manifold can be replaced, compare
+two families agreeing on such a neighborhood. Stabilize each
+by the constant family at the base point of the other loop.
+On an annulus around the support, rotate the two summands
+from the identity on the outer edge to signed interchange
+on the inner edge. This transfers the loop from one summand
+to the other. The rotation intertwines the principal symbols,
+so the resulting operators agree up to a compact perturbation.
+The constant families contribute no sign. In particular we
+may carry out the test on a closed double.
+
+The Dirac operator on the circle-charged summand has a complex
+orientation. A circle gauge transformation acts only on this
+block, so it preserves the orientation. For an $SU(2)$ gauge
+transformation we localize further. Regard it as a section
+with fiber $SU(2)$ and make it transverse to the central
+element $-1$. Its inverse image is a union of circles. Off
+small tubes about them we can deform the gauge transformation
+to the identity by radial contraction in $SU(2)\setminus\{-1\}$.
+On the tubes a spin lift exists and the bundles trivialize.
+Excision thus reduces the sign test to spin manifolds with
+ordinary $SU(2)$ bundles, where gauge transformations preserve
+the orientations of the anti-self-duality determinants.
+
+It remains to test the real Dirac block with coefficients in
+$\operatorname{Sym}^3 U$. After adjoining trivial summands,
+the map of $SU(2)$ into the quaternionic unitary group defined
+by $\operatorname{Sym}^3 U$ is based homotopic to ten copies
+of the fundamental representation with trivial summands.
+Indeed, $SU(2)\cong S^3$ and the homotopy class in $\pi_3$
+is given by the Dynkin index, which is ten. In the tube
+trivializations this gives a homotopy of the clutching maps
+relative to the boundary. It preserves orientation transport
+around the loop. The resulting sign is a tenth power, hence
+positive.
+
+\subsubsection*{Relative orientations for different lines}
+We next compare orientations for two lines $L_0,L_1$ with
+the prescribed boundary identification. We use the interior
+excision construction of Upmeier
+\cite[Theorem~2.10]{UpmeierExcision}, describing the rotation
+explicitly so that the boundary operators remain fixed.
+
+Identify the lines outside an interior patch and on an
+annular overlap at its edge. Transport to configurations
+with spinor zero on the patch and overlap, leaving a smaller
+boundary collar pinned. On the patch and overlap the charged Dirac operator
+decouples from the other equations, even with the correction
+used off the zero set. Indeed, the left inverse $P$ ignores
+charged spinor variations supported where $v=0$, and the
+charged Dirac residual vanishes there. Only this complex
+operator changes with $L$.
+
+Adjoin an auxiliary complex Dirac operator on a closed
+double, with its line changing in the opposite direction
+from $L_1$ to $L_0$ on the patch. On the overlap rotate
+the two charged summands in both domain and range from the
+identity to signed interchange. As before, this identifies
+the operators up to compact perturbations and hence compares
+the stabilized orientations. Both auxiliary determinants have
+their complex orientations, leaving a comparison for the two
+physical problems.
+
+We check that the resulting comparison is transitive and
+independent of the auxiliary operator. Number the physical
+charged block and two auxiliary complex blocks $0,1,2$,
+carrying $L_0,L_1,L_2$ on the patch. Write $(ij)$ for a
+signed interchange of blocks, and list the interchanges
+in the order performed. The two comparisons are
+\[
+\begin{array}{c|c|c}
+ &\text{first sequence}&\text{second sequence}\\ \hline
+ \text{transitivity}&(01),(02)&(02),(12)\\
+ \text{choice of auxiliary}&(01)&(12),(02),(12).
+\end{array}
+\]
+In each row both sequences induce the same final permutation.
+Swapping two auxiliary blocks introduces no sign because both
+operators are complex. On the common collar the rotations
+are paths in $SU(3)$. At the inner end they can differ by
+diagonal phases of determinant one. These phases extend over
+the patch. After aligning them, the paths are homotopic
+relative to their ends by simple connectivity of $SU(3)$.
+The compact discrepancies between operators admit affine
+interpolation, so the two transports of orientation agree.
+
+We may enlarge the comparison patch to the whole piece minus
+a boundary collar. Keep a common identification of the lines
+outside the smaller patch, take auxiliaries containing the larger
+one, decouple the interior rows there and move the rotation
+cutoff out to the new overlap. This proves independence of
+the patch and naturality under isomorphisms preserving the
+boundary identification.
+
+Now perform the comparisons on patches inside the pieces of
+a cut. Their rotations commute with the restriction map at
+transmission and with the rotation of the boundary conditions.
+Even during interpolation of the compact operator discrepancies,
+the cut and glued problems have identical interior corrections
+and a homogeneous collar, as required for the stabilized
+restriction argument. After gluing, the comparison patch may
+be enlarged up to the remaining outer boundary. Thus the
+relative signs agree even for distinct line classes on the
+pieces that give isomorphic lines on the glued manifold.
+
+\subsection{Index and regularity on the pieces}
+
+To use the product formula we need the index on two kinds
+of pieces. On a calibrated piece we can linearize at the
+canonical solution. On a polygon we exploit torus symmetry.
+The latter argument keeps track of each torus character,
+even in the presence of a commuting finite group.
+
+\begin{lemma}[Fourier indices on a torus product]\label{lem:torus-index}
+Let $T$ be a positive-dimensional torus acting by translation on
+$T\times B$, where $B$ is compact and may have boundary. Let a finite
+group $H$ act on $B$ and fix the torus coordinate. The equivariant
+index of a complex $T\times H$-equivariant elliptic differential
+problem with complementing differential boundary conditions vanishes
+in every torus weight, as a virtual $H$-representation.
+\end{lemma}
+
+\begin{proof}
+Choose a nontrivial character $\chi$ of $T$. View the boundary
+conditions as rows of the operator. Conjugation by multiplication
+by the function $\chi$ on the torus shifts all torus weights of the
+kernel and cokernel by the same character and preserves their
+$H$-actions. The conjugated operator has the same interior and
+boundary principal symbols, since each derivative falling on $\chi$
+lowers the order in the unknown. The straight-line homotopy between
+the two operators is therefore equivariant and Fredholm. Its index
+is unchanged by this nonzero shift of weights. Finite-dimensionality
+of kernel and cokernel gives finite weight support, forcing every
+coefficient of the index to vanish.
+\end{proof}
+
+\begin{lemma}[Calibrated pieces and polygons]\label{lem:cut-index}
+On a wholly calibrated Dirichlet piece the grade-zero branch has one
+regular solution.
+A polygon $T^2\times D^2$ with translation-invariant boundary data
+has index zero in every grade-zero sector. For a translation-invariant
+linearization in such a sector the complexified index vanishes at each
+character of $T^2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Dependence on the relative bundle.}
+In local spin frames the reference $SU(2)$ bundle is the
+positive spin doublet, with the same sign ambiguity on overlaps.
+Keeping the oriented frame bundle and the boundary identification
+fixed, the difference between two lifts to the combined group
+lies in $H^4(Z,\partial Z;\mathbb Z)$. Indeed, the kernel of
+the projection to the frame group is $SU(2)$, with first
+nonzero homotopy group $\pi_3=\mathbb Z$. The transition
+functions act by inner automorphisms on the kernel and
+hence trivially on $\pi_3$. Grade zero fixes
+this difference to zero and requires the square of the relative class
+$c_1(L)$ to pair to zero with $[Z,\partial Z]$. Excision changes
+the index by the closed index difference in the modified interior.
+Changing the line affects only the complex charged Dirac summand.
+Since its twisting doublet has vanishing first Chern class, the
+degree-four change in its index density is proportional to $c_1(L)^2$.
+Hence every allowed line sector has the reference index.
+
+\emph{The calibrated piece.}
+Here $B=0$. After absorption of the boundary flux,
+Proposition~\ref{prop:calibrated-energy} gives $\mathcal E=0$.
+Every solution has parallel spinor in the canonical orbit.
+Its trivial stabilizer gives a unique identification with
+the reference bundle everywhere, agreeing with the boundary
+identification. The connection is then $A_*$ by parallelism,
+so the only solution is the reference pair.
+
+To prove regularity, take a smooth path through the canonical
+pair with the prescribed Dirichlet values and velocity in the
+linearized kernel. Its equation
+residuals are $O(t^2)$. We claim that they contribute
+$o(t^2)$ to the energy estimate, so that the estimate still
+holds to second order.
+
+In the identity for the complex current take $a=\nabla_{\bar1}v$
+and $b=\nabla_{\bar2}v$. The identity
+\[
+           2\operatorname{Re}\Omega(a,b)
+             =|a|^2+|b|^2-|b-ja|^2
+\]
+shows that the Dirac residual enters quadratically. The complex
+curvature residual in this current pairs with the complex
+moment, which vanishes at $v_*$. Likewise, in the squared norm
+of the $(0,2)$ curvature the linear term in the residual
+pairs with the complex moment. For the Hermitian component,
+before imposing the curvature equation we have
+\[
+ \tfrac12|i\Lambda F_A|^2+\langle M(v),i\Lambda F_A\rangle
+ =\tfrac12|i\Lambda F_A+M(v)|^2-\tfrac12|M(v)|^2 .
+\]
+Thus every residual enters either quadratically or multiplied
+by a quantity vanishing at the canonical pair.
+
+The linear version of Lemma~\ref{lem:cut-absorption} absorbs
+the second-order boundary flux for the variation. The coefficient
+of $t^2$ in $\mathcal E$ must therefore vanish. In particular
+the spinor variation is tangent to the orbit and the variation
+of $\nabla_Av$ vanishes. Once the spinor variation is gauged away,
+injectivity of the infinitesimal action at $v_*$ forces the connection
+variation to vanish. At $v_*$ the global spinor slice and algebraic
+elimination of the connection give the Dirichlet problem for an
+operator on $\Lambda^+\otimes\mathfrak g$ with scalar Laplacian
+principal symbol. Its straight-line homotopy to a positive covariant
+Dirichlet Laplacian is elliptic, so the index is zero. Thus the cokernel
+vanishes as well.
+
+\emph{The polygon.}
+Deform the interior data to a translation-invariant
+reference, keeping the canonical boundary collar fixed. Every relative
+line class can be represented
+by clutching around the disk, since
+$H^2(T^2\times D^2,T^2\times\partial D^2;\mathbb Z)$ is generated by
+the pullback of the disk Thom class. This also exhibits its vanishing
+square. The combined spin and gauge bundles have translation lifts
+and descend over the disk. Lemma~\ref{lem:torus-index} applied to
+the complexified linearization gives zero index in every torus weight.
+Summing gives real index zero.
+\end{proof}
+
+\emph{Additivity of the index.}
+The stabilized kernel identification at transmission preserves
+the index. At the Dirichlet endpoint the operator splits and
+the auxiliary index is zero. Homotopy invariance of the index
+therefore gives additivity across a cut. One may apply this at reference configurations canonical
+on the cut before establishing nonemptiness. Thus when all removed
+pieces have index zero, the remaining component has the original
+index. A wholly calibrated piece has absolute local degree one by
+Lemma~\ref{lem:cut-index}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutting}]
+First impose transmission on collars where
+Corollary~\ref{cor:charge-pinning} already puts every solution in
+canonical gauge. Restriction and gluing preserve the relative grades
+and identify the stabilized germs as above. Rotate to Dirichlet by
+\eqref{eq:cut-trace}--\eqref{eq:cut-normal}.
+Lemma~\ref{lem:cut-absorption} ensures compactness throughout this
+homotopy within the specified branch. The auxiliary operator has
+degree one in its natural positive orientation. At the Dirichlet end
+the remaining problem is a product, with the relative line orientations
+compared by interior excision. Its signed product agrees with the
+original count up to the initial choice of orientations. Under a
+replacement, the removed and inserted wholly calibrated factors have
+absolute degree one by Lemma~\ref{lem:cut-index}. The pinning condition
+on the new geometry permits the reverse homotopy all the way to the
+uncut equation.
+\end{proof}

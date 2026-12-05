@@ -1,0 +1,237 @@
+\subsection{Canceling the one-handles of the untwisted sphere}
+
+To obtain the donor relation we begin with a sphere whose
+puncture vacuum is killed by $b$. By Theorem~\ref{eval:seed}
+it suffices to find a handle decomposition without one-handles.
+For the sphere $X_*$ of Section~\ref{M:recall}, the key disks
+are the ones separating the two straight strands in each knot bar.
+
+\begin{lemma}\label{lem:no-one-handles}
+The sphere $X_*=X_{1,1}$, with both knot bars made from
+straight strands, admits a handle decomposition with one
+zero-handle and no one-handles.
+\end{lemma}
+
+\begin{proof}
+We first cancel the five one-handles in the central bundle
+using the filling at one corner and copies of the separating
+disks in the knot bars. We then cancel the one-handles that
+join the seams. In both stages we order the one-handles
+so that each canceling circle crosses the belt sphere of its
+own one-handle geometrically once and misses all later belt
+spheres. Sliding the other attaching circles over this two-handle
+then clears the one-handle without changing any of the later
+intersection counts.
+
+\emph{Counting passages through a bridge.}
+Both stages involve products $L\times I$ attached along their
+ends, where $L$ is a connected three-manifold with boundary.
+Call such a product a \emph{bridge}. Its handles relative to
+the two ends come from a handle decomposition of $L$ by
+raising each index by one. We use a single zero-handle of $L$
+and arrange that any prescribed finite list of intervals
+$\{r\}\times I$, $r\in\partial L$, crosses the belt sphere of
+the resulting one-handle once each.
+
+To do this, start with a small ball in $L$ and extend it by
+thin fingers along disjoint arcs to boundary disks about the
+points $r$. The enlarged ball serves as the zero-handle of $L$.
+Its complement is connected, since paths can be moved off the
+arcs in dimension three. Relative to its interface with the
+enlarged ball the complement needs no zero-handles. Thus
+attaching circles that cross the bridge along the prescribed
+intervals can be used as soon as its one-handle is in place.
+
+We must also count the passages of those circles through
+earlier one-handles. Shrink the two feet of the bridge
+one-handle back to copies of the small ball. At each foot
+the attaching circle for a crossing at $r$ now follows the
+corresponding finger. Intersect these two arcs, together with
+the rest of the circle outside the bridge, with the transverse
+cutting disks for the earlier handles. Parallel displacements
+keep the finitely many arcs disjoint. The gluing maps at the
+two feet can give different intersection counts.
+
+\emph{The five central cancellations.}
+Recall from Section~\ref{sec:geometry} that $O$ is obtained
+from a bundle by a thickened Dehn filling at one corner.
+The fiber $F$ is a disk with inner holes $p,q,y$ and outer
+boundary $z$. Draw the base pair of pants as a disk with two
+bands. Its boundary curves $B,C$ each run once over their
+respective bands, and $A$ runs once over both. The monodromies
+around $B,C$ are respectively a half twist exchanging $p,q$
+and a full twist about $q,y$. The monodromy around $A$
+exchanges $p,q$ and fixes $y$. The filling at $q$ over $C$
+has meridian $x_7+2x_0$.
+
+Over the base disk the product with $F$ has one zero-handle
+and three one-handles, detected by disjoint cuts from $p,q,y$
+to $z$. Each base band is a bridge with $L=F\times I$ and
+contributes one more one-handle. We label these five handles
+by their holes or bands.
+
+In either of bars $03$ and $12$, the core of the external
+match bounds a separating disk in the handlebody $H$. Cutting
+at this disk gives two solid tori, each with a self-match
+core as longitude. We call these two bars \emph{split}.
+A system of compression disks for $H$ consists of parallel
+copies of the separating disk and a meridian disk of each
+solid torus. Cutting along them leaves only balls. Relative
+to $\partial H$, each compression gives a two-handle, whose
+product with the zero-handle of $S^1$ is a four-dimensional
+two-handle in the bar.
+
+Push the boundaries of four separating disks into the
+attaching pairs of pants, two at seam $3$ and one each at
+$0$ and $1$. Their slopes in $\partial O$ come from
+Tables~\ref{tab:top-slopes} and~\ref{tab:top-matches}. Indeed,
+at seam $i$ write each marked section as the product section
+of the bar plus an integer multiple of $x_i$. The three
+integers sum to the relative Euler number of the seam, and
+the two at the self-match sum to its prescribed twist.
+Subtracting the latter from the former gives $1-1=0$ at
+seam $3$, $3-2=1$ at seam $0$ and $1-1=0$ at seam $1$.
+At the external match the disk boundary follows the product
+section. Its slope is therefore the marked section minus
+the computed multiple of the fiber.
+
+After adding the pants collars, these four handles attach
+directly to $O$ away from the corner filling. Call the enlarged
+piece $O'$. The following list gives the cancellation order
+in the bundle, including the two-handle of the corner filling.
+\[
+\begin{array}{c|c|c|c}
+\text{source} &\text{location} &\text{attaching slope}
+              & \text{one-handle to cancel}\\ \hline
+\text{bar }03 & 0\mid 3 & x_0 & p\\
+\text{bar }03 & 0\mid 3 & x_0 & q\\
+\text{bar }03 & 0\mid 5 & x_5-x_0 & C\\
+\text{corner filling} & q\text{ over }C & x_7+2x_0 & y\\
+\text{bar }12 & 1\mid 3 & x_8 & B
+\end{array}
+\]
+We verify the geometric intersection counts, in particular
+the passage of the corner meridian through the $y$ one-handle.
+
+The two $x_0$ circles, meridians of the exchanged holes, may be placed at \(p,q\) over a point of
+\(A\) on the original base disk. They are parallels on the same slot
+because \(A\) exchanges these holes. Each crosses just its own fiber
+cut once. The slope \(x_5-x_0\) winds once over \(C\) at \(p\),
+while \(x_7+2x_0\) winds once over \(C\) at \(q\). Take each
+straight across the \(C\) bridge and put any angular travel in the
+disk portion of its boundary loop. Both miss the \(B\) bridge.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.92,font=\small]
+ \foreach \X in {0,7.2} {
+ \begin{scope}[shift={(\X,0)}]
+  % annulus radius 1.8
+  \draw (-.7,0) ellipse (3.2 and 2.4);
+  \node at (-.7,-2.7) {$z$};
+  \fill[black!10,even odd rule] (0,0) circle (2) (0,0) circle (1);
+  \draw[densely dashed] (0.8,0)-- (2.5,0);
+  \foreach \x/\h in {-3/p,-.5/q,.5/y}{
+    \draw (\x,0) circle (.3); \node at (\x,0) {$\h$};
+  }
+  \fill (-2.35,0) circle (2pt);
+  \draw[line width=1pt] (-2.7,0)--(-2,0) (-1,0)--(-.8,0);
+ \end{scope}
+ }
+ \draw[line width=1pt] (-2,0)--(-1,0);
+ \begin{scope}[shift={(7.2,0)}]
+ \draw[line width=1pt] plot[domain=0:360,samples=100]
+     ({(2-\x/360)*cos(\x+180)}, {(2-\x/360)*sin(\x+180)});
+ \end{scope}
+\end{tikzpicture}
+\caption{The two feet of the $C$ bridge. On the left both fingers
+from the marked point miss the dashed cut to $y$. On the right
+the Dehn twist in the shaded annulus makes the finger to $q$
+cross that cut exactly once.}
+\label{M:finger}
+\end{figure}
+
+To count the passages of these last two curves through the $y$
+one-handle, realize the full twist by a Dehn twist supported on
+an annulus around $q,y$ (Figure~\ref{M:finger}). Choose the
+$y$-cut to cross that annulus radially. Start the fingers of the
+$C$ bridge at a point outside the annulus and off all cuts. The
+finger to \(p\) stays outside the annulus. The finger to \(q\)
+crosses the annulus radially at a different angle from the cut. Both
+fingers initially miss the \(y\)-cut, as do the parts of the two
+attaching curves outside the bridge. On the transformed foot the
+finger to \(p\) still misses the cut, whereas the image of the finger
+to \(q\) crosses it transversely exactly once, since the image of its
+radial segment makes one turn. Thus the $x_5-x_0$ circle cancels
+$C$ and misses $y$. Sliding the corner meridian off $C$ leaves
+its single passage through $y$ intact, so it cancels $y$.
+
+Finally,
+$x_8=(x_1+x_3)/2$ projects with degree one up to sign
+along $A$ at $y$, since $x_1$ is a meridian of $y$ and
+$x_3$ runs twice around $A$. Represent it monotonically over \(A\). It crosses each base
+band once, in particular the remaining \(B\) one-handle once. Take
+any additional fingers for this representative disjoint in the
+thickened feet. This completes the cancellations in \(O'\).
+
+\emph{The remaining bridges.}
+It remains to account for one-handles in the complement of \(O'\).
+To complete the attaching pants to the full boundary collars of the
+bars $03,12,45$, add one bridge per match, with a thickened torus
+as foot. There are six self-match bridges and three external bridges,
+numbered \(03,12,45\). The cable bar is a single bridge, numbered
+\(67\), through which both its strips pass. Relative to the full
+boundary collar in bars $03,12,45$, the remaining handles come
+from compressions and ball fillings in $H$, crossed with the
+zero- and one-handles of $S^1$. These handles and those of
+the polygon caps have index at least two. We are left with
+exactly ten one-handles, one for each of the listed bridges.
+
+In each split bar the meridian disks of the two solid tori
+each cross their own self-match once and miss all other matches.
+In bar $45$, let $\Sigma_{1,1}$ denote the once-punctured torus.
+Use compression disks
+\(\alpha\times I\) for two disjoint proper arcs of \(\Sigma_{1,1}\)
+dual to its two self curves. Such arcs are obtained by puncturing
+the torus near the intersection of the two closed basis curves and
+running parallel copies of the curves into that puncture. Each disk
+crosses one self-match once, misses the other self-match, and may
+cross the external bridge \(45\).
+
+Polygon cap meridians can be
+positioned at the same time as these compressions. They cross the
+exposed side strips by intervals at a fixed point of the torus in the marked
+trivializations. The compression disks meet the opposite face of
+each thickened strip. Any collar isotopies used in the trivializations may be supported
+outside narrower bridges. The bridge calculation therefore applies
+to all these curves simultaneously.
+
+Number the polygon cap meridians $m_0,\ldots,m_3$ according
+to the circuits in~\eqref{eq:top-circuits}. Let \(i_{\rm s}\) denote the self-match at seam
+\(i\). Omitting the intermediate changes of torus basis, the bridge
+lists for \(m_0,m_1,m_2,m_3\), up to orientations, are respectively
+\[
+ (0_{\rm s},67,5_{\rm s},03),\qquad
+ (3_{\rm s},12),\qquad
+ (1_{\rm s},67,4_{\rm s}),\qquad
+ (2_{\rm s},45).
+\]
+Cancel first the four split self-matches. The last list now permits
+cancellation of \(45\) by \(m_3\). The two bar-\(45\) compressions
+then cancel its self-matches with no passages through the other
+external bridges. Use \(m_1\) for \(12\), \(m_2\) for \(67\), and
+\(m_0\) for \(03\). Each canceling circle crosses its belt sphere
+once and misses all later ones. This removes every relative one-handle and proves
+the lemma.
+\end{proof}
+
+Hence there is a fixed finite set of additional primes to exclude
+in the choice of $\ell$ in Section~\ref{sec:separation}.
+Over every remaining field of definition of the disk theory,
+Theorem~\ref{eval:seed} gives
+\[
+                        \mathrm{vac}_{P(X_*)}\,b=0.
+\]
+We now transfer this relation to the inactive class in each
+punctured sphere with sufficiently divisible twist exponents.

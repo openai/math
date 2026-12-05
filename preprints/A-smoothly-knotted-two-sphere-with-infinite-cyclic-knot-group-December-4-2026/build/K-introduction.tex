@@ -1,0 +1,288 @@
+\section{Introduction}
+
+In \(S^3\) an infinite cyclic knot group characterizes the unknot,
+by Papakyriakopoulos's proof of Dehn's lemma. A smooth \(2\)-knot
+is a smoothly embedded \(2\)-sphere \(K\) in the standard \(S^4\).
+Its knot group is \(\pi_1 E\), where \(E=S^4\setminus\operatorname{int}\nu K\)
+is its exterior.
+By Freedman's theorem, \(\pi_1 E\cong\mathbb Z\) characterizes the
+equator up to topological ambient isotopy
+\cite{Freedman}, \cite[Theorem~11.7A]{FQ}. The smooth unknotting
+conjecture asks whether \(K\) must then be smoothly isotopic to
+the equator, or equivalently bound a smooth \(3\)-ball
+\cite[Problem~1.55(A)]{Kirby}. We give a negative answer.
+
+We use \emph{ordinary surgery} on \(K\), replacing \(S^2\times D^2\)
+by \(D^3\times S^1\) and matching the normal circle with the
+\(S^1\) factor. The equator has exterior \(S^1\times D^3\), so
+surgery on it gives \(S^1\times S^3\).
+
+\begin{theorem}\label{thm:knot}
+There is a smooth \(2\)-knot \(K\subset S^4\) that has infinite cyclic
+knot group and bounds no smoothly embedded \(3\)-ball.
+It is topologically ambiently isotopic to the equator. Ordinary surgery
+on \(K\) gives a smooth manifold \(Y\) homeomorphic to \(S^1\times S^3\).
+For every smooth homotopy \(4\)-sphere \(\Sigma\),
+\[
+ Y\not\cong_{\mathrm{diff}}(S^1\times S^3)\mathbin{\#}\Sigma .
+\]
+\end{theorem}
+
+A smooth spanning ball would let us isotope \(K\) to a small
+round sphere by shrinking it through the ball. Thus to obstruct
+such a ball it suffices to distinguish \(Y\) from the smooth product.
+We run the surgery backwards. We construct \(Y\) with a framed
+circle \(\tau\) generating \(\pi_1Y\), and show by a sequence of
+surgery moves that replacing its neighborhood by \(D^2\times S^2\)
+gives the \emph{standard smooth} \(S^4\). The belt sphere
+\(\{0\}\times S^2\) is our knot. We exhibit a torus in the
+universal cover of \(Y\) that
+lies in no smoothly embedded ball. Every compact smooth surface
+in the standard \(S^3\times\mathbb R\) lies in such a ball. Indeed,
+its projection to \(S^3\) misses a point, so the surface lies in
+a copy of standard \(\mathbb R^4\).
+
+\paragraph{Unknotting and stabilization.}
+Gluck \cite{Gluck} studied the ambiguity in recovering a \(2\)-knot
+by gluing its tubular neighborhood back to its exterior.
+For ordinary surgery, Bais and coauthors showed that the
+diffeomorphism type of the resulting closed manifold detects the
+unknot \cite[Theorem~E and Section~1.5]{Bais}.
+Thus a smooth product after surgery would imply smooth unknotting.
+Theorem~\ref{thm:knot} separates this criterion from the condition
+on the knot group.
+
+Blackwell, Kirby, Klug, Longo and Ruppik
+\cite[Section~5B]{BKKLR} gave an algebraic reformulation of the
+conjecture in terms of group trisections. Another route is to allow
+a deformation more general than isotopy and then try to eliminate
+the extra moves. Matumoto \cite{Matumoto} studied this question
+for deformations with cusp births and deaths, using chart diagrams
+of surface braids.
+
+Hosokawa and Kawauchi \cite[Theorem~2.10]{HK} showed that a
+surface-knot with infinite cyclic group becomes unknotted after
+adding sufficiently many trivial handles. The question is whether
+one can remove the handles while preserving unknotting. Kawauchi
+gave an argument for doing so and concluded that the original
+surface-knot is smoothly unknotted
+\cite[main article, Corollaries~1.2 and~1.3]{KawauchiRibbon}.
+Theorem~\ref{thm:knot} contradicts Corollary~1.3 in genus zero.
+Indeed, deleting a point of \(S^4\) off \(K\) leaves the knot group
+unchanged, and a spanning ball in \(\mathbb R^4\) would also be one
+in \(S^4\). In Section~\ref{sec:common-handle} we explain why a
+common handle used in the comparison of two destabilizations
+\cite{KawauchiO2} need not exist.
+
+In the topological category the cyclic-group characterization extends
+to closed connected orientable surfaces in \(S^4\) of all genera.
+After Freedman's genus-zero theorem, Conway and Powell proved it
+in genus at least three, and Conway in genera one and two
+\cite{ConwayPowell}, \cite[Theorem~1.2]{Conway}. In the smooth category
+Theorem~\ref{thm:knot} gives a pair of spheres in the standard
+\(S^4\) that are topologically isotopic and smoothly inequivalent,
+as asked for by Baykur, Kirby and Ruberman
+\cite[Problems~4.29(b) and~4.30]{K3Problems}. For proper noncompact
+surfaces, Gompf \cite{GompfProper} constructed smoothly knotted
+planes in \(\mathbb R^4\) topologically equivalent to the standard plane.
+
+\subsection{The covering spaces}
+Let \(X=S^4\setminus K\) be the open complement. The inclusions
+\(\operatorname{int}E\subset E\subset Y\) induce isomorphisms on
+fundamental groups and \(X\cong\operatorname{int}E\). For each \(n\geq1\)
+write \(Y_n,E_n,X_n\) for the connected covers corresponding to \(n\mathbb Z\).
+Here an exotic smoothing of a manifold means a smooth manifold
+homeomorphic to that manifold and not diffeomorphic to it.
+
+\begin{theorem}\label{thm:covers}
+For the knot of Theorem~\ref{thm:knot}, each \(Y_n\) is an exotic
+\(S^1\times S^3\) and each \(E_n\) is an exotic \(S^1\times D^3\),
+even as a manifold with unmarked boundary. The open cover \(X_n\)
+is an exotic \(S^1\times\mathbb R^3\). The universal covers
+\(\widetilde Y\) and \(\widetilde X\) are an exotic \(S^3\times\mathbb R\)
+and an exotic \(\mathbb R^4\), respectively.
+\end{theorem}
+
+Gompf constructed exotic smooth structures on \(\mathbb R^4\)
+\cite{Gompf} and examples with large groups of diffeomorphisms
+modulo smooth isotopy \cite{GompfActions}. Here the exotic
+\(\mathbb R^4\) comes with a distinguished infinite cyclic action
+by deck transformations. Its generator is topologically isotopic
+to the identity, yet no nonzero power is smoothly isotopic to
+a compactly supported diffeomorphism. The same holds for
+\(\widetilde Y\) and \(\widetilde E\). On each finite cover the deck
+group likewise acts faithfully up to smooth isotopy and trivially
+up to topological isotopy (Corollary~\ref{cor:deck}).
+
+\subsection{A torus in the common exterior}
+The torus in the universal cover is a lift of a framed torus
+\(T\subset\operatorname{int}E\). Both circle factors of \(T\)
+are nullhomotopic in \(Y\), so each finite cover \(Y_n\)
+contains \(n\) disjoint lifts \(T_1,\ldots,T_n\). A smooth ball
+in the universal cover would embed in every sufficiently large
+finite cyclic quotient. We can therefore work in closed
+four-manifolds, where we have a local test for containment in a ball.
+
+The test uses the skein lasagna module introduced by Morrison,
+Walker and Wedrich \cite{MWW} using Khovanov--Rozansky link homology
+\cite{KR}. A generator, or \emph{filling}, is a surface embedded
+outside finitely many balls, with a link homology class labelling
+its boundary on each ball. A local relation replaces the part of
+a filling inside a ball by the label it evaluates to. In particular
+a closed surface inside a ball evaluates to a scalar, since the
+homology of the empty link is one-dimensional. For the calculation
+of skein lasagna modules from handles see \cite{MN,MWWHandles}.
+
+We use the normally framed, oriented \(\mathfrak{gl}_2\) theory
+over \(\mathbb C\), based on Khovanov's categorification of the
+Jones polynomial \cite{Kh}. Each filling also carries a trivialization
+of its integral Thom cocycle, called a \emph{lift}
+\cite{paperF}. For a closed oriented four-manifold \(V\) let
+\(\mathcal L^{0,0}(V)\) be the part of this lifted module in
+homological and quantum degrees zero. Two oppositely oriented
+parallel copies of \(T_j\) have a canonical choice of lift once
+we specify the thin three-dimensional region between them.
+Write \(P_{\mathbf m}\) for the filling consisting of \(m_j\) such
+pairs in the framed collar of each \(T_j\), with the lift given by
+these regions. The empty filling \(P_{\mathbf 0}\) has the zero lift.
+
+\begin{theorem}[Evaluation on the marked tori]\label{thm:detector}
+For the framed torus \(T\subset E\) of Section~\ref{sec:slab} and for every
+\(n\geq1\), there exist a field extension \(F/\mathbb C\), elements
+\(u_1,\ldots,u_n\in F\) algebraically independent over \(\mathbb C\),
+and a \(\mathbb C\)-linear map
+\(\Phi_n:\mathcal L^{0,0}(Y_n)\to F\) such that
+\[
+ \Phi_n(P_{\mathbf m})=\prod_{j=1}^n (u_j+u_j^{-1})^{2m_j}
+ \qquad(\mathbf m\in\mathbb Z_{\geq0}^{\,n}).
+\]
+\end{theorem}
+
+The empty filling has value \(1\). A single pair in collar \(j\)
+has value \(t_j=(u_j+u_j^{-1})^2\), transcendental over \(\mathbb C\).
+If \(T_j\) lay in the interior of a smooth ball, we could fit the
+pair and the region specifying its lift inside that ball. The local
+relation would then make the pair a complex multiple of the empty
+filling. This contradiction proves the obstruction to containment.
+Moreover, two different collars give distinct values under the
+\emph{same} functional. An isotopy carrying one framed collar to
+another would preserve the class of its lifted pair. This rules
+out the smooth isotopies in Corollary~\ref{cor:deck}. For either
+argument we may choose a single cutting of each \(Y_n\) to define
+\(\Phi_n\). No invariance under changes of cutting or under deck
+transformations is needed.
+
+\subsection{Why local characters detect the torus}
+
+\paragraph{Constructing the knot.}
+In Section~\ref{sec:slab} we start with a circle times the exterior
+of a three-component link in \(S^3\). Filling all three meridians
+would give \(S^1\times S^3\). To obtain \(Y\) we change two slopes
+and glue in a circle times a knot exterior at the third component.
+The link is arranged so that a single framed loop surgery can
+reverse all three changes. At each of the first two components
+we exchange the filling slope with the surgery circle, then
+isotope the new surgery circle to the next component. On the
+last piece, surgery on a meridian allows us to replace the knot
+exterior by the exterior of the unknot, preserving the attaching map.
+Section~\ref{sec:consequences} deduces the smooth conclusions from
+Theorem~\ref{thm:detector}.
+
+\paragraph{The local trace formula.}
+The marked torus lies where the two circle products meet. Each
+circle factor of \(T\) is the fiber of one product and a loop in
+the three-dimensional base of the other. Any representation of
+\(\pi_1 Y\) sends both loops to the identity. Instead we choose
+\(\mathrm{SL}_2\) representations of the base groups separately.
+Seen from either side, the two opposite copies of \(T\) give a
+base loop and its inverse, each times the fiber. Evaluating by
+parallel transport would assign them the product
+\[
+                 \operatorname{tr}(M)\operatorname{tr}(M^{-1})
+                    =\operatorname{tr}(M)^2 ,
+\]
+where \(M\) is the holonomy of the base loop. In the cover of
+degree \(n\) we arrange that the two sides of each \(T_j\)
+give the same squared trace \(t_j\), independently variable
+from one torus to the next.
+
+The difficulty is to extend this rule to a functional on
+\(\mathcal L^{0,0}(Y_n)\). A relation among products of circles
+and curves can pass through surfaces of quite another form.
+The proof first restricts the links along which such surfaces
+meet a cut, then determines which cobordisms between those links
+can affect the evaluation.
+
+\paragraph{Restricting the links on the cut.}
+Section~\ref{sec:characters} constructs the representations and
+splits each base along a relative Heegaard surface. This divides
+\(Y_n\) into two \emph{caps} with common boundary \(M_n\).
+The products of the Heegaard surfaces with their circle fibers
+form the regular pages of \(M_n\). Signed integration
+(Theorem~\ref{thm:integration}) sends a filling to a derived
+pairing of the caps over the category of links in \(M_n\).
+We mark the tori where pages meet and those over the interior
+curves of a pants decomposition on each page. The \emph{width}
+of a transverse link at a marked torus is its number of intersections
+with that torus.
+
+Section~\ref{sec:support} shows that after localization at the
+chosen traces, links of width zero suffice to compute the pairing.
+Sweeping a loop of a Heegaard surface around the page fiber
+gives a Laurent series of operators in a parameter \(w\). The series
+satisfy trace identities. Poles at \(w=0\) arise from the maps
+used to pass the loop through strands of the fixed link. At
+positive width the top pole coefficient for two opposite sweeps
+becomes invertible modulo
+links of smaller width. If that width contributed to the pairing,
+both cap modules would have support at a common prime where
+this coefficient survives. Each cap imposes the relations for
+compressing its side of the Heegaard surface. At the common prime
+we have both sets of relations at once.
+
+We rescale the series before specializing at the chosen character
+so that some pole survives. This gives a nonconstant polynomial
+family of characters of a Heegaard surface group. The two sets
+of compression relations force the family to descend to the base
+group. This contradicts the rigidity proved in
+Proposition~\ref{prop:pins}. The key is that the traces on a
+figure-eight knot group can vary on an algebraic curve even
+though they are constant along every polynomial family through
+the chosen point. Using conjugacy of meridians in the base
+group, we extend this constancy to each piece of the base.
+On the three-punctured spheres where successive pieces meet
+in the cover, the representations are irreducible
+with centralizer \(\{\pm I\}\). The gluings there introduce no
+further polynomial deformation.
+
+\paragraph{Evaluating the pairing.}
+Even a cobordism from the empty link to itself can cross a marked torus.
+Section~\ref{sec:sewing} uses the decomposition of torus bands by
+homology weights, or \emph{charges}, from \cite{paperX} to split off
+the summand generated by the empty link. In an endomorphism of
+the empty link, the charge at a torus must be parallel to the
+fibers on \emph{both} sides. Where the fibers intersect once,
+this forces charge zero. Where they agree, strings in the base
+times the common circle suffice in bidegree \((0,0)\).
+
+One of the changed slopes produces an exceptional Seifert fiber
+of multiplicity two. Theorem~\ref{thm:cone} treats all multiplicities
+at least two. For collections of regular fibers with equally many
+of each orientation, the bidegree-\((0,0)\) morphisms in a Seifert
+solid torus are obtained from those in the regular annular product
+by setting the squared trace equal to \(4\). Evaluation at a regular
+unipotent matrix is faithful on this space. Thus parallel transport
+also accounts for the exceptional piece.
+
+In Section~\ref{sec:caps} we contract the string diagrams on each cap
+using the representations of the bases. Grading bounds reduce the
+derived pairing on the summand of the empty link in bidegree
+\((0,0)\) to an ordinary tensor product over the endomorphism
+algebra in that bidegree. Both contractions evaluate its generators
+by the same traces. Their product therefore defines a functional on
+the tensor product and yields the local formula above.
+
+In numbered references, F denotes \cite{paperF} and X denotes
+\cite{paperX}. From X we use the calculations of weight zero,
+charges and offsets. The smooth conclusions here are independent
+of the results on smooth structures in X.

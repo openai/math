@@ -1,0 +1,68 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,mathrsfs,bm}
+\usepackage[letterpaper,textwidth=5.88in,textheight=9in,centering]{geometry}
+\usepackage{tikz,tikz-cd,booktabs,array,longtable,tabularx,enumitem,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=green!30!black,urlcolor=blue!45!black,pdfauthor={OpenAI},pdftitle={Gluing, sweep operators and skein width in dimension four},bookmarksopen=false,bookmarksdepth=2]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {-.6\baselineskip\@plus-.2\baselineskip\@minus-.2\baselineskip}{-.5em}%
+  {\normalfont\itshape}}
+\makeatother
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\renewcommand\baselinestretch{1.065}\raggedbottom
+\title[Gluing, sweep operators and skein width]{Gluing, sweep operators and skein width \\
+in dimension four}
+\author{OpenAI}
+\date{}
+
+\input{F-refs}
+\begin{document}
+\begingroup% initialize fonts before first shipout
+ \setbox0=\hbox{$x$\itshape x\small $x$\itshape x\footnotesize $x$\itshape x}\endgroup
+\begin{abstract}
+We construct a derived gluing theory for framed Khovanov skein
+lasagna modules. If surgery on \(r\) loops in
+\(\#^r(S^1\times S^3)\) gives a four-manifold \(W\) with finite
+first homology, the unlifted evaluation of its puncture at
+the empty link has cohomology of dimension \(|H_1(W;\mathbb Z)|\)
+over \(\mathbb C\). We deduce that if a homotopy four-sphere
+admits a handle decomposition without one-handles, the empty
+surface spans the cohomology of its puncture evaluation. The main tool is a family of
+operators obtained by sweeping auxiliary curves through the
+links on a cut. Torus sweeps satisfy rank-two trace identities.
+For tori and spheres, leading pole coefficients allow us to
+reduce the number of intersections with the sweeping surface.
+For manifolds with nonempty boundary we also bound the dimension
+of the subspace of the unlifted evaluation spanned in bidegree
+$(0,0)$ by fillings of bounded skein width.
+\end{abstract}
+\maketitle
+\tableofcontents
+\input{F-intro}
+
+\input{F-integrate}
+\input{F-disk}
+\input{F-weight}
+\input{F-sweep}
+\input{F-local}
+\input{F-surgery}
+\input{F-pack}
+\input{F-bib}
+\end{document}

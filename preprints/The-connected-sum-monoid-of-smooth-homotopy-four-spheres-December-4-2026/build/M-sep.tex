@@ -1,0 +1,403 @@
+\section{Separation by collision of trace classes}\label{sec:separation}
+
+Suppose there is an orientation-preserving diffeomorphism $X\to Y$
+between sums on disjoint supports, at least one of them nonempty.
+Exchange the two sums if necessary so that the recipient $Y$ has
+$r\ge1$ summands. Write $Y=Y^{(1)}\#\cdots\#Y^{(r)}$, counting
+repeated summands separately. Choose the puncture of each summand in
+the interior of its central piece $O$. The comparison we use is
+\[
+ P(X)\xrightarrow{\sim}P(Y)
+    \xrightarrow{\sim}\bigotimes_{j=1}^r P(Y^{(j)})
+    \xrightarrow{\otimes_j F_{Y^{(j)}}}\bigotimes_{j=1}^r V(Y^{(j)}).
+\]
+Here and below the tensors of complexes are derived over the
+coefficient ring in use. The diffeomorphism enters only in the
+first arrow. The second uses the recipient's connected-sum
+presentation, and the last evaluates a disjoint union of closed
+spheres (Section~\ref{sec:punctured-sums}).
+
+Theorem~\ref{X:profile} of \cite{paperX} supplies further maps
+out of this last tensor. We will apply them to the image of the
+class that selects the inactive trace at every knot bar of $X$.
+Collisions of colors constrain its scalar coordinates in
+characteristic zero. We use these constraints to show that after
+reduction modulo a prime it has the same image as the vacuum. Over
+the residue field, the boundary action forces the same image
+to vanish.
+
+\subsection{Parameters and three inputs to the comparison}
+
+Write $(p_{i1},p_{i2})=(p_i,q_i)$ for the parameters of $X_i$
+in Section~\ref{M:recall}. We need a single odd prime $\ell$ and
+an infinite sequence of pairs such that all the $p_{ij}$ are
+distinct and
+\[
+             \min_{j=1,2}v_\ell(p_{ij}-1)\longrightarrow\infty .
+\]
+Here $v_\ell$ is the exponent of $\ell$. The large valuations
+will allow us to transfer a relation from the untwisted sphere.
+Divisibility by $\ell$ alone will suffice for the orbit count.
+
+We use Proposition~\ref{prop:prime-selection}. Its order of
+choices is important for obtaining good reduction throughout
+the sequence. First fix two reference parameters $p_j^*$ and
+algebraic points for the corresponding double-twist knots. At
+these points the twisting-circle eigenvalues have finite orders
+$a_j$ prime to $p_j^*$. Exclude primes of bad reduction and
+divisors of $a_1a_2$, as well as the fixed finite sets of primes
+for the disk, annulus and seam calculations of \cite{paperF,paperX}
+and for the untwisted sphere (see Lemma~\ref{lem:no-one-handles}
+and the paragraph following it). Choose $\ell$ outside these
+sets and larger than the degree of the normal closure of the
+fixed ground number field $k_0$. The local estimates at this
+prime apply to bar constructions in every arity.
+
+For each $i,j$ impose
+\[
+       p_{ij}\equiv p_j^*\pmod{a_j},\qquad
+       p_{ij}\equiv1\pmod{\ell^i}.
+\]
+The combined residue class is invertible, so Dirichlet's theorem
+allows us to avoid every previously chosen prime. The first
+congruence allows the reference points to certify good reduction
+of the character data for the new pair, as in
+Proposition~\ref{prop:prime-selection}. Since $\ell$ is odd, the
+twist exponents $(p_{ij}-1)/2$ have valuations tending to infinity.
+Apply Proposition~\ref{tr:inactive} over $\mathbb F_\ell$ and
+discard the finite initial segment it requires. The resulting
+relation persists under scalar extension to any recipient residue
+field. Thus the same sequence works for every comparison.
+
+For the given recipient list, Proposition~\ref{prop:prime-selection}
+supplies a characteristic-zero field $k$ for the active knot data,
+with independent choices even for repeated copies. It lies in a
+finite tower of quadratic extensions of a purely transcendental
+extension of
+\[
+        k_0(\zeta_p:p\text{ a parameter of }Y),
+\]
+where $\zeta_p$ denotes a primitive $p$th root of unity. The
+recipient data have good reduction at a discrete valuation of $k$
+with residue characteristic $\ell$. Write $\mathcal O$ for its
+valuation ring, $\kappa$ for its residue field and $\bar k$ for
+an algebraic closure of $k$. We keep the free matching parameters
+generic over $k$ in the recipient evaluation, and likewise after
+reduction.
+
+By Lemma~\ref{lem:active-marker}, the squared axis trace of
+a donor knot bar with parameter $p$ lies in
+\[
+ D_p=\{4\}\ \cup\
+ \{2+\zeta_p^j+\zeta_p^{-j}:1\le j\le(p-1)/2\}\subset\bar k.
+\]
+We use all of $D_p$ whether or not every value occurs. The value
+$4$ is inactive and the other values are active. Form
+$D=\prod D_p$ with one factor for \emph{each occurrence} of a
+donor knot bar. Let $a_0$ be the all-inactive tuple. For an empty
+donor $D=\{a_0\}$. Write $\mathcal A=\operatorname{Fun}(D,\bar k)$
+with pointwise multiplication and denote the indicator of $a\in D$
+by $1_a$.
+
+\paragraph{I. Trace classes on the punctured donor.}
+For $n$ distinct colors and $f_1,\ldots,f_n\in\mathcal A$ there
+is a class $w(f_1,\ldots,f_n)$ of bidegree $(0,0)$ in the
+punctured evaluation of $X$. To describe it, write $X$ as a sum
+of spheres with parameter pairs $\mathbf p_s$. For functions of
+the form $f_i=\bigotimes_s f_{is}$, where $f_{is}$ is a function
+of the two traces in copy $s$, use the punctured-sum equivalence
+to set
+\[
+ w(f_1,\ldots,f_n)
+     =\bigotimes_s w_{\mathbf p_s}(f_{1s},\ldots,f_{ns}).
+\]
+Here the classes on the right insert trace polynomials in the
+two exteriors (Section~\ref{sec:transfer}). Extend multilinearly
+to all inputs. Indeed, the function algebra on a finite product
+of sets is the tensor product of their function algebras. For an
+empty donor the result is the product of the scalars $f_i(a_0)$
+times the vacuum.
+
+The classes are horizontal and symmetric under simultaneous
+permutation of the colors and inputs. A unit input omits its
+color, and the empty list gives the vacuum. At a collision the
+inputs in each merging group multiply. Along a ray of distinct
+slopes the class has a compatible horizontal lattice lift whose
+specialization at independent colors is
+$\bigotimes_i w(f_i)$. These properties follow from
+Proposition~\ref{tr:horizontal}. In one color $w(1_{a_0})$ is
+defined over $\mathcal O$ by the polynomial of
+Lemma~\ref{tr:trace}. All the comparisons in the opening display
+can be made simultaneously for these operations
+(Proposition~\ref{eval:pointed-sewing} and
+Section~\ref{sec:punctured-sums}).
+
+\paragraph{II. Charges and profiles on the recipient.}
+We distinguish two stages of the evaluation in
+Theorem~\ref{X:profile}. In the affine theory the intermediate
+complex $W^\circ$ keeps track of \emph{charges}. At certain cutting
+tori one adjoins square roots of discriminants to order the two
+holonomy eigenvalues. Reversing the ordering changes the signs
+of the corresponding charges. This construction is called the
+\emph{rooted} evaluation (Section~\ref{sec:charge}).
+
+For $n$ separated colors, $W^\circ$ is a direct sum over
+$\Gamma^n$, with one charge per color. Here $\Gamma$ is the
+direct sum of the finitely generated abelian charge groups of
+the $r$ recipient copies. By Proposition~\ref{ch:torsion},
+\[
+                      d=|\Gamma_{\rm tors}|=32^r .
+\]
+Each projection preserves horizontality. An unused color has
+charge zero. At a collision the charges in each merging group
+add. At each rooted cut one uses a common root for the merged
+color, lifting it to the approaching colors so that their roots
+agree at coincidence. With this choice throughout, collisions
+in stages agree with a single collision.
+
+The final complex $W^{\mathrm{fin}}$ gives scalar coordinates.
+In one color its horizontal cohomology in bidegree $(0,0)$ is
+the space of functions on $\Omega=\{-1,1\}^r$, called
+\emph{profiles}. A basis consists of the squarefree products of
+$v_j(\omega)=\omega_j$, including the constant $1$ represented
+by the vacuum. These signs label two choices at the cable bar
+$67$ of each sphere. They are distinct from the signs used to
+order eigenvalues. The one-color map is defined over $k$.
+After extension to $\bar k$ it is Galois-equivariant, with each
+coordinate $\omega$ fixed.
+
+Two compatibility statements from Theorem~\ref{X:profile}
+relate these stages.
+\begin{itemize}
+\item In one color, average the rooted class over changes of root
+signs, project to charge zero and apply the boundary reduction of
+Section~\ref{sec:vertical} to obtain a profile. On an affine
+horizontal class coming from the closed evaluation, this agrees
+with the direct map to $W^{\mathrm{fin}}$ at weight zero.
+\item In several colors, suppose the closed class is affine
+horizontal with a compatible horizontal lattice lift. In
+$W^\circ$, project to charge zero in \emph{each} color, then
+collide all colors and take the one-color profile. The answer
+is the restriction to $(\omega,\ldots,\omega)$ of the lattice
+profile, a function on $\Omega^n$.
+\end{itemize}
+For the second assertion, the projection to zero in every
+color preserves invariance under changes of root signs. The
+projected affine and lattice classes agree on the overlap of
+their localizations, and the comparison of
+Section~\ref{sec:vertical} carries this agreement through
+collision and boundary reduction. On the lattice the profile
+is determined by specialization to independent colors, where
+the profile representatives become tensors of the one-color
+representatives. Both here and in the one-color $W^{\mathrm{fin}}$,
+horizontality means lying in the kernel of the simultaneous
+$\partial$ on the entire tensor for the recipient list.
+
+\paragraph{III. Integral comparison and the boundary action.}
+In one color the map to $W^{\mathrm{fin}}$ has a version over
+$\mathcal O$, using denominators that remain invertible at the
+chosen residue data. Denote its target by $W_{\mathcal O}$.
+The derived fibers over $k$ and $\kappa$ compute the
+corresponding evaluations with these denominators. Further
+localization over $k$ is injective on horizontal cohomology of
+bidegree $(0,0)$ and preserves the profile coordinates. The
+squarefree products of the $v_j$ have integral representatives,
+with the vacuum representing the empty product.
+
+In the special fiber $W_\kappa$ the vacuum survives and
+$H^{\delta<0}(W_\kappa)=0$. Hence $H^0_\delta(W_{\mathcal O})$
+is torsion-free. Indeed, for a uniformizer $\pi$ the kernel of
+multiplication by $\pi$ is the image of $H^{-1}_\delta(W_\kappa)$.
+These assertions, including compatibility with the filling-ball
+operation $\beta$ on any one copy, are part of
+Theorem~\ref{X:profile}.
+
+Over $\kappa$ the boundary class $b$ annihilates the inactive
+class on each donor copy by Lemma~\ref{tr:packets} and
+Proposition~\ref{tr:inactive}. On the punctured sum $b$ acts by
+the signed sum of the individual actions. It therefore
+annihilates $w(1_{a_0})$, also for the empty donor by the ball
+augmentation. On the recipient, every bidegree-$(0,0)$ puncture
+class killed by $b$ maps to zero in $H W_\kappa$. This is
+\eqref{lem:recipient-sum-obstruction} of
+Section~\ref{sec:punctured-sums}. Filling all but one puncture
+leaves just the action at the last ball. By
+Proposition~\ref{eval:ghost-criterion}, the last filling then
+factors on this class through $\beta$ from total degree $-4$,
+which vanishes in the final evaluation.
+
+\subsection{What the collision records}
+
+Fix $\omega\in\Omega$. Map $w(f_1,\ldots,f_n)$ to the rooted
+recipient complex by the comparison at the start of the section
+and the affine map in II. Retain the component of charge
+$(c_1,\ldots,c_n)\in\Gamma^n$. Collide all colors, average over
+root signs, project to charge zero and take the profile at
+$\omega$. Write the resulting scalar as
+\[
+ M_n(f_1,\ldots,f_n;c_1,\ldots,c_n),\qquad M_0=1.
+\]
+Only finitely many charge tuples contribute, since the grading
+is a direct sum. All tuples of nonzero total charge contribute
+zero. In two colors the possible contributions have charges
+$(c,-c)$, and their sum is $M_1(f_1 f_2;0)$ by I. Projecting
+to charge zero in both colors before collision would keep only
+the term with $c=0$.
+
+In any number of colors the all-zero term admits another
+calculation. The
+lattice profile of the transported class specializes, by I, to
+the tensor of the one-color profiles. By II this determines the
+lattice profile uniquely, and restriction to the diagonal gives
+the coefficient with every charge zero. Thus
+\begin{equation}\label{sep:factorization}
+ M_n(f_1,\ldots,f_n;0,\ldots,0)=\prod_i M_1(f_i;0).
+\end{equation}
+We need to retain all the other coefficients to use the collision
+rule. Let $U$ be the diagonalizable group over $\bar k$ with
+character group $\Gamma$. Write $t^c$ for the character indexed by
+$c\in\Gamma$ evaluated at $t\in U$. Since $\bar k[U]=\bar k[\Gamma]$,
+we can record the coefficients in the regular function
+\[
+ F_n(f_1,\ldots,f_n)(t_1,\ldots,t_n)
+   =\sum_{c_1,\ldots,c_n} M_n(f_1,\ldots,f_n;c_1,\ldots,c_n)
+                      \prod_{i=1}^n t_i^{c_i}.
+\]
+It is symmetric under simultaneous permutation of the $f_i,t_i$.
+Setting $t_i=t_j$ sums the coefficients over all ways to split a
+given charge between those positions. By II this is precisely the
+sum obtained by first colliding colors $i,j$ and then selecting
+the merged charge. By I the input there is $f_if_j$. Completing
+the collision with the same root choices gives $F_{n-1}$ with
+this merged input. A unit input omits its variable.
+
+The next lemma uses only these identities and
+\eqref{sep:factorization}. It explains why the profiles of
+indicators must be rational even though we started with scalars
+in $\bar k$.
+
+\begin{lemma}[Finite multiplicities from collisions]\label{sep:quantization}
+Let $U$ be a diagonalizable group over an algebraically closed field $K$ of characteristic zero with finitely generated character group $\Gamma$, and put $d=|\Gamma_{\mathrm{tors}}|$. Let $\mathcal A$ be the algebra of $K$-valued functions on a nonempty finite set. Suppose given linear maps
+\[
+    F_n:\mathcal A^{\otimes n}\longrightarrow K[U^n],
+             \qquad 0\le n\le d+3,\qquad F_0=1,
+\]
+equivariant for permutations. In multilinear notation, assume that restriction to a diagonal multiplies the two corresponding inputs and that a unit input omits its variable. Write $M_1(f;0)$ for the constant coefficient of $F_1(f)$. If the constant coefficient of $F_n(f_1,\ldots,f_n)$ is $\prod_i M_1(f_i;0)$, then for every indicator $e$,
+\[
+                 M_1(e;0)\in\{0,1/d,\ldots,(d-1)/d,1\}.
+\]
+\end{lemma}
+\begin{proof}
+We first show that for $1\le n\le d+1$ the function $F_n$ is constant
+on each connected component of $U^n$. Fix the inputs and the
+points of $U$ in all but one position. Put an indicator $e$
+in that position and denote the resulting function on $U$ by
+$H_1$. Replacing this input by $j$ copies of $e$ in $F_{n+j-1}$
+gives a function $H_j$ on $U^j$ for $j=2,3$. Since $e^2=e$,
+\[
+ H_3(s,s,t)=H_2(s,t),\qquad H_2(t,t)=H_1(t).
+\]
+Differentiating the first identity in $t$ and then setting $s=t$
+identifies the last partial differentials of $H_3$ and $H_2$ there.
+By symmetry, all their partial differentials at the respective
+diagonal points are this same covector $\eta$. Restriction of
+either function to the full diagonal gives $H_1$, so
+\[
+                        \mathrm d H_1=2\eta=3\eta .
+\]
+Thus $\eta=0$. In characteristic zero a regular function with
+zero differential on a torus is constant. Each component of $U$
+is a translate of a torus. Since indicators span $\mathcal A$,
+the assertion follows in each position. This is the only step
+that uses two extra inputs.
+
+Put $C=\pi_0(U)$, a group of order $d$. The constant coefficient of a regular function which factors
+through $C$ is its average over $C$, by orthogonality of the characters of this finite abelian
+group. To use the product rule for these averages, consider
+the algebra of functions on $\{0,1\}^C$. Its coordinate functions
+$E_g$, $g\in C$, generate the algebra with only the relations of
+commutativity and $E_g^2=E_g$. For a fixed indicator $e$,
+define a linear functional $L$ on the squarefree monomial basis by
+\[
+ L(E_{g_1}\cdots E_{g_j})=F_j(e,\ldots,e)(g_1,\ldots,g_j),\qquad L(1)=1
+\]
+for distinct $g_i$. Symmetry removes the dependence on ordering. For a list of length at most $d+1$
+with repeated entries, collision shows that the same identity holds by successively merging
+duplicates.
+
+The function $E=d^{-1}\sum_{g\in C}E_g$ takes only the values
+$0,1/d,\ldots,1$, so $\prod_{j=0}^d(E-j/d)=0$. For $0\le j\le d+1$,
+expanding $E^j$ and using the constant-coefficient hypothesis gives
+\[
+    L(E^j)=\frac{1}{d^j}\sum_{\mathbf g\in C^j}
+             F_j(e,\ldots,e)(\mathbf g)= M_1(e;0)^j .
+\]
+Thus $L$ agrees with evaluation at $M_1(e;0)$ on polynomials
+in $E$ through degree $d+1$. Applying it to the polynomial
+identity for $E$ gives the claimed finite set of values.
+\end{proof}
+
+\subsection{Galois orbits and reduction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oriented} from I--III]
+Keep $\omega$ fixed. For $a\in D$ put $m_a=dM_1(1_a;0)$.
+Lemma~\ref{sep:quantization} gives nonnegative integers $m_a$ with sum $d$, since $\sum_a1_a=1$ and
+the vacuum has value one. Thus a profile coordinate determines a multiset of exactly $d$ donor
+tuples. The indicator polynomials are permuted by Galois conjugation,
+and the one-color map in II is equivariant. Thus
+$m_{\sigma a}=\sigma(m_a)=m_a$ for $\sigma\in\operatorname{Gal}(\bar k/k)$.
+
+Every $a\ne a_0$ has an active coordinate belonging to some donor prime $p$. This coordinate
+generates $\mathbb Q(\zeta_p+\zeta_p^{-1})$, of degree $(p-1)/2$ over $\mathbb Q$. Since the supports are disjoint, the recipient
+cyclotomic fields have conductors prime to $p$, so this degree persists over their compositum. Its
+$\ell$-part persists on adjoining the fixed ground number field, independent indeterminates, and a
+tower of quadratic extensions. Indeed the normal closure of the fixed number field has degree prime to $\ell$, purely
+transcendental extension preserves finite algebraic degrees, and $\ell$ is odd. Since a field of
+definition of the tuple contains that of its coordinate, the orbit of $a$ over $k$ has size
+divisible by $\ell$. Summing multiplicities over all orbits gives
+\[
+                  m_{a_0}\equiv d\pmod\ell.
+\]
+The integer $d$ is a power of two. Therefore the value $M_1(1_{a_0};0)$ lies in $\mathbb Z_{(\ell)}$
+and reduces to $1$. For an empty donor we have $m_{a_0}=d$ directly.
+
+This calculation gives a congruence of scalar coordinates.
+To obtain an equality of classes in the special fiber, let
+$z\in H^{0,0}(W_{\mathcal O})$ be the image of the transported
+$w(1_{a_0})$. Its generic fiber is horizontal, and the one-color
+comparison in II identifies its coordinate at $\omega$ with
+$\lambda_\omega=M_1(1_{a_0};0)$. For each $\omega$ the coordinate
+indicator is
+\[
+                  e_\omega=2^{-r}\prod_{j=1}^r(1+\omega_j v_j).
+\]
+Expanding this expression in the squarefree basis and using the
+integral representatives in III gives an integral class for each
+$e_\omega$. Their sum is the vacuum. Denote the classes by the
+same symbols. In the full characteristic-zero profile space
+\[
+                     z=\sum_{\omega\in\Omega}\lambda_\omega e_\omega
+\]
+by the definition of the coordinates. By III, localization
+is injective on horizontal classes, so the equality holds
+already over the generic fiber of $W_{\mathcal O}$. Both sides
+are integral, and $H^0_\delta(W_{\mathcal O})$ is torsion-free.
+Thus the equality holds over $\mathcal O$. Since each $\lambda_\omega$ reduces to $1$,
+the image of $z$ in $H^{0,0}(W_\kappa)$ is the surviving vacuum.
+
+Now reduce $w(1_{a_0})$ on the donor. By III it is killed by
+$b$, and the pointed comparison preserves this relation. The
+recipient is nonempty, so III gives zero for the image of the
+transported class in $H^{0,0}(W_\kappa)$. Compatibility with
+base change identifies this image with the reduction of $z$,
+a contradiction.
+\end{proof}
+
+When the recipient consists of one sphere, $d=32$, so at most $35$ colors are
+needed for the characteristic-zero moments, regardless of the number of donor copies. Moreover, we
+may take $\ell>32$ in the initial choice of prime. An active orbit then has more elements than the
+whole multiset, and its multiplicity must be zero. The one-color profile of the inactive class is
+consequently the vacuum already in characteristic zero. This special case distinguishes the
+individual spheres and compares any one of them with a sum on disjoint support. For $r$ recipient
+copies the general argument uses at most $32^r+3$ colors. If both sums are
+nonempty, either can serve as the recipient.

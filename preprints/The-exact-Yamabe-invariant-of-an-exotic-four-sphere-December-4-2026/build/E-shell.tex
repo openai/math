@@ -1,0 +1,175 @@
+\subsection{The Airy orbit on the complex moment shell}
+\label{subsec:airy-shell}
+
+We first identify an equality case of the moment estimate. Put
+$\mathcal S=\mu_{\mathbb C}^{-1}(0)\subset W$ and
+$H_0=(\sigma_z,\sigma_z,\sigma_z,0)$, where $\sigma_z$ is the
+Hermitian coroot with eigenvalues $1,-1$. Denote the corresponding
+unit basis vectors in each doublet by $+$ and $-$. The three
+tensors $T_1,T_2,T_3$ with a single $-$ in positions $1,2,3$,
+respectively, form an orthonormal basis of the weight-one space
+of $H_0$ in $U_A\otimes U_B\otimes U_C$. Fix an oriented
+orthonormal basis $e_1,e_2,e_3$ of $\mathbb R^3_D$ and put
+\[
+                v_* =T_1\otimes e_1+T_2\otimes e_2+T_3\otimes e_3 .
+\]
+The scale $|v_*|^2=3$ gives $M(v_*)=H_0$.
+In \eqref{eq:shell-transverse} we penalize departure from
+both this norm and the shell to obtain a bound on all of $W$.
+
+\begin{lemma}[The canonical orbit]\label{lem:shell}
+On $\mathcal S$ one has $|M(v)|\ge |v|^2/\sqrt3$. Among vectors
+with $|v|^2=3$, equality holds precisely on $Gv_*$. Projection
+to $SO(3)_D$ identifies the stabilizer in $G$ with the Klein
+four group of determinant-one diagonal sign changes of the frame
+$(e_1,e_2,e_3)$.
+
+Near $v_*$ the shell is smooth and the complex orbit is open in
+it. Its tangent space at $v_*$ is Lagrangian for $\Omega$.
+Quaternionic extension of the infinitesimal action gives a real
+linear isomorphism
+\[
+            \mathbb H\otimes_{\mathbb R}\mathfrak g
+                  \longrightarrow W,\qquad
+            a\otimes \xi\longmapsto a(\xi v_*).
+\]
+There are constants $C,c>0$ such that every $v\in W$ satisfies
+\begin{equation}\label{eq:shell-transverse}
+ \frac32+\frac12|M(v)|^2-|v|^2+C|\mu_{\mathbb C}(v)|^2
+ \ \ge\ c\,\operatorname{dist}(v,Gv_*)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the spin frame $\psi=(v,jv)$ the self-dual decomposition gives
+$|\psi|^2=2|v|^2$ and
+\[
+ |\mu(\psi)|^2=\tfrac12|M(v)|^2+\kappa|\mu_{\mathbb C}(v)|^2
+\]
+for a positive constant $\kappa$ fixed by the choice of norm for the
+complex moment. Theorem~\ref{thm:moment} gives
+$|\mu(\psi)|^2\ge |\psi|^4/24$, proving the shell inequality. Direct substitution gives
+$\mu_{\mathbb C}(v_*)=0$ and $M(v_*)=H_0$.
+
+\emph{Uniqueness of the minimizing orbit.}
+Suppose $v\in\mathcal S$, $|v|^2=3$, and equality holds. The polynomial
+$|\mu((v,jv))|^2-|v|^4/6$ has its global minimum zero at $v$.
+The squared complex moment has zero differential
+there. Since $\langle dM_v(w),Z\rangle=2\operatorname{Re}(Zv,w)$
+for Hermitian $Z$, stationarity gives $M(v)v=v$.
+
+Now write $v=\sum_i u_i\otimes e_i$. By the equality case of
+Theorem~\ref{thm:moment}, the reduced density operator
+$\rho_{0D}$ of $(v,jv)/\sqrt6$ is $I_6/6$.
+The upper diagonal spin block has entries $(u_j,u_i)/6$.
+Hence the three columns $u_i$ are orthonormal, and pairing
+their Gram matrix with a traceless generator gives $M_D(v)=0$.
+
+After a compact gauge transformation, the remaining entries
+of $M(v)$ are $a\sigma_z,b\sigma_z,c\sigma_z$ with $a,b,c\ge0$.
+We have $a^2+b^2+c^2=3$. The three independent columns of $v$ have
+eigenvalue $1$ for this operator on $U_A\otimes U_B\otimes U_C$.
+With only one positive coefficient its eigenvalues would be
+$\pm\sqrt3$. With two positive coefficients any positive eigenvalue
+has multiplicity at most two. If all three coefficients are positive,
+index each sign pattern in $\pm a\pm b\pm c$ by the set of its
+minus positions. Enlarging the set strictly decreases the eigenvalue,
+so the sets giving the same eigenvalue form an antichain. A singleton and a pair can be incomparable only if they are
+complements, in which case every third subset is comparable to at
+least one of them. Thus a three-element antichain consists of the
+three singletons or the three pairs. Equality of the three weights in
+either case forces $a=b=c=1$. The singletons give eigenvalue $1$.
+
+Write $v=\sum_i T_i\otimes w_i$. Its coefficient matrix is square
+with orthonormal columns, so the $w_i$ are Hermitian orthonormal.
+Testing the complex moment on the three lowering operators of
+$A,B,C$ gives $w_2\mathbin{\cdot}w_3=w_1\mathbin{\cdot}w_3=
+w_1\mathbin{\cdot}w_2=0$ for the complex symmetric dot product.
+For example, lowering the first sign pairs the $T_2$ and $T_3$ terms
+under the invariant symplectic form, and these two terms enter with
+the same sign. Thus the conjugate of each $w_i$ belongs to its own
+complex line. Rephasing produces a real orthonormal frame, which
+can be chosen oriented. Any such rephasing
+is realized by the diagonal tori of $A,B,C$. Indeed, the matrix of
+the characters on $T_1,T_2,T_3$ has diagonal entries $-1$ and
+off-diagonal entries $1$. Its determinant is nonzero, so the induced
+map of three-tori is onto. A rotation in $SO(3)_D$ now carries the
+frame to $(e_1,e_2,e_3)$.
+
+\emph{The stabilizer.}
+An element fixing $v_*$
+centralizes $H_0$ and consequently acts through this same torus in
+$ABC$. Its $D$-rotation must preserve the three real lines, giving
+the four diagonal sign rotations of determinant one. All four lift
+by the phase calculation. In the kernel of the projection onto these
+rotations, all three characters on the $T_i$ are trivial. The three doublet phases then agree
+modulo $\pi$, and any one of the three equations shows that their
+common phase is zero modulo $\pi$. The resulting central signs have
+product $+1$, so the kernel acts trivially on $W$.
+
+\emph{The tangent space.}
+Let $G_{\mathbb C}$ be the complexified gauge
+group. Its infinitesimal action at $v_*$ is injective. The three
+raising operators give independent vectors in
+the weight-three space. A sum of lowering operators with
+coefficients $y_i$ has coefficient $y_i e_j+y_j e_i$ at the
+tensor with minus signs in positions $i,j$, so it can vanish only with all $y_i=0$.
+The weight-zero generators of the Lie algebra send $v_*$
+into the weight-one space of $W$. In the bases $T_i,e_i$,
+the images of the three diagonal generators span the diagonal
+coefficient matrices by invertibility of the character matrix
+above. The generators in $\mathfrak{so}(3,\mathbb C)$ give
+skew-symmetric matrices.
+This proves injectivity on every weight of the Lie algebra.
+The derivative of the complex moment is, up to a nonzero scalar,
+the symplectic transpose of this action. It is therefore surjective.
+The complex orbit has dimension twelve, half the dimension of $W$,
+and is open in the smooth shell near $v_*$. Its tangent space is isotropic, since the moment
+vanishes on the orbit and its derivative is the symplectic transpose
+of the action. The dimension therefore makes it Lagrangian.
+
+Write $T=\mathfrak g v_*$ for the real tangent space to the
+compact orbit. Injectivity gives $T_{\mathbb C}=T\oplus iT$
+as the tangent to the complex orbit. Since
+$\Omega(u,w)=(ju,w)$, the Lagrangian property gives
+$jT_{\mathbb C}=T_{\mathbb C}^{\perp}$. This orthogonal splitting
+proves the asserted real linear isomorphism. The half-dimensional
+regular orbit and the homogeneous quadratic moment map make
+$(\operatorname{Lie}(G_{\mathbb C}),W,v_*)$ a homogeneous Airy datum
+in the terminology of Hadasz and Ruba
+\cite[Definitions~1 and~5]{HadaszRuba}, arising in the theory of Airy
+structures of Kontsevich and Soibelman \cite{KontsevichSoibelman}.
+
+\emph{Quadratic growth off the orbit.}
+Write $f=3/2+|M|^2/2-|v|^2$. Parametrize the complex orbit locally,
+up to compact gauge, by $v=\exp(P)\exp(N)v_*$. Here $P$ is a
+Hermitian element of the Levi algebra centralizing $H_0$ and $N$
+is a sum of the three complex raising operators. These coordinates
+follow by polar decomposition in the Levi and triangular
+decomposition in the three doublet factors. The only weights of $v$
+are $1$ and $3$. Thus $\langle M(v),H_0\rangle=(H_0v,v)=|v|^2+2|v_{(3)}|^2$,
+where $v_{(3)}$ is the weight-three component. Completing the square gives
+\[
+           f(v)=\tfrac12|M(v)-H_0|^2+2|v_{(3)}|^2 ,
+\]
+so it suffices to show that the two quantities being squared have
+jointly injective differential at $P=N=0$. The variation of
+$v_{(3)}$ is $Nv_*$, which vanishes only for $N=0$.
+In the remaining directions $Pv_*$ we have
+$\langle dM_{v_*}(Pv_*),P\rangle=2|Pv_*|^2$. This proves positive
+quadratic growth transverse to the compact orbit inside the shell.
+
+Finally $df_{v_*}=0$ on all of $W$, since $H_0v_*=v_*$.
+By surjectivity of $d\mu_{\mathbb C}$, the complex moment controls a
+complement of the shell tangent. Increasing $C$ therefore absorbs the mixed
+Hessian terms and gives a positive definite normal Hessian for $f+C|\mu_{\mathbb C}|^2$. Outside
+a neighborhood of the orbit use the global estimate
+\[
+ f(v)+C|\mu_{\mathbb C}(v)|^2\ge
+ \tfrac16(|v|^2-3)^2+(C-\kappa)|\mu_{\mathbb C}(v)|^2.
+\]
+For $C>\kappa$, a zero must lie on the normalized shell and attain
+equality there, hence belong to the orbit. The left side is bounded
+away from zero on compact sets disjoint from this orbit and grows quartically
+at infinity. Together these estimates give~\eqref{eq:shell-transverse}.
+\end{proof}

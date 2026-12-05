@@ -1,0 +1,190 @@
+\section{A sharp inequality for the spinor moment}\label{sec:purity}
+
+The self-dual curvature equation prescribes a quadratic spinor moment
+$\mu$. We compute the minimum of $|\mu|^2$ on the unit spinor
+sphere. Allowing the real factor of the representation to have
+arbitrary dimension $r$ will show why the choice $r=3$ gives
+a positive lower bound and why the bound disappears at $r=4$.
+The equality case supplies the adapted frames used in \cite{paperE}.
+
+Let $U_i=\mathbb C^2$ for $0\le i\le 3$. Each $U_i$ carries the standard
+quaternionic structure $J(z_1,z_2)=(-\bar z_2,\bar z_1)$. The zeroth
+factor represents positive spin, and the next three are the defining
+representations of three copies of $SU(2)$. Put $D=\mathbb C^r$ with
+ordinary conjugation, and let $V_r$ be the fixed real subspace of
+\[
+  U_0\otimes U_1\otimes U_2\otimes U_3\otimes D
+\]
+under the tensor product of these five antilinear maps. The gauge factors
+act on the last four tensor factors. On the three doublets use the
+invariant Lie algebra inner product for which a coroot has length one.
+On the real $r$-dimensional factor use $SO(r)$, with the skew matrices
+$2(E_{ab}-E_{ba})$, $a<b$, orthonormal. For $r=3$ this is the adjoint
+action of a fourth $SU(2)$ with the same coroot normalization.
+
+Let $c$ be Clifford action on positive spinors, with
+$c(e^i\wedge e^j)=c(e^i)c(e^j)$ in an orthonormal coframe when $i\ne j$.
+For a self-dual two-form $u$ and a skew gauge generator $\xi$, the
+quadratic map $\mu_r$ is determined by
+\begin{equation}\label{eq:purity-moment-definition}
+  \langle\mu_r(\psi),u\otimes\xi\rangle
+      =\tfrac14\langle c(u)\xi\psi,\psi\rangle .
+\end{equation}
+The commuting skew-Hermitian operators $c(u)$ and $\xi$ have
+Hermitian product, so the pairing is real. We write $\mu=\mu_3$ for
+the moment in the Airy equations.
+
+For a unit tensor $\Psi$, its reduced density operator $\rho_I$ on a
+set of factors $I$ is the partial trace of $\Psi\Psi^*$ over the other
+factors. Equivalently, for any endomorphism $B$ of the factors in $I$,
+\[
+   \operatorname{tr}(B\rho_I)
+       =\langle\Psi,(B\otimes I_{I^c})\Psi\rangle .
+\]
+The operators $\rho_I$ and $\rho_{I^c}$ have the same nonzero
+eigenvalues, the squared singular values of the coefficient matrix of
+$\Psi$ in this bipartition. In particular they have the same
+\emph{purity}, the trace of the square. Expansions of these purities
+in orthogonal operator bases are also used to study quantum error
+correction \cite{ScottPurity}.
+
+\begin{theorem}[Sharp moment inequality]\label{thm:moment}
+For every $r\ge1$,
+\[
+   \min_{\psi\in V_r,\ |\psi|=1}|\mu_r(\psi)|^2
+       =\tfrac18\max\{4/r-1,0\}.
+\]
+In particular $|\mu(\psi)|^2\ge |\psi|^4/24$. For every nonzero
+spinor attaining equality in this last estimate, the reduced density
+operator of $\psi/|\psi|$ on $U_i\otimes D$ is $I/6$ for each $i$.
+\end{theorem}
+
+\begin{proof}
+Fix a unit spinor $\Psi\in V_r$. The moment measures correlations
+between $U_0$ and each of the other factors. We will rewrite its
+squared norm in terms of the purity on $D$ and a nonnegative
+contribution from each pair $U_i\otimes D$.
+
+Write $\sigma_1,\sigma_2,\sigma_3$ for the Hermitian Pauli matrices and
+$Z_{ab}=2i(E_{ab}-E_{ba})$ for the imaginary Hermitian generators on
+$D$. They have squared Hilbert--Schmidt norms $2$ and $8$, respectively. A
+superscript indicates the tensor factor on which a matrix acts. For
+an operator $B$, write $[B]=\langle\Psi,B\Psi\rangle$. For $i\ne j$ put
+\[
+ t_{ij}=\sum_{h,k=1}^3
+   [\sigma_h^{(i)}\sigma_k^{(j)}]^2,\qquad
+ d_i=\sum_{h=1}^3\sum_{a<b}[\sigma_h^{(i)} Z_{ab}]^2,
+ \qquad p=\operatorname{tr}(\rho_D^2).
+\]
+The expectations displayed here are real. In oriented orthonormal
+bases the three self-dual Clifford matrices on $U_0$ are
+$\sqrt2\,i\sigma_h$, up to signs and orthogonal change of basis.
+For example, $c(e^1\wedge e^2)$ and $c(e^3\wedge e^4)$ act
+identically on positive spinors with eigenvalues $\pm i$. Their sum
+divided by $\sqrt2$ is the action of a unit self-dual form. Together
+with the factor $1/4$ in~\eqref{eq:purity-moment-definition},
+this gives
+\begin{equation}\label{eq:purity-norm}
+       8|\mu_r(\Psi)|^2=t_{01}+t_{02}+t_{03}+d_0 .
+\end{equation}
+
+Fix $i$ and split the tensor factors into $U_i\otimes D$ and the
+three remaining doublets. Each reduced operator commutes with the
+antilinear symmetry on its factors, since the total symmetry fixes
+$\Psi$. On the three doublets expand the reduced operator in products
+of identity and Pauli matrices. Conjugation by $J$ reverses the sign
+of every Pauli matrix, so only the identity and the pair products
+survive. Each has squared Hilbert--Schmidt norm eight.
+
+On $U_i\otimes D$, expand in the same basis on $U_i$, with Hermitian
+matrix coefficients on $D$. The coefficient of $I_2$ is
+$\rho_D/2$ by partial trace. The coefficient of any Pauli matrix
+changes sign under complex conjugation and therefore belongs to
+the real span of the $Z_{ab}$.
+Thus the full two-factor expansion is
+\begin{equation}\label{eq:airy-joint-marginal}
+ \rho_{iD}=\tfrac12 I_2\otimes\rho_D+
+   \tfrac1{16}\sum_{h,a<b}
+   [\sigma_h^{(i)} Z_{ab}]\,\sigma_h\otimes Z_{ab} .
+\end{equation}
+The factor $1/16$ is the reciprocal of the squared Hilbert--Schmidt
+norm of each orthogonal basis element $\sigma_h\otimes Z_{ab}$.
+Equating the purities on the two sides gives four identities,
+\[
+   \frac{1+\sum_{j<k,\ j,k\ne i}t_{jk}}{8}
+        =\frac p2+\frac{d_i}{16},\qquad 0\le i\le3 .
+\]
+Add the three equations for $i=1,2,3$ and subtract the equation for
+$i=0$. The pairs within $\{1,2,3\}$ cancel. Equation~\eqref{eq:purity-norm}
+becomes
+\begin{equation}\label{eq:purity-sum-of-squares}
+       8|\mu_r(\Psi)|^2
+         =4p-1+\tfrac14(3d_0+d_1+d_2+d_3).
+\end{equation}
+Since $\rho_D$ has trace one, $p-1/r=\operatorname{tr}((\rho_D-I_r/r)^2)$.
+Together with $|\mu_r|^2\ge0$, this gives the asserted lower bound.
+For $r\le4$, equality holds precisely when $\rho_D=I_r/r$ and
+all $d_i$ vanish. By~\eqref{eq:airy-joint-marginal} these conditions
+are equivalent to $\rho_{iD}=I_{2r}/(2r)$ for all four $i$.
+
+To see sharpness, pair $(U_0,U_1)$ and $(U_2,U_3)$. The real form
+of either pair is Euclidean four-space, on which the two copies
+of $SU(2)$ act through $\mathrm{Spin}(4)\to SO(4)$. The real
+four-doublet space is thus $M_4(\mathbb R)$ with its Frobenius metric.
+Write $\Psi=\sum_a X_a\otimes e_a$ in a real orthonormal basis of $D$,
+so that $\rho_D$ is the Gram matrix of the $X_a$. Multiplying a
+single Pauli matrix by $i$ gives a real skew generator $T$ of a left
+or right rotation of $M_4(\mathbb R)$. Its matrix elements
+$\langle X_a,TX_b\rangle$ are skew in $a,b$. The tests against
+$Z_{ab}$ in $d_i$ thus recover each such matrix element up to a
+nonzero constant. If each $X_b$ is diagonal, $TX_b$ has zero
+diagonal, so all these tests vanish.
+If $r\le4$, take $X_a=E_{aa}/\sqrt r$ for $1\le a\le r$.
+If $r>4$, embed the $r=4$ example by setting the remaining $X_a$
+to zero. The first example gives $p=1/r$, the second $p=1/4$.
+Equation~\eqref{eq:purity-sum-of-squares} proves the formula.
+\end{proof}
+
+\begin{proposition}[Simultaneous diagonalization]\label{prop:airy-code-frame}
+For $1\le r\le4$, a unit spinor $\sum_a X_a\otimes e_a$ minimizes
+$|\mu_r|$ if and only if $\sqrt r\,X_1,\ldots,\sqrt r\,X_r$ are
+orthonormal matrices that are diagonal in common oriented left and
+right frames.
+\end{proposition}
+
+\begin{proof}
+The condition
+$\rho_D=I_r/r$ gives the orthogonality and the scale. For
+each pair $a,b$, the vanishing tests against left and right
+rotations say that $X_aX_b^t$ and $X_a^tX_b$ are orthogonal to
+all skew matrices, hence symmetric. These are the matrix conditions
+in the proof of \cite[Lemma~4.12]{TanCodes}.
+
+By bilinearity the conditions hold for any two matrices in the real
+span of the $X_a$. Put one of maximal rank in nonnegative diagonal
+form $S$ by singular value decomposition. Every matrix $Y$ in the resulting
+span satisfies $SY^t=YS$ and $SY=Y^tS$, so commutes with $S^2$.
+On a positive singular-value block $S$ is scalar, so each $Y$
+is symmetric there. The pairwise symmetry conditions then say
+that these symmetric matrices commute. On the zero block all vanish, since
+otherwise $S+tY$ would have larger rank for small nonzero $t$.
+Simultaneous orthogonal diagonalization on each positive block now
+gives the asserted frames. A sign change in either frame preserves
+diagonality and allows both orientations to be prescribed. The converse
+follows from the diagonal calculation above.
+\end{proof}
+
+\paragraph{Relation to quantum codes.}
+The rotation tests say that each Pauli matrix acting on a single
+doublet takes the complex span of the $X_a$ into its orthogonal
+complement. This is the condition for a pure four-qubit code to
+detect errors on a single qubit. To identify the containing
+four-dimensional code, in each pair of doublets choose a joint eigenbasis of
+$\sigma_1\otimes\sigma_1$ and $\sigma_3\otimes\sigma_3$ with phases
+chosen to be real for $J\otimes J$. Each of the four pairs of signs
+occurs once. Matching these eigenbases identifies the diagonal space
+with the common $+1$ eigenspace of $\sigma_1^{\otimes4}$ and
+$\sigma_3^{\otimes4}$. Rains proved uniqueness of this code
+up to local unitary equivalence in dimension four \cite[Theorem~8]{RainsCodes}. Tan proves the corresponding
+containment result for nontrivial pure distance-two codes of smaller dimension
+\cite[Corollary~4.14]{TanCodes}.

@@ -1,0 +1,308 @@
+\subsection{Varying the cone angle and the lift}
+
+\begin{proposition}[Continuation of the cone degree]\label{prop:cone-continuation}
+For the polygon fillings above, keep the outer collar fixed and take
+the cutoff and width to satisfy the pinning estimates throughout the
+family. Along a compact smooth path of twists and angles satisfying
+\eqref{eq:cone-allowed}, with the centralizer of the twist fixed, the
+signed degree $d_\beta(x,y)$ of the index-zero problem defined
+above is constant with transported orientations.
+At an endpoint with $\beta=1/m$ and compatible lift
+\eqref{eq:cone-order}, it equals the degree on the invariant smooth
+problem on the covering disk, with the corresponding determinant
+orientation.
+\end{proposition}
+
+\begin{proof}
+Two estimates at the tip play different roles. At fixed angle and
+twist we expand the spinor and the difference of the connection
+from the flat model into a parallel leading term and a decaying
+remainder. This lets us integrate by parts up to the tip.
+The decay exponent may tend to zero along a path. To prove
+compactness in a common domain we will therefore estimate
+the fields separately in a fixed negative weight.
+
+\subsubsection*{The domains and their indicial roots}
+Write $t=\log r$ and work in polar orthonormal frames on the
+universal angular cover, with the twisted periodicity specified
+by $(x,y)$. Use the cylinder Sobolev spaces $H_b^j$ with measure
+$dt\,d\varphi$ and derivatives in $t,\varphi$. Thus
+$u\in r^\alpha H_b^j$ means $e^{-\alpha t}u\in H_b^j$ as
+$t\to-\infty$. Fix $0<\epsilon<1/10$ and take $j$ sufficiently
+large for the boundary conditions of Section~\ref{sec:cutting}.
+Those conditions are unchanged on the outer collar.
+
+At the tip take the spinor in $r^{-\epsilon}H_b^j$ and the
+connection, measured from the flat twisted reference, in
+$r^{-\epsilon}H_b^{j-1}$. The Dirac equation takes values in
+$r^{-1-\epsilon}H_b^{j-1}$, the curvature and Coulomb equations
+in $r^{-1-\epsilon}H_b^{j-2}$. An infinitesimal gauge is a
+parallel constant in the Lie algebra of the centralizer plus a
+remainder in $r^{1-\epsilon}H_b^j$. The centralizer is fixed
+along the path. In periodic frames the twist enters only through
+a constant angular connection matrix, so these spaces can be
+identified throughout the deformation.
+
+To check the weights, separate variables in the flat equations
+at the tip. The indicial roots $\gamma$ are the exponents of
+homogeneous solutions in the mode $r^\gamma e^{ik\varphi}$.
+\[
+\begin{array}{c|c|c}
+\text{variables}&\gamma&\text{angular frequency } k\\ \hline
+\text{spinors}&-\tfrac12\pm k/\beta&k\in\mathbb Z+\lambda\\
+\text{base one-forms}&-1\pm k/\beta&
+      k\in\mathbb Z,\ \mathbb Z\pm 2x\\
+\text{torus components}&\pm k/\beta&
+      k\in\mathbb Z,\ \mathbb Z\pm 2x\\
+\text{infinitesimal gauges (Laplacian)}&\pm k/\beta&
+      k\in\mathbb Z,\ \mathbb Z\pm 2x .
+\end{array}
+\]
+Indeed the radial Dirac derivative is $\partial_r+1/(2r)$ and its
+angular term is $1/(\beta r)$ times the angular operator. The
+Coulomb and self-duality rows on a base one-form give its divergence
+and curl, whose radial derivative in orthonormal components contains
+$1/r$. On the two torus components they give the plane
+Cauchy--Riemann operator on scalars. The gauge Laplacian has the
+additional homogeneous solution $\log r$ at the double root zero.
+By~\eqref{eq:cone-allowed}, the spinor roots are either
+$\le-1$ or $\ge0$, and every nonzero frequency in the gauge
+algebra has $|k|/\beta\ge1$. Thus the field weight $-\epsilon$
+and the gauge weight $1-\epsilon$ are uniformly separated from
+the respective roots.
+
+For the estimate on the end, multiply a first-order equation by
+$r$ and the Laplace equation by $r^2$. Conjugate the resulting
+cylinder operator by the weight $e^{\alpha t}$. Fourier transform
+in $t$ and Fourier series in $\varphi$ now give radial factors
+$i\xi+\alpha-\gamma$, with a product of two factors for the
+Laplacian. Separation from the roots bounds the inverse at low
+frequencies. At high frequencies ellipticity gives the requisite
+gain of derivatives.
+
+Use a cutoff to join this full-cylinder inverse to a parametrix
+on the compact part with the outer boundary conditions. On unit
+strips towards $t=-\infty$, multiplication by the spinor or the
+connection difference in the rescaled linearization has operator
+norm $O(r^{1-\epsilon})$. This decay is important in the Dirac
+equation, where the connection variation and the target have the
+same Sobolev order. The coupling can be absorbed on the tail,
+and on the compact part it is a bounded off-diagonal entry in
+the triangular principal system of Section~\ref{sec:cutting}.
+This gives a continuous Fredholm family. For the general
+cylindrical-end criterion see
+\cite[Theorem~6.2]{LockhartMcOwen}.
+
+\subsubsection*{Gauge fixing}
+A stabilizing gauge transformation is parallel and is the
+identity in the pinned collar, hence everywhere. For local
+slices we must also verify invertibility on the gauge domain
+at the tip. With the outer Dirichlet gauge coordinate fixed, the gauge
+normal equation is a covariant Laplacian with nonnegative spinor
+potential. Its weak form is coercive by the Dirichlet inequality
+applied to the pointwise norm. The connection difference is in $L^p$
+for some $p>2$. The two-dimensional Sobolev inequality controls
+multiplication by this difference, so the covariant and flat energy
+norms are equivalent locally up to an $L^2$ term. A source in
+$r^{-1-\epsilon}H_b^{j-2}$ is in $L^p$ for some $p>1$ in cone
+measure, so this weak problem has a unique solution.
+
+We show that the weak solution has the required constant term
+and remainder. Its energy bounds the radial derivative in
+cylindrical $L^2$. Integrating that derivative in $t$ and applying
+Cauchy--Schwarz gives growth at most $O(1+|t|^{1/2})$ in angular
+$L^2$. Interior estimates on unit strips thus put the solution in
+$r^{-\delta}H_b^j$ for every small $\delta>0$.
+
+Move the lower-order terms to the right in the rescaled equation.
+Choosing $\delta<\epsilon$, the gain of $r^{1-\epsilon}$ allows
+us to apply the cylinder inverse at weight $1-2\epsilon$.
+For forcing in both weighted spaces, the two inverses differ by
+homogeneous solutions at the intervening roots, as one sees
+by solving the radial equations mode by mode. The only terms
+here are a constant and a multiple of $\log r$, both in the
+parallel gauge algebra. Finite energy excludes the logarithm.
+Subtract the constant and repeat at weight $1-\epsilon$.
+At this last weight the terms from applying the perturbed operator
+to the constant are summable because the connection difference
+itself belongs to $r^{-\epsilon}H_b^{j-1}$. This proves the
+assertion about the domain. Conversely, fields in this gauge
+domain have finite energy. A logarithmic cutoff recovers the
+weak equation across the tip, since a point has zero $H^1$ capacity.
+The implicit function theorem now gives the local slice.
+
+For a gauge transformation between two connections in the field
+domain, the radial component of the transformation equation
+controls its $t$-derivative in $r^{1-\epsilon}H_b^{j-1}$.
+Integration from $t=-\infty$ gives a limit and controls the
+remainder with the same positive weight. The angular component
+shows that the limit is parallel, hence in the centralizer,
+and supplies the remaining derivatives. This argument also
+gives local properness for converging fields.
+
+\subsubsection*{Regularity at fixed parameters}
+Dilate a small disk at the tip to unit size. In orthonormal
+components the rescaled base connection difference is then small
+in $r^{-\epsilon}H_b^{j-1}$. The Dirichlet inverse just constructed
+allows us to put the base connection in Coulomb gauge relative
+to the flat model on this disk.
+
+Multiplication of the first-order equations by $r$ puts the
+quadratic terms at weight $1-2\epsilon$. Move the field weight
+from $-\epsilon$ to a positive $\delta<1-2\epsilon$ smaller
+than the first positive root. The only possible intervening
+root is zero. It is semisimple for the first-order angular
+systems, and its modes are parallel in local Cartesian and
+flat gauge frames. Indeed at $\gamma=0$ the angular frequency
+cancels the polar frame rotation for spinors and base one-forms,
+and is zero for torus components. Hence the fields have
+parallel leading terms and an $O(r^\delta)$ remainder with
+all fixed cylindrical derivatives. Their first covariant
+derivatives are square integrable in cone measure.
+
+\subsubsection*{Comparison with the smooth disk}
+At $\beta=1/m$ with~\eqref{eq:cone-order}, lift this Coulomb
+representative to the smooth disk. A cutoff argument extends
+the bounded fields as weak solutions across the center.
+Elliptic regularity then makes them smooth.
+Smooth equivariant fields conversely belong to the weighted domains,
+and smooth gauges have a centralizer limit and an $O(r)$ remainder.
+
+For the comparison of linearizations we may add the
+same smooth columns on both sides, supported away from the
+tip, with boundary rows allowed at the outer collar. In a
+neighborhood of the tip the stabilized linearized equations
+are still homogeneous. The weighted estimate and regularity
+across the lifted center therefore identify the kernels with
+the same coefficients of all the added columns. Conversely
+each smooth invariant kernel vector has the required weighted
+regularity.
+
+The columns can be chosen to span both cokernels. Smooth
+forcing away from the tip is dense in the weighted interior
+target. In the smooth problem a cokernel element annihilating
+these columns and the boundary rows would be supported at the
+center, which interior elliptic regularity excludes. Take the
+union of two finite spanning lists. Inclusion from an invariant
+Sobolev space of sufficiently high order now identifies the
+stabilized kernels, hence the local reductions by the implicit
+function theorem. It preserves the parameter maps and
+identifies determinant lines. The linear comparison holds at
+smooth backgrounds as well, so it commutes with orientation
+transport and with excision away from the tip.
+
+To continue a signed degree we need index zero at one point
+of the path. On every path used here this follows at the
+order-three endpoint by Lemma~\ref{lem:torus-index} on the
+smooth cover, in the joint invariant summand. The Fredholm
+index remains zero along the path.
+
+\subsubsection*{Uniform energy bounds}
+It remains to prove compactness uniformly in the parameters.
+Boundedness of the fields and finite Dirichlet energy justify the weak
+maximum-principle spinor bound across the tip. The relative
+Chern--Weil calculation in the pinning estimate has no inner
+boundary correction, even for a noncentral twist. Indeed write the
+translation-invariant connection as a base connection $B$ and two torus
+components $\Phi_1,\Phi_2$. Transgress to $B$, whose
+four-dimensional characteristic form is zero. On the circle of
+radius $r$ times the torus, the transgression is a constant times
+the trace pairing of
+$\Phi_1D^B_\varphi\Phi_2-\Phi_2D^B_\varphi\Phi_1$.
+The torus components have parallel leading terms and the angular
+covariant derivatives tend to zero.
+
+For the reference
+connection use the same transgression. It may have different
+twists, since we can extend the collar reference invariantly
+with bounded curvature and make it flat near the tip, using
+there, for instance, the positive spin connection. In the common invariant
+collar frame the transgression between the two base connections
+vanishes, since it is pulled back from a surface. Transgressions
+add modulo exact forms, so the difference of the two outer
+boundary integrals is precisely the relative boundary term
+for the original and reference connections. The energy and boundary absorption estimates of
+Sections~\ref{sec:calibration} and~\ref{sec:cutting} now apply
+with the tip disk included in the exceptional region. They bound
+the curvature energy uniformly and keep solutions inside the
+prescribed collar neighborhood.
+
+For compactness we fix the geometric scales, including $W$, for
+the entire parameter path. The mixed components of the curvature
+give $D^B\Phi_i$, and $\Phi_i$ is bounded on the pinned collar.
+Applying Poincar\'e and the two-dimensional Sobolev inequality
+to $|\Phi_i|$ gives uniform $L^p$ bounds in cone measure for
+every finite $p$. The constants are uniform since $\beta$ ranges
+in a compact subinterval of $(0,1]$.
+
+The curvature equation on the product near the tip expresses
+$F_B$ in terms of the bounded spinor and $[\Phi_1,\Phi_2]$.
+This gives the same $L^p$ bounds for $F_B$. Away from the tip
+the base and torus directions remain orthogonal, both in the
+exact square collar and in the filling. The self-dual projection
+still pairs base curvature with torus curvature there, so the
+same bounds hold. Local Coulomb gauges on the base
+\cite{Uhlenbeck} and elliptic estimates now give smooth
+compactness away from the tip, up to the outer boundary by the
+collar estimates in canonical gauge.
+
+\subsubsection*{Uniform compactness at the tip}
+The fixed-parameter expansion need not give a uniform decay
+rate as positive roots approach zero. Instead we use the
+$L^p$ bounds just proved to estimate the full fields in the
+negative weight of the domain.
+
+Put $B$ in radial gauge by parallel transport from the limiting
+frame of the Coulomb representative. The radial integration
+estimate for gauge transformations shows that this gauge is
+admissible. In it the angular coefficient of $B-B_{\rm flat}$
+is the integral of $F_{r\varphi}$ from $0$ to $r$. On a dyadic
+annulus $s<r<2s$ we claim, in orthonormal components and
+cylindrical measure,
+\[
+ \|\Phi_i\|_{L^p}\le C_p s^{-2/p},\qquad
+ \|B-B_{\rm flat}\|_{L^p}\le C_p s^{1-2/p},\qquad p>2.
+\]
+The cone measure is $\beta r^2\,dt\,d\varphi$, giving the first
+bound. Since $|F_{r\varphi}|\le\beta r |F_B|$, an annulus at
+scale $a$ contributes at most $C_p a^{2-2/p}$ in angular $L^p$
+to the radial integral, by H\"older's inequality. Sum over
+$a=s,s/2,\ldots$ and divide by $\beta r$ to convert the angular
+coefficient to an orthonormal component.
+
+The same bounds hold after any fixed number of cylindrical
+derivatives, with the spinor satisfying the bound for $\Phi_i$.
+To see this, start with the two inequalities and the uniform
+spinor bound. In the first-order equations on the base for the
+spinor and $\Phi_i$, rescaling to a unit annulus multiplies the
+lower-order products by a factor of order $s$. Interior estimates
+on nested annuli thus give one more derivative of these fields.
+The algebraic expression for $F_B$ then gives one more derivative
+of the curvature. Differentiate the radial integral to obtain
+the corresponding derivatives of $B-B_{\rm flat}$. At each step
+use the preceding bounds at exponent $2p$ for the factors of
+a product estimated in $L^p$.
+
+Choose $p$ so that $2/p<\epsilon$. On each annulus the
+$r^{-\epsilon}H_b^j$ norms of the spinor and torus components
+are $O(s^{\epsilon-2/p})$. The base connection difference gains
+a further power of $s$. The squared norms are summable over
+the dyadic annuli, with uniformly small tails. Together with
+compactness on fixed annuli, using one extra derivative there,
+this gives compactness in the stated domains. On overlaps the
+gauge transformation equation allows us to join the gauges and
+identify nearby bundles relative to the outer collar. In particular
+only finitely many relative line classes occur among solutions
+over the compact path.
+
+\subsubsection*{Orientation transport}
+It remains to check independence of gauge. An $SU(2)$ gauge
+equal to the identity on the outer collar can be made constant
+near the tip, then deformed there to the identity within the
+connected centralizer. It contracts relative to the boundary
+since $\pi_1(SU(2))=\pi_2(SU(2))=0$. A circle gauge fixed on
+the outer boundary contracts by lifting its phase, with the
+value at the tip free. Thus orientation transport is single
+valued, also in canonical collar gauge. Homotopy invariance of
+the oriented Fredholm degree proves the proposition.
+\end{proof}

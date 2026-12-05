@@ -1,0 +1,295 @@
+\section{Polynomial rigidity and Heegaard splittings}\label{sec:characters}
+
+To prove Theorem~\ref{thm:detector} we need a separate trace
+parameter for each lift of the marked torus. To restrict the
+pairing to links of width zero we also need rigidity. If a family of
+characters passes through the chosen character and every trace
+is a polynomial in the family parameter, the family must be
+constant. The hyperbola $ab=1$ illustrates how to meet both
+requirements. Either coordinate can take any nonzero value, but
+if $a,b$ are polynomials in one variable then both are constant.
+The figure-eight trace equation has just such a factorization.
+
+On the three-punctured spheres between slabs we prescribe
+boundary traces that determine a unique irreducible representation
+up to conjugacy. This lets us join the slab representations around
+a cycle without introducing a polynomial deformation. For the Heegaard splittings we need independent
+cuff traces on each ordinary pair of pants. The four summands of $K_*$
+allow us to vary the representations in three directions while
+fixing the peripheral traces. We use the derivatives in these
+directions to choose the curves.
+
+\subsection*{The base groups in a cyclic cover}
+Fix a covering degree $n\geq1$. We now write $n_j$ for the
+meridian denoted by $n$ in Section~\ref{sec:slab}, with $j$
+indexing its lifts. The homomorphism $\pi_1Y\to\mathbb Z$ sending
+$d$ to $1$ vanishes on the $J$ piece and on the fiber $s$. On
+$\pi_1 H$ it counts signed passages through a slab face.
+Consequently the circle products in $Y_n$ have bases $H_n$,
+a connected $n$-fold cover of $H$, and $n$ copies $E_{J,j}$
+of $E_J$.
+
+The $w$-filling caps the outer boundary of each punctured end disk
+of a slab, giving a three-punctured sphere. To form $H_n$, glue
+$n$ copies of the resulting slab exterior cyclically along these
+spheres by the half twist of Section~\ref{sec:slab}. We index the
+slabs and the corresponding $J$ pieces by $1\leq j\leq n$. The preimage of $L$ has one component $L_j$ in each slab since $L$
+lies in the slab ball.  The preimage of $A$ is connected since its oriented intersection
+number with a face is $-1+1+1=1$.  We call the boundary tori at
+$L_j$ the \emph{outer} tori of $H_n$ and the single torus over
+$A$ its \emph{exceptional} boundary torus.
+Figure~\ref{fig:cover-pieces} shows these pieces in degree three.
+
+\input{K-figure-cover}
+
+Take an algebraic closure $F$ of the purely transcendental extension
+of $\mathbb C$ with parameters
+\[
+ u_j,\quad v^H_{j,i},\quad v^J_{j,i}\ (2\leq i\leq4)\qquad (1\leq j\leq n).
+\]
+Set $N_j=\operatorname{diag}(u_j,u_j^{-1})$,
+$r_j=u_j+u_j^{-1}$ and $t_j=r_j^2$.  For an $\mathrm{SL}_2(F)$
+representation $\rho$, its character sends a group element $g$ to
+$\operatorname{tr}\rho(g)$.
+The parameters $u_j$ specify the boundary traces. The parameters
+$v^H_{j,i},v^J_{j,i}$ allow us to conjugate the $i$th figure-eight
+factor while fixing its meridian. These conjugations involve both
+a parameter and its inverse. Thus varying these parameters need not
+give polynomial families on the affine line.
+
+\begin{proposition}[Polynomial rigidity and density of first jets]\label{prop:pins}
+There is a choice of $\mathrm{SL}_2(F)$ representations of
+$\pi_1 H_n$ and all the groups $\pi_1 E_{J,j}$ with the following
+properties. In parts~(2) and~(3), $\rho$ denotes any one of these
+representations.
+\begin{enumerate}
+\item In a common frame at the $j$th outer boundary, $a_j$ on the
+$H_n$ side and the meridian $s$ on the $J$ side have matrix $N_j$.
+The matrix of the meridian $c$ at the exceptional boundary is the negative of a
+nonidentity unipotent matrix.
+\item Let $\Omega$ be any algebraically closed extension of $F$
+and $v$ an indeterminate. If a representation of the same group
+into $\mathrm{SL}_2(\overline{\Omega(v)})$ has all traces in
+$\Omega[v]$ and its character at $v=0$ is the character of
+$\rho$, then every trace is constant.
+\item On each group one can choose three parameter derivatives
+$\partial_1,\partial_2,\partial_3$ fixing all $u_j$ such that the
+map
+\[
+ g\longmapsto \rho(g)+\sum_{i=1}^3\epsilon_i\partial_i\rho(g)
+\]
+has Zariski dense image in $\mathrm{SL}_2(F\oplus
+\bigoplus_{i=1}^3 F\epsilon_i)$, where $\epsilon_i\epsilon_j=0$.
+In particular $\rho$ has Zariski dense image in $\mathrm{SL}_2(F)$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{The figure-eight factors}\label{subsec:figure-eight}
+The calculation uses two meridian generators, as in Riley's
+study of representations of two-bridge knot groups \cite{Riley},
+and trace coordinates for their characters \cite[Section~1]{CS}.
+We derive the trace equation in the coordinates needed here.
+Suppress the index $j$ and write
+$N,r,u$ for the associated data.  With meridians $B,D$ the
+figure-eight group has presentation
+\[
+ \langle B,D\mid BW=WD\rangle,\qquad W=D^{-1}BDB^{-1}.
+\]
+For the closure of $(\sigma_1\sigma_2^{-1})^2$, one application of
+$\sigma_1\sigma_2^{-1}$ carries a Wirtinger triple $(B,D,E)$ to
+$(D,B' E (B')^{-1},B')$, with $B'=D^{-1}BD$.  After two applications, equating
+the first entry to $B$ gives $B=B'E(B')^{-1}$. Equating the third
+entry to $E$ then gives $E=B^{-1}DB$. Substitution in the first
+equality gives $BW=WD$. The middle entry agrees automatically
+because the braid preserves the product of the three entries.
+
+Write $b=\operatorname{tr}B=\operatorname{tr}D$ and
+$p=\operatorname{tr}(BD)$ for a pair of determinant-one matrices.
+Cayley--Hamilton gives
+\begin{align}
+ BW-WD&=f(b,p)(B-D),\qquad
+ f(b,p)=p^2-p-1+(2-p)b^2.\label{eq:figeight-pin}
+\end{align}
+Indeed, $W=(b^2-p)BD-b(B+D)+(p^2-pb^2+2b^2-1)I$.
+Choose $B=N$ and one root $p$ of $f(r,p)=0$.  The trace of $D$
+and that of $ND$ determine the two diagonal entries of $D$,
+and the determinant fixes the product of the off-diagonals.  This
+product is nonzero.  A triangular pair would have $p=2$ or
+$p=r^2-2$, whereas the corresponding values of $f$ are $1$ and
+$5-r^2$.  The resulting pair is irreducible and unique up to conjugation
+by a diagonal matrix.  Choose $D$ over $\overline{\mathbb C(u)}$.
+
+Use this representation on all four summands of $K_*$.
+On each reversed mirror, the identification carries the positive
+meridian to the positive meridian and the longitude to its inverse.
+All longitude matrices centralize $N$, hence are diagonal. The
+two pairs of inverse longitudes therefore give total longitude $I$.
+
+To keep the peripheral matrices fixed while varying the
+representation, conjugate the last three summand representations
+independently by $\operatorname{diag}(v,v^{-1})$. These
+\emph{bends} change $D$ but fix both $N$ and the diagonal longitude.
+The four representations continue to agree on the common meridian.
+Using $v=v^J_{j,i}$ for summand $i$ gives the representation of
+$\pi_1 E_{J,j}$. Using $v=v^H_{j,i}$ gives the representation
+of the local knot group in slab $j$ of $H_n$.
+
+\subsection{Gluing the slab representations}
+We extend the local knot representation over slab $j$ so that
+all three face traces are $-2$, independently of $u_j$. With
+$n_j$ already represented by $N$, send both $x$ and $y$ to a matrix $X$ with
+\[
+ \operatorname{tr}X=-2,\qquad
+ \operatorname{tr}(X^{-1}NXN^{-1})=-2.
+\]
+Such an $X$ exists over $\overline{\mathbb C(u)}$.  In fact, for
+$X=\left(\begin{smallmatrix}A&B'\\ C'&D'\end{smallmatrix}\right)$
+of determinant one, the second trace is
+$2-\Delta B'C'$, with $\Delta=(u-u^{-1})^2$.  Set
+$B'C'=4/\Delta$ and take the diagonal entries with sum $-2$
+and product $1+4/\Delta$.  Since both off-diagonal entries are nonzero, $-X$ is regular
+unipotent.  Send $z$ to $X^{-1}NXN^{-1}$.  The relations
+$[n_j,xy^{-1}]=1$ and $w=1$ hold on both faces. In \eqref{eq:slab-longitude}
+both $yx^{-1}$ and $\lambda_{K_*}$ map to $I$.  The outer slope $a_j=\lambda_{L_j}+n_j$ therefore has matrix
+$N_j$ in this slab's frame.
+
+Each boundary face gives an ordered triple of product $I$ with traces
+$(-2,-2,-2)$, both before and after the half twist.  Write such a triple as $(P,Q,(PQ)^{-1})$.
+There is just one conjugacy class.  A common eigenline is impossible
+since the product acts there with eigenvalue $(-1)^3$.  No matrix in
+the triple is scalar, since for example $P=-I$ would give
+$\operatorname{tr}(PQ)=2$ in place of $-2$.  Put $P$ in Jordan form.
+The traces of $Q$ and $PQ$ fix the lower left entry of $Q$, which is
+nonzero by irreducibility.  Unipotent conjugations centralizing $P$
+can then prescribe the first diagonal entry of $Q$.  Its trace and
+determinant fix the remaining entries.  Since $F$ is algebraically closed, we may
+rescale any conjugator to have determinant one. This proves
+uniqueness up to $\mathrm{SL}_2(F)$ conjugacy, and irreducibility
+gives the common centralizer $\{I,-I\}$.
+
+Apply van Kampen along the cycle of faces.  Choose a spanning tree
+of the cycle and conjugate the slab representations successively so
+that paired triples agree along the tree.  Assign to the stable
+letter for the last identification any conjugator for its two triples.
+This also covers $n=1$, where there is only the stable letter.  These
+choices involve only the slab parameters $u_j$ and can be made
+independently of the bends in all figure-eight factors.  On the $j$th
+boundary return to the original frame of slab $j$. In this frame
+the two core matrices agree,
+$\rho_{H_n}(a_j)=\rho_{J,j}(s)=N_j$. Equivalently, one can
+apply the change of frame for slab $j$ to the $J$ representation as
+well. Since $c$ is conjugate to $x$ in $H_n$, this proves the first
+assertion of Proposition~\ref{prop:pins}. The equality of the two
+core matrices is what we will use when pairing the caps.
+
+\subsection{Rigidity on the affine line}
+Let $\rho_v$ be a representation as in part~(2) of
+Proposition~\ref{prop:pins}. Only its traces are assumed to admit
+specialization at $v=0$. We first find a frame in which the matrices
+themselves have polynomial entries.
+
+On any figure-eight factor use $B,D$ for the two meridian matrices
+and $b,p$ for their trace coordinates. For the chosen representation
+$\rho$, the four matrices $I,B,D,BD$ are linearly independent
+because $B=N$ has distinct eigenvalues and both off-diagonal
+entries of $D$ are nonzero. For $\rho_v$ their Gram determinant
+under the trace pairing is a polynomial in $v$ nonzero at zero.
+Thus over $\overline{\Omega(v)}$ the pair is irreducible and $B\ne D$.
+Equation~\eqref{eq:figeight-pin} then gives
+\[
+ (p-2)(p+1-b^2)=-1 .
+\]
+Both factors are units in $\Omega[v]$, so $p$ and $b$ are constant.
+They agree with the trace coordinates for $\rho$ by specialization.
+
+In one copy of $K_*$, use its first factor to choose a frame.
+Diagonalize $B$ as $N$ and conjugate by a diagonal matrix to make
+$D$ the same as for $\rho$. This is possible by the uniqueness
+proved in Section~\ref{subsec:figure-eight}. In the resulting constant
+basis $I,B,D,BD$ of the matrix algebra, the coordinates of any
+$\rho_v(g)$ are obtained by applying the inverse Gram matrix to the
+four traces against the basis. These traces are polynomials, and
+at zero they are the traces for $\rho$. Thus every matrix has
+polynomial entries and specializes to $\rho(g)$ in this frame.
+
+In the other three factors of this $K_*$ the common meridian
+still has matrix $N$. The constant traces of $D$ and $ND$ fix
+the diagonal entries of the second meridian in each factor.
+Its off-diagonal entries are polynomials with nonzero constant
+product, so they too are constant. This proves rigidity for
+each $J$ group.
+
+For $H_n$, choose such a frame separately using the first
+figure-eight factor in each slab. The three positive meridians
+$x,y,z$ on that slab are conjugate in $\pi_1 H_n$, since the lift
+of $A$ is connected.  Setting the products on the two faces equal to one gives
+\[
+ z=x^{-1}n_j x n_j^{-1}=y^{-1}n_j y n_j^{-1}.
+\]
+For the polynomial matrix $X$ of $x$, with entries $A,B',C',D'$
+as above, the equality of the traces of $x$ and $z$ gives
+$A+D'=2-\Delta B'C'$.  Using $AD'-B'C'=1$ gives
+\[
+ (1+\Delta A)(1+\Delta D')=(1+\Delta)^2 .
+\]
+Since \(u\) is transcendental, \(1+\Delta\ne0\).
+Thus both factors on the left are polynomial units.  The diagonal
+entries are constant and $B'C'$ has the nonzero constant value
+$4/\Delta$ given by specialization.  The other two entries are
+therefore constant as well.  The same calculation applies to $y$, and
+the face equations then determine $z$.  We have proved that each slab
+representation is conjugate to its value for $\rho$ without assuming
+that the exceptional trace is constant.
+
+It remains to compare these separate frames.  In the frame of a
+root slab, the representation on its first neighbor is conjugate
+to a constant one and agrees with the constant representation on
+their common irreducible face.  Two conjugators of the face differ
+by $\pm I$.  Since the conjugator for $\rho$ is already a solution,
+the neighboring matrices in the root frame are constant.  Induction
+over the spanning tree proves the same for every slab.  The final
+stable letter satisfies the same conjugator equation between two
+constant triples and hence is constant.  This proves the second
+assertion of Proposition~\ref{prop:pins}.
+
+\subsection{Three independent derivatives}
+The next subsection uses group elements to prescribe the
+holonomies of pants curves. We will need to control the rank
+of the derivatives of their traces. For this reason we prove
+density of the first jets, consisting of a matrix together with
+its derivatives in three directions.
+
+The image of the first figure-eight factor is Zariski dense in
+$G=\mathrm{SL}_2(F)$.  Its closure contains the full diagonal torus,
+by taking powers of $N$.  The Lie algebra of the identity
+component contains the diagonal algebra and is a sum of weight
+spaces for this torus. If proper, it is either the diagonal algebra
+or a Borel algebra. The closure normalizes this Lie algebra, so it
+would lie in the torus normalizer or in a Borel subgroup, respectively.
+Both are impossible for the pair
+$(N,D)$, since the off-diagonal entries of $D$ and its trace are
+nonzero.
+
+Differentiate with respect to the three bending parameters of
+one copy of $K_*$, extending the derivations to $F$ by separability.
+Reduction modulo the $\epsilon_i$ maps the jet group onto $G$
+with additive kernel
+\[
+ \left\{I+\sum_i\epsilon_i A_i : A_i\in\mathfrak{sl}_2(F)\right\}.
+\]
+In the local frame of $K_*$, the first factor has zero derivatives
+in these directions. The closure of the jet image therefore contains
+the constant subgroup $G$. Each of the other three factors supplies a matrix with a nonzero
+derivative only in its own direction, namely its second meridian.  In
+the closure we may multiply by the inverse of its constant matrix.
+This gives a nonzero tangent vector in the corresponding copy of
+$\mathfrak{sl}_2$ in the additive kernel of the jet group.  Its
+integer multiples are Zariski dense in its line, and its $G$-conjugates
+span the entire copy by irreducibility of the adjoint representation.
+All three kernel factors and the constant group thus occur in the
+closure.  For $H_n$ it suffices to use the local knot in a
+single slab.  Changing a frame conjugates the jet image by the jet
+of its change-of-frame matrix.  This establishes the last assertion
+of Proposition~\ref{prop:pins}.
+
+\input{K-markings}

@@ -1,0 +1,533 @@
+\section{A marked log surface and its fillings}\label{sec:topology}
+
+The construction has three stages. We truncate the complement of a
+divisor in a complex surface to obtain a core $N$ with eight boundary
+faces. Four attachments, called \emph{bars}, pair the faces, leaving
+a compact oriented four-manifold $V$ with four boundary three-tori.
+Finally we fill these tori. The divisor determines the limiting
+curvature integral, while the bar attachments determine the boundary
+markings used in the monopole count.
+
+Each boundary component of $V$ comes with a projection to a circle.
+On component $j$, let $m_j$ be a primitive integral one-cycle class
+and $d_j$ its degree under this projection. Filling along $m_j$
+means attaching $T^2\times D^2$ so that $\{\mathrm{pt}\}\times
+\partial D^2$ represents $m_j$. In affine markings the meridian determines the filling up to
+diffeomorphism. Indeed, an affine change of boundary map fixing the
+meridian up to sign is a change of torus coordinates followed by a
+torus-dependent disk rotation and possibly disk conjugation. Each of
+these maps extends across the cap.
+
+\begin{theorem}[Torus fillings of the marked exterior]\label{thm:topology}
+Let $X(m_0,m_1,m_2,m_3)$ denote the filling of $V$ along the
+specified meridians. It has Euler characteristic two and first homology
+\[
+    H_1(X(m_0,m_1,m_2,m_3);\mathbb Z)
+           \cong\bigoplus_{j=0}^3 \mathbb Z/d_j\mathbb Z .
+\]
+It is a homotopy four-sphere precisely when $|d_j|=1$ for all $j$.
+\end{theorem}
+
+We choose affine product markings on the four boundary tori and take
+each $m_j$ to be the base circle at the origin of the torus fiber.
+This specifies the manifold $X$ for the monopole count. The theorem
+allows arbitrary fiber components in the meridians. Its main point
+is that when all $|d_j|=1$, the filling kills the entire fundamental
+group.
+
+\subsection{The core and its boundary tori}
+Let $S_{\mathrm{dp}}=\overline{\mathcal M}_{0,5}$, with the five points labelled
+$a,b,c,d,e$. A generic stable curve on each of the ten boundary divisors
+has two components carrying two and three markings, respectively.
+Label the divisor by the pair of markings on the first component.
+Recall the degree-five del Pezzo model of $S_{\mathrm{dp}}$ as
+$\mathbb P^1\times\mathbb P^1$ blown up at three points. The two
+coordinates record the last two moving points after the first three
+have been placed at $0,1,\infty$. The three blowups separate collisions
+on the diagonal at those values \cite{Keel}. The ten boundary curves
+are the strict transforms of the six coordinate lines and the diagonal,
+together with the three exceptional curves. Each has self-intersection
+$-1$. Their union $D_0$ has class $-2K_{S_{\mathrm{dp}}}$, as follows by adding the
+seven proper transforms and the three exceptional classes. Two distinct
+boundary curves meet exactly when their label pairs are disjoint.
+
+Blow up the intersection $ab\cap cd$ and take as boundary the ten
+strict transforms. Thus all but two points of the exceptional curve
+$E_0$ lie in the interior. The strict transforms of $ab$ and $cd$
+are now disjoint $(-2)$-curves. Contract them to obtain a surface
+$S$ with two quotient points of type $\mathbb C^2/\{\pm1\}$. Let $D$
+be the image of the eight remaining boundary curves. At each quotient
+point the two branches of $D$ lift to the coordinate axes.
+
+Write $\beta$ for the blowup map and $\pi$ for the contraction.
+The log canonical class pulls back to
+\[
+           \pi^*(K_S+D)=\beta^*(-K_{S_{\mathrm{dp}}})-E_0.
+\]
+Indeed, resolving either quotient point preserves the canonical class,
+and the pullback of the two axes adds the intervening $(-2)$-curve
+with coefficient one. Thus $\pi^*D$ is the sum of the ten strict
+transforms, of class $\beta^*D_0-2E_0$, while the blowup adds $E_0$
+to $\beta^*K_{S_{\mathrm{dp}}}$.
+The square of $K_S+D$ is consequently four.
+To see ampleness, project the anticanonical embedding of
+$S_{\mathrm{dp}}$ from $ab\cap cd$. On blowing up the center
+of projection we obtain a morphism with hyperplane class
+$\pi^*(K_S+D)$. The exceptional curve maps to a line of
+tangent directions. Any other curve contracted by the projection
+must come from a line through the center, and the only such lines
+are $ab$ and $cd$. Hence $K_S+D$ has positive intersection
+with every curve on $S$, proving ampleness.
+
+To obtain $N$ we truncate the ends of $U=S\setminus D$.
+As a set, $U$ is $\mathcal M_{0,5}$ together with the open part
+$\mathbb C^*$ of $E_0$. On $\mathcal M_{0,5}$ the map forgetting
+the fifth point is a fibration with base a three-punctured sphere and
+fiber a four-punctured sphere. Its Euler characteristic is therefore
+$(-1)(-2)=2$. Adding $\mathbb C^*$ leaves this unchanged, so
+$\chi(N)=2$. The construction in \cite{paperX}
+also uses a bundle over a pair of pants, with different monodromy.
+We use the same terminology for seams and bars.
+
+We call each boundary face of $N$ a seam. It is the normal circle
+bundle of a boundary component over a pair of pants. Number the
+components by
+\[
+ \begin{array}{c|rrrrrrrr}
+ i&0&1&2&3&4&5&6&7\\ \hline
+ \text{component}&ac&ad&ae&bc&bd&be&ce&de\\
+ \text{neighbors}&457&356&345&127&026&012&147&036 .
+ \end{array}
+\]
+A \emph{slot} $ij$ is the cuff of the pants at seam $i$ facing
+seam $j$. Slots $ij$ and $ji$ correspond to the same linking torus,
+viewed from its two sides. Write $x_i$ for the positively oriented
+normal fiber at seam $i$. At an ordinary crossing $(x_i,x_j)$ is
+an integral basis of the linking torus. At $25$ and $67$ it spans a
+sublattice of index two. The extra generator $(x_i+x_j)/2$ comes from
+the simultaneous half-turn in the quotient chart and is the meridian
+of the intervening $(-2)$-curve in the resolution.
+
+For each slot we need a class $s_{ij}$ projecting once around the
+positive cuff. Take $s_{ij}=x_j$ in the ordinary case and
+$s_{ij}=(x_i+x_j)/2$ in the index-two case. Then $(s_{ij},x_i)$
+is always an integral basis. In the first homology of seam $i$,
+\[
+                         \sum_j s_{ij}=x_i.
+\]
+Indeed, these sections come from the neighboring divisors in the
+resolution, where the normal Euler number of component $i$ is $-1$.
+
+\subsection{Four bars and four circuits}
+An ordinary bar is $S^1\times I$ times a pair of pants. Attach it
+along its two ends to a pair of seams. The three remaining boundary
+pieces are torus strips $T^2\times I$, one joining each cuff to a
+cuff on the opposite seam. We call such a pairing a \emph{match}.
+
+The bars $A,B,D'$ are ordinary. For $C$ replace the pants by a
+once-holed torus $F$. Extending its boundary by a cusp gives
+the once-punctured torus used in Section~\ref{Esec:geometry}.
+At each end of $F\times I$ remove an open
+annular neighborhood of a nonseparating curve to obtain the attaching
+pants. The two curves in $F$ meet once
+(Figure~\ref{fig:airy-crossing-bar}). Each exposed annulus, times
+the circle factor of $C$, now joins two cuffs on the \emph{same}
+seam. Only the match along $\partial F\times I$ runs from one seam
+to the other.
+
+\input{E-fig-topology}
+
+A match $ij:i'j'$ transports the fiber and section classes by
+\[
+        x_i\longmapsto\epsilon x_{i'},\qquad
+        s_{ij}\longmapsto\epsilon(kx_{i'}-s_{i'j'}).
+\]
+The following table specifies the four attachments. The parenthesized
+integer is the shear $k$. The sign $\epsilon$ applies to matches
+between opposite seams, and each self-match has sign $+1$.
+\begin{equation}\label{eq:airy-matches}
+\begin{array}{c|c|c|ccc}
+ &\text{seams}&\epsilon&0&1&2\\ \hline
+ A &01&-&04:13\ (1)&05:15\ (0)&07:16\ (1)\\
+ B &26&+&23:64\ (0)&24:61\ (1)&25:67\ (1)\\
+ C &35&+&31:37\ (1)&50:51\ (0)&32:52\ (1)\\
+ D'&47&+&40:73\ (1)&42:70\ (1)&46:76\ (0)
+\end{array}
+\end{equation}
+To realize the table choose product trivializations on the pants,
+permuting their cuffs and orienting them according to the prescribed
+maps. Let $t_{ij}$ be the winding of the section in the bar circle.
+The sums of these three windings at the first and second seams must
+be $1$ and $\epsilon$, respectively. A map from a pair of pants to
+$S^1$ realizes any change of windings with sum zero. On an external
+match impose $t_{ij}+\epsilon t_{i'j'}=k$, and on a self-match impose
+the sum $k$ on its two windings. For each ordinary bar these equations
+are solvable because its three $k$'s sum to two. For $C$ take the
+windings at $32,52$ to be $0,1$, respectively. This leaves sums $1$ on
+$31,37$ and $0$ on $50,51$ as required by the two self-matches.
+Extend the
+resulting cuff maps across product collars, taking them affine in
+angular coordinates. These choices give oriented attachments of all
+four bars.
+
+To trace a boundary component of $V$, traverse a match and then
+exchange the two seam labels at the arriving slot. This partitions
+the twelve torus strips into four circuits, indexed $0,1,2,3$ in the
+order
+\begin{equation}\label{eq:airy-capwords}
+ A_0 C_0 (D'_0)^{-1},\qquad
+ A_1 C_1^{-1},\qquad
+ A_2 B_1^{-1}D'_1,\qquad
+ B_0D'_2 B_2^{-1}C_2^{-1}.
+\end{equation}
+For example, the first circuit starts at $04$ and runs
+\[
+  04\xrightarrow{A_0}13\to31\xrightarrow{C_0}37\to73
+                    \xrightarrow{(D'_0)^{-1}}40\to04 .
+\]
+Unlabelled arrows change seam at a single slot. The subscripts
+refer to the columns of~\eqref{eq:airy-matches}.
+A self-match indicates passage through the corresponding annulus.
+
+We compute the linear monodromy in column coordinates relative to
+$(s_{ij},x_i)$. The match matrix and the ensuing changes of seam are
+\[
+ \epsilon\begin{pmatrix}-1&0\\ k&1\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}
+     \quad\text{or}\quad
+ \begin{pmatrix}1&2\\0&-1\end{pmatrix}
+\]
+at ordinary and index-two slots, respectively. For instance, at
+an index-two slot $s_{ij}=s_{ji}$ and $x_i=2s_{ji}-x_j$.
+Omitting the factors $\epsilon$ gives the respective products
+$-I,-I,-I,I$ on the circuits starting at $04,05,07,23$.
+The first three circuits each traverse $A$ once, so all four
+monodromies are the identity.
+
+We also fix the translational part of the marking. Choose origins
+on the linking tori. We are free to adjust the constant rotations
+of the cuffs and of their circle fibers, making each cuff
+identification linear in these origins. Transport along the strips
+then identifies each boundary component with $T^2\times S^1$.
+The circle of origins $\{0\}\times S^1$ is the meridian of the
+corresponding cap of $X$. The argument below allows
+all choices of primitive meridian. All the bars, attaching seams, and
+caps have Euler characteristic zero, proving the Euler characteristic
+assertion of Theorem~\ref{thm:topology}.
+
+\emph{The aligned marking.}
+For the comparison of monopole degrees in
+Section~\ref{subsec:alignment} we will also use the bar $C$ with
+the same curve removed at both ends of $F\times I$. In this case
+the annulus about that curve, times $I$, connects the two
+self-matches. Suppressing the two circle directions leaves a
+rectangle joining the disks of caps $0$ and $1$. Thus we can
+regard the aligned bar as an ordinary pants bar and incorporate
+the rectangle in a single larger cap. To recover the crossing
+on $X$, insert the mapping cylinder of a diffeomorphism of $F$
+that changes the curve and is the identity near $\partial F$.
+
+\subsection{The peripheral lattices}
+The proof of simple connectivity uses the peripheral homology
+of the core twice. First we must determine which classes survive
+attachment of the bars. Later, when we have shown that commutators
+in the image of the core are central in that image, we will read
+off commutator relations from the exterior square of the same
+homology group.
+
+Write $m_{rs}$ for the meridians of the original ten boundary divisors.
+In $H_1(\mathcal M_{0,5};\mathbb Z)$ they satisfy
+\[
+   \sum_{s\ne r}m_{rs}=0\quad(r=a,b,c,d,e),\qquad
+   \sum_{r<s}m_{rs}=0 .
+\]
+To see these relations, fix $e$ at infinity. The pure braid group on
+the other four points has abelianization freely generated by their six pair
+twists, and the quotient by the affine group kills the full twist,
+the sum of the six generators \cite{Birman}. The twist about the pair
+$r,e$ encloses the complementary triple, giving the sum of the three
+pair generators within that triple. These expressions give the
+displayed presentation. The total-sum relation matters integrally,
+since adding the five other relations gives only twice that relation.
+
+When we add the open exceptional curve, its normal circle becomes
+contractible. The inclusion of the old complement induces a surjection
+onto $\pi_1(N)$ with kernel normally generated by this circle, by van
+Kampen applied to a tubular neighborhood of the added curve. In the
+linking torus at $ab\cap cd$ the circle winds once about each axis.
+Thus at the group level the new relation kills the product of the
+two meridians based there, and in homology it kills $m_{ab}+m_{cd}$.
+
+In the resulting basis $(m_{bd},m_{be},m_{de},m_{cd})$, the eight
+fiber classes $u_i=[x_i]$ are the rows of
+\begin{equation}\label{eq:airy-core-rows}
+ \begin{pmatrix}
+  1&1&1&0\\-1&0&-1&-1\\0&-1&0&2\\-1&-1&0&1\\
+  1&0&0&0\\0&1&0&0\\0&0&-1&-2\\0&0&1&0
+ \end{pmatrix}.
+\end{equation}
+Indeed the equation at $e$ follows from twice the total sum and the
+other four equations. In the remaining six relations the minor on
+$ab,ac,ad,ae,bc,ce$ has determinant $\pm1$. Thus the four stated
+meridians form an integral basis.
+
+\begin{lemma}\label{lem:airy-lattice}
+Write $L=H_1(N;\mathbb Z)=\mathbb Z^4$ and $v_{ij}=[s_{ij}]$.
+The fiber and section identifications of~\eqref{eq:airy-matches}
+kill $L$. In $\bigwedge^2L$ the quotient by the span of the
+$u_i\wedge v_{ij}$ is infinite cyclic, with quotient map
+\[
+                    \lambda=(2,-2,1,2,0,0)
+\]
+in lexicographic wedge coordinates. For distinct cuffs $ij,ik$ of
+seam $i$, we have $|\lambda(v_{ij}\wedge v_{ik})|=h_i$, where
+$(h_i)=(2,2,1,2,2,1,1,1)$. For each of the pairs of seams
+$(5,0),(5,1),(3,7)$, the section classes on the two seams
+together generate $L$.
+\end{lemma}
+\begin{proof}
+Substitute $v_{ij}=u_j$ at ordinary slots and
+$v_{ij}=(u_i+u_j)/2$ at the remaining slots in~\eqref{eq:airy-core-rows}.
+For the match relations take the fiber and section at $A_0$, the fiber
+at $B_0$, and the section at $B_1$. Their four difference vectors are
+\[
+ (0,1,0,-1),\ (1,1,-1,-2),\ (0,-1,1,4),\ (0,0,0,1).
+\]
+These vectors have determinant $\pm1$. Reducing the matrix of columns
+$u_i\wedge v_{ij}$ to column Hermite form gives the basis
+\[
+ \begin{pmatrix}
+ 1&-1&-1&0&0\\1&0&0&0&0\\0&2&0&0&0\\
+ 0&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1
+ \end{pmatrix}.
+\]
+The functional $\lambda$ annihilates these columns, and adjoining
+the third unit vector gives a unimodular matrix. Hence the columns
+span $\ker\lambda$. For each $i$ we obtain the stated $h_i$ by
+using the first two neighbors in the table of seams. Any other pair
+gives the same absolute value, since $\sum_j v_{ij}=u_i$.
+Finally, the four slots in each list
+$(50,51,52,04)$, $(50,51,52,13)$, $(31,32,37,70)$ have section
+vectors of determinant $\pm1$.
+\end{proof}
+
+\subsection{The group of the filled manifold}\label{sec:airy-group}
+
+\begin{proof}[Proof of Theorem~\ref{thm:topology}]
+
+Initially work in $\pi_1(V)$. Write $H$ for the image of the core
+group and $S_i\subset H$ for the image of seam $i$, using base
+paths in $N$. A \emph{crossing} passes through a bar from the
+first to the second seam in~\eqref{eq:airy-matches} and closes up
+in $N$. Denote the four crossings by $A,B,C,D'$, taking $C$ through
+the external match. Changing the paths in $N$ multiplies a crossing
+on either side by elements of $H$. We write $S^g=g^{-1}Sg$.
+
+\emph{Generators and first homology.}
+The exterior group is generated by $H$ and the four crossings.
+For the ordinary bars this is van Kampen's theorem. In the exceptional
+bar, base the once-holed torus at its outer boundary. The two cut
+curves give generators $p,q$ based by approaching their intersection
+through a common quadrant. Such an approach exists since the complement
+of the two curves is a punctured disk. Parallel copies of $p$ and $q$
+then lie in the respective attaching pairs of pants. Their images, with
+the central product circle, account for the whole bar group using the
+one external crossing.
+
+In the van Kampen presentation the vertices correspond to $N$
+and the four bars, and the eight edges to the attaching seams.
+The normal closure of $H$ thus contains every vertex group.
+The quotient is the fundamental group of the underlying graph,
+free on the four crossings. By
+Lemma~\ref{lem:airy-lattice}, $H$ already has trivial image in
+$H_1(V;\mathbb Z)$, so the four crossings freely generate this
+homology group. On a boundary torus the two fiber directions come
+from the core and thus vanish in $H_1(V;\mathbb Z)$. The base
+circles in~\eqref{eq:airy-capwords}, expressed in the basis
+$(A,B,C,D')$, give the rows
+\[
+ (1,0,0,-1),\qquad (1,0,0,0),\qquad
+ (1,-1,0,1),\qquad (0,0,-1,1).
+\]
+Their determinant is one. The map from each boundary group to its
+cap group is onto with kernel generated by the meridian. Thus the
+filling kills $d_j$ times the $j$th element of this new basis,
+giving
+\begin{equation}\label{eq:airy-filled-homology}
+ H_1(X(m_0,m_1,m_2,m_3);\mathbb Z)
+             \cong\bigoplus_{j=0}^3\mathbb Z/d_j\mathbb Z.
+\end{equation}
+A zero degree contributes a free summand.
+
+\emph{Normal generation.}
+Let $G=\pi_1(X(m_0,m_1,m_2,m_3))$ and use the same letters for
+the images of the subgroups and generators in $G$. To compute
+$G$ modulo the normal closure of $H$, return to the free group
+on the four crossings. A self-match, based via the core, is
+trivial in this free group since it is represented in the group
+of bar $C$. The four circuits then read
+\[
+ w_0=A(D')^{-1},\quad w_1=A,\quad w_2=AB^{-1}D',\quad
+ w_3=BD'B^{-1}C^{-1}.
+\]
+These words freely generate the group on the crossings, since the
+displayed equations can be solved successively for $A,D',B,C$. Filling imposes
+$w_j^{d_j}=1$, leaving the free product of the four groups
+$\mathbb Z/d_j\mathbb Z$.
+
+Assume henceforth that all $|d_j|=1$.
+Then $H$ normally generates $G$ and $G$ is perfect by
+\eqref{eq:airy-filled-homology}. Each cap expresses its circuit, read
+in one of the two directions, as a fiber element. Basing the circuit
+at a slot puts this element in $H$.
+
+It remains to pass from normal generation to generation. We first
+prove that $H$ has nilpotency class at most two. The exterior-square
+calculation and conjugation through the ordinary bars will then show
+that $[H,H]$ is cyclic and central in $G$. Modulo this subgroup,
+the cap relations will force $H$ to be normal, so its normal closure
+will be abelian. Perfectness will finish the proof.
+
+\emph{Nilpotence of the core image.}
+Consider the forgetful fibration before adding the exceptional curve,
+with $e$ the forgotten label. Let $F\triangleleft H$ be the image of
+the fiber group, with peripheral generators $\alpha,\beta,\gamma,\delta$
+about $a,b,c,d$, based in this order and satisfying
+$\alpha\beta\gamma\delta=1$. Write $z=\alpha\beta$. Choose the base
+configuration in two disjoint disks containing $a,b$ and $c,d$,
+respectively, with $e$ outside both. The product of the twists about
+these two pairs is the meridian killed when the exceptional curve is
+added. In their action on the fiber the twists are supported in the
+two disks. They conjugate the two peripheral generators in each disk
+by their product, up to replacing that product by its inverse. This
+follows by pushing each based arc once round the boundary of its disk.
+Since the disk products are $z$ and $z^{-1}$, the trivial action of the
+product twist implies $z\in Z(F)$.
+
+Now apply the twist about $b,c$ to $z$. In one direction the
+result, up to an inner automorphism of $F$, is
+\[
+ \alpha(\beta\gamma)\beta(\beta\gamma)^{-1}
+                  =z\,\gamma\beta\gamma^{-1}\beta^{-1}.
+\]
+It too is central in $F$, so $\gamma\beta\gamma^{-1}\beta^{-1}\in Z(F)$.
+Since
+$F$ is generated by $\beta,\gamma,z$, its commutator subgroup is
+central. The base motions preserve the labels and therefore act trivially on the
+abelianization of the fiber. It follows that
+\[
+              [H,F]\subset [F,F]\subset Z(H).
+\]
+For the second inclusion, changing either argument of a commutator
+of $F$ by a factor central in $F$ leaves the commutator unchanged.
+Conjugation by any element of $H$ multiplies each element of $F$ by a
+factor in $[F,F]$ fixed by all of $H$. Consequently these
+actions commute and $[H,H]$ centralizes $F$.
+
+The bar $D'$ now relates a seam lying over a single end of the base
+to one that covers the base. Indeed, seam $4$ corresponds to the
+$bd$ degeneration of the four retained points. It projects into
+a collar of a base puncture and its image in $H/F$ is cyclic.
+By the displayed inclusion, the subgroup generated by $F$ and
+one lift of this cyclic generator has central commutators. Thus
+$S_4$ has class at most two. The same holds for $S_7$, since
+$D'$ conjugates the two seam groups. But seam $7$ surrounds
+the puncture $e=d$ in each fiber, and its pants factor maps
+onto the fundamental group of the base. Hence $H=F S_7$.
+The subgroup $[S_7,S_7]$
+centralizes $S_7$ by the class bound and centralizes $F$ by the
+preceding paragraph. Together with $[H,F]\subset Z(H)$ this proves
+that $H$ has class at most two.
+
+\emph{The core commutator.}
+The commutator pairing in $H$ now induces a surjection
+$\bigwedge^2 L\to[H,H]$. It vanishes on every $u_i\wedge v_{ij}$
+because the normal circle is central in the seam group. Thus it
+factors through $\lambda$ in Lemma~\ref{lem:airy-lattice}. Write
+$Z=[H,H]=\langle t\rangle$ for the resulting cyclic group, with
+$t$ the image of $1\in\mathbb Z$. The cuff pairings in the lemma
+give $[S_i,S_i]=\langle t^{h_i}\rangle$.
+
+The fourth cap expresses $C$ as a word in $H,B,D'$, since it
+contains a single external $C$-crossing, and all its remaining letters
+are external crossings through $B,D'$ or paths in the core. Thus
+$G=\langle H,A,B,D'\rangle$.
+
+Suppose $Z$ is infinite. Each ordinary crossing conjugates one
+finite-index subgroup $\langle t^{h_i}\rangle$ to another. As
+$H$ centralizes $Z$, every $g\in G$ therefore commensurates $Z$.
+Concretely, $g^{-1}t^m g=t^n$ for some nonzero integers $m,n$.
+The ratio $n/m$ is independent of the choice of powers and
+multiplies under composition. It defines a character
+$G\to\mathbb Q^\times$. At $D'$ the absolute value is $2$ or
+$1/2$ since $h_4=2$ and $h_7=1$, contrary to perfectness.
+
+Thus $Z$ is finite. Conjugacy across $D'$ gives
+$|\langle t^2\rangle|=|\langle t\rangle|$, so $Z$ has odd order.
+As every $h_i$ is one or two, all eight seam commutator subgroups
+equal $Z$, and the three ordinary crossings normalize it. The conjugation homomorphism $G\to\operatorname{Aut}(Z)$
+is trivial because $Z$ is cyclic and $G$ is perfect. We may therefore
+pass to $G/Z$, which is still perfect and normally generated by the
+image of $H$. In this quotient $H$ is abelian. For the next two steps
+write $G$ for this quotient, retaining the names of the subgroups
+and crossings.
+
+\emph{The two self-matches.}
+Return to the common base point on the outer boundary of the
+once-holed torus in $C$. Its boundary loop is $[p,q]$ up to
+inversion. The image of each attaching pants group is generated
+by this loop and one of $p,q$. Including the central circle
+gives the image of the whole seam. These two images lie in $H$
+and a conjugate of $H$, respectively, so both are abelian.
+It follows that $[p,q]$ commutes with both $p$ and $q$ and
+is central in the image of the bar group. Conjugating either $p$ or $q$ by any bar element can only
+multiply it by a power of this central commutator. Both seam groups
+are therefore normal in the bar image. Returning to the base paths in $N$, we conclude that the loop
+through either self-match normalizes the corresponding $S_i$
+($i=3,5$). The extra factors from $H$ commute with $S_i$.
+
+The second cap puts the $A$-crossing in the subgroup
+generated by $H$ and the self-match at seam $5$. Thus $A$ normalizes $S_5$ and
+takes $S_0$ onto $S_1$. The two pairs $(S_5,S_0)$ and $(S_5,S_1)$
+both generate $H$ by Lemma~\ref{lem:airy-lattice}, so $A$ normalizes
+$H$. For the first cap, let $c_3$ denote the loop through $C_0$.
+Reading~\eqref{eq:airy-capwords} gives
+\[
+                    D'^{-1}\in H c_3^{-1}H A^{-1}H .
+\]
+Since $c_3$ normalizes $S_3$ and $A$ normalizes $H$, $S_3^{D'^{-1}}\subset H$.
+Also $S_7^{D'^{-1}}=S_4$. Since $(S_3,S_7)$ generates $H$, we find
+$H^{D'^{-1}}\subset H$.
+
+\emph{From commensuration to normality.}
+The image $H^{D'^{-1}}$ has the same rank as the finitely generated
+abelian group $H$, hence finite index in it. The elements $A,D'$ therefore commensurate $H$, and so do $B,C$,
+which the third and fourth cap relations express in terms of $A,D'$
+and $H$. Conjugation between two finite-index subgroups of $H$ extends
+uniquely to an automorphism of $H\otimes\mathbb Q$. These
+automorphisms define an action of $G$, since one can compose
+the conjugations on a common finite-index subgroup. Its kernel
+contains $H$, now abelian. Since $H$
+normally generates $G$, the action is trivial. It follows that the injection given by
+$D'^{-1}$ induces the identity on $H$ modulo torsion. On the finite
+torsion subgroup an injection is bijective. Thus $D'$ normalizes
+$H$, and all of $G$ normalizes $H$. Normal generation gives $G=H$
+in this quotient, which is trivial by perfectness. Before passing to
+the quotient the filled group was therefore cyclic and perfect, hence
+also trivial.
+
+Finally, the filling is simply connected with Euler characteristic
+two, so by Poincar\'e duality it has the integral homology of $S^4$.
+By Hurewicz its fundamental class is represented by a map from
+$S^4$, and the homological Whitehead theorem makes this map a
+homotopy equivalence. Conversely, any degree list with some $|d_j|\ne1$
+has nonzero first homology by~\eqref{eq:airy-filled-homology}.
+\end{proof}
+
+More generally, the fillings with every $d_j\ne0$ are rational homology
+four-spheres. If $z$ of the degrees vanish, then $b_1=z$ and $b_2=2z$
+by duality and the Euler characteristic. The signature is unchanged by
+these torus fillings, by additivity across the closed boundary
+three-tori and the zero signature of each cap. A unit-degree filling has signature zero, so every filling has
+$b^+=b^-=z$.

@@ -1,0 +1,262 @@
+\section{From the torus evaluation to the knot and its covers}\label{sec:consequences}
+
+In the first three subsections we assume Theorem~\ref{thm:detector}. We
+use two features of the evaluation separately. Transcendence of
+each individual value obstructs containment in a ball. Distinctness
+of the values obstructs isotopy between deck translates.
+
+\subsection{Topological products and the smooth obstruction}
+Let \(K\) be the belt sphere of Proposition~\ref{prop:surgery}.
+The construction identifies its exterior \(E\) with
+\(Y\setminus\operatorname{int}\nu\tau\). For the open complement
+\(X=S^4\setminus K\), compressing the open collar of the deleted
+sphere gives a diffeomorphism \(X\cong\operatorname{int}E\).
+We can choose it to fix any given compact subset of
+\(\operatorname{int}E\). Recall that the inclusions
+\(\operatorname{int}E\subset E\subset Y\) induce isomorphisms
+of fundamental groups. We use these identifications to view
+the finite and universal covers of \(E\) and \(X\) inside
+the corresponding covers of \(Y\), compatibly with the deck actions.
+
+The marked torus lies on the \(L\) interface and \(\tau\) lies on the
+\(U_0\) interface. Their collars are disjoint, so \(T\) with its
+framing lies in the common exterior \(E\). This torus, with circle
+directions $s$ and $a$, has trivial image in $\pi_1Y$ by the proof of Lemma~\ref{lem:slab-cyclic}. We choose the identification of \(X\) with \(\operatorname{int}E\) to
+fix the framed collar of \(T\). In every cover each lift of the collar
+projects diffeomorphically to that collar.
+
+By the unknotting theorem of Freedman and Quinn
+\cite[Theorem~11.7A]{FQ}, the cyclic group of the exterior
+implies that \(K\) is topologically ambiently isotopic to the
+equator. The proof also gives a homeomorphism
+\(E\cong S^1\times D^3\). To recover \(Y\) we attach a second
+copy of \(S^1\times D^3\). Every self-homeomorphism of its
+boundary extends over the handlebody. Indeed, by
+three-dimensional smoothing it is isotopic to a diffeomorphism,
+which extends by the theorem of Laudenbach and Po\'enaru
+\cite{LP}. The isotopy extends over a collar. Hence \(Y\) is
+homeomorphic to the ordinary double \(S^1\times S^3\).
+Lifting these homeomorphisms gives all the product
+homeomorphisms in Theorem~\ref{thm:covers}.
+
+We will detect the smooth structure on the universal covers
+using the evaluation on finite covers. The following elementary
+observation applies both to a ball and to the track of an isotopy.
+\begin{lemma}\label{lem:compactquotient}
+Suppose that $\widetilde V\to V$ is a regular infinite cyclic cover
+with generator $D$. Every compact subset of $\widetilde V$ has a
+neighborhood which projects by an embedding to
+$\widetilde V/\langle D^n\rangle$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Choose a relatively compact open neighborhood $U$ of the subset.
+By proper discontinuity there are only finitely many integers $r$
+for which $D^r\overline U\cap\overline U\ne\varnothing$. For $n$
+larger than their absolute values the quotient map is injective on
+$U$. It is a local diffeomorphism.
+\end{proof}
+
+\begin{lemma}[Obstruction to containment in a ball]\label{lem:nonengulfing}
+No lift of the marked torus to $Y_n$, to $\widetilde Y$, or to
+$\widetilde X$ is contained in the interior of a smoothly embedded
+four-ball.
+\end{lemma}
+\begin{proof}
+Suppose that $T_j$ lies in the interior of a smooth ball in $Y_n$.
+Shrink its framed collar into the ball. The parallel pair, together with the region prescribing
+its lift, is now supported there. The empty-boundary module of the ball
+with trivial boundary lift is \(\mathbb C\). Indeed, ball
+substitution gives the link homology of the empty link, and
+relative lifts are unique up to homotopy since
+\(H^1(D^4,\partial D^4;\mathbb Z)=0\) (Section~\ref{sec:support}).
+Gluing in the empty exterior filling with its zero lift would
+make the pair a complex multiple of the empty filling with
+zero lift in \(Y_n\). This contradicts Theorem~\ref{thm:detector},
+since their values are \(t_j=(u_j+u_j^{-1})^2\) and \(1\), and
+\(t_j\) is transcendental over \(\mathbb C\).
+
+A ball in either universal cover
+would project to an embedded ball of this kind in a sufficiently large
+$Y_n$, by Lemma~\ref{lem:compactquotient} and $\widetilde X\cong
+\operatorname{int}\widetilde E\subset\widetilde Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:covers}]
+Every compact smooth surface in standard \(S^3\times\mathbb R\)
+projects to a set of measure zero in \(S^3\) by Sard's theorem.
+If the projection misses \(p\), the surface lies in
+\((S^3\setminus\{p\})\times\mathbb R\), diffeomorphic to standard
+\(\mathbb R^4\). There every compact subset lies in the interior
+of a smooth ball. Lemma~\ref{lem:nonengulfing} thus distinguishes
+\(\widetilde Y\) and \(\widetilde X\) from their respective smooth
+products.
+
+Any diffeomorphism of \(Y_n\) or \(X_n\) with the corresponding
+product would lift to a diffeomorphism of universal covers.
+A diffeomorphism \(E_n\cong S^1\times D^3\), with any boundary
+map, would restrict on interiors to a diffeomorphism
+\(X_n\cong S^1\times\mathbb R^3\). This excludes all three
+diffeomorphisms.
+\end{proof}
+
+\subsection{Connected sums with homotopy spheres}
+
+The universal covers distinguish \(Y\) from the smooth product.
+To determine whether changing the smoothing in a ball could
+account for this difference, we use the framed surgery once more.
+
+\begin{proposition}\label{prop:nosum}
+For every smooth homotopy $4$-sphere $\Sigma$, the manifold $Y$ is
+not diffeomorphic to $(S^1\times S^3)\mathbin{\#}\Sigma$, and the
+knot exterior $E$ is not diffeomorphic to
+$(S^1\times D^3)\mathbin{\#}\Sigma$, even with the boundary marking
+forgotten.
+\end{proposition}
+\begin{proof}
+Suppose that $Y$ admits the asserted expression as a connected sum.
+The image of $\tau$ represents a generator, so, up to reversing its
+parametrization, it is freely homotopic to $S^1\times\{p\}$ in the
+product summand away from the connected-sum ball. As in Section~\ref{sec:slab}, general
+position and isotopy extension identify the unframed loops.
+
+Both normal framings of the product core give the standard $S^4$ after surgery.
+For the product framing this is $\partial(D^2\times D^3)$. The framing
+twist extends across the remaining $S^1\times D^3$ by a loop in
+$\mathrm{SO}(3)$ acting on the ball. Performing this surgery in the
+product summand thus leaves $\Sigma$. Proposition~\ref{prop:surgery}
+identifies the result with standard $S^4$, so $Y$ itself would be the
+smooth product, contrary to Theorem~\ref{thm:covers}.
+
+In the exterior case, glue back a standard $S^1\times D^3$. Every boundary
+diffeomorphism extends across this added piece by \cite{LP}, giving
+the excluded closed connected sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:knot}]
+We have proved the assertions about the knot group, the topological
+isotopy and the surgery manifold. It remains to rule out a smooth
+spanning ball.
+If $K$ bounded a smoothly embedded $3$-ball, shrinking concentric
+spheres in that ball would isotope $K$ to a small standard sphere in
+a coordinate chart. Ordinary surgery on the equator gives
+$S^1\times S^3$, contradicting Theorem~\ref{thm:covers}.
+Equivalently one may apply \cite[Theorem~E]{Bais}.
+\end{proof}
+
+\subsection{Deck transformations}
+\begin{corollary}\label{cor:deck}
+For $V=Y,E$ or $X$, the finite cyclic deck group of $V_n$ injects into
+its smooth mapping class group. On $\widetilde V$ the deck generator
+has infinite order in the smooth mapping class group, and none of its nonzero powers
+is smoothly isotopic on the universal cover to a compactly supported
+diffeomorphism. All these
+deck transformations are topologically isotopic to the identity.
+No boundary condition is imposed on the isotopies for $V=E$.
+\end{corollary}
+\begin{proof}
+Number the lifts of the parametrized torus collar by $j$, modulo $n$
+in the finite case, so the deck generator adds one to $j$. An isotopy
+from the identity to the $m$th deck power would transport the marked
+pair in collar $j$, including its bounding region, to the marked pair
+in collar $j+m$. In $Y_n$ their evaluations are $t_j$ and $t_{j+m}$.
+These are distinct for $m\not\equiv0\pmod{n}$. For $E_n$ and $X_n$
+the same isotopy of collars is an isotopy in $Y_n$ under inclusion.
+
+For $m\ne0$ in the universal cover, suppose the $m$th power were
+isotopic to a compactly supported diffeomorphism $f$. Choose a deck
+translate of the compact torus collar disjoint from the support of
+$f$. Restriction of the isotopy to that collar gives a compact track
+of parametrized embeddings whose endpoints differ by $m$. Apply
+Lemma~\ref{lem:compactquotient} to the entire track and choose $n>|m|$.
+After projection the two endpoint pairs have distinct evaluations in
+$Y_n$, while isotopy of the parametrized collars preserves the lift
+bounded between the parallel copies. In particular the power cannot be isotopic to the identity.
+
+Finally, lift the product homeomorphisms of the
+quotients. They conjugate each cyclic deck action to translation in
+the circle or line factor, up to the choice of generator. Fractional
+translations give the claimed topological isotopies.
+\end{proof}
+
+\subsection{Orthogonal handles and destabilization}\label{sec:common-handle}
+
+Kawauchi's cancellation argument
+\cite[main article, Lemma~2.5, $(3)\Rightarrow(1)$]{KawauchiRibbon}
+compares two surgeries on a standard surface $F$ of positive genus.
+Write $(D,D')$ and $(E,E')$ for the core disks of two orthogonal
+handle pairs with the same attaching annuli. Within each pair the
+handles meet only in a square on $F$, where the boundary curves
+of the disks cross once. Pairs sharing a handle yield equivalent
+surgeries. In the revised proof \cite[Section~2, pp.~184--185]{KawauchiO2},
+after an isotopy fixing $F$, Kawauchi keeps $E'$ fixed and replaces
+$E$ by a disk $C=\widetilde E$ orthogonal to both $D'$ and $E'$.
+We show that this configuration $G_2$ need not exist.
+
+Following Kawauchi \cite[Section~1]{KawauchiBasis}, lift each core
+disk $P$ to a sphere $\widehat P$ in the double cover $L$ of $S^4$
+branched over $F$. Its integral homology class is preserved up to
+sign under isotopy of the pair $(S^4,F)$, since the isotopy lifts
+from the identity. In $G_2$ the collar of $C$ is vertical and those
+of $D',E'$ are horizontal. Distinct inward rays normal to $F$ lift
+to transverse lines under $w\mapsto w^2$. Thus $\widehat C$ meets
+each of $\widehat D',\widehat E'$ transversely once. The same holds
+in \cite[supplement, $G_2$]{KawauchiRibbon}, where $C$ is paired
+with $E'$ and its interior lies above $D'$.
+
+Take $F$ to be the connected sum of two standard tori in the equatorial
+$S^3$. In one handlebody $H$ bounded by $F$, take meridian disks
+$A,B$ in the two summands away from the neck. The genus-two Goeritz
+group realizes all of $\mathrm{GL}_2(\mathbb Z)$ on the meridian
+subgroup of $H_1(F;\mathbb Z)$ \cite[p.~6]{DoleshalRathbun}.
+Choose a diffeomorphism $g$ of the splitting with matrix
+$\left(\begin{smallmatrix}2&3\\3&5\end{smallmatrix}\right)$
+in the basis $[\partial A],[\partial B]$. Take $D'$ and $D$
+to be the images of $A$ and its dual in the opposite handlebody.
+Since the boundary map is injective, $[D']=2[A]+3[B]$ in $H_2(H,F;\mathbb Z)$.
+
+The cover splits over $\operatorname{int}H$, since loops there
+can be pushed into the open upper hemisphere of $S^4$. The two
+sections extend over $H$ and agree on $F$. Their difference on
+chains induces a homomorphism
+$H_2(H,F;\mathbb Z)\to H_2(L;\mathbb Z)$ taking each disk to its
+oriented double. Hence $[\widehat D']=2a+3b$ for
+$a=[\widehat A]$ and $b=[\widehat B]$.
+
+Model the connected-sum neck of $(S^4,F)$ on $(S^3,U)\times I$,
+where $U$ is a great circle. Rotate the $S^3$ slices about $U$
+through an angle $\theta$ increasing smoothly from $0$ to $2\pi$
+along $I$, constant near both ends. Extend by the identity. The
+lift starting at the identity on the side of $A$ ends at the deck
+involution on the side of $B$, since the angle in the normal
+plane is halved upstairs. It fixes $a$ and negates $b$ by
+exchanging the two halves of $\widehat B$.
+
+We can make this twist the identity near $F$. Extend $\theta$ as
+a real function on $F$ by the two endpoint constants on the two
+sides. In oriented tubular coordinates adapted to the neck,
+postcompose with rotation of the normal fibers through
+$-\theta(x)\chi(r)$, where $x\in F$ and the radial cutoff $\chi$
+is one near zero and vanishes near the edge of the tubular
+neighborhood. Scaling this angle gives an isotopy of the correction
+to the identity fixing $F$, so the corrected twist $\psi$ has the
+same lifted action on homology.
+
+Take $(E,E')=\psi(D,D')$, transporting the handles as well.
+The collars agree. Trimming the collar from $D'$ leaves a disk
+which, together with $D$, spans the unlink of \cite[p.~184]{KawauchiO2}.
+Choose infinity in the equator off $F$, the handles and the support
+of $\psi$. We may take $g$ to fix infinity, so that
+$g^{-1}\times\mathrm{id}_{\mathbb R}$ puts the first pair back in
+standard position in $\mathbb R^3\times\{0\}$.
+
+In the original coordinates $[\widehat E']=\pm(2a-3b)$. A common disk
+as in $G_2$ would give integers $m=[\widehat C]\cdot a$
+and $n=[\widehat C]\cdot b$ satisfying
+\[
+  2m+3n=\pm1,\qquad 2m-3n=\pm1 .
+\]
+The sum and difference give $|4m|,|6n|\le2$, forcing $m=n=0$,
+a contradiction.
+The two pairs in this example are equivalent by $\psi$ itself.
+The obstruction concerns only the choice of a common handle
+in the proof of that equivalence.

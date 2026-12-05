@@ -1,0 +1,198 @@
+\subsection{The two placements at an oriented radial strand}\label{an:radial}
+
+Place a single blue strand in the thickened annulus, directed from its inner to its outer boundary. A parallel core may pass above this strand or below it. See Figure~\ref{X:radial}. In each placement its image has a distinguished line. To identify the subgroup of $\Pi$ preserving that line, we first describe the fiber on which the two placements act. The first distinction we need is between the winding
+of the underlying arc and the total signed winding of the web.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[font=\small, strand/.style={line width=.72pt}]
+\foreach \x in {0,4,7.4}{
+   \draw[fill=blue!5] (\x,0) circle[radius=1.46];
+   \filldraw[fill=white] (\x,0) circle[radius=.36];
+}
+\draw[strand,-{Stealth[length=1.8mm]}] (.36,0)--(1.46,0);
+\draw[strand] (0,0) circle[radius=.87];
+\draw[strand,-{Stealth[length=1.8mm]}] (50:.87) arc (50:80:.87);
+\node[fill=white,circle,inner sep=.4pt] at (.87,0){$\pm$};
+\draw[-Stealth] (1.56,0)--(2.44,0);
+\foreach \s/\p in {1/4,-1/7.4}{
+   \begin{scope}[shift={(\p,0)}]
+     \draw[strand] plot [domain=0:360,samples=80] (\s*\x:{.36+.6*\x/360+.25*(1-(1-\x/360)^16)+.25*(\x/360)^18});
+     \node at (0,-1.76){$n=\s$};
+   \end{scope}
+}
+\end{tikzpicture}
+\caption{Either choice of crossing in placing a core at
+a radial strand gives two resolutions. At right only
+the bare diagrams are shown, classified by through winding $n$.
+At a positive crossing the arc with $n=1$ gives the
+subobject. At a negative crossing it gives the quotient.}
+\label{X:radial}
+\end{figure}
+
+Let $\mathcal T$ be the unlifted category with the two ends of the radial strand fixed at the same angle and with product framings. Its tensor product concatenates radial collars. An embedded bare through arc has an integer winding $n$, measured outwards, positive along the oriented defining core $V$. Denote by $d$ the total signed angular winding relative to the straight strand, with each red strand counted twice. The possible labels form the lattice
+\[
+ \Lambda=\{(d,n)\in\mathbb Z^2:d\equiv n\pmod 2\}.
+\]
+Write $U_{d,n}$ for a planar representative with its surface framing and with both grading shifts zero.
+
+\begin{lemma}\label{an:radial-bounds}
+Every object of $\mathcal T$ belongs to the perfect closure of the planar generators $U_{d,n}$. Their radial product adds the labels. On these objects the morphism cohomology has $h\leq0$ and $\delta=h+q\geq0$. At either $\delta=0$ or $q=0$ it consists of the scalar identities. Morphisms preserve $d$; from winding $n$ to winding $m$ their quantum degrees satisfy $q\equiv(m-n)/2\pmod 2$.
+\end{lemma}
+
+\begin{proof}
+Resolve crossings, erase red edges to read the bare diagram, and deloop its contractible circles. An embedded through arc cuts the annulus into a disk, so every closed bare component disjoint from it is contractible. To obtain any prescribed $d$ of the required parity, add red windings to the through arc and use the mixed crossing rules to make a planar web. The signed bare-web calculus of Lemmas~\ref{lem:bare-disk-substitution}--\ref{lem:bare-orientation-correction}
+(with external ends as follows) identifies the resulting planar representatives. Indeed, one may orient the bare arc outwards by adding red corrections and then reconnect the red edges using their total class. To check the shifts in this comparison, close the external ends by a fixed arc above the annulus (embedded in three-space with
+zero annulus framing). Its signed crossing contribution with the planar web depends only on the total angular winding, since it is the algebraic crossing count with the angular passes, together with fixed end contributions. Thus the writhe difference between planar representatives of the same bare arc and signed sector is zero. The shift in the bare moves is this writhe correction, so the comparison has degree zero. Radial concatenation keeps planar representatives planar, giving the product formula and, in particular, tensor inverses.
+
+By tensoring with the inverse of the source we reduce to computing morphisms from the straight unit to $U_{0,n}$, with $n$ even. Cut the annulus along a radial interval disjoint from the straight strand. The minimal spiral has $|n|$ feet on each bank of the cut. In the cut-disk matching presentation use alternating signs at the cut, retaining the red corrections at the exits. The disk grading of a closed basis element counts bare circles with the usual dot increments; the mixed matching normalization is the signed disk normalization of Lemma~\ref{rat:disk-basis}. Thus as in
+Proposition~\ref{prop:odd-planar-hom}, for $n\ne0$ the number of intervals in the vertex circle count is $N=|n|+2$, including the two outer ports. Each circle uses at least two intervals. The straight interval joins the outer ports, which have no opposite interval joining them in the cut spiral. At least one vertex circle is consequently longer than a digon. The normalized matching bar has $h\leq0$, and the disk grading estimate gives $\delta\geq1$ since $N/2-c\ge 1$ for $c$ vertex circles. At $n=0$ the ordinary arc endomorphism space has the identity and its dot, of quantum degrees zero and two respectively, both in $h=0$.
+
+For parity let $c$ be the vertex circle count and let $j$ be the parity difference of the matchings at the ends of the bar, measured by the parity of the matching bijections between alternating feet. The disk grading gives $q\equiv N/2-c+j\pmod2$. A flip of either end matching changes $j$ by one and splits or joins a vertex circle, so $c+j$ has constant parity. Indeed flips connect
+all planar matchings by successively pairing the first two
+feet and then proceeding on the remaining feet. Pair consecutive feet on both banks in their radial order starting at the first foot. The matching then runs back and forth through all the spiral intervals and returns through the straight interval in a single circle. Here $j=0$ and $c=1$, giving $q\equiv n/2\pmod2$. Tensoring back by the inverse used at the start gives the stated relative parity.
+\end{proof}
+
+\paragraph{The radial fiber}
+An internal shift changes $q$ while keeping $\delta$ fixed. Shift $U_{d,n}$ internally up by $a(d,n)=(d-n)/2$ and denote the result by $\widetilde U_{d,n}$. The lemma shows that all morphisms between the new generators have even quantum degree. We work with their even internal shifts. Denote a shift from $\widetilde U_{d,n}$ by $q_*$, so its shift from $U_{d,n}$ is $Q=q_*+a(d,n)$. As in Proposition~\ref{prop:odd-planar-heart}, the shifted objects give all simple objects of a finite-length heart of a bounded $t$-structure. Indeed, the vanishing in negative $\delta$ and the scalar identity calculation permit sorting a finite tower of shifted generators by cohomological degree. Across successive degrees each obstructing map between simples is either zero or an isomorphism, so the two factors can be interchanged or cancelled. Radial tensor product and duality preserve the heart, by their action on the shifted generators and by exactness on triangles.
+
+The radial fiber sends $\widetilde U_{d,n}$ to a line labelled by $(d,n)$ in $q_*=\delta=0$. To construct it, first use the unshifted generators. Their negative-$q$ morphism complexes are acyclic, so one can take the subcategory with $q\geq0$ and then project to $q=0$. Nonnegativity makes the projection monoidal, and its target on generators has only the discrete scalar endomorphisms in the lemma. Now make the shifts $a(d,n)$, which add under concatenation. Choices of product identifications of the lines give a scalar associator cocycle on $\Lambda$. It can be trivialized since $H^3(\mathbb Z^2,k^\times)=0$ for the trivial action. This gives the monoidal augmentation on adjoining even shifts and passing to the perfect closure. On the resulting morphisms the usual cohomological sign is the $\delta$ sign because $q$ is even. The augmentation is exact on the heart and faithful there: the image of every simple is a nonzero line, so exactness and finite length detect every nonzero image of a morphism. Since the $t$-structure is bounded, the augmentation
+commutes with perverse cohomology. Its faithfulness there
+shows that an object whose fiber is concentrated in degree
+zero belongs to the heart.
+
+\paragraph{Comparing the two gradings}
+Let $i_+$ and $i_-$ place parallel inputs on the two sides of the radial strand, the sign being that of the crossing of $V$ with the strand. Separating inputs in successive radial slots makes each placement monoidal for the transverse disk product. Resolving the crossing gives
+\[
+          0\longrightarrow H\longrightarrow i_\pm V
+                        \longrightarrow \mathcal L\longrightarrow0 .
+\]
+The later term of the crossing complex gives the
+subobject $H$ and the earlier term the quotient
+$\mathcal L$. Both depend on the choice of placement. Their shifts, and that of the determinant, are as follows. Each entry lists $(n,Q,q_*)$.
+\[
+\begin{array}{c|ccc}
+ &H&\mathcal L&i_\pm(\det)\\ \hline
+ i_+ &(1,0,0)&(-1,1,0)&(0,1,0)\\
+ i_- &(-1,-1,-2)&(1,0,0)&(0,-1,-2)
+\end{array}
+\]
+Indeed the Seifert smoothing follows the oriented core and has $n=1$ and shift zero. The opposite smoothing has $n=-1$ and the signed crossing complex shifts it by $+1$ or $-1$ at the positive or negative crossing respectively. The blue--red crossing giving the determinant has the indicated internal shift and bare winding zero. In particular, both placements use the even subsystem above. We want the subobject in each convention to represent
+the first coordinate line and the determinant to have
+internal weight zero. Accordingly, read the diagonal torus weight $t$ for $\operatorname{diag}(\lambda,\lambda^{-1})$ and the internal weight $q$ in the two fibers by
+\begin{equation}\label{an:flag-weights}
+ (t,q)=(n,q_*)\quad(i_+),\qquad
+ (t,q)=(-n,q_*+d-n)\quad(i_-).
+\end{equation}
+In either case $H,\mathcal L$ have torus weights $1,-1$ and internal weight zero. Both readings retain the scalar degree $d$.
+
+\begin{lemma}\label{an:flag-fibers}
+Consider the annular augmentation followed by restriction to the diagonal torus. For either placement this functor agrees monoidally with the radial fiber in the grading of \eqref{an:flag-weights}. Both placements are exact on the perverse hearts. In signed degree zero their underlying radial fibers may be given the same associative tensor structure.
+\end{lemma}
+
+\begin{proof}
+It suffices to normalize the interchange of two copies
+of $V$. We must do so in both conventions without changing
+their common tensor structure in winding zero.
+Let $e$ be the antisymmetric projector on $V^{\otimes2}$. Its image in either radial fiber is the determinant line in the mixed weight space spanned by $H\otimes \mathcal L$ and $\mathcal L\otimes H$. It kills $H\otimes H$ and $\mathcal L\otimes \mathcal L$. Write its mixed block as $\left(\begin{smallmatrix}a&b\\c&d'\end{smallmatrix}\right)$. Rank one and idempotence give $a+d'=1$ and $ad'=bc$. The relation
+$e_{12}e_{23}e_{12}=e_{12}/4$ holds in the annular category.
+Indeed by Section~\ref{X:weight} we can compute it with
+$e=(1-(12))/2$ on the ordinary two-dimensional space, where
+the threefold antisymmetrizer vanishes. If $w$ generates the
+radial image of $e$, apply this relation to $w\otimes H$, using a basis vector of $H$ in the last slot. The mixed block contributes the scalar $ad'$, since the $H\otimes H$ term at the middle or final projection vanishes. Thus $ad'=1/4$ and $a=d'=1/2$, since $2$ is invertible. In particular $b$ and $c$ are nonzero.
+
+Twist the fiber tensorator by a bicharacter of $\Lambda$. Its commutator on the labels of $H,\mathcal L$ multiplies the two off-diagonal entries by reciprocal scalars. Those labels $(1,1),(1,-1)$ form a basis, so one can arrange $b=c=-1/2$. One can also take the bicharacter trivial on pairs of signed degree zero: the kernel of $d$ is primitive cyclic, and in a basis extending its generator one prescribes the off-diagonal value and takes the value on the generator paired with itself to be one. Starting with a common tensorator and making these adjustments separately keeps the two tensor structures identical on that kernel.
+
+Now $1-2e$ is the ordinary flip. Choose bases on $V$ according to its two weights and dual bases on $V^\vee$. The two functors on parallel powers then agree on permutations and contractions, including those between mixed powers by rigidity. These generate the bidegree-$(0,0)$ intertwiners by Proposition~\ref{prop:odd-planar-hom}. This agreement extends to the enhanced functors: their target on strings of generating powers is concentrated at internal weight and $\delta$ zero. The source has no negative internal cohomology on such strings and its weight-zero Homs are discrete. For a coherent comparison one may therefore retain nonnegative weights, where a string of arrows of total weight zero consists entirely of weight-zero arrows. The discrete calculation gives the required natural and monoidal comparisons there. Pass to shifts, cones, and retracts. The annular augmentation is exact on the heart, and the radial fiber detects heart membership, proving exactness of each placement.
+\end{proof}
+
+\subsection{The flag subgroup and its radial realization}\label{an:flag}
+
+Let $I^g\subset\Pi$ be the preimage of the upper triangular Borel of $\mathrm{GL}_2$ under the projection to the constant group. We show that for either choice of placement the distinguished line accounts for the entire radial heart. The grading torus is understood on all representation categories and classifying stacks below.
+
+\begin{proposition}\label{an:flag-equivalence}
+For either placement, restriction of representations from $\Pi$ to $I^g$ realizes $i_\pm$ under an exact tensor equivalence
+\[
+  \operatorname{Rep}_{\mathrm{gr}} I^g \simeq \mathcal H(\mathcal T),
+\]
+between finite-dimensional graded rational representations and the radial heart. This equivalence preserves the fiber of Lemma~\ref{an:flag-fibers}. The comparison on restriction extends to bounded derived realization.
+\end{proposition}
+
+\begin{proof}
+Fix one of the two placements and write it $i$.
+The line in $iV$ gives the functor from flag representations.
+To prove it is an equivalence we must also control extensions
+between the resulting radial objects.
+
+Reconstruct a Hopf algebra from the exact faithful radial tensor fiber, including the grading torus. The monoidal comparison of fibers gives a Hopf map from the functions on the graded group $\Pi$ to this Hopf algebra. The universal matrix on $iV$ preserves $H$, so its lower left coefficient vanishes. This is exactly the equation cutting out $I^g$ in $\Pi$. Thus the Hopf map factors through the functions on graded $I^g$, giving an exact, faithful tensor functor from its representations to the radial heart. This argument uses associative tensor reconstruction, which permits a noncommutative target Hopf algebra (for reconstruction see \cite{EGNO}). Since restriction of functions to the subgroup is surjective, the diagonal and grading torus readings on the resulting fibers agree with those of Lemma~\ref{an:flag-fibers}. In particular the quotient character of the upper triangular matrix realizes as $\mathcal L$, and its complementary character as $H=\mathcal L^{-1}\otimes\det$. Powers of these characters and even internal shifts give all radial simples: their lattice labels form a basis and their internal shifts are even relative to $\widetilde U$.
+
+Extend this functor by bounded derived realization, with the comparison on restrictions induced by the exact tensor comparison on hearts. On passing to Ind-completions write $D_{\mathcal T}$ for the value of its right adjoint at the unit. It is bounded below by testing on finite heart objects, and rigidity gives the projection formula on finite representations. We will prove
+\begin{equation}\label{an:flag-ext-bound}
+       \operatorname{cofib}(1\longrightarrow D_{\mathcal T})
+                         \ \in\ \{\delta\geq2\}.
+\end{equation}
+By adjunction this gives isomorphisms on Hom and $\operatorname{Ext}^1$ between finite heart objects. Full faithfulness, the realization of all simples above, and induction on length then give the equivalence.
+
+Let $p:BI^g\to B\Pi$ be the bundle of one-dimensional quotients of $V$ with universal quotient line $\mathcal L$. The unit has signed degree zero, so the coefficient $D$ of the full parallel category $\mathcal B^{\mathrm{unl}}$ agrees with that of $\mathcal B$. Put $C=\operatorname{cofib}(p^*D\to D_{\mathcal T})$, where the map comes from the comparison on restriction. Denote the simultaneous upward shift by two in $\delta$ and $q$ by $\langle 2,2\rangle$. We claim that
+\begin{equation}\label{an:flag-direct-images}
+ Rp_*C=D\langle 2,2\rangle,\qquad Rp_*(C\otimes \mathcal L)=0.
+\end{equation}
+These two direct images will determine $C$, since
+$\mathcal O$ and $\mathcal O(-1)$ generate on each projective
+line. The inputs are bounded below, so one can compute flag pushforward on the projective line after passing to the point atlas, retaining the equivariant structures.
+
+\emph{Computing the two direct images.}
+The geometric right adjoint $j$ to $i$ closes the radial strand
+on the side opposite the input. To see the grading, use height
+as the interval coordinate normal to the annulus. For the upper
+placement, route both feet of the radial strand to the top
+annulus. Placement is now composition with a band arrow having
+one empty end configuration. The right adjoint composes on the
+same side with the reflected arrow. Its quantum shift is $+1$,
+since the adjunction unit creates an unknot by an undotted disk
+of degree $-1$ before the shift (Theorem~\ref{thm:integration}).
+The lower placement reverses the position of the closing arc
+and has the same shift. In either case delooping the disjoint
+unknot gives
+\[
+           jiX=X\oplus X\langle2,2\rangle
+\]
+on parallel inputs, with the adjunction unit including the
+first summand.
+
+Closing either of the once-winding arcs $H,\mathcal L$ gives a shift of $V$. Indeed, away from the collars the angle is monotone, and the closing arc lies in a small sector on its chosen side. Framing and red corrections only affect the shift in signed degree one. Apply $j$ to the crossing triangle for $iV$ and take the parallel fiber. The total dimensions of the outer terms add to that of $jiV$, hence the two shifts must give $V$ and $V\langle 2,2\rangle$. The nonzero adjoint of the quotient $iV\to \mathcal L$ is a map $V\to j\mathcal L$. The negative-$\delta$ vanishing excludes the shifted possibility and $\operatorname{End}^{0,0}(V)=k$, so $V\to j\mathcal L$ is an isomorphism.
+
+Testing on finite representations, $Rp_*D_{\mathcal T}$ computes maps from their parallel realizations into $ji1$. Thus $Rp_*p^*D\to Rp_*D_{\mathcal T}$ includes the
+unshifted summand and its cofiber is $D\langle2,2\rangle$. For the second, $Rp_*\mathcal L=V$ by the universal quotient formula. After twisting by $\mathcal L$, the comparison from $D\otimes V$ computes the map on parallel tests induced by $V\to j\mathcal L$: one restricts to the flag and composes with the universal quotient. This is an isomorphism by the preceding paragraph, proving \eqref{an:flag-direct-images}.
+
+The relative canonical bundle of this projective line is $\mathcal L^{-2}\otimes\det$. By relative duality there is a map
+\[
+ C\longrightarrow p^*D\otimes \mathcal L^{-2}\otimes\det\langle 2,2\rangle[1]
+\]
+from the adjunction $Rp_*\dashv p^!$, using the first equality in \eqref{an:flag-direct-images}. It is an equivalence. Indeed its direct image is the identity under the trace isomorphism; after twisting by $\mathcal L$, both direct images vanish. Over the point atlas the two tests are Hom from $\mathcal O$ and $\mathcal O(-1)$, which generate on the projective line by the diagonal resolution. Hence the cofiber vanishes. In particular $C$ starts in degree one and $H^1_\delta C$ is a line, since suspension $[1]$ lowers $\delta$ by one and $D$ starts with the unit in degree zero and has $H^1_\delta D=0$.
+
+\emph{The connecting homomorphism.}
+A priori the extra line $H^1_\delta C$ might give extensions
+in the radial heart absent from the flag representations.
+To rule them out we use the first-jet calculation.
+
+It remains to detect the boundary from this line into $p^*H^2_\delta D$. The twist $E=\mathcal L^2\otimes\det^{-1}$
+cancels the relative canonical bundle, making that line
+trivial of internal weight two. Twist the defining triangle
+by $E$ and take derived sections. The direct image of $E$ is $\operatorname{Sym}^2V\otimes\det^{-1}=\operatorname{Ad}$, with no higher direct images. At internal weight two the relevant terms are
+\[
+ \begin{aligned}
+ H^2_\delta R\Gamma(p^*D\otimes E)_{q=2}&=k,\\
+ H^2_\delta R\Gamma(D_{\mathcal T}\otimes E)_{q=2}&=0.
+ \end{aligned}
+\]
+For the first equality apply parallel adjunction to $\operatorname{Ad}$. Since $2$ is invertible, $V\otimes V^\vee=1\oplus\operatorname{Ad}$. The unit has only its scalar endomorphism at weight zero, whereas the weight-two, $h=0$ term for the two-strand input is the dot in the Hochschild cocenter of $k[X]/(X^2)$. For the second equality, radial adjunction tests $E$ from the straight unit. The displayed crossing shifts give $n(E)=-2$ in the positive placement and $n(E)=2$ in the negative placement, with $Q(E)=2Q(\mathcal L)-Q(\det)=1$ in both. Its unshifted Hom would need $(\delta,q)=(2,1)$, hence $h=1$, excluded by Lemma~\ref{an:radial-bounds}.
+
+Thus the nonzero section in the first group is a boundary. The truncation sequence injects this group into $\Gamma(p^*H^2_\delta D\otimes E)$ in weight two. Indeed $H^0_\delta D=1$ and $H^1_\delta D=0$, and its only lower-degree contribution is
+\[
+ H^2(\Pi,\operatorname{Ad})_{q=2}=0
+\]
+by Lemma~\ref{an:first-jet}. As $C$ starts in degree one, the boundary on these sections comes from the boundary on $H^1_\delta C$. The map $H^1_\delta C\to p^*H^2_\delta D$ is
+therefore nonzero. Its source is a one-dimensional
+representation, so the map is injective. The cohomology sequence of $p^*D\to D_{\mathcal T}\to C$ now gives $H^0_\delta D_{\mathcal T}=1$ via the unit and $H^1_\delta D_{\mathcal T}=0$. This proves \eqref{an:flag-ext-bound}.
+\end{proof}

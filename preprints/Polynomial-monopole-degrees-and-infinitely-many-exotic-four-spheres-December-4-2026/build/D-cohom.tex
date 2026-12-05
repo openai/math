@@ -1,0 +1,321 @@
+\section{Cohomology and the connected-sum law}\label{D:cohom}
+
+The cylinder terms in Proposition~\ref{D:boundary} prevent
+$\Phi$ from being closed. We remove them by a single change
+of variables for the whole finite diagram. The calculation
+that makes this possible also describes when a tag may be
+forgotten and how to recover a scalar from a framed class.
+
+\subsection{Equivariant cohomology of the decoration spaces}
+
+\begin{lemma}[Cohomology, forgetting tags and evaluation]\label{D:current}
+Let $T$ be a finite-dimensional decoration space as in
+Section~\ref{D:corr}, and put $N=T/G_{\rm out}$. Use real
+coefficients and write $G$ for the input group.
+\begin{enumerate}
+\item With orientations chosen, there is an identification
+\[
+             H^j(\mathcal C(T))\simeq H^{j+\dim N}_{G,c}(N),
+\]
+where the right side is compactly supported equivariant
+cohomology. Without a choice of orientation, use orientation
+coefficients there. The input action gives an $H^*(BG)$-module
+structure.
+\item On transports alone the current cohomology is even and
+free over $H^*(BG)$. If every input stabilizer on $N$ has
+less than full rank, the map to this cohomology obtained by
+forgetting the tags is zero.
+\item If the input action on $N$ is locally free, there is an
+evaluation
+\[
+                 \operatorname{ev}: H^{-\dim G}(\mathcal C(T))
+                               \longrightarrow\mathbb R,
+                 \qquad \dim G=12.
+\]
+It is natural under equivariant pushforward between such spaces.
+On geometric cycles it integrates over the quotient with
+stabilizer weights.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Eliminating the outgoing connection.}
+The output action is free since each transport polynomial is
+nonzero. Thus ordinary forms on $N$ embed in $\mathcal T(T)$.
+We show that restricting currents to these forms gives a
+homotopy equivalence. The homotopy must respect the input
+contractions, which is why we use an associated connection.
+
+Adjoin $W_{\rm in}$ to both test spaces, extending each current
+by graded $W_{\rm in}$-linearity. The input operations now
+act simultaneously on the test and on its added coefficients.
+Choose an input-invariant connection on $T\to N$ and make it
+input-basic using $W_{\rm in}$ as in Section~\ref{D:corr}.
+Substitution for the output connection gives a retraction
+\[
+       \mathcal T(T)\otimes W_{\rm in}
+                   \longrightarrow \Omega(N)\otimes W_{\rm in}.
+\]
+In the full Weil model, interpolate linearly from the universal
+output connection to this associated connection. Every
+interpolant is an output connection and input-basic. Computing
+its curvature with the interval differential included, then
+integrating the resulting test form over the interval, gives
+a homotopy from the identity to substitution followed by
+inclusion. These operations are continuous and respect the
+input action and graded contraction identities. Precomposing
+the extended currents with them and restricting to tests
+without added coefficients gives the required equivalence.
+
+\emph{Duality.}
+On ordinary tests a degree-$j$ current takes the form
+\[
+                  K(\omega)=\int_N \beta\wedge\omega ,
+\]
+where $\beta$ is a compactly supported distributional form
+with coefficients in $W_{\rm in}$ and total degree $j+\dim N$.
+As before, we place forms on $N$ before Weil coefficients
+when integrating. This description follows from distributional
+duality in each degree. By the product rule for contractions,
+the conditions on $K$ say exactly that $\beta$ is horizontal
+and invariant. The differential on $\beta$ has the sign of
+the degree shift, $(-1)^{\dim N}$.
+
+Compactly supported smooth equivariant forms compute the
+same cohomology. Indeed, pass to the Cartan model and filter
+by polynomial degree. For the associated graded complex
+the comparison follows from de Rham regularization with
+compact supports and averaging over $G$. The filtration is
+finite in each total degree. This proves~(1) by the equivariant
+de Rham theorem with compact supports. One may also work
+directly in the form model throughout, with
+$H^*(BG)=(S\mathfrak g^*)^G$ in doubled degrees
+\cite{GS,deRham}. The module action multiplies the output of a
+current by a basic element of $W_{\rm in}$, so it commutes with
+pushforward.
+
+\emph{Forgetting the tags.}
+For a single transport polynomial of degree at most $a$, the
+coefficient vector is a nonzero element of $\mathbb H^{a+1}$.
+Its orbit under right unit quaternions is determined by its
+length and its quaternionic line. Thus, for transports alone,
+$N$ is a product of four spaces of the form
+\[
+                \mathbb H\mathbb P^a\times\mathbb R_{>0},
+\]
+one for each degree bound. Each radial factor shifts compactly
+supported cohomology by one. With four such factors, both
+$\dim N$ and all degrees of $H_c^*(N)$ are even. Since $G$
+is connected, the Cartan spectral sequence starts with
+$H^*(BG)\otimes H_c^*(N)$ after taking the ordinary de Rham
+cohomology. It collapses by parity. Lifting a basis of
+$H_c^*(N)$ gives a free module basis, as can be checked on
+the associated graded. The shift in~(1) preserves evenness.
+
+Now suppose the stabilizers on $N$ have less than full rank.
+A slice neighborhood of an orbit with stabilizer $H$ retracts
+equivariantly to $G/H$. The map from $H^*(BG)$ to its ordinary
+equivariant cohomology is therefore restriction to $H^*(BH)$,
+which has a nonzero kernel by the rank inequality. Indeed,
+restriction to maximal tori gives the respective ranks as the
+transcendence degrees of these rings. For disconnected $H$
+one takes a maximal torus of $H^0$ and uses that invariants
+under the finite component group have the same transcendence
+degree. A nonzero class in the
+kernel annihilates compactly supported equivariant cohomology
+on the neighborhood and on every smaller invariant open set,
+by the action of ordinary cohomology on cohomology with
+compact supports.
+
+Mayer--Vietoris now gives a torsion module on any finite
+union of slice neighborhoods. Every compactly supported
+class comes by extension from such a union, so the entire
+module is torsion. We need no common annihilator for all
+of $N$. Forgetting the tags maps this torsion module to the
+free module computed above. By $H^*(BG)$-linearity the map
+vanishes, proving~(2).
+
+\emph{Evaluation.}
+Assume the input action is locally free. In current degree
+$-\dim G$ the degree of $\beta$ is $\dim N-\dim G$, the
+dimension of the quotient. Choose a connection $A$ for the
+input action on $N$. Substitution of $A$ and its curvature
+into $\beta$ involves only multiplication of distributions
+by smooth forms. The resulting basic distributional form
+descends to the quotient. Indeed, on the product of a slice
+with $G$, horizontal invariant distributions are pulled back
+from the slice, and the slice forms respect the finite
+isotropy group.
+
+Define $\operatorname{ev}$ by integrating this top-degree
+form on the quotient, including the usual orbifold weights
+for the full stabilizers. Equivalently, wedge the substituted
+form with the orbit volume form $\upsilon_A$ and integrate
+on $N$. Here $\upsilon_A$ is vertical in the connection
+splitting and pulls back under each orbit map from $G$ to
+Haar volume of total mass one. Thus an orbit with stabilizer
+$H$ has volume $1/|H|$. Stokes' formula on the quotient
+shows that evaluation vanishes on boundaries. Interpolation
+of connections gives independence of $A$ on cycles.
+
+To see naturality, expand $\beta=\sum_w\beta_w\otimes w$ in a
+homogeneous Weil basis and denote the $w$-coefficient of
+$K(\omega)$ by $K_w(\omega)$. Write $w(A)$ for the substitution
+of $A$ and its curvature. Then
+\[
+ \operatorname{ev}([K])
+  = \sum_w \int_N \beta_w\wedge w(A)\wedge\upsilon_A
+  = \sum_w (-1)^{|w|(|w|+\dim G)}
+                       K_w\big(w(A)\wedge\upsilon_A\big).
+\]
+The sign moves $w$ past the test and is independent of
+$\dim N$. Given an equivariant map, use the pullback of the
+target connection on the source. All the displayed tests
+then pull back, including the orbit volume form. Restriction
+to ordinary tests commutes with pushforward, so the two
+evaluations agree.
+
+For a geometric cycle from Section~\ref{D:corr}, pull $A$ back
+to the stabilized charts along their maps to $N$. Inserting the
+chart integrals for $K_w$ into the last formula amounts to
+substituting this connection in the equivariant Thom forms
+and wedging the result with orbit volume. Thus evaluation integrates the
+Thom forms of the quotient bundles on the quotient charts.
+This proves~(3).
+\end{proof}
+
+\begin{remark}
+Consider an isolated compact problem of unframed index zero,
+with free effective gauge action and no breaking terms.
+Evaluation gives its degree divided by eight. Indeed, stabilize
+on the effective quotient and lift the stabilization to the
+framed problem. The integral on the effective quotient computes
+the relative Euler class defining the degree. Each full
+stabilizer is the ineffective subgroup of order eight.
+
+One may prescribe this stabilization in our construction.
+Take a single list of thick columns with cutoffs in configuration
+slices, sufficient for surjectivity near the compact zero set.
+Include all the columns on overlaps, leaving inactive parameters
+free. Equivalently, to compare this choice with local
+stabilizations, combine the lists, turn on the new sources,
+then turn off the old ones. For sufficiently small parameter
+radii the Thom forms have compact support in the interior
+reduction throughout the interpolation. Stokes' formula gives
+equality of the integrals, also when the radii vary by radial
+interpolation.
+\end{remark}
+
+\subsection{Eliminating the cylinder terms}
+
+\begin{proposition}[Connected-sum law on a finite diagram]\label{D:product}
+Fix a finite diagram of punctured problems, paths and stretches,
+and finite upper charge bounds for the comparisons. After including
+the necessary factors and enlarging decoration spaces, one can
+assign series of cohomology classes $C_P$ to the main problems
+so that, in the specified ranges,
+\[
+ C_{P_0}=C_{P_1}\quad\text{along a path},\qquad
+ C_{P\# Q}=C_P C_Q\quad\text{along a stretch}.
+\]
+The coefficient at $q$ has current degree $-I(q)$ on the space
+of decorations satisfying the tag conditions for $q$. The lower charge bounds of the
+individual problems persist.
+\end{proposition}
+
+\begin{proof}
+
+We first give the algebraic construction, then check that all
+its coefficients and comparisons can be realized in one finite
+diagram. The same cylinder series $B$ occurs in every boundary
+equation. We seek an invertible series $U$ on transports alone,
+of total degree zero, such that
+\[
+                       U_0=1,\qquad dU=BU .
+\]
+Use only nonnegative charges in $U$, ordered by the sum of
+their coordinates. At each nonzero charge $q$ we must solve
+\[
+             dU_q=\sum_{0<v\le q}B_v U_{q-v}.
+\]
+The right side uses only earlier coefficients. Its differential
+is the coefficient at $q$ of $B^2 U-B\,dU$, which vanishes by
+induction and $dB=B^2$. Its current degree $1-I(q)$ is odd,
+so it has a primitive by Lemma~\ref{D:current}(2). The
+constant term makes $U$ formally invertible, with inverse
+also supported on nonnegative charges.
+
+Since $dU^{-1}=-U^{-1}B$, Proposition~\ref{D:boundary} gives
+\[
+ d(U^{-1}\Phi U)=0,\qquad
+ d(U^{-1}HU)=U^{-1}(\Phi_{\rm end}-\Phi_{\rm start})U .
+\]
+Define $C_P=[U^{-1}\Phi_P U]$ coefficient by coefficient.
+The second identity proves invariance along paths. At the
+split end of a stretch,
+\[
+ U^{-1}\Phi_P\Phi_Q U
+       =(U^{-1}\Phi_P U)(U^{-1}\Phi_Q U),
+\]
+which proves multiplicativity.
+
+\emph{Targets of the products.}
+A coefficient at $q$ in $U^{-1}\Phi_P U$ uses a coefficient
+of $\Phi_P$ at some $q'\le q$. Its tag thus satisfies every
+condition required at $q$. Composition on the right adds
+no tags, and composition on the left conjugates the tag
+stabilizer at generic $t$. Hence the product takes values
+in the required open decoration space. The same applies
+to $H$. Even the cancellation of $UU^{-1}$ between two
+factors takes place in the stated targets. By associativity
+we may first multiply the middle factors on transports alone
+and then compose with the tagged factors.
+
+Endpoint comparisons may embed the tags in a larger list.
+Padding with zeros preserves the open conditions and commutes
+with polynomial transport. Thus we can substitute the result
+of a stretch inside another product. Two placements of the
+same list induce the same map on cohomology after further
+enlargement. Indeed rotate the first placement into a disjoint
+copy by putting $\cos s$ times the tag in the first and
+$\sin s$ times the tag in the copy, for $0\le s\le\pi/2$.
+Rotate from there into the other placement. At least one
+scalar is nonzero throughout, so the stabilizer conditions
+persist. Pullback of tests and integration over the interval
+give the corresponding chain homotopy.
+
+\emph{Choice of charge ranges.}
+The componentwise lower bounds from Section~\ref{D:trees}
+depend only on the chosen equations. The perturbations take
+place in germs of the original solution sets, and conjugation
+adds only nonnegative charges. Thus a bound for a single
+problem persists under both operations. For paths and
+stretches take lower bounds that also cover their endpoints,
+including the products at infinity.
+
+Given an upper bound $b$ for a product and lower bounds $a_i$
+for its factors, every contributing decomposition satisfies
+\[
+             \sum_i q_i\le b,\quad q_i\ge a_i
+             \quad\Longrightarrow\quad
+             q_j\le b-\sum_{i\ne j} a_i .
+\]
+Apply this rule to each desired comparison, working back
+through any iterated products. For each single problem
+take an upper bound covering all the resulting demands.
+Include all charges in the rectangles between lower and
+upper bounds, extending by zero below the lower bounds.
+This covers the smaller main charges occurring in cylinder
+breaks and in conjugation. The differences between upper
+and lower bounds also bound all the cylinder charges needed,
+so the recursion for $U$ need only be carried to finite
+order.
+
+Include all the required cylinder problems and face factors,
+then carry out the simultaneous constructions on this finite
+diagram. Polynomial degrees in the decorations can be increased
+finitely many times to accommodate the products and primitives.
+The comparisons require a common choice of $B$ and $U$ within
+the diagram. They impose no compatibility with choices for
+an earlier diagram.
+\end{proof}

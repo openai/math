@@ -1,0 +1,78 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,mathrsfs,bm}
+\usepackage[letterpaper,textwidth=5.88in,textheight=9in,centering]{geometry}
+\usepackage{tikz,tikz-cd,booktabs,array,longtable,tabularx,enumitem,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=green!30!black,urlcolor=blue!45!black,pdfauthor={OpenAI},pdftitle={The exact Yamabe invariant of an exotic four-sphere},bookmarksopen=false,bookmarksdepth=2]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {-.6\baselineskip\@plus-.2\baselineskip\@minus-.2\baselineskip}{-.5em}%
+  {\normalfont\itshape}}
+\makeatother
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\renewcommand\baselinestretch{1.065}\raggedbottom
+\title[The exact Yamabe invariant of an exotic four-sphere]{The exact Yamabe invariant of an exotic four-sphere}
+\author{OpenAI}
+\date{}
+
+\usetikzlibrary{decorations.markings,patterns}
+\input{E-refs}
+\begin{document}
+\begingroup% initialize fonts before first shipout
+ \setbox0=\hbox{$x$\itshape x\small $x$\itshape x\footnotesize $x$\itshape x}\endgroup
+\begin{abstract}
+We construct a smooth homotopy four-sphere with Yamabe invariant
+$-8\sqrt{2}\,\pi$. Every conformal class has strictly smaller Yamabe
+constant. The sign distinguishes this sphere from the standard one,
+disproving the smooth four-dimensional Poincaré conjecture.
+For the upper bound we prove that a nonabelian monopole degree
+is nonzero modulo three and rule out equality in the resulting
+scalar curvature estimate by a holonomy argument. For the lower
+bound we construct metrics that agree on exhausting compact
+sets with a complete K\"ahler--Einstein metric on an open surface.
+\end{abstract}
+\maketitle
+\tableofcontents
+\input{E-introduction}
+
+\input{E-equations}
+\input{E-curvature}
+\input{E-topology}
+\section{The canonical orbit and its cyclic symmetry}\label{sec:orbit}
+We turn to the nonvanishing assertion used in
+Section~\ref{sec:curvature}. The moment inequality, which there
+bounds the scalar curvature, will now select the spinor of a
+local model solution. When the complex moment vanishes and the
+spinor norm is fixed and positive, the minimizers of $|M|$
+form a single gauge orbit. We need a quadratic lower bound
+transverse to this orbit to estimate how closely solutions
+follow the model. We also need to identify nearby spinors
+across a cut. The finite stabilizer of the orbit makes this
+identification ambiguous. We remove the ambiguity by passing,
+modulo three, to the equations fixed by a cyclic symmetry.
+\input{E-shell}
+\input{E-fixed}
+\input{E-calibration}
+\input{E-cutting}
+\input{E-geometry}
+\input{E-polygons}
+\input{E-cone}
+\input{E-degeneration}
+\input{E-bib}
+\end{document}

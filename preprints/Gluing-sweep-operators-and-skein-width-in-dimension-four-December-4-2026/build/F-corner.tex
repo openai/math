@@ -1,0 +1,39 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,
+  wire/.style={blue!60!black,line width=1.1pt},
+  slot/.style={teal!60!black,fill=teal!25,thick},
+  jcolor/.style={red!55!black}]
+% horizontal rim level coordinate. inward y vertical, z suppressed. b left in right bank
+\foreach \x/\j in {0/1,6.8/3.5}{
+\begin{scope}[xshift=\x cm]
+\fill[gray!9] (0,0) rectangle (5.8,3.2);
+\draw[thick] (0,0)--(5.8,0) node[below left] {rim};
+\draw[jcolor,thick] (\j,0)--(\j,3.2) node[above] {join};
+\draw[wire] (5.8,1.5)--(3.5,1.5) to[out=180,in=90] (2,0);
+\draw[slot] (1.7,-.1) rectangle (2.3,.1);
+\node[below] at (2,-.1) {$b$};
+\node[jcolor,right] at (\j,2.7) {$u$};
+\draw[jcolor,line width=2pt] (\j,2.4)--(\j,3);
+\end{scope}}
+\draw[->] (6,1.5)--(6.6,1.5);
+\begin{scope}[xshift=6.8cm]
+\draw[orange,line width=7pt,opacity=.55]
+ (3.49,1.5) to[out=180,in=90] (2,.13);
+\draw[slot] (3.4,1.2) rectangle (3.6,1.8);
+\node[right] at (3.62,1.23) {$d$};
+\node[anchor=east] at (2.5,1.6) {$d\to b$};
+\end{scope}
+\end{tikzpicture}
+\caption{Moving the cut past the disk input \(b\). The horizontal
+coordinate orders the levels and the vertical coordinate runs
+inward from \(\partial M\). The coordinates along \(\partial Q\)
+and the thickening interval are suppressed. At left the blue curve
+shows the common projection of the wires continuing the ends
+of \(b\) on the upper and lower faces.
+At right a new disk input \(d\) lies beside the old joining
+index \(u\). The orange strip carries the arrow \(d\to b\)
+around the corner. Contracting over \(d\) recovers the original
+input.}
+\label{F:corner}
+\end{figure}

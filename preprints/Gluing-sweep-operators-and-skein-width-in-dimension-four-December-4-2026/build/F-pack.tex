@@ -1,0 +1,235 @@
+\section{Skein width and a packing criterion}
+
+So far we have used width to reduce the family of links
+on a cut. We now measure the width of a filling in the
+four-manifold itself and ask how many linearly independent
+classes can have small width. Counting diagrams on a fixed
+triangulation gives an upper bound. Disjoint embeddings give
+a lower bound, since in each copy we can independently choose
+between a surface and the vacuum. To compare the two bounds
+we use the area of the embedded surfaces to control their width.
+
+Fix a compact connected oriented smooth four-manifold \(W\) with
+nonempty boundary and a smooth triangulation. We use the unlifted
+evaluation \(K_W(e)\) at the empty link over \(\mathbb C\).
+Arrange the input balls of an ordinary filling off the
+three-skeleton and its surface disjoint from the edges and
+transverse to the triangles. The \emph{skein width} of this
+presentation is the total number of intersection points with
+the triangles. Geometrically, the triangles are transverse disks
+for the dual two-handles. For each integer $n\ge0$, let $D_W(n)$ be the dimension
+of the subspace of $H^{0,0}K_W(e)$ spanned by the images of
+ordinary fillings of bidegree $(0,0)$ admitting a presentation
+of width at most $n$.
+
+\begin{theorem}[Dimension and area bounds]\label{F:width}
+The width-zero subspace is spanned by the vacuum. For \(n>0\),
+\[
+             \log(1+D_W(n))\le C n^2\log(2+n),
+\]
+where \(C\) depends only on the triangulation. For any fixed
+Riemannian metric there is a constant \(C'\) such that a closed
+framed surface of area at most \(A\), without input labels and
+of bidegree \((0,0)\), represents a class in the subspace of
+width at most \(\lfloor C'A\rfloor\).
+\end{theorem}
+
+\begin{proof}
+\emph{Cutting away the two-skeleton.}
+Up to motion, the data of at most $n$ framed intersection
+points on the triangles allow at most $\exp(O(n))$ choices.
+Indeed, one can record for each point its triangle and sign.
+Points in a triangle interior can move past one another and
+the framings of a given sign vary in a connected space.
+
+Fix one such choice. Excise a regular neighborhood of the
+two-skeleton and the boundary. For each filling we may shrink
+the neighborhood, straighten the surface to transverse disks
+over the intersection points, then return to the original
+neighborhood by isotopy. In the product of each triangle interior with a normal
+disk, motions of the points extend to isotopies carrying the
+transverse disks along.
+
+At fixed intersection data we thus glue a fixed collection of
+disks to a class on the complement, with fixed framed boundary
+link. Since ordinary gluing is represented at length zero, the
+dimension contributed by these fillings is bounded by the
+dimension of the corresponding cap cohomology on the complement.
+The class on the complement has $h=0$ and quantum degree
+bounded above by $O(n)$.
+Indeed, each disk contributes $-1$ to $q$ and gluing
+along circles adds no further shift.
+
+The complement consists of four-balls glued across disjoint three-balls
+at interior tetrahedra. Each transverse disk contributes a bounded
+number of link ends on the interfaces, determined by the number of
+tetrahedra incident to its triangle. Thus there are $O(n)$ ends in all.
+On each interface use the matching generators of
+Lemma~\ref{rat:disk-basis}. The Catalan bound on noncrossing matchings
+gives $\exp(O(n))$ choices for the full tuple of generators. Their Hom
+cohomology is concentrated in $h=0$. For \(n=0\) the empty link
+generates each interface category with scalar endomorphisms, and the
+four-ball entries are vacuum lines. This proves the first assertion.
+
+\emph{Counting the bar terms.}
+For a given tuple of generators, the cohomology of each four-ball
+entry has total dimension at most $\exp(O(n^2))$ and
+is supported in $|q|=O(n^2)$. To see this, place the
+interface webs and the fixed exterior tangle in a ball
+in the boundary of the four-ball. By the product-cap formula
+we compute the entry by taking Hom from the empty tangle. The exterior consists of
+parallel strands following fixed framed arcs, with the ends
+grouped by triangle. Cable a fixed diagram of these arcs,
+placing the slot webs in disk windows. The cables have
+\(O(n^2)\) crossings, and any reordering of the \(O(n)\) ends
+can also be achieved by a braid of at most quadratic crossing
+number. Resolving the blue crossings gives at most
+$\exp(O(n^2))$ terms with shifts of size $O(n^2)$.
+Each term has $O(n^2)$ bare arcs and circles, so the
+disk bases give both bounds. Product cylinders inserted for self-gluings
+satisfy the same estimates.
+
+This bounds the contributions of the four-balls. To control the lengths
+of the gluing bars, normalize them and take internal cohomology.
+Lemma~\ref{rat:disk-basis} gives strictly positive quantum degree for
+every basis arrow that remains after identities are removed. The number
+of four-balls is fixed, the total shift from the interfaces is $O(n)$,
+and the required output has quantum degree bounded above by $O(n)$.
+Hence the sum of the arrow degrees is $O(n^2)$. It matters here that a
+small quantum degree also limits how much a matching can change in one
+step.
+
+For a fixed source matching and quantum degree \(s>0\), there
+are at most \((2+n)^{C_1s}\) choices of target matching and
+basis arrow. Indeed, on closing source against target, a
+circle with \(k\) source edges contributes \(k-1\) to the
+minimum degree. For \(k\ge2\) we have \(k\le2(k-1)\), so at
+most \(2s\) source edges can be rematched. Choosing these
+edges and re-pairing their endpoints takes at most
+\((2+n)^{O(s)}\) choices. Each dot contributes two to the degree. Placing at
+most $s/2$ dots on $O(n)$ circles costs at most another
+factor of $(2+n)^{O(s)}$.
+
+Choose the initial matchings and distribute the total quantum degree
+among the arrows in the finitely many bars. Compositions of integers up
+to $O(n^2)$, with separators for the different bars, give at most
+$\exp(O(n^2))$ choices for the lists of positive degrees. Multiplying
+the successive arrow bounds gives \((2+n)^{O(n^2)}\). The factors for
+the intersection data and the four-ball ranks can be absorbed in this
+estimate. We have thus bounded the total rank in the required degrees on
+the first page of the length filtration. The same bound holds on every
+finite skeleton by the cohomology exact sequences, hence on their
+filtered colimit. Taking logarithms proves the dimension estimate.
+
+\emph{From area to width.}
+Compress \(W\) slightly into its interior with bounded distortion.
+On the resulting compact region use a finite-dimensional family
+of small diffeomorphisms isotopic to the identity whose
+evaluation at each point is submersive. For example, compose
+short flows of finitely many compactly supported vector fields
+spanning each tangent space there. Average over a small box
+of flow times. Almost every image misses the edges and is
+transverse to the triangles.
+
+Write $F_t$ for the motion with flow parameters $t$, and
+$\Sigma$ for the compressed surface. For each triangle $T$
+we count the solutions of $F_t(x)=y$ with $x\in\Sigma$
+and $y\in T$. By submersivity we can solve this equation
+locally for four coordinates of $t$ in terms of $x,y$
+and the remaining parameters. The charts and derivative
+bounds can be chosen uniformly on finitely many patches
+of the compact ambient region and parameter box,
+independently of $\Sigma$.
+
+Fix the remaining parameters. The area formula for the
+resulting map from a patch of $\Sigma\times T$ to the four
+parameter coordinates bounds the integral of the number of
+solutions by a constant times
+$\operatorname{area}(\Sigma)\operatorname{area}(T)$.
+Integrating over the remaining parameters and summing over
+patches and triangles bounds the average intersection
+count by $C'A$, including the distortion from compression.
+Some transverse image therefore has width at most
+$\lfloor C'A\rfloor$. Isotopy preserves its class.
+\end{proof}
+
+\begin{corollary}[Packing and connected-sum powers]
+Suppose \(W\) as above has nonzero vacuum. Let \(B\) be a compact
+connected oriented smooth four-manifold with boundary \(S^3\).
+Fix a closed framed surface in $B$ whose class and the vacuum are
+linearly independent in \(H^{0,0}K_B(e)\).
+For \(r\) disjoint orientation-preserving smooth embeddings of
+\(B\) in \(W\), let \(A_i\) be the area of the image of the
+surface in copy \(i\). Then
+\[
+ D_W(\lfloor C'A\rfloor)
+    \ \ge\ \#\bigl\{I\subseteq\{1,\ldots,r\}:
+                           \textstyle\sum_{i\in I} A_i\le A\bigr\}.
+\]
+In particular the number of copies with individual area at most
+\(A\) is bounded in terms of \(A\) and \(W\) with its fixed metric
+and triangulation.
+
+If \(W=B\) contains \(b>1\) disjoint copies of itself as above,
+and the two-dimensional Jacobians of the embeddings are at most
+\(L>1\), then
+\[
+ \limsup_{n\to\infty}\frac{\log\log(2+D_W(n))}{\log n}
+ \ge \frac{\log b}{\log (b L)} .
+\]
+
+Finally, let $X$ be a closed oriented smooth
+four-manifold whose puncture satisfies the independence
+hypothesis on $B$. If the
+limsup is zero for the puncture of every positive connected-sum
+power, then the powers $\#^m X$ for $m\ge0$ are pairwise
+distinct up to oriented diffeomorphism.
+\end{corollary}
+
+\begin{proof}
+Place the copies in the interior of $W$, shrinking a boundary
+collar of each copy if needed while keeping its surface fixed.
+Join their boundaries to $\partial W$ by disjoint arcs
+in the complement and thicken the arcs to tubes. Since
+each $\partial B$ is a three-sphere, cutting along the
+punctured boundaries extended along these tubes exhibits
+$W$ as a boundary connected sum of the copies of $B$ and
+a remaining piece. Excision across the resulting three-balls
+with empty ends gives a tensor product over the field.
+The vacuum of the remaining piece is nonzero, since it is
+a factor of the global vacuum.
+
+For each subset $I$ tensor this vacuum with the surface class
+in the factors indexed by \(I\) and the vacuum
+in the others. All these tensors are independent. Their
+representatives are unions of area \(\sum_{i\in I}A_i\), to
+which Theorem~\ref{F:width} applies.
+
+Iterating the embeddings \(k\) times yields \(b^k\) copies
+with total surface area at most \(A_0(bL)^k\), where \(A_0\)
+is the original area. At this area the first bound counts
+all \(2^{b^k}\) subsets. With $n_k=\lfloor C'A_0(bL)^k\rfloor$ we obtain
+\[
+  \log\log(2+D_W(n_k))\ge k\log b+\log\log 2,
+  \qquad \log n_k=k\log(bL)+O(1).
+\]
+This proves the limsup bound.
+
+Punctures of positive powers inherit the independent classes by the same
+tensor product. If $\#^p X$ and $\#^{p+d}X$ are orientation-preservingly
+diffeomorphic for $p,d>0$, adding further summands makes the powers
+periodic with period \(d\) from \(p\) onward. Choose \(m\ge p\)
+divisible by \(d\). Then powers \(m\) and \(2m\) agree. The puncture of
+$\#^{2m}X$ is the boundary connected sum of two punctures of $\#^m X$.
+The diffeomorphism thus gives two disjoint embeddings of the latter
+puncture in itself. Compactness gives a finite bound $L>1$ on their
+two-dimensional Jacobians, so the limsup is positive. The zeroth power
+$S^4$ has a one-dimensional evaluation on its puncture, which
+distinguishes it from all positive powers.
+\end{proof}
+
+The upper bound in Theorem~\ref{F:width} gives a limsup of at most $2$.
+To apply the last criterion one would need a sharper bound for the
+punctures in question. For certain homotopy spheres,
+Theorem~\ref{M:power} of \cite{paperM} proves distinctness of powers by
+a different argument.

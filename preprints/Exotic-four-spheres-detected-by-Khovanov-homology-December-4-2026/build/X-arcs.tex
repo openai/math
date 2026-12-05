@@ -1,0 +1,279 @@
+\subsection{Changing the flag and recovering the arc group}
+\label{an:arc-reflection}
+
+Pass to scalar degree zero. Write $I$ for the inverse image of the
+upper triangular Borel under $P\to\mathrm{PGL}_2$, and put
+$J=\mathrm{PGL}_2[[u]]$. The two descriptions of the radial heart now
+give an automorphism $\sigma$ of $I$ with its grading torus. Indeed,
+the underlying associative tensor fiber is the same in these
+descriptions, and the kernel of the action on shifts of the unit is
+$I$ in both. The gradings $(n,q_*)$ on the common fiber specify the
+torus sections in the two reconstructions. On a radial line, the two pairs
+of weights for these tori are $(n,q_*)$ and $(-n,q_*-n)$. In
+particular the induced transformation on weights, in either
+direction, is
+\begin{equation}\label{an:two-weight-actions}
+                  (t,q)\longmapsto(-t,q-t).
+\end{equation}
+
+\begin{lemma}[Flag reflection]\label{an:flag-reflection}
+For some $c\in k^\times$, the homomorphism
+$\nu:P\to J$ determined by the moving wire satisfies
+\[
+ \nu(\sigma(x))=w_c\nu(x)w_c^{-1},\qquad
+ w_c=\begin{pmatrix}0&1\\cu&0\end{pmatrix}
+ \quad (x\in I).
+\]
+The equation holds on projective matrices over Laurent series and
+is an identity of morphisms.
+\end{lemma}
+
+\begin{proof}
+Keep the radial strand at color zero and give the parallel wire
+$V(u)$ color $u$. Switching their crossing identifies the two
+placements over $k((u))$. Restriction along $I$ computes each
+placement on the representation family over every $k[u]/(u^a)$.
+Compare the placements of the balanced pair
+$V(u)\otimes V(u)^\vee$ by using the switch and its inverse.
+This places the comparison in scalar degree zero, where the
+two descriptions of the radial fiber have the same tensor
+structure. In each description separately we can use duality
+in scalar degree one to identify the pair with the matrix
+algebra of $V(u)$.
+
+The passage of the pair has degree zero and preserves this
+algebra structure. For multiplication we contract the adjacent
+dual cores in a product of two pairs. The contraction commutes
+with passage past the radial strand. Indeed, the bent
+evaluation cuts to the identity along the cap. Isolate the
+crossings near the radial strand in a disk. After separating
+colors, cups and caps there are pure, and slide through the
+two opposite switches by Lemma~\ref{eval:passage}. We order
+the passage by colors so that the reverse passage uses the
+inverse. Away from this disk use ordinary interchange.
+
+To use the affine crossing identities on the formal family,
+first clear the poles of the two comparison maps by multiplying
+by powers of $u$. Any identity holding after inversion also
+holds before inversion after multiplication by a further
+power of $u$. At every Artin order the resulting morphisms of
+heart objects are intertwiners on free fibers. They give compatible
+matrices over $k[[u]]$, satisfying the intertwining equations with
+coefficients in $\mathcal O(I)[[u]]$. After $u$ is inverted their
+compositions are the identity and they respect products, since
+these equations hold for the localized crossing comparison. Thus
+one can compute with the resulting algebra isomorphism on the
+fiber, retaining both $n$ and $q_*$.
+
+In the plus convention the upper matrix unit $E_{12}$ has
+$(n,q_*)=(2,0)$. In the minus convention the matrix unit with
+$n=2$ is $E_{21}$, with $q_*=2$. Since $u$ has $q_*=-2$, the
+isomorphism must send $E_{12}$ to $cu E_{21}$ for some nonzero
+constant $c$. Similarly $E_{21}$ maps to a scalar multiple of
+$u^{-1} E_{12}$. The identities
+$E_{12}E_{21}E_{12}=E_{12}$ and $E_{ii}=E_{ij}E_{ji}$ for
+$j\ne i$ fix this scalar as $c^{-1}$ and interchange the two
+diagonal idempotents. This is precisely conjugation by $w_c$.
+The conjugation action on the matrix algebra is faithful for
+projective matrices, which proves the equation for the group
+morphisms.
+\end{proof}
+
+\paragraph{Surjectivity at finite jet order}
+The reflection determines the image of $P$ at every jet order.
+The constant upper root group belongs to $I$. Conjugation by $w_c$
+takes $1+a u^j E_{12}$ to $1+ca u^{j+1}E_{21}$. The constant
+Weyl element, which lifts under the splitting on constants, brings
+the latter root to the upper root. Every preimage of an upper root
+element lies in $I$, by evaluation at $u=0$. Alternating the two conjugations therefore gives lifts of
+upper and lower elementary matrices with coefficient $au^j$ for
+every $a\in k$ and $j\ge0$. Products in a root group give arbitrary polynomial
+coefficients. Over $k[u]/(u^N)$ the elementary matrices generate
+$\mathrm{SL}_2$ by Gaussian elimination, and every projective matrix
+there has a determinant-one representative because the ring is local,
+$k$ is algebraically closed, and $2$ is invertible. Thus the image
+of $P(k)$ contains the points of every finite jet group after
+projection. These jet groups are smooth, so $\nu^*$ is injective on
+each of their coordinate rings and hence on $\mathcal O(J)$. A
+commutative Hopf algebra over a field is faithfully flat over a Hopf
+subalgebra \cite{Takeuchi}. Consequently $\nu$ is faithfully flat.
+
+\paragraph{The kernel of the formal representation}
+Let $K=\ker\nu$. This closed subgroup of the positive kernel $U$
+is stable under $\sigma$ by Lemma~\ref{an:flag-reflection}, and
+normality in $P$ makes it stable under the constant Weyl symmetry.
+On the weights of $\mathcal O(K)$ the latter sends $(t,q)$ to
+$(-t,q)$. Its composites with \eqref{an:two-weight-actions} give
+$(t,q)\mapsto(t,q+jt)$ for every integer $j$. All internal degrees
+in $\mathcal O(K)$ are nonnegative since it is a quotient of
+$\mathcal O(U)$. If $t\ne0$, one of the integers $q+jt$ is negative.
+Thus every weight has $t=0$.
+
+Conjugation on $H^1(K,k)=\operatorname{Hom}(K,\mathbb G_a)$
+factors through $J$. The constant diagonal torus acts trivially
+by the preceding weight calculation. It normally generates a dense
+subgroup in $J$. Indeed the commutator of
+$\operatorname{diag}(\lambda,\lambda^{-1})$ with an upper
+elementary matrix rescales its root coefficient by $\lambda^2-1$.
+Choose $\lambda^2\ne1$ and use the Weyl conjugate for the
+lower root. These elementary matrices surject on every finite jet
+level. The rational $J$-representation $H^1(K,k)$ is therefore
+trivial. The low-degree Hochschild--Serre sequence for $1\to K\to P\to J\to1$
+and $H^1(P,k)=0$ give an injection
+\begin{equation}\label{an:kernel-primitives}
+                       H^1(K,k)\lhook\joinrel\longrightarrow H^2(J,k).
+\end{equation}
+Here all internal degrees are retained. The sequence applies to these
+affine group schemes by fpqc descent along the point atlas of $BJ$.
+The fiber of $BP\to BJ$ at the atlas is $BK$, whose affine bar
+cochains commute with flat base change.
+
+\begin{lemma}[Cohomology of rank-two arcs]\label{an:arc-cohomology}
+Over an algebraically closed field, the rational cohomology of
+$\mathrm{SL}_2[[u]]$ with trivial coefficients is $k$ in degree zero
+and vanishes in positive degrees. The same holds for
+$\mathrm{PGL}_2[[u]]$ if the characteristic is different from two.
+\end{lemma}
+
+\begin{proof}
+The argument compares two subgroups of a common loop group.
+Both restrictions will be isomorphisms on cohomology. One
+subgroup has only nonnegative rotation weights on functions,
+the other only nonpositive weights. Comparing them will thus
+reduce the calculation to the constant group. Write $\mathbb L$ for the Laurent polynomial
+loop group of $\mathrm{SL}_2$ and $\mathbb P_+,\mathbb P_-$ for the
+polynomial loops in $u,u^{-1}$, respectively. To compare regular
+cochains on $\mathbb L$ and $\mathbb P_+$ we compute the derived
+regular functions on the quotient.
+
+The quotient will be an increasing union of projective
+schemes parametrizing lattices. We first compute their
+structure-sheaf cohomology in quotient coordinates.
+
+Let $Q_d$ parametrize quotients of $A[u]^2$ that are locally free of
+rank $d$ over a test algebra $A$, with characteristic polynomial
+$X^d$ for the action of $u$. Cayley--Hamilton embeds $Q_d$ as a
+closed subscheme of the finite Grassmannian of quotients of
+$(k[u]/u^d)^2$ for $d>0$. Framing the quotient vector space identifies
+its frame bundle with the open set of triples $(T,v_1,v_2)$ where
+$T$ is a nilpotent $d\times d$ matrix and $v_1,v_2$ generate its
+$k[T]$-module. The nilpotent cone here lies in the space of all
+matrices. The characteristic coefficients cut it out as a complete
+intersection, since its codimension is $d$ by Jordan form. The regular
+nilpotent orbit is dense, its complement has codimension at least
+two, and the companion matrix section of the characteristic polynomial
+map proves smoothness there. Serre's criterion gives normality.
+Normality and integrality descend to $Q_d$ from the frame bundle.
+
+\emph{The projective stages of the quotient.}
+We prove $R\Gamma(Q_d,\mathcal O)=k$ by induction starting with
+$Q_0$ a point. Consider the incidence space of successive rank
+$d$ and $d-1$ quotients. Its projection to $Q_{d-1}$ is a projective
+line bundle. In fact the kernel lattice of a rank $d-1$ quotient
+is locally free of rank two along the affine $u$-line, as follows
+from the length-one resolution of the quotient by $uI-T$.
+An additional quotient line of this lattice at $u=0$ gives exactly
+the required refinement. For the projection $f$ to $Q_d$ the fiber
+over $(T,v_1,v_2)$ is the scheme of lines in $\ker T$. Indeed the
+characteristic polynomials force the line to be killed by $u$.
+Conversely, cancellation of $X$ forces the remaining characteristic
+polynomial to be $X^{d-1}$. There are at most two Jordan blocks
+since the module has two generators. Thus each fiber is a reduced
+point or projective line. The map is an isomorphism over regular
+nilpotents, so normality gives $f_*\mathcal O=\mathcal O$. The
+successive layers on infinitesimal neighborhoods of a closed fiber
+are quotients of finite sums of its structure sheaf, obtained by
+pulling back generators of powers of the maximal ideal in the base.
+Such quotients have no higher cohomology on a point or projective
+line. The theorem on formal functions gives $R^i f_*\mathcal O=0$ for $i>0$.
+Computing cohomology by the two projections proves the induction.
+
+\emph{Identifying the quotient.}
+The scheme $Q_{2m}$ also parametrizes lattices in $u^{-m}A[u]^2$
+of determinant $A[u]$ inside $A[u,u^{-1}]^2$. In the given
+coordinates the determinant condition is the Fitting ideal
+$(u^{2m})$ for the quotient. A determinant-one Laurent matrix with
+poles bounded by $m$ gives such a lattice by taking its columns.
+Its matrix in the ambient coordinates has determinant $u^{2m}$,
+so remains injective after every base change in $A$. The quotient
+is flat over $A$ and is killed by $u^{2m}$. Reducing its matrix
+presentation modulo $u^{2m}$ presents it over a finite free
+$A$-algebra, hence it is finitely presented over $A$. Its rank on
+every fiber is $2m$, and its characteristic polynomial generates
+the zeroth Fitting ideal as an $A[u]$-module, giving $X^{2m}$.
+Conversely the universal oriented lattice admits an oriented
+polynomial frame locally on $Q_{2m}$. At a closed point choose
+such a frame over the principal ideal domain $k[u]$. Use this matrix of Laurent polynomials, constant in
+the base parameters, as the transition function to glue the lattice to a trivial bundle over
+the other chart of the projective line so the bundle on that fiber
+is trivial. Cohomology and base change give a rank-two direct image
+and an invertible evaluation map near the point. A unit rescales
+the resulting frame to have the given determinant. Two such frames
+differ by right multiplication by $\mathbb P_+$. Enlarging the pole
+bound now identifies $\varinjlim_m Q_{2m}$ with the Zariski sheaf
+quotient $\mathbb L/\mathbb P_+$.
+
+\emph{Comparing the two halves of the loop group.}
+The stabilizer of the standard lattice is $\mathbb P_+$.
+Thus the action nerve for $\mathbb L$ on $\mathbb L/\mathbb P_+$
+presents $B\mathbb P_+$, and forgetting the lattice induces
+$B\mathbb P_+\to B\mathbb L$. In every simplicial degree, projection from the action nerve of
+$\mathbb L$ on this quotient to the nerve of $\mathbb L$ induces
+an isomorphism on derived regular functions. To see this, multiply
+each $Q_{2m}$ by the affine stages of $\mathbb L^j$. Flat base
+change over $k$ gives the functions of the affine stage, concentrated
+in degree zero, by the cohomology calculation. Take the inverse
+limits over the two filtrations. For the powers of the loop group
+themselves the countable affine degree cutoffs have surjective
+restriction maps on functions, so their ordinary inverse limits
+compute their derived functions. Totalizing the two nerves and
+using Zariski descent for the local frames gives the
+quasi-isomorphism on regular cochains for restriction from
+$\mathbb L$ to $\mathbb P_+$. Inversion of $u$ gives the same
+assertion for $\mathbb P_-$.
+
+We compare one weight at a time, since inverse limits
+of rings of functions need not decompose as direct sums of
+weights. Give the $j$th arc coefficient loop-rotation weight $j$
+(half of its internal degree). Projection onto each weight on
+the ordinary coordinate algebra at a finite stage commutes with
+restriction and with the nerve operations. It therefore defines
+a split idempotent of the inverse-limit complexes, preserved by
+both quasi-isomorphisms. In weight $w\ge0$ the positive-half
+cochains agree with those of $\mathrm{SL}_2[[u]]$. Indeed, once
+the polynomial cutoff reaches $w$, only coefficients of degrees
+at most $w$ can occur and the determinant relations in these
+degrees have stabilized. The negative half has no positive weight
+functions. In weight zero both halves give the usual rational
+cochains of $\mathrm{SL}_2$, whose positive cohomology with
+coefficients in $k$ vanishes by standard--costandard
+orthogonality at highest weight zero. Rational cochains on the arc
+group are the direct sum of their weight spaces. This proves the
+first assertion. When $2$ is invertible,
+$\mathrm{SL}_2[[u]]\to\mathrm{PGL}_2[[u]]$ is fpqc surjective
+with constant finite central kernel $\mu_2$. For surjectivity,
+lift the constant term at $u=0$ after an fpqc base change and use
+formal \'etaleness for the successive jets. The kernel is linearly reductive, so passage
+to the quotient preserves the asserted cohomology.
+\end{proof}
+
+\paragraph{Conclusion of Theorem~\ref{thm:odd-annular}}
+Equation~\eqref{an:kernel-primitives} now gives $H^1(K,k)=0$.
+A nontrivial prounipotent group admits a nonzero primitive
+function. Indeed it has a nontrivial finite-dimensional
+unitriangular representation. The first superdiagonal on which
+its coefficients are nonzero contains a primitive, by matrix
+multiplication. Thus $K$ is trivial, and the faithfully flat map
+$\nu$ is an isomorphism. Before taking scalar degree zero,
+$\nu^g$ induces the identity on the constant scalar torus and
+$\nu$ on its fpqc quotient, hence is an isomorphism as well.
+The reconstructed groups are consequently $J$ and the subgroup
+of $\mathrm{GL}_2[[u]]$ with constant determinant.
+
+Finally $R\Gamma(J,D)$ computes the annular endomorphisms of the
+unit by adjunction. This complex is $k$ and the unit map sends $1$
+to the identity. Lemma~\ref{an:arc-cohomology} thus gives
+$R\Gamma(J,D_+)=0$ for $D_+=\operatorname{cofib}(1\to D)$.
+Since $D_+$ starts in degree two, the degree-two group of these
+derived sections is exactly $(H^2_\delta D)^J$. This proves the
+last assertion of Theorem~\ref{thm:odd-annular}.

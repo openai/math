@@ -1,0 +1,223 @@
+\section{The degree of the polygon with turning angle \texorpdfstring{$3\pi$}{3 pi}}\label{sec:cone}
+
+It remains to compute the degree of the disk in
+Proposition~\ref{prop:polygon-reduction} whose rim develops through
+$3\pi$. Its symmetry group includes $T\times C_3$, where $T=T^2$
+acts by translation and the generator of $C_3$ rotates the disk by
+$2\pi/3$. In the development this rotation advances the rim by
+$\pi$ and leaves the torus coordinates fixed. It is distinct from
+the cyclic permutation of gauge factors in
+Proposition~\ref{prop:localization}.
+
+Passing to the translation-invariant fields preserves the signed
+degree. Imposing rotation invariance then preserves it modulo
+three. The resulting equations live on a disk with a cone point,
+and the rotation has six possible lifts there. We deform three of
+the corresponding problems to quotients of the ordinary square.
+For the other three it suffices to show that their signed degrees
+are equal.
+
+\subsection{Fixed configurations and their signs}
+
+\begin{lemma}[Degree on the fixed locus]\label{lem:fixed-degree}
+Let an index-zero oriented Fredholm problem with compact zero set and
+trivial effective gauge stabilizers carry an orientation-preserving
+action of a torus or of a cyclic group of odd prime order. Suppose
+that at every fixed zero there is an equivariant slice, and that
+kernel and cokernel are isomorphic as real representations in each
+nontrivial isotypical summand. Orient the fixed problem by splitting
+off the moving summands with their complex orientations. Its degree
+equals the original degree for a torus action, and the degrees are
+congruent modulo the group order for the cyclic action.
+\end{lemma}
+
+\begin{proof}
+On a slice centered at a fixed zero, the linearized moving operator
+commutes with the action. Each pair of conjugate nontrivial characters
+gives a complex orientation on its real determinant. Reversing the
+choice of character changes this orientation by the parity of the
+complex index, which is zero.
+
+Perturb the fixed equation to be transverse, using finitely many
+local sections of the target bundle near the compact fixed zero set. Extend the perturbations equivariantly using slice
+projection onto the fixed subspace and an invariant cutoff. The
+moving index remains zero by equivariant homotopy invariance. There
+are then finitely many fixed zeros. At each one, an equivariant
+isomorphism from moving kernel to moving cokernel gives a further
+finite-rank perturbation to the normal derivative. Its real
+determinant has the prescribed complex orientation. The zeros are now
+isolated and transverse in the full problem, with their fixed signs.
+For Sobolev slices the compact group acts by bounded operators. One
+can take invariant Hilbert norms and average the finite-rank maps, so
+this argument requires differentiability in the field variable only.
+These perturbations may equivalently be made in relatively compact
+neighborhoods of the zeros in finite-dimensional reductions, as in Section~\ref{sec:cutting}.
+
+The remaining compact zero set contains no fixed point. For a group of
+prime order its action there is free. An ordinary transverse
+perturbation on the quotient lifts, so the remaining contribution is
+a multiple of that prime. For a torus, take elements of arbitrarily
+large prime order converging to an element whose powers are dense in the torus. To construct
+the sequence, approximate its angular coordinates modulo one
+by multiples of $1/p$ for increasing primes $p$. For all sufficiently large $p$
+the resulting cyclic group acts freely on the remaining zeros.
+Otherwise a convergent sequence of fixed points of the generators
+would give a zero fixed by a dense subgroup and hence by the whole
+torus. The contribution of the remaining zeros is divisible by arbitrarily
+large primes and must vanish.
+\end{proof}
+
+\emph{Lifts of the symmetries.}
+A gauge transformation stabilizing a polygon solution is the
+identity on the pinned collar and parallel everywhere. Hence each
+symmetry fixing a gauge class lifts uniquely to a bundle map
+preserving the fields. Uniqueness gives the group law. In the
+collar the canonical frames specify the lift. To recover it at an
+interior point, take a path from the collar to the point and use
+parallel transport along both the path and its image under the
+symmetry. This description gives smooth dependence on the point
+and the symmetry. Using invariant background fields gives
+equivariant slices, on which the fixed problem consists of the
+invariant equations modulo invariant gauges.
+
+Since $T$ acts freely on $T\times D^2$, the bundle with its
+translation lift is pulled back from the disk. In taking this
+quotient we may choose periodic spin frames along the torus.
+Indeed, changing a spin sign also changes the sign in the
+reference diagonal gauge doublet $S^+$. Tensoring both lifts
+with the same flat sign line preserves the combined spin and
+gauge structure, because the center element $-1$ of the diagonal
+$SU(2)$ acts by $-1$ on every summand of~\eqref{eq:reduced-matter}.
+It also preserves the collar identification and relative grade.
+At a class fixed by both groups the lifts commute by uniqueness,
+so the disk bundle inherits the rotation.
+
+Lemma~\ref{lem:torus-index} gives index zero in every torus weight
+of the complexified linearization. At a joint fixed point it gives
+zero as a $C_3$-representation in each weight, including the
+translation-invariant one. The relative orientations
+are preserved by translations and rotations. For translations this
+follows from connectedness, and rotation preserves each relative line
+class and has odd order. Lemma~\ref{lem:fixed-degree} now applies
+successively to $T$ and $C_3$.
+
+\subsection{The possible actions at the center}
+
+Write the quotient disk metric near its center as
+\[
+               dr^2+\beta^2 r^2\,d\varphi^2,\qquad
+                    \varphi\in\mathbb R/2\pi\mathbb Z,
+\]
+with a flat torus as the other factor. For an order-$m$ quotient
+one has $\beta=1/m$. Use a polar spin frame on the universal
+angular cover. Fix the spin part of the generator to be rotation
+through $2\pi/m$. The gauge part is then specified, up to
+conjugation in $SU(2)\times U(1)$, by
+\[
+  \operatorname{diag}(e^{2\pi i x},e^{-2\pi i x}),\quad
+  e^{2\pi i y},\qquad 0\le x\le\tfrac12,\quad y\in\mathbb R/\mathbb Z.
+\]
+A full turn in the polar spin frame acts by $-1$. The necessary and
+sufficient conditions for the combined generator to have $m$th power
+one are therefore
+\begin{equation}\label{eq:cone-order}
+            mx=\tfrac12\pmod 1,\qquad my=0\pmod 1.
+\end{equation}
+Indeed, a constant gauge part satisfying these identities defines
+the lift on the disk in a radial trivialization. Once the spin
+part is fixed, two choices of gauge part define equivalent
+lifts at the center precisely when they are conjugate. The centralizer in
+$SU(2)$ is $SU(2)$ or a maximal torus, according as $x$ is
+central ($x=0,\tfrac12$) or noncentral. Both are connected. Matching the inner
+trivialization to the outer framing on the annulus leaves no
+$SU(2)$ winding, since $\pi_1(SU(2))=0$. The line factor leaves
+an integer clutching number. All these numbers are included. The
+upstairs relative second Chern number is already fixed by pullback
+from the disk with the invariant boundary framing.
+
+For $m=3$ the choices $x=1/6,1/2$ and $y=0,\pm1/3$ give the six
+pairs in~\eqref{eq:cone-order}. We compare them by varying the
+cone angle and the twist, holding the outer rim fixed. The polar
+spin frame rotates by the prescribed spin lift. In this frame
+only the gauge action enters the angular periodicity of the
+spinor. The spin connection contributes the term $1/(2r)$
+to the radial Dirac derivative. The gauge weights are
+\[
+        \lambda\in\{\pm x,\ \pm3x,\ \pm x\pm y\}.
+\]
+The first two pairs come from the symmetric cube and the last
+four weights from the charged doublets in~\eqref{eq:reduced-matter}.
+The spinor frequencies are therefore $\mathbb Z+\lambda$.
+The off-diagonal connection frequencies are
+$\mathbb Z\pm2x$. To keep a common Fredholm domain at the tip, we use compact
+paths on which $x$ either has a fixed central value or stays
+away from both central values. We require
+\begin{equation}\label{eq:cone-allowed}
+ \begin{split}
+ 0<\beta\le 1,\qquad
+ \operatorname{dist}(\lambda,\mathbb Z)&\ge\beta/2
+                          \quad\hbox{for every spinor weight},\\
+ \operatorname{dist}(2x,\mathbb Z)&\ge\beta
+                          \quad\hbox{when $x$ is noncentral}.
+ \end{split}
+\end{equation}
+Use the product of the cone and the flat torus with the ordinary
+equations near the tip. Interpolate to the fixed outer data, keeping
+the base and torus directions orthogonal. Throughout the varying
+region the torus periods are comparable to $W^{-1}$, so on compact
+parameter intervals the exceptional volume is $O(W^{-2})$ as in
+Section~\ref{sec:polygons}.
+
+Write $d_\beta(x,y)$ for the signed degree of the index-zero
+translation-invariant problem on the cone disk, summed over all
+relative clutching numbers of the line. At the six order-three
+lifts we use the orientations induced by the two applications of
+Lemma~\ref{lem:fixed-degree}. With those orientations, the degree
+of the original polygon is congruent to
+\[
+      \sum_{x\in\{1/6,1/2\}}\;\sum_{y\in\{0,\pm1/3\}}
+                          d_{1/3}(x,y)\pmod 3 .
+\]
+
+Figure~\ref{fig:cone-paths} shows the paths we use to evaluate
+this sum. Starting at $x=1/6$ we open the cone to angle $\pi$, where
+its smooth double cover has the rim of the ordinary square.
+For $x=1/2$ we keep the angle fixed and remove the line twist.
+Between endpoints there need be no smooth cover. We next
+construct a Fredholm problem on the cone itself and prove
+compactness along the paths.
+\input{E-fig-cone-paths}
+
+\input{E-cone-tip}
+\input{E-cone-sectors}
+
+\subsection{Nonvanishing on the closed manifold}
+
+\begin{theorem}[The calibrated endpoint]\label{thm:existence}
+The smooth homotopy sphere $X$ of Section~\ref{sec:topology}
+admits a metric and a modification of the four-factor equations
+as in Section~\ref{sec:equations} for which the moduli space
+at charge $q_*=(-1,-1,-1,0)$ is compact and every solution
+has trivial effective stabilizer. The oriented Fredholm degree
+at $q_*$ is $\pm1$ modulo three. At every charge $q\le q_*$
+in componentwise order with $q\ne q_*$ the moduli space is empty.
+\end{theorem}
+
+\begin{proof}
+Use the original crossed geometry of
+Proposition~\ref{prop:geometry}. The modified Dirac equation
+differs from the ordinary one by a smooth gauge-equivariant
+zeroth-order term linear in the spinor and independent of the
+connection. The curvature equation is unchanged. For sufficiently
+large $W$, Corollary~\ref{cor:charge-pinning} gives compactness at
+$q_*$, emptiness below $q_*$ and pinning in a fixed ball on the
+core. Proposition~\ref{prop:localization} then gives trivial
+effective stabilizers and identifies the degree modulo three
+with the reduced count.
+
+By Proposition~\ref{prop:alignment} the reduced count is
+$\pm d(P_{01})d(P_2)d(P_3)$. Proposition~\ref{prop:polygon-reduction}
+gives $|d(P_2)|=|d(P_3)|=1$ and identifies $d(P_{01})$
+up to sign with the degree just computed. This proves the
+claimed congruence at the clean endpoint on $X$.
+\end{proof}

@@ -1,0 +1,298 @@
+\section{Cusp metrics, torus collars and the crossing}\label{Esec:geometry}
+
+We construct metrics and modified equations on the marked filling
+$X$ of Section~\ref{sec:topology}, then use the cutting theorem
+to remove the crossing from the degree calculation.
+The choice of scales is dictated by
+Corollary~\ref{cor:charge-pinning}. At grade zero on $X$ the energy
+$\mathcal E$ on a local cover of multiplicity $M$ is bounded
+by a constant times $M$ times the volume of the exceptional
+region, including its buffers. On the cuts we arrange that
+$M=O(W)$, where $W$ is the coordinate width of an ordinary
+strip. We therefore need exceptional volume $o(W^{-1})$.
+To achieve this we make the strip in the crossed bar longer than
+the ordinary strips.
+
+\begin{proposition}[Metrics on the filled manifold]\label{prop:geometry}
+Write $U=S\setminus D$ for the open log surface. There is a positive
+Hermitian metric $h$ on $(K_S+D)|_U$ whose Chern form gives a complete
+K\"ahler metric $g_0$ on $U$. On punctured-disk covers $g_0$ has uniformly
+bounded geometry and is uniformly equivalent to products of cusp metrics
+in the divisor directions and smooth metrics in the remaining directions.
+The two Hermitian metrics on $K_U$ obtained from $h$ and $g_0$ have
+ratio bounded above and away from zero, with bounded derivatives
+of its logarithm on these covers.
+
+For all sufficiently large $W$, the specified filling $X$ carries
+a smooth metric $g_W$ and equation data as in
+Section~\ref{sec:calibration}. The volumes are uniformly bounded.
+On fixed-size local covers the metrics, their inverses and the
+equation coefficients have uniform derivative bounds. The region
+where the data are not calibrated, together with its buffers, has
+volume $o(W^{-1})$.
+
+Let $K_T\subset U$ be the truncation at depth $T$ in every cusp
+direction. For each large $T$ and all $W$ sufficiently large
+depending on $T$, $K_{2T}$ embeds in $X$. There $g_W$ and $g_0$
+are uniformly comparable with bounded derivatives in the same
+charts. For a constant $C$ independent of $T$,
+\[
+               \operatorname{Vol}_{g_W}(X\setminus K_T)
+                    \le C/T+o_W(1).
+\]
+\end{proposition}
+
+The first two assertions supply the data for the degree
+calculation. The last allows us to replace the metric on
+larger and larger subsets of the core in
+Section~\ref{sec:degeneration}.
+
+We describe the local covers used in the estimates. Lift the
+shrinking circle directions to their universal covers, passing
+first to a sublattice if necessary, and take balls of fixed
+metric radius upstairs. In a cusp or strip chart the multiplicity
+is controlled by counting angular lattice translates that meet
+such a ball. Comparison with boxes in the product metric, on
+slightly smaller and larger balls, gives bounds comparable to
+the ratio of lifted to projected volume. These comparisons
+also give local volume doubling and covers of bounded overlap
+downstairs.
+
+\subsection{Metrics on the log surface}
+
+First construct a cusp metric on $U$ without prescribing the
+geometry of the attaching faces. Since $K_S+D$ is ample
+(Section~\ref{sec:topology}), it carries a smooth orbifold
+Hermitian metric $h_s$ of positive curvature. For instance,
+use a high tensor power to pull back a projective metric and
+take the corresponding root. At a quotient point any missing positivity on
+the uniformizing chart is supplied by a small invariant potential equal
+to $\varepsilon|z|^2$ near its origin and supported in that chart.
+The cutoff annulus lies in the region of strict positivity.
+
+Put
+$t_i=-\log|s_i|$, where $s_i$ is the defining section of a divisor
+component with a smooth normal metric, and shift the $t_i$ by constants
+to make them positive. Set
+\[
+            \eta=-2\sum_i\log(C+t_i),\qquad h_c=h_s e^{-\eta}.
+\]
+Write $\omega_c$ for the curvature form $iF_{h_c}$.
+For $C$ large the terms containing $\partial\bar\partial t_i$ are
+$O(C^{-1})$ in the initial smooth metric and the remaining terms from $\eta$ are semipositive. In the convention $dd^c=i\partial\bar\partial$,
+the curvature form $dd^c(-2\log t)$, $t=-\log|z|$, gives the real
+hyperbolic metric
+\begin{equation}\label{eq:airy-cusp}
+               \frac{dt^2+d\phi^2}{t^2},\qquad \phi=\arg z .
+\end{equation}
+On the universal cover of a cusp, translation in $\phi$ followed by
+rescaling $(t,\phi)$ by the depth of the chart gives bounded metric
+coefficients, inverses and derivatives of each fixed order. Take such
+charts simultaneously in both directions at a double point, first
+passing to the local orbifold cover when necessary. These estimates also
+give finite volume and completeness. In a log frame the squared norm of
+a top form, measured either by $h_c$ or by the metric induced by
+$\omega_c$, is comparable to the product of $t_i^2$ over the
+cusp directions in the chart. The derivatives of the ratio
+are bounded in the same charts.
+
+\emph{Matching the hyperbolic ends.}
+We choose the end data to agree with fixed hyperbolic models near the
+attaching faces. Give the complement of the three special points on
+each component its complete hyperbolic pants metric. At a double point,
+choose branch coordinates restricting to its two hyperbolic cusp
+coordinates and prescribe the product of~\eqref{eq:airy-cusp} in those
+coordinates. At an index-two point lift the cusp coordinates through
+squaring. Both the angle and the depth on the pants are then twice
+their values on the cover, so~\eqref{eq:airy-cusp} is unchanged.
+Such coordinates can be chosen equivariantly by extending their odd
+restrictions on the two coordinate axes on the uniformizing chart.
+
+Along a smooth point of a single component prescribe the norm of
+$dz/z\wedge dw$ by the transverse cusp and the hyperbolic divisor
+coordinate $w$. On overlaps away from a smaller double-point chart,
+a change of normal coordinate shifts $t$ by a bounded amount.
+The tangential hyperbolic prescriptions agree on the divisor, and the
+transverse Taylor errors are exponentially small in $t$. The resulting
+differences of log metric weights are $O(1/t)$, with the same bounds
+for derivatives in the covering charts. A partition of unity on the
+divisor patches these prescriptions, retaining the exact products on
+smaller double-point charts. Their curvature is positive sufficiently
+far out.
+
+The patched weights and those of $h_c$ differ by a bounded
+function with bounded derivatives. Interpolate between them
+with a cutoff varying slowly in $\log(\sum_i t_i)$. The interpolated curvature is a convex
+combination of the two curvatures up to terms containing first or
+second derivatives of the cutoff. These derivatives can be made
+arbitrarily small in the above charts, preserving strict positivity.
+This gives $h$ and $g_0$ in
+Proposition~\ref{prop:geometry}.
+
+On the resulting K\"ahler core we use the Chern connection of
+$h$. The holomorphic identification $(K_S+D)|_U\simeq K_U$
+gives the form $\theta$ of Section~\ref{sec:calibration}.
+Here $d^\nabla\theta=0$ since $\bar\partial^\nabla\theta=0$
+and $\theta$ already has top holomorphic degree.
+The ratio estimate for the two line metrics bounds $|\theta|$
+above and away from zero.
+
+Gluing along a seam is easier in tubular coordinates. Choose a
+smooth connection one-form on its normal circle bundle, equal
+to $d\phi$ in the double-point charts. Substitute this form
+for $d\phi$ in~\eqref{eq:airy-cusp} and add the hyperbolic pants
+metric. Use a smooth tubular parametrization that agrees with
+the corner charts and is complex linear on the normal quotient.
+Where only one cusp depth is large, the resulting metric approaches
+$g_0$ with all prescribed derivatives on the local covers.
+Indeed, a bounded tangential change in $d\phi$ changes the cusp
+coframe by $O(1/t)$. Where both depths are large the two models
+already coincide.
+
+\emph{Restoring the curvature condition.}
+In passing to tubular coordinates we need an interpolation that
+preserves the calibration. The following correction works
+whenever the data on the lifted charts are sufficiently close,
+with derivatives, to K\"ahler--Einstein data with
+$\operatorname{Ric}=-g$.
+
+Interpolate the almost Hermitian structures and unitary canonical
+connections of the two models. The interpolated fundamental form
+need no longer equal $iF_K$. Use $\rho=iF_K$ itself as the
+new fundamental form. It is closed, and closeness to the model
+makes it nondegenerate. Polar decomposition of $g^{-1}\rho$
+gives a nearby compatible almost complex structure $J'$, with
+metric $\rho(\,\cdot\,,J'\,\cdot\,)$. Transport the connection
+and the identification $\theta$ to the canonical line of
+$J'$. The correction depends smoothly on the data, preserves
+the derivative bounds and makes $|d^\nabla\theta|$ arbitrarily
+small as the initial data approach the model. It commutes with
+conjugation under a change of sign and leaves calibrated data
+unchanged where no interpolation is needed.
+
+This gives a calibrated transition from the Chern data to the
+tubular model at a sufficiently large fixed depth. We will use
+the same correction on the strips. In regions whose buffered
+volume we include in the exceptional set, smooth extensions
+with bounded local geometry and bounded zeroth-order coefficients
+suffice.
+
+\subsection{Strips and polygon collars}
+
+Consider first ordinary bars, with strip widths comparable to
+$W$. Each bar carries a longitudinal strip times a transverse
+pair of pants. Near a cuff the pants contribute a second cusp
+direction. Following the strips around a boundary circuit gives
+a collar of the cap in which both angular circles can be made
+small.
+
+\emph{The strip metric.}
+Let a strip have coordinate width $V$, with depth $0<t<V$ measured from one end.
+Its axial metric is $p_V(t)^2(dt^2+d\phi^2)$, where, away from
+the end splices,
+\begin{equation}\label{eq:airy-strip}
+ p_V(t)=\frac{\pi}{V}\csc\frac{\pi t}{V},\qquad
+ s=\log\tan\frac{\pi t}{2V},\qquad p_V=\frac{\pi}{V}\cosh s .
+\end{equation}
+Here $s$ is signed distance from the middle. To glue to a cusp use
+$p_V=1/t$ for $t<\delta V$ and analogously at the other end.
+Interpolate the logarithms on $[\delta V,2\delta V]$ with a rescaled
+cutoff. The difference $\log(t p_V)$ and its derivatives in log depth
+are $O(\delta^2)$ there. Thus the strip has a hyperbolic model to any
+fixed accuracy by choosing $\delta$ small. The substrip
+$T<t<V-T$ has area $O(T^{-1})$, since $p_V(t)$ is comparable to the
+reciprocal of the distance in depth to the nearer end.
+
+Join matching seam
+ends by such strips, identifying the pants by hyperbolic isometries
+with the prescribed cuff permutations and signs. Since the axial depth
+reverses and the angular orientation changes by $\epsilon$, the almost
+complex structures on the two ends differ by the sign $-\epsilon$.
+Use the affine cuff trivializations of
+Section~\ref{sec:topology}. In the middle third interpolate from the
+two normal circle connections to the trivial product connection. On a
+compact truncation of the pants this changes a rescaled orthonormal
+coframe by $O(W^{-1})$. Deep in the pants cusps we arrange that the
+angular origins agree with the marking. A required additional rotation of a
+pants cusp is attained by the map
+$(y,\vartheta)\mapsto(y,\vartheta+\beta\chi(\log y))$ at large
+fixed $y$, with $\beta$ bounded. Its derivative error in a hyperbolic
+frame is $O(1/y)$, with the same control in higher derivatives. Such a
+choice preserves the specified marking and makes the altered
+identification as close to an isometry as needed.
+
+\emph{Controlling the angular shear.}
+At a double point the linking torus lies over a rectangle with
+depth coordinates $t_i,t_j$ on the local cover. For a slot of
+index $d=1$ or $2$, the edge in direction $i$ has transverse
+pants depth $y=d\,t_j$. Retain the transverse cusp for $y<aW$.
+At the other end of the edge, convert $y$ back to corner depth
+using the index there. These linear rescalings glue the corner
+rectangles to the edges of the base collar. On the torus use
+the integral affine maps of~\eqref{eq:airy-matches}.
+
+Any longitudinal angular shear changes $d\phi$ by $k\,d\vartheta$
+with fixed $k$. It is interpolated only where both longitudinal
+end depths are at least $bW$, with $b>0$ fixed. The longitudinal angular coframe is scaled by $p_V$ and the
+transverse one by $1/y$. Hence the size of the change, with
+any fixed number of derivatives on the local covers, is bounded
+by
+\[
+                   C|k|p_V y\le C'a/b .
+\]
+Choose $a$ sufficiently small compared with $b$. The polar
+correction then gives calibrated data even where a strip
+meets a corner chart.
+
+\emph{The filling and the cut.}
+Round the inner rim of the collar where both depths are of
+order $W$. It encloses a disk to be filled. By the monodromy
+calculation of Section~\ref{sec:topology} the torus lattice
+is globally constant. Divide the depth and angular coordinates
+by $W$. In these coordinates the rim and the lifted metric
+form a bounded family, while downstairs both torus radii
+are of order $W^{-1}$. Make the metric constant in the normal
+direction on a collar of the rim. Fill the base by a smooth disk
+of bounded geometry, interpolating the torus metric in a global
+frame to a constant positive matrix. The disk times the torus,
+including fixed-width buffers, has volume $O(W^{-2})$ and bounded
+metric derivatives on the angular covers. Extend the auxiliary
+connections there by cutting them off to the metric connections.
+
+The cap itself can require a covering multiplicity of order
+$W^2$, too large to control solutions by an $O(W^{-2})$
+volume estimate. We therefore cut farther out, at transverse
+depth comparable to a large constant $D_0$ independent of $W$.
+Each disk, together with the surrounding collar up to this cut,
+is the base of a polygon problem. At the slots round the cut
+in logarithmic depth coordinates. This gives bounded local
+geometry and second fundamental form. Integrating $p_V^2$
+along the strips gives a uniform bound on the area of the cut.
+On the cuts the cover unrolls two directions with multiplicity bounded
+by $C\min(t_i,V_i-t_i)\min(t_j,V_j-t_j)$, up to fixed factors at
+index two. At least one of these depths is $O(D_0)$, so this is at most
+$C_{D_0} W$. The cuts can carry any prescribed fixed intrinsic buffer by
+taking $D_0$ large and then $W$ large.
+
+\input{E-crossing}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:geometry}]
+On the crossed filling the disk with the long external edge has
+buffered volume $O(W^{-2}(1+\log W)^2)$. The other exceptional
+disk regions have buffered volume $O(W^{-2})$. The change
+of marking contributes $O(W^{-13/10})$ by
+\eqref{eq:crossing-cost}. The total is $o(W^{-1})$.
+
+For $W$ large compared with fixed $T$, the depth-$2T$ truncation is
+embedded by the original tubular charts. Every remaining simple strip
+has a tail of area $O(T^{-1})$ times a surface of bounded area.
+In a double strip the area integral in either depth beyond $T$ is
+$O(T^{-1})$ and the integral in the other depth is bounded, including
+the index-two changes of scale. The sleeve of constant width is again a product.
+The regions where the sleeve width varies and the disk fillings
+contribute $o_W(1)$. These estimates add over finitely many charts.
+The metric comparisons proved above apply on all core charts,
+including their splices. This gives the final assertion.
+\end{proof}
+
+\input{E-alignment}

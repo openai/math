@@ -1,0 +1,383 @@
+\section{Skein lasagna modules and the smooth sphere problem}
+
+The smooth four-dimensional Poincar\'e conjecture asserts that every
+closed smooth manifold homotopy equivalent to $S^4$ is diffeomorphic
+to $S^4$. We disprove it using closed surfaces. Although every
+oriented surface in a homotopy four-sphere represents zero in
+integral homology, its class under local relations from Khovanov
+homology can detect the smooth structure.
+
+These relations define the ordinary $\mathfrak{gl}_2$ skein
+lasagna module of Morrison, Walker and Wedrich \cite{MWW}. A
+generator is a framed oriented surface, possibly with portions
+inside disjoint four-balls replaced by link homology classes on
+their boundaries. A relation allows any portion in a ball to be
+replaced by its evaluation there. On standard $S^4$ the whole
+configuration misses a point and so lies in a four-ball.
+Evaluating it there leaves a scalar multiple of the empty surface.
+On the homotopy spheres we construct, parallel copies of a single
+torus already give an infinite-dimensional span.
+
+Our construction uses two knots $K_0,K_1$. Each enters through the
+exterior of two parallel strands of a long knot, crossed with a
+circle. We call such a piece a \emph{knot bar}. For every choice of
+knots the resulting closed manifold $X(K_0,K_1)$ is a homotopy
+sphere (Proposition~\ref{prop:knot-bar-fillings}). We refer to the
+constructed family as \emph{knot-bar spheres}. To detect the
+surfaces we use satellite knots $K(p)$ with $(2,p)$ torus knot
+companions. Proposition~\ref{prop:prime-selection} supplies the
+sequence of prime pairs used to define
+\[
+              X_i=X(K(p_{i1}),K(p_{i2})),\qquad i\ge1 .
+\]
+In choosing these pairs we impose all the finite prime exclusions
+of the construction and of the skein calculation.
+
+\begin{theorem}\label{X:headline}
+Let $X_i$ be any member of this sequence.
+\begin{enumerate}
+\item There is a normally framed oriented torus in $X_i$ such that
+the surfaces consisting of $j$ pairs of parallel copies,
+one of each orientation in every pair, give linearly independent
+classes for $j\ge0$ in the ordinary rational $\mathfrak{gl}_2$
+skein lasagna module of $X_i$.
+\item For every oriented smooth homotopy four-sphere $S$, the
+manifold $X_i\# S$ is homeomorphic to $S^4$ and is not diffeomorphic
+to it. Every handle decomposition of $X_i\# S$ contains both
+a one-handle and a three-handle. These conclusions hold in
+particular for $X_i$ itself.
+\item Deleting the interior of a coordinate ball from any sphere
+in (2) gives an exotic compact four-ball which admits no smooth
+embedding in standard $S^4$.
+\end{enumerate}
+\end{theorem}
+
+A letter in a numbered reference identifies the companion paper,
+as in Theorem~\ref{thm:integration} of \cite{paperF}.
+
+For (1) we use the integration theorem of \cite{paperF} to evaluate
+ordinary fillings by cutting $X_i$ into pieces. For (2) we use a
+complex assigned to the puncture. Its cohomology on each connected
+sum in the theorem is either infinite-dimensional or zero. Both
+possibilities obstruct a handle decomposition without one-handles
+by Theorem~\ref{eval:seed}. We do not know that the surface classes
+in (1) remain independent after arbitrary connected sum.
+
+Part~(3) leaves open the smooth Schoenflies problem. The
+punctures here cannot occur on either side of a smooth
+three-sphere in the standard four-sphere.
+
+The gauge-theoretic proof that $S^4$ admits exotic smooth structures
+\cite{paperD,paperE} and the proof here are independent. They
+give complementary information about the following sums. Fix
+$X_i$ and take $E$ to be the sphere constructed in \cite{paperE}.
+For \emph{every} positive integer $u$,
+\[
+                     X=(\#^u X_i)\# E
+\]
+and all its positive connected-sum powers satisfy the handle and
+embedding conclusions of Theorem~\ref{X:headline}. This uses
+only that $E$ is a homotopy sphere. For all sufficiently large $u$
+the powers of $X$ are pairwise nondiffeomorphic even after
+forgetting orientation. This follows from the nonzero monopole
+count on $E$ and the polynomial extension of the degree
+(Theorem~\ref{M:power}).
+
+The surface theory developed here leads to a different separation
+result in \cite{paperM}. For suitable choices of the sequence, two
+sums of the $X_i$ on disjoint sets of indices, allowing repetitions
+and with at least one sum nonempty, are distinct up to oriented diffeomorphism. It follows
+that the oriented connected-sum monoid of homotopy four-spheres
+is not finitely generated.
+
+\input{X-history}
+
+\subsection{How a torus can detect the smooth structure}
+
+Suppose a three-dimensional cut contains $S^1\times U$ with $U$
+a connected oriented surface with boundary. An embedded loop
+$\gamma$ in $U$ gives a torus $S^1\times\gamma$. Place two
+copies of this torus, with opposite orientations, in the
+thickening of $S^1\times U$. In Section~\ref{X:weight} we identify
+their class with the regular function
+\[
+       t(\gamma)=\operatorname{tr}(G)\operatorname{tr}(G^{-1})
+                =\frac{\operatorname{tr}(G)^2}{\det G}
+\]
+on the space of $\mathrm{PGL}_2$ characters of $\pi_1 U$.
+Here $G$ is any matrix representing the projective holonomy
+around $\gamma$. The two orientations give the characters
+of a representation and its dual, so that scalar multiples
+of $G$ give the same answer. We call $t$ a \emph{squared
+trace}. On an integral complex variety where $t$ varies, the
+powers $1,t,t^2,\ldots$ are linearly independent. Yet every
+local system on the closed homotopy sphere is trivial. How
+can a varying trace survive gluing?
+
+Our construction admits two cuts (Figure~\ref{fig:exterior-cuts}).
+In the first, four caps $T^2\times D^2$ fill an exterior with
+free fundamental group of rank four. The four disk boundaries
+kill a free basis. In the second, the caps stay attached to
+the knot bars, a product bar and a cable bar on one side $Z$ of a
+three-manifold $Y$. The other side $O$ is built from a bundle
+of four-holed spheres. Each cap meets the bars in a circuit of
+strips, called a polygon. Its core can be pushed to any of the
+tori where the circuit crosses $Y$. We use representations on
+the knot bars and the product bar with equal squared traces
+around each polygon. The two boundary traces on the cable bar
+are free until we set them equal to the corresponding polygon traces.
+We impose no extension of the representations
+across $O$.
+
+Two properties of the matching equations are essential. Along a rational curve through the
+chosen generic solution, one cannot vary the characters on the
+individual knot pieces or the matching traces. Nevertheless, even
+with the knot holonomies fixed, the matching trace data vary on a smooth surface,
+and each polygon trace has nonzero differential there. The distinction is between rational and formal
+parametrizations. For example, a smooth projective curve of
+positive genus in characteristic zero admits formal arcs in
+every tangent direction, although every map to it from an open
+subset of $\mathbb P^1$ is constant. We use the first property
+of the matches to reduce the possible links on the cut. We use
+the second to control the morphisms between the links that remain.
+A separate estimate on $O$ then shows that gluing its empty
+filling introduces no relation among the powers of the trace.
+
+\input{X-prelim}
+
+\subsection{From the torus calculation to handles and embeddings}
+
+Write $V(X_i)$ for the closed one-color evaluation with integral lifts
+over a field of characteristic zero. In the following statement
+polygon~0 is the first circuit in \eqref{eq:top-circuits}.
+
+\begin{theorem}[Torus detection]\label{X:detection}
+In $X_i$, take the core torus of the cap on polygon~0 with the
+product framing from its normal disk. On reversing orientation
+reverse one normal by a constant reflection. The images in
+$H^{0,0}V(X_i)$ of the surfaces in Theorem~\ref{X:headline}(1),
+including the empty filling, are linearly independent.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{X:headline} from Theorem~\ref{X:detection}]
+By Theorem~\ref{thm:integration}, evaluation respects the relations
+of the ordinary module. On a homotopy four-sphere $H^2$ and $H^1$
+vanish, so the space of trivializations of the integral dual
+cocycle is nonempty and path connected. This suffices to define
+the class of an ordinary filling in cohomology, even though
+the space of trivializations has loops. For input balls take matching boundary
+restrictions, or equivalently cap the links in the balls before
+trivializing. After extending the ball labels to the field of the
+calculation, a rational linear relation in the ordinary module
+would give the same relation in the derived evaluation. This proves~(1).
+
+For an oriented homotopy sphere $S$ let $P(S)$ be the complex over
+$\mathbb C$ assigned to its coordinate puncture with empty boundary
+link and trivial lift. Puncture $X_i$ away from the torus.
+Filling the puncture sends the parallel pairs and the vacuum to the
+classes of Theorem~\ref{X:detection}, so $H^*P(X_i)$ is infinite-dimensional.
+
+The puncture of $X_i\# S$ is a boundary connected sum of punctures.
+Its separating three-ball, with empty ends, has a category generated
+by the trivially lifted empty tangle, whose endomorphism algebra is
+$\mathbb C$. The gluing theorem therefore gives
+\[
+           P(X_i\# S)\simeq P(X_i)\otimes_{\mathbb C} P(S).
+\]
+The same computation appears in the proof of Theorem~\ref{eval:seed}
+and in Section~\ref{sec:punctured-sums}. By K\"unneth the cohomology
+on the left is either infinite-dimensional or zero. For $S^4$ the
+puncture is a four-ball, whose evaluation at the empty link is
+the vacuum line by Theorem~\ref{thm:integration}(1),(4). It follows
+that $X_i\# S$ cannot be standard. It is a homotopy sphere and is
+homeomorphic to $S^4$ by Freedman's theorem \cite{Freedman}.
+
+In fact Theorem~\ref{eval:seed} gives the same one-dimensional
+cohomology for every homotopy sphere admitting a decomposition
+without one-handles. Thus every decomposition of $X_i\# S$ has
+a one-handle. Applying this conclusion to the dual decomposition
+also gives a three-handle.
+
+For~(3), write $S'=X_i\# S$. Its puncture is a topological ball by
+topological Schoenflies \cite{Brown}. If it embedded smoothly in
+$S^4$, the closure of the complement would likewise be a topological
+ball. Orient the ambient sphere compatibly and cap that complement
+by a smooth ball. Choose the gluing map so that removing the new
+ball and taking oriented connected sum with $S'$ recovers the
+embedded decomposition of $S^4$. The capped complement is a
+homotopy sphere $S''$. This contradicts~(2) applied to
+$X_i\#(S\# S'')$.
+\end{proof}
+
+\subsection{The main gluing results}
+
+Fix one color of weight zero in characteristic zero. We construct
+a map from $H^*V(X_i)$ to the cohomology of
+\[
+                 W^{\rm fin}=N_{\rm f}\otimes^{\mathbf L}_{R_{\rm f}} K_{\rm f}.
+\]
+Here $R$ comes from the endomorphism algebra of the empty link
+on $Y$, and $N,K$ are modules coming from $Z,O$, respectively.
+The subscript $\mathrm f$ indicates a final localization. To
+describe it, consider a formal arc of matched holonomies and
+write a polygon trace along it as $t(u)=t_0+t_1u+\cdots$.
+The smooth variation of the matches allows us to invert $t_1$
+for all four polygons at once. Let $\mathsf A_{\rm f}$ be the
+resulting localized ring of functions on the arcs.
+
+To detect the tori we compare two ways of producing a class
+in $H^0_\delta W^{\rm fin}$. The first takes the image of
+$j$ torus pairs under the map from the closed evaluation.
+The second sends $t_0^j$ for polygon~0 through
+\[
+ \mathsf A_{\rm f}\ \lhook\joinrel\longrightarrow H^0_\delta N^+_{\rm f}
+ \ \xhookrightarrow{\ -\otimes k_O\ } H^0_\delta W^{\rm fin}.
+\]
+Here $k_O$ is the empty filling and $+$ denotes the eigenspace
+of a boundary involution containing the vacuum. The two
+constructions agree. Both arrows in the display are injective,
+and the powers of $t_0$ are independent in $\mathsf A_{\rm f}$.
+We need no injectivity assertion for the map from $H^*V(X_i)$.
+
+\paragraph{Reducing the gluing to the empty link}
+Part~I constructs the spheres and proves the two properties of
+the matching equations (Proposition~\ref{prop:matched-pins}).
+In Part~II, a link crossing a cutting torus forces a pole in a
+trace operator, modulo links with fewer crossings. Rescaling
+about such a pole would produce a nonconstant rational curve of
+matched characters. Excluding poles leaves links disjoint from
+the cutting tori. These still have conserved charges. The vacuum has charge zero, and projection
+to that summand leaves a gluing over vacuum endomorphism algebras
+(Proposition~\ref{ch:neutral-comparison}). We can now evaluate
+the two knot exteriors at their chosen holonomies
+(Theorem~\ref{thm:vertical-reduction}).
+
+\paragraph{The annular representation theorem}
+The vacuum has many endomorphisms on the cuts. A length-$s$
+term of the bar construction shifts $\delta$ by $-s$. Thus even
+arrows of positive degree can contribute to degree zero.
+Part~III identifies the theory that controls these contributions.
+In the solid torus, the winding-zero heart for the grading
+$\delta=h+q$, with even internal shifts, is the symmetric tensor
+category of finite-dimensional graded representations of the arc
+group $\mathrm{PGL}_2[[u]]$ (Theorem~\ref{thm:odd-annular}).
+The theorem also compares the morphisms in the derived category
+of these representations with the full annular morphisms. A single complex of
+representations measures the difference. It has no cohomology
+below degree two and no invariant vectors in degree two. Applied to a pair of pants,
+this gives control of the full morphisms at all three cuffs once
+a first trace coefficient is inverted (Theorem~\ref{thm:jet-handle}).
+Assembling the bars and caps gives the first injection above
+(Theorem~\ref{thm:positive-profiles}).
+
+\paragraph{The filling estimate}
+Let $R'$ be the algebra obtained by omitting one piece of $Y$
+from the boundary action. In Part~IV, cutting $O$ along its
+four-holed page reduces the calculation to two mapping tori.
+Resolving crossings with their twist curves gives a lower
+bound on the cofiber of the vacuum map $R'\to K$. Even after
+tensoring over $R'$ with any right module supported in
+$\delta\ge0$, this cofiber has no negative cohomology
+(Theorem~\ref{thm:linkbound}). Restrict $N$ to this smaller
+algebra and tensor with it. There is then no class in degree $-1$
+of the resulting cofiber
+that could kill a degree-zero class of $N$. To pass to the
+full boundary action we use the three-cuff estimate and
+restrict to the $+$ sector. This gives the second injection
+(Theorem~\ref{sew:inj}) and proves Theorem~\ref{X:detection}.
+
+For torus detection one can pass from the filling estimate of
+Section~\ref{sec:link} directly to Section~\ref{sew:changes}.
+Auxiliary weights and the first coefficients of the squared-trace
+series enter even this one-color
+argument. The comparisons of closed classes under translation
+and collision of colors, and the calculations in residue
+characteristic, serve the connected-sum application.
+
+\subsection{Horizontal classes and connected sums}
+
+In \cite{paperM} a hypothetical diffeomorphism transports
+classes from a sum of spheres to another sum. The two
+decompositions need have nothing in common. How can we
+evaluate these classes in the target without knowing the
+surfaces that represent them? We work in a family of skein
+theories. The classes in question are constant under certain
+infinitesimal changes of the parameters. This requirement
+severely restricts their images after gluing.
+
+\paragraph{Moving several weights}
+A color in this paper is a value $z_i$ of a formal weight of bidegree
+$(2,-2)$ on a tangle strand. One can use a finite list of colors $I$
+and invert $z_i-z_j$ whenever the two corresponding weights are to
+remain distinct. For instance, the fully separated coefficient ring is
+\[
+        k[z_i:i\in I][(z_i-z_j)^{-1}: i\ne j].
+\]
+At a collision one first treats the approaching weights as a single
+group, with their lifts added, and makes the comparisons at finite
+orders in their displacements. Passing to Taylor series before allowing
+the internal differences as denominators gives the expansion at
+coincidence. To define differentiation, keep the centers separated and
+displace just $z_i$ by an infinitesimal parameter. The linear term of
+this comparison defines a covariant derivative $\nabla_i$, which on
+scalars differentiates in $z_i$. Simultaneously shifting all weights also identifies the disk
+data because they depend on weight differences. Subtracting the
+infinitesimal action of this uniform change of origin from
+$\sum_i\nabla_i$ gives a linear operator over the weight base,
+denoted by $\partial$. A class invariant under uniform changes of origin
+and annihilated by the $\nabla_i$ is called \emph{affine horizontal}. By
+Lemma~\ref{eval:horizontal}, over a field of characteristic zero
+its collision expansion is constant in the
+displacements. This follows by differentiating the composite Taylor
+comparison and using that only a constant Laurent series has all
+partial derivatives zero.
+
+At a fixed weight, or in a family in which only the simultaneous
+comparison is retained, \emph{horizontal} means annihilated by
+$\partial$. Affine horizontality implies this condition. The
+horizontal subspaces we compute after gluing use $\ker\partial$.
+
+
+There is a second limit. Put $z_i=\alpha_i/r$ for distinct fixed
+slopes $\alpha_i$. The model over $k[r]$ on this ray
+constructed in \cite{paperF} is called the \emph{separated lattice}. At $r=0$ it splits into the tensor product of the
+single-color theories when the lift for each color is kept separately.
+The two limits have different effects on geometric insertions. At
+coincidence two trace functions on the same object multiply, whereas
+at $r=0$ the same insertions belong to independent tensor factors.
+The comparison of connected sums in \cite{paperM} exploits the equality constraints obtained
+by following one class to both limits.
+
+It matters here that we can make the \emph{same} change of
+decomposition throughout the family. Proposition~\ref{eval:pointed-sewing}
+supplies comparisons, also for relative caps, that preserve the
+vacuum and commute with changes of weight.
+
+\paragraph{The horizontal subspace}
+For one sphere in one color, $\ker\partial$ in $H^{0,0}W^{\rm fin}$
+is two-dimensional over the field $k$ of constants containing the
+fixed knot holonomies (Theorem~\ref{sew:profiles}). Its two
+coordinates correspond to the two signs available on the cable
+bar, both in the positive boundary sector. Although $H^{0,0}W^{\rm fin}$
+contains all the powers of $t_0$ above, none of the positive
+powers is horizontal. Indeed $\partial$ translates the arc
+parameter and $\partial t_0=t_1$, a unit.
+
+For a disjoint union of $m$ spheres put $\Omega=\{\pm1\}^m$.
+With separated colors indexed by $I$, the horizontal subspace
+in bidegree $(0,0)$ on the lattice identifies with the space
+of $k$-valued functions on $\Omega^I$. We call these functions \emph{profiles}.
+At $r=0$ the profile representatives separate into independent
+tensor factors. At full collision one restricts them to the
+diagonal copy of $\Omega$. To apply the latter rule to classes
+coming from the closed evaluation, we must account for charge.
+Two nonzero charges can cancel at collision. For an affine
+horizontal class with a compatible horizontal lift to the lattice,
+the diagonal rule applies when we project to charge zero in
+\emph{each} color before collision. Projecting after collision
+retains every tuple of charges with sum zero.
+
+The profile calculation occupies Sections~\ref{sec:positive},
+\ref{sec:sewing} and~\ref{X:horiz}. Theorem~\ref{X:profile}
+specifies which projections enter each comparison and gives the
+one-color comparison at a common good residue prime.

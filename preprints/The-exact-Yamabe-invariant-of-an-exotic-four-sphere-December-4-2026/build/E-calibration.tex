@@ -1,0 +1,349 @@
+\section{Calibration and concentration near the canonical orbit}
+\label{sec:calibration}
+
+Proposition~\ref{prop:localization} requires closeness to the
+canonical orbit at just one point. To cut the reduced equations
+we will need this closeness throughout collars, even where circle
+fibers collapse. We modify the Dirac equation so that the canonical
+spinor is parallel on a large open region. The key estimate bounds
+the integrated deviation of an arbitrary solution at the reference
+charge by the volume of the exceptional region alone. In particular,
+a small failure of integrability on the large region must introduce
+no error proportional to its volume.
+
+\subsection{The reference field}
+The following construction applies to either the full or the reduced
+representation of Sections~\ref{sec:equations} and~\ref{sec:orbit}. Let $H$ be the
+coroot $H_0$ of Section~\ref{subsec:airy-shell}, also viewed
+as the Hermitian coroot of the diagonal factor. Put $h=|H|^2=3$
+and let $\mathcal O$ be $Gv_*$ or $G^sv_*$, respectively.
+Thus $Hv_*=v_*$, $M(v_*)=H$, and $\mu_{\mathbb C}(v_*)=0$. We
+use Lemma~\ref{lem:shell} and its restriction to $W^s$ in Section~\ref{subsec:cyclic-reduction} to write the orbit inequality as
+\begin{equation}\label{eq:airy-calibration}
+ \frac h2+\frac12|M(v)|^2-|v|^2+C_0|\mu_{\mathbb C}(v)|^2
+    \ \ge\ c_0\,\operatorname{dist}(v,\mathcal O)^2 .
+\end{equation}
+
+On an open region $U$ suppose the metric has a compatible almost
+K\"ahler structure $(J,\rho)$, defined up to simultaneous, locally
+constant sign. Write $K$ for its canonical line. We prescribe a
+unitary connection on $K$ with $iF_K=\rho$. The tautological identification
+of $K$ with $\Lambda^{2,0}$ is a $K^*$-valued $(2,0)$-form.
+Let $\theta$ be a positive function times this form. We require
+uniform upper and positive lower bounds for $|\theta|$, and
+\[
+                         |d^\nabla\theta|\le\eta .
+\]
+On replacing $J$ by $-J$, the line, connection and identification
+are conjugated. We call $U$ a calibrated region. For instance, a
+K\"ahler metric given by the Chern form of a positive Hermitian metric
+on the canonical line has such an identification with $d^\nabla\theta=0$
+provided the Hermitian metric on $K$ and the one induced by the
+K\"ahler metric are uniformly equivalent.
+
+On $S^+=K^{1/2}\oplus K^{-1/2}$ use the connection induced by
+the prescribed connection on $K$. Composing the covariant
+derivative with Clifford multiplication changes the ordinary Dirac
+operator by a zeroth-order term. In a local spin frame a real spinor is
+$(v,jv)$ with $v\in K^{1/2}\otimes W$. Its covariant derivative
+$\nabla_Av$ includes the prescribed $K^{1/2}$ connection. We retain the ordinary
+curvature equation, in particular $i\Lambda F_A=-M(v)$. Since $v_*$ has weight one, the spin connection on $K^{1/2}$
+can be canceled on this vector by a gauge connection. This
+gives a parallel canonical spinor with first component $v_*$. Its reference
+gauge connection $A_*$ is induced by the inverse $H$-cocharacter of
+$K^{1/2}$, so that $iF_{A_*}=-H\rho/2$ and
+$|F_{A_*}^+|^2=h/2$. The curvature is self-dual and has no $(0,2)$ part.
+Since $\Lambda\rho=2$, the pair satisfies
+\eqref{eq:airy-curvature-frame} as well as the modified Dirac equation.
+
+\emph{Compatibility with changes of frame.}
+The inverse cocharacter compensates changes of unitary spin frame.
+We must also compensate the interchange of the two weights when
+$J$ changes sign. Take the real Weyl matrix in $SU(2)$ interchanging
+these weights and use it in each of the three gauge doublets.
+On the real basis tensors in $v_*$ their product acts as $j$.
+Thus the combined action fixes $(v_*,jv_*)$.
+Together the spin circle and this matrix $w$ generate
+$\operatorname{Pin}(2)$. On each gauge doublet the action
+extends to the positive spin group $SU(2)_+$ by
+$g\mapsto wgw^{-1}$. Indeed this homomorphism inverts
+the spin circle and fixes $w$.
+
+Globally the reference uses the positive spin doublet in the first
+three factors and a trivial fourth bundle. In the reduced problem
+we use the combined $\mathrm{Spin}(4)\times_{\pm 1}SU(2)$ structure
+associated to the oriented frames, along with the circle. In local spin charts we keep the spin connection
+fixed and vary the gauge connection independently. On overlaps
+the diagonal doublet and $S^+$ have the same sign ambiguity, so
+the combined structure makes sense even without a global spin
+lift. The reference circle line is trivial. This combined prescription also identifies the reference
+fields on pieces to be cut and reglued.
+
+On the complement of $U$ extend the metric, the perturbing spin
+connection and the reference connection with bounded local geometry.
+Let $B$ contain this complement and the adjacent
+transition collars, wide enough to allow cutoffs with uniformly
+bounded derivatives. In integrals below we shrink $U$ to exclude
+these collars.
+All local bounds, including those for the coefficients and the cutoffs,
+may be imposed on covers of fixed metric size. Constants below depend on
+these bounds and the representation. They are independent of the
+injectivity radius downstairs.
+
+\subsection{The signed curvature estimate}
+Put
+\[
+ I(A)=\int_X (|F_A^+|^2-|F_A^-|^2)\,dV.
+\]
+For closed $X$ set $D(A)=I(A)-I(A_*)$. In the presence of a boundary
+use its identification with the reference bundle and set
+\[
+ D(A)= I(A)-I(A_*)-\int_{\partial X}T(A,A_*),\qquad
+ T(A,A_*)=2\int_0^1\langle (A-A_*)\wedge F_{A_*+t(A-A_*)}\rangle\,dt.
+\]
+With the invariant inner product extended to forms,
+$dT=\langle F_A\wedge F_A\rangle-\langle F_{A_*}\wedge F_{A_*}\rangle$
+where the bundles are identified. Thus $D(A)$ depends only on relative
+characteristic numbers. In particular, when these numbers agree with
+those of the reference, the following inequality bounds all
+the nonnegative terms in $\mathcal E$.
+
+\begin{proposition}[Calibration estimate]\label{prop:calibrated-energy}
+For sufficiently small $\eta$, every solution of the modified Dirac
+equation and ordinary curvature equation satisfies
+\begin{align}
+  D(A)+c\mathcal E &\le C\operatorname{Vol}(B)+\mathcal B,
+       \label{eq:airy-energy}\\
+ \mathcal E &=
+   \int_U\bigl(\operatorname{dist}(v,\mathcal O)^2+
+       |\nabla_Av|^2+|\mu_{\mathbb C}(v)|^2\bigr)\,dV
+      +\int_X|F_A^-|^2\,dV . \notag
+\end{align}
+On a closed manifold $\mathcal B=0$. In the boundary case assume a bounded
+spinor and data close to the canonical field in the prescribed
+identification on calibrated boundary collars. Then $\mathcal B$
+is bounded by a uniform constant times the boundary integral
+of the squared norms of $v-v_*$, $A-A_*$ and their first
+covariant derivatives.
+\end{proposition}
+
+\begin{proof}
+\emph{The exceptional region.}
+In the Weitzenb\"ock formula the gauge curvature contributes
+$4|\mu(\psi)|^2\ge|\psi|^4/6$ by Theorem~\ref{thm:moment}. The change of spin connection and its first
+derivative give errors bounded by
+$C(|\psi|^2+|\psi||\nabla_A\psi|)$, with the mixed term
+absorbed by a fraction of $|\nabla_A\psi|^2$. Applying this inequality at a maximum gives
+a uniform bound for $|\psi|$ and hence for $|F^+|$. On a manifold with
+boundary include the boundary supremum. Testing the square against
+a cutoff times $\psi$ also bounds the integral of the kinetic energy
+in the transition and exceptional regions by $C\operatorname{Vol}(B)$
+after increasing their buffers. Thus all terms from differentiating
+the calibrated-region cutoffs are bounded by the same multiple of the buffered volume. In the
+presence of boundaries we take these buffers away from the calibrated
+boundary collars.
+
+\emph{The complex moment.}
+When we bound $|M|^2$ from below by
+\eqref{eq:airy-calibration}, the complex moment enters with
+the wrong sign. To control it we use a current whose exterior
+derivative also measures the antiholomorphic derivative of $v$.
+
+Let
+$\Omega(v,w)=(jv,w)$ be the complex symplectic form, with the Hermitian
+product linear in the second variable. In a unitary coframe the Dirac
+equation gives $\nabla_{\bar2}v=j\nabla_{\bar1}v$.
+Let $\xi_\alpha$ be an orthonormal basis of the skew-Hermitian
+gauge algebra and put $C_\alpha=\Omega(v,\xi_\alpha v)$.
+The $(\bar1,\bar2)$ component of the exterior covariant derivative of
+the $K$-valued current $\Omega(v,\nabla_Av)$ is
+\[
+  2\Omega(\nabla_{\bar1}v,\nabla_{\bar2}v)
+     +\Omega(v,F_{A,\bar1\bar2}v)
+   =2|\nabla_{\bar1}v|^2+\tfrac12\sum_\alpha|C_\alpha|^2 .
+\]
+Here the curvature prescription has coefficients
+$\langle F_{A,\bar1\bar2},\xi_\alpha\rangle
+ =\overline{C_\alpha}/2$. The $K^{1/2}$ connection has no
+$(0,2)$ curvature. The exterior-derivative identity includes the Lie
+bracket of the frame fields, so integrability of $J$ is unnecessary.
+
+Wedging with $\theta$ and integrating by parts would introduce
+a term bounded by $C\eta |v|\,|\nabla_Av|$. Even on the orbit
+$|v|=\sqrt3$, so this bound does not give a quadratic error
+in the deviations from the parallel field. We change the current
+without changing the $(0,2)$ part of its derivative.
+
+Let $\Pi$ denote nearest-point projection onto $\mathcal O$
+in a tubular neighborhood. Extend $\chi(v)=\Omega(\Pi v,v)$
+smoothly by zero using a cutoff in the tube. Both $\Pi$ and
+the cutoff respect the gauge action and the spin circle, since
+$Hv_*=v_*$ implies that scalar rotations preserve $\mathcal O$.
+Thus $\chi(v)$ is a section of $K$. Put
+\[
+              \gamma=\Omega(v,\nabla_Av)-\nabla^K\chi(v).
+\]
+The subtracted term contributes $F_K\chi(v)$ to the exterior
+covariant derivative, and $F_K^{0,2}=0$. Moreover,
+$\nabla_A\Pi v$ is tangent to the orbit, so the vanishing
+of the complex moment there gives $\Omega(\Pi v,\nabla_A\Pi v)=0$.
+Where the cutoff is one, write $w=v-\Pi v$. The Leibniz
+rule and the preceding vanishing give
+\[
+  \gamma=\Omega(w,\nabla_A v)-\Omega(\nabla_A\Pi v,w).
+\]
+Since $\Pi$ has bounded derivative there, we obtain
+\[
+                 |\gamma|\le C \operatorname{dist}(v,\mathcal O)
+                                          |\nabla_Av|
+\]
+throughout the smaller tube. On the cutoff annulus the distance
+is bounded below, and at infinity it grows like $|v|$. The
+estimate therefore holds everywhere without a bound on $v$.
+
+Now wedge $d^{\nabla}\gamma$ with $\theta$ and integrate the
+real part. In a coframe compatible with the spin frame the
+$(0,2)$ component computed above contributes with positive
+weight bounded above and below by the bounds on $|\theta|$.
+The interior term from Stokes is bounded by $C\eta|\gamma|$.
+Using the transition cutoff, we obtain
+\begin{align}
+ \int_U(|\nabla_A^{0,1}v|^2+|\mu_{\mathbb C}(v)|^2)
+  &\le C\eta\int_U(|\nabla_Av|^2+
+                              \operatorname{dist}(v,\mathcal O)^2)
+       +O(\operatorname{Vol}(B))+\text{boundary flux}.
+       \label{eq:airy-decoupling}
+\end{align}
+If $J$ is defined only up to sign, perform this integration and
+the next one on the double cover where its sign is fixed, then
+divide by two.
+
+\emph{The Hermitian moment.}
+For the second identity use $\alpha=\operatorname{Im}(v,\nabla_Av)$.
+Differentiating and contracting with $\rho$ gives
+\[
+ |\nabla_Av|^2-2|\nabla_A^{0,1}v|^2
+      =\Lambda d\alpha+|v|^2+\langle M(v),i\Lambda F_A\rangle .
+\]
+The scalar term is $|v|^2$ because $iF_{K^{1/2}}=\rho/2$
+and $\Lambda\rho=2$. Substituting $i\Lambda F_A=-M(v)$,
+using $|F_A^+|^2\le|M(v)|^2/2+C|\mu_{\mathbb C}(v)|^2$,
+and applying~\eqref{eq:airy-calibration} gives the pointwise upper bound
+\[
+ |F_A^+|^2-\tfrac h2+|\nabla_Av|^2+
+      c_0\operatorname{dist}(v,\mathcal O)^2
+ \le \Lambda d\alpha+2|\nabla_A^{0,1}v|^2
+                           +C'|\mu_{\mathbb C}(v)|^2.
+\]
+Add to the integrated inequality a fixed multiple of
+\eqref{eq:airy-decoupling} larger than both $2$ and $C'$.
+Choose $\eta$ small enough to absorb the resulting interior
+errors into the gradient and distance terms. This choice depends
+only on the representation and the bounds on $|\theta|^{\pm1}$.
+A positive multiple of $\int_U|\mu_{\mathbb C}|^2$ remains
+on the left.
+
+To identify the curvature contribution, use
+$\int_X|F_A^+|^2=I(A)+\int_X|F_A^-|^2$. The reference density
+in $I(A_*)$ is $h/2$ on $U$, and both it and $|F_A^+|^2$
+are bounded on $B$. Finally,
+$(\Lambda d\alpha)\,dV=d(\alpha\wedge\rho)$ since $d\rho=0$.
+Together with the cutoff estimates this proves
+\eqref{eq:airy-energy} on a closed manifold.
+
+\emph{Boundary cancellation.}
+It remains to check the order of the boundary error. The corrected
+current $\gamma$ is already quadratic at the parallel canonical field.
+For $a=\delta A$, the linearization of the phase current there is
+$d\operatorname{Im}(v_*,\delta v)-\langle H,ia\rangle$. The exact
+term integrates to zero after wedging with the closed form $\rho$.
+The other term is precisely the linearization of the transgression,
+$2\langle a\wedge F_{A_*}\rangle=-\langle ia,H\rangle\wedge\rho$. Subtracting $T$ cancels it.
+Smooth dependence on the fields and their first derivatives gives
+the asserted quadratic bound.
+\end{proof}
+
+\subsection{Charge, compactness and local convergence}
+For the full closed theory the coroot normalization gives
+\[
+     D(A)=4\pi^2\sum_{i=A,B,C,D}(q_{*,i}-q_i).
+\]
+Indeed $\langle\xi,\zeta\rangle=-\operatorname{tr}(\xi\zeta)/2$
+on each defining doublet, and the reference uses $c_2(S^+)=-1$ in
+each of the first three factors. In the reduced theory we call the relative grade zero if
+the diagonal doublet has relative degree zero with respect
+to positive spin
+and the square of the relative first Chern class of the circle
+line pairs to zero with the relative fundamental class. For the combined structure the degree measures the
+difference between lifts of the oriented frame bundle, as
+specified in Section~\ref{sec:cutting}. Grade zero gives $D(A)=0$. Relative identifications at boundary collars
+always refer to canonical gauge, with the spin signs fixed as above.
+
+The passage from small integrated error to uniform closeness
+on a collapsing region will be called \emph{pinning}. The
+relevant small quantity is the error after lifting to a chart
+of bounded geometry.
+
+\begin{corollary}[Charge and local convergence]\label{cor:charge-pinning}
+On the full closed manifold, if the exceptional volume is sufficiently
+small there are no solutions at any charge with $\sum_i q_i<-3$,
+in particular at any $q\le q_*$ with $q\ne q_*$. With uniformly
+bounded total volume, the target $q_*$ is the only possible charge with
+$\sum_i q_i=-3$ once the exceptional volume is sufficiently small.
+The target moduli spaces are compact
+over compact smooth parameter families with the same estimates.
+
+At grade zero let $b$ be an upper bound for $\mathcal E$, and consider
+an interior calibrated region with a fixed-size buffer and local covering charts of uniformly
+bounded geometry. If $m$ bounds the covering multiplicity there,
+then
+\begin{equation}\label{eq:pinned-scale}
+                             mb\longrightarrow0
+\end{equation}
+implies that on smaller charts the $C^k$ distance, up to gauge,
+to the canonical field for the local data tends to zero for each fixed $k$. In the reduced theory this gives
+closeness in a gauge defined by the spinor itself, including around
+collapsed loops.
+\end{corollary}
+
+\begin{proof}
+A total charge below $-3$ gives $D(A)\ge4\pi^2$, contradicting
+Proposition~\ref{prop:calibrated-energy}. At total charge $-3$, put
+$b=C\operatorname{Vol}(B)$. Each $|F_{A,i}^+|^2$ is a Lipschitz
+function of the bounded spinor, constant on $\mathcal O$ with its
+reference value. By the distance term in
+\eqref{eq:airy-energy}, the integral on $U$ of its absolute
+difference from the reference value is
+$O(\sqrt{b\operatorname{Vol}(U)})$, by Cauchy--Schwarz. The
+anti-self-dual energy and the exceptional-region errors are $O(b)$. Thus
+$4\pi^2|q_i-q_{*,i}|$ tends to zero for each factor, proving the
+assertion by integrality.
+
+At the target charge $D(A)=0$. We can therefore make the
+total anti-self-dual energy smaller than half the threshold
+in Uhlenbeck's small-energy gauge theorem \cite{Uhlenbeck}.
+The pointwise bound on $F^+$ gives the other half of the bound
+on sufficiently small balls, uniformly in a fixed compact family. The small-energy Coulomb gauge and interior
+elliptic estimates therefore give compactness without bubbling. In
+these gauges the connection one-form has small $L^4$ norm, so its
+products in the localized first-order equations can be absorbed in
+the $W^{1,p}$ estimate for $2<p<4$. Iterating on smaller balls gives
+the higher-order estimates. Gauge transitions satisfy their first-order
+change-of-frame equation and converge on overlaps.
+
+For pinning, pull the energy to a chart, where it is bounded by $mb$.
+Together with the uniform bound on $F^+$ this gives the same local
+compactness on smaller balls, uniformly in the chart geometry. Every
+limit has parallel spinor in $\mathcal O$. In a fixed local spin frame,
+match this spinor to the reference by a gauge transformation. The
+difference of the two gauge connections then annihilates $v_*$ in
+every tangent direction. Its infinitesimal stabilizer is zero, so the
+connections agree.
+This proves uniform closeness by contradiction for every fixed
+differentiability order. In the reduced theory the orbit stabilizer
+is trivial. Projection onto the orbit gives a unique gauge identification on
+overlaps, equivariant under the local covering transformations. It
+therefore controls the fields along the collapsed loops downstairs.
+Pinning up to a cutting boundary will use the boundary estimate of
+Lemma~\ref{lem:cut-absorption}.
+\end{proof}

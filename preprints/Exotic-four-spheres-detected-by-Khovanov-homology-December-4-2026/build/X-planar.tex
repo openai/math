@@ -1,0 +1,540 @@
+\subsection{Planar morphisms and their perverse heart}
+\label{subsec:annulus-planar}
+
+We use two kinds of planar categories. On a sphere \(F\) with two,
+three, or four boundary components we use the lifted link category of
+\(F\times I\). On an annulus we also use each winding sector of
+\(\mathcal B^{\mathrm{unl}}\). An \emph{axis} is an unoriented isotopy class of essential simple
+closed curves, including a boundary-parallel class. For the lifted
+surface category take the essential multicurves of mod-two class zero,
+with product framing. Color the complementary regions alternately, with
+the boundary regions white, and orient the curves as the boundary of
+the black regions. This gives weighted integral class zero and writhe
+zero. There is a unique component of lifts, since
+\(H^1(F\times I,\partial(F\times I);\mathbb Z)=0\).
+The lift comparison, bare-orientation correction and disk substitution
+(Theorem~\ref{thm:integration},
+Lemmas~\ref{lem:bare-orientation-correction}
+and~\ref{lem:bare-disk-substitution})
+therefore allow us to compute their Homs in the unlifted
+category. Resolving crossings and removing contractible circles gives
+these multicurves as perfect generators. In the unlifted annulus use
+all products of \(V,V^\vee\), with their indicated windings.
+
+\begin{proposition}[Planar Hom bounds]\label{prop:odd-planar-hom}
+In quantum weight zero the category of unshifted annular powers has the symmetric
+tensor calculus of the defining \(\mathrm{GL}_2\)-module. Projection
+to quantum weight zero on the powers extends to a braided projection
+to the bounded derived category of finite-dimensional rational
+representations, with a braided section. Both use even internal shifts with
+the ordinary symmetry. In sector
+\(d\) take scalar character \(z\mapsto z^d\).
+
+Call an unshifted representation placed on an axis a \emph{pure label}.
+On disjoint axes take external products, with the surface class
+condition imposed for a lift. The following bounds hold.
+\begin{enumerate}
+\item Between planar generators, including annular powers in a fixed
+sector, Hom is supported in \(h\leq0\) and \(\delta\geq0\). On
+\(\delta=0\) it is concentrated at \(q=0\).
+\item Between pure labels, Hom is supported in \(\delta\geq0\), with
+\(q=0\) on that boundary. On fixed axes and compatible checkerboard
+degrees, the entire weight-zero Hom is the derived representation Hom
+for the product of the axis groups. A product of irreducible labels
+has scalar endomorphisms in bidegree \((0,0)\). Two distinct such
+labels have zero Hom in that bidegree, also across different systems
+of axes. Distinct labels here are indexed by the nonzero
+\(\mathrm{SL}_2\) highest weights on their axes and the prescribed
+sector data.
+\item For products of pure labels on fixed disjoint axes with fixed
+signed degrees, the map from the tensor product of their annular Homs
+to the Hom of their placements has cofiber in \(\delta\geq1\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+There are two obstacles to passing from single annuli to
+the asserted Hom bounds. The cut complex of the surface permits
+matchings between different passages of curves through a disk.
+We show that in degree zero only matchings that follow the
+same curve throughout the surface contribute. Also, a complex
+of tensor powers realizing a pure label can contain negative
+shifts. We handle these by a resolution using adjacent cups.
+
+First consider powers on one annulus. Bending identifies a weight-zero
+arrow with an undotted noncrossing matching of the bent feet. Section~\ref{X:weight} identifies these morphisms
+with intertwiners of the corresponding powers of the defining
+representation. To see why their perfect closure gives the
+bounded derived category even in positive characteristic, we
+recall a few facts about tilting modules.
+Restriction, at fixed scalar character, gives
+an equivalence with the corresponding parity of $\mathrm{SL}_2$
+representations (by the central isogeny).
+Finite saturated ideals of dominant weights give Ext-full split
+highest-weight categories. Their standard and costandard objects are
+Ext-orthogonal in positive degree. Projectives have standard
+filtrations and injectives have costandard filtrations. The
+indecomposable tiltings, indexed by their highest weights with
+multiplicity one at the highest weight, generate the bounded derived
+category \cite{Jantzen}.
+For \(\mathrm{SL}_2\), the costandard \(\nabla(m)\) is
+\(\operatorname{Sym}^m V\) and the standard \(\Delta(m)\) is its
+dual. The filtration of \(\nabla(m)\otimes V\) shows that tensor
+powers of \(V\) are tilting. Each indecomposable tilting occurs as a
+summand of the power at its highest weight.
+
+
+Thus tilting complexes of parallel powers and summands, in
+weight zero, calculate the bounded derived category.
+All weights between powers are nonnegative and even.
+Indeed between matchings $a,b$ at $2m$ feet, the parity is
+$m-c$ for $c$ circles in the closure. This is the parity
+difference of the matching bijections between alternating feet,
+so telescopes on Hochschild chains.
+Between pure labels weights still have this property, by tilting
+complexes.
+
+For the combined degree in a single annulus, the cut formula gives the
+normalized Hochschild chains of the graded matching algebra, relative
+to its matching idempotents. This algebra is the matching corner of
+the positively graded Brundan--Stroppel extended arc algebra (the block $K_m^m$ at $2m$ feet),
+by \cite[Equations~(6.7)--(6.8)]{BS1}. Use transverse braiding to
+make the feet alternate on the bent word. The all-cup idempotents
+then give the ordinary matching algebra. Its multiplication is
+computed by surgeries using the Frobenius algebra $k[X]/X^2$.
+Indeed the matchings, dotted disks and surgery arrows in these
+orientations use only blue. Normalize the dot so that a dotted
+sphere evaluates to one. Pairing with the basis disks reduces
+each structure coefficient to closed blue evaluations. By neck
+cutting, the value on a component of genus $g$ with $b$ dots
+is the Frobenius trace of $(2X)^g X^b$.
+
+The extended algebra is split quasihereditary \cite[Corollary~5.4]{BS1}. Its
+standards form a full graded exceptional collection. Computing
+Hochschild homology on a cohomology model of this collection
+leaves only the scalar identities, since a string of reduced
+arrows travels strictly forward and cannot close up. Thus its
+Hochschild homology vanishes in weight $q>0$. Now fix $q>0$. In the original
+positive grading on the extended algebra, every reduced letter
+has weight at least one, so there are no chains of length
+greater than $q$ in weight $q$. A cycle of length $q$ in that
+weight would have to be a boundary, yet there is no chain of
+length $q+1$ to bound it. Hence there are no such cycles.
+The normalized chains of the matching corner embed as a
+subcomplex, including the coefficient in the cyclic slot.
+An injection on chains need not preserve exactness, but it does
+preserve this absence of cycles at maximal length. Since
+$\delta=q-\text{length}$, this proves the annular assertion
+at $\delta=0$.
+
+On a surface the checkerboard convention may change the determinant
+twists on several axes at once. Two lists of degrees giving the same
+individual parities and total class zero differ by red cores of total
+class zero. Stack all these red cores in disjoint collars. The
+bare-orientation correction removes their union with
+zero shift, since its surface writhe is zero. Stacking the resulting
+isomorphism gives the comparison naturally on inputs. It suffices
+to calculate in the checkerboard convention, using the corresponding
+opposite boundary colors in an odd annular sector of degree \(1\)
+or \(-1\). Tensoring with a determinant reaches all other sectors.
+
+We now compare a general surface with the annular neighborhoods of its axes.
+The comparison must control morphisms between different routings of the
+same strands through the surface. Choose a ribbon spine for \(F\), subdivided so that the endpoints of
+each edge are distinct. Put the two multicurves in normal form on two
+levels of the spine. Each strand interval in a vertex disk runs between
+distinct ports. Assign a thin ribbon to each passage of an underlying
+component, using the same ribbon for its parallel copies and for
+components common to the two levels. At an oriented edge, follow a
+passage forwards and backwards and record its bi-infinite sequence of
+oriented edges. Passages with the same sequence form a \emph{track}.
+It consists precisely of the parallel copies of one passage of a
+primitive curve. Indeed, an essential simple closed curve in \(F\)
+separates two nonempty sets of boundary circles and has nonzero
+primitive homology class. Its cyclically reduced edge word is therefore
+no proper power and has full period. Nor can it be conjugate to its
+inverse, since their integral homology classes differ. Finally,
+homotopic simple closed curves are isotopic up to orientation.
+
+\smallskip
+\noindent\textit{Degrees in the cut complex.}
+Cut transversely to the spine edges and bend the two lists of feet onto
+each cut disk. One list occurs in reverse order, with the bending
+orientation change. The checkerboard convention makes the signs
+alternate on the bent boundary. Take the normalized bar of the ordinary
+graded arc algebra at each edge, relative to its matching idempotents.
+At a vertex the strand intervals lie in the planar patches of the two
+levels, and the end matchings lie in the closure strips at the ports.
+Together they form an unlink on a sphere. In its dotted-circle basis a
+word with total bar length \(r\) has degrees
+\[
+ h=-r,\qquad
+ \delta=(N/2-c)+2d+\sum_{i=1}^r\bigl(\deg_q(a_i)-1\bigr).
+\]
+Here \(N\) counts strand intervals, \(c\) counts vertex circles, \(d\)
+counts their dots, and \(a_i\) is the \(i\)-th reduced arc letter
+before suspension. For the degree count, let \(k_e\) be the number of
+feet on the bent disk at edge \(e\), counting the passages of both
+levels once. Each strand interval has two ends, and each edge passage
+receives two interval ends from the incident vertices, so
+\(\sum_e k_e=N\). In the disk Hom convention the total quantum
+correction for these ends is \(+\tfrac12\sum_e k_e\). A closed
+vertex circle carrying \(j\) dots
+has quantum degree \(-1+2j\), and a bar suspension subtracts one
+from \(h\). These give the three terms of the formula. The end sum
+\(N/2\) is integral since the sum of passages over both inputs at each edge is even. Each circle uses at least two intervals
+because intervals join distinct ports. Each reduced letter has quantum degree at least one.
+These inequalities give both support bounds on chains. A word of
+combined degree zero has only undotted two-interval circles (digons), and
+every letter is an undotted saddle of degree one flipping two matching
+arcs.
+
+\smallskip
+\noindent\textit{Propagation of the matching along a track.}
+Write $C$ for the cut complex. Let $A\subset C$ be spanned by the words for which every matching, at
+an end or inside a bar, pairs feet in the same track. Include all
+arrows between the allowed matchings. A bar face removes a matching
+by composition or an endpoint action, so \(A\) is a subcomplex. It is
+zero if any track has odd total size on an edge. Otherwise its
+matchings can be chosen track by track. In one layer a passage is a
+single contiguous block. Tracks common to the two levels appear in
+opposite orders on the two parts of the bent boundary, and a track
+confined to one level contributes only one block. Thus two track
+labels never interleave around the boundary, and the union of the
+chosen planar matchings is planar.
+
+The point of passing to $C/A$ is to exploit cancellation
+between different words of a cycle. A single word of degree
+zero can contain flips. Cancellation lets us move a flip out
+of the way until a chosen matching is visible at a vertex.
+There the digons force the two matched strands to continue
+together.
+
+
+Suppose that a cycle in \(C/A\) of combined degree zero has a basis
+word in its support. We first describe what cancellation forces
+\emph{when a bar at a chosen port has positive length}. Apply its
+outermost flip at the vertex. The two matching arcs lie on distinct
+digons, since the corners of one digon occupy different ports. The
+resulting face has a single undotted four-interval circle and every
+other circle is still a digon. Its coefficient is nonzero since the
+merge multiplies the two undotted labels, \(1\cdot1=1\). The face
+also survives modulo \(A\). If its remaining matchings all respected
+tracks, following the four intervals around the circle would identify
+their tracks by continuation across the vertex. The four feet at the
+original flip would then be in the same track, so even the deleted
+matching would have respected tracks.
+
+An internal bar face leaves the digons at the vertices unchanged.
+Hence any other word contributing this particular face must restore
+two digons by a flip of two corners of the four-interval circle at one
+port. These corners must be opposite, since adjacent corners would be
+joined by an interval returning to the same port. For each opposite
+pair, at most one restorative flip is planar, and its undotted
+generator is unique. One opposite pair restores the original word.
+Label the opposite corners of the deleted flip \(1,3\) in cyclic
+order. A second contribution must restore the digons at corners
+\(2,4\), which must therefore belong to one port. The four
+intervals run between this port and the original one. The spine was
+subdivided to have no loop edge, so the two ports at this vertex
+belong to distinct edges. The second word shortens the bar at the
+original port by one and adds a flip at the new port.
+
+\noindent\begin{minipage}{\linewidth}
+\hspace*{1.5em}The central loop in the schematic below records the cyclic
+order of its corners. To recover the digons on either side,
+cut at the indicated pair and reconnect the four ends.
+The arrows show the two faces that must cancel.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line width=.6pt]
+ \draw (0,.68)--(.86,0)--(0,-.68)--(-.86,0)--cycle;
+ \foreach \x/\y/\c in {0/.68/1,.86/0/2,0/-.68/3,-.86/0/4}
+   \node[fill=white,inner sep=1pt] at (\x,\y) {$\c$};
+ \draw[-Stealth] (-2.43,0)--node[above]{$1,3$}(-1.16,0);
+ \draw[-Stealth] (2.43,0)--node[above]{$2,4$}(1.16,0);
+ \begin{scope}[shift={(-3.55,0)}]
+  \foreach \sgn/\c in {1/2,-1/4}{
+   \draw (\sgn*.1,0) to[bend left=56] (\sgn*.92,0)
+                       to[bend left=56] (\sgn*.1,0);
+   \node[fill=white,inner sep=1pt] at (\sgn*.92,0) {$\c$};}
+ \end{scope}
+ \begin{scope}[shift={(3.24,0)}]
+  \foreach \sgn/\c in {1/1,-1/3}{
+   \draw (0,\sgn*.09) to[bend left=65] (0,\sgn*.8)
+                       to[bend left=65] (0,\sgn*.09);
+   \node[fill=white,inner sep=1pt] at (0,\sgn*.8) {$\c$};}
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par\smallskip
+
+We now prove, simultaneously for every word in the support, that
+paired feet in every matching follow the same next \(j\) edges in
+either chosen direction. This is vacuous for \(j=0\). To pass from
+\(j\) to \(j+1\), expose the chosen matching at the end corresponding
+to the chosen direction. If one or more flips separate the matching from that end,
+transfer them successively as above. Each transfer shortens the
+bar by one at the chosen end and gives another word in the support
+of the cycle, still containing the chosen matching. If the matching
+is already at that end, there is nothing to transfer.
+The vertex digon now takes both feet to the same next edge, where
+they are paired in the endpoint matching. The induction hypothesis
+applied there gives agreement for the next \(j\) edges. For two
+periodic passages of periods \(p,q\), agreement for
+\(\operatorname{lcm}(p,q)\) steps suffices to identify their entire
+sequences. All matchings in the word consequently respect tracks.
+This contradicts its occurrence in \(C/A\), proving the required
+vanishing of cycles.
+
+\smallskip
+\noindent\textit{Recovery of the annular Homs.}
+The arc category on track-respecting matchings at an edge is the tensor
+product of the separate track arc categories. Closing two such
+matchings gives the product of the circle bases on the tracks, and
+planar gluing and neck cutting give the product compositions. The
+vertex circles and their endpoint actions split in the same way.
+Each restricted track word has alternating signs. When every combined
+track size is even, the two multiplicities on each family have the
+same parity. Remove oppositely oriented adjacent pairs on each side.
+Precisely the same odd families remain, one copy on each side, with
+the common checkerboard orientation. The annular factors retain the
+determinant corrections for the original families. The Eilenberg--Zilber
+comparison for the tensor product of bars thus identifies \(A\) up
+to quasi-isomorphism with the tensor product of the annular Hom
+complexes along the primitive components. For a family appearing on
+only one side the other annular input is empty.
+
+For disjoint annuli, the resulting map into \(C\) is precisely
+placement, since on cut entries both maps juxtapose the local arrows.
+Together with the annular bound this proves the generator bounds
+and the placement cofiber bound on powers. At weight zero only length zero
+contributes. When the systems of axes differ, first delete the
+unmatched source families in pairs, apply the matching maps on common
+axes, and then create the unmatched target families in pairs. These
+are precisely the track-respecting undotted diagrams. They give zero
+when individual parities disagree, and otherwise the ordinary
+intertwiner bimodule for the axes in the union, with a trivial
+representation on each absent axis. The bimodule is discrete in this
+weight. Thus applying tilting complexes at its two ends gives the
+stated derived calculation, including the claim for distinct
+irreducibles.
+
+\smallskip\noindent\textit{From powers to pure labels.}
+The calculation so far gives the combined-degree bound on tensor powers.
+In positive characteristic an irreducible label need only be a subquotient
+of a power. To carry the bound through resolutions, first
+resolve a costandard \(\operatorname{Sym}^m V\) by the adjacent-pair
+complex, inserting the prescribed twists when the winding is fixed.
+In degree \(-j\) there is one power on \(m-2j\) feet for each set
+\(J\) of \(j\) pairwise disjoint adjacent pairs. The component
+indexed by deletion of the \(a\)-th pair of \(J\) in left-to-right
+order inserts its alternating cup, with sign \((-1)^{a-1}\).
+Disjoint cups commute, so the differential squares to zero. Order the two basis vectors of $V$ as $0<1$. Filter
+lexicographically by the leading tensor word after inserting
+all the indicated cups, each with leading term $10$. Occurrences
+of $10$ in a word are disjoint. For a fixed word the associated
+graded complex is indexed by subsets of those occurrences, and
+its differential deletes one member with the indicated sign.
+If there is any occurrence, this is the augmented chain
+complex of a simplex and hence contractible. The degree-zero quotient imposes all adjacent
+symmetry relations. This proves exactness over \(k\). Transpose
+to resolve the standards.
+
+In calculating Hom from the standard complexes to the costandard
+complexes, the same simplex argument works on a basis of
+the cut complex. To see this, consider the action of a cup on
+the target, or of a cap by precomposition on the source. We
+describe this action as \emph{padding} the disk bar. It inserts a short arc in each affected matching index, the
+identity on this arc in each intervening letter, and an undotted
+digon at each vertex passage. This action computes the entire
+diagram of insertions. Indeed the two-sided cut formula composes by
+whiskering the seam indices and composing the corner entries before
+taking the coend (Theorem~\ref{thm:integration},
+coend fusion). Whiskering by these cup indices creates no seam
+circles. Compress the resulting planar arcs relative to their feet.
+The isotopies used for compression agree under further insertions
+(the disk cut along these arcs is a union of disks). At vertices
+the actual planar corner arrows are in \(h=0\) and associativity
+compares the compressed arrows by equality. These operations
+preserve scalar degeneracies and induce strict actions on normalized
+bars. The insertion entries themselves have \(h=0\), hence acquire
+no sign from passing a bar letter. The usual total-complex signs
+remain on the independent resolution directions. Equivalently these
+computations take place in the directed diagram with the two
+insertion posets as its diagonal terms and the variable bar as
+its forward Hom. Only one variable bar occurs in any such composite.
+
+At each fixed bar length, padding maps distinct dotted
+basis words to distinct basis words up to units.
+Membership is tested by erasing the specified short arcs, identity
+enlargements and undotted digons. Erasure is compatible with reduction
+of scalar identities. Intersections are the simultaneous paddings.
+Overlapping pairs cannot both be short arcs in a matching on the
+same side. Thus in each word the nonempty set of available paddings
+gives a contractible augmented simplex, with signed incidence maps.
+Taking homology first in the finite resolution directions
+therefore leaves only words with no available padding, in
+resolution degree zero. Equivalently, the Hom from standards to
+costandards is computed by the quotient of the full bar by the
+sum of the padding subcomplexes. Its
+chains still have \(\delta\geq0\).
+Projective resolutions in nonpositive degrees on the source and
+injective coresolutions in nonnegative degrees on the target, in
+finite saturated ideals of weights, extend the bound to pure
+labels, because projectives have standard filtrations and injectives
+have costandard filtrations.
+
+It remains to exclude positive weight in degree zero
+and to prove the cofiber bound in part~(3). We now have
+enough vanishing to deduce both from the calculation on powers.
+Every ordinary
+label in the fixed sector embeds in a sum of powers with the suitable
+determinant twists, and is also a quotient of such a sum. For
+\(\mathrm{SL}_2\) a tensor subquotient \(U/Z\) embeds, after tensoring
+with \(\det Z\), in \(\bigwedge^{1+\dim Z}U\) by exterior
+multiplication. The character \(\det Z\) is trivial, and alternating
+tensors embed the exterior power in the tensor power in every
+characteristic. The fixed scalar character restores the determinant
+twist for \(\mathrm{GL}_2\). Duality gives the quotient assertion.
+If a multiexact Hom or cofiber construction has lower bound \(j\),
+its \(H^j_\delta\) injects into that for powers, one argument at a
+time, by a surjection onto a contravariant input and an inclusion
+of a covariant input. The long exact sequence gives the injection
+using the same lower bound for its kernel or cokernel. For Hom
+take \(j=0\). For the placement cofiber, both complexes already
+have bound zero, so begin at \(j=-1\), then apply the argument at
+\(j=0\). The calculations on powers prove the remaining assertions.
+\end{proof}
+
+\begin{proposition}[Exact stacking and collar blocks]
+\label{prop:odd-planar-heart}
+The internal shifts of the products of irreducible axis labels form
+the simples of a bounded finite-length heart for the grading \(\delta\).
+Pure labels belong to the heart. Stacking on either side by a planar
+generator is exact on it, as is placement of a separately liftable
+peripheral pure label in a disjoint collar.
+
+Select some boundary collars. Fix all simple labels away from them
+and the parities at the selected collars, subject to the lifting
+condition. Take the tensor product of the selected annular categories
+in the corresponding checkerboard sectors as one block. The direct
+sum of the placement functors from these blocks generates the
+surface category. On products of pure labels its Hom comparison has
+cofiber in \(\delta\geq1\). As a module for the tensor product of
+the winding-zero collar categories, the identity of each block is a
+retract of a composite through the regular module. The two functors
+in this composite and their adjoints preserve pure labels.
+\end{proposition}
+
+\begin{proof}
+The proposed simples perfectly generate and have no negative Homs.
+Their degree-zero Hom is a scalar on identical shifted labels and
+zero otherwise. The simple-minded-system construction of a heart gives the truncations by sorting a finite iterated
+extension by cohomological shifts. Adjacent shifts out of order
+exchange when their extension class is zero. At consecutive shifts
+the only other possibility is an isomorphism of equal simples,
+whose cone vanishes. This bounded construction extends to summands,
+and the heart is the finite extension closure. Ordinary composition
+series of labels give triangles under the weight-zero realization.
+On parallel axes placement realizes their ordinary tensor product.
+Thus peripheral placement is exact by testing disjointly on simples.
+
+For stacking fix a planar generator \(A\) and test it on a simple
+label \(B\). Count the geometric intersections \(i(A,B)\) with
+multiplicity. When it is zero, disjoint and parallel placements
+suffice. Peripheral labels may be restored after the intersection
+calculation. An odd peripheral label \(X\) is a retract of a single
+strand tensored with a winding-zero label. Insert \(V\otimes
+V^\vee\) on the appropriate side of \(X\), using the dual order if
+needed. Cup followed by cap is twice the identity. Division by two
+splits it. Tensoring by the winding-zero peripheral factor preserves
+the heart by the preceding test. In positive intersection there is
+only one nonperipheral axis on the four-holed sphere in each
+multicurve. An irreducible of highest weight $b$ admits a tilting
+complex with one unshifted full power of width $b$ and all other
+terms of smaller width. To obtain it, combine the cup resolution with the
+inclusion of the simple socle into the costandard, whose quotient
+has smaller highest weights. Resolve the crossings with \(A\).
+Following the linearity argument of \cite{Queffelec},
+we show that any factor occurring outside the heart has
+smaller intersection with $A$. Adjointness will exclude
+these factors by induction.
+
+Let \(\alpha\) be the primitive nonperipheral curve of
+\(A\), let \(m\) be its multiplicity, and put \(n=i(\alpha,B)>0\),
+so \(i(A,B)=mn\). Put the levels in minimal position, with the
+peripheral families in disjoint collars. Each level bounds its black
+regions in its own page. Hence the surface framings have zero
+self-linking and the two levels have zero mutual linking, giving
+zero writhe in the centered stack.
+
+In a collar of \(\alpha\), resolve the \(m\) concentric hoops of \(A\)
+against the \(n\) through strands of \(B\), one row of crossings per
+hoop. At each crossing a smoothing connects the two angular half-arcs
+to the inner and outer radial ends in one of two orders. Reading in a
+fixed angular direction, the segment between consecutive crossings
+connects an inner to an outer end exactly when the two smoothing
+choices agree. Its row therefore has \(n\) through arcs minus the
+number of changes in the cyclic sequence of smoothing choices.
+For example, with two crossings the constant choices give two through
+arcs, and either mixed choice gives a cup and a cap. In general,
+every arc in a full-width row runs through the collar. Composition of rows cannot increase any constituent
+row's through number. If the resolved collar retains only \(r<n\)
+through arcs, push the returning arcs toward their own side. The
+result meets the core in \(r\) points, and each resulting simple label
+\(w\) satisfies \(i(A,w)\leq mr<mn\).
+
+If the collar has full width, cutting along the core leaves between
+successive intersections the original outside arcs of \(B\), with
+their endpoints slid in collars. All are essential by minimal
+position. A disk-bounding resolution circle meeting the core would
+contain an outermost core arc in its disk and hence exhibit one of
+those outside arcs as boundary-parallel. Nor can a disk-bounding
+circle avoid the core. Indeed no circle forms inside a full-width row, and
+components originally disjoint from the collar were essential.
+Consequently a disk-bounding circle can occur only at reduced width.
+
+
+This analysis applies to the full power in the tilting
+complex for $B$. Each of its full-width resolutions has
+$\delta$-shift zero since every crossing does and there is
+no contractible circle to deloop. Restoring checkerboard
+orientations preserves the centered shifts. The other powers
+in the complex have smaller intersection with $A$ to begin
+with, and resolving cannot increase that intersection.
+Taking a
+composition factor on a surviving axis cannot increase its width.
+Consequently all factors in a nonzero perverse degree of the stack
+have strictly smaller intersection.
+This assertion persists upon restoring the peripheral labels
+and taking the retract, since exact placement can change peripheral composition
+factors but does not increase intersection on simples.
+
+Write $Z$ for the stack. If its lowest nonzero perverse
+cohomology is in degree $a<0$, a simple subobject $w$ of
+$H^a_\delta Z$ gives a nonzero map $w[-a]\to Z$ by truncation.
+If the highest degree is $a>0$, a simple quotient $w$ gives
+a nonzero map $Z\to w[-a]$. Both cases give a negative-degree
+Hom between the stack and $w$. Move \(A\) to the other side of either Hom by the bending
+adjunction of Theorem~\ref{thm:integration}. A closed planar link gives reflected
+planar stacking with no shift. Reflection preserves the simple labels, by
+the duality and matching description in weight zero. Since $i(A,w)<i(A,B)$,
+the reflected stack with $w$ lies in the heart by induction.
+The other input is $B$, also in the heart, so both negative-degree
+Homs vanish.
+
+For the block comparison, outside a common block degree-zero Hom
+vanishes, first on simples and then on products of pure labels by
+their filtrations. Within a block each fixed simple supplies its
+identity in degree zero. Adjoining these identities gives an
+isomorphism on \(H^0_\delta\) and an injection on \(H^1_\delta\)
+by the tensor product over \(k\) and the lower bound on the fixed
+factors. Now apply the disjoint placement comparison of
+Proposition~\ref{prop:odd-planar-hom}. Every surface simple occurs.
+At an odd collar, tensor on the right by a strand of opposite winding
+to reach sector zero and then by its dual to return. The same cup
+and half-cap split the identity. Right tensoring commutes with the
+left collar action, its adjoints are right tensors by duals, and on
+even collars one uses the identity. Taking the product over the
+collars proves the regular-module assertion.
+\end{proof}

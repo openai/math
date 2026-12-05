@@ -1,0 +1,25 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,x=1cm,y=.7cm]
+\fill[blue!12] (0,0) rectangle (12,4);
+\node[rotate=90] at (-.45,1.4) {truncated torus};
+\fill[blue!4] (0,3) rectangle (12,4);
+\node at (3,3.5) {external cusp};
+\draw[semithick,rounded corners=6pt,fill=white] (1,-.1)--(1,3)--(3,3)--(3,-.1);
+\fill[orange!35] (7,0) rectangle (9,2.55);
+\node at (2,1.5){block};
+\node[rotate=90] at (3.35,1.2) {face};
+\node at (5,1.35){product};
+\node at (8,1.35){path};
+\draw[->] (0,-.6)--(12,-.6) node[right]{$s$};
+\end{tikzpicture}
+\caption{The cut near seam $5$. Horizontal position is the axial
+coordinate $s$. The axial circle is suppressed. Each vertical slice represents a transverse
+surface extending into its external cusp. Removing the
+white block exposes the face on which the Dirichlet data
+can vary. The orange interval carries a path of transverse
+metrics. As we discard successive initial segments of the path,
+we extend its new starting metric through the blue product
+region to the exposed face.}
+\label{E:block}
+\end{figure}

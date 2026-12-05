@@ -1,0 +1,1119 @@
+\section{Trace classes and the transfer of the vacuum}
+\label{sec:transfer}
+
+The proof in Section~\ref{sec:separation} requires two facts about
+the donor. In characteristic zero we need classes indexed by trace
+functions, with multiplication at collision and a tensor product
+at separation. In characteristic $\ell$ we need the class for the
+all-inactive tuple to be killed by $b$. We prove both assertions
+for a single sphere $X_{\mathbf p}$, where $\mathbf p=(p_1,p_2)$.
+The punctured-sum formula then gives the assertions for arbitrary sums.
+
+Place the puncturing ball outside the two regions $S^1\times E(K(p_j))$.
+In each region we represent the squared trace of the companion braid
+axis by a pair of oppositely oriented tori. A polynomial identity for
+the trace gives spectral idempotents, which we can insert at any of
+the chosen colors. An idempotent admits no nonconstant deformation
+in a commutative power series ring. This rigidity will give the
+collision law. One polynomial, defined over $\mathbb Z[1/(p_1p_2)]$,
+selects the value $4$ at both axes. It gives the one-color inactive
+class $z_{\mathbf p}$ and makes sense also after reduction modulo
+$\ell$.
+
+In characteristic $\ell$ we start from the relation
+$\mathrm{vac}_{P(X_*)}\,b=0$ just proved for $X_*=X_{1,1}$.
+We compare two sewings, both changed by the same four Dehn twists.
+The first computes the puncture $P(X_{\mathbf p})$ and retains the
+boundary action. The second uses just the two exterior pieces with
+empty links at the cuts. Here we can recognize the inactive class
+using the trace rings of the two knot groups.
+
+At twist zero, both sewings can be restricted to a family of objects
+that we call \emph{packets}. For each finite list of chains in the
+restricted bars, the twisted and untwisted differentials agree on that
+list once the exponents are sufficiently divisible by $\ell$. Thus we
+can transfer any given class together with a chosen relation, even
+though the packets need no longer compute the full sewing after
+twisting. In the exterior calculation the transferred vacuum vanishes
+on the active factors and evaluates to $1$ on all pairs of abelian
+representations. We show that these conditions determine the class,
+and that transfer commutes with gluing the exteriors back into the
+puncture. It follows that $z_{\mathbf p}$ inherits the relation with $b$.
+
+We write $P(X)^{\mathrm{un}}$ when we forget the lifts of the Thom
+cocycles. For a punctured homology sphere the comparison
+$P(X)\to P(X)^{\mathrm{un}}$ is an equivalence compatible with the
+boundary action (Lemma~\ref{eval:forget}).
+
+\subsection{The trace of the companion axis}
+
+Let \(p\) be an odd prime, \(G=\pi_1 E(K(p))\), and \(A\in G\) the
+companion braid axis. We construct a trace polynomial which detects
+whether the companion group acts trivially. Evaluating at
+representations over a field only detects identities modulo the
+nilradical. The skein insertion requires an identity in the trace
+ring itself.
+
+For a field \(k\) of characteristic different from two, let \(R_k(G)\)
+be the commutative \(k\)-algebra on trace symbols \(t_g\), with
+cyclicity \(t_{gh}=t_{hg}\),
+\(t_1=2\) and the polarized rank-two trace relation
+\[
+ t_i t_j t_l-t_i t_{jl}-t_j t_{li}-t_l t_{ij}+t_{ijl}+t_{ilj}=0
+ \qquad(i,j,l\in G).
+\]
+Define \(d_g=(t_g^2-t_{g^2})/2\), the determinant associated to \(t_g\).
+The trace relation with \(i=j=g\) gives
+\(t_{g^2 h}=t_g t_{gh}-d_g t_h\). Applying this formula twice gives
+\[
+ t_{g^2h^2}=t_g t_h t_{gh}-d_h t_g^2-d_g t_h^2+2d_g d_h.
+\]
+Substituting in the trace relation for \(g,h,gh\) and using cyclicity
+gives \(2d_{gh}=2d_gd_h\). Thus the determinant is multiplicative
+and \(d_gd_{g^{-1}}=1\).
+
+Set \(v=t_A t_{A^{-1}}\). Pairing the two traces makes \(v\)
+invariant under tensoring by a one-dimensional character. When the
+axis has determinant one, \(v\) is its squared trace as in
+Lemma~\ref{lem:active-marker}. Over a field containing the \(p\)th roots
+of unity, put
+\[
+ D_p=\{2+\zeta+\zeta^{-1}:\zeta^p=1\}.
+\]
+The value \(4\) corresponds to \(\zeta=1\).
+For the general realization of pseudorepresentations or determinant
+laws by semisimple representations, see~\cite{Rouquier,Chenevier}.
+We include the rank-two argument to explain what happens over
+local Artinian rings as well as over fields.
+
+\begin{lemma}[Trace of the axis]\label{tr:trace}
+Let \(k\) be algebraically closed, of characteristic zero or of prime
+characteristic not dividing \(2p\). In \(R_k(G)\) one has
+\[
+                         \prod_{a\in D_p}(v-a)=0 .
+\]
+Let \(e_4\) be the spectral idempotent for \(v=4\).
+Meridional abelianization identifies \(e_4R_k(G)\) with
+\(R_k(\mathbb Z)=k[z_1^{\pm1},z_2^{\pm1}]^{\mathfrak S_2}\).
+A single polynomial over \(\mathbb Z[1/p]\) gives \(e_4\) over every
+such field.
+\end{lemma}
+
+\begin{proof}
+We first realize field-valued traces and then lift the two cases
+of Lemma~\ref{lem:active-marker} over local Artinian rings.
+
+A homomorphism \(R_k(G)\to B\) to a commutative \(k\)-algebra
+defines a trace on \(G\). Extend it \(B\)-linearly to
+\(t:B[G]\to B\) and form the Cayley--Hamilton algebra
+\[
+ C=B[G]\big/\big(u^2-t(u)u+
+              (t(u)^2-t(u^2))/2:\ u\in B[G]\big).
+\]
+The trace descends to \(C\). Indeed the polarized relation applied
+to \(u,u,w\) says that multiplying a displayed generator by \(w\)
+gives trace zero, and cyclicity deals with factors on both sides.
+Scalars embed in \(C\) since \(t(b)=2b\). If \(G\) is generated by
+\(g_1,\ldots,g_s\), the algebra \(C\) is finite over \(B\).
+Indeed, the quadratic relation eliminates inverses and repeated
+letters. Its polarization interchanges two letters, up to a sign
+and terms of shorter length. Thus the ordered squarefree words span.
+Applying this reduction to the universal trace shows that \(R_k(G)\)
+is of finite type. It is generated by the traces of these words and
+of pairs of generators, together with the determinants of the
+generators and their inverses.
+
+When \(B=k\), the trace vanishes on the radical of \(C\). Every nonzero
+nilpotent in \(C\) has minimal polynomial \(X^2\) by the quadratic
+relation, hence has trace zero. Every proper nonzero idempotent in the
+semisimple quotient has trace one, again by that relation. Three
+nonzero mutually orthogonal idempotents are impossible, since the sum
+of two of them would be a proper idempotent of trace two. The
+semisimple quotient is therefore \(k\), \(k\times k\), or \(M_2(k)\).
+Its trace is respectively twice the scalar, the sum of the two
+coordinates, or the matrix trace. In the last case this follows by
+cyclicity on the matrix units. In particular a residual trace is the
+trace of a semisimple two-dimensional representation.
+
+By finite generation and the Krull intersection theorem, it suffices
+to test the ring identities in the quotients
+\(B=R_k(G)_{\mathfrak m}/\mathfrak m^n R_k(G)_{\mathfrak m}\)
+at every closed point \(\mathfrak m\) and every \(n\ge1\).
+Reduction to the residue field gives the Cayley--Hamilton algebra
+for the residual trace, with the same semisimple quotient as \(C\)
+since \(\mathfrak m C\) is nilpotent.
+
+Write the companion group as
+\(\pi_T=\langle r,s\mid r^p=s^2=f\rangle\), with \(A=r\).
+Its meridian is the longitude of the crossing circle \(J\), which
+has linking number zero with \(D(0)\). Thus \(\pi_T\) maps
+trivially to \(G^{\rm ab}=\mathbb Z\), and its determinant character
+over \(B\) is trivial. We can twist the residual \(\mathrm{GL}_2\)
+representation by a character of \(\mathbb Z\) to make its
+determinant one without changing its restriction to \(\pi_T\).
+The only conditions on \(p\) in the proof of
+Lemma~\ref{lem:active-marker} are odd primality and invertibility
+of \(2p\), so the argument applies also to \(p=3\).
+It gives either trivial companion
+image or an irreducible restriction with \(f=-I\) and \(r\) having
+eigenvalues \(z,z^{-1}\), where \(z^p=-1\) and \(z^2\ne1\). The
+residual value of \(v\) is respectively \(4\) or \(2+z^2+z^{-2}\).
+We show that it retains this value in \(B\).
+
+\emph{The inactive component.} If the residual value is \(4\), the image of \(\pi_T\) lies in
+\(1+\operatorname{rad} C\). This group is nilpotent, since \(C\)
+is Artinian. The image \(N\) of \(\pi_T\) has cyclic abelianization.
+In a group of nilpotency class at most two, commutators are
+alternating and bilinear on the abelianization. Thus the second
+and third terms of the lower central series of \(N\) coincide.
+Nilpotence gives \([N,N]=1\). In particular \(\lambda_T=\mu_J\)
+dies. The representation on the link side therefore factors through
+the unknot group, where \(\lambda_J\) dies as well. Since
+\(\lambda_J=\mu_T\) normally generates \(\pi_T\), the entire
+companion image is trivial. Hence \(G\to C^\times\) factors
+through meridional abelianization, and
+\(v=4\) in \(B\).
+
+\emph{The active components.} If the residual companion image is irreducible, the semisimple
+quotient of \(C\) is \(M_2(k)\). Lift its matrix units across the
+nilpotent radical. First lift complementary diagonal idempotents and
+then the off-diagonal elements \(a,b\) in the two corner bimodules.
+Both \(ab\) and \(ba\) are units in their respective corners, so
+replacing \(b\) by \(b(ab)^{-1}\) gives matrix units. Consequently
+\(C=M_2(D)\) for a corner algebra \(D\). Scalars act faithfully
+in each diagonal corner by conjugacy. For a
+diagonal matrix unit \(e\), projecting the quadratic relation onto
+the two corners gives \(t(e)=1\). For \(u\in eCe\), the polarized
+relation for \(u,e\) then reads \(u=t(u)e\). Thus \(D=B\) and \(t\)
+on \(C=M_2(B)\) is the matrix trace.
+
+By irreducibility, the residual companion image spans \(M_2(k)\).
+The companion image in \(M_2(B)\) spans the
+whole algebra by Nakayama's lemma. The central companion element
+\(f\) is therefore scalar. Its determinant is one and its residue
+is \(-I\), so \(f=-I\) since two is invertible. The roots of
+\(X^p+1\) in \(k\) have pairwise invertible differences in \(B\).
+Their spectral idempotents for \(r\) split \(B^2\) into free
+eigenspaces of the residual ranks. Only \(z,z^{-1}\) occur, each
+with rank one. Thus \(v=2+z^2+z^{-2}\) in \(B\), proving the
+polynomial identity.
+
+\emph{Interpolation.} The roots of the polynomial are distinct, so
+\[
+             e_a=\prod_{c\in D_p\setminus\{a\}}\frac{v-c}{a-c}
+             \qquad(a\in D_p)
+\]
+are orthogonal idempotents summing to one. In \(e_4R_k(G)\) the
+local Artinian calculation identifies the traces of any two words
+with the same abelianization. Conversely every trace pulled back
+from \(\mathbb Z\) has \(v=4\), so abelianization
+identifies the two rings. The trace and invertible determinant of a
+generator of \(\mathbb Z\) generate by the quadratic recurrence.
+The diagonal matrix \(\operatorname{diag}(z_1,z_2)\) evaluates them
+to \(z_1+z_2,z_1z_2\), proving the symmetric Laurent description.
+
+Finally, fix a primitive complex \(p\)th root \(\xi\). Then
+\[
+ F_p(X)=\prod_{j=1}^{(p-1)/2}
+       (X-2-\xi^j-\xi^{-j})\in\mathbb Z[X],\qquad
+ F_p(4)=\prod_{j=1}^{p-1}(1-\xi^j)=p .
+\]
+The coefficients are Galois-invariant algebraic integers. The
+inactive projector is \(e_4=F_p(v)/p\). More generally, suppose
+\(\zeta,\eta\) are \(p\)th roots with \(\zeta\ne\eta^{\pm1}\).
+The factorization
+\[
+ \zeta+\zeta^{-1}-\eta-\eta^{-1}
+       =(\zeta-\eta)(1-(\zeta\eta)^{-1})
+\]
+shows that the difference is a unit in \(\mathbb Z[\xi,1/p]\),
+since each \(1-\xi^j\) for \(1\le j<p\) divides \(p\).
+All indicators can therefore be interpolated over this ring,
+and the same polynomials specialize at every prime away from \(p\).
+\end{proof}
+
+\subsection{Heegaard splittings and trace diagrams}
+
+We construct the two sewings, first for $X_*$ and then with the
+four twists of Section~\ref{M:recall} inserted. Write $x=S^1$
+for the circle factor of a bar. For now we use the unlifted,
+signed one-color theory over a field allowed in the disk calculation.
+
+\paragraph{The two cuts.}
+In each unknot exterior choose a closed Heegaard surface $\Sigma_j$
+containing the two surgery circles with their prescribed surface
+framings. To do so, remove tubular neighborhoods of the surgery
+circles and split the complement into two compression bodies.
+Take the two surgery tori as the lower boundary on one side,
+and $\partial E(K(1))$ as the lower boundary on the other.
+On each surgery torus take an annulus about the longitude
+specifying the framing. Place the one-handle feet away from
+these annuli and carry the annuli up the product collars to
+$\Sigma_j$. Restoring the two solid tori turns the first
+compression body into a handlebody. The cores of the restored
+tori can be isotoped to the chosen longitudes on $\Sigma_j$,
+with the annuli giving the prescribed framings. Changing
+the gluing along $\Sigma_j$ by the prescribed twists gives
+the marked exterior $E(K(p_j))$.
+
+For the full puncture, cut along both closed pages $x\times\Sigma_j$.
+On one side are the products of $x$ with the two handlebodies. On
+the other are the products with the compression bodies, attached to
+the remainder of the punctured sphere. The boundary of the puncture
+lies on this second side. The two caps are fixed as $\mathbf p$ varies.
+Only the gluing along the pages changes.
+
+For the exterior calculation, remove an open disk disjoint from
+the surgery circles from each $\Sigma_j$ to obtain $Q_j$. Drill
+from the disk through the compression body to its lower boundary
+along a product arc in the torus collar that misses the one-handles.
+The compression body becomes a handlebody, built from a thickened
+punctured torus and the original one-handles. We now have two
+handlebodies $M_{j,-},M_{j,+}$ meeting along $Q_j$. Gluing them
+recovers the knot exterior up to an indentation from its boundary
+along the drilled tube. The maps of $\pi_1 Q_j$ to the handlebody
+groups are surjective. On each side compression kills the boundaries
+of the compressing disks, leaving on the drilled side the generators
+from the punctured torus and the one-handles.
+
+Let $B_j$ be the endomorphism algebra of the empty link $e$ on
+$x\times Q_j$. Let $C_{j,\pm}$ be the values at $e$ of the two
+product caps $x\times M_{j,\pm}$, with all other boundary inputs
+empty. Transport one action of $B_j$ by the chosen gluing. The
+exterior complex is
+\[
+   \mathcal P_{\mathbf p}
+   =\bigotimes_{j=1}^{2}
+      \big(C_{j,-}\otimes^{\mathbf L}_{B_j} C_{j,+}\big).
+\]
+Here the outer tensor is over the coefficient field. On each open
+page we sew over the full perfect subcategory generated by $e$.
+There is a comparison
+\[
+       j_{\mathbf p}:\mathcal P_{\mathbf p}
+                  \longrightarrow P(X_{\mathbf p})^{\mathrm{un}} .
+\]
+On indices, fill the missing disk collars and include the resulting
+objects in the full categories on the closed pages. On the two cap
+modules, glue along the collars and insert the vacuum on the remaining
+pieces. In particular, when adjoining boundary pieces to a page,
+use empty indices on those pieces. These maps intertwine the twists,
+which are supported away from the disks, and carry the vacuum to
+the vacuum. They apply also at $\mathbf p=(1,1)$.
+
+\paragraph{Diagrams in bidegree $(0,0)$.}
+We explain how to compute $H^{0,0}\mathcal P_{\mathbf p}$. On an open
+page $x\times Q$ a loop $g$ in $Q$ gives a sheet swept around $x$,
+an endomorphism of the empty link. We use the same direction of $x$
+to read the sheet as $t_g$ on both sides of the cut.
+
+Cut $Q$ to disks along properly embedded arcs, or a handlebody $M$
+to balls along compressing disks. In the corresponding product with
+$x$, the annular generators used in sewing have morphism cohomology
+in $h\le 0$, with $q\ge 0$ at $h=0$ (Section~\ref{X:weight}).
+After taking internal cohomology, length $r$ in the sewing bar
+contributes in $h\le-r$. Hence in bidegree $(0,0)$ only length
+zero and the balancing relations from length one enter. All their
+factors have quantum degree zero. This argument applies both to
+the vacuum endomorphisms on $x\times Q$ and to the value at the
+vacuum of the cap for $x\times M$.
+
+At quantum degree zero the positive and negative cores of the
+annulus correspond to the defining representation $V$ of
+$\mathrm{GL}_2$ and its dual $V^\vee$. The morphisms are spanned
+by oriented pairings, and crossings act by the ordinary symmetry
+(Section~\ref{X:weight}). Following the pairings through the cuts
+expresses each length-zero diagram as a union of loops. Conversely
+one can insert any immersed loop diagram by taking the product
+of its wires with $x$, using the blackboard framing, and inserting
+the degree-zero diagrams in the balls. In this degree the ribbon
+twist is trivial and the wires at a crossing can be placed in the
+thickening in either order.
+
+To check independence of the drawing, straighten the paths in
+each ball. Two consecutive inverse passages through a disk can
+be removed by sliding the cup or cap across the cut, a length-one
+bar relation. A loop contained in a ball evaluates to $2$. These
+moves and symmetry at crossings give invariance under free homotopy.
+For an insertion in the boundary collar of a handlebody, bending
+the product caps gives the identity on the extra annular core
+at each passage through a cutting disk. Thus a boundary loop
+acts by the image of its word in $\pi_1 M$.
+
+Closing the vanishing alternating sum on three strands around
+three loops gives the polarized trace relation. Conversely a
+rank-two local system evaluates all these diagrams. Choose frames in
+the balls, transport across each cut, and contract the tensors there.
+Contractions commute with the annular balances. The evaluation on a
+closed loop is its holonomy trace.
+
+
+\begin{lemma}[Trace diagrams on the two exteriors]\label{tr:exterior}
+There is a natural surjection
+\[
+ \rho_{\mathbf p}:
+ R_{\mathrm{knot}}:=\bigotimes_{j=1}^{2}R_k(\pi_1 E(K(p_j)))
+     \longrightarrow H^{0,0}\mathcal P_{\mathbf p},
+\]
+sending \(1\) to the vacuum. It is given by the action of trace
+diagrams on the vacuum and its kernel is an ideal. Evaluation by
+any pair of rank-two local systems on the exteriors factors through
+\(\rho_{\mathbf p}\). When
+\(2p_1p_2\) is invertible and \(p_1,p_2\) are odd primes,
+\(\rho_{\mathbf p}\) is injective on the simultaneous inactive
+factor \((e_4\otimes e_4)R_{\mathrm{knot}}\).
+\end{lemma}
+
+\begin{proof}
+The degree bounds on the product caps and seams reduce the
+degree-\((0,0)\) sewing to the ordinary balanced tensor product.
+Every diagram on either side comes from a page polynomial in the
+loop traces, by surjectivity on fundamental groups. Balance moves
+all the insertions to one side. Since the page polynomials
+commute, the kernel of their action on the sewn vacuum is an ideal.
+
+For a compressing disk on either side, call its boundary a belt.
+Inserting a conjugate of a belt in a word does not change the
+image of the word in the corresponding handlebody group. To use
+this equality inside a product of traces, move the whole product
+to that side by balance. We can thus impose both sets of belt
+relations, whose joint normal closure gives the kernel of the
+map from the page group to the exterior group by van Kampen.
+This proves the stated factorization and surjectivity.
+The local-system contractions on the two handlebodies agree along the
+seam, proving the evaluation assertion.
+
+On the inactive factors use diagonal meridional holonomies with two
+independent invertible variables for each exterior. By
+Lemma~\ref{tr:trace}, this evaluation embeds their tensor product in
+the Laurent polynomial ring on the four variables. It factors through
+\(\rho_{\mathbf p}\), proving injectivity. One may extend to an
+algebraic closure for this argument, since the inactive polynomial
+is defined over the ground field and scalar extension is faithful.
+\end{proof}
+
+\subsection{Trace classes at several colors}
+
+Work first over a characteristic-zero field $k$ containing the
+$p_1$th and $p_2$th roots of unity. Let
+\[
+ D_{\mathbf p}=D_{p_1}\times D_{p_2},\qquad
+ \mathcal A_{\mathbf p}=k^{D_{\mathbf p}} .
+\]
+Here $k^D$ denotes the algebra of functions on the finite set $D$.
+The relation of Lemma~\ref{tr:trace} descends to this splitting field by
+faithful scalar extension. Send the indicator of $(d_1,d_2)$ to
+$e_{d_1}\otimes e_{d_2}$ in $R_{\rm knot}$. By orthogonality and
+the sum-to-one identity this defines a unital algebra homomorphism
+$\mathcal A_{\mathbf p}\to R_{\rm knot}$, even if some of the
+idempotents are zero.
+
+Fix a finite ordered set $I$ of separated colors. For an input
+$f_i\in\mathcal A_{\mathbf p}$ at each color $i\in I$, we construct
+\[
+   w_{\mathbf p}((f_i)_{i\in I})\in H^{0,0}P_I(X_{\mathbf p}),
+\]
+where $P_I$ denotes punctured evaluation in that system of colors.
+At each braid axis in the open page represent $v$ by two parallel
+product tori in color $i$ with opposite orientations. The sheets
+give the traces of the axis and its inverse. For an indicator
+$f_i=1_{(d_1,d_2)}$, insert the interpolation polynomial for
+$e_{d_j}$ in the $j$th page, using disjoint collars for successive
+insertions. Extend multilinearly in the $f_i$. Use the empty
+links at the cuts and the vacuum elsewhere, as in $j_{\mathbf p}$.
+The two tori in each pair bound the intervening collar with opposite
+signs, so this insertion preserves the trivial lift of the empty
+link. In one color, forgetting lifts gives exactly the class
+obtained by applying $j_{\mathbf p}\rho_{\mathbf p}$ to the
+corresponding trace polynomial.
+
+\begin{proposition}[Trace classes at collision and separation]\label{tr:horizontal}
+In characteristic zero the classes $w_{\mathbf p}$ are horizontal
+and invariant under formal translation of each separated color.
+They are equivariant under permutation of colors and inputs.
+If $f_i=1$, the class comes by inclusion from the list with
+position $i$ omitted. A collision given by a surjection
+$\pi:I\to J$ sends
+\[
+   w_{\mathbf p}((f_i)_{i\in I})
+   \longmapsto
+   w_{\mathbf p}\left(\left(\prod_{\pi(i)=j}f_i\right)_{j\in J}\right).
+\]
+On the lattice chart the class extends to the fiber of independent
+colors, is invariant under simultaneous translation and specializes
+there to $\bigotimes_{i\in I}w_{\mathbf p}(f_i)$. These assertions
+hold in the puncture and after filling it.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the identities before filling. On a punctured
+homology sphere the comparison that forgets lifts works separately
+for each color, or for each group of colliding colors with a common
+lift. Indeed, put $M=X_{\mathbf p}^\circ$. In the cutting proof of
+Lemma~\ref{eval:forget}, the obstruction to extending a lift, the
+ambiguity in the choice and its automorphisms lie respectively in
+$H^2(M,\partial M)$, $H^1(M,\partial M)$ and $H^0(M,\partial M)$.
+All three vanish.
+The same extension is used on either side of a change of the disk
+data. Taking a tuple of these extensions gives the comparison for
+the separated systems and for the lattice. We can therefore check
+the identities after forgetting lifts.
+
+We will use rigidity of idempotents in a commutative ring.
+The ring we need is on the two open pages. At the empty link,
+expanding a sweep about an existing color requires no passages
+through wires, so the expansion is regular. Its coefficients
+are of even homological degree and commute, also for different
+centers, by Theorem~\ref{eval:sweeps}. Write $S$ for the
+commutative algebra generated by these coefficients on the two
+pages. For each of the four handlebodies, take the annihilator
+of its vacuum in the coefficient algebra on its page. Extend
+these ideals to $S$ and write $S'$ for the quotient by their sum.
+
+Applying a polynomial in $S$ to the two length-zero vacuum tensors
+and pasting into the puncture gives a linear map on $S'$. Indeed,
+if one factor annihilates a handlebody vacuum, slide all the other
+insertions on that page to the same side by bar balance. There we
+can apply the annihilating factor first. This lets us use products
+in $S'$ without assuming any multiplication on punctured cohomology.
+
+For each $i$, expanding the sweeps at color $i$ in the formal
+increment $t$ gives an algebra homomorphism
+\begin{equation}\label{eq:tr-shift}
+  R_{\rm knot}\longrightarrow S'[[t]] .
+\end{equation}
+To see this, work first modulo $t^r$. Use the one-color trace rule
+on each open page at the shifted weight $z_i+t$. Adjoin this
+auxiliary color and expand its sweeps in the original system as
+in Theorem~\ref{eval:sweeps}. The expansion commutes with disk
+substitution and thus preserves the trace diagram identities.
+A relation from either handlebody acts by zero on its vacuum at
+the shifted color. After expansion it still acts by zero. Since
+$k[t]/(t^r)$ is free over $k$, each coefficient belongs to the
+corresponding annihilator. Thus in $S'$ we can insert belt
+relators from either side into a word, just as in
+Lemma~\ref{tr:exterior}. This gives~\eqref{eq:tr-shift} by
+compatibility as $r$ increases. We may draw crossing diagrams
+to evaluate arbitrary words. The same construction works on the
+lattice chart of Section~\ref{sec:preliminaries}, since at the
+empty link the auxiliary color crosses no strands.
+
+Idempotents lift uniquely across nilpotent ideals in commutative
+rings. In $S'[t]/(t^r)$ the image of each spectral idempotent
+under~\eqref{eq:tr-shift} therefore equals its constant
+term for every $r$. The indicators span $\mathcal A_{\mathbf p}$,
+so the same constancy holds for each input function. The collision
+map reads the insertions on a common color with its corresponding
+increments. Constancy removes the increments, and adjacent
+insertions now multiply by the ordinary exterior trace rule.
+
+The linear term for each separated color vanishes, so
+$\nabla_i w_{\mathbf p}=0$. A uniform change of origin, which
+leaves the weight differences unchanged, identifies the same
+paired tori with the same scalar polynomials. This gives
+horizontality on the affine chart. On the lattice the series
+for simultaneous translation is likewise constant, so
+$\partial w_{\mathbf p}=0$ there. Exchanging disjoint collars proves the permutation
+rule, and the constant polynomial $1$ inserts the empty diagram.
+At the tensor specialization the color systems decouple and each
+paired sweep lies in its own factor, giving the stated external
+tensor product.
+\end{proof}
+
+For example, take two colors with inputs the indicators of
+$d,d'\in D_{\mathbf p}$. If the colors collide, the resulting
+class is zero when $d\ne d'$ and is the one-color class of that
+indicator when $d=d'$. At the independent-color specialization
+the same two inputs instead give the tensor of their one-color
+classes.
+
+The one-color class $z_{\mathbf p}=w_{\mathbf p}(1_{(4,4)})$
+has the following integral description. At axis $j$ insert
+$F_{p_j}(v)/p_j$, using the polynomial of Lemma~\ref{tr:trace}.
+This is defined over any of the allowed discrete valuation rings
+in which $p_1p_2$ is invertible, without adjoining any donor
+roots of unity. After reduction and forgetting lifts it still
+gives
+\[
+             j_{\mathbf p}\rho_{\mathbf p}(e_4\otimes e_4).
+\]
+It remains to show that this class is killed by $b$ in
+characteristic $\ell$.
+
+\subsection{Restricting the zero-twist calculation to packets}
+
+Work over a field $k$ of allowed odd characteristic $\ell$, in
+the unlifted one-color theory. Around each of the four surgery
+circles $a$ take a collar of its torus $x\times a$ in the Heegaard
+page. The \emph{width} of a geometric index at $a$ is the unsigned
+number of transverse intersections of its tangle with this torus.
+Take the collars small enough, or isotope the tangle, so that a
+width-zero index misses the corresponding collar. The twist about
+$a$, supported in the middle of the collar, then fixes the index
+with a specified identification. We need to control the action
+on morphisms as well.
+
+At the empty link in the torus collar write $T$ for the oriented
+product sheet and
+$T^{(2)}$ for the trace of the twice-traversed loop. Set
+\[
+                  \Delta=(T^2-T^{(2)})/2 .
+\]
+The degree-$(0,0)$ diagrams identify $T$ and $\Delta$ with the
+trace and determinant of rank-two holonomy around $a$. The
+equations $T=2$ and $\Delta=1$ give characteristic polynomial
+$(X-1)^2$. Thus even when the holonomy is nontrivial, it is
+unipotent. We use cones to obtain the corresponding nilpotence
+on morphisms.
+
+Starting with an index of width zero at all four circles, place
+the two objects
+\[
+                \operatorname{cone}(T-2),\qquad
+                \operatorname{cone}(\Delta-1)
+\]
+on disjoint parallels on a chosen side of each collar. The
+resulting object with all eight cones is called a \emph{packet}.
+The twists fix these objects as well. We take the full subcategory
+on the packets and its perfect closure. In the exterior calculation
+$\mathcal P_{(1,1)}$, we start with the empty index alone. Filling
+the disks in the open pages sends the resulting packets to packets
+on the closed pages.
+
+\begin{lemma}[Restriction to packets and action of the twists]\label{tr:packets}
+At twist zero, inclusion of the packet indices induces equivalences
+from the two restricted sewings to $P(X_*)^{\mathrm{un}}$ and
+$\mathcal P_{(1,1)}$, respectively.
+
+Fix a surgery circle and two indices with empty collar there.
+Suppose at least one carries the two cones at that collar. Then
+under the specified identifications the corresponding twist $\tau$
+acts locally unipotently on the cohomology of their morphisms. That
+is, for each class $y$ there is an $N$ such that
+$(\tau-1)^N y=0$. This also holds for morphisms from the image
+of a packet under disk filling to a packet on the closed pages.
+\end{lemma}
+
+\begin{proof}
+The first assertion has two steps. We discard indices of positive
+width, then impose the cones. Both steps rely on the same
+calculation of the common support of the two caps, which we give
+first. For the second assertion we cut the morphism complexes
+at the axis tori to compute the twists.
+
+\emph{Homology and support on the Heegaard pages.}
+Substitution in an input ball and morphisms on the pages preserve
+the signed homology class of a tangle. For a cap to contribute,
+the boundary tangle must bound in the cap. This holds on a product
+by the relative homology condition on a morphism, and the bounding
+classes on the terms of a sewing bar glue along their common
+tangles. Thus the class of an index contributing to the puncture
+lies in the kernel of the map from $H_1(\coprod_j x\times\Sigma_j)$
+to the sum of the first homology groups of the two sides. This
+kernel is zero by Mayer--Vietoris, since $H_2(X_*^\circ)=0$. In
+particular, the signed intersection with every test torus vanishes.
+In the exterior sewing we start with the empty index.
+
+On each geometric index we take as symbols the coefficients of
+the Laurent series $T_g(u)$ for individual loop sweeps, with $u$
+the auxiliary weight measured from the single color. These
+coefficients generate a commutative ring. The support of an
+arrow or cap value consists of the primes of the corresponding
+symbol ring at which its cohomology remains nonzero upon localization.
+By Lemma~\ref{F:support}, nonvanishing of a sewing requires a
+string of indices with compatible primes in the supports of
+all its arrows and both caps. We show that at any such point
+the two axis traces on each page are identically $2$ and their
+determinants identically $1$.
+
+Here we use the single-sweep comparisons in the unlifted theory
+of Section~\ref{eval:sweep-section}.
+On a closed page each finite drawing misses a disk. We can work
+off that disk and then fill it, since we have no lift displacement
+to match. In a homotopy, successive drawings locally admit a common
+omitted disk. This gives the open-page trace identities and the
+comparison between the two ends of a morphism
+(Theorem~\ref{eval:sweeps} and its proof). In particular the differences
+between the two actions of a coefficient are locally nilpotent
+on cohomology, so its values agree at compatible primes. Reflection
+of a single sweep contributes a fixed scalar at a positive passage
+and its reciprocal at a negative one. They cancel because the
+signed intersection is zero. Thus both caps see the same trace.
+Over the Laurent series field of the common residue field, the
+sweeps now give a trace character of each page surface group.
+
+\emph{Compression forces the axes to act trivially.}
+Choose complete systems of nonseparating compressing disks on
+both sides of each surface, including the compression body with
+connected lower boundary. For a belt $c$ of either system,
+cut the surface along $c$. Two loops in the cut surface that
+become freely homotopic on capping its two new boundary circles
+have equal traces at the support point. Indeed, attach the
+handle with belt $c$ last, with the loops off its two feet.
+In the compression proof of Lemma~\ref{F:path} the readings agree
+on the product face with the feet indices appended, before gluing
+the rest of the cap. This uses precisely the open-page homotopy
+and placement identities above for a single sweep. At each bar
+length the difference is zero on internal cohomology, hence it
+lowers the filtration on cohomology and acts locally nilpotently.
+The pole bound for each test depends only on the original index,
+as the loops miss the feet. This proves equality coefficient by
+coefficient. The argument also applies on the open exterior page.
+
+Over an algebraic closure of the Laurent series field, realize
+the trace by a semisimple rank-two representation as in the
+proof of Lemma~\ref{tr:trace}. For the matrix $B$ of $c$,
+applying the compression comparison to $c$, $c^2$ and words
+prefixed by $c$ gives
+\[
+ \operatorname{tr}B=2,\qquad \det B=1,\qquad
+ \operatorname{tr}((B-I)M)=0
+\]
+for every image $M$ of a cut-surface word. If $B$ were a nonidentity
+unipotent, in its Jordan basis the last equation would say $M_{21}=0$.
+The cut-surface group would preserve the unique invariant line of
+$B$. To recover the original surface group, adjoin the stable
+letter identifying the two boundary copies of $c$. The matrix
+of the other copy is conjugate to $B^{\pm1}$ by this
+letter and is a nonidentity unipotent in this same group, so its
+unique line would be the same line. The stable letter would preserve
+it as well. A semisimple representation preserving a line splits into
+characters, contradicting $B\ne I$. Thus all belts on both sides are
+killed. The representation factors through the unknot exterior, where
+both surgery circles are nullhomotopic by Section~\ref{M:recall}.
+This proves the asserted equalities of Laurent series.
+
+\emph{Removing positive width.}
+In the homology-zero sector of the closed pages, let $\mathcal C_N$
+be generated by geometric indices of total width at most $N$,
+summed over the four circles. For $N>0$, the localization triangle
+for the diagonal bimodule of $\mathcal C_N$ compares the sewing
+over $\mathcal C_{N-1}$ with the sewing over $\mathcal C_N$.
+The cofiber is the sewing over $\mathcal C_N/\mathcal C_{N-1}$
+with both cap modules extended by Kan extension. We show that
+this cofiber vanishes.
+
+A generator of total width $N$ has width $m>0$ at some circle
+$a$. Its intersections there are balanced. By the width estimate
+of Theorem~\ref{eval:sweeps} in one color, the cone of
+\[
+             [u^{-m}]\,T_a(u)T_{a^{-1}}(u)
+\]
+is generated by indices of smaller width at $a$, with no increase
+at any other circle. Thus this coefficient is invertible, with
+its grading shift, on the generator in the quotient.
+
+If the quotient sewing contributed, Lemma~\ref{F:support} would
+give compatible primes along a string of its generators. At each
+index choose $a$ and $m$ as above and adjoin the inverse of the
+corresponding coefficient to its symbol ring.
+
+To see which equations hold at these primes, first restrict
+to the original symbols. By the same localization triangle,
+each quotient morphism complex is the cofiber of the composition
+map from the bar of strings through $\mathcal C_{N-1}$ to the
+original morphism complex. A prime in the support of the cofiber
+must belong to the support of at least one of these two terms.
+On the original arrows the two end values of a sweep coefficient
+agree. On the bar this equality follows by applying
+Lemma~\ref{F:support} along a string. Each Kan extension in
+turn pairs the original cap module with quotient morphisms,
+so the same lemma carries the compression equations from
+both caps to the quotient indices. At a fixed index the pole
+bound makes each coefficient of a product a polynomial in
+finitely many symbols. These equations persist under
+specialization whenever the lemma gives a smaller prime.
+
+Hence the paired sweep at $a$ would be the constant
+$4$ there, and its coefficient of $u^{-m}$ would be zero. This
+contradicts invertibility. It follows by induction that
+$\mathcal C_0$ suffices for the sewing, since every finite bar
+word belongs to some stage.
+
+\emph{Imposing the cones at width zero.}
+In an empty collar the constant coefficients of the trace and
+determinant series are the insertions $T$ and $\Delta$. Denote
+the eight endomorphisms $T-2,\Delta-1$ by $s_1,\ldots,s_8$.
+The calculation of support shows that inverting any one of these
+maps leaves no contribution to the sewing. We explain why the
+subcategory on the packets captures the entire contribution at
+their common zero locus. This argument also applies to the open
+pages, where we start with the empty index and need no width
+filtration.
+
+On presheaves on the width-zero category let $L_i$ denote
+localization at $s_i$ on all the generators. The fraction argument
+of Lemma~\ref{eval:fractions} applies to these maps. On morphism
+cohomology the source and target actions commute and their
+difference is locally nilpotent. Inverting one therefore makes
+the other invertible. On a representable object $A$, $L_i A$ is
+computed by the telescope
+\[
+                    A\xrightarrow{s_i} A\xrightarrow{s_i} A
+                      \longrightarrow\cdots .
+\]
+Iterating gives simultaneous telescopes using disjoint placements.
+By the same fraction calculation the result is local for each map
+inverted, so it computes joint localization, independent of order.
+Thus the $L_i$ commute. In particular any nonempty composite,
+applied to one of the cap modules before sewing, gives zero after
+sewing by the support calculation.
+
+Write $G_i=\operatorname{fib}(1\to L_i)$ for the corresponding
+fiber functors and $G$ for their composite. Since the localizations
+commute, $G$ takes values in their common kernel. Mapping from
+an object in that kernel identifies maps to $GF$ with maps to
+$F$. Thus $G$ is colocalization onto the common kernel.
+
+We claim that the packets compactly generate this kernel.
+By taking fibers in the telescope, $G_i A$ is a filtered colimit
+of the shifted cones $\operatorname{cone}(s_i^n:A\to A)[-1]$.
+To iterate this construction, place each new
+telescope disjointly from the earlier collar insertions.
+It computes localization on any finite cone diagram in the
+earlier insertions, as one sees by filtering by width-zero
+constituents. The comparisons are compatible with increasing
+the earlier powers by the universal property of localization.
+They therefore apply to the filtered colimits as well.
+It follows that $G$ of a representable is built from iterated
+cones of positive powers of all eight maps. The triangle for a
+composite builds the cone of $s_i^n$ from cones of $s_i$.
+Placement is exact in every variable, so the resulting objects
+are generated by packets. Conversely, inverting any one of
+the maps kills a packet, as is seen by filtering in the other
+seven cone variables. Packets are compact because they are
+built by finite cones from representables. Since representables
+generate the presheaves under colimits and $G$ preserves colimits,
+this proves the claim.
+
+Consequently $G$ is restriction to packets followed by left Kan
+extension. Apply the cube of maps $1\to L_i$ to one cap module
+and sew with the other. The total fiber is the sewing with $G$
+applied, since sewing is exact. Only the initial vertex survives,
+so this fiber computes the original sewing. By the description
+of $G$ as restriction and extension, it computes the sewing over
+packets as well. This proves both equivalences.
+
+\emph{Local unipotence of the twists.}
+Fix one axis and cut the page along a parallel torus so that the
+twist is supported between the cut and the two cones. We want
+to compute its action on morphisms between indices missing the
+collar. The cut introduces an auxiliary index $g$ on the torus
+band. Place $g$ next to the index carrying the cones, bending
+across the cut if necessary.
+
+In the sewing bar for morphisms, the twist fixes the band indices
+and acts on the morphism factor on the side of the cones. This
+description applies also when the cut is nonseparating. If we
+allow the cut torus to translate, the twist on this piece admits
+an isotopy to the identity fixing the original index. During the
+isotopy $g$ travels once around the torus in the direction of
+the axis. This translation gives a monoidal natural automorphism
+$\rho$ of the identity on the torus band category. By naturality
+under isotopy, the action on internal cohomology is insertion
+of $\rho_g$ or its inverse at the end of the bar word. For cones
+on the other index we can use the opposite morphism complex and
+dual band indices. It suffices to show that $\rho_g-1$ is
+nilpotent after placing $g$ next to the two cones.
+
+The torus band is generated by the unit and stacks of oriented
+circles of primitive slope. To see this, resolve crossings
+and remove contractible components. Use the local orientation
+changes from the proof of Lemma~\ref{lem:bare-orientation-correction},
+retaining the compensating red (determinant) strands. In the
+unlifted theory we need no condition on the total homology
+class for these moves. A red core is a summand of two blue
+cores by the splitting of Section~\ref{X:weight}.
+
+Take first a single positive core $X$ of primitive slope.
+Translation along its slope acts by the identity. Cutting a
+translation by one transverse period gives a holonomy
+endomorphism $U$ of $X$ in the annular diagrams. We can
+therefore compute translation along the axis by an integral
+power of $U$. In bidegree $(0,0)$ we use the horizontal trace
+of the signed matching category, obtained by closing diagrams
+around the annulus. Close two strands of the
+vanishing three-strand alternator with holonomy, leaving the
+third open. The six
+contractions sum to
+\[
+      (T^2-T^{(2)})\,1_X-2TU+2U^2=0 ,
+      \qquad (U-1)^2=(T-2)U-(\Delta-1).
+\]
+By symmetry of the contractions, the actions of $T$ and
+$\Delta$ agree on the two sides of $X$.
+
+To apply this identity to the cones, we must compare the slope
+coordinates used to compute $U$ with those used to define the
+cones. The two orientations of the torus sheet give $T$ and
+$T/\Delta$ in either set of oriented coordinates. The vacuum
+ring here is $k[T,\Delta^{\pm1}]$. Indeed, it is generated by
+loop traces, which the rank-two recurrence expresses in these
+generators, and diagonal matrices detect all Laurent polynomials
+in them. Since $T$ is a nonzero divisor, preserving $T$ and
+$T/\Delta$ also preserves $\Delta$. Reversing the orientation
+replaces $(T,\Delta)$ by $(T/\Delta,\Delta^{-1})$. The differences
+from $(2,1)$ still generate the same ideal.
+
+The maps $T-2$ and $\Delta-1$ act nilpotently next to the two
+cones. On its own cone the square of each map vanishes by
+naturality and the cone triangle. Further cones preserve
+nilpotence by their finite filtrations. Thus both terms on the
+right of the identity for $(U-1)^2$ are nilpotent, and they
+commute. This proves that $U$ and all its integral powers are
+unipotent. On a stack the translations on the factors commute,
+their product gives the translation on the stack, and the two
+sheet actions can be moved through the stack to the cones.
+Naturality, exact triangles and retracts extend the conclusion
+to every perfect $g$. Reflection gives the test at the other
+end of a morphism.
+
+We have proved local nilpotence of $\tau-1$ on internal
+cohomology at each bar length. The higher components of the
+twist lower length. On cohomology the length filtration is
+exhaustive, and its $j$th graded piece is a subquotient of the
+internal cohomology at length $j$. For any given class a suitable
+power of $\tau-1$ therefore lowers its filtration. Descending
+induction proves local unipotence. Filling a page disk preserves
+the collar, the two cones and the twist. Hence the same proof
+applies to the morphisms in the last assertion of the lemma.
+\end{proof}
+
+\subsection{Transfer of the puncture relation}
+
+\begin{proposition}[The inactive class inherits the puncture relation]\label{tr:inactive}
+Fix an odd prime $\ell$ at which the signed disk and sweep comparisons,
+the seed relation $\mathrm{vac}_{P(X_*)}\,b=0$, and the preceding packet
+calculation hold. For each $n$ choose odd primes $p_{n,1},p_{n,2}$
+different from $\ell$. Put $\mathbf p_n=(p_{n,1},p_{n,2})$ and
+$m_{n,j}=(p_{n,j}-1)/2$. If
+\[
+              \min_{j=1,2} v_\ell(m_{n,j})\longrightarrow\infty,
+\]
+then, in characteristic $\ell$, $z_{\mathbf p_n}\,b=0$ in the
+punctured value for all sufficiently large $n$. In particular the
+image of $z_{\mathbf p_n}$ on filling belongs to the image of the
+last-ball operation $\beta$ on a class of total degree $\delta=-4$.
+\end{proposition}
+
+\begin{proof}
+Work first over $k=\overline{\mathbb F}_\ell$ and forget lifts.
+The vanishing of the relation over $\mathbb F_\ell$ can be tested
+after these two operations. Once proved there, it persists over
+every residue field used in Section~\ref{sec:separation}, with
+the same bound on $n$.
+
+Local unipotence gives no uniform bound on the twist powers
+needed to fix all morphisms. For a sequence of bigraded
+vector spaces $H_n$, put
+\[
+       \mathcal E(H_n)=\big(\prod_n H_n\big)/\big(\bigoplus_n H_n\big)
+\]
+in each bidegree. Sequences in this quotient are identified
+when they agree for all sufficiently large $n$. We construct
+the horizontal maps in the commutative square
+\[
+\begin{tikzcd}[column sep=large]
+H^*\mathcal P_{(1,1)} \arrow[r] \arrow[d,"j_{(1,1)}"'] &
+  \mathcal E(H^*\mathcal P_{\mathbf p_n})
+  \arrow[d,"\mathcal E(j_{\mathbf p_n})"]\\
+H^*P(X_*)^{\mathrm{un}} \arrow[r] &
+  \mathcal E(H^*P(X_{\mathbf p_n})^{\mathrm{un}})
+\end{tikzcd}.
+\]
+The lower transfer respects $b$. For the upper transfer we
+identify the image of the vacuum in the trace quotient of
+Lemma~\ref{tr:exterior}.
+
+\emph{Constructing the transfer.}
+Write each contraction as a two-sided bar of the two fixed cap
+modules, with the twists precomposed at one end. At zero twist we
+may restrict to the packet generators by Lemma~\ref{tr:packets}.
+Take a minimal $A_\infty$ model of these generators and use the
+specified identifications of each packet with its twist. The twist
+then fixes the list of objects. Its map $U$ of the direct-sum bar
+coalgebra preserves the filtration by word length. On the associated graded it acts
+by the tensor product of its linear maps on the letters.
+In characteristic $\ell$ we have
+$U^{\ell^s}-1=(U-1)^{\ell^s}$. By local unipotence some
+$\ell$-power of the linear action fixes all the letters of any
+given finite list of words. Hence $U-1$ acts locally nilpotently
+on each length quotient. For an individual word a power of
+$U-1$ lowers its filtration, and induction gives local nilpotence
+on the whole coalgebra. The argument applies also to the inverse
+twist. The four exponents are
+\[
+ m_{n,1},\quad -4m_{n,1},\quad m_{n,2},\quad -4m_{n,2}.
+\]
+Each is eventually divisible by any specified $\ell$-power.
+Thus for any finite list of words and their contiguous subwords,
+all four twist powers fix the entire list for sufficiently large
+$n$. Compose them in a fixed order, iterating the given
+identifications for each power.
+
+On any individual two-sided bar chain, the only changed operations
+are the module operations at the twisted end, applied after the above
+maps on a subword. The twisted differential therefore agrees
+eventually with the zero-twist differential on that chain.
+The underlying graded bar space is the same for all the powers because
+the twists fix the objects and precompose one module action. Taking
+the constant sequence of a chain modulo finite support therefore gives a chain
+map to the quotient of the product of twisted bars by their direct
+sum. Both products and sums of vector spaces are exact, and direct
+sums of the resulting cohomologies inject into their product. Thus
+the cohomology of this quotient is the required $\mathcal E$.
+Finally include the packet indices into the full twisted sewings.
+Only the equivalence at zero twist was needed for the domain.
+
+\emph{Naturality of transfer.}
+If the indexing category stays fixed, the same finite-word argument
+applies to a map of cap modules. In particular transfer commutes
+with the action of $b$. Two maps in our argument also change the
+indexing category. One fills the page disks in $j_{\mathbf p_n}$,
+and the other evaluates diagrams in abelian local systems. The
+difficulty is to make the same choice of transfer for the source
+of both maps. We place all three categories in a single minimal
+model, so each comparison can be expressed using inclusions of
+bars and maps of modules.
+
+Consider one functor $J:C\to D$ of indexing categories, allowing
+values in the perfect hull of $D$. Suppose the twists commute with
+$J$ by specified equivalences, and each cap module on $C$ maps
+to the pullback of its counterpart on $D$. Form a triangular
+category with the objects and
+internal arrows of $C$ and $D$. Its additional morphism complexes
+are
+\[
+  \operatorname{Hom}(c,d)=\operatorname{Hom}_D(Jc,d),\qquad
+  \operatorname{Hom}(d,c)=0\qquad (c\in C,\ d\in D).
+\]
+The first complex is the graph bimodule of $J$, with composition
+on the source side given by $J$. The specified equivalences extend
+the twists to these arrows. For two functors out of $C$ we add
+both targets this way. Choose the minimal models and twist functors
+on the enlarged category and restrict to each system of indices.
+Here we use minimal models over a field \cite{Keller}, representing
+enhanced functors by $A_\infty$ functors and replacing their object
+images by the chosen equivalent representatives. We iterate the
+given equivalences in the same fixed order as the twists.
+
+For one comparison, pull back the $D$ modules to the triangular
+subcategory on $C,D$ along the functor that is $J$ on $C$ and the identity on
+$D$. Inclusion of the $D$ bar into this larger bar is an
+equivalence. Indeed, the pullback of a contravariant representable
+at $d$ is represented by $d$ in the triangular category.
+Both bars then compute evaluation of the covariant module at $d$.
+The general case follows by colimits. With one action twisted,
+equivariance identifies the modules with the corresponding
+pullbacks. The comparison from the $C$ bar to the $D$ bar is
+therefore the composite of the two module maps on $C$, inclusion
+into the larger bar, and the inverse of the equivalence just
+proved.
+
+Suppose now that each twist acts locally unipotently on the
+cohomology of the additional arrows. Then the construction of
+transfer applies to the larger bar. Taking constant sequences
+of bar chains commutes with both inclusions. Thus transfer commutes with the comparison
+from the $C$ bar to the $D$ bar.
+
+For the vertical maps in the square, $J$ fills the page disks.
+It sends packets to packets and commutes with the twists away
+from the disks. Pasting in the remaining pieces with the vacuum
+gives the maps of cap modules. A word passing from $C$ to $D$
+has one extra letter, a morphism from the image of a packet to a
+target packet. Local unipotence on this letter is the last
+assertion of Lemma~\ref{tr:packets}. This proves commutativity
+of the square.
+
+Choose a sequence $v_n\in H^{0,0}\mathcal P_{\mathbf p_n}$
+representing the image of the vacuum under the upper transfer.
+Then $j_{\mathbf p_n}(v_n)$ represents the image of the puncture
+vacuum under the lower transfer. We now show that, for all
+sufficiently large $n$,
+\[
+                 v_n=\rho_{\mathbf p_n}(e_4\otimes e_4).
+\]
+
+\emph{Evaluation on the inactive component.}
+We want a single bound on $n$ valid for all abelian evaluations.
+Use the universal diagonal representations over the Laurent ring
+\[
+   B=k[u_1^{\pm1},w_1^{\pm1},u_2^{\pm1},w_2^{\pm1}].
+\]
+For the $j$th exterior let $a_j$ be its integral meridional
+abelianization. Send a word $g$ to the diagonal matrix with
+entries $u_j^{a_j(g)},w_j^{a_j(g)}$. The restrictions from the
+two untwisted handlebodies agree on the open page and send each
+twisting axis to the identity. A twist inserts conjugates of axis
+powers into the words crossing its support, so these restrictions
+give the meridional abelianization after every twist as well. Use
+the trace diagrams to map the two handlebody modules and the
+seam algebra to $B$. The target sewing is the constant system
+$B\otimes^{\mathbf L}_B B\simeq B$ with trivial twist actions.
+
+To apply the naturality argument we need these maps on the
+complexes. Start at the vacuum index, before restricting to
+packets. On the minimal models of its endomorphisms and the
+two module values, the degree bounds from
+Lemma~\ref{tr:exterior} give $h\le 0$, and $q\ge 0$ at $h=0$.
+Consequently projection to $(0,0)$ respects the operations.
+Every higher multiplication strictly lowers $h$, and a product
+in $h=0$ has $q=0$ only if all its factors do. We can thus
+project and then evaluate the diagrams. The higher components
+of the twists vanish under the same projection, and their
+degree-zero actions preserve the abelianizations $a_j$.
+
+Extend to the cone objects. The twist comparison acts by the
+identity on the successive shifted vacuum terms of their finite
+filtrations. It therefore acts unipotently on the cohomology of
+morphisms from their images to the generator $B$. These are
+the extra arrows in the triangular category for the evaluation
+functor. By naturality, evaluating the transferred vacuum
+agrees with transferring $1$ in the constant system. Hence
+$v_n$ evaluates to $1$ in $B$ for all sufficiently large $n$.
+
+\emph{Vanishing on the active components.}
+For sufficiently large $n$, $v_n$ comes from the sewing over
+packets by construction. Again project the vacuum morphisms and
+cap modules to bidegree $(0,0)$, extending by exactness to the
+perfect hull. This projection preserves $H^{0,0}\mathcal P_{\mathbf p_n}$
+by the bar length bound in Lemma~\ref{tr:exterior}. It sends
+each packet to an iterated cone of ordinary multiplications.
+
+Choose either braid axis and invert $T-2$ in the projected
+calculation. Every packet contains the cone of this multiplication
+and hence becomes contractible. Thus $v_n$ maps to zero. On
+$H^{0,0}\mathcal P_{\mathbf p_n}$ this operation is ordinary
+localization as a module over $R_{\rm knot}$. Indeed, balance
+identifies the two actions of the page traces on the ordinary
+tensor product, and localization is flat.
+
+The determinant character factors through meridional
+abelianization and is trivial at the braid axis. Thus $v=T^2$.
+On a factor with active value $v=d\ne4$,
+\[
+                     (T-2)(T+2)=d-4
+\]
+is invertible. Localization at $T-2$ leaves this factor
+unchanged, so the component of $v_n$ there was already zero.
+Applying the test at both braid axes leaves only the simultaneous
+inactive factor. By Lemma~\ref{tr:exterior}, evaluation in $B$
+is faithful there, and $\rho_{\mathbf p_n}(e_4\otimes e_4)$
+evaluates to $1$. This proves the claimed identity for $v_n$.
+
+The lower transfer therefore takes the puncture vacuum to the
+sequence $z_{\mathbf p_n}$ after forgetting lifts. Since it
+commutes with $b$, the relation $\mathrm{vac}_{P(X_*)}\,b=0$
+gives $z_{\mathbf p_n}\,b=0$ for all sufficiently large $n$.
+The comparison for lifts and faithful scalar extension give
+the assertion over $\mathbb F_\ell$, hence also over the
+recipient residue fields. The statement about filling follows
+by Proposition~\ref{eval:ghost-criterion} in bidegree $(0,0)$.
+\end{proof}
+
+Together with Proposition~\ref{tr:horizontal}, this proves the
+donor assertions I and III of Section~\ref{sec:separation}, after
+discarding finitely many prime pairs. The punctured-sum formula
+extends them to every finite sum of the remaining spheres. In
+particular, the choice of this tail is independent of the number
+of summands. This completes the proof of Theorem~\ref{thm:oriented}.

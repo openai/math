@@ -1,0 +1,925 @@
+\section{Changing the seam algebras}\label{sew:changes}
+
+The page estimate gives an injection by the empty filling $k_O$ when
+we omit seam~$3$. We need an injection after sewing over the full
+algebra $R$. Enlarging the algebra imposes new balancing relations.
+The idea is to start with a smaller algebra $F'$ common to both
+sewings. On the way from $F'$ to $R$ there will be one discrete
+choice of sign per color. Once we make this choice, all the changes
+of algebra have cofibers of relative bound one. This is enough to
+keep the new relations from killing degree-zero classes in the
+sector of the vacuum.
+
+We use one color in characteristic zero or at good reduction, or
+the separated lattice in characteristic zero. In one color the input
+is Theorem~\ref{thm:linkbound}. Its estimate extends across first-jet
+inversion by restricting the localized test module to the ordinary
+algebra before tensoring. On the lattice we use
+Theorem~\ref{sew:page}. We record compatibility with translation
+in characteristic zero for Section~\ref{X:horiz}.
+
+\paragraph{The two paths}
+In Figure~\ref{fig:seam-graph}, seam~$3$ meets three pairs of pants.
+Write $A=3$ and $H=\{0,1,2\}$.  Denote the three slots between $A$
+and $H$ by $a$, and those from $H$ to the remaining seams by $b$.
+Let $B$ be the algebra of seams $4,5,6,7$ sewn at their internal
+slots.  For a set of seams the subscripts on $S$ and $R$ denote the
+tensor products of their classical and full vacuum algebras,
+respectively. In particular $S_H$ here is the product for the three
+pants adjacent to $A$. For a set of slots $L$, let $J_L,C_L,E_L$ denote the
+tensor products of the jet rings, the classical annular algebras and
+the full collar algebras.  In $C_a$ and $C_b$ take the axes on the
+$H$ side.  All tensor products in these formulas are derived.  We use
+the final localization, which inverts the prescribed ordinary joint
+denominators and the first squared-trace jet in each slot and each
+color.
+
+Set
+\[
+ R_{\widehat 3}=B\otimes_{E_b} R_H,\qquad
+ R=R_A\otimes_{E_a}R_{\widehat 3},\qquad
+ F'=B\otimes_{C_b}S_H.
+\]
+The three exposed collars of $R_{\widehat 3}$ still carry their slot
+actions, so that the same joint denominators can be used there.
+Introduce
+\[
+ F_1=S_A\otimes_{J_a}F',\qquad F_2=R_A\otimes_{C_a}F'.
+\]
+We suppress the subscript $\mathrm f$ on these algebras and on $K$.
+
+In $F'$ the three neighboring pants are classical and $A$ is absent.
+On the lower path we first replace the neighboring pants by their
+full algebras, reaching the algebra of the page estimate. On the
+upper path we restore $A$ in its classical form and only then pass
+to the full algebras. The diagram commutes.
+\begin{equation}\label{sew:paths}
+ \begin{tikzcd}[column sep=large,row sep=normal]
+   & F_1 \arrow[r] & F_2 \arrow[dr] & \\
+   F' \arrow[ur] \arrow[dr] & & & R \\
+   & R_{\widehat3} \arrow[urr] & &
+ \end{tikzcd}
+\end{equation}
+To identify the composites, place the $B$ and $S_H$ factors on their
+collars before localization.  Both composites apply the inclusion
+$S_H\to R_H$, sew the $b$-slots to $B$ and insert the unit of $R_A$.
+In the bar at the $a$-slots this last operation has length zero.
+These placements identify the algebra maps with their balancing
+comparisons, and simultaneous translation carries this identification
+to the same one over the dual numbers.
+
+\paragraph{Localization and strictness}
+We recall two facts about localization in \eqref{sew:paths}.  In an
+unsewn factor an incident first jet is inverted by scalar extension
+along its collar.  After sewing, classes central on the seam factors
+have locally nilpotent commutator on cohomology, by the skeletal
+filtration of the sewing bar.  The commuting slot denominators
+therefore give ordinary left and right cohomological fractions,
+including on modules.  We may invert the incident denominators
+first, sew, and then take the remaining joint fractions.  In
+particular, if $F\to G$ is one of these algebra maps and we invert
+the same family in source and target, multiplication induces an
+equivalence $F_{\rm loc}\otimes_F G\simeq G_{\rm loc}$ of left
+$F_{\rm loc}$-, right $G$-modules, since on cohomology both sides give the left fractions of $H(G)$.
+This observation also applies when a map is subdivided.  All these
+comparisons admit the translation induced by the original
+placements, since the image of a denominator over the dual numbers
+is invertible as soon as its reduction is invertible.
+
+Recall from Section~\ref{sec:jets} that for a strict map $F\to G$
+the cofiber of $F\to G$ has relative bound one over $F$ on both
+sides. The arrow $F'\to R_{\widehat3}$ is strict.  Before sewing to $B$
+it is the extension $E_b\otimes_{C_b}S_H\to R_H$ with the axes of
+the $H$ pants.  The handle comparison of Theorem~\ref{thm:jet-handle}
+applies to the two cuffs in $b$ at each of these pants. The arrows $F_1\to F_2\to R$
+are composites of the following strict changes.
+\begin{enumerate}
+\item At $A$, change $C_a\otimes_{J_a}S_A$ to $R_A$ in two steps.
+In the notation of Theorem~\ref{thm:jet-handle}(3), the classical
+collars in $C_a$ are transverse to the pants fiber at $A$. The source
+is therefore $S^*$. Pass through the extension $S^\#$ by full collars
+and then to $R_A$. Sew both maps along $C_a$ to $F'$.
+\item At the three pants of $H$, change
+$E_{a\cup b}\otimes_{C_{a\cup b}}S_H$ to $R_H$ one pant at a time.
+Each change from the full-collar extension to its pants algebra
+uses all the incident cuffs, with their first jets inverted.
+The other collar factors can be induced to full collars before this
+sewing by associativity of relative tensor product.
+\end{enumerate}
+To see why strictness survives sewing, write $U\to U'$ for the
+change at one seam and $F\to G$ for the
+sewn map. In each simplicial degree the bar for $F$ ends in a
+right $U$-module of the form $V\otimes_{\mathbb B}U$, where
+$\mathbb B$ is the common base. Extension of scalars to $U'$ replaces
+the last factor by $U'$ and commutes with the faces and degeneracies.
+Thus $F\otimes_U U'\simeq G$ as left $F$-modules, before localization.
+For any right $F$-module $X$ this gives
+\[
+ X\otimes_F\operatorname{cofib}(F\to G)
+ \simeq X\otimes_U\operatorname{cofib}(U\to U').
+\]
+Restriction to $U$ does not change the bound on $X$. Reversing sides
+gives the other relative bound, and the localization comparison
+extends both bounds to the fractions.
+
+\subsection{Sector decomposition}
+\label{sew:signs}
+
+It remains to understand $F'\to F_1$. Adjoining the classical
+pants at $A$ adjoins a square root in each color. We normalize
+these roots by units from the other seams to obtain involutions
+that stay central on cohomology all the way to $R$.
+
+On seam $i$ and in color $j$, let $b_{i,j}$ be the degree-zero
+class obtained by placing one boundary-oriented torus sheet on
+every free leg, with the seam core as bounding chain.  Write
+$t_{e,j}$ for the squared-trace class at slot $e$, as in \eqref{eq:positive-volume}. The pants
+trace-product formula and the two-leg cable formula give
+\[
+ b_{i,j}^{\,2}=\prod_{e\text{ incident to }i}t_{e,j}.
+\]
+Indeed on a pant the three oriented boundary elements multiply to
+one, and on a cable the determinant on the filled leg is one.
+In a classical pants factor use the
+triple product in $S_i$. It maps to the full class by the calculation
+preceding Lemma~\ref{lem:positive-cable}.
+These are pure-color calculations, so the equalities carry over
+to the separated lattice by placement.  In each algebra from
+$F_1$ onwards set
+\[
+ u_j=\frac{\prod_{i=0}^{7} b_{i,j}}{\prod_{e\text{ a slot}}t_{e,j}}.
+\]
+Every slot occurs twice in the squared numerator, hence $u_j^2=1$.
+
+\paragraph{Centrality}
+We first show that commutators with each factor in $u_j$ act
+locally nilpotently on cohomology.  On each seam factor the
+boundary placements commute with the unlifted arrows.  Forgetting
+a fixed lift is injective there, and the mixed-color boundary
+placement gives the same commutation on the separated lattice.
+(For a classical seam factor, all classes are central. In intermediate
+steps expand scalar extensions as part of the sewing, placing each $b$ at the seam itself.)
+On the sewing bar a commutator lowers skeletal degree once its
+action on each term is zero on cohomology.  Over the lattice one
+can first filter the derived tensors in a term by their tensor bars
+over the base.  On their coefficient tensors the seam commutation
+just proved applies in each factor.  Iteration first lowers that
+filtration and then the sewing filtration on any given class, which
+has finite length at each stage.  This gives local nilpotence, as
+for the slot parameters.
+
+The factors belonging
+to different seams commute by disjoint placement, and the two end
+placements for any slot agree on cohomology by balancing.  Thus
+the factors in $u_j$ commute pairwise.  For commuting factors $v,w$,
+\[
+ \operatorname{ad}(vw)=L_v\operatorname{ad}(w)
+                         +R_w\operatorname{ad}(v),\qquad
+ \operatorname{ad}(v^{-1})=-L_{v^{-1}}R_{v^{-1}}\operatorname{ad}(v).
+\]
+The operators on the right commute in the expansion for $u_j$,
+giving local nilpotence of $\operatorname{ad}(u_j)$.  Since
+$L_{u_j}$ and $R_{u_j}$ are commuting involutions, their
+difference is diagonalizable with possible eigenvalues $0,2,-2$.  Local nilpotence forces it
+to vanish.
+
+\paragraph{Splitting off the signs}
+For a sign tuple $\chi=(\chi_j)_j$ write
+$p_\chi=\prod_j\frac{1+\chi_j u_j}{2}$ and use a superscript $\chi$
+for the corresponding summand.  Splitting the regular module by
+the $p_\chi$ splits its endomorphism algebra. Indeed the cohomology of
+every off-diagonal Hom is zero by centrality.  Consequently each
+algebra from $F_1$ through $F_2$ to $R$ splits into these factors,
+and the arrows and their bimodule cofibers split compatibly.  The projection to the $\chi$ factor agrees with
+localization at $p_\chi$.  Simultaneous translation restricts to
+each factor since it reduces to the identity and central
+idempotents lift uniquely through a square-zero ideal.
+
+For each $\chi$, the natural map $F'\to F_1^\chi$ is an
+equivalence.  The localized classical pants formula at $A$ gives
+the products of $b_{A,j}$ with exponents zero or one as a free
+basis over $F'$.  For each $j$ all the other factors in $u_j$ are
+already units from $F'$, so $u_j=c_jb_{A,j}$ for such a unit
+$c_j$.  The products of the $u_j$ with exponents zero or one
+therefore give another basis on cohomology.  In that basis the
+$\chi$-summand is generated freely by $p_\chi$. The inverse to
+multiplication by $p_\chi$ extracts the constant coefficient and
+multiplies it by $2^{|I|}$, where $I$ is the set of colors.
+
+\paragraph{The sign of the empty filling}
+Write $+$ for the tuple with every entry positive.  The page
+vacuum $k_O$ lies in $K^+$.  To see this in one color and characteristic zero,
+compare the cylinder fillings in the numerator and denominator of $u$.
+We first compare their framed surfaces and then their lifts.
+Trim the eight oriented seam cores $M_i$ away from the
+eleven oriented slot collars $D_{e'}\cong T^2\times[-1,1]$.
+The solid tori at the exceptional fibers belong to the corresponding cores.
+Place their boundary sheets at one cylinder time. With compatible
+fundamental chains,
+\[
+        \sum_i\partial[M_i]=-\sum_{e'}\partial[D_{e'}].
+\]
+At each slot these are the same two oppositely oriented tori.
+The collar and cylinder-time directions frame their normal planes.
+The linear changes of coordinates on the slot tori introduce no
+winding in these planes. The sheets can be ordered in cylinder
+time by disjoint product push-offs, and all insertions have
+homological degree zero. Choose the order of the opposite sheets in the slot representative
+of $t_{e'}$ so they bound $-D_{e'}$. Exchanging the two push-off
+positions is a half-rotation in the plane spanned by the collar and time directions, the same
+over every point of the torus. The numerator and denominator for
+$u$ thus give the same underlying oriented framed cylinder filling.
+Their two bounding chains differ by
+$\sum_i[M_i]+\sum_{e'}[D_{e'}]=[Y]$.
+
+More generally any difference of lifts of this cylinder relative
+to its ends belongs to
+$H^1(Y\times I,Y\times\partial I;\mathbb Z)=H^0(Y;\mathbb Z)$.
+On applying the cylinder to a side $W$, its effect on the
+relative lift of the filling is the connecting map
+$H^0(Y;\mathbb Z)\to H^1(W,Y;\mathbb Z)$. This map is zero since
+$W$ and its sole boundary $Y$ are connected.  Taking $W=O$ shows
+that both cylinder fillings act identically on $k_O$.
+
+This equality concerns two fixed classes before localization. By
+horizontal cutting, the sheet classes are traces of identities,
+so their placements are defined over the integral ring. Their
+difference applied to $k_O$ vanishes in characteristic zero and
+thus vanishes integrally after at most finitely many further prime
+exclusions. Pure-color inclusion gives the equality on the separated
+lattice as well.
+
+Dividing by the slot factors now gives $u_j k_O=k_O$ for every $j$.
+On the polygon side Theorem~\ref{thm:positive-profiles} places the
+one-color scalar image and all the cable profiles in $N^+$.
+
+\subsection{Survival under sewing}
+
+\begin{theorem}\label{sew:inj}\label{thm:modular-recipient}
+In one color over either field, or on the separated ray,
+\[
+ W^{\mathrm{fin}}=N_{\mathrm f}\otimes_{R_{\mathrm f}}K_{\mathrm f}
+\]
+has nonnegative $\delta$-cohomology.
+Sewing with $k_O$ gives an injection
+\[
+ H^0_\delta N^+_{\mathrm f}\ \hookrightarrow\ H^0_\delta W^{\mathrm{fin}}
+\]
+at length zero. In particular the map from the one-color ring
+$\mathsf A_{\mathrm f}$ of matched scalars to $H^0_\delta W^{\mathrm{fin}}$
+is injective and the vacuum is nonzero. In one color, for any finite
+disjoint union of such fillings over either field, the same lower
+bound holds and the vacuum is nonzero.
+\end{theorem}
+
+\begin{proof}
+Follow the lower path of \eqref{sew:paths}. Let $T$ be any
+nonnegative right module over $F'$.
+Induction along the strict map to $R_{\widehat3}$ preserves the bound
+and is an isomorphism on $H^0_\delta$ (both
+$H^{-1}_\delta,H^0_\delta$ vanish on the tested cofiber).
+Now tensor with $K$. By the page estimate the
+result is nonnegative and the unit induces an injection on
+$H^0_\delta$. This computes $T\otimes_{F'}K$, so
+each summand $K^\chi$ has relative bound zero over $F'$.
+Also, the injection lands already in $H^0_\delta(T\otimes_{F'}K^+)$. Indeed the $F'$-linear map from the regular module given by the unit
+factors there (before testing) since $k_O$ belongs to $K^+$.
+
+Now follow the upper path in sector $\chi$. Take $M=N_{\mathrm f}^\chi$, nonnegative by
+Theorem~\ref{thm:positive-profiles}.
+The first arrow is
+an equivalence $F'\simeq F_1^\chi$ and the remaining strict maps
+stay strict on projection to the sector. Thus $F'\to R^\chi$ is
+strict. Compute $M\otimes_{R^\chi}K^\chi$ by the bar relative to
+$F'$. With $D$
+the cofiber of $F'\to R^\chi$, each normalized layer
+\[
+ (M\otimes_{F'} D^{\otimes_{F'} n}\otimes_{F'}K^\chi)[n]
+\]
+is nonnegative. Indeed the $n$ copies of $D$ raise the bound by
+$n$, tensoring with $K^\chi$ preserves it, and $[n]$ lowers it by
+$n$. It follows that length zero injects on $H^0_\delta$ into the
+realization. In the plus sector the injection proved on the lower
+path lands in this length-zero term. Summing over the sectors proves
+nonnegativity for the full sewing. The scalar injection follows
+from Theorem~\ref{thm:positive-profiles}, and the disjoint-union
+assertions from K\"unneth.
+\end{proof}
+
+\begin{proof}[Proof of torus detection (Theorem~\ref{X:detection})]
+Work in one color in characteristic zero, extending scalars
+as needed to use the chosen pin. Write $c_j$ for the
+class in $H^{0,0}V(X_i)$ of the $j$ parallel pairs on polygon~$0$,
+with $c_0$ the empty filling, and $t$ for the ordinary squared
+trace on this polygon. We claim that under the two maps
+\[
+ H^{0,0}V(X_i)\longrightarrow H^{0,0}W^{\mathrm{fin}}
+ \longleftarrow (\mathsf A_{\mathrm f})_{00},
+\]
+$c_j$ and $t^j$ have the same image.
+
+The first map uses the leg and page localizations and width-zero
+reduction of Section~\ref{sec:charge}, the vacuum projection of
+Proposition~\ref{ch:neutral-comparison}, the vertical reduction
+of Theorem~\ref{thm:vertical-reduction} and the final localization.
+To follow $c_j$ through it, take the parallels inside the cap
+$T^2\times D^2$. Products of $T^2$ with arcs in $D^2$ joining the two points of each
+opposite pair give bounding chains and hence a lift supported in
+the cap. Thus every cut sees the vacuum, with empty arrows on the
+interfaces. In particular the original coend term already belongs
+to width zero and to the vacuum summand.
+
+On this term the product-cap cylinder and the ordinary filling map
+of Theorem~\ref{thm:integration} give the $j$-th power of the paired
+torus insertion. The vertical comparisons act away from the cap,
+and both they and the localization maps preserve the units.
+By Theorem~\ref{thm:positive-profiles} this insertion in the polygon
+coefficient is $t^j$, paired with $k_O$ on the other side. This
+proves the claim.
+
+The right-hand map is injective by Theorem~\ref{sew:inj}.
+By Lemma~\ref{lem:positive-match}, $t$ has nonzero differential on
+the smooth ordinary chart. In characteristic zero it is therefore
+transcendental over the constants. Its powers remain linearly
+independent in the domain of jets and after localization. The same
+holds for the $c_j$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{X:headline}. The remaining
+sections compute the horizontal classes used in \cite{paperM} to
+distinguish connected sums.
+
+\section{Closed horizontal classes}\label{X:horiz}
+
+We return to characteristic zero and write $R,N,K$ for the algebra
+and modules after final localization. The bar in the proof of
+Theorem~\ref{sew:inj} can have degree-zero classes at positive
+length. Here translation preserves the bar filtration, so a
+horizontal class would have a horizontal leading term. To rule
+this out for $q\le0$, we return to the individual changes of
+algebra between $F_1$ and $R$ in \eqref{sew:paths}.
+
+Recall from Definition~\ref{def:positive-modules} and
+Lemma~\ref{lem:positive-lattice} that a good module has no
+horizontal classes in $q<0$. A positive module is good and
+has none in $q=0$ either. The next lemma allows us to iterate
+the local pants estimate while retaining the actions of all
+the other slots.
+
+\begin{lemma}\label{sew:step}
+Let $F\to G$ be any of the individual changes after $F_1$ as in Section~\ref{sew:changes}.
+Let $X$ be a right $F$-module equipped with simultaneous translation,
+with $H^{<0}_\delta X=0$ and $H^0_\delta X$ good in the sense of
+Definition~\ref{def:positive-modules}. Write $G/F=\operatorname{cofib}(F\to G)$
+as an $F$-bimodule.  Then $X\otimes_F(G/F)$ has bound one, and its
+$H^1_\delta$ is positive for the slot actions through the remaining
+right $F$-action, with its induced translation.
+\end{lemma}
+
+\begin{proof}
+\emph{The induced bimodule.}
+Let $U\to U'$ be the unsewn change at the indicated pant and put
+$D=\operatorname{cofib}(U\to U')$. Write $Q$ for the algebra on
+the other side of the sewing. On restriction to $Q\otimes U$
+on the right, the comparison of sewing bars gives
+\[
+ G/F\simeq F\otimes_{Q\otimes U}(Q\otimes D).
+\]
+First form this comparison before the joint fractions.  In each
+simplicial degree extend the last seam factor as above, keeping the
+right multiplication on $Q$ and the right $U$-action on $D$.
+This identifies the induction map and hence its cofiber after
+realization.  The same denominators act on both sides after
+restriction, giving the localized comparison.  In particular
+the required complex on restriction is $X\otimes_U D$, with
+nonincident slot actions through $Q$ and incident slot actions
+through $U$.
+
+Let $T_i$ be the tensor of the jet rings at the incident slots
+after first-jet inversion, and $S$ the classical algebra at the pant.  Both
+$U$ and $U'$ are algebras in $T_i$-modules.  This follows from the
+central incoming collar actions in the unsewn comparison, including
+their common restriction to the jet rings on transverse axes.
+Thus the two incident actions on the relative tensor agree with
+the scalar action through $X$.  The nonincident actions commute
+with $U$ through the map from $Q\otimes U$.  In particular a joint
+denominator, even one involving slots on both sides, acts by a
+$U$-module endomorphism of $X$ and is already invertible on $X$.
+This computes the right slot actions in the assertion without
+requiring centrality of a collar on the sewn algebra.
+
+\emph{Reduction to the incident jet rings.}
+Resolve $X\otimes_U D$ by its normalized bar relative to $S$.
+Before the length shift, its length-$m$ quotient is
+\begin{equation}\label{sew:localword}
+ X\otimes_S (U/S)^{\otimes_S m}\otimes_S D .
+\end{equation}
+The algebra $S$ is finite \'etale over $T_i$.  Its diagonal is a
+direct summand of $S\otimes_{T_i}S$ as an $S$-bimodule.  Inserting
+this diagonal summand at each balancing position realizes
+\eqref{sew:localword} as a summand of the corresponding tensor over
+$T_i$.  The splittings respect translation, because the diagonal
+idempotent is determined by its reduction over the dual numbers.
+They preserve the nonincident actions as well.
+
+Each of the $m$ copies of $U/S$ and the final $D$ has relative
+bound one over $T_i$.  Tensoring with the first letter therefore
+uses only $H^0_\delta X$ in degree one. Indeed the cone of the inclusion
+of lowest cohomology has bound one before tensoring and bound two
+afterwards.  Applying this truncation successively shows that the
+tensor over $T_i$ has bound $m+1$.  Its group in that degree is
+obtained by successively taking the lowest-cohomology tests of
+Lemma~\ref{lem:positive-pants}, starting with $H^0_\delta X$.
+The lemma applies to $S\to U$ as well as to $U\to U'$.  It takes
+a good input to a positive output, and every positive output is
+again good.  These truncations respect translation since scalar
+extension to dual numbers commutes with truncation in $\delta$.
+The summand \eqref{sew:localword} inherits the bound and positivity.
+Its shift by $[m]$ gives bound one with positive $H^1_\delta$.
+By the long exact cohomology sequences for the skeleta, the
+associated quotients of $H^1_\delta$ of the realization inject
+in these positive modules.  The filtration is exhaustive and
+translation preserves it.  Closure of positivity under subobjects
+and exhaustive increasing filtrations proves the claim.
+\end{proof}
+
+
+\subsection{Horizontal cohomology after sewing}\label{sew:finish}
+
+\begin{proof}[Proof of Theorem~\ref{sew:profiles}]
+Fix $\chi$ and project the algebras from $F_1$ through $F_2$ to $R$
+in \eqref{sew:paths} to that factor.  We claim that for each of its stages $V$, starting
+with $F_1^\chi$, and each nonnegative right $V$-module $X$ with
+translation and good $H^0_\delta X$, the tensor
+$X\otimes_V K^\chi$ is nonnegative.  If $\chi=+$ the unit gives
+an injection on $H^0_\delta$ and an isomorphism on its horizontal
+subspace in each quantum degree $q\le0$.  If $\chi\ne+$ the
+horizontal subspace of $H^0_\delta(X\otimes_V K^\chi)$ vanishes in these degrees.
+
+For the first stage, identify $F_1^\chi$ with $F'$.  Strictness of
+$F'\to R_{\widehat 3}$ gives nonnegativity of the induced test and
+an isomorphism on $H^0_\delta$.  Indeed the tested unit cofiber has
+bound one, so its $H^{-1}_\delta$ and $H^0_\delta$ both vanish.  Apply the page estimate
+(Theorem~\ref{sew:page}) to this induced test.  It gives
+nonnegativity on tensoring with $K$, injectivity of the unit on
+$H^0_\delta$ and the asserted comparison on horizontal elements.
+By \eqref{sew:paths} the result computes $X\otimes_{F'}K$ also when
+$K$ is restricted along $F'\to F_1\to F_2\to R$.  The $F'$-linear unit $F'\to K$ lands
+in $K^+$ up to homotopy. Its projection to any other factor is
+determined by the image of $1$, which vanishes in cohomology.
+Since translation preserves the summands of $K$, its kernel in
+$H^0_\delta$ splits over those summands.  This proves the claim
+at $F_1^\chi$.
+
+Suppose the claim holds at $V$ and the next change is $V\to V'$.
+For a test $X'$ over $V'$ as in the claim, use its normalized bar
+over $V$, with final coefficient $K^\chi$.  Length zero has the
+asserted properties by restriction to $V$.  At length $m>0$ the
+shifted test before pairing with $K^\chi$ is
+\[
+ Y_m=\bigl(X'\otimes_V(V'/V)^{\otimes_V m}\bigr)[m].
+\]
+Apply Lemma~\ref{sew:step} one letter at a time, taking one
+suspension at each step.  Its conclusion restricts to a sign
+factor since tensoring a projected input with the full cofiber
+retains exactly that factor.  Thus $Y_m$ is nonnegative with
+positive $H^0_\delta Y_m$.  This group has zero horizontal
+subspace in quantum degrees $q\le0$ by the positivity estimate
+of Lemma~\ref{lem:positive-lattice}. The induction hypothesis applied
+to $Y_m$ gives the same vanishing on $H^0_\delta$ of the
+length-$m$ quotient after pairing with $K^\chi$.
+
+All quotients have nonnegative bound.  Hence the skeletal
+inclusions induce injections on $H^0_\delta$ and each successive
+quotient of that group embeds into $H^0_\delta$ of the
+corresponding bar quotient.  The bar is formed from algebra and
+module maps with translation, so its derivative preserves the
+filtration.  A horizontal class in $q\le0$ at positive
+filtration degree would have a nonzero horizontal leading class
+in a positive-length quotient.  This is impossible by the
+preceding paragraph.  Since cohomology commutes with the filtered
+colimit of the skeleta, the horizontal classes in the indicated
+degrees come from length zero.  Its unit is still the original
+empty filling.  This proves the claim for $V'$.
+
+Finally take $V=R^\chi$ and $X=N^\chi$.  The polygon estimate
+in Theorem~\ref{thm:positive-profiles} supplies nonnegativity and
+goodness, also on summands.  Only $\chi=+$ contributes horizontal
+classes at $q\le0$.  There the unit identifies these with the
+horizontal classes of $N^+$, which vanish in $q<0$ and in $q=0$
+are exactly the prescribed profiles.  Their representatives are
+the polygon representatives paired with $k_O$.
+\end{proof}
+
+
+\subsection{Specialization and simultaneous translation on several fillings}
+
+For a finite nonempty collection of recipient fillings, indexed by $J$,
+let $\Omega=\{\pm1\}^J$. In one color write $\omega_j$ for the value of
+the cable profile $v$ at recipient $j$. The tensor product of the
+one-color profile spaces is then the space $k^\Omega$ of functions of
+these signs. The seam-volume sign of both cable readings is $+$.
+With colors indexed by $I$, the profile labels form $\Omega^I$.
+Two specializations matter. The fiber at $r=0$ separates the colors
+into independent factors. Full collision occurs on the other chart,
+at $z=0$, where $z=r^{-1}$ on the overlap. There the different
+colors of each recipient share a single cable sign.
+Here and below, all recipient data and pin choices use a common field
+of constants with independently generic remaining parameters. On a
+ray all recipients use the same $r$ and the same translation parameter.
+
+\begin{proposition}\label{sew:product}
+The tensor $\bigotimes_{j\in J} W_j^{\mathrm{fin}}$, taken
+over the common coefficient ring, has cohomology in $\delta\geq0$.
+In combined degree zero its kernel for simultaneous $\partial$ vanishes
+in $q<0$, and in $q=0$ the profile representatives identify it, as a
+$k$-vector space, with $k^{\Omega^I}$. Specialization of the ray at
+$r=0$ identifies these representatives with the independent one-color
+tensors. In the full collision expansion on the affine chart the same
+representatives are regular. Their values at coincidence are obtained
+by restriction along $\Omega\to\Omega^I$, $\omega\mapsto(\omega)_{i\in I}$.
+
+Suppose a class in the original closed evaluation has affine
+horizontal rooted image and admits a compatible lattice lift on
+the overlap. Project to charge zero in every separated color.
+Collision followed by descent on the affine chart agrees with
+collision of the neutral lattice image through the overlap, as
+in Lemma~\ref{lem:vertical-bridge} and
+Theorem~\ref{thm:vertical-reduction}. The comparisons commute
+with simultaneous first-order translation. When the projected lattice
+lift itself is horizontal in bidegree $(0,0)$, its reading at $r=0$
+determines its profile coordinates.
+
+If the pin is generic for two nested choices of ordinary denominators,
+forward localization is injective on horizontal bidegree-$(0,0)$ classes,
+with the same profile coordinates after extending constants. This applies
+also from the fraction field of the good-reduction calculation to the
+full ordinary localization.
+\end{proposition}
+
+\begin{proof}
+Place all recipient pieces disjointly before sewing. Excision identifies
+the result with the indicated derived tensor. We compute the kernel
+in this presentation. The individual tensor factors carry translations,
+and the operator to be tested is their sum. Its kernel need not in
+general be a tensor product of kernels, so we apply the degree
+and translation estimates directly to the joint calculation.
+
+\emph{The polygon modules.}
+First form all match bars of the $N$ sides, filtering their tensor by
+the sum of the bar lengths. The scalar match ring is now
+$\mathsf A=\bigotimes_{j\in J}\mathsf A_j$.
+Indeed the matching equations and localizations are separate for each
+recipient, so Lemma~\ref{lem:positive-match} applies to each factor. The resulting
+arc algebras are flat over the common coefficient ring and the product
+of their smooth geometrically integral ordinary charts is geometrically
+integral. In particular $\mathsf A$ is a domain. Indeed at finite order the jets of a smooth chart are locally iterated affine bundles,
+and their transition pullbacks to higher-order jets are injective.
+Passing to the union and taking the indicated ordinary localizations
+preserve the assertion. The derivative of an ordinary function on the
+product at a universal arc evaluates its differential on an arbitrary
+tuple of tangent vectors. Thus an ordinary function it kills is constant over
+$k$, by geometric integrality and characteristic zero.
+
+For a cell of total length $s$, use the scalar extensions in
+the proof of Theorem~\ref{thm:positive-profiles}, now over
+$\mathsf A$. The $s$ reduced match factors each have relative
+bound one, and the polygon and cable factors have relative bound
+zero. These bounds add under successive tensor products.
+A higher handle term or the cofiber of a polygon unit raises
+the bound by at least one more. The shift $[s]$ subtracts $s$.
+Thus every cell has lower bound zero, and to compute $H^0_\delta$
+we may keep only the classical handle terms and replace the
+polygon factors by their scalar units.
+
+Before first-jet inversion the remaining unshifted factors have
+$h\le0$, so $q=-h\ge s$ on $H^0_\delta$ of the shifted cell.
+The first-jet test of Lemma~\ref{lem:positive-lattice} works over
+the product ring. For a first jet $t_1$ of a coordinate with
+nonvanishing differential, $\partial t_1=2t_2$ is a nonzero
+divisor modulo $t_1$ on a smooth jet chart, also after
+localization. The other recipients' slot actions commute with
+these tests. Consequently the localized lowest cohomology of
+a cell is good, and positive if $s>0$. Translation preserves the
+total length filtration. The induced filtration on lowest
+cohomology has successive quotients embedding into the lowest
+cohomology of the cells. This proves goodness on the joint $N$
+side and reduces its horizontal subspace in $q=0$ to length
+zero. By the same first-jet test, these horizontal classes
+already occur before first-jet inversion.
+
+In bidegree $(0,0)$ the length-zero calculation reduces to an
+ordinary tensor product. Indeed every unshifted input and the common base have $h\leq0$. In the
+cohomology bar only length zero contributes to $h=0$, and the
+length-one differential into it imposes the ordinary balancing
+relations. At $h=0$ all the inputs have
+$q\geq0$. We obtain
+\[
+  \mathsf A_{00}\otimes_k
+       \bigotimes_{(i,j)\in I\times J} k[v_{ij}]/(v_{ij}^2-1).
+\]
+Every sign idempotent in this expression is nonzero and horizontal.
+Multiplication by a nonzero homogeneous element of $\mathsf A$ is
+injective on lowest cohomology of the length-zero cable factors, by the relative bound over $\mathsf A$
+applied to its quotient by that element. Thus each sign idempotent
+detects the differential of its scalar coefficient separately. The
+universal tangent-vector test above gives exactly $k^{\Omega^I}$.
+The seam-volume projection fixes these classes, by the componentwise
+calculation of Theorem~\ref{thm:positive-profiles}.
+
+\emph{Sewing all the fillings.}
+Fix a sector $\chi_j$ at each recipient and write
+$K^\chi=\bigotimes_j K_j^{\chi_j}$. For each $j$ choose a stage
+$V_j$ on the upper path from $F_{1,j}^{\chi_j}$ to $R_j^{\chi_j}$
+in \eqref{sew:paths}, and put $V=\bigotimes_j V_j$.
+Consider any nonnegative right $V$-module $X$ with simultaneous
+translation and with $H^0_\delta X$ good over the joint slot ring,
+using the product match ring $\mathsf A$ in
+Definition~\ref{def:positive-modules}. We claim that
+$X\otimes_V K^\chi$ is nonnegative. For $q\le0$ its horizontal
+classes in $\delta=0$ are precisely those of $X$ mapped
+injectively by the product of the vacua if all $\chi_j=+$,
+and zero otherwise.
+
+Start with every $V_j=F_{1,j}^{\chi_j}\simeq F'_j$. Use the
+lower path for each recipient in turn, inducing to
+$R_{\widehat3,j}$ and tensoring with the unprojected $K_j$.
+Strict induction preserves lowest cohomology. The page estimate
+of Theorem~\ref{sew:page} retains nonnegativity and identifies
+the horizontal subspaces by empty filling. It applies to arbitrary
+translated tests, so at this stage we need no goodness hypothesis
+on the result of an earlier pairing. The other actions and the
+simultaneous translation pass through each pairing. The product
+of the vacua lies in the all-plus sector, giving the claim after
+projection.
+
+Advance just one factor $V_j$ to $V'_j$, writing $V'$ for the
+new product. For a test $X'$ over $V'$ use the bar relative to
+$V$. Its length-$m$ layer pairs $K^\chi$ over $V$ with
+\[
+  Y_m=\bigl(X'\otimes_V(V'/V)^{\otimes_V m}\bigr)[m].
+\]
+Each cofiber factor is $V'_j/V_j$ tensored with the unchanged
+algebras. Thus the test at each insertion reduces to a single
+pants extension with all the other slot actions retained.
+
+In Lemma~\ref{lem:positive-pants} the lattice tests use the relative
+bounds and the regularity of first and second jets verified above
+over $\mathsf A$. For the exceptional degree-one coefficient,
+the filtration by current weights and the injectivity of the
+leading derivative hold with arbitrary incident test coefficients.
+The other slots act on these coefficients and commute with the
+local operations. Hence Lemma~\ref{sew:step} applies with goodness
+and positivity taken over the joint slot ring. For $m>0$ it
+gives nonnegativity of $Y_m$ and positivity of $H^0_\delta Y_m$.
+
+Apply the induction hypothesis with $Y_m$ as the test for the
+pairing with $K^\chi$. The resulting layers are nonnegative, and those
+of positive length have no horizontal classes in $\delta=0$,
+$q\le0$. Since translation preserves the filtration, the leading
+term argument of Section~\ref{sew:finish} proves the claim at
+$V'$. Finally take all $V_j=R_j^{\chi_j}$ and $X$ the
+corresponding sector of the joint polygon module. The calculation
+above now gives the asserted kernel for the sum of the derivatives.
+
+\emph{Comparison on the overlap.}
+We next check that the vacuum comparison of
+Lemma~\ref{lem:vertical-bridge} passes through final localization.
+Let $\pi$ be the partition into groups of merging colors. As in
+Proposition~\ref{eval:collision}, use the complex $V_{I,\pi}$
+with the lifts summed within each group and the differences of
+weights between groups inverted. Within a group write
+$z_i=y+\tau_i$, with $y$ the common weight after collision.
+The differences $z_i-z_{i'}=\tau_i-\tau_{i'}$ within a group
+are nilpotent modulo $(\tau)^a$. We therefore work before
+inverting them at every finite Taylor order $a$.
+
+Apply derived localization to the vacuum terms $R,N,K$ of this
+comparison. The ordinary denominators come from placements in
+individual colors, and each first jet is the first translation
+coefficient of the corresponding squared slot trace $t_0$.
+Both types of placement agree under pure-color inclusion and at
+coincidence. Modulo $(\tau)^a$ compare the two lists of colors
+by including each into their common union. The denominators
+agree modulo $(\tau)$, so inverting either set makes the other
+invertible too. A comparison that is an equivalence on reduction
+remains one at order $a$, by the finite filtration of the base
+by powers of $(\tau)$. The forward maps and the knot exterior
+augmentations of Theorem~\ref{thm:vertical-reduction} thus pass
+through localization by its universal property. This argument
+works also in the presence of a translation increment.
+
+For disjoint systems tensor the comparison maps over their common
+base at each finite order. For full collision take the inverse
+limit over $a$ on the one-color side and only then invert the
+differences $\tau_i-\tau_{i'}$. Indeed, to compare a separated
+class one can clear a finite product of internal differences on
+the source, compare the resulting class before difference
+inversion, and divide by the corresponding product on the
+target. This gives compatibility on the overlap.
+
+\emph{Specialization of the profiles.}
+For the explicit profiles no clearing of differences is required.
+At length zero place the cable classes $b_{ij}$ and the external
+ordinary inverses representing the profiles $v_{ij}=b_{ij}/(x_{ij} X_{ij})$
+in their own colors, in any fixed order. Here $x_{ij},X_{ij}$ denote the
+two external unsquared trace formulas in the corresponding color.
+These vacuum insertions are available before difference inversion.
+At $r=0$ each reduces to its one-color insertion in the indicated
+factor, so their products are the tensor representatives and are
+independent there. At coincidence all insertions of a given recipient
+are in the same color, and their placements compose. Their values
+are the products of the corresponding one-color profiles. Equivalently
+a function on $\Omega^I$ restricts to the stated diagonal. This
+proves regularity of these representatives.
+
+Finally, if one enlarges the ordinary denominators, with the pin
+generic for both choices, the same representatives give the horizontal
+bases on each of the two sides. Forward localization thus preserves
+the coordinates of horizontal bidegree-zero classes and is injective
+on this subspace. This applies in particular at
+the fraction field of a good-reduction calculation before extending
+to the full ordinary localization and its field of constants.
+\end{proof}
+
+
+\section{Integral specialization and the profile theorem}
+
+To compare readings in different characteristics, we need integral
+representatives of the sign profiles and a way to descend an equality
+from the fraction field. Both use the one-color calculation at
+good reduction.
+
+\begin{corollary}\label{cor:modular-integral}
+Let $V$ be the discrete valuation ring of a pin at good reduction,
+with fraction field $K_0$, residue field $k$, and uniformizer $\pi$.
+For a single recipient or a finite tensor of recipients over $V$,
+the one-color comparison is defined over $V$. Its derived fibers
+over $K_0$ and $k$ give the respective comparisons with the chosen
+denominators. Write $W_V^{\mathrm{fin}}$ for its target.
+The module $H^0_\delta W_V^{\mathrm{fin}}$ is torsion-free and
+\[
+ H^0_\delta W_V^{\mathrm{fin}}/\pi
+             \lhook\joinrel\longrightarrow H^0_\delta W_k^{\mathrm{fin}}.
+\]
+The vacuum and the sign profiles in the characteristic-zero calculation
+have representatives over $V$.
+\end{corollary}
+
+\begin{proof}
+Use the single-color disk data over $V$, the integral matrices of the
+active representations and the open of the scalar match chosen
+through its residue point. For ordinary denominators lift the
+residue polynomials over the original ground ring and use the
+nonvanishing test at the residue pin. This constructs the partial good-reduction localization at
+$K_0$ and the required localization at $k$. In the seam vacuum the
+first coefficient of the translated paired torus represents each
+first jet over $V$. The dual-number construction commutes with both
+changes of field, and the collar calculation identifies its reduction
+with $t_1$ in both. Invert these first jets on the final vacuum
+expressions $R,N,K$. Derived base change preserves localization,
+relative tensors and the forward maps from the original filling.
+The two derived fibers thus have the stated readings, with further
+compatible ordinary localizations allowed on proceeding to the
+characteristic-zero horizontal calculation.
+
+Let $b$ denote the cable boundary product and $x,X$ the two external
+unsquared traces from the scalar matching calculation. The rational
+profile $v=b/(xX)$ inserts $b$ on the cable and the external formulas
+on the handles at match length zero. Its two values give the profile
+coordinates of Section~\ref{sec:sewing}. The preceding sector test
+used $u$ on the seam algebra to place the two vacua in $N^+$ and $K^+$.
+The profile $v$ records the cable choice within that sector.
+The inverse factor is
+$xX/(x^2X^2)$, using only the ordinary leg denominators already
+inverted. These formulas are integral and the denominators satisfy
+the good-reduction test. The constant profile uses the empty filling.
+Thus $(1\pm v)/2$ have integral representatives, and their external
+products represent all sign indicators in the finite tensor.
+
+The derived residue fiber occurs in the triangle
+\[
+  W_V^{\mathrm{fin}}\xrightarrow{\ \pi\ }W_V^{\mathrm{fin}}
+     \longrightarrow W_V^{\mathrm{fin}}\otimes_V k .
+\]
+By Theorem~\ref{thm:modular-recipient} its $H^{-1}_\delta$ vanishes.
+Exactness gives injectivity of multiplication by $\pi$ on $H^0_\delta$
+and the displayed injection on the quotient. Every torsion element
+over a discrete valuation ring is killed by a power of its uniformizer.
+This proves torsion-freeness also for a finite product, whose derived
+residue fiber is the tensor treated in the theorem. In particular two
+degree-zero integral representatives agreeing over $K_0$ agree over $V$.
+\end{proof}
+
+
+
+We collect the conclusions needed in \cite{paperM}. The evaluation
+is on a \emph{disjoint union} of knot-bar spheres. For a connected
+sum, one first makes the comparison at the punctures and then fills
+them separately. Keep three signs distinct. Changing the auxiliary
+roots acts on the charge labels. The seam-volume involutions $u_j$
+split the sewing, and the vacua lie in the all-plus sector.
+Within that sector the two values of the cable profile $v$ give
+the two coordinates for each sphere in one color.
+
+\begin{theorem}[Profile theorem]\label{X:profile}
+Take a nonempty ordered list of knot-bar spheres indexed by $J$,
+with pins as in Proposition~\ref{sew:product} over a common field
+of constants $k$ of characteristic zero. Put $\Omega=\{\pm1\}^J$.
+The closed evaluation of \cite{paperF} with integral lifts on
+their disjoint union maps to $W^{\mathrm{fin}}$, the tensor of
+the localized recipients. We use this map both in one color and on
+the separated lattice with colors indexed by $I$.
+\begin{enumerate}
+\item Both maps preserve the vacuum and commute with the simultaneous
+derivative $\partial$. In one color the map also commutes with the
+last-ball operation $\beta$ on any one sphere.
+
+\item The kernel of $\partial$ on $H^{0,0}W^{\mathrm{fin}}$ is
+identified with $k^\Omega$ in one color and $k^{\Omega^I}$ on the
+lattice. The vacuum is the constant function $1$. Specialization
+at $r=0$ sends the lattice representatives to the corresponding
+tensors in independent colors. Enlarging the ordinary localization
+preserves profile coordinates when the pin is generic for both
+choices. The maps and coordinates are defined over $k$ and are
+Galois-equivariant after algebraic extension of the constants.
+
+\item In the affine theory let $W^\circ$ denote the intermediate
+rooted sewing of Proposition~\ref{ch:global}. For an affine
+horizontal class of bidegree $(0,0)$ in $W^\circ$, projection to
+any charge and subsequent collision of colors preserve affine
+horizontality. Here this means invariance under uniform shifts and
+vanishing of every covariant derivative $\nabla_i$, as in
+Lemma~\ref{eval:horizontal}. Charges add within each group of merging
+colors.
+
+After full collision, average over the one-color root signs,
+project to charge zero and take the profile. Only terms of zero
+\emph{total} charge can contribute. In one color, applying this
+procedure to the rooted image of an affine horizontal closed class
+gives its direct reading at center zero.
+
+Suppose an affine horizontal closed class in separated colors
+has bidegree $(0,0)$ and admits a compatible lattice lift of
+that bidegree horizontal for $\partial$. Project its
+affine rooted image to charge zero in \emph{every color} before
+performing the full collision, averaging and projection above.
+The resulting profile is the restriction of the lattice profile
+along $\Omega\to\Omega^I$, $\omega\mapsto(\omega)_{i\in I}$.
+
+\item In one color the map is defined over the valuation ring at
+good reduction, with the properties of
+Corollary~\ref{cor:modular-integral}. In the special fiber
+$W^{\mathrm{fin}}$ has no cohomology in $\delta<0$, the vacuum is
+nonzero and the map still commutes with $\beta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+With the denominator choices of Lemma~\ref{lem:vertical-bridge},
+the map from the original closed complex $V$ is the composite
+used for torus detection,
+\[
+ V\to W^{\rm ini}
+  \xleftarrow{\sim} \text{width-zero sewing}
+  \to W\to W^e
+  \to W^{\rm clv} \to W^{\mathrm{fin}},
+\]
+where the backward equivalence is inverted. The comparisons
+preserve the vacuum and commute with translation and specialization
+by Section~\ref{sec:charge} through $W^e$, by
+Theorem~\ref{thm:vertical-reduction} through $W^{\rm clv}$,
+and then by functoriality of localization. For $\beta$ in one
+color, choose the last ball on the $K$ side. All the comparisons,
+including the final localization, can be made before closing
+that ball. This proves~(1). Proposition~\ref{sew:product}
+and flat base change of constants give~(2).
+Corollary~\ref{cor:modular-integral} and
+Theorem~\ref{sew:inj} give~(4).
+
+In (3), Proposition~\ref{ch:global} gives additivity of charge
+and compatibility of its projections with the affine comparisons.
+Lemma~\ref{eval:horizontal} gives horizontality after collision.
+With one affine color, uniform translation identifies the theory
+over the weight ring with scalar extension of the theory at center
+zero. This identification respects localization at the pin, since
+the traces are expanded in relative coordinates or by summed
+residues. On the vacuum the traces are regular at the primary
+weight and the denominator tests agree. By
+Proposition~\ref{ch:neutral-comparison}, averaging over signs,
+projecting to charge zero and descending therefore recover the
+vacuum projection at center zero.
+
+For several colors, first project to charge zero in every color.
+Each merged color then has charge zero as well, and invariance
+under the separate sign changes implies invariance under the
+merged sign change. Lemma~\ref{lem:vertical-bridge} identifies
+the resulting one-color vacuum class after descent with the
+collision of the neutral lattice image through the overlap.
+This comparison passes through vertical reduction by
+Theorem~\ref{thm:vertical-reduction} and through localization by
+Proposition~\ref{sew:product}. Since the lattice reading is
+horizontal, it equals its profile representative in cohomology.
+By the same proposition, collision of that representative
+restricts the profile to the diagonal.
+\end{proof}

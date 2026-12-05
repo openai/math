@@ -1,0 +1,1055 @@
+\section{A determinant formula for punctured loop surgeries}\label{sec:derived-handles}
+
+Consider framed surgery on $r$ disjoint oriented circles in
+$J_r=\#^r(S^1\times S^3)$, with $J_0=S^4$. Each surgery replaces
+$S^1\times D^3$ by $D^2\times S^2$. Denote the resulting closed
+oriented manifold by $W$, and write $A_{ji}$ for the coefficient of
+the $j$th generator of $H_1(J_r;\mathbb Z)$ in the class of the
+$i$th circle. Abelianizing the surgery presentation gives
+$H_1(W;\mathbb Z)=\operatorname{coker} A$. In particular,
+$|\det A|$ is the order of this group whenever it is finite.
+
+Write $W^\circ$ for the complement of an open coordinate ball. On a
+puncture we evaluate the signed theory of
+Theorem~\ref{thm:integration} at the empty boundary link $e$. We
+omit lifts and work over $k=\mathbb C$. The resulting
+complex is denoted by $K_{W^\circ}(e)$.
+
+\begin{theorem}[The determinant formula]\label{thm:derived-surgery-exclusion}
+Suppose $\det A\ne0$. Then
+\[
+ H^h K_{W^\circ}(e)\cong
+ \begin{cases}
+ \mathbb C^{\,|\det A|},&h=0,\\
+ 0,&h\ne0 .
+ \end{cases}
+\]
+In the surgery presentation the cohomology has quantum degree zero,
+with one line for each class in $H_2(W;\mathbb Z)$, represented by a
+product of dotted meridian spheres.
+\end{theorem}
+
+The main difficulty is to reduce the gluing to the empty link.
+We cut the manifold so that each surgery circle contributes a
+meridian cap $S^2\times D^2$. The widths we must reduce count
+intersections of a link with copies of $S^2$ along these caps.
+The sphere sweeps use the crossing maps of
+Section~\ref{sec:sweeps}. Here the relations among the sweeps
+come directly from the surgery matrix.
+
+The matrix enters twice. First, let $U_i$ and $D_i$ denote the
+undotted and dotted sweeps at circle $i$. On the second page of
+the bar spectral sequence for gluing the caps, $D_i$ is invertible
+and the generator $j$ imposes the relation
+$\sum_i A_{ji}U_iD_i^{-1}=0$. Invertibility of $A$ over $k$
+forces every $U_i$ to vanish on that page. At positive width,
+the coefficient of its highest possible pole thus acts locally
+nilpotently on the cohomology of the gluing. The same coefficient
+is invertible modulo smaller widths. Comparing the gluing with
+the module induced from the empty link lets us use these two
+properties inductively.
+
+At width zero it is the \emph{integral} matrix that matters.
+Its rows give the relations on the exponents of the dotted
+meridian spheres. We show that these monomials account for the
+entire derived tensor product, with basis indexed by
+$\mathbb Z^r/A^{\mathsf T}\mathbb Z^r$. For one surgery circle of
+winding number $d>0$, for instance, the dotted sphere $t$
+satisfies $t^d=1$, and $1,t,\ldots,t^{d-1}$ represent distinct
+surface classes.
+
+\subsection{The graph exterior and the meridian caps}\label{subsec:derived-surgery-cuts}
+
+For $r=0$ the sole piece
+is a four-ball, whose value on the empty link is $k=\mathbb C$.
+For the rest of the calculation assume $r>0$ and $\det A\ne0$.
+
+Present $\#^r(S^1\times S^3)$ by removing $2r$ disjoint open balls
+from $S^4$ and connecting their boundary spheres in pairs by tubes
+$S^3\times I$. Represent each surgery circle by a cyclic word in the tube
+generators. A letter is a product strand in a tube, with sign
+$\epsilon=+1$ or $-1$ according to its direction. Arcs in the
+perforated $S^4$ connect successive strands. In $S^4$ the
+$2r$ balls together with thickenings of these arcs form a regular
+neighborhood of a graph. Its vertices correspond to the tube
+feet and its edges to the connecting arcs.
+
+We may take this graph to be connected. Insert in a surgery word an
+excursion along a word and back along its inverse. Two consecutive
+letters on the outward path can be chosen to join any prescribed pair of
+tube feet. Such insertions give simultaneous homotopies of the circles.
+A generic level-preserving homotopy is an isotopy, since two strand
+parameters and a time parameter have total dimension three, less than
+four. Transport the tubular neighborhoods through that isotopy. On each
+circle arrange its normal framing to agree with the product framing on
+the finitely many passage intervals. The difference of two normal
+framings is a map from the circle to $\mathrm{SO}(3)$, and each homotopy
+class has a representative supported in the interior of one connecting
+arc. This leaves all the passage intervals untwisted.
+
+The cut after surgery separates the exterior $V$ of the graph
+neighborhood in $S^4$ from the following piece $Z$. For each tube
+$j$, delete a ball from its cross-section $S^3$ for every passage
+through it, and denote the resulting three-manifold by $M_j$. For
+each surgery circle $i$ there is a meridian cap $S_i^2\times D^2$.
+View $D^2$ as a polygon and read the surgery word around
+its boundary. Intervals for
+passages alternate with intervals for connecting arcs
+(Figure~\ref{fig:derived-matches}). The product of $S_i^2$ with a
+passage interval is sewn to a hole collar of $M_j\times I$. Call this
+three-face a \emph{match}. The remaining products with the arc
+intervals form the \emph{slots} exposed in the boundary of $Z$.
+Any framing twist is confined to a slot.
+
+The matches are the inner cuts used to build $Z$, while its
+boundary $Y$ consists of the two ends of each $M_j\times I$ joined
+by the slots. Removing a coordinate ball centered on $Y$ away from
+the slots leaves the outer cut $Y^\circ=Y\setminus\operatorname{int}B^3$.
+By \eqref{eq:integration-paste}, the evaluation $K_{W^\circ}(e)$
+is
+\begin{equation}\label{eq:derived-surgery-outer}
+             K_V\otimes^{\mathbf L}_{\mathcal C(Y^\circ)} K_Z ,
+\end{equation}
+where the two boundary modules are restricted to $Y^\circ$, with
+reflection on the $V$ side.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.76, every node/.style={font=\small}]
+\coordinate (a) at (180:2); \coordinate (b) at (120:2);
+\coordinate (c) at (60:2);  \coordinate (d) at (0:2);
+\coordinate (f) at (-60:2); \coordinate (g) at (-120:2);
+\draw[thick,dashed] (a)--(b) (c)--(d) (f)--(g);
+\draw[line width=1.6pt] (b)--(c) (d)--(f) (g)--(a);
+\draw[-{Stealth[length=2mm]},thin] (145:.9) arc(145:25:.9);
+\node at (0,-.15) {$D^2$};
+\node[above,align=center] at (90:2) {$x_1$};
+\node[right] at (-28:2.04) {$x_2$};
+\node[left] at (-152:2.04) {$x_1^{-1}$};
+\begin{scope}[shift={(4.25,.48)}]
+\draw[line width=1.6pt] (0,0)--(.8,0);
+\node[anchor=west] at (1,0) {match, sewn to a tube};
+\draw[thick,dashed] (0,-.95)--(.8,-.95);
+\node[anchor=west] at (1,-.95) {slot, exposed to $V$};
+\end{scope}
+\end{tikzpicture}
+\caption{The meridian cap over one cyclic word $x_1x_2x_1^{-1}$.
+Each edge stands for its product with $S_i^2$. The first and last
+matches attach to different holes in the same $M_1\times I$.
+At the positive end of this tube their meridian orientations
+have opposite signs relative to the boundaries of the deleted balls. The three intervening slots belong to $Y^\circ$.}
+\label{fig:derived-matches}
+\end{figure}
+
+Orient $S_i^2$ as the boundary of a normal three-ball, with the oriented
+surgery circle first. Orient a tube cross-section by placing the
+positive tube direction first. At the positive end of tube $j$, the
+orientation on the meridian of a passage is $\epsilon$ times the
+orientation of the corresponding sphere as boundary of its deleted
+ball. These signs persist on reflection across a match.
+
+Choose a cross-sectional sphere in each slot. Put a link $L$ in
+$Y^\circ$ transverse to these spheres. Straighten it in small collars of
+the spheres, then stretch these collars to fill the slots.
+The number of intersections with a sphere is the \emph{width} of
+this presentation of $L$ at that slot.
+Write $e$ for the empty link and $R=\operatorname{End}_{\mathcal C(Y^\circ)}(e)$.
+To reduce \eqref{eq:derived-surgery-outer}, consider the action map
+\begin{equation}\label{eq:derived-slot-induction}
+ \operatorname{hom}_{\mathcal C(Y^\circ)}(e,L)
+               \otimes_R^{\mathbf L} K_Z(e)\longrightarrow K_Z(L).
+\end{equation}
+If this map is an equivalence for every \(L\), the entire
+module \(K_Z\) is induced from its value at \(e\). Pairing
+with \(K_V\) will then require only \(K_V(e)\) and \(K_Z(e)\).
+
+First consider the signed intersection counts. A tangle on a match has
+equal signed counts at its ends in the traversal direction of the word.
+The same holds for the restriction of $L$ to a slot. Thus for the gluing
+over the matches to contribute to $K_Z(L)$, the signed counts around
+polygon $i$ must have a common value $c_i$. On each positive end $M_j$
+the boundary of the tangle has signed count zero. In meridian
+orientations these equations read $Ac=0$. Since $A$ is nonsingular, all
+$c_i$ vanish. On the left of \eqref{eq:derived-slot-induction}, the Hom
+also vanishes if any slot has nonzero signed count. Indeed, the cut Hom
+formula there requires a band tangle from the empty configuration to
+that of $L$. It remains to remove pairs of opposite signed
+intersections. We use the leading coefficient of a sphere insertion for
+this step.
+
+\subsection{Sphere insertions at a slot}\label{subsec:derived-sphere-sweep}
+
+Let $S$ be an oriented two-sphere in the interior of an oriented
+three-manifold, transverse to a framed oriented tangle $l$ with zero
+signed intersection. Write $m=|S\cap l|$. In a collar of $S$, regard
+$l$ as the weight-zero black tangle and give an auxiliary sheet weight
+$w$ of bidegree $(2,-2)$. Choose a Morse function on $S$ and sweep
+its level curves in order of increasing time. The graph of the
+function gives an undotted insertion $U_S$ and, after placing a dot
+on the graph, a dotted insertion $D_S$.
+
+\begin{lemma}[Sphere insertions and tubing]\label{lem:derived-spherical-law}
+The two insertions belong to $H^*\operatorname{End}(l)((w))$.
+They have total bidegrees $(0,-2)$ and $(0,0)$ respectively, and pole
+orders at most $m/2$. Their classes are invariant under isotopy of $S$
+across $l$. For disjoint spheres joined by an oriented tube along an
+arc off $l$,
+\[
+       D_{S\#T}=D_SD_T,\qquad
+       U_{S\#T}=U_SD_T+D_SU_T .
+\]
+In particular, $D_{-S}=D_S^{-1}$, and $U_{-S}D_{-S}^{-1}=-U_SD_S^{-1}$.
+\end{lemma}
+\begin{proof}
+Choose the Morse function to be regular at the intersections with $l$
+and to take distinct values on all intersections and critical points.
+Use the ordinary Morse maps on one-weight disks, and the ordered
+crossing comparison of Lemma~\ref{eval:passage} each time a level curve
+passes through a strand of $l$. The vanishing signed count gives $m/2$
+passages of each sense. Multiplying each writhe-decreasing passage map
+by $w$ clears its pole. The other maps are regular. The resulting output
+has only black wires and takes values in ordinary Hom cohomology with
+formal power-series coefficients. The degree of the undotted sheet is
+minus its Euler characteristic in the quantum grading. We normalize the
+dot so that a once-dotted sphere evaluates to $1$ in a ball. The dot has
+degree $(0,2)$ and moves along the sheet by the one-weight disk
+relations.
+
+Changing the time function exchanges disjoint events of even
+homological degree or makes a local Morse cancellation, as in the
+torus graph movie of Section~\ref{sec:sweeps}. At a tangency during
+an isotopy of $S$ across $l$, choose time with nonzero derivative on
+their common tangent. In that chart the auxiliary level curve has a
+tangent independent of the black tangent. The two extra passages on
+one side of the tangency give inverse comparisons by
+Lemma~\ref{eval:passage}. This proves isotopy invariance.
+
+On a geometric band tangle the sphere can therefore move from one end
+to the other. At a fixed end, each coefficient acts naturally on
+arrows by stacking with the identity band. At a reflected interface
+both band and movie direction reverse. The bends and dot then give
+their marked reflected maps, and the scalar changes of the ordered
+crossing comparisons are reciprocal at the two senses of passage.
+The numbers of such passages agree. The coefficient at the reflected
+end thus uses the same orientation on the actual sphere.
+
+For the tube, schedule the two punctured sphere movies successively.
+Expand the identity at the middle circle of the tube in dual bases,
+pairing the cup with the dotted cap and the dotted cup with the cap.
+Each resulting factor closes up to the original sphere by retracting its
+small added disk along the tube. For an undotted tube the two terms put
+a dot on one sphere or the other. With a dot on the tube the term with
+two dots on the same sphere vanishes, leaving $D_SD_T$. A sphere
+bounding a ball may be shrunk to one off $l$, where $(U,D)=(0,1)$. A
+short tube between opposite parallel copies of $S$ produces just such a
+sphere, giving the reversal formulas. Products of coefficients commute
+on disjoint spheres by interchange, and for one sphere we may place the
+two operations on parallels.
+\end{proof}
+
+\begin{lemma}[Leading pole at a sphere]\label{lem:derived-spherical-leading}
+Let $d$ be a balanced configuration of $m>0$ points on $S^2$.
+Apply the undotted insertion $U$ to the identity tangle on $d$
+in $\mathcal A(S^2)(d,d)$. The coefficient
+$v=[w^{-m/2}]U$ of bidegree $(m,-m-2)$ is invertible up to shift in
+the quotient by the thick subcategory generated by factorizations
+through configurations of fewer than $m$ points.
+\end{lemma}
+\begin{proof}
+Take a latitude function, placing the points at distinct latitudes
+and longitudes by transport. Sweep a single latitude circle between
+the poles, with untwisted hoop framing. Multiplying the movie by
+$w^{m/2}$ and setting $w=0$ computes $v$ because the black output
+has no $w$-torsion. Each cleared crossing map is projection to the
+earlier smoothing followed, up to nonzero scalar, by its inclusion
+as the later smoothing after passage.
+
+Between consecutive passages we therefore have an inclusion followed by
+a projection. The annulus between the two latitudes has exactly the
+local picture of Figure~\ref{fig:sweep-two-sites}. Interchanging the two
+maps factors the composite through the diagram smoothed at both
+crossings. The cones of the two maps in this factorization are shifts of
+the two mixed resolutions. In each, the top and bottom turnbacks follow
+complementary arcs of the hoop. Separating them leaves $m-2$ bare blue
+strands through a middle level.
+
+As in the torus calculation, orient half of these strands each
+way, with paired trivalent adapters outside the middle collar and
+compensating red strands along the reversed segments. The signed
+count at the middle level, with red counted twice, is zero by
+conservation from the outer ends. Since the blue count alone is
+zero, we can reconnect the red intersections in opposite pairs
+along thin rectangles across the level. This clears all red there,
+even for $m=2$. Resolving the red strands on either side by
+projected blue digons puts both cones in the lower-width
+subcategory. Thus each composite between consecutive passages
+is invertible in the quotient.
+
+It remains to compute the maps at the two poles. The initial
+birth creates a split hoop next to one strand. Tilt the hoop
+into a Reidemeister-II pair, keeping the passage crossing as
+one of the two sites. To read the bare diagram, orient both
+branches at this site in the braid direction. The second
+crossing then has the opposite oriented sign. Either smoothing
+at the first site joins the strand to the hoop and makes the
+second site a curl. Follow the strand from its incoming end.
+The through smoothing takes it around the hoop in the
+chosen orientation, preserving the sign at the second site.
+The turnback takes it around the hoop in reverse, changing
+the sign there. At a negative passage crossing the earlier
+smoothing is through, and at a positive crossing it is the
+turnback. Thus the earlier smoothing always leaves a positive
+curl and the later one a negative curl.
+By Lemma~\ref{lem:bare-disk-substitution} the two
+resulting shifts of the strand are
+\[
+ (-\tfrac12,\tfrac12)+(\tfrac12,-\tfrac32)=(0,-1),\qquad
+ (\tfrac12,-\tfrac12)+(-\tfrac12,\tfrac32)=(0,1).
+\]
+The untwisted split hoop contributes no writhe change relative to
+the exterior strand. The crossing triangle splits, since the disk strand
+has endomorphisms concentrated in $h=0$. Those endomorphisms have
+nonnegative quantum degree, so the birth of bidegree $(0,-1)$
+has no component into the $(0,1)$ summand. Its component in the
+$(0,-1)$ summand is a scalar and is nonzero by composition with a
+dotted death. Birth followed by the first projection is therefore an
+isomorphism up to shift. The reflected calculation says that the last
+inclusion lands in the $(0,1)$ summand and that death restricts to an
+isomorphism there. Combining these endpoint maps with the interior
+composites proves the lemma.
+\end{proof}
+
+\subsection{Reduction of the outer gluing to the empty link}
+
+\begin{lemma}[Reduction to the empty link]\label{lem:derived-width-removal}
+For the surgery cut $Y^\circ$ of
+Section~\ref{subsec:derived-surgery-cuts} with $\det A\ne0$, the action map
+\eqref{eq:derived-slot-induction} is an equivalence at every $L$.
+\end{lemma}
+\begin{proof}
+It suffices to consider geometric links with all slots balanced.
+Choose a slot of positive width $m$, and insert the coefficient
+$v$ of Lemma~\ref{lem:derived-spherical-leading} there in the
+meridian orientation. We show that $v$ acts locally nilpotently
+on both sides of \eqref{eq:derived-slot-induction}.
+
+\emph{The two sources of nilpotence.}
+On the left, the sphere can be moved to a configuration
+with no intersections. On the right, each polygon gives a
+common insertion on all its sides, and each generator gives
+a linear relation among the polygon insertions.
+
+First cut $\operatorname{hom}(e,L)$ at this slot sphere. In the cut Hom
+formula of Theorem~\ref{thm:integration}, an index tangle then joins the
+empty configuration to the $m$ endpoints. On the internal-cohomology
+page of the bar, naturality of insertion at a fixed end moves the action
+of $v$ on the output to the adjacent end of the index tangle. The
+reflected bend gives the same action on the other side of the cut,
+including for self-gluing, where both sides use the same index tangle.
+Move the sphere along this tangle to the empty end. There the sweep has
+no pole by Lemma~\ref{lem:derived-spherical-law}. Thus $v$ acts by zero
+on this page.
+
+For $K_Z(L)$ use the two-sided bar with all polygon caps on one side and
+all generator caps $M_j\times I$ on the other, indexed by the match
+tangles. On each geometric index the two end insertions agree by
+Lemma~\ref{lem:derived-spherical-law}. At a fixed end, stacking with the
+identity band is natural for every arrow. On the first page $E_1$,
+obtained by taking internal cohomology, each coefficient is therefore
+central in the graded category of indices. Its actions on the two
+outside modules agree on $E_2$, the Tor page. Indeed, on $E_1$ the
+signed sum of insertions of that coefficient at the successive vertices
+of a bar word gives a homotopy between the two actions. The fixed end
+configurations bound the pole orders uniformly over the indices, so
+these comparisons apply to the series coefficient by coefficient.
+
+On polygon $i$, move a match insertion to the incident slot and
+across the geometric tangle of that slot or match. These comparisons
+place the two endomorphisms on the same closed boundary link before
+applying the cap evaluation. Consequently all slots and matches of
+the polygon give the same pair $U_i,D_i$ of operators on Tor.
+
+On a generator cap $M_j\times I$, move the insertions to the holes of
+the same positive end $M_j$. Join the hole spheres by tubes along a tree
+disjoint from the tangle. With the spheres oriented as the boundaries of
+the deleted balls, their oriented connected sum bounds the complementary
+ball in $M_j$. This step uses the full end $M_j$, since only the outer
+cut is punctured. Lemma~\ref{lem:derived-spherical-law} makes $UD^{-1}$
+additive under this tubing, zero on the resulting sphere and odd under
+orientation reversal. Reading these operations back in meridian
+orientations, we get
+\[
+           \sum_{i=1}^r A_{ji}U_iD_i^{-1}=0,\qquad 1\le j\le r .
+\]
+The matrix $A$ is invertible over $k$. It follows first that each
+$U_iD_i^{-1}$ vanishes on Tor, then that each $U_i$ does.
+In particular $v$ acts by zero there.
+
+\emph{From the bar filtration to the width filtration.}
+In either bar, let $F_p$ consist of words of length at most $p$.
+An insertion preserves this filtration. Its objectwise component
+preserves length, and its higher components consume arrows.
+For a cycle $x\in F_p$, vanishing of the action on $E_1$ means
+that the length-$p$ component of $v(x)$ is an internal boundary.
+Subtracting the full differential of a primitive leaves a cycle
+in $F_{p-1}$.
+
+If the action vanishes only on $E_2$, the internal cohomology
+class of that component is a bar boundary on $E_1$. Represent
+its bar primitive by an internal cycle of length $p+1$. Subtracting
+the full differential of this cycle leaves an internal boundary
+at length $p$, which we remove as before. Thus in both cases
+$v(x)=dz+y$ for a cycle $y\in F_{p-1}$, though $z$ may have
+length $p+1$. Every cycle has finite length in the direct-sum
+realization. Iteration proves local nilpotence on the cohomology
+of $\operatorname{hom}(e,L)$ and $K_Z(L)$.
+
+On the left of \eqref{eq:derived-slot-induction} there is still
+a bar over $R$. The top-length component of a cycle represents
+a finite sum of tensors on its first page. A common power of $v$
+kills all the $H^*\operatorname{hom}(e,L)$ factors in that sum,
+so this power lowers the length up to a boundary. Repeating at
+each smaller length proves local nilpotence on the left as well.
+
+Let $C(L)$ be the cofiber of \eqref{eq:derived-slot-induction}.
+This defines an exact functor of $L$. At total width zero the link lies in the
+perforated three-spheres at the ends of the generators, one with
+the extra puncture. In each piece join its missing balls by a tree
+away from the link. The complement of a neighborhood of the tree
+and balls is a ball containing the link. The ball computation puts
+every such link in the thick span of $e$, where the action map is
+an equivalence because it is one at $e$.
+
+Induct on the sum of the widths of all slots. By
+Lemma~\ref{lem:derived-spherical-leading}, the cone of $v$ on $L$ is
+thickly generated by substitutions with fewer strands at the selected
+slot. Placement is exact and leaves every other slot fixed. By induction
+$C$ kills that cone. Thus $v$ is invertible up to shift on $C(L)$. In
+the long exact cohomology sequence a power of $v$ carries each class of
+$H^*C(L)$ into the image of $H^*K_Z(L)$, where a further power kills it.
+Local nilpotence and invertibility together give $H^*C(L)=0$.
+\end{proof}
+
+\paragraph{The exterior module.}
+By co-Yoneda, the outer tensor \eqref{eq:derived-surgery-outer}
+is now $K_V(e)\otimes_R^{\mathbf L}K_Z(e)$. In fact $K_V(e)$
+is the regular right $R$-module. We prove this by
+putting $V$ in product form.
+
+Let $g$ be the first Betti number of the graph of tube feet. The vertex
+balls and the tubes along a maximal tree form a parametrized ball.
+Shrink this ball inside its own chart and use isotopy extension to carry
+its marked feet along. Its exterior is now that of a coordinate ball in
+$S^4$. In this simply connected exterior the remaining $g$ arcs are
+simultaneously homotopic to standard arcs relative to their feet. As for
+the surgery circles, general position makes this homotopy an isotopy.
+The unparametrized tubular neighborhoods are unique up to isotopy. We
+may therefore take the equatorial model $V=M\times I$, where $M$ is
+$S^3$ with $g+1$ open balls removed. Indeed, the complement of this
+product in $S^4$ consists of two four-balls joined by $g+1$ tubes, again
+a regular neighborhood of a graph of rank $g$.
+
+Move the puncture in $Y=\partial V$ to the end opposite a chosen copy of
+$M$ by ambient isotopy, transporting its framing. The opposite copy of
+$M$ with a ball removed consists of collars of its $g+1$ old boundary
+spheres joined by three-dimensional one-handles in a tree. Thus
+$Y^\circ$ is obtained from the chosen copy of $M$ by attaching those
+handles. Cutting at their cocore disks preserves vacuum endomorphisms,
+since the empty-ended disk band category is $\operatorname{Perf}(k)$.
+Thus placement at the chosen end identifies its vacuum endomorphism
+complex with $R$, with the opposite algebra on the reflected side. The
+product-cap formula identifies $K_V(e)$ with the same endomorphism
+complex, without a shift, and the empty filling with its identity.
+Acting on this identity gives the claimed equivalence of right modules
+$R\to K_V(e)$.
+
+The regular module cancels from the tensor product. We
+have obtained
+\[
+  K_{W^\circ}(e)\simeq K_V(e)\otimes_R^{\mathbf L}K_Z(e)
+                   \simeq K_Z(e).
+\]
+It remains to compute this last module value by the inner cuts. In a match
+$S^2\times I$ every closed link fits in a ball. Join the two deleted
+balls by an arc away from the link and take the complementary ball.
+The vacuum thus generates the match category. In particular, the
+match bar at the vacuum has on its internal-cohomology page the
+ordinary graded bar of the polygon and generator vacuum modules
+over one copy of
+\[
+                    E=H^*\operatorname{End}_{\mathcal C(S^2\times I)}(e)
+\]
+for each passage.
+
+\subsection{The meridian algebra and the determinant}
+\label{subsec:derived-vacuum}
+
+We compute the two modules of the match bar by placing endomorphisms
+of the empty link on the peripheral spheres of its pieces. The algebra
+$E$ records the contribution of one meridian sphere, with both
+gradings retained. The key geometric operation places a sphere around two
+others. It gives a coproduct on $E$ and turns the sewing
+relations into equations in an abelian group. We will not
+need a full calculation of $E$. We isolate a Laurent polynomial
+factor and show that every positive power map is invertible
+on the remaining factor.
+
+\begin{lemma}[The meridian sphere algebra]\label{lem:derived-sphere-charge}
+Oriented sphere placements make $E$ a graded commutative and
+cocommutative Hopf algebra. There is an isomorphism of bigraded Hopf
+algebras
+\[
+                E=k[t,t^{-1}]\otimes H .
+\]
+Here $t$ is the normalized, once-dotted sphere of bidegree $(0,0)$. We
+call the deck degree in $H_2(S^2\times I;\mathbb Z)$ the \emph{charge},
+and $H$ is the subalgebra of charge zero. For each positive integer $d$
+the $d$th power on the abelian group functor represented by $H$ induces
+an automorphism of $H$.
+\end{lemma}
+
+\begin{proof}
+\emph{The group structure and the Laurent factor.}
+Orient a hole sphere as the boundary of the deleted ball. In a ball
+with $s$ holes, placement on the individual holes identifies vacuum
+cohomology with $E^{\otimes s}$. Indeed one can separate the holes by
+disks, and the cutting category with empty ends is $\operatorname{Perf}(k)$.
+The two products on $E$, composition of endomorphisms and stacking of
+bands, have the same unit and obey graded interchange. Hence they
+coincide and are graded commutative.
+
+Placement on the enclosing sphere in a ball with two holes gives an
+algebra map $\Delta:E\to E\otimes E$. Filling the hole gives the counit
+$\varepsilon:E\to k$. Nesting, filling or permuting the inner spheres
+proves coassociativity, counitality and graded cocommutativity,
+respectively. For the antipode, cap off the outer boundary of the ball
+with two holes by another ball. The outside sphere now evaluates by the
+counit, and the two inside spheres are parallel with opposite
+orientations. Writing $\sigma$ for reversal of the oriented sphere and
+its compatible normal, this gives
+$m(1\otimes\sigma)\Delta=\eta\varepsilon$. Here $m$ and $\eta$ are
+multiplication and unit. To see that capping on either side gives the
+same counit, place a sphere in $S^3$ and evaluate through either of its
+complementary balls. The vacuum identity there is nonzero since the
+product four-ball cap takes it to $1\in k$.
+
+On a reflected match the mate of an endomorphism of the band unit gives
+the same endomorphism. Changing the physical orientation of the sphere
+acts by $\sigma$.
+
+Fix the zero lift of the vacuum on each piece. Section~\ref{F:lifts}
+decomposes $E$ by deck degree $b\in H_2(S^2\times I;\mathbb Z)=\mathbb
+Z$. Multiplication adds these degrees. Placement extends a change of
+lift by zero off its collar. This pushforward on compactly supported
+$H^1$ is dual to inclusion on $H_2$, and the band comparisons preserve
+the lift labels. The enclosing sphere represents the sum of the two hole
+spheres. Hence $\Delta$ sends the charge-$b$ part of $E$ into the tensor
+product of two charge-$b$ parts. At the vacuum, the ordinary dotted
+sphere $t$ has charge one and counit one. Spherical tubing gives $\Delta
+t=t\otimes t$ and identifies the oppositely oriented dotted sphere with
+$t^{-1}$. Multiplication by $t^b$ thus identifies $H=E_0$ with $E_b$.
+Since $t$ is group-like and $\Delta H\subset H\otimes H$, this
+decomposition by charge gives the asserted Hopf algebra isomorphism.
+
+\emph{Degree bounds for the charge-zero factor.}
+To invert the power maps on \(H\), we will use a binomial
+series for the convolution product. We need the series to
+terminate on each element. For this it suffices to show
+\[
+  H^{h,q}=0\quad(h>0\ \text{or}\ h=0,\ q>0),
+   \qquad H^{0,0}=k\cdot1 ,
+\]
+where the superscripts here denote the grading on \(H\).
+Manolescu and Neithalath computed the corresponding
+ordinary invariant of \(S^2\times D^2\)
+\cite[Theorem~1.2]{MN}. To obtain these bounds for the
+derived sphere band, cut across the equatorial annulus.
+
+The index category for this cut is the tangle category of
+a solid torus with empty ends. We claim that it is generated
+by collections of unshifted, oriented parallel blue cores and
+that Homs between these generators have no cohomology in
+$h>0$.
+
+For generation, project a link to the annulus and resolve
+its crossings.
+Removing contractible bare circles and moving red corrections
+aside leaves parallel cores, some possibly red. To replace a
+red core by a retract of two blue parallels, cut at a
+meridian disk. On the cut, the split and merge webs connect
+one red end with two like-signed blue ends.
+
+We explain why we can use mixed ends in the self-gluing.
+Cut off a second, parallel disk collar, so that the gluing
+is a balanced product over the bands of the two cutting disks.
+In the proof of Lemma~\ref{lem:bare-disk-substitution} we saw
+that restriction from mixed words to blue words is an
+equivalence on enriched module diagrams, also for tuples of
+words. Hence balancing over the mixed words gives the same
+product. Indeed, maps out of the product are balanced pairings,
+or equivalently module maps into a family of functor categories,
+and restriction preserves their spaces of maps. The same proof
+identifies the projected red core with the closure of the red
+identity in this presentation. In the adjunction shifts we count
+only the blue ends.
+
+In the self-gluing formula \eqref{eq:integration-cut} the Hom
+between closures of two identity diagrams is the coend of
+\(\operatorname{hom}(a,a)\) over disk objects between their
+configurations. The length-zero class of the identity on the split web
+gives an arrow from the red core to the two blue cores.
+The identity on the merge web gives an arrow back. Their
+composite is represented by the identity on the stacked
+web, since the balancing maps compose without an endpoint
+shift. In the composite on red,
+the digon is the sum of two quantum shifts of the identity.
+Additivity of the trace of the identity, and the absence
+of a homological shift, make this composite twice the
+identity on the red core. Dividing by two gives
+the required retraction.
+
+To bound Homs between collections of blue cores, compute the
+same Hochschild bar on planar generators. Each disk Hom
+is concentrated in \(h=0\), so the realization has
+\(h\le0\). The argument also works over fields at the
+allowed primes.
+
+On either side of the equatorial cut is a thickened hemisphere. At any
+given tuple of cores the two coefficients are the ball Homs for a
+planar unlink, concentrated in $h=0$. Indeed, the parallels can be
+placed at distinct interval heights, with interval normal on both
+hemispheres. This gives the ordinary zero framing for both unlink
+pictures. There are no end shifts on this cut.
+
+For $p>0$ the length-$p$ quotients of the bar over the solid torus have
+cohomology in $h\leq-p$. The direct-sum bar therefore has $h\leq0$, with
+all its $h=0$ classes coming from length zero. A spanning set there
+glues a plain or dotted disk on each side of each core. The results are
+parallel oriented spheres. A sphere with two dots vanishes, an undotted
+sphere has $q=-2$, and a once-dotted sphere has $q=0$. Thus on $h=0$ we
+have $q\leq0$, and at $(0,0)$ only products of dotted spheres remain. In
+charge zero these span the single line $k\cdot1$, which survives by the
+counit.
+
+\emph{Inverting the power maps.}
+The coaugmented coalgebra $H$ is conilpotent, meaning that each element
+of its augmentation ideal is killed by a sufficiently long iterated
+reduced coproduct. By the fundamental theorem of coalgebras, an element
+and $1$ lie in a finite-dimensional subcoalgebra. Adjoining the
+homogeneous components of a basis gives a finite-dimensional bigraded
+subcoalgebra. Choose a positive integer $M$ so large that $-Mh-q>0$ on
+all its bidegrees other than $(0,0)$. This is possible by the degree
+bounds just proved. Every factor of the reduced coproduct lies in the
+augmentation ideal, whose $(0,0)$ part is zero. Thus in an iterated
+reduced coproduct of a homogeneous element, each factor contributes at
+least one to the total weight $-Mh-q$. If there are more factors than
+this weight, the coproduct vanishes.
+
+Let $J=\mathrm{id}-\eta\varepsilon$ on $H$, with convolution
+denoted by $*$. For $s\in\mathbb Q$ define
+\[
+           \Psi_s=\sum_{j\geq0}\binom{s}{j} J^{*j}.
+\]
+Here $J^{*0}=\eta\varepsilon$. For $j>0$, $J^{*j}$ applies
+the iterated coproduct, projects each of its $j$ factors off
+the unit, then multiplies them. Thus only finitely many terms
+act on a given element. For nonnegative
+integers $s$ this is $(\eta\varepsilon+J)^{*s}$, the pullback by the
+$s$th power. Commutativity and cocommutativity give the Hopf map
+identities and $\Psi_s\Psi_v=\Psi_{sv}$ for nonnegative integers.
+On any fixed element these identities are polynomial in their
+parameters, so they hold for rational $s,v$. For the composite,
+the coefficients of $\Psi_v$ on that element span a finite-dimensional
+space, on which the degrees of the polynomials in $s$ are bounded.
+In particular $\Psi_{1/d}$ is inverse to $\Psi_d$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:derived-surgery-exclusion}]
+\emph{The two modules.}
+We need the actions of the match algebras on the vacuum cohomologies of
+the meridian and generator caps. Write $G$ for the abelian group functor
+on graded-commutative algebras represented by $E$, using additive
+notation for its law. For each of the $n$ passages $a$, let $i(a)$ be
+its loop, $j(a)$ its generator, and $\epsilon_a$ its sign. One map
+repeats the meridian variable along the passages of each loop, and
+another sums signed passage variables at each generator. They are the
+homomorphisms
+\[
+ \begin{aligned}
+       u:G^r&\longrightarrow G^n,\qquad &u(y)_a&=y_{i(a)},\\
+       f:G^n&\longrightarrow G^r,\qquad & f(x)_j&=
+                   \sum_{j(a)=j}\epsilon_a x_a .
+ \end{aligned}
+\]
+Each meridian cap is a product cap on the sphere band, so all its
+matches act by multiplication on the same copy of $E$. For all loops
+together this gives the module $\mathcal O(G^r)$ via $u^*$.
+
+At a generator with $s$ passages, view its perforated three-sphere as a
+ball with $s-1$ inner holes. The coproduct assigns to the enclosing
+sphere the sum of the inner coordinates. Its orientation as the boundary
+of the last deleted ball is opposite, so the antipode makes the last
+coordinate the negative of that sum. Passing to physical meridian
+orientations multiplies each coordinate by $\epsilon_a$. Hence the
+generator module is $\mathcal O(\ker f)$ via restriction. The reflected
+module uses graded right multiplication.
+
+\emph{Reduction to the matrix.}
+Since $A$ has no zero row, every generator has at least one passage.
+Choosing one such passage in each row splits $f$, with its sign on the
+chosen coordinate. The other coordinates freely parametrize $\ker f\cong
+G^{n-r}$. Thus $G^n\cong G^r\times\ker f$ with $f$ the first projection.
+Consequently $\mathcal O(G^n)$ is free over $\mathcal O(G^r)$ via $f^*$,
+and
+\[
+    \mathcal O(\ker f)
+       =\mathcal O(G^n)\otimes^{\mathbf L}_{\mathcal O(G^r)} k.
+\]
+After taking internal cohomology, the match bar is the graded bar
+over $E^{\otimes n}$ on the two modules above. Associativity of
+derived tensor identifies its Tor page with
+\[
+        \operatorname{Tor}^{E^{\otimes r}}_*
+                 \bigl((E^{\otimes r})_{[A]^*},k\bigr),
+              \qquad [A]=fu .
+\]
+Indeed $f(u(y))_j=\sum_i A_{ji}y_i$. The subscript $[A]^*$
+means restriction of scalars along this pullback, and $k$
+carries the counit action.
+
+Unimodular row and column changes act by Hopf
+automorphisms preserving the counits. Write $d_1,\ldots,d_r>0$ for
+the Smith divisors of $A$. On the $i$th factor,
+Lemma~\ref{lem:derived-sphere-charge} makes the $d_i$th power an
+automorphism of $H$, while on the Laurent factor it sends $t$ to
+$t^{d_i}$. The resulting module is free of rank $d_i$, with basis
+$1,t,\ldots,t^{d_i-1}$ in bidegree $(0,0)$.
+Thus Tor vanishes in positive length and in length zero has dimension
+$\prod_i d_i=|\det A|$, entirely in that bidegree.
+
+\emph{Convergence and geometric representatives.}
+By the proof of Lemma~\ref{lem:derived-sphere-charge}, $E$
+is concentrated in $h\leq0$.
+Both outside modules are tensor powers of $E$ as graded vector spaces.
+After the bar suspension, the length-$p$ quotient therefore has
+cohomology only in $h\leq-p$. For fixed $h$ its cohomology vanishes in
+both $h-1$ and $h$ once $p>1-h$. The maps between successive skeleta
+then induce isomorphisms in degree $h$. The finite filtration in each
+degree computes the direct-sum realization, so the single Tor column
+gives the asserted cohomology.
+
+In the original meridian coordinates the length-zero classes are indexed
+by $\mathbb Z^r/A^{\mathsf T}\mathbb Z^r$. Indeed the pullback of the
+$j$th Laurent variable is $\prod_i t_i^{A_{ji}}$, and tensoring with the
+counit sets that monomial equal to $1$. Products of normalized dotted
+meridian spheres represent this basis.
+
+To identify their homology classes, let $N$ be the complement
+in $J_r$ of the open tubular neighborhoods of the surgery
+circles. With integral coefficients, excision for $(J_r,N)$ identifies the map
+$H_3(J_r)\to H_3(J_r,N)$ with intersection with the loops,
+namely $A^{\mathsf T}$. Since $H_2(J_r)=0$, the meridian spheres give
+$H_2(N)=\operatorname{coker}(A^{\mathsf T})$. On filling, each
+boundary meridian maps isomorphically to the $H_2$ of its cap, and
+the longitude map into $H_1(N)=H_1(J_r)$ is $A$, which is injective.
+Mayer--Vietoris therefore gives $H_2(N)\cong H_2(W)$. Thus on this
+marked surgery cut there is one line for each integral surface
+class.
+\end{proof}
+
+\subsection{An operation on the filling ball}\label{eval:ghost}
+
+We will apply the determinant formula to the double of a
+punctured homotopy sphere. The resulting obstruction involves
+a relation on the puncture. To test that relation by a calculation
+on the closed manifold, we use the derived tensor product for
+gluing back the ball.
+
+Let $X$ be a closed oriented smooth integral homology four-sphere
+and $P=X\setminus\operatorname{int}B^4$ its coordinate puncture.
+Fix the empty link $e$ on $\partial P$ with the constant lift
+of its Thom cocycle. In this subsection $K_P(e)$ denotes
+the \emph{lifted} evaluation. We construct a boundary class $b$
+in the single-color theory and a derived endomorphism $\beta$
+of the filling-ball module. If $z\in H^{0,0}K_P(e)$ satisfies
+$zb=0$, then its image after filling is $\beta x$ for a class
+$x$ of total degree $\delta=-4$. Crucially, the operation on
+the ball persists under changes to the complementary modules.
+Thus a compatible evaluation of the closed manifold that
+vanishes in degree $-4$ must send the filled class to zero.
+
+To use the unlifted determinant formula, we first compare the
+two puncture evaluations. For the integral assertions, write
+$\Lambda=\mathbb Z[1/b_0]$ for the base of Section~\ref{F:integral}.
+
+\begin{lemma}[Forgetting the lift on a puncture]\label{eval:forget}
+For the coordinate puncture $P$ of an integral homology
+four-sphere, forgetting the lift induces an equivalence from
+the lifted evaluation at $e$ to the unlifted one. It intertwines
+the action of lifted boundary arrows with that of their images.
+This holds over $\Lambda$ and after scalar extension. It also
+holds with one lift per group of colors, provided the signed
+count is conserved separately for each group at every aperture.
+\end{lemma}
+
+\begin{proof}
+Choose a handle presentation of $X$ with one maximum and
+remove the final ball. This presents $P$ without four-handles.
+Decompose it into product pieces with nonempty boundary on
+every component of every gluing three-face. In each bar word,
+insert a product collar for every arrow. We compare the lifted
+and unlifted word by first recording extensions of the
+endpoint cocycles across all these products.
+
+On $M\times I$ an extension with fixed boundary data amounts
+to a path between the endpoint cocycles relative to the rim.
+If they are in different components the unlifted Hom vanishes,
+since admissible disk substitutions preserve the component.
+Otherwise the Hom splits according to the components of this
+path space. To recall the splitting from Section~\ref{F:lifts},
+fix a reference cocycle in the common component and group the
+exterior tangle carriers by transport from it. The choices of
+extension component differ by
+\[
+ H^1(M,\partial M;\mathbb Z)
+ \cong H^2(M\times I,\partial(M\times I);\mathbb Z).
+\]
+When a lift at the bottom is given, transport along each
+extension determines a lift at the top. The corresponding
+summand is the lifted Hom for these ends. Translating both
+lifts by a change that extends over the product preserves
+the summand. This grouping of carriers works over $\Lambda$.
+
+For a choice of summands in the unlifted word, glue their
+cocycle extensions over $P$. The space of cocycles extending
+the boundary data is a torsor for
+$\operatorname{Map}_*(P/\partial P,K(\mathbb Z,2))$.
+Since $H^j(P,\partial P;\mathbb Z)=0$ for $0\le j\le 2$,
+this mapping space is contractible. The glued cocycle thus
+admits a nullhomotopy extending the boundary lift, unique up
+to contractible choice. Restriction supplies lifts on all
+seams, even though we started with unlifted tangles.
+
+Conversely, compatible seam lifts select one extension
+component on each product by the transport rule. Cutting
+and pasting the global nullhomotopy makes these constructions
+inverse on components. The seam lift spaces are homotopy
+discrete because $H^0(M,\partial M)=0$. Thus the unlifted
+word is the direct sum of the words with seam lifts.
+This comparison is defined over the coefficient ring before
+taking derived tensors. Forgetting the lifts respects
+composition, the two module actions and insertion of identities.
+Realizing the bars gives the equivalence and its compatibility
+with the boundary action.
+
+For several independent groups of colors, take a product of
+the cocycle and extension spaces, one factor per group.
+At a bead the signed count is conserved for each group, so
+each cocycle extends through the bead disk as before.
+\end{proof}
+
+Let $B=\operatorname{End}_{\mathcal C(S^3)}(e)$ be the lifted three-sphere
+boundary algebra with its filling-ball augmentation. Two successive
+cuts produce the class we need in $B$. First the equatorial annulus
+in the band $S^2\times I$ detects a sphere insertion $Y$ of bidegree
+$(0,-2)$. Then cutting $S^3$ at $S^2$ puts $Y$ in length one of
+the sewing bar. The bar suspension lowers its homological degree by
+one and leaves its quantum degree unchanged.
+
+\begin{lemma}[The boundary class of the empty link]\label{eval:boundary-class}
+The empty link with its constant lift generates $\mathcal C(S^3)$. For
+any field $k$ equipped with a map from $\Lambda$, $H^{h,*}(B)=0$ for
+$h>0$ and $H^{0,*}(B)=k$ in quantum degree zero. There is a class $b\in
+H^{-1,-2}(B)$ spanning this bidegree. A single class over $\Lambda$
+gives such a generator after extension to every such field.
+\end{lemma}
+
+\begin{proof}
+\emph{Degree-zero relations on the annulus.}
+We use the equatorial cut of the sphere band from
+Lemma~\ref{lem:derived-sphere-charge}. Its proof that the
+oriented parallel blue cores generate and have Hom cohomology
+in $h\le0$ uses disk bases and division by two, hence works
+over $\Lambda$. We now need representatives of the arrows
+in $h=0$.
+
+Cutting across the cores computes their Homs by a Hochschild
+bar over disk matchings. The disk Homs are concentrated in
+$h=0$, so the length-zero traces of endomorphisms span the
+cohomology in $h=0$. By bending and applying a common braid
+we can put the disk ends in alternating order. For this order
+the generators are actual matching tangles and their dotted
+identities span their endomorphisms
+(Lemma~\ref{rat:disk-basis}). Closing these arrows in the
+annulus gives oriented dotted sheets.
+
+\emph{The sphere insertion.}
+First compute in the unlifted sphere band, retaining its grading by deck
+degree. At these indices the two hemisphere modules are planar unlink
+modules. They are free in $h=0$ with basis the choices of plain or
+once-dotted disks. In the bar over the annulus the length-$p$ quotient
+has cohomology in $h\leq-p$. Hence the degree-zero cohomology consists
+of the ordinary tensor product of the $h=0$ modules over the degree-zero
+category of cores. Its balancing relations are precisely the boundaries
+from length one. Geometrically its spanning elements are stacks of
+oriented spheres. Write $t$ for the positively oriented dotted sphere,
+normalized by evaluation to $1$ in the ball, and $U$ for its plain
+version. The opposite dotted sphere gives $t^{-1}$ and the opposite
+plain sphere gives $-Ut^{-2}$ by the sphere tubing law above (at width
+zero). These relations use dot slide, neck cutting and the evaluation of
+the elementary sphere, and thus apply with our integral signed
+normalization. A dotted sphere has $q=0$, a plain sphere has $q=-2$, and
+the product adds deck degrees. At the lifted vacuum one takes deck
+degree zero. Both $t$ and $U$ have deck degree one. Consequently the
+augmented ring $A$ of $h=0$ endomorphisms there is spanned by powers of
+$Y=Ut^{-1}$, of quantum degree $-2$. In particular $A^0=k\,1$ and
+$A^{-2}$ is spanned by $Y$.
+
+To see that $Y$ survives the annular relations, on one hemisphere
+module insert the signed sum of the dots on its cores, with a
+plus or minus sign according to the oriented winding of each core.
+This operation commutes with the balancing relations. On
+any connected component of an oriented closure sheet the signed
+sum of incoming core windings equals the signed sum of outgoing
+core windings, and dots on the same component slide together.
+The dotted closure arrows just described span the relations. The
+operator therefore descends, and it takes $Ut^{-1}$ to
+$\pm tt^{-1}$ because the term putting a second dot on a dotted sphere
+vanishes. The counit detects $1$, so $Y$ spans a free line, also
+after any allowed reduction.
+
+\emph{Suspending the insertion.}
+For the equatorial cut of $S^3$ we need the whole lifted sphere band
+category on empty ends. Its vacuum generates. For any link, join the two
+boundary spheres of $S^2\times I$ by a proper arc off the link. The
+complement of a small tubular neighborhood of the arc is a ball
+containing the link, which reduces there by disk resolutions. The
+different lifts of the vacuum are equivalent since $t$ is invertible and
+translates the lift by one. In $S^3$ every link likewise fits in a ball
+and there is a single lift component, since $H_2(S^3)=0$.
+
+The two hemisphere balls now calculate $B$ by the bar with
+augmentation coefficients $k$ over the lifted sphere-band vacuum
+algebra. We have already seen that the algebra has $h\leq0$,
+with $h=0$ ring $A$. Again length $p$ contributes only in
+$h\leq-p$. The two augmentations agree on $A$, since both send
+$1$ to $1$ and vanish in negative quantum degrees. Write
+$I_A$ for their common kernel. Length zero gives $k$ in
+$h=0$. In the normalized bar, the only contribution to
+$h=-1$ is $I_A$ at length one. Its outgoing differential
+vanishes, and multiplication from length two has image
+$I_A^2$. No longer word can contribute a boundary, since
+its internal cohomology after suspension lies in $h\le-3$.
+Hence $H^{-1,*}(B)=I_A/I_A^2$. As the products in $I_A^2$
+have quantum degree at most $-4$, the one-letter word $[Y]$
+generates bidegree $(-1,-2)$.
+
+Integrally, represent $Y$ by its sphere insertion and
+choose filling primitives for its two augmented images in
+the balls. Appending these corrections in length zero gives a
+cycle that defines $b$ and reduces to the same cycle over each
+field. All edge calculations over the integral base use the
+fact that derived tensor of nonpositive complexes has ordinary
+tensor in top cohomological degree.
+\end{proof}
+
+\begin{proposition}[The filling-ball operation]\label{eval:ghost-criterion}
+Let \(P\) be the coordinate puncture of a closed oriented smooth
+integral homology four-sphere, with lifted evaluation over a field \(k\)
+equipped with a map from $\Lambda$. Let \(b\) be the boundary class of
+Lemma~\ref{eval:boundary-class}. There is a derived endomorphism $\beta$
+of the filling-ball module of bidegree $(2,2)$. If $z\in H^{h,q}K_P(e)$
+satisfies $zb=0$, its image in the filled evaluation is $\beta x$ for
+some $x$ of bidegree $(h-2,q-2)$. In particular such a class in bidegree
+$(0,0)$ maps to zero under every $\beta$-compatible closed evaluation
+whose cohomology vanishes in degree $\delta=-4$.
+\end{proposition}
+
+\begin{proof}
+Since $e$ generates, the filled evaluation is
+$K_P(e)\otimes_B^{\mathbb L}k$. Take a strictly unital augmented minimal
+$A_\infty$ model of $B$ over $k$ and strictly unital minimal
+models of its modules. In the reduced bar with coefficients $k$ at both ends
+every suspended augmentation letter has $h\leq-2$. In homological
+degree $-2$, the only possible term is one letter from $H^{-1}B$.
+There is no boundary from two letters, whose degrees are at most
+$-4$. The functional taking $[b]$ to $1$ and vanishing
+outside this one-letter bidegree is therefore a cocycle.
+It gives $\beta\in\operatorname{Ext}_B^{2,2}(k,k)$ acting
+on the ball factor.
+
+In the bar with first coefficient $K_P(e)$, the one-letter word $z[b]$
+has differential equal, up to the bar sign, to $zb$. There is no term
+from the augmentation of $b$. Minimality makes this differential zero
+under the stated hypothesis. The cycle $z[b]$ has bidegree $(h-2,q-2)$.
+Contracting its last letter with the functional representing $\beta$
+gives the length-zero word $z$ up to sign. This represents the image of
+$z$ under filling, so we take $x$ to be the appropriately signed class
+of $z[b]$. The operation is a derived endomorphism of the ball module,
+so it commutes with pasting and with any change of the complementary
+modules performed while retaining the ball. If $h=q=0$, a comparison
+commuting with $\beta$ sends the filled class to $\beta$ applied to the
+image of $x$. This image vanishes if the target has no cohomology in
+$\delta=-4$.
+\end{proof}
+
+\subsection{The obstruction to removing one-handles}
+
+We return to homotopy spheres. The determinant formula
+controls the full puncture evaluation in characteristic
+zero. For the application of the filling-ball operation
+in other characteristics we need only one relation, the
+annihilation of the vacuum by \(b\).
+
+\begin{theorem}[Homotopy spheres without one-handles]\label{eval:seed}
+Suppose a smooth homotopy four-sphere has a handle decomposition without
+one-handles, and let $P_*$ be its coordinate puncture. Over
+$\mathbb C$, with or without lifts,
+$H^*K_{P_*}(e)$ is just the vacuum line in bidegree $(0,0)$.
+Moreover, there is a finite set of additional primes depending
+on $P_*$ with the following property. For any field $k$ over
+$\Lambda$ whose characteristic is outside this set, the lifted
+vacuum satisfies $\operatorname{vac}_{P_*} b=0$ for the class
+$b$ of Lemma~\ref{eval:boundary-class}.
+\end{theorem}
+
+\begin{proof}
+Work first over $\mathbb C$, forgetting lifts by
+Lemma~\ref{eval:forget}. Take a single handle at each extreme, cancelling extra
+maxima against three-handles if necessary. Turn the
+decomposition upside down and remove its last ball.
+The result is a presentation of the puncture with one zero-handle
+and $r$ handles of each of indices one and two. The counts agree
+by $\chi(P_*)=1$. Thicken this presentation to $P_*\times I$.
+After the one-handles its boundary is $\#^r(S^1\times S^3)$,
+and the thickened two-handles perform framed surgery on $r$
+loops. Their exponent matrix is the cellular boundary
+$C_2(P_*)\to C_1(P_*)$, which is unimodular by acyclicity.
+The final boundary is the double of $P_*$.
+
+Remove a small four-ball centered on the dividing three-sphere of
+the double. By Theorem~\ref{thm:derived-surgery-exclusion}
+the evaluation of the punctured double has one-dimensional
+cohomology, generated by
+the empty product of meridian spheres, the vacuum.
+After the ball is taken out of the dividing sphere, the interface
+is a three-ball. Its empty-ends category has the vacuum as
+generator with endomorphisms $k$. The evaluation on the punctured
+double is therefore $K_{P_*}(e)\otimes_k K_{-P_*}(e)$ without
+lifts, with the vacuum given by the tensor of the two vacua.
+K\"unneth and the nonzero vacuum on the double force each factor
+to be the line generated by its vacuum at $(0,0)$.
+
+Over $\mathbb C$, restore the lift by Lemma~\ref{eval:forget}. The
+action of $b$ on the vacuum vanishes because its target has bidegree
+$(-1,-2)$. Both the vacuum and $b$ are defined over $\Lambda$. Their
+product vanishes over its fraction field, since extension from that
+field to $\mathbb C$ is faithfully flat. Localization is flat, so some
+nonzero element of $\Lambda$ annihilates this particular class. It
+suffices to invert the prime divisors of its numerator. If one uses a
+localized ring of integers of a number field, one takes the prime
+divisors of the norm after clearing denominators. After this
+localization the product is a boundary. Extension to any of the stated
+fields carries its primitive along with the vacuum and the integral
+representative of $b$, giving the desired relation.
+\end{proof}

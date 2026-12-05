@@ -1,0 +1,427 @@
+\section{Cylindrical ends and compactification by trees}\label{D:trees}
+
+Cutting two balls out of each summand allows us to form connected
+sums in sequence. We can then stretch a neck to separate two
+successive summands. To use this operation in the proof of
+Theorem~\ref{D:poly}, we must account for solutions that escape down
+the ends or concentrate at points, including on the stretching neck
+itself. We describe these limits by trees of framed solutions. Keeping
+the frames makes it possible to express a boundary face in terms of
+the two problems obtained by cutting a single edge.
+
+\subsection{The equations, paths and stretches}
+
+A \emph{punctured problem} on $X$ has two round cylindrical ends
+with cross-section the unit $S^3$. We choose coordinates and
+standard spin identifications for joining ends, with time increasing
+from the incoming to the outgoing end. The equations are
+\begin{equation}\label{D:punctured}
+          D_A\psi+B\psi=0,\qquad F_A^+ = f\mu(\psi),
+\end{equation}
+where $B$ has the form allowed at a closed endpoint. Both $B$ and
+$f$ are smooth and compactly supported. We require $f\ge0$ and
+an open neighborhood of its zero set on which $R>0$ and $B=0$.
+Far out on either end we thus have the autonomous equations
+$F_A^+=0$, $D_A\psi=0$.
+
+We require exponential convergence, with derivatives, to the flat
+connection and zero spinor in gauges on the ends. Any sufficiently
+small fixed decay rate will do. Equivalently, one can conformally
+identify each end with a punctured flat ball and require smooth
+extension across its center. Indeed the connection extends by
+removability for the anti-self-duality (ASD) equation. The conformal
+weight $3/2$ of the Dirac operator allows growth of at most
+$O(r^{-3/2})$ for the spinor in ball coordinates. The boundary
+term on a sphere of radius $r$ therefore tends to zero, so the
+extended spinor solves the Dirac equation distributionally and
+is smooth. Conversely, smooth fields on the completion give the
+required decay. More generally, under $g\mapsto\Omega^2g$ the
+equations~\eqref{D:punctured} retain their form with
+\[
+  \psi\mapsto\Omega^{-3/2}\psi,\qquad
+  B\mapsto\Omega^{-1}B,\qquad f\mapsto\Omega f .
+\]
+Indeed the Dirac equation scales by $\Omega^{-5/2}$ under the
+conformal spin identification. The moment of the rescaled spinor,
+viewed as a two-form, scales by $\Omega^{-1}$, since orthonormal
+two-forms scale by $\Omega^2$. Self-duality of two-forms is
+conformally invariant. On completion the new coefficients still
+vanish near the punctures, though the scalar curvature condition
+there need no longer hold.
+
+A frame at an end is a parallel frame of the limiting flat bundle,
+or equivalently a frame of the fiber at the added point. We always
+retain the incoming frame. Gauge transformations can have constant
+limits in the end gauges and act on the frames as well as the fields.
+In removable gauges the first-order equation for an isomorphism of
+connections shows that it extends to the completion. An automorphism
+fixing the incoming frame is the identity by parallel transport.
+There is still an action of $G$ on the framed moduli space by
+changing the incoming frame. Stabilizers of this action record
+automorphisms of the unframed solution.
+
+The charge $q$ is that of the completed bundle. Adding the incoming
+frame to the index in~\eqref{eq:airy-index} gives
+\[
+ I(q) = d(q)+\dim G=-4(q_A+q_B+q_C)-24q_D .
+\]
+This framed index is additive in charge. We verify its use for
+cylindrical problems in Section~\ref{subsec:path-neck}.
+
+We work with finite diagrams of punctured problems and paths
+between them. An ordinary path keeps the exact cylinders fixed
+sufficiently far out. A \emph{stretch} joins the outgoing end of
+one problem to the incoming end of another. We cut both ends
+where the equations are autonomous and insert a round cylinder
+of increasing length with the same equations. At finite length
+this gives a punctured problem on the connected sum. The infinite
+end of the path will describe its splittings. Paths are smooth,
+oriented in the direction of increasing parameter and constant near
+finite endpoints. We choose the neighborhoods of $\{f=0\}$ in the
+scalar curvature condition uniformly in families.
+
+An ordinary path may include an identification by an oriented
+diffeomorphism. In fact any two problems on oriented-diffeomorphic
+manifolds can be joined in this way. The ordered pairs of oriented
+coordinate balls used to make the punctures agree up to isotopy,
+and the diffeomorphism lifts to the spin bundles. A loop of rotations
+of one ball, extended by isotopy extension, allows us to change the
+sign of the spin identification at that end independently of the
+other. Once the ends agree, we can turn off $B$ and increase $f$
+to be positive throughout the compact region in which the metrics
+are to vary. On the remaining cylinder tails the scalar curvature
+condition holds automatically. Interpolating the resulting data
+and reversing the preparation at the second endpoint gives the path.
+
+\subsection{A lower bound for charge}
+
+For each problem or path there is a componentwise lower bound for
+the charge of every solution, uniform even at arbitrarily large
+stretch lengths. Once we fix a problem on a summand, its lower
+bounds hold in every diagram containing it, however many copies
+of the summand we join. The finite-difference argument uses
+precisely this uniformity.
+
+Indeed, $|\psi|$ decays at the ends. The twisted Dirac square
+excludes a nonzero maximum in a region with $R>0$ and $B=0$,
+since the curvature term is $4f|\mu(\psi)|^2\ge0$. At any other
+maximum, applying $D_A^*$ to the spinor equation gives
+\[
+ \langle D_A^*D_A\psi,\psi\rangle
+ \le C(|\nabla_A\psi||\psi|+|\psi|^2).
+\]
+Outside the chosen neighborhood of $\{f=0\}$, $f$ is bounded
+below by a positive constant. The same pairing is therefore at
+least
+\[
+ |\nabla_A\psi|^2-C'|\psi|^2+c|\psi|^4
+\]
+by Theorem~\ref{thm:moment}, with $c>0$ uniform along the path.
+Absorbing the mixed term gives a uniform bound on $|\psi|$.
+Since the inserted cylinder has $f=B=0$, the volume of the
+support of $f$ remains bounded. Thus $\|F^+\|_2$ is bounded, and
+\eqref{eq:airy-cw} gives the claimed lower bounds for the four charges.
+
+\subsection{Preparing the closed endpoints}
+
+\begin{proposition}[Puncturing a clean endpoint]\label{D:puncture}
+Given a clean endpoint, one can choose a punctured problem on the
+same manifold whose completion satisfies both conditions of
+cleanness and has the same unframed degree at $q_*$ for the
+effective gauge group.
+\end{proposition}
+
+\begin{proof}
+On the completion we change the equations only in two shrinking
+balls. The preceding maximum estimate need not be uniform in
+this construction, since derivatives of the cutoff will grow.
+We first obtain bounds independent of the radii, then use
+cleanness to exclude bubbling.
+
+\paragraph{The cutoff and the spinor bound}
+In normal coordinates flatten the metric on balls of radius
+$\delta$, interpolating to the original metric by radius $2\delta$.
+The metrics converge in $C^1$ with bounded curvature. Cut off $B$
+to zero on the balls of radius $\delta$, keeping $|B|$ bounded
+and $|\nabla B|=O(\delta^{-1})$ in the transition annuli. Inside
+the flat balls decrease $f$ from $1$ to $0$, leaving it zero near
+the centers. These completed equations come from punctured problems
+of the required kind. In fact we can make the metric exactly
+cylindrical by a conformal change on a neighborhood of $\{f=0\}$
+inside the flat balls.
+
+The integrated Dirac identity reads
+\[
+ \int\big(|\nabla_A\psi|^2+4f|\mu(\psi)|^2\big)
+       =\int (|B\psi|^2-R|\psi|^2/4).
+\]
+The integrand on the right vanishes wherever $f\ne1$, since there
+$B=0$ and the metric is flat. On $\{f=1\}$ the quartic lower
+bound for the moment absorbs the quadratic terms on the right.
+This bounds $\|\nabla_A\psi\|_2$ globally and $\|\psi\|_4$
+outside the flat balls. Kato's inequality and the
+Poincaré--Sobolev inequality applied to $|\psi|$ now give a
+global $L^4$ bound, since the norm on a fixed open set controls
+the remaining constant term.
+
+With the nonnegative Laplacian convention, applying $D_A^*$
+to $-B\psi$ as above yields
+$\Delta u\le C(1+|\nabla B|)u$ for $u=|\psi|^2$. The volume
+of the transition annuli is $O(\delta^4)$, so $\|\nabla B\|_3$
+stays bounded. Moser iteration, with uniform Sobolev constants,
+bounds $\|u\|_\infty$ in terms of the $L^2$ bound just obtained.
+
+\paragraph{Local convergence and removability}
+Consider a sequence with $\delta\to0$ and $q\le q_*$.
+By \eqref{eq:airy-cw} and the spinor bound the charges are bounded
+below and the total curvature energies are bounded above. We
+may pass to a subsequence of constant charge. We detail the
+compactness argument since we also use it on the components of a
+tree.
+
+Away from finitely many concentration points, Uhlenbeck's
+small-curvature theorem gives local Coulomb connection forms
+small in $W^{1,2}$
+\cite{Uhlenbeck,UhlenbeckRemovable,DonaldsonKronheimer}.
+For some $2<p<4$ we obtain interior $W^{1,p}$ bounds from
+$d^*\oplus d^+$ and the uniform bound on $F^+$.
+Indeed, writing $a$ for the connection form and $p^*=4p/(4-p)$,
+the quadratic term with a cutoff $\chi$ is bounded by
+$C\|a\|_4\|\chi a\|_{p^*}$ in $L^p$ and can be absorbed.
+Terms involving $d\chi$ require only the $L^4$ bound.
+The Dirac equation then gives a $W^{1,p}$ bound for the spinor.
+Since $p^*>2p$, Rellich compactness gives convergence of the
+quadratic terms in $L^p$ along a subsequence. Here $f,B$ are
+uniformly bounded and converge away from the two centers.
+The equations give strong interior $W^{1,p}$ convergence, and
+the gauge transformation equation gives $W^{2,p}$ convergence
+for patching the transition gauges. Where the coefficients
+converge smoothly, so do the fields in these gauges.
+
+It remains to extend the limiting solution across each isolated
+concentration. Its spinor is bounded and its curvature has finite
+energy. On annuli of radius $\rho$ shrinking to the puncture,
+dilate to unit size and multiply the spinor by $\rho$.
+This scaling preserves the coefficient of the quadratic term
+in the curvature equation. The rescaled equations have uniformly
+smooth coefficients, the spinor tends to zero and the curvature
+energy tends to zero. The ball estimates just given and simple
+connectivity of the annulus give convergence to the flat connection
+in gauges on slightly smaller annuli. In particular the connection
+forms are small in rescaled $W^{1,2}$ there.
+
+Cut off the connection in these gauges and extend it flat over
+the center. On a sufficiently small fixed ball the truncated
+connections thus have small curvature in $L^2$. Put them in
+Coulomb gauge on the whole ball and take a weak $W^{1,2}$ limit.
+On compact subannuli interior regularity gives gauge
+identifications with the original punctured solution.
+The $W^{1,2}$ connection and bounded spinor satisfy the equations
+weakly across the center, as one sees by cutting off the test
+sections there.
+
+To apply the preceding $W^{1,p}$ estimate to this weak solution,
+localize the first-order system and invert its flat principal
+part on $\mathbb R^4$ in homogeneous Sobolev norms. The small
+$L^4$ connection coefficient and the small variation of the
+principal coefficients allow Neumann inversion both at exponent
+$2$ and at exponent $p$. The same Neumann series in the two
+norms gives the weak solution the higher integrability.
+Elliptic regularity now gives smooth extension.
+Since $F^+$ stays bounded, \eqref{eq:airy-cw} identifies the
+charge lost in each factor with the lost anti-self-dual energy
+divided by $4\pi^2$. Every loss is nonnegative, and at least one
+is positive if there is concentration.
+
+\paragraph{Preservation of the degree}
+The limiting charge is at most $q\le q_*$. Cleanness forces
+equality throughout, hence excludes concentration. Consequently
+for all sufficiently small $\delta$ there are no solutions at
+lower charges, and all solutions at $q_*$ lie arbitrarily close
+in $W^{1,p}$ modulo gauge to the original compact solution set.
+The same compactness argument with $\delta$ fixed gives compactness
+at $q_*$ for the modified equations.
+
+On a neighborhood of the original set the effective gauge action
+is free. There the Fredholm sections and their linearizations
+converge in local charts. Indeed the metrics converge in $C^1$,
+and multiplying a quadratic term by a bounded coefficient supported
+on a set of volume $v$ gives a factor $O(v^{1/p-2/p^*})$ in its
+$L^p$ estimate. The exponent is positive. Stability of the
+local Fredholm degree proves the assertion.
+\end{proof}
+
+\subsection{A compactification with frames}
+
+Our compactification includes every tree of component
+solutions satisfying the matching conditions below, even trees
+which cannot be smoothed to unbroken solutions. We will integrate
+over full products of component problems on the boundary. To
+describe these products we also consider problems with freely
+varying marked points. Each mark has a weight in
+$\mathbb Z_{\ge0}^4\setminus\{0\}$, specifying the charge and
+mark weights that can be attached there.
+
+\paragraph{Components}
+Each vertex carries an incoming gauge frame and a solution of
+one of the following problems.
+\begin{enumerate}
+\item A \emph{main} vertex carries a punctured problem, possibly
+in a path. At the infinite end of a stretch there is a main
+vertex for each summand.
+\item A \emph{cylinder} carries the autonomous ASD and Dirac
+equations on $\mathbb R\times S^3$. We quotient by translation.
+\item An \emph{insertion} carries the same equations on
+$\mathbb R^4$, with infinity as its incoming end. We quotient
+by translations and positive dilations.
+\end{enumerate}
+Cylinder and insertion fields extend to the round completion,
+using the conformal Dirac weight. Their charges are nonnegative
+by anti-self-duality, and their spinors vanish by the Dirac
+square on the round sphere. For the dilation action on an
+insertion we multiply the spinor by $\rho^{1/2}$ when pulling
+back by a dilation of ratio $\rho$. This convention matters
+when the equations are stabilized and the spinor can be nonzero.
+
+The main and cylinder vertices are called \emph{through}
+vertices. They form a chain from the incoming to the outgoing
+end. Cylinders can break off at either end and, in an infinite
+stretch, anywhere between the two summands. From any vertex
+there can also branch a tree of insertions, as in the
+bubble tree compactification for ASD connections
+\cite[Section~4]{FeehanEnds}. The outgoing marks
+on a vertex are distinct points. Each is either a final mark
+or the attachment site of an insertion. These marks and the
+points added in completing the ends are the \emph{special points}.
+We call a charge-zero
+cylinder or insertion a \emph{ghost}. Stability requires at
+least one mark on a ghost cylinder and at least two on a
+ghost insertion, counting attachment sites.
+
+\paragraph{Matching charges and frames}
+The charge of a tree is the sum of its vertex charges, excluding
+the weights of the final marks. Unless specified otherwise, the
+charge of a problem includes all charges on pieces that have
+broken off. If an insertion of vertex charge $v$ with outgoing
+weights $w_j$ attaches at a mark of weight $w$, we require
+\[
+                         w=v+\sum_j w_j .
+\]
+Thus detaching a subtree and restoring the parent mark preserves
+the sum of charge and final mark weights.
+
+To join two through problems, take the bundle of outgoing gauge
+frames over the first and form the associated bundle with fiber
+the second framed problem. This identifies the outgoing fiber
+of the parent with the incoming fiber of the child. Changing
+both frames by the same element of $G$ leaves the identification
+unchanged. The end coordinates already identify the directions
+on the two sides. At a marked point we must also identify the
+directions of the inserted $\mathbb R^4$ with those at the mark.
+Here we use the gauge and spin frame bundle at the mark, with
+group $K=G\times\operatorname{Spin}(4)$ acting on the insertion
+by frame change and rotation. Spin frames are orthonormal, or
+equivalently conformal modulo positive dilation, so this
+description survives the scale quotient. Iterating these
+associated bundles in either order gives the same identifications,
+including the induced frame bundles at the remaining ends and marks.
+
+\paragraph{Faces}
+A normalized face remembers a particular break even at a corner
+where several breaks occur. Equivalently, we distinguish one edge
+of the tree and allow the others to open. Figure~\ref{fig:D-tree}
+illustrates how this choice assigns each vertex to one of the
+two factors. Finite path endpoints also give faces.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+font=\small,
+c/.style={rounded corners=5pt,draw,minimum width=14mm,
+    minimum height=8mm},
+b/.style={c,minimum width=18mm,minimum height=15mm,thick},
+ins/.style={circle,draw,minimum size=8mm,text=black,inner sep=1pt},
+high/.style={fill=black!13},
+pt/.style={blue!45!black,densely dotted,line width=1.1pt}]
+% trunk
+\node[c,high] (l) at (1.5,0) {cyl};
+\node[b] (p) at (5,0) {$P$};
+\node[c] (m) at (8.5,0) {cyl};
+\node[b] (q) at (12,0) {$Q$};
+\path[draw,thick]
+(0,0) -- (l)
+(l) -- (p)
+(p) -- (m)
+(m) -- (q) ;
+\draw[thick,-Stealth] (q) to (13.8,0);
+% mark1
+\node[ins,high] (v) at (1.5,1.8) {$a$};
+\fill (l.north) circle(2pt);
+\draw[pt] (l) -- (v);
+% mark2
+\fill (m.north) circle(2pt);
+\node[ins] (w) at (8.5,2.2) {0};
+\node[ins,high] (ww) at (6.5,3.8) {$b$};
+\node[ins,high] (wx) at (10.5,3.8) {$c$};
+
+\path[draw,pt]
+(m) -- (w) node[midway,right,black] {weight $b+c$}
+(w.142) -- (ww)
+(w.38) -- (wx);
+\fill (w.142) circle(2pt);
+\fill (w.38) circle(2pt);
+\end{tikzpicture}
+\caption{A tree at the infinite end of a stretch between $P$ and $Q$.
+Black dots mark attachment sites. Circles are insertions labeled
+by charge. Among cylinders and insertions, shading indicates
+nonzero charge. The unshaded cylinder has one mark and the unshaded
+insertion two, as required for stability. Each edge joining two
+vertices specifies a normalized face. Cutting the solid edge just
+after $P$ assigns the intervening cylinder and its subtree to $Q$.
+Cutting just before $Q$ assigns them to $P$. Both cuts split the
+stretch. Dotted edges give point-bubbling faces.}
+\label{fig:D-tree}
+\end{figure}
+
+Final marks are ordered, and all choices respect permutations of
+these marks. Attachment sites introduced by breaking are unordered.
+For instance, in a problem without final marks, distinguishing
+a point-bubbling edge gives a parent problem with one final mark
+and an insertion attached there. There is no symmetry factor
+in the integral over this face.
+
+Indeed the permutation quotient of ordered descriptions has
+no isotropy. Fixing the incoming frame rules out gauge isotropy
+on the first vertex. No nonidentity translation or positive
+homothety preserves the curvature-energy measure of a nonflat
+instanton, which is finite and has a smooth density. On ghosts,
+stability rules out these symmetries even for the unordered set
+of marks. Thus all the outgoing sites and frames on the first
+vertex are fixed. The same argument applies successively to its
+children.
+
+\paragraph{Finiteness and order of construction}
+Fix upper bounds for the charges and for the number and weights
+of the final marks. Use the lower bounds already proved for the
+main vertices, lowering the bound for a stretch if necessary to
+allow the sum of the two lower bounds at infinity. Subtracting
+the main-vertex contributions leaves a bounded sum of
+nonnegative charges. This bounds the number of nonflat
+autonomous vertices. Each ghost insertion branches into at least
+two marks or subtrees, each ending in a final mark or a nonflat
+vertex. Each ghost cylinder supports at least one such mark or
+subtree. Hence the number of ghosts is bounded too. The weight
+equation bounds all intermediate weights, so only finitely many
+tree types occur.
+
+We include all formal subdivisions within these bounds, whether
+or not their strata contain solutions. In passing to a face
+factor we refine a tree, keeping the other factors at their
+assigned charges, or pass to a finite path endpoint. Such a
+sequence terminates by the bounds just proved. We can therefore
+close the finite diagram under taking face factors and order it
+so that proper factors come first. Repeated occurrences of a
+problem, including common path endpoints and autonomous factors,
+use the same choices throughout the diagram. The role of the
+problem is part of its specification. For instance, a main
+problem with translation-invariant equations still has no
+translation quotient.

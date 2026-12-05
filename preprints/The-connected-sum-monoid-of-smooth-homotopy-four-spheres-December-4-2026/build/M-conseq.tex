@@ -1,0 +1,142 @@
+\section{Consequences of oriented separation}\label{sec:consequences}
+
+\subsection*{Forgetting orientation}
+Theorem~\ref{thm:oriented} gives a sequence of oriented smooth homotopy
+four-spheres \(X_i\). We use the chosen orientations to form each connected
+sum. The support of a sum is the set of indices used in its presentation,
+with multiplicities omitted. The theorem distinguishes sums with disjoint
+supports by their oriented diffeomorphism types. To pass to unoriented
+diffeomorphism types we may have to replace individual spheres by sums.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:oriented}]
+Call a connected oriented manifold \emph{amphichiral} if it admits an
+orientation-reversing self-diffeomorphism, and \emph{chiral} otherwise.
+Whenever the unused indices support a nonempty amphichiral sum, choose one
+such sum, keep it, and remove its entire support. Repetitions in the chosen
+sum are allowed.
+
+If the process continues indefinitely, denote the chosen sums by \(Y_j\).
+Every connected sum of the \(Y_j\) is amphichiral, since orientation reversal
+commutes with connected sum. Suppose that sums on disjoint \(Y\)-supports
+are diffeomorphic. Composing a reversing diffeomorphism with a reversal
+of the target gives a preserving one. This also works for the empty target,
+since the standard sphere admits a reflection. Expanding the two sums in the
+\(X_i\) gives disjoint supports, so Theorem~\ref{thm:oriented} forces both
+sums to be empty.
+
+If the process stops, only finitely many indices have been removed. Use the
+remaining \(X_i\) as the sequence \(Y_j\). Every nonempty sum on these
+indices is chiral. In fact, if \(A\) and \(B\) are two such sums and there
+is an orientation-reversing diffeomorphism between them, then
+\(A\cong -B\) as oriented manifolds. Commutativity of connected sum gives
+\[
+             -(A\#B)\cong B\#A\cong A\#B .
+\]
+This would be an amphichiral sum on unused indices. Thus every diffeomorphism
+between nonempty sums in this case preserves orientation, even when
+their supports overlap. Theorem~\ref{thm:oriented} rules out one between
+disjoint supports. It also distinguishes each nonempty sum from the
+standard sphere in either orientation.
+\end{proof}
+
+The argument uses only commutativity of the monoid of oriented
+diffeomorphism types and the involution induced by orientation reversal.
+Either Theorem~\ref{M:power} or Theorem~\ref{thm:main} now gives
+the infinitude result of \cite{paperD}. For completeness we include
+the countability argument.
+
+\begin{corollary}\label{cor:number-smoothings}
+The closed topological four-sphere has countably infinitely many
+smoothings up to diffeomorphism.
+\end{corollary}
+\begin{proof}
+Freedman's theorem identifies the underlying topological manifold of each
+\(Y_j\) with \(S^4\) \cite{Freedman}. The singleton supports give infinitely
+many diffeomorphism types by Theorem~\ref{thm:main}. For the upper bound,
+every compact smooth manifold has a finite handle decomposition. At each
+stage the smooth embeddings of the compact attaching face in the preceding
+boundary form a second-countable space in the smooth topology.
+Sufficiently close attaching embeddings are isotopic, and isotopic
+attachments give diffeomorphic manifolds. Thus each stage has at most
+countably many choices up to diffeomorphism. The finite sequences of these
+choices give the asserted upper bound.
+\end{proof}
+
+\subsection*{Smoothings of the four-ball}
+We recall why puncturing and capping give inverse monoid
+isomorphisms \cite[Section~2]{Gompf}. This also explains why we
+need no restriction on the boundary diffeomorphisms in the
+following corollary.
+
+\begin{corollary}\label{cor:punctured-sums}
+There are compact oriented smooth manifolds \(P_j\) homeomorphic to \(B^4\), with
+boundary diffeomorphic to \(S^3\), whose boundary connected sums on disjoint
+supports are distinct up to unoriented diffeomorphism, unless both sums are
+empty. The given orientations specify the boundary sums. Repetitions are
+allowed, the empty sum is \(B^4\), and boundary maps are unrestricted.
+\end{corollary}
+\begin{proof}
+Delete the interior of a closed coordinate ball from \(Y_j\) to obtain
+\(P_j\), with its induced orientation. Under a homeomorphism
+\(Y_j\to S^4\) the boundary of this ball is bicollared. By Brown's
+generalized Schoenflies theorem its complementary closed region is
+homeomorphic to \(B^4\) \cite{Brown}.
+
+Capping the boundary connected sum of two such punctures by a standard
+four-ball recovers the connected sum of their capped manifolds. Indeed,
+the cobordism from two incoming boundary spheres to the outgoing sphere
+attaches a single one-handle to their collars. It is a four-ball with two
+smaller open balls removed. Filling its outer boundary turns it into
+\(S^3\times[0,1]\), the neck of the closed connected sum. Iteration gives
+the same capping rule with any number of summands.
+
+Every diffeomorphism of \(S^3\) is isotopic to an orthogonal map
+\cite{Cerf,Hatcher}. It therefore extends over the cap by inserting the
+isotopy in a collar and extending the orthogonal map linearly. A
+diffeomorphism of two boundary sums consequently gives a diffeomorphism
+of the corresponding closed sums. The result follows from
+Theorem~\ref{thm:main}.
+\end{proof}
+
+Conversely, the boundary of any smoothing of the four-ball is
+diffeomorphic to $S^3$ by uniqueness of the smooth structure
+in dimension three \cite{Moise}. Capping gives a homotopy
+four-sphere, independently of the attaching diffeomorphism by
+the extension property just proved. Any two coordinate balls
+are ambiently isotopic. Thus capping and puncturing are inverse
+on oriented diffeomorphism types and commute with orientation
+reversal. In particular Theorem~\ref{M:power} distinguishes all
+boundary connected-sum powers of the puncture of $X$, even
+after forgetting orientation. The finite-generation results
+below also hold for the monoid of four-ball smoothings.
+
+\subsection*{Finitely generated submonoids}
+\begin{proposition}\label{prop:finite-generation}
+Let \(M\) be a submonoid of the oriented connected-sum monoid of smooth
+homotopy four-spheres, generated by \(g\) elements. Among any collection of
+nonempty sums of the \(X_i\) with pairwise disjoint supports, at most \(g\)
+belong to \(M\). There is a finite set \(F\) of indices such that every
+nonempty sum supported on its complement lies outside \(M\).
+\end{proposition}
+\begin{proof}
+Suppose \(g+1\) such sums belong to \(M\). For each one choose a vector in
+\(\mathbb Z_{\ge0}^{g}\) expressing it in the chosen generators.
+The vectors are linearly dependent over \(\mathbb Q\). Clear
+denominators in a nontrivial relation and move the terms with
+negative coefficients to the other side. The two sides are equal
+in \(\mathbb Z_{\ge0}^{g}\), hence have the same image under the
+monoid map to \(M\). In terms of the \(X_i\), their supports are
+disjoint and at least one is nonempty, contrary to
+Theorem~\ref{thm:oriented}. For the second assertion, choose a maximal
+collection of such sums in \(M\) with pairwise disjoint supports. Its
+supports have finite union, and every nonempty sum in \(M\) meets that
+union.
+\end{proof}
+
+In particular \(g\) generators and their orientation reversals can generate
+at most \(2g\) of the original \(X_i\). More generally, for
+\(A\subseteq\mathbb N\) let \(M_A\) be the submonoid generated by
+\(\{X_i:i\in A\}\). If \(i\notin A\), then \(X_i\notin M_A\), by
+comparison of its singleton support with every sum on \(A\).
+Hence \(A\mapsto M_A\) embeds the inclusion order of the power set of
+\(\mathbb N\) in the inclusion order of connected-sum submonoids.

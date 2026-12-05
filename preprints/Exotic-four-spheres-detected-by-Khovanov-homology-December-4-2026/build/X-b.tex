@@ -1,0 +1,93 @@
+\part{Reduction to vacuum sewing}
+
+To detect the torus powers it suffices to find a complex in which
+their images are independent. We want to compute this complex using
+the empty link on each cutting face. There are two obstacles.
+Relations among fillings disjoint from a cut may involve links
+that cross it. Even among disjoint links, some may contribute
+additional relations through morphisms to and from the empty link.
+We deal with these problems in turn, retaining the full morphism
+complexes of the objects we keep.
+
+Figure~\ref{X:polygon} shows the cuts near one polygon. The first
+cut is $Y=\partial O$. The second consists of the products of the
+bar circle $x$ with the Heegaard surfaces of the three handle bars.
+We call these products the \emph{Heegaard pages}. The cap module $K_O$ of $O$
+is on $Y$, and the product $F$ of the cap modules of the positive
+handlebodies is on the pages. The intervening piece has coefficient $G_-$ on both
+cuts.
+
+\input{X-polygon}
+
+For one color the sequence of comparisons has the form
+\[
+ V \longrightarrow W^{\rm ini}
+ \xleftarrow{\ \sim\ } \text{width-zero sewing}
+ \longrightarrow W \xrightarrow{\pi_0} W^e
+ \longrightarrow W^{\rm clv}.
+\]
+Here $V=V(X_i)$ is the closed evaluation. We call a complex
+receiving its classes a \emph{recipient}. In comparisons between
+spheres the term also denotes the sphere on which the classes
+are evaluated. Only the left-pointing arrow has to be inverted.
+
+\paragraph{Links crossing the cut}
+Section~\ref{X:weight} identifies an oppositely oriented pair
+of tori with a squared trace. The paired sweep of
+Theorem~\ref{eval:sweeps} extends this insertion to an operator
+on links, depending on an auxiliary weight $u$. Its expansion
+at the weight of the link may have a pole. At a cutting torus the \emph{width} is
+the number of strands crossing the torus. Modulo links of smaller
+width, the leading pole coefficient at positive width is invertible.
+
+We localize at the chosen representations on the Heegaard
+pages to form $W^{\rm ini}$. Across both cuts the sweep series
+must satisfy the bar group relations and agree around the polygons.
+A pole at a point of support would, after rescaling, give a
+nonconstant rational family of external characters through the pin. The narrow
+markings in Proposition~\ref{prop:narrow-marking} ensure that the
+tested words lie in pieces on which the rigidity theorem applies.
+Rigidity therefore rules out a pole. In each positive-width
+quotient the leading coefficient would have to be both zero
+on the support and invertible, so the sewing there vanishes.
+This proves the equivalence indicated by the left arrow (Theorem~\ref{ch:reduce}).
+
+\paragraph{Links disjoint from the cut}
+Even at width zero a link may carry a charge along the torus.
+In $W$ we assemble the categories on individual pieces by
+balancing the collar actions and localizing the leg traces.
+After ordering the eigenvalues, torus charges are vectors in the
+torus lattice. On an adjacent Seifert piece only the component
+transverse to its fiber, called the \emph{offset}, distinguishes
+the local summands. On $Y$ the two fiber directions at a slot
+are independent. A charge with both offsets zero is therefore
+zero. On the Heegaard pages both fibers point along $x$, so
+charges parallel to $x$ must still be included.
+
+These local rules (Theorem~\ref{ch:local}) give a direct summand $W^e$ computed with
+the vacuum on both cuts and at the matches, using its full
+endomorphism algebras. The projection $\pi_0$ exists over the
+original coefficients (Proposition~\ref{ch:neutral-comparison}).
+For the comparison in \cite{paperM} we also keep the grading
+before projection. At a collision the incoming charges add.
+In particular projection to zero in every color and projection to
+zero after collision impose different conditions
+(Proposition~\ref{ch:global}).
+
+\paragraph{Fixing the knot holonomies}
+Section~\ref{sec:vertical} uses placements in disks transverse to
+$x$ to present the vacuum part of the handle calculation. We
+can then expose the boundary torus of each knot exterior and
+evaluate the interior at the chosen projective local system.
+The free pairs in the bars still vary. This gives
+\[
+                         W^{\rm clv}=N\otimes_R^{\mathbf L} K ,
+\]
+where $R$ is the vacuum algebra on $Y$, $K$ comes from $K_O$,
+and $N$ contains the remaining holonomy variables.
+
+For separated colors the last arrow uses denominators tested one
+color at a time. Lemma~\ref{lem:vertical-bridge} compares these
+with the joint residue tests used to collide colors. In all
+comparisons involving collisions we invert the width-zero
+inclusion only at the separated endpoints.

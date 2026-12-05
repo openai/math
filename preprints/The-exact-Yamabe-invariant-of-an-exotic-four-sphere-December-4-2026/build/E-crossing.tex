@@ -1,0 +1,203 @@
+\subsection{The crossed bar}\label{subsec:crossing}
+
+In the middle of $C$ the transverse surface is a once-punctured torus.
+Its two end markings specify pants decompositions along curves that
+meet once. To pass between them we widen the short neck of the
+torus, perform a Dehn twist and narrow the neck again. While the
+transverse metric varies, the four-dimensional data need not be
+calibrated. We place this part of the construction where the axial
+circle is smallest. Near seam~$5$, where the circle still has size
+independent of $W$, we reserve a product region for the cut in
+Section~\ref{subsec:alignment}.
+
+Take axial width $L=W^{3/2}$ and orient the strip from seam~$5$ to
+seam~$3$. In signed distance $s$ from the midpoint its axial metric
+is $ds^2+p_L^2d\phi^2$, with $p_L\asymp L^{-1}\cosh s$.
+We first describe the ends in the aligned marking.
+The internal matches are $31\to50$ of shear one and $37\to51$
+of shear zero. Take section windings zero on both folded cuffs at
+seam~$5$, and windings one at $31$ and zero at $37$.
+The sum at each seam is one, so the external windings are one
+at $52$ and zero at $32$, as in~\eqref{eq:airy-matches}.
+Use the chosen affine origins on all cuffs.
+
+\paragraph{The two folded ends.}
+Let $P_0,\ldots,P_3$ be the caps in the order of the four circuits
+in~\eqref{eq:airy-capwords}. Figure~\ref{E:geography} shows how
+$P_0$ and $P_1$ meet the middle of the bar in the aligned marking.
+\input{E-fig-geography}
+
+At seam~$5$ the strip of $A_1$ joins the folded cuffs. Choose
+section windings zero on both sides of $A_1$. Since the shear is
+zero and both slots have index one, the two angular coordinates
+are product coordinates along both sides. Take the product of the
+width-$W$ strip of $A_1$ with the axial strip. Its transverse ends
+agree with the exact cusps at the cuffs. A cross section of the base
+rectangle parallel to $A_1$ gives the exposed fold of $C$. The part
+between that fold and $A_1$ fills the disk of $P_1$. The product
+prescription gives calibrated data even where one depth stays small
+and the other grows arbitrarily large.
+
+At seam~$3$ join the two folded cuffs by a transverse hyperbolic
+strip of width $W$, called the \emph{sleeve}. Extend the two cuffs
+along the axial strip, retaining their transverse cusps to depth
+$aW$, with $a$ smaller than the fraction of the sleeve occupied by
+an exact cusp at each end. Interpolate the axial circle connection
+to the product connection at axial depths of order $W$. Insert the
+sleeve at axial depth $c_0W$ from seam~$3$, with $c_0$ fixed and
+large enough to be beyond these modifications. In this axial
+trivialization it realizes the self-match of $P_0$. On the seam
+side, two ordinary edges, the two folded collars and the sleeve
+enclose the remaining disk of $P_0$. Both depth scales on its
+rounded inner rim are of order $W$. Thus the ordinary disk filling
+has uniformly bounded geometry on the local covers and volume
+$O(W^{-2})$ including buffers. These choices work for $L\ge cW$
+with $c$ fixed sufficiently large compared with $c_0$.
+
+\paragraph{The long external edge.}
+The cap $P_2$ has only ordinary edges. In $P_3$ the external match
+$32:52$ gives an edge of width $L$. Here the two circle radii on the
+rim can have very different sizes. We bring them to a common size
+before closing the disk.
+
+Along the long edge retain the transverse cusp to a fixed multiple
+of $W$. Make the axial connection interpolations at depths of order
+$W$ from the ends and use product data towards the middle. In the
+angular basis of this edge the two radii along the inner rim are
+comparable to $W^{-1}$ and $p_L$. On the rest of the rim both
+are comparable to $W^{-1}$. Integrating $p_L(t)\,dt$ from depths
+of order $W$ to the middle and back bounds the rim length by
+$O(1+\log(L/W))$.
+
+The angular monodromy is trivial, so the basis from the long edge
+extends around the rim. On a collar of fixed width freeze the normal
+dependence of the metric, make the base a product and interpolate
+the torus metric to a diagonal matrix with the indicated squared
+radii. These changes have bounded derivatives in the rescaled frames.
+In particular the logarithms of the radii have uniformly bounded
+tangential derivatives. Their distance from $-\log L$ is
+$O(1+\log(L/W))$. Interpolate both to $-\log L$ on a cylinder of
+length $1+\log(L/W)$, using a cutoff on that length scale. The
+derivatives remain bounded and the torus area stays $O(W^{-2})$.
+A hemisphere with a product collar and radius comparable to the rim
+length closes the base. Its area and that of the cylinder are
+$O((1+\log(L/W))^2)$, so the volume of the filling with its buffers is
+\[
+    O\bigl(W^{-2}(1+\log(L/W))^2\bigr).
+\]
+The construction varies smoothly in $L$ down to $cW$.
+
+\paragraph{Varying the width of the sleeve.}
+Let $F_V$ be the punctured torus obtained by joining the internal
+cuffs of the hyperbolic pants by a sleeve of width $V$. Its external
+cusp stays fixed. Beyond the end modifications the aligned bar is a
+product with $F_W$. To obtain the crossed bar, reserve an interval,
+including buffers, inside
+\[
+                  |s|\le \tfrac15\log W .
+\]
+Decrease $V$ from $W$ to a large fixed $N_0$, change the marking at
+$N_0$, then increase $V$ back to $W$ in the new marking. By
+\eqref{eq:airy-strip}, decreasing $V$ enlarges the shortest circle
+in the sleeve. We can bound all required derivatives of $\log V$
+uniformly by allocating length $b\log(W/N_0)+O(1)$ to each change
+of width and smoothing its ends over unit length. With $b>0$
+sufficiently small this leaves room for a fixed-length marking change.
+
+For varying $V(s)$ choose a horizontal lift of $\partial_s$ that
+keeps the depth from the nearer cuff fixed at each end and $t/V$
+fixed in the middle of the sleeve. Interpolate the lifts with cutoffs
+in $t/V$ where both $t$ and $V-t$ are comparable to $V$. Make the
+lift orthogonal to the transverse surface. In the middle, rescaling
+the unwrapped coordinates by $V$ gives uniform bounds on the metric,
+its inverse and their derivatives, since the derivatives of $\log V$
+are bounded. On the cusp ends use the fixed depth coordinates.
+Integration of $p_V^2$ between the fixed end cutoffs bounds the area
+of $F_V$ uniformly.
+
+\paragraph{A path realizing the Dehn twist.}
+In Section~\ref{subsec:alignment} we will hold an arbitrary
+intermediate transverse metric constant along part of the bar.
+For this product to admit the polar correction, the transverse
+metric must remain close to a hyperbolic model on each local cover,
+through the prescribed number of derivatives.
+We arrange this by making it exactly hyperbolic on the twisting
+annulus. All changes will be supported away from the external cusp.
+
+Let $h$ be the metric on $F_{N_0}$, with $|K_h+1|\le\epsilon<1$.
+To find a nearby complete hyperbolic metric $e^{2u}h$, solve
+\[
+                      \Delta_h u=K_h+e^{2u}
+\]
+on a compact exhaustion, with zero boundary values and constant
+barriers $\tfrac12\log(1-\epsilon)$ and
+$\tfrac12\log(1+\epsilon)$. Interior estimates on the local covers
+give a convergent subsequence. The limit is small in each prescribed
+finite derivative norm when the curvature error is correspondingly
+small, and $e^{2u}h$ is complete by uniform equivalence.
+
+Orient the prescribed end curves $\alpha,\alpha'$ to have algebraic
+intersection one. In the hyperbolic metric let $\beta$ be the simple
+closed geodesic of primitive class $[\alpha']-[\alpha]$.
+Its slope has intersection number one with that of $\alpha$, so a
+Dehn twist of the appropriate sign about $\beta$ takes $\alpha$ to
+the slope of $\alpha'$. Cut off $u$ towards the external cusp, keeping
+it unchanged on a compact part containing a collar of $\beta$.
+Interpolating the conformal factor connects $h$ to a metric that
+satisfies the same curvature bounds and is hyperbolic on this collar.
+
+Choose Fermi coordinates there, with signed distance $r$ and
+arclength $z$ of period $\ell$, oriented for the desired twist.
+Let $f(r)$ increase smoothly from zero to one and be constant near
+both ends. Use the path of metrics
+\[
+       dr^2+\cosh^2 r\,(dz+\tau\ell f'(r)\,dr)^2,
+       \qquad 0\le\tau\le1 .
+\]
+Pullback by $z\mapsto z+\tau\ell f(r)$ gives this formula, so the
+curvature is $-1$ and the metric is unchanged at both ends. At
+$\tau=1$ the map itself is the identity there modulo $\ell$ and
+extends by the identity to a Dehn twist \cite{Buser}. Undo the
+conformal correction in the new marking. This gives the prescribed
+change from the aligned bar to $X$, supported on a fixed truncation
+of the transverse surface.
+
+On the varying part of the bar use equation data with bounded
+coefficients and derivatives, joining calibrated product data on
+the buffers. The transverse area is bounded, so integrating first
+over the axial circle and transverse surface bounds the volume,
+including buffers, by
+\begin{equation}\label{eq:crossing-cost}
+ C\int_{-\frac15\log W}^{\frac15\log W}
+         W^{-3/2}\cosh s\,ds
+      =O(W^{-13/10})=o(W^{-1}).
+\end{equation}
+Extending the interval by a fixed length changes only $C$.
+The three disk estimates thus leave the total error $o(W^{-1})$
+on the crossed manifold.
+
+\paragraph{Product data at the cut.}
+Fix any truncation of the external cusp deep enough to contain
+the support of the marking change. Over this truncated $F_W$ we
+need product data all the way from a fixed axial depth near seam~$5$
+to the start of the varying interval. Here the product prescription
+includes the signed almost complex structures, canonical connections
+and identifications before polar correction.
+
+Take the pants and affine angular marking of seam~$5$ as the
+transverse model in the middle, making any rotations between the two
+pants markings at the other end. The normal connection on the folded
+cuffs at seam~$5$ is already a product, and the axial cusp metric
+extends across the whole $A_1$ strip there. Any rotation needed to
+identify pants cuffs can be completed in a fixed deep cusp interval,
+leaving the exact product formulas intact farther out. This also applies
+to the pants of $A$, since over $A_1$ their cusp depth is the axial
+depth of $C$.
+
+On the seam~$5$ pants choose the product normal connection in the
+axial trivialization over the entire fixed truncation. Farther out
+in the external cusp interpolate to the slot connection at a still
+fixed transverse depth. This gives a smooth seam connection, which
+we splice to the core at sufficiently large fixed axial depth.
+The interpolation back to product at axial depths of order $W$,
+used along $P_3$, leaves the fixed truncation unchanged.

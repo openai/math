@@ -1,0 +1,497 @@
+\section{Relative evaluations on the surface pieces}\label{sec:relative}
+
+The preceding graph calculation starts with disk categories.
+Here the cut carries the link category of an entire surface.
+We resolve its identity functor by placements of links along
+selected boundary collars. The resolution must retain the
+collar actions, since a degree bound for a gluing must hold
+even after tensoring with the module from the other side.
+We use the resolution twice. In Proposition~\ref{prop:relative-sewing}
+we sew two pieces along a common page. In
+Proposition~\ref{prop:cable-bound} we glue the ends of a
+thickened pair of pants by a half-turn to obtain the cable space.
+
+\paragraph{The resolution by collar placements}
+Work in one color over a field as in Section~\ref{sec:jets}.
+Let $F$ be a sphere with two, three or four boundary components
+and $\mathcal D$ its lifted link category on $F\times I$.
+Choose boundary collars and write $\mathcal L$ for the tensor
+product of their winding-zero annular categories. In this section
+we take graded Homs and allow all internal shifts in the perfect
+hulls, also for the annular category $\mathcal B$.
+On adjoining odd shifts we use the symmetry of
+Theorem~\ref{thm:odd-annular} and the original $h$-signs. Recall the
+blocks of Proposition~\ref{prop:odd-planar-heart}. A block
+fixes the simple labels away from the selected collars and
+the parities at these collars, subject to liftability. Write
+$\mathcal U$ for the direct sum of the blocks. Placement gives
+an $\mathcal L$-linear functor $f:\mathcal U\to\mathcal D$.
+Use the same notation for the Ind-completions and a superscript
+$c$ for their compact objects.
+
+Write \(r\) for the right adjoint of \(f\). Since \(f\) preserves
+compacts, \(r\) preserves coproducts and hence is continuous. For each
+compact \(a\in\mathcal L\), duality moves its action across the
+adjunction to give \(r(a z)\simeq a\,r(z)\). These comparisons extend
+by colimits to all of \(\mathcal L\). The same argument applies below
+to other compact-preserving continuous linear functors. Moreover,
+\(r\) detects equivalences because \(f(\mathcal U^c)\) generates
+\(\mathcal D\).
+
+The counit gives an augmented simplicial resolution of
+the identity functor \(1_{\mathcal D}\) with degree-\(n\) term \(f(rf)^n r\).
+On applying \(r\), insertion of the unit before the first \(rf\)
+gives an extra degeneracy, including in augmentation degree.
+The augmented bar is then split. Since \(r\) commutes with
+realization and detects equivalences, the original augmentation
+realizes to \(1_{\mathcal D}\). Write
+\[
+          d=\operatorname{cofib}(1_{\mathcal U}\longrightarrow rf).
+\]
+In degree \(n\), a degeneracy inserts the unit at one of the \(n\)
+internal slots. The latching map is the map from the punctured
+\(n\)-cube obtained by choosing \(1_{\mathcal U}\to rf\) at those
+slots. Composition is exact in each slot, so taking its cofiber one
+coordinate at a time gives \(fd^nr\). The quotient of successive
+skeleta is \(fd^nr[n]\). The shift subtracts $n$
+from $\delta$. To compensate, we need to see a gain of one
+for each $d$, even when composing entries from different
+blocks. The retraction of each block identity through the
+regular $\mathcal L$-module lets us express all these entries
+as tensor functors on a single category.
+
+\begin{lemma}\label{lem:surface-cells}
+Let $u$ take the regular $\mathcal L$-module to one block of
+$\mathcal U$ and $v$ take a possibly different block back to $\mathcal L$,
+using the retractions of Proposition~\ref{prop:odd-planar-heart}.
+For the corresponding block entry $B$ of $d$,
+\[
+           vBu(z)\simeq z\otimes W .
+\]
+Here $W$ is built by extensions, retracts and increasing filtered
+colimits from sums of simple tuples shifted to $\delta\ge1$.
+For entries of $rf$ the same assertion holds with $\delta\ge0$.
+If a diffeomorphism of $F$ permutes the selected collars, let
+$T$ and $\Phi$ be the induced transports on $\mathcal D$
+and $\mathcal L$. For an entry of $rTf$ the bound is again
+zero and the formula is $vBu(z)\simeq\Phi(z)\otimes W$.
+\end{lemma}
+\begin{proof}
+By $\mathcal L$-linearity, twisted by $\Phi$ in the last case,
+$vBu$ has the asserted form with $W=vBu(\mathbf1)$. For a
+compact simple tuple $a$ we have
+\[
+ \operatorname{hom}_{\mathcal L}(a,W)
+ \simeq \operatorname{hom}_{\mathcal U}(v^L a,Bu(\mathbf1)),
+\]
+where \(v^L\) is left adjoint to \(v\). Both \(v^L a\) and
+\(u(\mathbf1)\) are pure labels. The adjunction \(f\dashv r\) now identifies the
+tests as follows. For an entry of \(d\), the
+test is the cofiber of Proposition~\ref{prop:odd-planar-heart}, so its
+cohomology starts in \(\delta=1\) or higher. For \(rf\) the test is
+the target Hom of that comparison. For \(rTf\) the target is a Hom
+to a transported tuple. In both cases Proposition~\ref{prop:odd-planar-hom}
+gives the lower bound zero.
+
+To reconstruct \(W\) from these tests, use the enriched Yoneda bar
+over the compact simple tuples, which split-generate \(\mathcal L^c\).
+A length-\(m\) term has a simple tuple at one end, a test
+\(\operatorname{hom}_{\mathcal L}(a,W)\) at the other, and \(m\)
+morphism complexes in between. Use one representative of each unshifted simple tuple
+and normalize over the scalar identities.
+The degree-zero category on simple tuples has one scalar identity per
+simple and no other maps, and all annular Homs have
+\(\delta\geq 0\). Thus each reduced morphism complex has cohomology in
+\(\delta\geq1\). Its contribution offsets one of the \(m\) units
+subtracted by the bar suspension. Every coefficient complex in the
+length-\(m\) layer therefore retains the lower bound of its test.
+Over the ground field each such complex is quasi-isomorphic to its
+graded cohomology. We use this splitting only for the coefficient
+complex of an individual cell. The corresponding cell of the functor is still
+right tensor by the simple tuple, hence retains the left
+$\mathcal L$-action. The filtered colimit of the finite skeleta now
+expresses \(W\) by the asserted cells. The bounds add under composition
+because the tensor product of pure labels has a filtration by simples without
+shifts.
+\end{proof}
+
+\subsection{Sewing as a balanced functor}
+
+We first sew along $F$ while leaving the selected collars
+available for a further gluing. To do so we regard the sewing
+complex as a functor of its two exterior inputs.
+Let \(i:\mathcal D\to\mathcal P\) and \(j:\mathcal D\to\mathcal Q\)
+be continuous compact-preserving \(\mathcal L\)-module functors to compactly
+generated stable left \(\mathcal L\)-modules with continuous actions. Give \(\mathcal Q^{c,\mathrm{op}}\) the right action
+\(y\cdot a=a^R y\), where \(a^R\) denotes the right adjoint to
+left action by \(a\). For compact \(x\in\mathcal P\) and
+\(y\in\mathcal Q\) consider the complex
+\begin{equation}\label{eq:surface-sew}
+ \int^{z\in\mathcal D^c}
+     \operatorname{hom}_{\mathcal P}(x,iz)\otimes
+     \operatorname{hom}_{\mathcal Q}(jz,y).
+\end{equation}
+
+\begin{proposition}\label{prop:relative-sewing}
+The sewing complex \eqref{eq:surface-sew} is a presheaf on
+\(\mathcal Q^{c,\mathrm{op}}\otimes_{\mathcal L^c}\mathcal P^c\).
+It has an increasing filtration induced by the counit resolution.
+Each layer is built by retracts and successive extensions,
+allowing filtered colimits, from sums of representable presheaves
+\[
+  (y,x)\longmapsto
+  \operatorname{hom}_{\mathcal Q^{c,\mathrm{op}}\otimes_{\mathcal L^c}\mathcal P^c}
+     ((y,x),(y_0,x_0))
+\]
+shifted up in $\delta$ by nonnegative amounts.
+Here \(x_0,y_0\) are images under \(i,j\) of pure labels, respectively. The filtration preserves
+the endomorphism action on the test pair.
+\end{proposition}
+\begin{proof}
+Write \(B=\mathcal Q^{c,\mathrm{op}}\otimes_{\mathcal L^c}
+\mathcal P^c\). First insert a continuous \(\mathcal L\)-linear endofunctor \(M\)
+between \(i\) and \(z\) in \eqref{eq:surface-sew}. By adjunction
+\(\operatorname{hom}_{\mathcal Q}(jz,y)\simeq
+\operatorname{hom}_{\mathcal D}(z,j^R y)\). Co-Yoneda on the compact
+generators and compactness of \(x\) give the resulting complex
+\[
+                H_M(y,x)\simeq
+                \operatorname{hom}_{\mathcal P}(x,i Mj^R y).
+\]
+It preserves colimits in \(M\). Moving \(a\) off \(a x\) and
+commuting its right adjoint past \(i Mj^R\) gives
+\(H_M(y,a x)\simeq H_M(a^R y,x)\).
+The mate for a product is the composite of the mates in reverse
+order. Hence these identifications balance the two actions coherently
+and make \(H_M\) a presheaf on \(B\), natural in all graded test
+morphisms.
+
+Suppose first that \(i Mj^R=g k^R\), where
+\(g:\mathcal L\to\mathcal P\) and \(k:\mathcal L\to\mathcal Q\)
+are \(\mathcal L\)-linear and take the unit to compact objects \(x_0,y_0\),
+respectively. Another application of co-Yoneda, this time over the
+regular module, yields
+\[
+ H_M(y,x)\simeq
+   \int^{a\in\mathcal L^c}
+        \operatorname{hom}_{\mathcal P}(x,a x_0)\otimes
+        \operatorname{hom}_{\mathcal Q}(a y_0,y).
+\]
+In the second factor, adjunction identifies
+\(\operatorname{hom}_{\mathcal Q}(a y_0,y)\) with
+\(\operatorname{hom}_{\mathcal Q}(y_0,a^R y)
+ =\operatorname{hom}_{\mathcal Q^{\mathrm{op}}}(y\cdot a,y_0)\).
+Thus this coend is precisely \(\operatorname{hom}_B((y,x),(y_0,x_0))\)
+with the balance just constructed.
+
+It remains to exhibit these representable presheaves in the
+resolution of \(H_{1_{\mathcal D}}\). Before the skeletal shift,
+the functor inside the Hom for the length-$n$ layer is \(i f d^n rj^R\).
+Sum over the intervening blocks and insert the
+peripheral retractions through \(\mathcal L\). With $u,v$ as in
+Lemma~\ref{lem:surface-cells}, the rightmost composite is
+$vrj^R=(jfv^L)^R$. The leftmost one is $ifu$. Both $jfv^L$
+and $ifu$ take the unit to images of pure labels. Between
+these two ends are $n$ entries of $d$ with their retraction
+functors. Resolve each by the lemma and absorb the resulting
+right tensors into $ifu$. Their products still give pure labels.
+Each cell now has the form
+\(gk^R\) above, with total shift at least \(n\) in \(\delta\).
+The skeletal shift is \(-n\), giving the asserted nonnegative
+bound. The entire filtration was formed on \(B\) before evaluation
+at \((y,x)\), so every layer retains the action of endomorphisms of
+the pair.
+\end{proof}
+
+\subsection{The cable space}
+
+Let \(F\) be a pair of pants and let \(\tau\) be its orientation-preserving
+half-turn exchanging two cuffs. The mapping torus of \(\tau\) is the
+order-two cable space. Its suspension flow has quotient an annulus with
+one cone point of order two. Reversing the suspension gives the other
+sign convention. Write \(D=\mathcal D,\ U=\mathcal U\) and
+\(L=\mathcal L=\mathcal B^{\otimes 3}\) for the categories above with all three
+cuffs selected. Write \(T\) for the transport induced by \(\tau\).
+The collar action makes \(T\) linear with twist \(\Phi\), the transport
+on \(L\). A product chart on a cuff takes its transport to a constant
+rotation, which preserves its parallels and their normal framings.
+Use the same paths of rotations on the collars and on the surface
+side of the cut. For a return around a cuff orbit we compose the
+framing comparisons along these paths.
+
+\begin{proposition}\label{prop:cable-bound}
+Let \(R_{\mathrm{cab}}=R_{\rm c}\) denote the endomorphisms of the vacuum on the
+cable space, with the actions from its two boundary tori. Its cohomology
+vanishes in \(h>0\). Localize the two ordinary squared traces at their
+independent generic values, including joint ordinary-trace denominators.
+Let \(J_{\mathrm{legs}}\) denote the tensor product of the two jet rings
+over the ground field, taken with this joint localization. Both
+\(R_{\mathrm{cab}}\) after localization and
+\(\operatorname{cofib}(J_{\mathrm{legs}}\to R_{\mathrm{cab}})\) have
+relative bound zero over \(J_{\mathrm{legs}}\).
+\end{proposition}
+
+\begin{proof}
+\emph{The trace and its boundary actions.}
+For a continuous endofunctor \(P\) of a compactly generated category
+\(A\), use the trace
+\[
+   \operatorname{Tr}_A(P)=
+   \int^{z\in A^c}\operatorname{hom}_{A}(z,Pz).
+\]
+Cut the mapping torus along the pair of pants, with the empty
+configuration at both ends. The self-gluing formula gives
+\(R_{\mathrm{cab}}\simeq\operatorname{Tr}_D(T)\).
+In the ordinary trace bar take planar powers and their retracts as
+generators. By Proposition~\ref{prop:odd-planar-hom} all their Hom
+complexes, including the last Hom to a transported generator, have
+cohomology in \(h\leq0\). The length-\(n\) suspension subtracts
+\(n\) in \(h\), so all skeleta and their realization have this
+upper bound.
+
+Write $E$ for the vacuum endomorphism algebra of a torus
+band. Cut the boundary collars at the same fiber. The fixed cuff
+sweeps out one torus, and the two exchanged cuffs together sweep
+out the other. Number the exchanged cuffs $0,1$ and write
+$\phi_i$ for transport from cuff $1-i$ to cuff $i$.
+The two factors in the coend for this orbit are
+$\operatorname{hom}(u,\phi_0 v)$ and
+$\operatorname{hom}(v,\phi_1 u)$. Contracting $v$ gives
+$\operatorname{hom}(u,\phi_0\phi_1 u)$ with the return transport.
+The chosen collar rotations identify both orbit traces with annular
+traces. Thus before localization
+\[
+    \operatorname{Tr}_L(\Phi)\simeq E\otimes E .
+\]
+On the left, adjacent placement in the collars gives the multiplication.
+Tensoring a scalar arrow with a surface arrow commutes with each
+face of the coend, so the action on \(\operatorname{Tr}_D(T)\) is
+the geometric action of the two boundary slots.
+
+\emph{Cyclicity with the boundary actions.}
+To use the collar resolution we will move the cut from $D$ to
+the blocks and then to $L$. We verify that cyclicity of the
+trace respects the two boundary actions. Let $V$ be a compactly
+generated $L$-module category. Compact objects of $L$ act on
+$D$ and $V$ by functors preserving compacts, since their duals
+act by continuous right adjoints.
+Let \(G:D\to V\) and \(H:V\to D\) be continuous, with \(H\)
+linear and \(G\) linear with twist \(\Phi\). The traces of \(HG\) and
+\(GH\) are obtained from the same double coend with factors
+\[
+      \operatorname{hom}(x,Hy)\otimes\operatorname{hom}(y,Gx).
+\]
+Indeed contraction of either compact variable is enriched co-Yoneda.
+Continuity extends the formula to Ind-objects.
+
+Write a scalar
+in its double coend with entries \(u:b\to c\) and \(v:c\to\Phi b\).
+For entries \(\alpha:x\to Hy\) and \(\beta:y\to Gx\), tensoring
+the arrows and applying the two linearity comparisons gives
+\[
+        bx\longrightarrow H(cy),\qquad
+        cy\longrightarrow G(bx).
+\]
+Contraction of \(y\) uses \(v u:b\to\Phi b\) in the scalar trace.
+Contraction of \(x\) uses \(\Phi(u)v:c\to\Phi c\).
+Both contractions preserve multiplication by adjacent placement,
+so they identify the scalar algebras at the two cuts.
+To check the module comparison,
+let the indices at the two ends of each Hom vary independently.
+Tensoring the arrows then gives maps of bimodules. Naturality
+of the linearity comparisons makes these maps commute with the
+compositions in each coend. The same holds for any string of
+scalar actions, including insertion of units. By Fubini, the two
+contractions thus identify the actions on the realized traces.
+Exchanging the cuts gives the comparison when $H$ is twisted
+and $G$ is linear.
+
+The resulting scalar automorphism fixes the ordinary cuff traces.
+Indeed for a length-zero representative $v:b\to\Phi b$ we can
+take $u=1_b$. From here on we localize after taking traces,
+first on each leg and then jointly. Denote the resulting
+localization of $E\otimes E$ by $E_{\mathrm{legs}}$.
+By Theorem~\ref{thm:jet-handle}(1), the inclusion of
+$J_{\mathrm{legs}}=H^0_\delta E_{\mathrm{legs}}$ is functorial
+by truncation. Transport along a graded automorphism of this
+ring permutes the nonnegative test modules and hence preserves
+relative bounds.
+
+\emph{The layers of the trace.}
+Apply \(\operatorname{Tr}_D(T\,{-})\) to the counit resolution
+for \(f\dashv r\). Its trace commutes with colimits in the coefficient
+functor by compactness of the test objects. Rotating the cut in the
+normalized layer gives
+\[
+  \operatorname{Tr}_D(T f d^n r)\simeq
+             \operatorname{Tr}_U(d^{\,n}rTf)
+\]
+before the shift \(-n\). Sum over block indices and insert the
+retractions through \(L\), including the one at the trace variable.
+Rotating this last retraction across the cut turns the remaining
+trace into one over the regular \(L\)-module. By
+Lemma~\ref{lem:surface-cells}, the \(n\) factors \(d\) supply at
+least \(n\) units of \(\delta\) and the twisted factor \(rTf\)
+supplies a nonnegative shift. After the shift \(-n\), the layer is built by extensions,
+filtered colimits and retracts from nonnegative shifts of the tests
+\[
+       \operatorname{Tr}_L\big(z\longmapsto \Phi(z)\otimes W\big),
+\]
+where \(W\) is a tuple of pure labels. The cyclic comparison
+above carries the action of both boundary algebras to these tests.
+
+To identify these tests with Homs on the torus bands,
+write $\odot$ for placement along the cut suspension interval
+and $\otimes$ for placement in collar depth. With $W$ away from
+the cut, the self-gluing Hom from the vacuum has coefficient
+$z\mapsto\Phi(z)\odot W$. Leave an outer depth interval empty
+beside $W$. Interchange of disjoint placements gives
+\[
+ (\Phi(b)\otimes\Phi(z))\odot W
+ \simeq \Phi(b)\otimes(\Phi(z)\odot W),
+\]
+also on strings of arrows. The coefficient functor is therefore
+linear with twist $\Phi$. Since it takes the unit to $W$, it
+agrees on the regular module with $z\mapsto\Phi(z)\otimes W$.
+On the exchanged pair the factors are now
+$\operatorname{hom}(u,\phi_0(v)\otimes W_0)$ and
+$\operatorname{hom}(v,\phi_1(u)\otimes W_1)$. Contracting $v$ gives
+\[
+ \operatorname{hom}\bigl(u,\phi_0\phi_1(u)\otimes
+                  \phi_0(W_1)\otimes W_0\bigr).
+\]
+Both labels lie on parallel curves of the same torus, with the
+outer interval still free for scalars.
+
+\emph{Placement and composition.}
+In a slot with unit $e$, placement in the outer interval sends
+$m:e\to P$ to $(a\otimes\mathrm{id}_P)m$ for
+$a\in\operatorname{End}(e)$. On homogeneous cohomology classes
+this is $(-1)^{h(a)h(m)}ma$ by graded interchange.
+In particular the ordinary fractions at the vacuum compute the
+localization for this action (Lemma~\ref{eval:fractions}).
+For derived tensors we compare the coherent actions of the jets.
+
+Let $B_0$ be the localized algebra of vacuum endomorphisms under
+composition on one band, on the two bands together, or on the
+cable space. Write $J$ for the corresponding jet ring $J_i$ or
+$J_{\mathrm{legs}}$. We first make the comparison assuming
+$H^{<0}_\delta B_0=0$.
+
+Exterior placement is natural in the target of
+$\operatorname{hom}(e,-)$, including its associative and unit
+comparisons, since placing several exterior bands at once
+interchanges with composition in the interior. Kan extension to the
+localized category takes this representable to the one represented
+by the localized vacuum, with the same comparisons. The exterior
+denominators now act invertibly by graded interchange. Restrict
+the resulting action of the localized exterior algebra to $J$.
+By enriched Yoneda this gives an associative algebra map
+$J\to B_0^{\mathrm{op}}$.
+Precomposition gives a second map, the opposite of the placement
+map for composition, since $J^{\mathrm{op}}=J$ by commutativity
+and the even homological degrees of the jets.
+Evaluating on the vacuum identity shows that the
+two maps agree on cohomology.
+
+The jets have even $q$ and lie in $\delta=0$. In even quantum
+degrees regrading by $\delta$ preserves the signs. From every
+tensor power of the jet ring the mapping space into the even
+part of $B_0^{\mathrm{op}}$ is discrete by the assumed lower bound.
+Thus both maps factor through nonpositive truncation, as in
+Theorem~\ref{thm:jet-handle}(1). Their equality on $H^0_\delta$
+identifies the unital associative actions. Naturality in the
+source of $\operatorname{hom}(-,e)$ gives the comparison with
+postcomposition through $B_0$ in the same way.
+
+For the bands the required nonnegativity follows from
+Theorem~\ref{thm:jet-handle}(1) and flatness of joint localization.
+Each localized Hom to a parallel placement has bound zero over
+$J_i$ for precomposition. To see this, take the circle fiber
+along the parallel slope and place the labels in a transverse disk.
+They have scalar degree zero since $W$ lies in $L$.
+By Proposition~\ref{jet:disk} they are classical disk inputs.
+Precomposition by the classical collar algebra preserves both
+filtrations in the proof of Proposition~\ref{jet-filtered-cap}.
+In the one-loop graph of Section~\ref{jet-relative-graphs},
+we tensor the coefficient at the vertex with the constant-group
+representations of the labels in degree zero. After ordering
+the eigenlines we take the constant-torus invariants of the
+entire tensor product. The
+positive-order part of the arc torus still acts unipotently on
+each finite coefficient. Filtering by trivial subquotients gives
+the same bounds as in Theorem~\ref{thm:jet-handle}(1), including
+at filtration index zero. These bounds descend by faithful flatness.
+
+Testing successively over the two jet rings and taking joint
+fractions gives bound zero over $J_{\mathrm{legs}}$ for exterior
+placement on each test. The bound passes from the layers of the
+resolution to its skeleta and their colimit, hence to
+$R_{\mathrm{cab}}$ with this action.
+
+\emph{The unit at length zero.}
+For the unit cofiber we need to locate the geometric vacuum in the resolution.
+Place the source \(J_{\mathrm{legs}}\) of the unit map in
+filtration length zero. At length zero on the target we have
+\(\operatorname{Tr}_U(rTf)\). Different blocks of \(U\) have zero Hom,
+so only diagonal entries of \(rTf\) contribute. The all-even block
+is \(L\). If \(f_0\) is its placement and \(r_0\) the corresponding
+component of \(r\), collar transport gives
+\(T f_0\simeq f_0\Phi\). The map on this block is induced by
+\[
+     \Phi\longrightarrow r_0f_0\Phi\simeq r_0T f_0 .
+\]
+The first arrow is the adjunction unit, so its cofiber is the
+all-even entry of \(d\) composed with \(\Phi\). By
+Lemma~\ref{lem:surface-cells} each of its cells contributes at least
+one unit of \(\delta\). The regular-module tests just computed show
+that its trace cofiber has relative bound at least one over the
+localized \(J_{\mathrm{legs}}\).
+
+Identify scalars across the cut by the two contractions above,
+transporting the regular source module along the same automorphism.
+With joint localization understood on the traces, the scalar map
+at length zero then factors as
+\[
+ J_{\mathrm{legs}}\longrightarrow E_{\mathrm{legs}}
+    =\operatorname{Tr}_L(\Phi)
+ \longrightarrow \operatorname{Tr}_L(r_0 T f_0)
+ \longrightarrow \operatorname{Tr}_U(rTf).
+\]
+Write $e=f_0\mathbf1_L$ for the page vacuum. In the double
+coend take the adjunction unit $\mathbf1_L\to r_0 e$ and the
+identification of empty placements $e\to T f_0\mathbf1_L$.
+Contracting the page variable gives the image of the scalar unit
+in the displayed factorization. Contracting the collar variable
+gives $e\to T f_0 r_0 e$. The counit then gives $e\to Te$ by the
+triangle identity. This is the geometric vacuum identity at the cut.
+
+For the first arrow the comparison with composition on the two
+bands preserves the unit map, since a map from the regular
+$J_{\mathrm{legs}}$-module is determined by the image of $1$.
+Adjoin the annular factors one at a time, passing from
+\(J_1\otimes J_2\) to \(E_1\otimes E_2\).
+The successive cofibers are \((E_1/J_1)\otimes J_2\) and
+\(E_1\otimes(E_2/J_2)\), with \(E_i/J_i\) denoting the unit
+cofiber. Theorem~\ref{thm:jet-handle} gives relative bound one for
+each \(E_i/J_i\) and bound zero for each \(E_i\). Tensoring a
+nonnegative test over the two parameter rings in succession
+therefore gives bound one for the cofiber of
+$J_{\mathrm{legs}}\to E_{\mathrm{legs}}$ after joint localization.
+The cofiber of the middle arrow also has bound one. That of
+the last arrow is the sum over the remaining diagonal blocks,
+each of bound zero by the regular-module tests.
+Thus the cofiber at length zero has bound zero.
+
+Tensor the filtered cofiber over the jointly localized
+\(J_{\mathrm{legs}}\) with any right module supported in
+\(\delta\ge0\). At positive length its layers are the shifted target
+layers already estimated. These and the length-zero cofiber have
+cohomology in \(\delta\ge0\), as do their finite extensions and
+the filtered colimit of the skeleta. This proves the bound for the
+unit cofiber with exterior placement. Testing the target on the
+regular $J_{\mathrm{legs}}$-module gives $H^{<0}_\delta R_{\mathrm{cab}}=0$.
+We can now apply the comparison with $B_0=R_{\mathrm{cab}}$.
+Again it preserves the unit map, so both bounds hold for
+composition on either side.
+\end{proof}

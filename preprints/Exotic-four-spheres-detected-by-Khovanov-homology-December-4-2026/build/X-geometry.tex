@@ -1,0 +1,697 @@
+\section{The common boundary pattern and the marked exterior}\label{sec:geometry}
+
+We build the exterior in two stages. First we fill one corner
+of a four-holed sphere bundle over a pair of pants to obtain a
+four-manifold $O$. Its boundary $Y$ is the union of eight Seifert
+fibered pieces, called \emph{seams}, meeting along eleven tori,
+called \emph{slots}. Then we attach four \emph{bars} to $O$,
+one for each of four pairs of seams. We leave a collar of every
+slot exposed. The exposed boundary of each bar consists of
+strips $T^2\times I$, called \emph{matches}.
+
+The slot collars and match strips alternate around four circuits,
+the \emph{polygons} numbered $0,\ldots,3$. We choose the attaching
+maps so that each circuit has trivial torus monodromy. A
+trivialization $T_j^2\times S^1$ specifies the loop
+$m_j=\{*\}\times S^1$ that bounds a disk in the cap. Write $W$ for
+the exterior with the initial choice of bars and $Z$ for the union
+of the bars, collars and caps. The closed manifold is
+\[
+ X=W\mathbin{\cup}_{\partial W}\coprod_{j=0}^3(T_j^2\times D^2)
+   =O\mathbin{\cup}_{Y} Z .
+\]
+The two cuts in Figure~\ref{fig:exterior-cuts} persist when we
+replace two of the bars by knot bars.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\small]
+  \begin{scope}[shift={(-2.85,.55)}]
+    \draw[line width=.55pt] (0,0) ellipse (1.9 and 1.12);
+    \node at (1.59,.78) {\(z\)};
+    \foreach \x/\hole in {-1/p,0/q,1/y}{
+      \draw[fill=white] (\x,0) circle[radius=.2];
+      \node at (\x,0) {\(\hole\)};
+    }
+    \draw[line width=.65pt] (-.5,0) ellipse (.89 and .56);
+    \draw[densely dashed,line width=.65pt] (.5,0) ellipse (.89 and .67);
+    \node[anchor=north] at (0,-1.22) {fiber \(F\)};
+  \end{scope}
+  \draw[rounded corners=2pt] (0,0) rectangle (10,1.2);
+  \draw[line width=.65pt] (3,0) -- (3,1.2);
+  \draw[line width=.65pt] (6.6,0) -- (6.6,1.2);
+  \node at (1.5,.6) {\(O\)};
+  \node at (4.8,.6) {bars and collars};
+  \node at (8.3,.6) {polygon caps};
+  \node[above=2pt] at (3,1.2) {\(Y=\partial O\)};
+  \node[above=2pt] at (6.6,1.2) {\(\partial W=\coprod_j T^3\)};
+  \draw[line width=.5pt] (0,-.12)--(0,-.34)--(6.6,-.34)--(6.6,-.12);
+  \node[fill=white,inner xsep=4pt] at (3.3,-.34) {\(W\)};
+  \draw[line width=.5pt] (3,-.59)--(3,-.81)--(10,-.81)--(10,-.59);
+  \node[fill=white,inner xsep=4pt] at (6.5,-.81) {\(Z\)};
+\end{tikzpicture}
+\caption{At left, the solid and dashed curves inside the fiber bound
+the rotating disks for the half-twist at \(B\) and the full twist at
+\(C\), respectively. At right, the two decompositions of \(X\), with
+collars allocated to the indicated pieces. Pushing a slot torus on
+\(Y\) through its collar gives a torus fiber on \(\partial W\).}
+\label{fig:exterior-cuts}
+\end{figure}
+
+
+The crucial point in the group calculation is that the two bars
+we keep impose enough relations to make the image of $\pi_1 O$
+abelian. From then on the calculation in this image uses only the
+boundary slopes. We compute those slopes first.
+
+\subsection{The bundle and its boundary slopes}
+Let \(F\) be the sphere with four open disks removed, drawn as a disk with
+inner holes \(p,q,y\), in that order, and outer hole \(z\). The base is a
+pair of pants with positive loops \(B,C,A\) about its omitted disks.
+Orient the total space by base followed by fiber. Over the free
+generators \(B,C\) prescribe the positive half-twist \(\sigma_1\) of
+\(p,q\) and the positive full twist \(\sigma_2^2\) of \(q,y\).
+Rotations in the oriented disk are counterclockwise, and boundary
+circles are unparametrized. These data define a bundle by thickening the
+bouquet of the two generating loops. At the third boundary the monodromy
+is the inverse of their product, up to conjugacy. Conjugating
+\(\sigma_1\sigma_2^2\) by \(\sigma_2\) gives the half-rotation braid
+\(\sigma_2\sigma_1\sigma_2\). In these half-turn coordinates the first
+and third holes are exchanged. Transporting their labels back by the
+conjugating braid, the inverse half-turn at \(A\) exchanges \(p,q\)
+and fixes \(y,z\). The twist
+near the outer boundary may be undone because this boundary is
+unparametrized.
+
+Write \(x_i\) for the oriented regular fiber of seam \(i\).
+Orient its orbit surface so that the positive fiber followed by the
+surface orientation is the negative of the boundary orientation.
+A \emph{leg} is the positive loop around a hole of the orbit surface.
+We write slopes additively in the homology of each interface torus.
+
+There are two sources of seams. The boundaries of the fiber holes over
+the whole base give seams \(0,1,2\), with regular fibers the positive
+meridians of \(\{p,q\},y,z\), respectively. Since \(p,q\) are exchanged,
+the orbit surface of seam 0 is initially the four-holed double cover
+of the base. The other seams lie over the three base boundary circles.
+Over \(A\), the mapping torus of the half-turn is seam 3. A regular
+fiber runs twice around \(A\) and the orbit surface is a pair of pants.
+At \(B,C\) split the fiber along the boundary of the rotating disk.
+The stationary portions give seams 4 and 5, and the rotating portions
+give seams 6 and 7, respectively. Let \(w_B,w_C\) denote the positive
+angular directions about these disks. In stationary coordinates the
+regular fibers on the rotating sides are
+\begin{equation}\label{eq:top-node}
+              x_6=2x_4+w_B,\qquad x_7=x_5+w_C .
+\end{equation}
+In the first formula the orbit closes after two turns around $B$ and
+one around the disk. In the second it closes after one turn around
+$C$ and one around the disk. The center of the half-turn over \(B\) gives seam 6 an exceptional
+fiber of order two. Seam 7 is initially a product.
+
+Attach \((S^1\times D^2)\times I\) to the thickened corner torus between
+seams 0 and 7 at \(q\), along \((S^1\times\partial D^2)\times I\),
+with meridian \(x_7+2x_0\). This primitive slope projects with degree one
+on the base of seam 0 and degree two on that of seam 7. Thus seam 0
+becomes a circle times a pair of pants, and seam 7 acquires an order-two
+exceptional fiber. Denote the resulting four-manifold by \(O\) and its
+boundary by \(Y\). All attachments use collars and smoothing of
+corners. There are six product seams with pants orbit surfaces, and
+two cable seams with annular orbit surfaces and one cone point of
+order two. They meet at eleven tori as shown in Figure~\ref{fig:seam-graph}.
+
+\paragraph{Sections on the boundary tori}
+We need a second slope on each boundary torus of a seam,
+projecting with degree one onto the corresponding leg. At
+$1|3$ and $2|3$ we use the auxiliary slopes
+\[
+                 x_8=(x_1+x_3)/2,\qquad x_9=(x_2+x_3)/2 .
+\]
+At a fixed hole of the half-turn each regular fiber projects with
+degree two to the opposite orbit leg. The two primitive slopes have
+determinant of absolute value two, so agree modulo two in the torus
+lattice. Their half-sum is integral and has degree one on both legs.
+At all other tori the adjacent regular fibers give positive sections
+for each other. At exchanged punctures this is measured around the
+double base loop. At the two interfaces between stationary and rotating pieces
+(the \emph{nodes}), projection onto the leg of the rotating piece in
+coordinates
+\((x_4,w_B)\), respectively \((x_5,w_C)\), is
+\((a,d)\mapsto a-2d\), respectively \(a-d\), by
+\eqref{eq:top-node} and the positive orientation around the outer
+puncture of a rotating disk. For a cable seam, also
+remove a neighborhood of the exceptional fiber and choose a section
+on the resulting boundary torus. Label the sections 10 and 11 and choose them so that
+\(2x_{10}-x_6\) and \(2x_{11}-x_7\) are the meridians of the removed solid tori. In particular
+\(x_{11}=x_7+x_0\) on the corner-filling collar.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    x=1cm,y=1cm,
+    seam/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5.7mm,
+                 font=\small},
+    cable/.style={seam,double,double distance=0.7pt},
+    slope/.style={rectangle,draw,fill=white,inner sep=1.5pt,
+                  font=\scriptsize},
+    slot/.style={line width=0.6pt}
+  ]
+    \node[seam]  (s0) at (0,2.15)    {$0$};
+    \node[seam]  (s3) at (2.35,2.55) {$3$};
+    \node[seam]  (s1) at (4.7,2.15)  {$1$};
+    \node[seam]  (s4) at (4.7,0)     {$4$};
+    \node[seam]  (s2) at (2.35,-.4)  {$2$};
+    \node[seam]  (s5) at (0,0)       {$5$};
+    \node[cable] (s6) at (1.0,1.693) {$6$};
+    \node[cable] (s7) at (3.7,1.693) {$7$};
+    \node[slope] (h8) at (3.53,2.35) {$8$};
+    \node[slope] (h9) at (-1,1.075)  {$9$};
+    \foreach \a/\b in {s0/s3,s3/h8,h8/s1,s1/s4,s4/s2,s2/s5,s5/s0}
+      \draw[slot] (\a)--(\b);
+    \draw[slot] (s0)--(s6);
+    \draw[slot] (s6)--(s4);
+    \draw[slot] (s1)--(s7);
+    \fill[white] (2.35,1.075) circle[radius=2.4pt];
+    \draw[slot] (s7)--(s5);
+    \draw[slot] (s3) .. controls (1.4,3.35) and (-1,3.15) .. (h9);
+    \draw[slot] (h9) .. controls (-1,-1.0) and (1.4,-1.20) .. (s2);
+  \end{tikzpicture}
+  \caption{The eight seams of $\partial O$ and their eleven torus slots.
+    Double circles mark the cable seams, each with an exceptional fiber of
+    order two. The boxed labels mark the intermediate slopes on slots
+    $1$--$3$ and $2$--$3$. The two diagonals cross without meeting.
+    The bars pair the vertices $03$, $12$, $45$, and $67$.}
+  \label{fig:seam-graph}
+\end{figure}
+
+\paragraph{Relative Euler numbers}
+To compare sections across a bar we also need their twisting in each
+seam. Remove a neighborhood of its exceptional fiber if there is one.
+The resulting circle bundle over a pair of pants has three leg
+sections, which satisfy \(\sum_r x_r=e_i x_i\) in its first homology.
+Here \(r\) runs over the leg labels and \(e_i\) is the relative Euler
+number for the chosen sections. Table~\ref{tab:top-slopes} records
+these data and their images in \(H_1(O)\). Here \(x,y\) are the classes of
+meridians of the holes \(p,y\), and \(b=x_4\).
+
+\begin{table}[tb]
+\centering
+\caption{Leg sections, relative Euler numbers, and images in
+\(H_1(O;\mathbb Z)=\mathbb Z\langle x,y,b\rangle\).
+Rows 8--11 specify auxiliary slopes.}\label{tab:top-slopes}
+\begin{tabular}{c@{\qquad}c@{\qquad}c@{\qquad}l}
+\hline
+\(i\)&leg labels \(r\)&\(e_i\)&image of \(x_i\)\\ \hline
+0&3,6,5&3&\(x\)\\
+1&8,4,7&1&\(y\)\\
+2&9,4,5&1&\(z=-2x-y\)\\
+3&0,8,9&1&\(4x+y-2b\)\\
+4&1,2,6&2&\(b\)\\
+5&0,2,7&1&\(-3x-y\)\\
+6&0,4,10&1&\(2b+2x\)\\
+7&1,5,11&2&\(-2x\)\\ \hline
+8&&&\(2x+y-b\)\\
+9&&&\(x-b\)\\
+10&&&\(b+x\)\\
+11&&&\(-x\)\\ \hline
+\end{tabular}
+\end{table}
+We compute the last two columns together. Before the corner
+attachment, the monodromies identify only the classes of $p,q$
+in fiber homology. The coinvariants are therefore free on \(x,y\), and \(x_4,x_5\) lift a free basis of base
+homology. The corner imposes the single relation
+\(x_5+(x+y)+2x=0\). This gives the asserted basis and the slopes at
+the nodes, since \(w_B=2x\) and \(w_C=x+y\). To determine the remaining
+fiber \(x_3\), subtract the leg equations at 1 and 2. The midpoint
+formulas give
+\[
+ (e_1-\tfrac12)y-(e_2-\tfrac12)z=x_7-x_5=(y-z)/2 .
+\]
+As \(y,z\) are rationally independent, \(e_1=e_2=1\), and substitution
+gives \(x_3=4x+y-2b\). Every $x_i$ has nonzero image in $H_1(O;\mathbb Q)$, so
+summing the three leg entries in each remaining row uniquely
+determines $e_i$.
+
+\subsection{Bars and the four boundary components}
+Attach bars along seam pairs \(03,12,45,67\), leaving the eleven
+interface collars exposed. Write \(i:r\) for the leg of seam \(i\)
+with section \(x_r\). Each exposed strip of a bar matches two such legs.
+A match within one seam is a \emph{self-match}. A match joining
+the two attaching seams is \emph{external}.
+For a match from \(i:r\) to \(j:s\) prescribe
+\begin{equation}\label{eq:top-match}
+      x_i\longmapsto \varepsilon x_j,\qquad
+      x_r\longmapsto \varepsilon(kx_j-x_s).
+\end{equation}
+In Table~\ref{tab:top-matches} the integer in parentheses is \(k\).
+The sign is positive at every self-match and at the external match
+in bar \(03\), and negative at the other external matches.
+\begin{table}[tb]
+\centering
+\caption{The match strips of the four bars. A pair of leg labels in
+one entry is a self-match on the indicated seam. Numbers in parentheses
+are the twists $k$ of \eqref{eq:top-match}.}\label{tab:top-matches}
+\small
+\begin{tabular}{c@{\quad}l@{\quad}l@{\quad}l}
+\hline
+bar&self on first seam&self on second seam&external matches\\ \hline
+03&\(0:3,6\ (2)\)&\(3:8,9\ (1)\)&\(0:5\sim 3:0\ (1)\)\\
+12&\(1:4,7\ (1)\)&\(2:4,5\ (0)\)&\(1:8\sim 2:9\ (1)\)\\
+45&\(4:1,6\ (1)\)&\(5:0,7\ (2)\)&\(4:2\sim 5:2\ (0)\)\\
+67& & &\(6:0\sim7:5,\quad6:4\sim7:1\ (1\text{ each})\)\\ \hline
+\end{tabular}
+\end{table}
+
+\paragraph{Realizing the matches}
+For bar \(67\) take the product of a cable seam with an interval. Its
+ends use the indicated identification, reversing the fiber and
+preserving the orientation of the pants before cone filling. The
+identification \(6:10\sim 7:11\) with \(k=1\) pairs the exceptional legs
+before filling and extends over their solid tori. It contributes no
+exposed strip to Table~\ref{tab:top-matches}.
+
+We call the other three bars of $W$ \emph{handle bars}. Put \(M=S^1\times\Sigma_{1,1}\), where
+\(\Sigma_{1,1}\) is a torus with one boundary circle, and use \(M\times I\).
+Take two nonseparating simple closed curves \(a,a'\) in \(\Sigma_{1,1}\)
+meeting once. At the first end remove the open annular neighborhood of
+\(a\) from the attaching portion, and at the second do this for \(a'\).
+The remaining two copies of circle times pants attach to the indicated
+seams. The deleted annuli give the two self-matches, and the external
+match follows \(\partial\Sigma_{1,1}\times I\).
+
+It remains to realize the twists $k$. On each attaching pair of
+pants use the product sections with positive leg projections
+in seam coordinates. Write $x_r=\bar x_r+h_{ir}x_i$ with $\bar x_r$
+the product section. Then $\sum_r h_{ir}=e_i$. Across a match the
+product sections correspond by $\bar x_r\mapsto-\varepsilon\bar x_s$,
+so \eqref{eq:top-match} asks for $h_{ir}+h_{js}=k$.
+On a handle bar choose coefficients on each self-match with
+the required sum. The two Euler numbers determine the coefficients
+at the external match. These satisfy the match equation precisely
+when the three twists sum to $e_i+e_j$. On the cable bar choose
+the three coefficients at one end with the required Euler sum.
+The three matches determine the coefficients at the other end,
+giving the same condition.
+
+Every change of coefficients preserving the Euler sum is realized
+by a fiberwise shear of the attaching map, since a triple of
+boundary degrees summing to zero extends to a map from the pants
+to $S^1$. In bar order $03,12,45,67$ the twist sums are
+$4,2,3,3$, as required. Here the last sum includes the twist
+at the exceptional legs. Their match sends $2x_{10}-x_6$ to
+$2x_{11}-x_7$, hence extends over the solid torus. All four bar attachments reverse the induced
+boundary orientation on their attaching regions.
+
+The three annuli in the boundary of each
+\(\Sigma_{1,1}\times I\) carry the two self-matches and the external match.
+One can put the same marking on the boundary of a compact connected
+oriented three-manifold \(H\) with genus-two boundary. Divide
+\(\partial H\) into two punctured tori by an annulus and choose a
+nonseparating self circle in each punctured torus. Removing the three
+open annuli leaves the two attaching pairs of pants. In
+\(S^1\times H\) these two pants and the annuli carry exactly the
+fiber and section identifications of \eqref{eq:top-match} by the same
+shears on the attaching maps. We keep the term \emph{handle bar} for
+these replacements, reserving \emph{product bar} for the choice
+$H=\Sigma_{1,1}\times I$. We change $H$ only at $03,12$.
+
+\paragraph{Trivializing the four torus bundles}
+A circuit in the exterior boundary alternates between match strips
+and interface collars. At an ordinary
+interface go from \(i:j\) to \(j:i\). At \(1|3\) and \(2|3\) keep
+the intermediate section \(x_8\) or \(x_9\) when changing bases.
+For example, starting at \(2:4\), the self-match takes us to \(2:5\),
+the interface to \(5:2\), the external match to \(4:2\), and the
+interface back to \(2:4\) (Figure~\ref{fig:short-polygon}). The
+following table gives all circuits. A subscript \({\rm s}\) marks a
+self-match. A seam number without a subscript marks the departing
+end of an external match. Indices 8 and 9 are the intermediate
+basis changes.
+\begin{equation}\label{eq:top-circuits}
+\begin{array}{c|l|l|l}
+j&\text{cyclic list of interfaces}&\text{transitions}&k\\ \hline
+0&03,06,57,05&0_{\rm s},6,5_{\rm s},0&2,1,2,1\\
+1&13,23&3_{\rm s},9,2,8&1,2,1,2\\
+2&14,17,46&1_{\rm s},7,4_{\rm s}&1,1,1\\
+3&24,25&2_{\rm s},5&0,0
+\end{array}
+\end{equation}
+In the second column \(ij\) denotes the interface between seams \(i,j\).
+The four lists exhaust the eleven interfaces. To read the monodromy,
+use \((x_r,x_i)\) as source basis and \((x_j,x_s)\) as target basis
+for the match \(i:r\to j:s\). By \eqref{eq:top-match} its matrix is
+\[
+ \varepsilon T(k),\qquad T(k)=
+       \begin{pmatrix}k&1\\-1&0\end{pmatrix}.
+\]
+The target basis of one match is the source basis for the next at an
+ordinary interface. At a midpoint the relation
+\(x_{\rm left}+x_{\rm right}=2x_{\rm mid}\) gives the intervening
+matrix \(T(2)\). In polygon 3 both \(k\)'s are zero and only the
+external match reverses the fiber. Its return map is \(-T(0)^2=I\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, x=1cm, y=1cm,
+    leg/.style={draw, rounded corners=1.3pt, inner xsep=4pt, inner ysep=2pt},
+    route/.style={-{Stealth[length=1.8mm]}, line width=.55pt}]
+  \node[leg] (a) at (0,.72)   {\(2{:}4\)};
+  \node[leg] (b) at (4.2,.72) {\(2{:}5\)};
+  \node[leg] (c) at (4.2,-.72){\(5{:}2\)};
+  \node[leg] (d) at (0,-.72)  {\(4{:}2\)};
+  \draw[route] (a) -- node[above] {self-match in bar \(12\)} (b);
+  \draw[route] (b) -- node[right] {slot \(2\mid5\)} (c);
+  \draw[route] (c) -- node[below=3pt] {external match in bar \(45\)} (d);
+  \draw[route] (d) -- node[left] {slot \(2\mid4\)} (a);
+
+  \coordinate (core) at (7.6,0);
+  \path (core) ++(30:.88) coordinate (rim);
+  \draw[line width=.55pt] (core) circle[radius=.88cm];
+  \draw[route,shorten >=2pt,shorten <=2pt] (rim) -- (core);
+  \fill (core) circle[radius=1.5pt] node[below] {\(0\)};
+  \fill (rim) circle[radius=1.5pt] node[above right] {\(s\)};
+  \node at (7.6,-1.18) {cap disk \(D^2\)};
+\end{tikzpicture}
+\caption{Polygon~3 and its disk cap in \(X\). A box \(i{:}r\) denotes leg \(r\)
+of seam \(i\). Horizontal arrows cross bar strips and vertical arrows cross
+interface collars in \(Y\). This circuit is the boundary of the disk
+at right, with the torus factor suppressed. The radius from a slot point
+\(s\) to \(0\) carries the slot torus to the cap core.}
+\label{fig:short-polygon}
+\end{figure}
+
+Omitting the signs, the four products up to cyclic permutation satisfy
+\[
+ (T(2)T(1))^2=(T(1)T(2))^2=T(1)^3=T(0)^2=-I.
+\]
+Each row contains one negative match, so the return map is the
+identity on every torus lattice. To specify which circle the cap kills, we also fix a
+trivialization of each boundary bundle.
+Choose product coordinates on each strip. The end identification is
+isotopic to its integral linear map, since the matrix on homology
+determines the isotopy class of a torus diffeomorphism. Make this
+isotopy in the end collar, independently at the distinct ends, and
+retain the resulting parametrizations. The product of the linear
+identifications is the identity, and keeping a point of \(T_j^2\)
+stationary defines
+\[
+ \partial W=\coprod_{j=0}^3(T_j^2\times S^1),\qquad
+ m_j=\{*\}\times S^1 .
+\]
+Cap by these trivializations. A torus over any interface on polygon
+\(j\) is then parallel to the core \(C_j=T_j^2\times\{0\}\).
+We obtain \(X=O\cup_Y Z\) with the bars and caps on the \(Z\)-side.
+The starting bundle contributes
+\(\chi(F)\chi(\Sigma_{0,3})=(-2)(-1)=2\). The solid torus times
+interval, bars, caps and their attaching regions all have Euler
+characteristic zero. In particular \(\chi(W)=\chi(X)=2\).
+
+\subsection{The fundamental group from the marked bars}
+
+For the group calculation let \(\widetilde W\) be an exterior obtained
+using bars \(45,67\) as constructed above. At \(03,12\) allow
+\(S^1\times H\) with the specified genus-two boundary marking and
+require that its two self circles normally generate \(\pi_1H\).
+The original \(W\) satisfies this requirement because its two
+cutting curves meet once in \(\Sigma_{1,1}\) and give a free basis.
+The graph of spaces has five vertices (one for \(O\), four for the
+bars) and eight edges (the attaching seams), hence four independent
+cycles. Here the seams themselves are edges. In
+Figure~\ref{fig:seam-graph}, which describes the decomposition of
+$Y$, they were vertices. If every vertex group has trivial image,
+van Kampen leaves a free group with one
+generator per graph cycle. The essential vertex is \(O\).
+Lemma~\ref{lem:top-abelian} first uses the cable bar and the
+unchanged handle bar \(45\) to show that
+\(P=\operatorname{im}(\pi_1O\to\pi_1\widetilde W)\) is abelian.
+The section relations can then be read in ordinary homology and
+force \(P=1\). The normal-generation hypothesis kills the remaining
+bar groups.
+
+\paragraph{Based loops and transport}
+Use paths in \(O\) for changes of basepoint. Write \(p,q,y,z\) for
+puncture meridians and \(b=x_4\). Choose the basepoint near \(z\)
+in the stationary part and the ordered Artin paths for which \(pqy\)
+encloses the three inner holes counterclockwise. Approaching the two
+rotating disks from these paths gives the enclosing words \(pq\) and
+\(qy\). With products written in path order the braid and corner
+relations become
+
+\begin{align}
+ b^{-1}q b&=p,& b^{-1}p b&=pqp^{-1},& [b,y]&=1,\label{eq:top-braid}\\
+ x_7&=x_5(qy)=q^{-2},&[x_7,y]&=1,&[x_5,p]&=1.\label{eq:top-corner}
+\end{align}
+
+On $\langle p,q\rangle$ the square of the half-twist in
+\eqref{eq:top-braid} acts by conjugation by $pq$. In \eqref{eq:top-corner} the node supplies \(x_7=x_5(qy)\)
+and the corner filling supplies \(x_7=q^{-2}\). The commutators
+express the two fiber relations inside and outside the rotating
+disk. Thus \(x_5=(q^3y)^{-1}\), since \(q^2\) commutes with \(y\).
+The bundle group is generated by \(p,q,y,b,x_5\), and the corner
+attachment adds no generator, so \(P=\langle p,q,y,b\rangle\).
+
+A self-match identifies two leg tori on the same seam. Traversing
+its strip and returning inside the seam gives a loop, whose
+conjugation action we call \emph{self-transport}. For bar $45$, we need such a conjugation
+to fix the third leg. We explain how to choose the loop when the
+opposite seam has abelian image.
+
+In a handle bar
+\(S^1\times\Sigma_{1,1}\times I\), base the external path on
+\(\partial\Sigma_{1,1}\times I\). At the end cut along \(a\), a
+loop crossing the cut once can follow a parallel of \(a'\), since
+\(a\) and \(a'\) meet once. Approach it from the boundary away from
+both cuts. At the opposite end this parallel lies in the pants cut
+along \(a'\). Consequently the loop inducing self-transport, based at the
+external leg, lies in the image of the opposite seam transported back across
+the bar, up to a circle fiber in that same image. Both the fiber and
+the external leg of the starting seam are also in this image, since
+the external strip transports their boundary torus. If the opposite
+seam has abelian image, self-transport therefore fixes the fiber
+and the external leg. It takes the first self leg to the slope on the other
+specified by \eqref{eq:top-match}, with the leg loops approached inside
+the starting seam. Changing these approaches in \(O\) conjugates
+their images by elements of \(P\).
+
+\begin{lemma}\label{lem:top-abelian}
+The image \(P\) of \(\pi_1O\) in \(\pi_1\widetilde W\) is abelian.
+\end{lemma}
+\begin{proof}
+The cable bar will identify the squares of the meridians $p,q$.
+This will leave an abelian subgroup of index at most two in $P$.
+Bar $45$ will then put $p$ itself into that subgroup.
+
+\emph{The two meridian squares.}
+First we show that every square in the image of seam 7 commutes
+with all conjugates of its leg \(y\) in that image. Inside
+\(D=\langle p,q,y\rangle\), Equations
+\eqref{eq:top-braid}--\eqref{eq:top-corner} imply
+\[
+ ypy^{-1}=q^{-3}pq^3,\qquad
+ [y,p^2]=[y,q^2]=[p^2,q^3]=[q^2,p^3]=1 .
+\]
+The first identity follows from \([x_5,p]=1\). Conjugating by
+\(b^{-1}\) gives \([y,p^2]=1\) from
+\([y,q^2]=1\). The first equality then gives \([p^2,q^3]=1\), and its
+\(b^{-1}\)-conjugate gives \([q^2,p^3]=1\). Hence \(p^6,q^6\) are
+central in \(D\). Indeed \(p^6\) commutes with both \(q^2\)
+and \(q^3\), which generate \(\langle q\rangle\).
+
+We next compare conjugation by $y$ with an inner automorphism
+of $\langle p,q\rangle$. Put \(t=q^{-3}p^{-3}\). Conjugation by \(y\) and by \(t\) agree on
+\(p\) and on \(pqp^{-1}\). On the latter both give \(p^{-2}qp^2\),
+by conjugating the displayed identity by \(b^{-1}\) and using
+\([p^2,q^3]=1\). Hence \(t^{-1}y\) centralizes \(p,q\), and also
+\(t\) and \(y\). Since \(q^2\) centralizes \(t\),
+\[
+ qtq^{-1}=q^3tq^{-3}=p^{-3}q^{-3}
+               \equiv t^{-1}\pmod{Z(D)} .
+\]
+It follows that \(qyq^{-1}\equiv y^{-1}\pmod{Z(D)}\). The subgroup of
+\(J=\langle q,y\rangle\) generated by \(q^2,y,qyq^{-1}\) is abelian,
+normal in \(J\), and has index at most two. Every square in \(J\)
+therefore commutes with every conjugate in \(J\) of \(y\).
+
+After the corner filling the image of seam 7 is \(J\), generated by its inner puncture loops
+\(q,y\). Its regular fiber is \(q^{-2}\). Transport through the product
+cable bar identifies the image of seam 6 with $J$ by conjugation.
+The former contains $p,q$ and also the particular loop $b$ in
+\eqref{eq:top-braid}. Indeed we can move the base circle to the node
+along the chosen path in the stationary part over $B$. Under the match \(6:4\sim7:1\), \(b\) corresponds
+to a conjugate in \(J\) of \(y x_7^{-1}\), with \(x_7\) central in
+\(J\). Transporting the commutation with squares back gives
+\([b,p^2]=1\), so \(p^2=q^2\) by \eqref{eq:top-braid}.
+
+\emph{Reduction to an abelian subgroup.}
+Now set \(\omega=qp^{-1}\). The common square \(p^2=q^2\) is central
+in \(P\), \(p\omega p^{-1}=\omega^{-1}\), and
+\[
+ [b,\omega]=1,\qquad [b,p]=\omega,\qquad [y,p]=\omega^2,
+ \qquad [u,v]=uvu^{-1}v^{-1}.
+\]
+These follow from \eqref{eq:top-braid} and from conjugation by
+\(y\) on \(p,q\) agreeing with conjugation by \(t=\omega p^{-6}\).
+Consequently \(L=\langle\omega,b,y,p^2\rangle\) is abelian and normal,
+and \(P=L\cup Lp\). To locate seam generators, the parity of the
+\(x\)-coefficient in \(H_1(O)\) counts the letters \(p,q\) modulo
+two. An even word belongs to \(L\), since \(p,q\) have the same
+image of order at most two in \(P/L\).
+
+\emph{Using the product bar.}
+The fiber and the three leg sections on seam 4 all have even
+\(x\)-coefficient in Table~\ref{tab:top-slopes}. Its image lies in
+\(L\) and is abelian. The self-transport at seam 5 in the product
+bar \(45\) thus fixes its vertical \(x_5\) and its external leg
+\(z=x_2\). To identify its two self legs in compatible basings, work
+in the stationary region at \(C\). The outer loop and the loop around
+the rotating holes have words \(z=(pqy)^{-1}\) and \(qy\), respectively,
+with \(p\) at the remaining hole. In this marking,
+\[
+               x_5^{-1}z=q^3y(pqy)^{-1}=q^2p^{-1}=p .
+\]
+The image of seam 5 is generated by its fiber \(x_5\) and leg loops
+\(z,p,x_7=q^{-2}=p^{-2}\). Since $[x_5,p]=1$, this image too is abelian.
+Changing the approach paths within seam 5 now leaves the based elements unchanged.
+Its self-transport fixes \(p=x_5^{-1}z\), while
+\eqref{eq:top-match} takes \(p\) to \(x_5^2x_7^{-1}\).
+This element lies in \(L\), since \(P/L\) has exponent at most two
+and \(x_7=p^{-2}\). Thus \(p\in L\) and \(P=L\).
+\end{proof}
+
+\begin{theorem}[Fundamental group of the marked exterior]\label{thm:exterior}
+Start with \(O\), the product bar~45 and the cable bar~67. At bars 03
+and 12 attach \(S^1\times H\) with the genus-two boundary marking of
+Table~\ref{tab:top-matches}, assuming in each case that the two self
+circles normally generate \(\pi_1 H\). The resulting exterior
+\(\widetilde W\) has free fundamental group of rank four, in particular
+for the original product-bar choice \(W\). The four marked circles \(m_0,m_1,m_2,m_3\) can be based to give a free basis.
+On each boundary component the entire fiber group \(\pi_1T_j^2\)
+maps trivially to \(\pi_1\widetilde W\).
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:top-abelian} all the expressions of
+Table~\ref{tab:top-slopes} hold in \(P\) in additive notation,
+independently of basing in \(O\). In every bar \(S^1\times H\),
+self-transport fixes the product fiber. At seam~5 it also fixes the
+external leg \(z=x_2\), by the argument using bar~45 above. Since it
+fixes \(x_5\) and \(z\), it fixes
+\(x_0=z-x_5\). Yet the self-match takes \(x_0\) to \(2x_5-x_7=2z\).
+Writing \(s=z\), we obtain
+\[
+                x=2s,\qquad y=-5s,\qquad x_5=-s .
+\]
+At seam 2, self-transport fixes the fiber \(x_2=s\) and takes
+\(b=x_4\) to \(-x_5=s\). Injectivity of conjugation gives \(b=s\),
+and \(P\) is cyclic on \(s\). Now \(x_3=4x+y-2b=s\). Self-transport at seam 3 fixes this generator, hence fixes \(x_8\). On the other hand,
+the self-match takes \(x_8\) to \(x_3-x_9=x_8+x_0\). This forces
+\(x_0=z-x_5=2s=0\), so \(x_7=x_{11}=0\). The cable identification
+then takes \(x_{10}=b+x=3s\) to \(x_{11}-x_7=0\).
+The two relations \(2s=3s=0\) give \(s=0\). This proves
+\(P=1\) in the exterior.
+
+In the graph of spaces, either attaching seam generates the cable
+bar group. For the other bars, the attaching seams contain the circle
+fiber and the two self circles, so normally generate the vertex group
+by hypothesis. Since \(P=1\), all the vertex groups have trivial
+image in \(\pi_1\widetilde W\).
+
+Van Kampen now identifies \(\pi_1\widetilde W\) with the fundamental group of
+the graph. Taking one of the two edges at each bar in a maximal tree
+leaves a free generator \(t_{ij}\) for transport from the lower seam
+\(i\) across the bar to the higher seam \(j\).
+
+A torus fiber lies at an interface in \(Y\subset O\), so its entire
+group maps trivially. To read \(m_j\), start each circuit as in
+\eqref{eq:top-circuits} and use paths through \(O\) to the starting
+points. Self passages lie in a vertex group and the midpoints 8 and 9
+are changes of basis on a single interface. An external passage
+contributes \(t_{ij}\) or \(t_{ij}^{-1}\) according to its direction.
+The four words, in polygon order, are
+\[
+ (m_0,m_1,m_2,m_3)
+  =(t_{67}t_{03},\,t_{12}^{-1},\,t_{67}^{-1},\,t_{45}^{-1}).
+\]
+The last three give three of the graph generators up to inversion.
+Replacing \(t_{03}\) by \(t_{67}t_{03}\) is an elementary free
+basis change.
+
+\end{proof}
+
+\subsection{A bar obtained from a knot}
+
+Take a long knot in a three-ball whose closure is \(K\), and take two
+parallel strands in its zero-framed tube. Let \(H(K)\) be the exterior
+of these two strands. Its boundary is a four-holed sphere joined to
+the two strand annuli, hence is a connected surface of genus two. Write $P$ now for a pair of pants. Inside
+the tube the exterior is \(P\times I\),
+with the two inner cuffs encircling the strands. The complement of the long-knot
+tube is the usual knot exterior \(E(K)\), with an annulus of meridional
+slope on its boundary. Indeed closing the long knot adds only a collar
+of this annulus to its exterior. Choose based meridians \(a,b\) of the
+two holes in \(P\) so that the outer cuff, positively oriented about
+both strands, represents \(ab\). With \(\mu\) the meridian of \(K\),
+the gluing along the outer cuff gives
+\begin{equation}\label{eq:knot-bar-group}
+ H(K)=(P\times I)\cup_{\partial_o P\times I} E(K),\qquad
+ \pi_1 H(K)=F(a,b)*_{ab=\mu}\pi_1 E(K).
+\end{equation}
+
+Use meridians of the two different strands at their starting ends for
+the self circles. We specify the external circle $d$ on the
+four-holed sphere in $\partial H(K)$. At either end of the tube
+take the same arc in $P$ from the $a$-hole to the outer cuff.
+Join the two arcs by a spanning arc in the portion of the ball
+boundary outside the tube. This portion is an annulus. Choose
+the winding of the spanning arc so that closing it along the
+tube in the zero framing gives the preferred longitude $\lambda$.
+Let $d$ be the outer boundary of a regular neighborhood of the
+joined arc and the two $a$-cuffs. Adding the two strand annuli
+puts the two self circles in different punctured tori bounded
+by $d$.
+
+To read $d$ in \eqref{eq:knot-bar-group}, compare the two paths
+between the $a$-cuffs, the one just chosen and the one along
+the strand annulus. Their difference at the outer cuff is the
+longitude. Thus the
+oppositely directed meridian at the second end is transported by
+\(\lambda\) or \(\lambda^{-1}\). Up to conjugation and reversal of the
+external circle, its word is \([a,\lambda^{\pm1}]\), where
+\([g,h]=ghg^{-1}h^{-1}\). Indeed $[a,\lambda^{-1}]$ is conjugate
+to $[a,\lambda]^{-1}$. These choices therefore give the same
+trace in every $\mathrm{SL}_2$ representation.
+
+Write \(W(K_0,K_1)\) for the exterior with \(H(K_0)\) in bar \(03\)
+and \(H(K_1)\) in bar \(12\). Write \(X(K_0,K_1)\) for the closed
+manifold obtained by attaching \(T_j^2\times D^2\) with meridian
+\(m_j\) at every boundary component. For the knots \(K(p)\) of
+Section~\ref{sec:parameters} we write
+\(X_{p_1,p_2}=X(K(p_1),K(p_2))\). The notation \(X_*\) denotes the
+choice of two unknots.
+
+\begin{proposition}[Fillings of the knot bars]\label{prop:knot-bar-fillings}
+For arbitrary knots $K_0,K_1$, the four polygon meridians can be based
+to form a free basis of $\pi_1 W(K_0,K_1)$, and the image of each $\pi_1 T_j^2$ is trivial. For primitive
+filling meridians \(d_jm_j+\ell_j\), with
+\(\ell_j\in H_1(T_j^2;\mathbb Z)\), the closed filling has
+\[
+       \pi_1=\mathop{*}_{j=0}^3\mathbb Z/d_j\mathbb Z,
+       \qquad \chi=2
+\]
+with \(\mathbb Z/0\mathbb Z=\mathbb Z\). In particular every
+\(X(K_0,K_1)\) is a smooth oriented homotopy four-sphere.
+\end{proposition}
+\begin{proof}
+Killing \(a,b\) in \eqref{eq:knot-bar-group} kills the knot meridian
+\(ab\), which normally generates the knot group. Thus the two self
+circles normally generate each replacement bar group \(\pi_1H(K)\).
+The exterior assertions now follow from Theorem~\ref{thm:exterior}. The boundary group of a cap maps onto the
+cap group with kernel generated by its meridian. Van Kampen therefore
+adds just the relation \(m_j^{d_j}=1\) in the \(j\)-th free factor.
+The surface bundle contributes \((-2)(-1)=2\) to Euler characteristic.
+The corner filling, the bars, the caps, and their attaching regions
+all have Euler characteristic zero. When every \(d_j=1\), the closed
+manifold is simply connected. Poincar\'e duality and the universal
+coefficient theorem give \(H_3=0\) and torsion-free \(H_2\), and
+\(\chi=2\) gives \(H_2=0\). Hurewicz and the homological Whitehead
+theorem now give a homotopy equivalence with \(S^4\).
+\end{proof}

@@ -1,0 +1,584 @@
+\section{Restricting the cap pairing to width zero}\label{sec:support}
+
+Fix \(n\) and suppress it in the notation for the two caps and their
+common boundary \(M\). In the splitting
+\(Y_n=W^-\cup_M W^+\), the tori \(T_j\) lie in \(M\). We can push
+their parallel copies into one cap and thus evaluate the pairs at
+the empty link on \(M\). Relations among these fillings, however,
+can involve arbitrary links on \(M\).
+
+Call the \(2n\) outer tori, including the \(n\) tori \(T_j\), and the
+tori over the interior pants cuffs the \emph{marked cuts}. The
+\emph{width} of a transverse link at a cut is its number of
+intersection points there. We show that after localization the
+pairing of the two caps can be computed using only links of width
+zero at every marked cut. The tori over the belts have a different
+role. Each cap imposes relations coming from its own belts, and
+the argument requires both sets of relations at once.
+
+Write \(P_i=x_i\times U_i\) for a regular page,
+\(G_i=\pi_1 B_i\) for the group of its three-dimensional base,
+and \(\rho_i\) for the chosen representation, also viewed as a
+representation of \(\pi_1 U_i\). Recall that \(G_i\) is the quotient
+of \(\pi_1 U_i\) by the normal closure of both sets of belts.
+We will show that any contribution of positive width to the
+localized pairing would yield a nonconstant polynomial family of
+characters of some \(G_i\) through the character of \(\rho_i\),
+contradicting Proposition~\ref{prop:pins}. The ground field is
+\(k=\mathbb C\) and the representations take values in
+\(\mathrm{SL}_2(F)\) with \(F\) algebraically closed.
+
+\subsection{Lifted fillings}
+We use the framed, oriented \(\mathfrak{gl}_2\) Khovanov skein lasagna
+module over \(k\) \cite{MWW}, with the signs and lifts of Theorem~\ref{thm:integration}. A filling consists of a normally framed oriented
+surface in a four-manifold with the interiors of finitely many input balls
+deleted. Its boundary link on each input sphere has a label in its
+bigraded link homology. The relations are isotopy, linearity in the
+labels and substitution of a filling in an input ball with its evaluated
+label. The differential has degree \((1,0)\), a sheet contributes
+\((0,-\chi)\), and the interchange sign is the Koszul sign in homological
+degree. We denote the homological and quantum degrees by \(h\) and \(q\).
+
+View the integral Thom cocycle of the surface as a map to
+\(K(\mathbb Z,2)\). A \emph{lift} is a homotopy from the zero map
+to this map. The cocycle and
+its lift extend over input balls with contractible choices for these
+relative extensions (Theorem~\ref{thm:integration}). Relations transport the
+lifts, and substitution compares them on the exterior. We write
+\(\mathcal L(V)\) for the resulting bigraded module on a closed oriented
+four-manifold \(V\). With lifts prescribed on a fixed boundary, the
+obstruction is in relative \(H^2(-;\mathbb Z)\) and the components of
+the space of lifts, when nonempty, form a torsor for relative
+\(H^1(-;\mathbb Z)\). In cochain terms one chooses a one-cochain
+whose coboundary is the given cocycle, up to adding a coboundary.
+By duality one can specify a lift
+with a bounding chain. In particular two opposite parallel tori have
+the distinguished lift given by the region between them.
+
+\subsection{The two cap modules}
+For an oriented three-manifold \(N\) with collared boundary let
+\(\mathcal C(N;p)\) be the enhanced category of normally framed
+lifted tangles with fixed signed, lifted ends \(p\).
+For the closed seam we write simply \(\mathcal C(M)\). Write \(e\) for
+the empty tangle with trivial lift and \(H^{00}\) for bidegree
+\((0,0)\) cohomology. On a new cut we restrict the lift itself, including
+its matching homotopy. The categories are stable and idempotent
+complete. Actual tangles generate under shifts, finite sums, cones and
+retracts. Unless otherwise specified, tensor products of modules
+and coends are derived.
+
+Theorem~\ref{thm:integration} assigns a covariant module \(K^-\)
+to the minus cap and, by reflection, a contravariant module \(K^+\)
+to the plus cap. It gives the map
+\begin{equation}\label{eq:signed-integration}
+ \mathcal L(Y_n)\longrightarrow
+ H^*\bigl(K^+\otimes_{\mathcal C(M)} K^-\bigr).
+\end{equation}
+In the bar construction of this tensor, a term of length \(r\)
+consists of the two cap values \(K^-(l_0), K^+(l_r)\) and the
+morphism complexes along a string \(l_0\to\cdots\to l_r\).
+The bar uses direct sums and shifts homological degree by \(-r\)
+in length \(r\). Every cycle and every chain witnessing a relation
+therefore has finite maximal length.
+
+An ordinary transverse filling gives a length-zero entry at its
+link of intersection with \(M\). The empty filling gives the
+pair of empty cap classes, or \emph{vacua}, at \(e\).
+A pair of opposite parallel tori with the intervening lift defines
+an endomorphism of \(e\) in the cylinder on \(M\). Inserting the
+pair acts on either cap class by this endomorphism. Disjoint or
+successively stacked insertions act by composition.
+
+To compute both the morphism complexes and the cap values in
+this bar, we use the two gluing formulas of
+Theorem~\ref{thm:integration}. Over a surface \(S\), bands from
+\(p\) to \(p'\) form \(\mathcal C(S\times I;p,p')\), with composition by
+stacking in traversal order. Suppose a cut along \(S\) splits a tangle into
+\(l_1,l_2\) with end configuration \(p\), and a second tangle
+into \(l'_1,l'_2\) with configuration \(p'\). The morphism
+complex in the uncut manifold is
+\begin{equation}\label{eq:cut-hom}
+ \int^{b:p\to p'}
+ \operatorname{Hom}(l_1b,l_1')\otimes
+ \operatorname{Hom}(l_2,bl_2').
+\end{equation}
+For a self-gluing the integrand is \(\operatorname{Hom}(lb,bl')\).
+For a product cap the value on the two faces is
+\[
+ (y,\bar x)\longmapsto \operatorname{Hom}(x,y)\{-|p|/2\}.
+\]
+Here \(\bar x\) is the reflected tangle, \(|p|\) counts the
+endpoints, and braces denote quantum shift. Pasting two three-faces inserts the coend over the category of
+the site with the prescribed ends, with reflection on one side and
+quantum shift \(|p|/2\). Reflection transports the coorientation of
+a cylinder. These formulas are compatible with changing the order
+of gluing, and ordinary cylinder maps respect composition and
+placement. In particular an insertion away from a cut acts on the
+corresponding factor of its bar up to terms of lower length.
+
+We construct a functional in bidegree \((0,0)\) on the target of \eqref{eq:signed-integration}
+in three steps. First localize both cap modules at the chosen characters.
+Proposition~\ref{K:width} computes their \emph{pairing} using the
+width-zero subcategory. Next Proposition~\ref{prop:vacuum} splits off
+the summand generated by \(e\) within that subcategory, so one can
+project the pairing onto this summand. Finally the trace contractions of
+Section~\ref{sec:caps} evaluate the projected tensor over the
+endomorphism algebra of \(e\). The collar insertions above survive each
+step as length-zero entries at \(e\).
+
+\subsection{Sweep operators and localization}
+Choose representatives of the geometric generators of \(\mathcal C(M)\)
+transverse to the marked and belt tori and disjoint from their
+intersections. We can also make the links miss the exceptional cores,
+then push them out of the exceptional solid tori by shrinking and
+re-expanding tubular neighborhoods of the cores. These isotopies
+transport the lifts and can preserve prescribed intersections at
+the marked cuts. Straighten the tangles and product coordinates
+in the collars, working first in a small square around each crossing
+of base curves. We index the generators by such presentations,
+allowing different presentations of the same link. This lets
+us specify the widths before defining the operators.
+
+\paragraph{Sweeping a loop around a fiber.}
+Take first a simple oriented loop \(g\) in \(U_i\). Carry an
+auxiliary copy of \(g\) once around the circle \(x_i\), tracing the
+torus \(x_i\times g\). Give the auxiliary loop weight \(w\) and
+the page tangle weight zero. Each passage through a strand of
+the tangle uses a crossing-change map that may have a pole at
+\(w=0\). The result is a Laurent series of operators with finite
+pole part,
+\[
+ T_g(w)=\sum_{j\in\mathbb Z} T_{g,j}w^{-j}.
+\]
+Theorem~\ref{eval:sweeps} and its proof give this construction for
+every oriented free homotopy class in \(U_i\). We recall the
+properties needed here.
+
+The coefficients have bidegrees \((2j,-2j)\) and commute on the
+unlifted tangle. At a common parameter \(w\) the series satisfy
+\(T_1=2\), cyclic invariance and, for \(g,h,b\) based at one point,
+\begin{equation}\label{eq:pseudo}
+ T_gT_hT_b-T_gT_{hb}-T_hT_{bg}-T_bT_{gh}+T_{ghb}+T_{gbh}=0
+\end{equation}
+in unlifted cohomology. The sweeps can be placed in any interior
+subsurface carrying the loops, even when other tangles are appended
+at the page ends. For simple loops and their powers the two actions
+of each coefficient, by precomposition and postcomposition on
+morphism cohomology, differ by a locally nilpotent operator.
+
+At a cut with \(m\) points the signed count is zero, since the lift
+trivializes the restricted Thom cocycle. Thus \(m\) is even. For
+the simple cuff \(g\), moved slightly into the page if necessary,
+each of \(T_g,T_{g^{-1}}\) has pole order at most \(m/2\).
+If \(m>0\), the coefficient of \(w^{-m}\) in their product is
+invertible up to grading shift in the lifted category modulo
+smaller widths. If \(m=0\), the constant term inserts the pair
+of opposite tori. These two cases account for the use of the
+same sweeps to eliminate positive widths and to evaluate the
+pairs at \(e\).
+
+\paragraph{The ring of lift-preserving operators.}
+A coefficient of \(T_g\) shifts the lift by \([x_i\times g]\).
+On a page with boundary, the orbit description in the proof of
+Theorem~\ref{thm:integration} allows us to check an identity
+homogeneous in these shifts after forgetting lifts, then take the
+summand for the specified shift. Indeed for two liftable tangles with chosen lifts, the
+unlifted morphism complex is a direct sum over shifts of the target lift by
+\(H^1(P_i,\partial P_i;\mathbb Z)\cong H_2(P_i;\mathbb Z)\).
+On the closed seam the lift space has loops measured by
+\(H^0(M;\mathbb Z)\). We therefore restore the lifts on the
+pieces before gluing and use only the lifted category on \(M\).
+
+Form the polynomial ring over \(k\) on symbols \(T_{g,j}\), one
+set for each page. Give each symbol pole degree \(j\) and homology
+degree \([g]\) in the \(i\)-th summand of \(\bigoplus_i H_1(U_i;\mathbb Z)\).
+The subring \(S^{\rm bal}\) of homology degree zero acts by
+endomorphisms on each lifted generator. Here balance means that
+the shifts in a product cancel separately on each page. Use the
+evaluation in \(F\) given by
+\[
+ T_{g,0}\longmapsto\operatorname{tr}\rho_i(g),
+ \qquad T_{g,j}\longmapsto 0\quad(j\ne0).
+\]
+Let \(D\) consist of all homogeneous elements of pole degree zero
+in \(S^{\rm bal}\) whose evaluation is nonzero. Put
+\(S=D^{-1}S^{\rm bal}\), and denote the kernel of evaluation on
+\(S\) by \(\mathfrak p\). In particular all denominators act in
+bidegree \((0,0)\).
+
+\paragraph{Trace identities.}
+We need two ways to express traces of arbitrary words. Reduction
+to simple curves will let us compare the two actions on morphisms.
+Reduction to a finite list of words will let us rescale all the
+series at once.
+
+For a cyclically invariant family of traces \(t_g\) with \(t_1=2\)
+satisfying \eqref{eq:pseudo}, the determinant
+\(p_g=(t_g^2-t_{g^2})/2\) is a multiplicative group character. By an identity inside a trace we mean that the two sides
+have equal trace after multiplication by any group element and
+linear extension. In this sense \(g^2=t_g g-p_g\), and polarization gives
+\begin{equation}\label{eq:polarized-Cayley}
+ gh+hg=t_g h+t_h g+(t_{gh}-t_g t_h)1 .
+\end{equation}
+These formal identities follow by applying \eqref{eq:pseudo} to
+\((g,g,h)\) for the quadratic relation and to
+\((g,h,b)\) for \eqref{eq:polarized-Cayley}. For multiplicativity,
+inside traces $\overline g=t_g-g$ satisfies $g\overline g=p_g$ and
+$\overline{gh}=\overline h\,\overline g$ by
+\eqref{eq:polarized-Cayley}, so \(p_{gh}=gh\,\overline h\,\overline g=p_h p_g\)
+inside traces. Taking the trace of the scalars and using \(t_1=2\)
+gives the claimed equality.
+
+Traces on a finitely generated group are polynomials in a finite
+list of traces. Indeed include a finite alphabet of generators and
+inverses, their squares and their two-letter words. In a longer word
+interchange adjacent letters by \eqref{eq:polarized-Cayley}, at the
+expense of shorter words, until repeated letters can be removed by
+the quadratic relation. It suffices to add the finitely many words
+without repetitions.
+
+On a surface, traces are also polynomial
+expressions in \(t_g\) and \(t_{g^2}\) for simple oriented curves \(g\). Resolve a
+transverse double point using \(t_{gh}=t_g t_h-p_h t_{gh^{-1}}\). The two smoothings decrease the intersection count, and determinants
+are products of those of oriented simple generators and their
+inverses. At the empty tangle sweeps have no poles, and their constant
+terms are the ordinary word traces, by this rule and the simple-curve
+case of Theorem~\ref{eval:sweeps} and its proof.
+
+\paragraph{Comparing the two actions.}
+For each \(f\in S^{\rm bal}\), we claim that the difference between
+its two actions on morphism cohomology is locally nilpotent. On
+an unlifted regular page, express the sweep series in terms of
+those for simple curves and their squares. Computing any one
+coefficient uses only finitely many indices, by the pole bounds
+on the source and target. The difference of the two evaluations
+of a polynomial belongs to the ideal generated by the differences
+on its variables. The actions all commute, and a finite sum of
+commuting locally nilpotent operators is locally nilpotent.
+For a balanced polynomial we can now restore the lifts.
+
+For morphisms on \(M\), cut around each page in
+\eqref{eq:cut-hom}. On internal cohomology at a given bar length
+the actions are those on the page factors with the index tangles
+appended. Their difference is locally nilpotent there. For any
+class in the realization, a sufficiently high power of the
+difference therefore lowers the maximal length of a representative.
+Iteration kills the class.
+
+\paragraph{Computing fractions.}
+Invert the endomorphisms from \(D\) on the chosen generators of
+\(\mathcal C(M)\), and take the perfect completion to obtain
+\(\mathcal Y\). Extend the cap modules by left Kan extension in
+their respective variances to obtain \(K_S^\pm\). This gives a
+map from the tensor in \eqref{eq:signed-integration} to
+\(K_S^+\otimes_{\mathcal Y}K_S^-\).
+
+On geometric generators, this construction takes ordinary fractions
+of the cohomology of both the morphism complexes and the cap
+values (Lemma~\ref{eval:fractions}). To see the role of local
+nilpotence, first invert a single \(f\in D\). Form the telescope
+of the iterated action of \(f\) on the target. Tested from compact
+objects it computes fractions for the target action. On these
+fractions the source action differs from the invertible target
+action by a commuting locally nilpotent operator. It too is
+invertible, by a geometric series finite on each element. Thus
+the telescope is right orthogonal to the cones of the arrows
+being inverted and represents the localized target. The opposite
+category gives the same description using the source. Applying
+a module extended by colimits to the corresponding telescope
+gives the fractions of its values.
+
+For finitely many denominators use their product. Passing to the
+filtered colimit over finite sets and taking the perfect completion
+gives the assertion for \(D\) or any subfamily. The differences
+of the two actions remain locally nilpotent on fractions.
+
+\subsection{Belt relations and common support}
+We want characters of \(\pi_1 U_i\) to descend to \(G_i\).
+The trace of a belt alone cannot tell the identity matrix from a
+nontrivial unipotent. Instead we test the belt matrix \(B\) against
+other holonomies \(A\). Since
+\[
+ 2\operatorname{tr}(AB)-\operatorname{tr}(A)\operatorname{tr}(B)
+ =\operatorname{tr}\bigl(A(2B-\operatorname{tr}(B)I)\bigr),
+\]
+vanishing for a basis of \(A\)'s forces \(B\) to be scalar.
+
+\paragraph{The four tests at a belt.}
+For a belt \(b\) of either compression, use the side carrying
+a Zariski dense image in Proposition~\ref{prop:markings}. Base
+four loops \(a\) there so that the matrices \(\rho_i(a)\) span
+\(M_2(F)\) and have nonzero trace. Both requirements are
+nonempty open conditions on \(\mathrm{SL}_2^4\). Push \(b\)
+slightly to this side and for each \(a\) form the series
+\begin{equation}\label{eq:belt-test}
+             (2T_{ab}-T_aT_b)T_{(ab)^{-1}} .
+\end{equation}
+The last factor cancels the lift shift. Its constant term at
+the chosen character is nonzero, since \(\rho_i(b)=I\).
+
+On the cap that compresses \(b\), each coefficient
+of \eqref{eq:belt-test} acts locally nilpotently on the cohomology
+of the localized module at each geometric generator. To see this,
+attach the round handle with belt \(b\) last. The test can be
+performed on a subsurface disjoint from the belt and from the two
+attaching disks, with zero net lift shift on that subsurface.
+Before attachment, the displaced copy of \(b\) bounds one of
+these disks. Thus \(T_{ab}=T_a\) and \(T_b=2\) on the coefficient
+at each index of the attachment bar. The pole bounds needed to
+compute a fixed coefficient of the test are uniform in the
+indices, since the subsurface misses both attaching sites.
+For the plus cap we perform the calculation in the given page
+orientation and reflect the zero action into the cap. The
+test therefore acts by zero on internal cohomology at each bar
+length. It lowers length on cohomology of the realization and
+so acts locally nilpotently. Taking fractions preserves this property.
+
+\paragraph{Support along a string of morphisms.}
+The support of a module over a commutative ring consists of the
+primes at which its localization is nonzero. We take the direct
+sum of all cohomological bidegrees for this purpose. The \(S\)-actions
+have even homological degree. If an element \(f\) acts locally
+nilpotently, the support lies in \(V(f)\). In particular the
+support of each morphism space between generators, as a module
+over \(S\otimes_k S\), lies on the diagonal, since every
+\(f\otimes1-1\otimes f\) acts locally nilpotently.
+
+Put
+\[
+ Z^\pm=\bigcup_l\operatorname{Supp}_{S} H^*K^\pm_S(l),
+\]
+where \(l\) runs through the geometric generators. These sets
+are closed under specialization, even without finite generation.
+Lemma~\ref{F:support} tests support of a derived tensor by
+assigning a joint prime to a string of indices. Its restriction
+to the rings acting on each factor must lie in that factor's
+support. At each morphism factor, diagonal support identifies
+the two copies of \(S\) modulo the joint prime. Thus the
+restrictions to all copies of \(S\) agree. If the bar retains
+external indices, the lemma gives a prime contracting there
+to a prime contained in the one being tested. Since the diagonal
+and \(Z^\pm\) are closed under specialization, a string of
+morphisms still has diagonal support at its ends, and a cap
+at one end bounds the support at the other by \(Z^\pm\).
+
+\begin{proposition}[Restriction of the pairing to width zero]\label{K:width}
+Let \(\mathcal Y_0\subset\mathcal Y\) be the full perfect subcategory
+generated by links disjoint from all marked cuts. Its inclusion induces
+an equivalence
+\[
+ K^+_S|_{\mathcal Y_0}\otimes_{\mathcal Y_0}K^-_S|_{\mathcal Y_0}
+        \xrightarrow{\;\simeq\;} K^+_S\otimes_{\mathcal Y}K^-_S .
+\]
+It takes the two vacua and each of their marked collar insertions to
+the same length-zero representatives.
+\end{proposition}
+
+\begin{proof}
+\emph{Successive width quotients.}
+Order the vectors of widths at the marked cuts by increasing
+total width, breaking ties arbitrarily. Starting with \(\mathcal Y_0\),
+adjoin the generators with each successive vector and take the
+full perfect subcategory they and the preceding generators span.
+Let \(\mathcal A\subset\mathcal B\) be one such step and let
+\(\mathcal Q\) be the perfect completion of \(\mathcal B/\mathcal A\).
+Choose a cut where the new width \(m\) is positive, and let \(g\)
+be the oriented cuff on one incident page. The element
+\[
+ v=T_{g,m/2}T_{g^{-1},m/2}\in S
+\]
+acts invertibly, with its degree shift, on each new generator of
+\(\mathcal Q\). Indeed this is the
+coefficient of \(w^{-m}\) in \(T_gT_{g^{-1}}\) in a narrow collar.
+By Theorem~\ref{eval:sweeps} and its proof, its cone is generated
+by factorizations through smaller widths with matching lifts at
+the intermediate tangles. Placing these factorizations in the
+whole link and moving a parallel collar back to the original
+cuff leaves all other widths unchanged. Hence the cone lies
+in \(\mathcal A\).
+
+\emph{Support of the pairing over the quotient.}
+Restrict \(K^\pm_S\) to \(\mathcal B\) and extend these restrictions
+to \(\mathcal Q\) by left Kan extension. The tensor of the
+extensions over \(\mathcal Q\) is the cofiber of the map from the
+pairing over \(\mathcal A\) to that over \(\mathcal B\). Indeed for
+\(x,y\in\mathcal B\) the diagonal triangle is
+\[
+ \int^{a\in\mathcal A}
+ \operatorname{Hom}_{\mathcal B}(a,y)\otimes
+ \operatorname{Hom}_{\mathcal B}(x,a)
+ \longrightarrow \operatorname{Hom}_{\mathcal B}(x,y)
+ \longrightarrow \operatorname{Hom}_{\mathcal Q}(\bar x,\bar y).
+\]
+Bars denote quotient images. The first arrow composes morphisms.
+Fixing \(y\), we obtain in the first term an object of
+\(\operatorname{Ind}(\mathcal A)\). By co-Yoneda the arrow is
+an equivalence when tested on \(x\in\mathcal A\). Its cofiber
+is therefore the projection of the representable at \(y\) to
+the right orthogonal of \(\mathcal A\) in
+\(\operatorname{Ind}(\mathcal B)\), which computes the quotient
+morphisms. Pairing this triangle with the two modules gives
+the asserted cofiber.
+
+For generating \(x,y\), both of the first two terms have
+diagonal support, hence so does the third. Kan extension tensors
+each cap module with these quotient morphisms and therefore
+preserves the bound \(Z^\pm\). Now compute the cofiber on the
+images of the new generators, which generate \(\mathcal Q\).
+There \(v\) is invertible, so we may use the ring
+\(S[1/v]\) at every index. If the cofiber is nonzero,
+Lemma~\ref{F:support} supplies a joint prime for some string of
+these indices. Its contractions to the copies of \(S\) along
+the string give a \emph{single} prime
+\begin{equation}\label{eq:one-support-prime}
+          P\in Z^+\cap Z^-,\qquad v\notin P .
+\end{equation}
+Lemma~\ref{lem:no-prime} rules it out. This proves the equivalence at every step,
+and their union computes the complete tensor since its bar uses finite
+strings. The specified classes already have width zero.
+\end{proof}
+
+\subsection{From a common prime to a polynomial character}
+\begin{lemma}[Vanishing on the common support]\label{lem:no-prime}
+For every marked cuff \(g\) and positive even \(m\), the intersection
+\(Z^+\cap Z^-\) is contained in
+\(V(T_{g,m/2}T_{g^{-1},m/2})\).
+\end{lemma}
+\begin{proof}
+Write \(v=T_{g,m/2}T_{g^{-1},m/2}\) and suppose
+\eqref{eq:one-support-prime} holds. We need a specialization to the
+chosen characters that retains information about poles. Let
+\(\mathfrak q\) be the largest homogeneous ideal contained in
+\(P\), for the pole grading. It is prime. Indeed in \(S/\mathfrak q\)
+two nonzero homogeneous elements have nonzero product, and
+comparison of highest degrees then gives the same for arbitrary
+nonzero elements. We still have \(v\notin\mathfrak q\). Moreover
+\(\mathfrak q\subset\mathfrak p\), since a homogeneous element
+with nonzero evaluation has degree zero and is invertible in \(S\).
+Thus the point \(\mathfrak q\) specializes to \(\mathfrak p\).
+
+\emph{Recovering trace series.}
+We first pass from balanced products to individual traces. On each
+page choose words \(d_\alpha\) representing a basis of \(H_1(U_i)\)
+and with \(\operatorname{tr}\rho_i(d_\alpha)\ne0\). Indeed the image of the commutator
+subgroup under a dense representation in \(\mathrm{SL}_2\) is dense. Its closure contains all commutators in \(\mathrm{SL}_2\), and these generate the
+group. Any homology representative may thus be multiplied by a
+commutator word to ensure nonzero trace. For a word \(a\) with
+homology coordinates \(r_\alpha\), put
+\[
+ c_{a,j}=T_{a,j}\prod_\alpha T_{d_\alpha,0}^{-r_\alpha}\in S.
+\]
+Here negative powers are shorthand within a balanced product.
+Replace each \(T_{d,0}^{-1}\) by
+\(T_{d^{-1},0}/(T_{d,0}T_{d^{-1},0})\). The full numerator then
+has homology degree zero, and each denominator belongs to \(D\).
+This normalization multiplies each series by a character of the
+homology group, so it leaves balanced products unchanged.
+
+In \(S/\mathfrak q\) the series \(\sum_j c_{a,j}w^{-j}\) have
+finite pole parts. They satisfy the trace identities, and
+\eqref{eq:belt-test} vanishes for the belts of \emph{both} caps.
+Here one must check identities coefficient by coefficient,
+since the formal symbols in \(S\) have no a priori pole bound.
+
+Choose generators \(l_+,l_-\) with
+\(P\in\operatorname{Supp}_S H^*K^\pm_S(l_\pm)\), respectively.
+Any homogeneous element acting locally nilpotently on either
+of these modules belongs to \(P\), hence to \(\mathfrak q\).
+For a fixed finite set of loops take pole bounds valid on
+both generators. They still apply with site indices appended
+away from the loops. Beyond the bound for \(a\), the numerator
+of \(c_{a,j}\) acts by zero, giving the finite pole assertion.
+Within the bounds, each coefficient of a trace or belt identity
+is a finite sum. In a trace identity all terms have the same
+homology degree, so the normalization supplies the same
+compensating factor to each. In a belt test no such factor
+is needed. Clearing denominators now gives a homogeneous
+balanced polynomial. For the trace identities it acts by zero
+on both generators. For a belt test it acts locally nilpotently
+on the cap that compresses the belt. In either case it belongs
+to \(\mathfrak q\).
+
+\emph{Rescaling before specialization.}
+At \(\mathfrak p\) all coefficients with nonzero index vanish.
+We rescale \(w\) so that one positive-index coefficient becomes
+a unit while all coefficients remain integral.
+
+Choose a valuation \(\nu\) of an algebraic closure of
+\(\operatorname{Frac}(S/\mathfrak q)\) dominating the local ring
+\((S/\mathfrak q)_{\mathfrak p/\mathfrak q}\). For all pages together
+take a finite list of words generating the trace functions as above
+and include \(g,g^{-1}\) from \(v\). Among the nonzero \(c_{a,j}\)
+on this list with \(j>0\) choose the minimum
+\[
+                 \mu=\min_{a,j>0}\nu(c_{a,j})/j.
+\]
+There are finitely many such coefficients, at least one since
+\(v\ne0\). They vanish at \(\mathfrak p\), hence \(\mu>0\).
+Take \(\gamma\) with value \(\mu\), for instance a \(j\)-th root
+of a minimizing coefficient. Substitute \(w\mapsto\gamma w\).
+The rescaled coefficients are
+\(\gamma^{-j}c_{a,j}\), of valuation \(\nu(c_{a,j})-j\mu\).
+For \(j>0\) this is nonnegative on the finite list, with
+equality at a minimizer. For \(j\leq0\) it is nonnegative
+for every word, and strictly positive for \(j<0\), since
+\(c_{a,j}\) was already integral. The polynomial trace
+recursions now give integrality also for \(j>0\) on every
+word. Each coefficient of a Laurent product is a finite
+sum, so reduction modulo the maximal ideal of the valuation
+ring respects the identities. The result is a family of
+polynomials in \(z=w^{-1}\), at least one of them nonconstant.
+
+The residue field of the valuation ring and \(F\)
+embed in a common algebraically closed field \(\Omega\) over
+\(\operatorname{Frac}(S/\mathfrak p)\). Undo the
+homology normalization by multiplying each polynomial by
+\(\prod_\alpha(\operatorname{tr}\rho_i(d_\alpha))^{r_\alpha}\).
+Denote the result by \(t_a(z)\). We have
+\[
+ t_a(0)=\operatorname{tr}\rho_i(a),\qquad
+ p_a=(t_a^2-t_{a^2})/2=1.
+\]
+Indeed \(p_a p_{a^{-1}}=1\) by multiplicativity, so \(p_a\) is a polynomial unit whose
+value at zero is one.
+
+\emph{Realizing the traces and descending to the base groups.}
+We must realize the resulting trace functions by matrices to
+apply Proposition~\ref{prop:pins}. Over
+\(\overline{\Omega(z)}\), quotient each page group algebra by the
+radical of the pairing \((a,b)\mapsto t_{ab}\), extended linearly.
+Cyclicity makes the radical a two-sided ideal. In the quotient,
+\eqref{eq:polarized-Cayley} holds as an identity of elements. Choose a
+word with \(t_a^2\ne4\), possible already at zero by Zariski
+density of \(\rho_i\). Its quadratic has distinct roots, so it
+yields complementary spectral idempotents \(e_1,e_2\) of trace
+one. Each diagonal corner is one-dimensional. Indeed for
+\(x=e_i x e_i\), the bilinear identity
+\eqref{eq:polarized-Cayley} gives \(2x=x+t_x e_i\).
+
+The trace pairing has rank at least four, since four words whose
+matrices span at zero have nonzero Gram determinant there.
+Hence some off-diagonal corner is nonzero. By cyclicity it
+pairs only with the opposite corner, and by nondegeneracy we
+can choose \(u=e_1ue_2\) and \(v'=e_2v'e_1\) pairing to one.
+Then \(uv'=e_1\) and \(v'u=e_2\), since each product belongs
+to a scalar corner and has trace one. These matrix units span
+the algebra. For instance \(x=e_1xe_2\) equals \((xv')u\),
+a scalar multiple of \(u\). This identifies the quotient
+with \(M_2\), carrying the trace to matrix trace. The group
+elements give a representation with determinant \(p_a=1\).
+
+At each belt \(b\), the factor \(t_{(ab)^{-1}}\) in
+\eqref{eq:belt-test} is nonzero at zero, by choice of the four tests
+and \(\rho_i(b)=1\). Consequently
+\(2t_{ab}=t_a t_b\) for all four test words. Their matrices still
+span, by their trace Gram determinant. Nondegeneracy of the matrix
+trace form makes the belt a scalar matrix. Its determinant is one and
+its trace at zero is two, so it is the identity. This holds for the
+belts of both compressions of every page because the two sets of
+equations hold at the same prime. The representations thus factor
+through \(G_i\), with polynomial traces specializing to the characters of \(\rho_i\).
+The rigidity of Proposition~\ref{prop:pins} now forces every trace
+to be constant. This contradicts the surviving coefficient and
+excludes \eqref{eq:one-support-prime}.
+\end{proof}

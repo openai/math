@@ -1,0 +1,317 @@
+\section{Stabilizer control}\label{D:remove}
+
+Framing at the incoming end leaves a $G$-action. Even
+after dividing by the ineffective center, this action
+need not be free. We want local freeness at $q_*$,
+but the individual pieces of a tree of charge $q_*$
+may have positive-dimensional stabilizers. We impose
+two conditions that pass from pieces to trees. At
+$q_*$ with no final marks, the first makes the image
+of a stabilizer in the first three factors finite,
+and the second makes the kernel of that projection finite.
+
+Recall that $q$ is the sum of all vertex charges,
+excluding final mark weights. Call the sum of the four
+coordinates of $q$ and of all the final mark weights
+the \emph{augmented sum}. It is unchanged when we
+replace an attached subtree by its weighted mark.
+
+\begin{lemma}[Stabilizers under composition]\label{D:removelem}
+By small supported perturbations in the Fredholm
+reductions, compatible on faces, we may arrange the
+following for the stabilizer $H\subset G$ of every
+framed solution tree of a through problem.
+\begin{enumerate}
+\item If $q_i<0$, the projection of $H$ to factor
+$i$ is finite.
+\item If the augmented sum is negative, then
+$H\cap SU(2)_D$ is finite.
+\end{enumerate}
+The first condition requires no perturbation. Any
+prescribed open and closed part of the solution set
+disjoint from the boundary and satisfying both
+conditions can be left unperturbed.
+\end{lemma}
+
+\begin{proof}
+On an unbroken main piece, an element fixing the
+configuration under change of incoming frame is
+represented by a parallel automorphism. Its projection
+to any factor of nonzero charge is central. Otherwise
+the two eigenspaces of the automorphism split the
+doublet bundle into complementary line bundles.
+Their first Chern classes are torsion on a rational
+homology sphere, so the second Chern number is zero.
+
+On a tree, stabilizer elements propagate along the
+through pieces by conjugation via the frame
+identifications and parallel transport. Indeed, the
+through edges are distinguished. A cylinder translation
+realizing a symmetry must vanish, by finite nonzero
+energy or by the stability marks. Gauge transformations
+also fix attachment positions, so unordered insertions
+do not affect the propagation. If $q_i<0$, some main
+piece has negative $i$-th charge, since cylinders and
+insertions have nonnegative charges. Its central
+projection proves~(1).
+
+For~(2), collapse the insertions to weighted marks.
+If the augmented sum is negative, some main piece has
+negative augmented sum, since cylinders and their
+marks contribute nonnegatively. Conjugation preserves
+the factor $SU(2)_D$, so~(2) on that piece gives~(2)
+on the tree. We can therefore work in face order and
+eliminate the remaining violations in the interior
+of each main problem. A violation for negative
+augmented sum means that $H$ contains a circle in
+$SU(2)_D$. This is a closed condition on configurations,
+since all such circles are conjugate and $G$ is compact.
+
+\subsection*{The index on a fixed locus}
+
+Consider an unbroken main solution with $m$ marks,
+negative augmented sum and a stabilizer $H$ containing
+such a circle. Centrality in every factor of nonzero
+charge gives $q_D=0$. Each mark has nonnegative weight
+with coordinate sum at least one, so
+\[
+                  d_0=q_A+q_B+q_C\le -1-m .
+\]
+We compute the index of the completed framed
+linearization on $H$-fixed vectors.
+
+In each factor of nonzero charge, centrality implies
+that $H$ fixes the full gauge deformation symbol.
+In a factor of zero charge the fixed adjoint bundle
+has vanishing first Pontryagin number. Indeed, it is
+the whole bundle if the projection is central and
+has rank at most one otherwise. The ASD contribution
+is therefore $8d_0-\dim\mathfrak g^H$. The incoming
+frame carries the adjoint action on its tangent space
+in the framed gauge quotient, so it cancels
+$-\dim\mathfrak g^H$.
+
+Let $r$ be the complex rank of the subbundle of $W_P$
+fixed by the parallel symmetries. It is at most eight,
+since the circle in $SU(2)_D$ fixes only one axis of
+$\mathbb R^3_D$. The real Dirac index on this subbundle
+is $-(r/2)d_0$. To see this, compute the degree-four
+Chern character as in Section~\ref{sec:equations}.
+Each gauge factor with central projection of $H$
+commutes with $H$ and thus acts on the fixed subspace.
+For a factor $i$ of nonzero charge this subspace
+is a sum of $r/2$ doublets, since the entire
+representation is a sum of doublets on that factor.
+Its contribution is $-(r/2)q_i$. A factor
+of zero charge with central projection contributes
+zero. If the
+projection of $H$ is noncentral, parallel symmetry
+reduces the structure group of that factor to the
+centralizer of the projection. This lies in a circle,
+and the resulting degree-two classes vanish rationally.
+Thus such factors contribute no rational characteristic
+classes of positive degree to the calculation.
+
+Including the marks and at most one path parameter,
+the fixed index is bounded above by
+\[
+                  (8-r/2)d_0+4m+1
+                  \le -4(1+m)+4m+1=-3 .
+\]
+
+\subsection*{Removing one orbit type at a time}
+
+To use the negative index we need equivariant
+perturbations that span the $H$-fixed cokernel.
+At a point whose stabilizer strictly contains $H$,
+equivariance could restrict the available values
+further. We therefore remove larger stabilizers
+first. We use thick sources and work in the germs
+of Section~\ref{D:faces}, before choosing the final
+auxiliary parameters for integration.
+
+Once the conditions hold on all proper faces of a
+main problem, the remaining forbidden points form
+a compact subset of its interior. Only finitely
+many stabilizer types can occur, even as the
+equations vary. Indeed, transport to one point
+identifies the stabilizer with the common stabilizer
+of all holonomy matrices and transported spinor
+values. In each of the matrix and spinor spaces a
+spanning subset of these tests suffices. The number
+of tests is thus bounded independently of the field.
+Padding by zeros, we obtain all such stabilizers in
+a single finite-dimensional representation of $G$.
+Finiteness follows from the orbit type theorem on
+its unit sphere, with the origin treated separately.
+
+Order the forbidden types by inclusion up to
+conjugacy. Once a type and all greater types have
+been excluded, they remain absent on a sufficiently
+small neighborhood of the solutions, since containing
+a conjugate of a fixed subgroup is a closed condition.
+For a maximal remaining type represented by $H$,
+every $H$-fixed solution has stabilizer exactly $H$.
+Indeed a closed subgroup of a compact Lie group
+cannot be properly contained in a conjugate of itself.
+
+Thick columns span the cokernel at each such point.
+This follows initially from Lemma~\ref{lem:path-glue}.
+We verify below that it persists after perturbation.
+In an interior slice,
+use cutoffs and averaging to obtain equivariant
+source variations whose values span the $H$-fixed
+cokernel. Indeed, extend a prescribed $H$-fixed
+value locally, multiply by a bump about the point
+and average over $G$. Normalize the bump to have
+integral one along the orbit, using Haar measure.
+As its support shrinks, the group elements contributing
+to the average at the point approach $H$, so the
+average approximates the prescribed value.
+Permutations of ordered marks add no isotropy,
+their positions being distinct. Choose finitely
+many variations by compactness, with supports
+away from the faces and the protected parts.
+
+On the fixed locus the equation with these additional
+parameters is transverse near the compact set of
+$H$-fixed solutions. In stabilized charts this
+means transversality to setting the auxiliary
+parameters to zero. Before adding the variations,
+the dimension of the $H$-fixed tangent space of
+the stabilized chart minus that of the $H$-fixed
+auxiliary space is the index computed above.
+Thus the universal fixed solution space has dimension
+strictly less than that of the variation parameters.
+A generic small parameter value misses its projection.
+
+Before choosing that value, extend the \emph{whole family}
+of source variations to the remaining problems, using
+the face extension formula of Lemma~\ref{lem:path-faces}.
+Keep the sources zero near protected parts. The
+compactness argument at the end of Section~\ref{D:faces}
+applies with the variation parameters included. In
+relatively compact patches of the reductions, sequences
+of solutions with parameters tending to zero have
+subsequences limiting to current solutions. Hence
+for sufficiently small parameters the new localized
+solution sets are compact and have the prescribed
+face identifications. Shrinking the patches before
+choosing the parameters gives the same sets for
+sufficiently small values. In particular no new
+$H$-fixed points elsewhere in these patches escape
+the transversality argument.
+
+\subsection*{Reduction at a perturbed solution}
+
+After this step the equation already has a
+configuration-dependent source at zero auxiliary
+parameters. In Lemma~\ref{lem:path-glue} the
+derivative of the source formula in the field
+vanished there. We must check that, with this
+derivative now present, we can still recenter
+the charts, move the cuts and choose new columns.
+
+\paragraph{Freezing the source}
+On each component freeze the source at its value
+at the new solution, in an interior gauge slice.
+For this verification add auxiliary frames as
+in Lemma~\ref{D:orientlem}. The transmission
+comparison for the frozen equation applies by
+that proof. Now allow the source to vary freely
+in a Sobolev space of order $\ell-1$ on thick
+regions, with fields of order $\ell$. Choose
+the regions large enough to contain all local
+source supports and enough columns for surjectivity.
+One can use regions with smooth boundary and
+sources of order $\ell-1$ supported in their
+closures, so that smooth interior tests are
+dense. The equation with this free source cuts
+out a smooth space as in the first step of
+Lemma~\ref{lem:path-glue}.
+
+\paragraph{Imposing the source formula}
+Write $x$ for the configuration, $v$ for the
+free source and $a(x)$ for the prescribed source,
+in the same slice. On the space just constructed
+it remains to solve
+\[
+                            v-a(x)=0 .
+\]
+Projection to $v$ has Fredholm derivative. Indeed,
+in the coordinates of the first step of
+Lemma~\ref{lem:path-glue} the source component
+complementary to the stabilizing columns is free,
+and the remaining coordinates are finite-dimensional.
+The derivative of $a$ at a sufficiently regular field
+is compact into equation order $\ell-1$. Its
+dependence on the field is through scalar observations
+and gauge changes, with values of higher Sobolev
+order. Compactness persists under the compositions
+and compact group averages used above, by continuity
+in derivative norm at equation order, or by the
+uniform higher-order bounds at regular fields.
+
+The residual equation therefore has Fredholm
+derivative. By density, adding finitely many
+smooth thick sources to its right-hand side makes
+it surjective. This recovers the stabilized charts.
+The same elimination on the completed vertex
+operators identifies the corresponding cokernel
+tests there. Removing the auxiliary frames loses
+none of the tests, since local sections of the
+frame bundles allow us to realize the source
+values at the base configuration by ordinary
+thick columns.
+
+\paragraph{Comparison with the completion}
+For this comparison we need derivatives of the
+source formulas on completed fields at regular
+base points. Fields of sufficiently high order
+on the completion have the required decay even
+without satisfying the equations. For instance,
+consider a field of order $\ell$ rescaled by
+$r^a$ with $a>0$ on an annulus of radius $r$.
+In the norm on a unit band the term with $j$
+field derivatives is bounded by $O(r^{a+j-2})$
+times the annular $L^2$ norm of those derivatives.
+For $j\ge2$ the power $a+j-2$ is already positive.
+For $j=0,1$ the derivatives are bounded and
+their annular $L^2$ norm is $O(r^2)$. Choosing
+the weight exponent $c$ below the resulting
+decay rates gives the same moving-coordinate
+and gauge estimates as before.
+
+To compare orientations at a through break,
+interpolate the source formula to the frozen one
+with the extra frames present. Keep the broken
+solution fixed and the formula split there
+throughout the interpolation. Local stabilization
+along this interpolation preserves the product
+orientation by Lemma~\ref{D:orientlem}.
+
+\paragraph{Regularity through the induction}
+The number of perturbation stages is bounded in
+advance by the number of problem types times the
+number of stabilizer types. At each stage use
+a finite cover of the current compact solutions
+and reserve higher Sobolev orders as in
+Lemma~\ref{lem:path-glue}. By shrinking the
+parameters at the higher orders we ensure that
+the fields about which we recenter have the extra
+regularity required. The charts at different orders
+agree near the compact zero set by uniqueness.
+The reserve depends on the depth of the successive
+cuts and extensions, independently of the size
+of the chart covers or the number of parameters.
+
+The same observations on thick regions, including
+the kernel coordinates, give partitions of unity
+near each new compact solution set. The normalizations
+remain transverse after shrinking, or one may use
+the scale and position observations directly on
+configurations. We may thus repeat the perturbation
+for each remaining forbidden type and then pass
+to the next problem in face order. This proves~(2)
+and the lemma.
+\end{proof}

@@ -1,0 +1,257 @@
+\section{Introduction}\label{sec:introduction}
+
+For a smooth closed manifold $X$, the Yamabe constant $Y(X,[g])$
+of a conformal class is the infimum of total scalar curvature among
+unit-volume metrics in the class. The smooth Yamabe invariant
+$Y(X)$ is the supremum of these constants
+\cite{KobayashiYamabe,SchoenVariational}.
+
+The standard four-sphere has Yamabe invariant $8\sqrt{6}\,\pi$, the
+largest possible value in dimension four. We compute the invariant
+for another smooth structure on the same topological manifold.
+
+\begin{theorem}\label{thm:main}
+There is a smooth homotopy four-sphere $X$ with
+\[
+                       Y(X)=-8\sqrt{2}\,\pi .
+\]
+For every smooth metric $g$ on $X$, its conformal class satisfies
+$Y(X,[g])<-8\sqrt{2}\,\pi$.
+\end{theorem}
+
+By Freedman's theorem $X$ is homeomorphic to $S^4$ \cite{Freedman}.
+The sign of the invariant distinguishes the two smooth structures,
+giving a negative answer to the smooth four-dimensional Poincaré
+conjecture. On $X$ the infimum within each conformal class is
+attained by the Yamabe theorem
+\cite{Yamabe,Trudinger,Aubin,Schoen,LeeParker}, but the supremum
+over classes is unattained.
+
+We obtain the two bounds from the negative part
+$R_g^-=\max\{0,-R_g\}$ of the scalar curvature. Monopole equations
+give the strict inequality
+\begin{equation}\label{eq:intro-strict}
+                  \int_X(R_g^-)^2\,dV_g>128\pi^2
+\end{equation}
+for every metric. Applied to the unit-volume Yamabe metric in a
+class, this gives the strict upper bound on its Yamabe constant.
+In the other direction, $Y(X,[g])\ge-\|R_g^-\|_2$ for every $g$.
+We construct metrics of uniformly bounded sectional curvature
+on $X$ that agree, on larger and larger compact sets, with a
+complete K\"ahler--Einstein metric on an open surface. Its scalar
+curvature is $-4$ and its volume is $8\pi^2$. The rest of $X$
+has volume tending to zero, so the integral in
+\eqref{eq:intro-strict} tends to $16\cdot8\pi^2$.
+
+\subsection{Scalar curvature and smooth structure}
+
+For closed simply connected spin manifolds in dimensions at least
+five, Stolz proved that the spin index obstruction of Lichnerowicz
+and Hitchin to positive scalar curvature is complete
+\cite{Lichnerowicz,Hitchin,Stolz}. In dimension four, Witten's
+monopole equations give further obstructions, notably through
+Taubes's nonvanishing theorem for the canonical class of a symplectic
+four-manifold with $b_2^+>1$ \cite{Witten,Taubes}.
+
+Rosenberg conjectured that a closed simply connected four-manifold
+admitting no metric of positive scalar curvature must either have
+a spin index obstruction or have $b_2^+\ge1$ and a nonzero
+Seiberg--Witten invariant \cite[Conjecture~1.19]{Rosenberg}.
+For ordinary Seiberg--Witten invariants, counterexamples
+with $b_2^+>1$ already follow from the work of Ishida and LeBrun.
+For instance, on the nonspin connected sum
+$K3\mathbin{\#}K3\mathbin{\#}\overline{\mathbb{CP}}^{\,2}$
+the ordinary invariants vanish, yet the Bauer--Furuta refinement
+yields $Y=0$ \cite[Theorem~A]{IshidaLeBrun}.
+
+A homotopy four-sphere
+is spin with vanishing signature and Dirac index, and
+$H^2(X;\mathbb Z)=0$ leaves no nontrivial line bundle whose
+Chern class could give a curvature bound. Theorem~\ref{thm:main}
+gives a counterexample with $b_2=0$.
+
+For both sharpness and nonattainment there is a close precedent
+on complex surfaces. LeBrun computed the Yamabe invariant of a compact
+complex surface of general type as $-4\pi\sqrt{2d}$, where $d$ is
+the square of the canonical class of its minimal model. Blowing up
+a minimal surface of general type leaves the value unchanged, but
+after any positive number of blowups every conformal class has
+strictly smaller constant \cite[Theorems~6 and~7]{LeBrunFour1996},
+\cite{LeBrunYamabe}. In our example the square $d=4$ belongs to
+the log canonical class on a compactification of the \emph{open}
+surface. On the closed manifold we obtain the obstruction from
+second Chern numbers of nonabelian bundles.
+
+\subsection{The sphere and the curvature bound}
+
+The construction starts with the degree-five del Pezzo surface
+$\overline{\mathcal M}_{0,5}$. We blow up an intersection of two
+boundary curves and contract their strict transforms. The other
+eight boundary curves give a divisor $D$ on the resulting orbifold
+$S$. The log canonical class $K_S+D$ is ample and has square four.
+This gives the complete metric with $\operatorname{Ric}=-g$
+on $S\setminus D$ and determines its volume.
+
+Truncating the ends gives a compact core with eight faces, each a
+circle bundle over a pair of pants. We join the faces in pairs
+by four pieces called bars. The remaining boundary consists of
+four three-tori, which we fill by copies of $T^2\times D^2$.
+Section~\ref{sec:topology} specifies the gluings and proves that
+the chosen meridians kill the fundamental group. The resulting
+manifold has Euler characteristic two and hence is a homotopy
+four-sphere. The gluing maps allow us both to compute a monopole
+degree and to close off the ends of the K\"ahler--Einstein surface
+at small volume and bounded curvature. We use different metrics
+for the two purposes.
+
+The unmodified monopole equations for a connection $A$ and a
+real positive-chirality spinor $\psi$ are
+\[
+                  D_A\psi=0,\qquad F_A^+=\mu(\psi).
+\]
+Here $\mu$ is a quadratic map to Lie-algebra-valued self-dual
+two-forms. Of the four $SU(2)$ gauge factors, three act in the
+defining doublet and the fourth in the real adjoint triplet.
+Including positive spin, the spinor representation is a real
+form of the tensor product of four doublets and a triplet.
+In \cite{paperD} we prove the sharp inequality
+(Theorem~\ref{thm:moment})
+\begin{equation}\label{eq:intro-purity}
+                       |\mu(\psi)|^2\ge |\psi|^4/24 .
+\end{equation}
+
+The four second Chern numbers form the charge $q$ of the gauge
+bundle. At $q_*=(-1,-1,-1,0)$ the equations have real index zero.
+For every metric we obtain a solution at \emph{some} charge
+$q\le q_*$ in componentwise order. The integrated Dirac identity,
+Chern--Weil theory and~\eqref{eq:intro-purity} express the excess
+in~\eqref{eq:intro-strict} as a sum of nonnegative terms.
+
+To see why equality is impossible, suppose all those terms vanish.
+The triplet would be flat and the spinor parallel. In a parallel
+frame for the triplet, equality in~\eqref{eq:intro-purity} makes
+the three components of the spinor linearly independent. Yet
+the four doublet bundles all have second Chern number $-1$ and
+none can split into lines. Each has full $SU(2)$ holonomy.
+A character bound for their joint holonomy allows at most two
+independent parallel sections of their tensor product.
+Sections~\ref{sec:equations} and~\ref{sec:curvature} give this
+argument and deduce Theorem~\ref{thm:main} from the count and
+the geometric limit.
+
+\subsection{Why one count suffices}
+
+Varying a metric can produce instanton bubbles and lower the
+charge of the limiting solution. To obtain existence for every
+metric we use the comparison theorem of \cite{paperD}. An
+\emph{endpoint} consists of a metric and the equations above,
+possibly with a smooth gauge-equivariant zeroth-order term linear
+in $\psi$ and independent of $A$ added to the Dirac equation.
+It is \emph{clean} if the moduli space at $q_*$ is compact with
+trivial effective stabilizers and there are no solutions at
+$q\le q_*$ with $q\ne q_*$. The signed Fredholm degrees of any
+two clean endpoints on $X$ agree by Theorem~\ref{D:poly}(1). If the ordinary equations at some metric had
+no solution at any $q\le q_*$, they would give a clean endpoint
+of degree zero.
+
+The main part of this paper, Sections~\ref{sec:orbit}--\ref{sec:cone},
+constructs a clean endpoint of degree $\pm1$ modulo three
+(Theorem~\ref{thm:existence}). This computation uses the moment
+estimate and orientation conventions of \cite{paperD} and is
+independent of its comparison theorem. In turn, \cite{paperD} uses
+this nonzero count on $X$, there denoted by $E$, to obtain
+infinitely many distinct smooth structures on the four-sphere
+with uniformly negative upper bounds on their Yamabe invariants.
+An independent construction using Khovanov homology is given
+in \cite{paperX}.
+
+\subsection{Computing the degree}
+
+We make a distinguished spinor parallel on most of $X$ by
+modifying the Dirac operator. We then cut where all solutions
+are close to this local model. The relative degrees on the
+pieces are easier to compute because their spinors have
+prescribed boundary values. Two symmetries of order three
+enter the proof, one to justify this cut and one to evaluate
+the last relative degree.
+
+\emph{A canonical spinor.}
+An orthogonal complex structure splits the moment into Hermitian
+and complex parts. When the complex part vanishes, equality
+in~\eqref{eq:intro-purity} at a fixed positive norm singles out
+one compact gauge orbit. The complexified orbit has Lagrangian
+tangent space, the feature of an Airy structure used here
+\cite{KontsevichSoibelman,HadaszRuba}.
+The compact orbit has a finite stabilizer. The first symmetry
+cyclically permutes the three gauge doublets over the identity
+of $X$. Modulo three it suffices to count fixed gauge classes.
+In their equations the group reduces to $SU(2)\times S^1$
+and the stabilizer of the canonical spinor becomes trivial
+(Section~\ref{sec:orbit}). A spinor sufficiently close to the
+reduced orbit therefore determines a unique gauge on a collar.
+
+\emph{Cutting in a collapsing metric.}
+On regions we call calibrated, an almost K\"ahler structure and
+a prescribed connection on its canonical line give an exact
+parallel solution of the modified equations. At $q_*$ we bound
+both the anti-self-dual energy and the integrated squared distance
+to the canonical orbit on the calibrated region by a constant
+times the volume of its complement, including transition collars
+(Section~\ref{sec:calibration}). To obtain
+this bound we subtract a covariant derivative from one of the
+currents in the energy identity. The error due to nonintegrability
+then vanishes to second order at the parallel solution and can
+be absorbed. A discrete charge term in the same inequality
+excludes every strictly lower charge.
+
+Small total error alone would give little control on a collar
+of vanishing volume. We cut where the bound remains small after
+multiplication by the number of sheets of a local cover of
+bounded geometry. On this cover the fields are close to the
+model. In the gauge fixed by the spinor, the Dirac equation
+determines the connection algebraically. The remaining
+second-order equation has a coercive linearization. This allows
+us to deform matching across the cut to Dirichlet conditions
+on both sides while keeping solutions close to the model on
+a collar of fixed width. Theorem~\ref{thm:cutting} then factors
+the signed degree up to a common sign.
+
+\emph{From four caps to three polygons.}
+One bar carries two different pants decompositions of a
+once-punctured torus. By removing a calibrated block, varying
+the data on the cut and regluing, we compare degrees with a
+filling in which the decompositions agree
+(Section~\ref{Esec:geometry}). This joins two of the cap disks.
+To see the resulting geometry, start at a corner of the core
+and follow one cusp direction along a bar to the next corner.
+There turn and follow the other cusp direction. Each circuit
+carries a two-torus of angular coordinates and surrounds a cap.
+Cutting along the circuits gives three products of a polygonal
+disk with a two-torus. The calibrated complement contributes
+one regular solution.
+
+The edge directions of a polygon lie in the Lie algebra of its
+torus. A real Monge--Ampère construction lets us split one turn
+into two, preserving the total turning angle and the absolute
+degree (Section~\ref{sec:polygons}). Two polygons turn through
+$2\pi$ and deform to an ordinary square, again with one regular
+solution. The third collar develops around the square through
+$3\pi$.
+
+\emph{The last polygon.}
+Rotation of its disk through $2\pi/3$ advances the development
+by a half-turn. We first restrict the count to fields invariant
+under torus translations, then use this second cyclic symmetry
+to pass modulo three to the quotient disk (Section~\ref{sec:cone}).
+There are six possible actions on the gauge fiber at its cone
+point. Varying the twist on the charged line shows that three
+give equal degrees with the \emph{same sign}. Their sum drops
+out modulo three. For the other three we change the cone angle
+from $2\pi/3$ to $\pi$ and compare with the ordinary square
+modulo a half-turn. Its unique regular solution descends for
+exactly one of those three actions. This proves nonvanishing
+on the original filling.
+
+Section~\ref{sec:degeneration} returns to that filling, with the
+original gluing maps, to construct the metrics approaching
+equality in~\eqref{eq:intro-strict}.

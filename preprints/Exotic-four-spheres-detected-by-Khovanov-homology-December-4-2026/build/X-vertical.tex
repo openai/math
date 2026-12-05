@@ -1,0 +1,1000 @@
+\section{Reduction to the boundary of the knot exterior}\label{sec:vertical}
+
+The neutral summand still involves the entire skein module of
+each knot piece. We shall evaluate the knot exterior at its
+pinned projective local system, leaving the transport across
+the extra handle free. This gives a map of closed evaluations
+(Theorem~\ref{thm:vertical-reduction}). It preserves the vacuum
+and commutes with expansion from separated colors to a single
+color. In particular we can fix the companion and link characters
+throughout that expansion.
+
+The knot exterior and its extra handle meet along the peripheral
+torus. Why not simply cut there? To isolate the neutral summand
+we inverted sweeps on a Heegaard surface, and the change of cut
+removes precisely that surface. The restriction to external words
+in Theorem~\ref{ch:reduce} lets us transfer the denominators to
+the two ends of a pair of compression bodies. Once there, they
+are unaffected by interchanging two disjoint handle attachments.
+The new intermediate surface is the peripheral torus.
+
+We carry out this interchange in a model built from solid tori
+$x\times D$ over transverse disks $D$ in the bar $x\times H$.
+We call the resulting categories and caps \emph{vertical}.
+We first compare them to the neutral summand. After changing
+the cut we use parallel transport between these same disks to
+evaluate the knot piece.
+
+We use the signed conventions for the circle factor \(x\), the empty
+configuration \(e\) with trivial lift, and the cuts of the three bars
+\(03,12,45\). A cap is the module of a bordism on its boundary categories.
+Pairings of modules below are derived coends over those categories. We
+suppress opposites in a displayed tensor when the two sides of the cut
+determine the variances. In particular a reflected input at an evaluation
+takes the dual value. All the bar constructions retain the unit entry that
+represents the vacuum.
+
+\subsection{Comparing the two localizations at the vacuum}
+
+In the separated calculation, Proposition~\ref{ch:neutral-comparison} identifies the neutral summand using vacuum-generated
+categories on the splitting surfaces \(x\times\Sigma\), on the external
+seams, and in the polygon balances. Write \(W^e\) for this restricted
+sewing with the indicated denominators. The superscript refers to the
+vacuum. On the Heegaard cut there are two denominator systems to compare.
+The individual system tests one primary color at a time, using the
+sweeps of Theorem~\ref{eval:sweeps}. The total-residue localization
+of Section~\ref{eval:eye} tests simultaneous residues and differences
+of primary weights on all colors at once. Both tests use the same pin and the same set of external
+words. The tests can involve several bars in a single polynomial.
+
+For an external word \(g\) let \(p_{g,i}\) be the value at the primary
+weight \(z_i\) of its paired sweep at the vacuum object. To form \(W^{\rm red}\),
+take the vacuum-generated subcategory on \(x\times\Sigma\) with its full
+Hom complexes and invert, separately for each \(i\), the polynomials in the
+\(p_{g,i}\) that are nonzero at the pin. The coefficients of these
+test polynomials belong to the constant coefficient ring in bidegree \((0,0)\).
+Extension to the weight base carries this denominator set along. Retain the original leg
+localizations, including the joint tests for legs on a single piece,
+and the vacuum restrictions in the other cuts. Over the discrete valuation
+ring use polynomials whose reductions are nonzero at the residue pin.
+We keep the denominator set when extending the ground unless an additional
+localization is specified. Both denominator choices here are made on the
+unrooted vacuum sewing. On the overlap the comparison runs from the
+individual localization to the total-residue localization. By
+Proposition~\ref{ch:neutral-comparison}, the latter vacuum summand can
+also be computed by taking charge zero in the rooted sewing and then
+taking sign invariants.
+
+\begin{lemma}\label{lem:vertical-bridge}
+With individual denominators the separated vacuum sewing $W^e$ is
+\(W^{\rm red}\), and on the lattice it specializes at \(r=0\) to the
+tensor of the corresponding one-color sewings. In characteristic zero
+choose distinct slopes \(\alpha_i\) and use \(z_i=\alpha_i z\) on the affine ray.
+On the overlap \(z=r^{-1}\) there is a map from \(W^{\rm red}\) to the
+vacuum sewing with total-residue localization. On the affine chart the vacuum comparison commutes with
+expansion at $z=0$, where all colors coincide. The maps on
+each chart commute with the intrinsic simultaneous shift.
+
+Let \(\xi\in H(V_I)\) be a class in the original closed evaluation
+at the separated colors \(I\). Suppose the restriction of \(\xi\)
+to the overlap comes from a lattice class \(\widetilde\xi\), and
+that its image in the full rooted sewing with total-residue
+localization is affine horizontal. Project this image to charge zero in every
+color. The resulting class is invariant under the root signs. Its
+collision, read in the unrooted single-color neutral summand, agrees
+with the collision of the image of \(\widetilde\xi\) under the
+lattice neutral projection, taken through \(W^{\rm red}\) on the overlap.
+\end{lemma}
+
+\begin{proof}
+At the vacuum a loop may be drawn in a surface band with all its crossings
+internal to the band. There is no old strand through which the sweep must
+pass. Its expansion in the auxiliary weight \(u\) is regular at every
+primary. Equivalently one resolves to simple loop insertions before
+including the surface in the closed page. In the individual test all
+negative Laurent coefficients therefore vanish. The coefficient
+of $(u-z_i)^j$ has quantum degree $2j$, positive for $j>0$.
+Every test polynomial of bidegree zero in the Laurent
+coefficients therefore reduces to a polynomial in the \(p_{g,i}\). This proves equality of the
+fraction calculations on the vacuum and its modules. In the total-residue localization
+the residue with factor \((u-z_i)^{-1}\) and exponent zero at the other
+colors is precisely \(p_{g,i}\). Hence all these individual vacuum
+denominators are already units there.
+
+Regularity gives the same comparison before inverting weight differences.
+When weights coalesce the primary values agree, and every primary at the
+merged color is represented by one of the original primaries. At finite
+orders of the displacement the corresponding localized comparisons can
+therefore be tested on reduction, since the displacement ideal is
+nilpotent. This proves compatibility with the infinitesimal shift and
+with expansion, taking inverse limits on the merged side before inverting
+the internal differences. On the lattice the pure insertions reduce to
+the corresponding insertions on their own tensor factors.
+
+On the overlap, first use both denominator sets. The localized arrows
+are endomorphisms of geometric generators. In the orthogonal charge
+decomposition they and their cones lie in their own summands, so extension
+by fractions preserves each summand. The two localization maps therefore
+commute with the neutral projection. The rooted image of the unrooted
+input is sign-invariant, and neutral projection preserves that invariance
+since changing signs fixes charge zero in each color. The vacuum
+calculation above shows that the total-residue localization on this
+summand already inverts the individual denominators. By
+Proposition~\ref{ch:neutral-comparison} the inclusion of the neutral
+summand at the single-color end is split injective on sign invariants. The two expansions agree
+because at every finite order their comparisons agree before the internal
+differences are inverted, and each class involves only finitely many
+powers to clear.
+The substitution of the chosen ray is made on these finite-order
+comparisons. The projection
+preserves affine horizontality by Proposition~\ref{ch:global}.
+Lemma~\ref{eval:horizontal} therefore makes the expansion constant.
+\end{proof}
+
+\subsection{Placement in transverse disks}
+\label{subsec:vertical-placement}
+
+To cut off the knot exteriors from a bar $x\times H$ we shall change
+the compression presentation of $H$. Fix the oriented circle $x$
+in that bar and write $e$ for the empty configuration with its trivial
+lift in each lift group. Set
+\[
+ \mathscr B=C(x\times D^2;e),\qquad \mathbf V(U)=\int_U\mathscr B
+\]
+for an oriented collared surface $U$. The ends in $\mathscr B$ are
+fixed to be $e$ and we take the entire category at those ends. The
+oriented disk operations place objects in disjoint transverse disks.
+The allowed embeddings include translations of $x$ depending on
+the transverse point. Composition of embeddings gives the composite
+placement in the three-manifold, so we obtain a comparison
+\[
+                 j_U:\mathbf V(U)\longrightarrow C(x\times U;e).
+\]
+Objects placed in finitely many disks, with their geometric lifts,
+generate $\mathbf V(U)$ under perfect closure. For any specified
+cuts in $U$ the supporting disks can be shrunk and moved into their
+complement. This gives a placement comparison with the width-zero subsystem
+for those cuts.
+
+\begin{lemma}[Transverse excision]
+\label{lem:vertical-excision}
+If every component of $U$ has boundary, $j_U$ is fully faithful.
+For a cut along arcs or circles, the morphism complexes
+in $\mathbf V$ are the coends over the categories of the cut
+collars given below. Both adjoints on a band are given by reflection with
+degree shift zero. The placement comparisons preserve collar
+actions and balances.
+\end{lemma}
+\begin{proof}
+Use ordinary oriented factorization homology in perfect categories
+\cite{AF}. Excision presents the category
+on a glued surface as a relative tensor product. For objects
+placed to either side of a separating cut, write $(v,w)$ and
+$(v',w')$ for the two pairs of inputs. Once the collar category
+is rigid, the Hom between their images is
+\[
+ \int^{b\in\mathbf V(\text{cut collar})}
+  \operatorname{Hom}(v b,v')\otimes\operatorname{Hom}(w,bw').
+\]
+At a self-gluing the two collar actions are on the same piece
+and the integrand is $\operatorname{Hom}(v b,bv')$.
+These are derived coends. To obtain the formula, resolve the relative
+tensor by its two-sided bar, move the acting entries across the Hom
+by adjunction and contract representables by co-Yoneda. For an arc
+the band adjoints are the actual adjoints in the solid torus. The two
+end shifts in the bend formulas vanish at empty ends.
+
+Choose disjoint collared arcs cutting $U$ into disks. In the actual
+Hom formula for two disk placements off an arc, the index at that arc
+is the entire Hom category of the band $x\times I$ between the two
+configurations induced by the objects. Both configurations are $e$.
+The thickened seam is a solid torus and its category is exactly
+$\mathscr B$, the index in the vertical Hom formula. The two
+computations agree on a disk. At each successive cut they use
+identical coends, since appending a geometric arc-band entry amounts
+to another disk placement. This proves the assertion on generators
+and then on their perfect closure. In particular the vertical annulus
+maps fully faithfully into the actual band. Reflection carries disk
+placements in this band to disk placements, so its image is closed
+under both adjoints also on the perfect closure. The unit and counit
+comparisons restrict by full faithfulness. This supplies the rigidity
+used by the Hom formula at a circle. All the formulas identify the
+actions by placement in the same collar, and the balance by joining
+the two adjacent collars.
+\end{proof}
+
+\paragraph{Compression caps}
+For a product $U\times I$ take the vertical Hom as its cap on the
+double. In a chosen presentation by products and attachments, compose
+these caps by derived coends. On a product,
+$j_U$ induces the map to the actual cap on morphisms.
+On a composite, apply these maps to the factors and send
+each index of the coend to its image under placement. Moving an entry through the double
+in the two possible directions uses the mates of the same collar
+action. Lemma~\ref{lem:vertical-excision} respects these adjunctions,
+so the cap maps preserve both balances. This is the product-cap
+calculus of \cite{paperF} at the trivial configurations. It preserves
+the empty tuple and the length-zero identity. A diagonal collar can
+be inserted at a closed edge by co-Yoneda. The two orders of
+contracting an intervening collar agree by Fubini.
+
+\begin{lemma}[Disjoint handle attachments]
+\label{lem:vertical-handle-swap}
+Consider two systems $a,b$ of three-dimensional $1$-handles with
+disjoint feet on a closed surface $U$. Denote the resulting boundaries
+by $U_a,U_b,U_{ab}$. The two composites
+\[
+ U_a\longrightarrow U_{ab}\longrightarrow U_b,\qquad
+ U_a\longrightarrow U\longrightarrow U_b
+\]
+have equivalent vertical caps as pointed modules on their exterior
+boundaries.
+\end{lemma}
+\begin{proof}
+Write the surface as the union of the foot disks and their
+common complement. On this complement the collar gives the
+diagonal bimodule. At a pair of disks the handle ball gives a
+kernel from the disks to the tube that replaces them. This
+kernel is linear over the two boundary bands. In particular it
+defines a functor to Ind-objects, which we can tensor with the
+identity functor on the complement, balancing over the bands.
+
+Composing this replacement with the collar Hom amounts to
+precomposition in one variance and extension of the collar
+presheaf in the other. In both cases the calculation contracts
+the diagonal by co-Yoneda, as in the reassociation preceding
+Lemma~\ref{cap:product}. Each band here has a single end
+configuration, so the contraction introduces no grading shift.
+
+Now perform this calculation on both sets of feet. In the
+composite over $U_{ab}$ we add $b$ and undo $a$. In the one
+over $U$ we undo $a$ and add $b$. Both coends thus pair the
+same three kernels, namely the common diagonal, the reversed
+kernel for $a$, and the forward kernel for $b$. Only the order
+of integration changes. Fubini gives the equivalence and
+carries the empty tuple and its identity to themselves.
+In particular, when attaching disjoint handles to a closed
+boundary of a cap we may take any one of them last.
+\end{proof}
+
+\paragraph{Comparing word values on the two boundaries}
+For a closed word $g$ on $U$ and a primary color $i$, let $p_{g,i}$
+denote the value at $i$ of the paired sweep. On disk placements the sweep
+is regular at $z_i$, since the word, drawn in a surface band even at its
+self-crossings, can avoid the shrunken supporting disks. There are
+then no passages through the inputs. Its endomorphism has bidegree
+$(0,0)$ and preserves the lift. On a surface with boundary,
+Lemma~\ref{lem:vertical-excision} identifies it with the actual
+paired insertion. Hence these operators commute, depend only on free
+homotopy, and obey the squared-trace identities of punctured surfaces.
+On morphism cohomology the difference
+between precomposition and postcomposition by the insertion
+is locally nilpotent by Theorem~\ref{eval:sweeps}.
+
+For a closed surface perform the insertion off a small puncture and
+include the result into $\mathbf V(U)$. Two choices disjoint from a
+fixed drawing can be compared on a surface with both disks removed,
+shrinking the punctures first. At each short stage of a homotopy of
+the drawing or motion of its supporting disks there is a common
+puncture. The preceding comparison at the endpoints of successive
+stages proves independence. For the end actions cut along a puncture
+circle disjoint from the word and the placements. With geometric
+annular entries fixed, the length-preserving actions in the Hom bar
+are the two readings on the punctured surface with these entries
+appended. Their difference acts locally nilpotently there, hence also
+on each term of the internal cohomology page, using the tensor
+filtration over the weight base. For a class of finite bar length
+some power therefore lowers its leading length. Iteration gives
+local nilpotence on the coend. Consequently localization by the
+indicated word polynomials computes ordinary cohomological fractions
+on geometric inputs, also for joint tests on several cuts.
+
+In a compression cap, a word on the old boundary away from the feet
+and the corresponding word on the new boundary have equal readings
+at every point of support contributing to the bar. Indeed put the
+feet on the original collar simultaneously. At fixed geometric
+indices at those feet the two readings act through opposite ends of
+the old-boundary Hom with the indices appended. Their difference is
+locally nilpotent as above. Now cut the new boundary along the belt
+of a handle. If two words become freely homotopic after capping
+the two new boundary circles by disks, their values too agree
+on support. Take that handle last by
+Lemma~\ref{lem:vertical-handle-swap}. The readings then compare on
+the old boundary with the two disks filled. The finite-length
+argument again passes the equality on support to the cap coend.
+Exterior fractions preserve both support bounds. These are the
+vertical forms of the compression and composition tests of
+Section~\ref{ch:width}.
+
+\paragraph{Change of coefficients}
+At $r=0$, deleting all but one color in turn identifies a disk
+placement with the tensor of its single-color placements. The
+relative tensor formulas give the same identification on surfaces.
+To compare denominators, insert the word outside the disk supporting
+an input. A deletion may turn the input into a complex, but the same
+exterior arrow acts on its terms and its invertibility extends
+through perfect closure. Conversely the separate disk generators
+can be placed at disjoint sites. At a coincidence the summed lifts
+and the coalesced primaries send the readings to the corresponding
+readings on the shorter list. Every shorter placement comes from the
+surviving colors. At finite orders of a collision the compared
+denominators become invertible by reduction and the finite order
+filtration. Thus placement, supports and caps have the finite-order
+comparisons before expansion. This applies also to infinitesimal
+translation and, in one color, to base change retaining the
+denominators of good residue. Because the maps are induced on the
+placements and the bars, they compare also the disjoint-handle
+interchange and the collar contractions.
+
+\subsection{The vertical model of the neutral gluing}
+\label{subsec:vertical-gluing}
+
+Write $B_H=\mathbf V(\partial H)$ and $A=\mathbf V(\Sigma)$, taking
+the tensor of the corresponding categories for the three bars.
+On $\partial H$ invert the cuff tests at $a,b,d$ and the specified
+joint tests within each seam piece. Write $B_H^b$ for this
+localization. On $\Sigma$, write $A^a$ for localization at the leg
+tests and the joint external word tests taken individually in each
+primary color. In the valuation-ring calculation use the tests of
+good residue. At the exterior face the passage from a seam coordinate
+to the coordinate of its own bar preserves the fiber direction,
+although the peripheral section may shear. We transport the band
+action when feeding an argument from a polygon into a match or slot.
+
+The leg localization can be performed in the pants presentation.
+A leg insertion on a pants input can equally be applied to
+the band object appended at that leg. Thus inverting the leg
+arrows on the pants makes the corresponding band arrows act
+invertibly, so the gluing descends to the localized band. Conversely, on a glued tuple the
+arrows so inverted are precisely the designated leg arrows, with
+arbitrary geometric entries on the remaining pieces. The universal
+property of the quotient by their cones gives the identification
+slot by slot. This imposes joint leg conditions only for the
+specified pieces. The actual vacuum-generated pants and band inputs
+at slots and matches may therefore be used to form objects in
+$B_H^b$. Indeed the Hom comparison on the open pieces is fully faithful by
+Lemma~\ref{lem:vertical-excision} and stays so on taking the same
+fractions. This preserves the slot actions of the endomorphism
+algebras of the vacuum. The calculation of $B_H^b$ itself uses the
+whole vertical band in the pants presentation.
+
+\begin{lemma}[Localized comparison at a closed surface]
+\label{lem:vertical-neutral-face}
+In the separated systems the leg-localized comparison on $\partial H$
+and $\Sigma$ is fully faithful into the actual width-zero category
+and identifies its image with the factor generated by the vacuum.
+The assertion holds on the separated lattice and in the one-color
+system over the valuation ring.
+\end{lemma}
+\begin{proof}
+The offset of a cuff charge is its transverse coefficient in the
+basis of fiber and peripheral section. On a transverse disk the
+parallel-core reduction generates the separated category using
+parallel powers of the regular fiber with total signed class zero in
+each lift group. A determinant row is a summand of a blue power,
+and on the solid torus there is no second-homology ambiguity between
+lifts with the specified ends. These placements have zero offset
+at every cuff of a pair of pants. The charge decomposition in Section~\ref{ch:offsets} shows that the zero-offset part is generated by the
+vacuum. The fully faithful image of the vertical pants contains that
+vacuum and is contained in its offset block, so equals that block.
+In an acting annulus the band charges of offset zero are the charges
+parallel to $x$. For each such charge
+with trivial signed class in every color, the torus-band
+calculation gives vertical parallel powers generating that
+charge summand. In the unrooted category we use the corresponding
+summands indexed by sign orbits. This identifies
+the appropriate band subcategory as the vertical one.
+
+In the Hom coend for two glued zero-offset tuples a contributing
+band charge must have offset zero at both incidences, by orthogonality
+of the pants blocks. The two axes are parallel. Hence these are just
+the vertical band entries identified above, and the vertical and
+actual Hom coends agree, also at a self-gluing. The zero-offset pants
+tuples generate the whole vacuum factor by the charge decomposition.
+This proves the image assertion and full faithfulness with the same
+unrooted charge input over each of the specified coefficients.
+\end{proof}
+
+\begin{proposition}[Vertical computation of the neutral gluing]
+\label{prop:vertical-neutral-gluing}
+In $W^{\rm red}$ one may compute the handle coefficient by vertical
+compression caps, pairing the two sides over $A^a$ and localizing
+the exterior face over $B_H^b$. The exterior slots, matches, disk
+polygons and cable use their given vacuum evaluations. In separated
+systems the result agrees with $W^{\rm red}$ compatibly with the
+vacuum and the coefficient and collision comparisons.
+\end{proposition}
+\begin{proof}
+Use the negative compression with all its handles attached directly
+to the lower collar. On the positive side of a knot bar first
+construct the positive handlebody of the knot splitting as a ball
+with handles, then attach the extra handle. In the third bar use the
+product $\Sigma_{1,1}\times I$ of the once-punctured torus with the
+interval. Compare the two computations by passing through a third one.
+Use vertical caps, but pair them only over the endomorphism algebra
+of $e$ in $A^a$. Placement maps this pairing to $W^{\rm red}$.
+Including $e$ in $A^a$ maps it to the full vertical pairing. We
+prove that both maps are equivalences.
+For the map to the actual computation, compare caps by placement
+before localization, then take the joint primary fractions at the
+vacuum on $\Sigma$ and the leg fractions at the exterior. These are
+maps on the entire exterior face, so they preserve its balances
+with the slot and match inputs.
+
+At the splitting surface the map on vacuum endomorphisms is an
+equivalence by Lemma~\ref{lem:vertical-neutral-face}, followed by
+the additional fractions. On the positive caps the comparison on
+vertical inputs is already an equivalence before localization. For
+a product the calculation is a Hom on its open half-surface and
+uses Lemma~\ref{lem:vertical-excision}. Start the initial ball with
+its disk product presentation. Each attached handle introduces the
+same full disk band $\mathscr B$ at the feet, with geometric indices
+appended to disk-placed inputs. Induction compares the caps on
+those inputs. This argument needs only the values of the initial
+ball cap on the indicated objects.
+
+For the negative compression the collar lies on a closed
+surface, so the Hom comparison requires localization.
+First fix all geometric indices at the feet.
+Move disk placements, including appended foot entries, off the cuffs
+on the old boundary. The old-boundary Hom factors in the two formulas
+compare by Lemma~\ref{lem:vertical-neutral-face} after the leg
+fractions $b$. We can take these fractions at the unchanged end alone, since
+opposite end actions of each denominator have locally nilpotent
+difference. The same end carries the denominators for all choices of
+foot indices. Thus a telescope for a finite list of denominators acts
+on the old-boundary Hom before contracting the feet. Taking its
+filtered colimit, then the colimit over such lists, commutes with the
+coends in the feet. This proves equivalence on the negative cap after
+$b$ and hence after the further fractions at $a$.
+
+Composing these comparisons and performing the exterior coends gives
+the equivalence to the original gluing. For the other map from the
+common source, the vacuum generates $A^a$ by
+Lemma~\ref{lem:vertical-neutral-face} and further localization.
+Morita equivalence therefore computes the pairing over $A^a$ on
+the vacuum endomorphisms. All comparisons use the placement,
+fraction, and collar maps just constructed. They preserve the
+pointed inputs, commute with the stated changes of coefficients,
+and leave operations in the last-ball slot of $O$ compatible with
+the comparison.
+\end{proof}
+
+\subsection{Transport of the external denominators}
+
+For each knot exterior \(E(K)\), choose its Heegaard surface \(\Sigma_K\)
+before adding the boundary handle, as in Proposition~\ref{prop:narrow-marking}. The intermediate surface \(\Sigma\) for
+the whole bar comes from \(\Sigma_K\) by adding this handle on the
+positive side. Its two feet are carried through the compression collar
+away from the feet of the handles of \(E(K)\). At the third bar the
+intermediate surface is a parallel copy of \(\partial H^{45}\). Put
+\[
+ Q=\mathbf V(\Sigma_{K_{03}})\otimes
+   \mathbf V(\Sigma_{K_{12}})\otimes\mathbf V(\partial H^{45}).
+\]
+Use a separate, parallel boundary for the last factor of \(Q\).
+Tensor products of categories and modules in this section use the
+coefficient base once, also when several colors are present.
+
+Write \(a\) for the Heegaard denominators on \(A=\mathbf V(\Sigma)\)
+and \(b\) for the leg denominators on \(B_H=\mathbf V(\partial H)\),
+where the symbols denote all three bars together. We replace \(a\)
+by denominators on \(B_H\otimes Q\). For each primary take the following
+word readings.
+\begin{itemize}
+\item On the outer surface of each knot bar take words in the free pair,
+the external match circle, and the match cuffs. At the outer surface of
+bar \(45\) take all words.
+\item On each \(\Sigma_K\) take all representatives of words that, in
+the knot group, belong up to conjugacy to the link or companion group.
+This includes representatives of the identity. No words are required at
+the parallel copy in \(Q\) of the surface of bar \(45\).
+\end{itemize}
+Invert every polynomial in these primary values, joint over the stated
+surfaces within one color, which is nonzero at their prescribed values.
+Include the exterior leg tests \(b\), also on parallel copies of
+the tested legs. At bar \(45\) all these tests are on the
+\(B_H\) side, leaving its copy in \(Q\) unlocalized. Denote this set by \(d\) and the resulting category by
+\(\mathcal D=(B_H\otimes Q)^d\). As before, the test over the valuation
+ring uses the residue values.
+
+Insert the \(Q\)-cut in the positive cap. The two neighboring compression
+modules, one between \(B_H\) and \(A\) and the other between \(A\)
+and \(Q\), give a module \(M_a\) on \(B_H^b\otimes Q\) by
+composition over \(A^a\) and exterior extension along \(b\).
+Denote the cap of the remaining positive pieces at \(Q\) by \(F_Q\).
+At an exterior argument \(m\) pair \(M_a\) with the product of the
+representable at \(m\) and \(F_Q\). The collar identity and the
+co-Yoneda lemma identify the result with the vertical handle coefficient
+of the preceding calculation. Extending both modules to \(\mathcal D\)
+and pairing there now gives a forward map. The advantage of this order
+of operations can be seen from the two possible middle surfaces of
+a knot bar. Read each row from the outside toward the interior.
+\[
+ \begin{array}{ccccl}
+ \partial H & \longrightarrow & \Sigma & \longrightarrow & \Sigma_K,\\
+ \partial H & \longrightarrow & \partial E(K) & \longrightarrow & \Sigma_K .
+ \end{array}
+\]
+The first order uses the Heegaard cut, where the denominators \(a\)
+are imposed. The second removes the added boundary handle first,
+exposing the peripheral torus. The tests \(d\) are imposed at the two
+ends, which both orders share. To use Lemma~\ref{lem:vertical-handle-swap} we must
+first undo the localization at $a$ in the top row. The next
+lemma allows us to do this after pairing with $F_Q$ over
+$\mathcal D$.
+
+\begin{lemma}\label{lem:vertical-move}
+In every separated system, extend at the two outer surfaces
+to $\mathcal D=(B_H\otimes Q)^d$ and pair with the exterior
+representable at $m$ and the remaining positive cap $F_Q$.
+After this pairing, localizing the middle surface from $A$
+to $A^a$ induces an equivalence on the composite of the two
+compression modules.
+\end{lemma}
+
+\begin{proof}
+First work over a field. By co-Yoneda we can compute the cofiber
+of the comparison by inserting
+\[
+                  \operatorname{cofib}(\Delta_A\to\Delta_a)
+\]
+between the two compression modules before composing. Here
+$\Delta_A$ is the diagonal bimodule of $A$ and $\Delta_a$ the
+pullback of the diagonal of $A^a$. The pairing now runs over
+$A\otimes A^{\rm op}\otimes\mathcal D$.
+
+If the cofiber is nonzero, Lemma~\ref{F:support} gives a string
+of geometric inputs with compatible word values in a common
+extension field. To recall the argument, attach a ring of commuting
+word symbols to each vertex of the string, inverting $d$ at
+the exterior vertex. The two end actions of a word on a Hom
+differ by a locally nilpotent operator, so agree on cohomological
+support. Resolving the tensor of successive modules over the
+symbol ring and localizing its Tor groups shows that their supports
+must meet over the common vertex. The increasing length filtration
+gives the same test for the full bar, since each representative
+has finite length.
+
+Thus at the resulting point the two sets of word values on $A$
+agree, and all $d$-denominators are nonzero. Some $a$-denominator
+must vanish, since inverting all of them annihilates the inserted
+cofiber by the fraction formula.
+
+\emph{Detecting relations by adjoint traces.}
+We show that the last condition is impossible. At each knot bar there
+are nine words \(v_i\) in the free pair for which
+\[
+    \det\bigl( p_{v_iv_j}-1\bigr)_{1\le i,j\le9}\ne0
+\]
+at the pin. Here \(p_v\) is the squared trace for the color under test.
+For a projective two-dimensional representation the entry is the trace of
+\(\operatorname{Ad}(v_i)\operatorname{Ad}(v_j)\) on trace-zero
+endomorphisms. The pinned dense image acts irreducibly on that
+three-dimensional space, so its linear span in the adjoint representation
+is the matrix algebra, on which the trace pairing is nondegenerate.
+In mixed characteristic choose the words first at the residue pin,
+where the group image is again dense. Their determinant polynomial
+has integral coefficients and nonzero residue. It is consequently
+one of the denominators retained on passage to the fraction field.
+The determinant is a \(d\)-denominator on \(B_H\). Transport off
+the compression feet carries every entry to \(A\), so the same minor is
+invertible there. Likewise on \(Q\) take a minor in the dense link group
+using the surjection from the fundamental group of the splitting surface to the knot group.
+
+\emph{Recovering the group relations.}
+We can now use the descent argument in the proof of
+Theorem~\ref{ch:reduce}. Let us recall precisely what it needs.
+First, the punctured-surface identities give a projective
+representation over an algebraic closure, by integrality of
+the determinant-one trace ring over the squared-trace ring
+and realization of the lifted character. Free homotopy on
+the closed surface gives $p_{cv}=p_v$ for the puncture
+relator $c$ and all words $v$. The nonzero minor then forces
+$\operatorname{Ad}(c)=1$.
+
+Second, for each nonseparating belt $\alpha$ we need
+$p_\alpha=4$ and $p_{v\alpha^{\pm1}}=p_v$ for words $v$ in
+its complement. These are precisely the identities from
+capping the two banks of the cut in
+Section~\ref{subsec:vertical-placement}. If the belt were
+nontrivial, it would be unipotent. The two identities would
+force the complement group to fix its unique invariant line,
+and the generator crossing the belt would preserve that line
+as well. This again contradicts the minor. Our systems have
+nonseparating belts and we may take each handle last.
+
+Apply this argument on \(A\) to the two middle compressions, and on
+each knot component of \(Q\) to the remaining positive handlebody.
+The latter belt relations also hold when lifted to \(A\). Indeed, draw
+the belts and the words of the \(Q\)-minor away from the tube feet.
+The equality on \(Q\) of the adjoint traces with and without the belt
+then transports to \(A\). Pairing with the transported basis of
+adjoint matrices proves the assertion. The projective readings on
+\(A\) therefore factor through the bar group. Every word in an
+\(a\)-test now has the same value as its representative in the free
+pair or at the outer match on \(B_H\), or as its link or companion
+representative on \(Q\). These comparisons follow by lifting the
+representative off the compression feet. At \(45\) they are the
+collar identities. Since the tests are joint over the indicated
+surfaces, the entire \(a\)-polynomial has the value of a
+\(d\)-denominator at this point. This contradicts its vanishing.
+
+On the lattice apply the comparison after inverting \(r\) and after
+derived reduction at \(r=0\). On the special fiber the calculation is the
+tensor of the individual ones. Over the valuation ring apply it on
+the fraction and residue fields with the specified denominator sets.
+These two tests detect a zero cone in both cases. Indeed, if reduction
+at the parameter vanishes then multiplication by it is an equivalence
+on the cone, so inversion leaves the cone unchanged.
+\end{proof}
+
+After Lemma~\ref{lem:vertical-move}, the middle cuts on a knot bar may
+be interchanged over their full categories. The boundary handle has its
+feet disjoint from the feet of the interior compression. Performing the
+two changes in reverse order replaces the intermediate surface by
+\(\partial E(K)\). The two factors are now the cap of the additional
+handle from the boundary torus to \(\partial H\), and the compression
+from that torus to \(\Sigma_K\). They pair over the full category
+\(C_T=\mathbf V(\partial E(K))\). At this stage the \(d\)-tests still
+sit on \(B_H\otimes Q\), away from the intermediate torus. We can therefore
+evaluate the two pieces adjacent to $\Sigma_K$ at the same
+local system. For this step we need the evaluation to commute
+with changes of weights.
+
+\subsection{Evaluation at a fixed projective local system}
+\label{sec:vertical-constant-evaluation}
+
+A cut along the boundary of a knot exterior leaves a vertical category
+on a torus. To use the chosen peripheral representation as a coefficient
+at this cut, we need an evaluation that also acts on collars and caps.
+Let $U$ be a transverse surface and $\rho$ a rank-two projective local
+system on $U$. Its parallel transports have bidegree $(0,0)$.
+We hold this holonomy fixed as the colors and their weights vary. In the integral case we take $\rho$
+over the chosen discrete valuation ring with good reduction.
+
+\begin{lemma}[Evaluation at a fixed local system]\label{lem:vertical-constant-evaluation}
+There are exact evaluation functors
+\[
+   \epsilon_{U,\rho}\colon \mathbf V(U)\longrightarrow
+                  \operatorname{Perf}(\mathbb B)
+\]
+where $\mathbb B$ is the coefficient ring of the one-color system, the characteristic-zero ray, or its separated lattice. They take the vacuum to the unit. On a
+geometric placement the primary paired sweep for $g\in\pi_1(U)$ acts
+after evaluation by
+\[
+          p_g(\rho)=\operatorname{tr}(G)\operatorname{tr}(G^{-1}),
+          \qquad G\text{ any linear representative of }\rho(g).
+\]
+The evaluations respect placement, change of frame, reflection and
+both band adjunctions. A local system on a presented three-dimensional
+cap gives a transformation from its vertical cap module to the tensor
+product of the evaluations at the boundary inputs, with duals at
+contravariant inputs. The transformations respect pasting.
+
+The one-color construction commutes with scalar extension to the good
+fibers. Over characteristic zero the ray construction commutes with
+collision, and the lattice construction recovers it on inverting the
+lattice parameter. At $r=0$ the lattice evaluation reduces
+to the tensor of the one-color evaluations. These comparisons respect the
+intrinsic simultaneous first-order shift $\partial$, with trivial
+intrinsic shift on the evaluated coefficients.
+\end{lemma}
+
+\begin{proof}
+First we evaluate the one-color disk category in quantum degree zero
+and glue these evaluations by parallel transport. For several
+colors we start at the common weight $z_i=\alpha_i z=0$. Since $h(z)=2$, the formal extension
+there is polynomial in each internal degree. At the other end
+of the ray $h(r)=-2$. Here the nonpositive Hom degrees of the
+generators will force the Laurent-valued maps to land in $k[r]$.
+
+
+\emph{The one-color disk.}
+In a transverse disk use the parallel core words with equally many
+positive and negative strands. A positive strand contributes a copy of
+the standard two-dimensional space $V$, and a negative strand contributes
+$V^\vee$. Their tensor has scalar weight zero, so changes of frame act
+through the projective linear group. A core word carries the product
+framing. On these generators the meridional cut of the solid torus gives
+Homs supported in $h\leq 0$ and, in $h=0$, in $q\geq 0$. The
+$(0,0)$ calculation identifies composition, exchange, cup and cap with
+the ordinary tensor operations on the corresponding words. The core
+framing twist and a translation along the core act trivially there.
+These are the parallel-core and symmetric tensor calculations at the beginning of Section~\ref{X:weight}. They hold on the integral generating words as well, by the
+free integral $(0,0)$ calculation and its comparison on the generic
+fiber. The endomorphism calculations in the fixed lift agree with the unlifted ones since
+$H_2(S^1\times D^2)=0$.
+
+Here is why these computations of cohomology define an enhanced
+evaluation. A category with cohomologically nonpositive Homs on a
+generating list maps, on that list, to its ordinary graded $H^0_h$
+category via connective truncation. The arrows of strictly positive
+$q$ in $H^0_h$ form a composition ideal. Quotient by it and apply the
+ordinary tensor evaluation just described. Exact extension gives the
+functor on the perfect hull. The same argument works on lists of
+placements. Indeed tensor products of the source Homs have $h\leq0$,
+and the target Homs between the evaluated words are in $h=q=0$.
+In the end computing transformations between two such functors, a
+string of $m$ source arrows contributes its Hom into the target with
+cochain degree raised by $m$. Thus the transformation space is discrete,
+with ordinary natural transformations on $H^{0,0}$ in degree zero.
+It suffices to check compatibility of the specified ordinary maps.
+Disk exchanges act by the symmetric exchange, pure braids by the identity,
+and changes of oriented frame by the rotations described above. Reflection
+takes a word to its dual. On the two bends the cup and cap give the
+ordinary coevaluation and evaluation, so the reflection comparison
+agrees with the mate of the monoidal comparison in each direction.
+
+\emph{Surfaces and caps.}
+Trivialize $\rho$ on each placed disk in $U$. An inclusion of disk
+configurations gives the evaluated placement map, followed by the
+changes of frame obtained by transport in $\rho$. Each trivialization of
+a local system on a disk is determined by its value at the center.
+Consequently continuation along a path of placements uses parallel
+transport along the center paths, and composition along two paths uses
+composition in $\rho$. The disk compatibilities give a cocone on the
+diagram of placements. Its map out of the colimit is
+$\epsilon_{U,\rho}$. This construction also compares embeddings endowed
+with an identification of the restricted local systems. The bounds on
+Homs of placed core generators persist under transverse arc cuts, then
+under circle cuts. In the Hom bar each length lowers $h$ by its length,
+and the surviving degree-zero arrow tensors have $q\geq0$. Over the
+discrete valuation ring derived tensors preserve nonpositivity, with
+ordinary tensors giving the degree-zero quotient. In particular the
+same discreteness test applies to band comparisons after integration.
+On a circle band the two mates agree on disk placements by the cup and
+cap calculation, hence on the whole band by exact extension.
+
+For a product cap apply the functor to the arrows in the product Hom.
+For perfect outputs $D,D'$ the identification
+$\operatorname{RHom}_{\mathbb B}(D,D')=D'\otimes_{\mathbb B} D^\vee$ supplies its boundary
+tensor. The agreement with both mates makes this map balanced on the
+two boundaries of each collar. The balanced maps induce a map of the
+derived coends for a pasting. At the evaluation end this is contraction
+over $\operatorname{Perf}(\mathbb B)$, by co-Yoneda. Starting with product caps
+and iterating gives the required transformation on the chosen
+presentations and their reassociations. The constructions on the
+integral words, including the evaluation and coevaluation maps, commute
+with the indicated changes of scalars.
+
+For a simple loop the paired insertion transports $V\otimes V^\vee$
+around the loop and closes the ends by the two bends. Its scalar is
+therefore $p_g(\rho)$. For a drawn word one may use a punctured
+neighborhood of the drawing and resolve its crossings there. The
+ordinary symmetry gives the same trace of parallel transport along the
+word. Equivalently on this subsurface choose a linear lift of the
+projective system, apply the two ordinary trace readings with opposite
+orientations, and take their product. Changing the lift cancels in
+that product. Shrinking the placement disks away from the drawing
+tensors the scalar with the identity on the placed inputs. Filling
+the subsurface gives the same assertion on closed surfaces.
+
+\emph{The collision end.}
+Write $z_i=\alpha_i z$ for the ray of weights. The variables $z$ and any
+auxiliary simultaneous increment have bidegree $(2,-2)$. First work
+over the quotients by increasing powers of their joint ideal.
+At each finite order the common-list comparison of Proposition~\ref{eval:collision} identifies
+the source with the constant one-color source, with the sum of the lifts.
+Transporting the one-color evaluation supplies an evaluation at that
+order. To compare two transports, fix their comparison at order zero.
+For the extension from order $j-1$ to order $j$, the fiber of the
+map on transformation complexes is computed on the reduced source,
+with the reduced target tensored with the order-$j$ layer. To see this, apply the end over strings of source arrows to
+the triangle of target Homs,
+using perfection of the evaluated objects and scalar adjunction. On
+each test tuple the reduced target Hom is free on degree-zero
+generators. The layer places it in $h=2j$, while every source arrow
+tensor has $h\leq0$. The cochain length further raises the lower
+bound. Thus this fiber has $h\geq 2j$, and for $j\geq1$ both the
+obstruction in $H^1$ and the ambiguity in $H^{\leq0}$ vanish.
+The chosen equivalence lifts through each order with contractible
+choice. Testing the same complexes on tuples gives the lift for the
+operation comparisons and their compatibility with paths, units and
+the two adjunctions. In particular a simultaneous recentering agrees
+with the constant extension on the evaluated side.
+
+To evaluate on the ray we need polynomial dependence on its
+parameter. The internal grading makes the preceding formal
+construction algebraic. Let $R$
+be the graded polynomial ring in the parameters of positive $h$-degree over
+the ground field, allowing truncation in the auxiliary parameter, and
+let $I$ be the ideal of the parameters. With the auxiliary grading
+retained one has
+\[
+   \operatorname{Perf}^{\mathrm{gr}}(R)\simeq
+       \varprojlim_n \operatorname{Perf}^{\mathrm{gr}}(R/I^n).
+\]
+Indeed in total cohomological degree $\delta=h+q$ the parameters
+have degree zero. At each finite level choose a minimal graded free
+complex. Derived reduction to the residue field fixes its finite list
+of generators and their bidegrees. An equivalence between the reduction
+of one such model and the previous minimal model has a chain
+representative invertible modulo $I$, hence is an isomorphism of
+complexes. Choosing bases successively gives a compatible system of
+differential matrices. Each entry has prescribed internal degree and
+thus stabilizes to a polynomial because all parameters have strictly
+positive $h$-degree. This proves essential surjectivity. The same
+degreewise completeness on Homs between finite free complexes proves
+full faithfulness. Mapping the placement diagrams to this limit
+therefore gives their evaluations over $R$. Inverting the differences
+gives the separated ray values. On the vacuum an evaluated primary
+sweep has degree $(0,0)$, hence is its constant coefficient, determined
+at collision. Insertion away from disk inputs gives the scalar rule on
+generators as before.
+
+\emph{The separated lattice.}
+Use $k[r]$, with $|r|=(-2,2)$, and the overlap with the ray where
+$rz=1$. For a lattice generating list take disjoint products of the
+pure core words, each of scalar weight zero, and their placements.
+Core resolution and passage between distinct colors generate the
+vertical disk in this way. The disk Homs between the indicated words
+again have $h\leq0$. To see the bound, bend the inputs and cut the
+solid torus along a common meridian, arranging the ends color by color
+with the planar orders in each color. The disk generators on the cut
+are the sorted planar generators. Their lattice Homs are nonpositive
+in $h$, and through strands and identities at the fixed ends preserve
+these planar tests. Every bar length further lowers $h$. Arc and circle
+cuts give the same upper bound on placed generators on all the surfaces.
+Here derived tensor also preserves the bound over $k[r]$, which itself
+is cohomologically nonpositive.
+
+Assign to each such product its tensor of free degree-zero evaluated
+values over $k[r]$. Its identification after inverting $r$ is supplied
+by placement of the pure evaluations and the one-color comparison.
+For two prescribed values $D,D'$, restriction to the overlap gives
+\[
+ \operatorname{Hom}_{k[r]}(D,D')\simeq
+ \tau_{\leq0}^{h}\operatorname{Hom}_{k[r,r^{-1}]}
+                       (D[r^{-1}],D'[r^{-1}]).
+\]
+Indeed the missing terms have strictly positive $h$, beginning at
+$h=2$. A map from a cohomologically nonpositive arrow tensor into the
+Laurent target thus factors through the lattice target with
+contractible choice in the mapping space. With the object values fixed, apply this factorization to
+each string of arrows between generators. It lifts the functor
+on the overlap, together with all its composition and unit
+coherences.
+For a placement or a duality comparison, the joint outputs on the
+chosen word lists are again of the prescribed kind. The same argument
+on transformation strings lifts the comparison. Different descriptions
+of a test object give compatible prescriptions, since degree-$(0,0)$
+isomorphisms of these free values over the Laurent ring have constant
+coefficients. This produces all lattice evaluations, including their
+identifications on the one-color subsystems.
+
+At $r=0$ the transverse disk category has the tensor comparison with
+the pure single-color categories. The $H^{0,0}$ arrows between the
+tuples are generated by tensors of $H^{0,0}$ arrows in the factors,
+since all have $h\leq0$ and $q\geq0$ at $h=0$. On juxtaposed tuples
+the values and the arrows therefore agree with the tensor evaluation.
+The paths interchanging adjacent disk placements act by its ordinary
+symmetry. Together with the pure rotation comparisons this identifies
+the disk cocones, including frame transport. Integration identifies
+the surface evaluations and the mate comparisons then identify the
+caps. The evaluated sweep on the lattice is again determined by
+degree $(0,0)$ at the vacuum and by disjoint placement.
+
+Finally consider the order-$j$ layer of a simultaneous increment at
+the lattice, retaining the comparison already given on the overlap
+and the one given at the preceding order. The relative comparison
+fiber on target Homs is the fiber of the lattice-to-Laurent inclusion
+tensored with this layer. The inclusion has cofiber in $h\geq2$,
+and the additional layer raises $h$ by $2j$. In particular the
+relative fiber has vanishing cohomology through degree one. The
+nonpositive arrow tensors and the cochain length in the transformation
+end preserve that vanishing. Thus the prescribed comparisons lift
+compatibly, including the first-order comparison for $\partial$.
+After reduction at $r=0$ uniqueness of the positive-order comparison
+identifies it with the tensor of the pure shift comparisons. Applying
+the cap construction to these identifications finishes the proof.
+\end{proof}
+
+\subsection{The map on closed evaluations}
+
+Extend the ground to contain the pinned representations of the two knot
+exteriors. In mixed characteristic use the valuation ring chosen for
+their good reduction, with integral representing matrices and the
+prescribed generic characters on the residue fiber. Each knot exterior carries the
+same representation in every color. In particular, taking a collision
+does not change its representation. Denote by \(\epsilon_{T,\rho}\)
+the evaluation on the torus for the restriction of this representation.
+
+For \(j=03,12\), let \(L^j\) be the cap of its additional boundary
+handle, paired at \(C_T\) with \(\epsilon_{T,\rho}\). This leaves
+one surface argument on \(\partial H^j\). For \(j=45\) let \(L^{45}\)
+be the original product handlebody cap. The tensor
+\[
+                L^{03}\otimes L^{12}\otimes L^{45}
+\]
+is therefore a module on \(B_H\). In its \(d\)-denominators replace
+each word reading at a knot splitting surface by its scalar at the
+pinned representation. We continue to invert the resulting tests on
+\(B_H\). One may further invert joint polynomials in the same
+outer-surface symbols which are nonzero at the pin, now over the
+extended coefficients, subject in the integral case to the residue test.
+Each such extension is taken separately in each color.
+
+The vacuum algebra $R$ on $Y$ is the derived tensor of the
+eight seam vacuum algebras over the slot vacuum algebras, with
+the original leg localizations. Restrict the cap of $O$ to $R$
+to obtain $K$. For the other $R$-module $N$, apply the three
+handle caps above at the exterior surfaces and perform the
+original cable, polygon and match pairings on the localized
+vacuum categories.
+
+\begin{theorem}[Vertical reduction]\label{thm:vertical-reduction}
+In each separated system the neutral sewing with individual
+vacuum denominators admits a vacuum-preserving map
+\[
+             W^{\rm red}\longrightarrow W^{\rm clv}:=N\otimes_R^{\mathbf L}K .
+\]
+It commutes with scalar changes and compatible enlargements of
+denominators, including good reduction in one color. In characteristic
+zero it commutes with inversion of $r$, specialization at $r=0$ to
+the tensor of the one-color maps, expansion along the separated
+ray to a single color, and the simultaneous derivative $\partial$.
+In one color it also commutes with the last-ball operation $\beta$
+whenever that operation is defined.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:vertical-neutral-gluing} we may use the
+vertical handle coefficient. Extend its pairing with the
+representable at $m$ and $F_Q$ to $\mathcal D$. Invert the
+equivalence of Lemma~\ref{lem:vertical-move}, then interchange
+the handles by Lemma~\ref{lem:vertical-handle-swap}. On bar \(45\) the
+parallel \(Q\)-cut carries its ordinary collar module and no extra
+denominator on that copy. Contract the collar by co-Yoneda before the
+outer localization. The remaining interior index is
+\[
+ Q_{\mathrm{knot}}=\mathbf V(\Sigma_{K_{03}})\otimes
+                     \mathbf V(\Sigma_{K_{12}}).
+\]
+Write \(d_\rho\) for the denominator set on the outer surface after
+substitution of the pinned scalar values. On each knot bar apply the cap
+transformations of Lemma~\ref{lem:vertical-constant-evaluation} to the
+inner compression and the remaining positive handlebody. Their two values
+at \(\Sigma_K\) come from the same surface evaluation, with opposite
+variances. Change the index of the pairing forward under these two
+surface evaluations to the perfect coefficient category. There the
+ordinary evaluation against the dual contracts the pairing by co-Yoneda,
+leaving \(\epsilon_{T,\rho}\) on the torus side of the additional handle.
+
+In the presence of the exterior argument the change of index is
+\[
+       (B_H\otimes Q_{\mathrm{knot}})^d\longrightarrow B_H^{d_\rho}.
+\]
+Before localizing this is the functor which tensors the exterior argument
+with the perfect complexes obtained by evaluation on the knot factors.
+On a generating tuple the functor sends each denominator to its
+substituted polynomial, by the squared-trace rule for the augmentation.
+This proves descent to the displayed functor. The cap transformations
+on the two sides of the localized coend are then obtained by adjunction
+for extension to the localized module categories. Changing index in
+the coend and contracting the remaining representable at \(m\) yields
+the specified exterior module. The cabling, polygon and match balances
+are still present, so pairing it with \(K\) gives the asserted map.
+
+All intermediate forward maps use the unit on the vacuum entry.
+The equivalences used in the middle are maps of the corresponding
+pointed presentations, checked on separated fibers. For expansion, first clear a class's denominators in
+the internal weight differences. Apply the forward maps of
+presentations at every finite order, then take the inverse
+limit before dividing by these differences. Use the inverse
+comparisons only at the separated source and the single-color
+target. The augmentation
+commutes with these maps, with specialization at the tensor fiber
+and with the infinitesimal shift. Descent of the ordinary denominator
+tests uses the reductions of the same word readings throughout.
+This proves the stated compatibilities, including the identification
+with the neutral collision of Lemma~\ref{lem:vertical-bridge}.
+Throughout we can leave the last ball in $O$ unfilled, so the map
+commutes with $\beta$ as well.
+\end{proof}
+
+In the resulting \(N\otimes_R K\), the knot holonomies are fixed on
+the \(N\) side. Each added boundary handle retains the transport
+between its two feet, while bar \(45\) retains a pair of holonomies
+up to simultaneous conjugacy. We compute the boundary-trace actions
+on these coefficients using the transverse disk.

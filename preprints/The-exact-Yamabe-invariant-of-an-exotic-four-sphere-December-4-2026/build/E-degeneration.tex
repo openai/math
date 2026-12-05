@@ -1,0 +1,127 @@
+\section{Metrics realizing the limiting curvature energy}\label{sec:degeneration}
+
+We return to the original crossed filling $X$ and the open surface
+$U=S\setminus D$ of Section~\ref{sec:topology}. The bound
+\eqref{eq:intro-strict} is strict for each metric. To show that
+it is sharp we use only the geometric estimates of
+Proposition~\ref{prop:geometry}. They allow us to retain a
+complete K\"ahler--Einstein metric on successively larger
+truncations of $U$ while the rest of $X$ collapses with bounded
+curvature. The log canonical square determines the limiting
+volume.
+
+\begin{proposition}\label{prop:recovery}
+Let $X$ be the filling along the four base circles specified in
+Section~\ref{sec:topology}. There are a complete K\"ahler--Einstein
+metric $g$ on $U$ with $\operatorname{Ric}_g=-g$ and a sequence
+of metrics $g_j$ on $X$ with uniformly bounded sectional curvature.
+Under the marked embeddings of compact truncations $K_{T_j}$
+exhausting $U$, the restriction of $g_j$ to $K_{T_j}$ equals $g$.
+The volumes of these truncations tend to $8\pi^2$ and the volumes
+of their complements in $X$ tend to zero. In particular
+\[
+ \int_X R_{g_j}^2\,dV_{g_j}\longrightarrow128\pi^2,\qquad
+ \int_X (R_{g_j}^-)^2\,dV_{g_j}\longrightarrow128\pi^2,\qquad
+ \int_X |\operatorname{Ric}_{g_j}^{\circ}|^2\,dV_{g_j}
+             \longrightarrow0 .
+\]
+
+\end{proposition}
+
+\begin{proof}
+\emph{The complete metric.}
+Write $L=K_S+D$. By Section~\ref{sec:topology}, $L$ is ample and
+$L^2=4$. Use the initial cusp metric of
+Section~\ref{Esec:geometry}, before the modifications to match
+the seams. Recall that on $L|_U$ we took
+\[
+        h_c=h_s e^{-\eta},\qquad \eta=-2\sum_i\log(C+t_i).
+\]
+Here $h_s$ is a smooth orbifold metric of positive curvature
+$\nu=iF_{h_s}$, and $C$ is sufficiently large.
+The form $\omega_c=\nu+dd^c\eta$, with
+$dd^c=i\partial\bar\partial$, gives a complete finite-volume
+metric uniformly equivalent to the local products of normal
+cusps~\eqref{eq:airy-cusp} and ordinary tangential disks.
+In holomorphic charts on the local covers its coefficients
+and inverse have bounded derivatives of every order.
+For example, above a point $z=e^{-t_0+i\phi_0}$ one may use
+$z=\exp(i\phi_0-t_0(1+w)/(1-w))$ for $|w|<1/2$. At a double point use one such chart in each coordinate.
+At either index-two crossing compose the product chart with
+the finite quotient map.
+Its ramification point lies on the removed divisor.
+
+Kobayashi's theorem gives a complete K\"ahler--Einstein metric
+when the compactification is a smooth projective manifold, the
+divisor has simple normal crossings and the log canonical bundle
+is ample \cite[Theorem~1]{KobayashiCusp}. Our compactification
+has two quotient points. We use the same Monge--Ampère
+construction directly on the smooth complement.
+
+On $U$, the logarithmic line $L$ is the canonical bundle. Let $dV_{h_c}$
+be the associated volume form, whose density in holomorphic coordinates
+is a fixed positive constant times the reciprocal of the squared norm
+of the canonical frame. In each normal coordinate its cusp density
+contains the factor $|z|^{-2}(C+t_i)^{-2}$.
+Consequently $f=\log(dV_{h_c}/\omega_c^2)$ and all its derivatives are bounded
+in the preceding charts. Apply the Monge--Ampère theorem of
+Cheng and Yau \cite[Theorem~4.4]{ChengYauKahler} in the
+quasi-coordinate form of Wu and Yau \cite[Lemma~30]{WuYau}.
+It gives a smooth $u$, bounded with all its derivatives there, such that
+\[
+ \omega=\omega_c+dd^cu,\qquad
+ \omega^2=e^{u+f}\omega_c^2=e^u dV_{h_c},\qquad
+ c\omega_c\leq\omega\leq c^{-1}\omega_c
+\]
+for some $c>0$. Since $dd^c\log dV_{h_c}=\omega_c$ in a
+holomorphic coordinate frame, the Ricci form is $-\omega$.
+
+\emph{Volume.} The one-form $d^c(\eta+u)$
+and the two forms $\omega,\nu$ are bounded in the cusp metric. The
+product of cutoffs $\prod_i\chi(t_i/T)$, with $0\le\chi\le1$ smooth, $\chi=1$ on $[0,1]$
+and $\chi=0$ on $[2,\infty)$, has bounded differential supported in
+tails of volume $O(T^{-1})$. Indeed, beyond depth $T$ the area in one
+normal cusp factor is $O(\int_T^\infty t^{-2}\,dt)$, while each remaining
+factor has bounded area. Stokes' theorem applied to
+\[
+ \omega^2-\nu^2=d\bigl(d^c(\eta+u)\wedge(\omega+\nu)\bigr)
+\]
+therefore gives $\int_U\omega^2=\int_S\nu^2=(2\pi)^2L^2=16\pi^2$.
+Integration on each orbifold chart divides the integral on
+the cover by the local group order.
+Thus the real scalar curvature is $-4$ and the Riemannian volume is
+$\frac12\int_U\omega^2=8\pi^2$.
+
+\emph{Closing off the ends.}
+Let $g_W$ be the crossed metric of Proposition~\ref{prop:geometry}
+with sleeve width $W$ and axial width $W^{3/2}$. For $W$
+sufficiently large compared with $T$, the marked embedding
+of $K_{2T}$ uses the two distinct end collars of each strip.
+In each corner both depths vary independently up to a fixed
+small multiple of $W$, with fixed factors of two at the
+index-two slots. On this embedded core set
+\[
+       g_{T,W}=\chi_T g+(1-\chi_T)g_W,\qquad
+       \chi_T=\prod_i\chi(t_i/T).
+\]
+Use $g_W$ everywhere else. This leaves $g$ unchanged on $K_T$.
+The two metrics are uniformly
+elliptic with bounded first and second derivatives in the same unwrapped
+cusp coordinates. The cutoff has bounded derivatives there as well. The
+interpolated metric consequently has a uniform curvature bound and its
+volume on $K_{2T}\setminus K_T$ is $O(T^{-1})$.
+
+By Proposition~\ref{prop:geometry}, the rest of the
+complement has volume $O(T^{-1})+o_W(1)$. Choose $T_j\to\infty$
+and then $W_j$ sufficiently large at each $T_j$ so that
+$W_j/T_j\to\infty$ and the volume error tends to zero. Set
+$g_j=g_{T_j,W_j}$.
+Uniform curvature bounds make the contribution of the
+complement to all three integrals tend to zero. On $K_{T_j}$
+the trace-free Ricci tensor vanishes and both scalar-curvature
+integrands are $16$. Their integrals thus tend to
+$16\cdot8\pi^2=128\pi^2$. Through the marked embeddings,
+the metrics converge smoothly on compact subsets of $U$ to $g$,
+based at any fixed point of $U$.
+
+\end{proof}

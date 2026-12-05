@@ -1,0 +1,187 @@
+
+\section{The two knot exteriors in each sphere}\label{M:recall}
+
+We recall how the construction of
+\cite[Section~\ref{sec:geometry}]{paperX} accommodates two
+independently chosen knots. We need the boundary markings
+to cancel handles when both knots are unknotted, and a
+description by surgery to compare this example with the
+other members of the family.
+
+\subsection{Seams, bars and caps}
+
+The boundary of a central four-manifold $O$ is divided into eight
+three-dimensional pieces, called \emph{seams}. Write $i|j$
+for the torus, or \emph{slot}, where seams $i$ and $j$ meet.
+Each of seams $0,\ldots,5$ is a circle times a pair of pants.
+Seams $6,7$ are cable spaces, each fibered over an annulus
+with one cone point of order two. On each boundary torus of
+seam $i$, the marking specifies the regular fiber slope $x_i$
+and a section slope projecting once around the corresponding
+boundary circle of the base. We attach a four-manifold called
+a \emph{bar} along each of the four seam pairs $03,12,45,67$.
+
+The cable bar $67$ is a cable space times an interval. Each of
+the other three bars is $S^1\times H$, where $\partial H$ has
+genus two. Removing
+three open annular collars from $\partial H$ leaves two pairs of
+pants (Figure~\ref{M:pants}). Their products with $S^1$ attach
+to the two seams by maps that preserve the fiber slope up to sign
+and can shear the section slopes. The remaining annuli, crossed
+with $S^1$, form strips joining the slots. Following these
+strips and those of bar $67$ around the boundary gives four
+circuits. Each is a torus bundle over a circle with identity
+monodromy. We attach four \emph{polygon caps} $T^2\times D^2$
+so that each meridian $\{*\}\times\partial D^2$ runs once
+round its circuit at a fixed point of the torus in the
+trivialization of \cite{paperX}.
+
+\begin{figure}[ht]
+\centering
+% Draw pants boundaries paired. pants disks holes, outer d
+\begin{tikzpicture}[font=\small]
+ \foreach \x/\seam/\f/\g/\h in {0/0/3/6/5,5.8/3/8/9/0} {
+ \begin{scope}[shift={(\x,0)}]
+ \filldraw[fill=black!5] (0,0) ellipse (2 and 1.25);
+ \filldraw[fill=white] (-1,0) circle (0.45);
+ \filldraw[fill=white] (1,0) circle (0.45);
+ \draw[{Stealth}-{Stealth}] (-0.55,0) to (0.55,0);
+ \node at (-1,0) {\f}; \node at (1,0) {\g};
+ \node[below] at (0,-1.25) {\h};
+ \node[above] at (0,1.25) {seam \seam};
+ \end{scope}
+ }
+ \draw[{Stealth}-{Stealth}] (2,0) to (3.8,0);
+\end{tikzpicture}
+\caption{The two pairs of pants for bar $03$. To recover $\partial H$,
+join each pair of circles indicated by an arrow with an annulus.
+Two annuli join circles on the same pair of pants (self-matches).
+The third joins the two pairs of pants (the external match). The
+label $i$ denotes the section slope $x_i$ of
+Tables~\ref{tab:top-slopes} and~\ref{tab:top-matches}.}
+\label{M:pants}
+\end{figure}
+
+\subsection{Changing the bars}
+
+For bar $45$, $H$ is a once-punctured torus times an interval.
+The two self-matches lie at opposite ends and their cores
+project to curves on the punctured torus meeting once.
+For either of bars $03$ and $12$, start with a long knot $K$ in
+a ball and take two parallel strands in its zero framing.
+Their exterior is $H$. The cores of the two self-matches are
+meridians of the strands. For the external match, use the circle
+on the boundary of the ball that separates the two strands in
+the straight-strand model. It divides $\partial H$ into two
+once-punctured tori, each containing one of the meridians as
+a nonseparating curve.
+
+Inside a tube about the long knot the doubled strands have the
+same product description for every $K$. Outside the tube lies the
+knot exterior $E(K)$ with a collar. Shrinking this exterior slightly
+into the interior of $H$ leaves the boundary marking fixed.
+Thus the passage from straight to knotted strands replaces a
+solid torus by $E(K)$. By Proposition~\ref{prop:knot-bar-fillings},
+the resulting closed manifold is a homotopy four-sphere for
+every choice of the two knots. The donor classes will be inserted
+in the two regions $S^1\times E(K)$.
+
+\subsection{The satellite and its two surgery circles}
+
+Let $X_{p,q}$ use the satellites $K(p),K(q)$ in bars $03,12$,
+respectively, and write $X_*=X_{1,1}$ for the straight-strand
+sphere. We recall how to obtain each $K(p)$ from $K(1)$ while
+preserving the peripheral marking \cite[Section~\ref{sec:parameters}]{paperX}.
+
+Take a four-plat with top caps $12,34$ and bottom caps $14,23$. Insert two
+full twists on strands $23$, followed by $n$ full twists on strands $12$,
+where a positive full twist conjugates the two based meridians by their
+ordered product. Write $D(n)$ for the knot so obtained. The first two
+twists slide into the bottom cap when $n=0$, so $D(0)$ is an unknot.
+Let $J$ be the crossing circle for the $12$ twists and let
+$L=D(0)\cup J$. The disk spanned by $J$ meets $D(0)$ with opposite signs.
+In particular $\operatorname{lk}(D(0),J)=0$, and the preferred longitude
+of $D(0)$ off this disk remains a preferred longitude after twisting.
+
+
+For an odd prime $p\ge5$, replace a neighborhood of $J$ by the exterior
+of $T=T(2,p)$, identifying its meridian and longitude by
+\[
+        \mu_J=\lambda_T,\qquad \lambda_J=\mu_T .
+\]
+Since $J$ is unknotted, the ambient manifold is $S^3$. Denote the image
+of the first component by $K(p)$. Its meridian and preferred longitude
+are represented by those of $D(0)$ on the link side. The same gluing
+defines $K(3)$ and gives the unknot $K(1)$.
+Figure~\ref{fig:satelliteM} shows the two uses of the crossing circle.
+\begin{figure}[tbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1.25cm,every node/.style={font=\small},
+      component/.style={line width=.67pt},
+      axis/.style={line width=.9pt},
+      choice/.style={-{Stealth[length=4.5pt]},line width=.55pt}]
+    \begin{scope}[xscale=1.38,xshift=-.6cm]
+    % The rear arc of J passes behind both strands; the front arc passes over both.
+    \draw[axis] (-.31,-.05) arc[start angle=180,end angle=0,
+       x radius=.63cm,y radius=.16cm];
+    \draw[component,preaction={draw=white,line width=2.8pt}] (0,-.85)--(0,1.65)
+      .. controls (0,2.26) and (.64,2.26) .. (.64,1.65)--(.64,1.31);
+    \draw[component] (1.28,1.31)--(1.28,1.65)
+      .. controls (1.28,2.26) and (1.92,2.26) .. (1.92,1.65)--(1.92,-.85);
+    \draw[component,preaction={draw=white,line width=2.8pt}] (.64,.57)--(.64,-.85)
+      .. controls (.64,-1.40) and (1.28,-1.40) .. (1.28,-.85)--(1.28,.57);
+    \draw[component] (0,-.85)
+      .. controls (0,-1.90) and (1.92,-1.90) .. (1.92,-.85);
+    \draw[component,fill=white] (.35,.57) rectangle (1.57,1.31);
+    \node[align=center,font=\scriptsize,inner sep=0pt] at (.96,.94)
+       {$+2$ full\\twists};
+    \draw[axis,preaction={draw=white,line width=2.8pt}] (.95,-.05)
+       arc[start angle=0,end angle=-180,x radius=.63cm,y radius=.16cm];
+    \draw[component,-{Stealth[length=3.6pt,width=2.8pt]}] (0,-.73)--(0,-.37);
+    \draw[component,-{Stealth[length=3.6pt,width=2.8pt]}] (.64,-.37)--(.64,-.73);
+    \node[anchor=east,inner sep=2pt] at (-.35,-.05) {$J$};
+    \foreach \x/\j in {0/1,.64/2,1.28/3,1.92/4}
+      \node[font=\scriptsize,inner sep=.8pt,fill=white] at (\x,1.53) {$\j$};
+    \end{scope}
+    \node[anchor=east] (base) at (3.55,.27) {$E(L)$};
+    \draw[choice] (base.east) -- (4.70,1.03);
+    \draw[choice] (base.east) -- (4.70,-.56);
+    \node[align=left,anchor=west] at (4.73,1.03)
+      {Fill the crossing circle to obtain $E(D(n))$.\\The first two strands receive $n$ full twists.};
+    \node[align=left,anchor=west] at (4.73,-.56)
+      {Glue in $E(T(2,p))$ to obtain $E(K(p))$.\\
+       $\mu_J=\lambda_T,\quad \lambda_J=\mu_T$.};
+  \end{tikzpicture}
+  \caption{The link $L=D(0)\cup J$ and the two uses of its crossing-circle
+    boundary. Strands are numbered from left to right. The box twists
+    strands $2,3$ and the circle $J$ surrounds strands $1,2$ below
+    the box. Filling that boundary by a solid torus gives the double-twist
+    knot exterior $E(D(n))$. Gluing in the companion exterior gives the
+    satellite exterior.}
+  \label{fig:satelliteM}
+\end{figure}
+
+
+
+
+Surgery on two disjoint circles takes the exterior of $K(1)$ to
+the marked exterior of $K(p)$. In the companion region take the
+two-strand braid axis and a small meridian at a different point of the
+braid. Twist by $m=(p-1)/2$ at the axis and by $-4m$ at the meridian.
+The first operation changes the closed braid $T(2,1)$ to $T(2,p)$.
+A twist of exponent $e$ changes the linking with the chosen parallel by
+$e$ times the squared linking number with its axis. The two contributions
+are $4m$ and $-4m$, so the original boundary framing is carried to the
+preferred one.
+
+Both circles are nullhomotopic in the initial knot
+exterior. Indeed its companion solid torus has generator $\lambda_J$,
+which dies in the infinite cyclic unknot group by linking number zero.
+The zero-framed parallels of the two surgery circles represent
+the cores of the new solid tori. In the new companion exterior
+these are again the braid axis and a small meridian, up to
+orientation. In each initial exterior we can put the surgery
+circles on a Heegaard surface whose surface framings agree
+with their prescribed framings. Section~\ref{sec:transfer}
+describes the splitting and uses the same surface for all
+powers of the two Dehn twists.

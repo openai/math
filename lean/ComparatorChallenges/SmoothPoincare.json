@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.SmoothPoincare",
+  "solution_module": "OAI.Geometry.SmoothPoincare",
+  "theorem_names": [
+    "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

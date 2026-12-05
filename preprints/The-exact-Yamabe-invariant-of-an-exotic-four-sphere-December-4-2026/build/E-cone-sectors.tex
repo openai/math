@@ -1,0 +1,151 @@
+\subsection{The six rotation sectors}\label{subsec:cone-sectors}
+
+Return to the paths in Figure~\ref{fig:cone-paths}. The lifts at
+cone angle $2\pi/3$ have
+\[
+             x\in\{1/6,1/2\},\qquad y\in\{0,1/3,-1/3\}.
+\]
+In the degree $d_\beta(x,y)$ we sum over all relative clutching numbers of
+the charged line. The three sectors with $x=1/2$ have equal degrees
+with their induced signs. The three sectors with $x=1/6$ have degrees
+of absolute values $1,0,0$, in the displayed order of $y$. We first
+compute these latter sectors, for which no relative signs are needed.
+
+\emph{The noncentral lift.}
+Increase $x$ from $1/6$ to $1/4$, with $\beta=2x$ and with $y$ equal
+to $0$, $2x$, or $-2x$, respectively. The spinor frequencies are,
+up to sign and integers, $x$ and $3x$. Their distances to the
+integers are at least $x$, since $1-3x\ge x$ throughout. For the off-diagonal
+connection modes, $\operatorname{dist}(2x,\mathbb Z)=2x$. Thus these paths
+satisfy~\eqref{eq:cone-allowed}, including their endpoints. Relative
+line bundles continue along each path. Changing a real representative
+of $y$ by an integer reindexes the clutching numbers and leaves the
+sum of the degrees unchanged.
+
+At $x=1/4$ we have $\beta=1/2$ and $y=0$ or $1/2$ modulo one.
+These are lifts of an order-two rotation by~\eqref{eq:cone-order}.
+To recognize the covering problem, recall that we held the
+outer band fixed. On the quotient its development traverses a
+half-turn of the square, with torus coordinates unchanged and
+the local K\"ahler structure reversed. These are precisely the
+identifications on the band of the ordinary square modulo the
+half-turn about its center. In the original band parametrization,
+without any rescaling, the spin lift, connection and boundary
+data agree.
+
+By Proposition~\ref{prop:cone-continuation} we can now work on
+the smooth double cover, restricting to invariant fields. Keep
+the band fixed and deform the interior equivariantly to the
+exact square. On the cover we can make this deformation
+throughout the permitted interior region, including the center
+where flatness was required for the cone analysis.
+
+The estimates of Section~\ref{sec:cutting} give compactness
+upstairs. To see that the invariant problems remain compact
+in each lift class, consider a converging sequence of fixed
+solutions. In the pinned collar the lifts are uniquely
+determined and converge. Parallel transport along smooth
+families of paths to finitely many interior charts gives
+smooth convergence of the lifts there as well. To identify sufficiently
+close lifts, average the translates of a nearby bundle
+identification using the local center of mass. This makes the
+identification equivariant and leaves it fixed on the pinned
+collar. The limiting solution is therefore in the same lift class.
+
+The torus framing is translation invariant, so on the square
+the bundles relative to this framing come from the disk. Both
+the relative second Chern number and the square of the relative
+line class vanish. The line clutching number itself remains
+part of the boundary data. At grade zero
+Proposition~\ref{prop:polygon-reduction} gives just one regular
+solution on the square, the canonical one.
+
+Which lift fixes this solution? The reversal of the K\"ahler
+structure is exactly the change of frame described in
+Section~\ref{sec:calibration}. On the real coefficients of
+$v_*$ in the three adjoint axes, the product of the
+Weyl matrices in the three doublets acts as the
+quaternionic structure $j$. It compensates the spin frame change
+without rotating the charged plane. Thus the canonical lift
+acts trivially on the charged line. Uniqueness of the lift
+follows from the trivial effective stabilizer of the solution.
+The solution thus descends exactly once, with $x=1/4$, $y=0$, and with a unique
+relative clutching number. Its derivative remains invertible on invariants,
+since the upstairs inverse commutes with the symmetry. The other
+two paths both end at $y=1/2$ modulo integers, a sector with empty
+zero set. This proves the assertions about the noncentral lift.
+
+\emph{Comparing orientations for the central lift.}
+At $x=1/2$ join each of $y=\pm1/3$ to zero with $\beta=1/3$
+fixed. All spinor frequencies have distance at least $1/6$ from the
+integers, and the $SU(2)$ twist remains central. Proposition~\ref{prop:cone-continuation}
+transports the degree to the degree at $y=0$. For cancellation
+modulo three it matters how these transports compare with the signs
+induced by localization upstairs.
+
+Two comparisons are needed. On the cone we compare the
+determinant orientations for different line twists by excision.
+On the smooth cover we must check that this comparison commutes
+with removing the moving representations in
+Lemma~\ref{lem:fixed-degree}.
+
+\emph{Comparison on the quotient.}
+Fix the neutral data, including the $SU(2)$ lift. Varying $y$ or the
+relative clutching class of the line changes only the charged Dirac bundle and its
+end condition. In particular the gauge-fixing and curvature symbols
+of the circle use its trivial adjoint representation. We identify
+the resulting determinant lines by excision of the charged summand as in
+Section~\ref{sec:cutting}. To describe it here, take the comparison
+disk to contain the tip and the entire change of line data. On a
+collar of its boundary the two problems have the given common
+identification. Transport to reference operators which split off the
+charged complex Dirac operator on this disk, by taking the spinor to zero
+on the disk and decoupling the corresponding rows, as in
+Section~\ref{sec:cutting}. Interchange this summand with that of a
+complex auxiliary operator with the same local data, using a cutoff
+rotation on the common collar. The neutral summands are identical.
+The complex orientations of the auxiliary determinants give a
+relative orientation for the two original operators. These
+identifications vary continuously along the $y$ paths, since the
+charged weighted problems satisfy the same indicial conditions and
+the rotation is supported away from the tip. At $y=0$ they are the
+identity for identical clutching data and the charged comparison of
+Section~\ref{sec:cutting} for different relative line classes.
+
+\emph{Compatibility with localization.}
+At the order-three endpoints carry out the same excision upstairs,
+equivariantly for $T\times C_3$. For the two auxiliary operators,
+double the disk across the common boundary collar. The line and
+its lift there have a common identification, so we can use the
+same second disk with the same lift for both doubles, keeping
+the neutral spin and $SU(2)$ data unchanged. The resulting
+charged Dirac operators on $T^2\times S^2$ are complex linear.
+The rotation acts on the doubled sphere and fixes the torus
+coordinates. By Lemma~\ref{lem:torus-index} each auxiliary
+operator has index zero in every joint complex character of
+$T\times C_3$.
+
+On a moving real isotypical summand the localization
+orientation is given by its complex representation structure. On an
+auxiliary complex character space this complex structure may be
+opposite to the intrinsic one. Conjugation changes its determinant
+orientation by $(-1)^{\operatorname{ind}_{\mathbb C}}$, which is
+one by the character calculation. Vanishing of the total
+index alone would not suffice, since the two complex
+structures can have opposite signs on only some characters. Thus, after removing all moving
+summands, the upstairs charged comparison becomes exactly the
+charged comparison on the joint invariant summand. To identify it with
+the comparison on the weighted disk, take invariant reference
+operators, decoupled on the excision disk, and stabilize their
+invariant parts with the same columns off the tip. The
+smooth and weighted kernels then agree, including the
+coefficients of the added columns, by the proof of
+Proposition~\ref{prop:cone-continuation}. This identification
+also applies to the auxiliary operators and commutes with the
+cutoff rotation away from the tip. Thus the three degrees
+at $x=1/2$, summed over all line clutching numbers, agree
+with their induced signs.
+
+The central sectors now contribute a multiple of three, and the
+noncentral sectors contribute a single unit up to sign. The degree
+of the polygon with turning angle $3\pi$ is therefore $\pm1$ modulo three.
