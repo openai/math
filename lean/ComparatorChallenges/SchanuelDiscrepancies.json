@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.SchanuelDiscrepancies",
+  "solution_module": "OAI.NumberTheory.Transcendence.Schanuel.Discrepancy",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.Schanuel.finrank_span_discrepancy",
+    "OAI.NumberTheory.Transcendence.Schanuel.exists_derivation_discrepancy_eq"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.ComplexLogarithms",
+  "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.NumericalPeriods",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms",
+    "OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

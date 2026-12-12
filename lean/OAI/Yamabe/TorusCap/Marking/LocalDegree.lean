@@ -23,8 +23,6 @@ import OAI.Yamabe.Manifolds.Bundle.Basic
 import OAI.Yamabe.Manifolds.Lie.Basic
 import OAI.Yamabe.Manifolds.Space.Local
 
-namespace OAI
-
 /-!
 # Islands selected by marking
 
@@ -33,6 +31,8 @@ namespace OAI
   to this subgroup. The key input (from Label) is control of cap windings,
   using the holonomy window hypothesis.
 -/
+
+namespace OAI
 
 namespace Yamabe.TorusCap.Marking.LocalDegree
 
@@ -147,7 +147,7 @@ and the sequence only uses cutoff gauges. -/
 theorem reset (U : Ultrafilter ℕ) {c : ℕ → Configuration X} {g : ℕ → X → SpinGaugeGroup}
     {d : Configuration X}
     (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j r B v)
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (h : ∀ᶠ n in (U : Filter ℕ), B.SmoothConfig ⊤ (c n) ∧ Label.MarkedConfiguration p t (restriction j B v (c n)) ∧
       B.Gauge B ⊤ (g n))
     (hd : B.SmoothConfig ⊤ d) (hw : Label.holonomyPair (restriction j B v d) ∈ Label.window p)
@@ -179,7 +179,7 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
 public theorem islandOn_marked {T : Type} [TopologicalSpace T] {q : T → Equation X}
     {s : Set T} {W : T → Configuration X → Prop}
     (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j r B v)
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (hq : ∀ a ∈ s, (q a).RegularBackground B.rotationBundle)
     (h : IsolatedFamily q s B Set.univ W)
     (hw : ∀ a ∈ s, ∀ z, SolutionSet (q a) B z → W a z →
@@ -253,7 +253,7 @@ the marked selection is an island modulo the restricted gauge group. -/
 theorem islandOn_marked {T : Type} [TopologicalSpace T] {q : T → Equation X}
     {s : Set T} {W : T → Configuration X → Prop}
     (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j r B v)
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (hq : ∀ a ∈ s, (q a).RegularBackground B.rotationBundle)
     (h : IsolatedFamily q s B Set.univ W)
     (hw : ∀ a ∈ s, ∀ z, SolutionSet (q a) B z → W a z →
@@ -265,7 +265,7 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X] in
 theorem isolatedLocus_marked {q : Equation X} {W : Configuration X → Prop}
     (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j r B v)
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hq : q.RegularBackground B.rotationBundle)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) (hq : q.RegularBackground B.rotationBundle)
     (h : IsolatedLocus q B Set.univ W)
     (hw : ∀ z, SolutionSet q B z → W z →
       Label.holonomyPair (restriction j B v z) ∈ Label.window p) :

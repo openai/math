@@ -1,4 +1,5 @@
 module
+
 public import OAI.Yamabe.TorusCap.DiskBundle.Tube
 public import OAI.Yamabe.TorusCap.BoundaryHolonomyLoop
 public import OAI.Yamabe.Manifolds.TorusCharts
@@ -6,17 +7,15 @@ import OAI.Yamabe.Manifolds.Smooth.Operations
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Normed.Module.Convex
 
+/-! Generating loops and descent of parallel sections from the universal cover of the torus cap. -/
+
 namespace OAI
-
-/-!
-The universal cover of the drum and its two deck transformations.
--/
-
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
+
 namespace Yamabe.TorusCap.DiskBundle.SpinBundle
+
 open Manifolds
 
 abbrev UniversalCover := Disk × ℝ × ℝ
@@ -41,6 +40,7 @@ theorem coverProjection_deckB : coverProjection ∘ deckB = coverProjection := b
   funext x
   simp [coverProjection, deckB]
 
+/-- Descend from upstairs by checking periodicity in both deck directions. -/
 theorem descend {G : Type} (f : UniversalCover → G) (hA : f ∘ deckA = f) (hB : f ∘ deckB = f) :
     ∃ g : DiskBundle → G, g ∘ coverProjection = f := by
   refine ⟨f ∘ coverSection, ?_⟩
@@ -75,10 +75,13 @@ theorem slide_self (u : Disk) (t : ℝ) : slide u u t = u := by
   apply Subtype.ext
   rw [slide_val, ← add_smul, sub_add_cancel, one_smul]
 
+/-- Path from basepoint to x. Smooth also in x.
+In disk factor use cosine easing so path extends smoothly for all real time. -/
 def ray (u : Disk) (x : UniversalCover) (t : ℝ) : UniversalCover :=
     (slide u x.1 t, t * x.2.1, t * x.2.2)
 
 theorem ray_zero (u x) : ray u x 0 = base u := by simp [ray, base, slide, ramp]
+
 theorem ray_one (u x) : ray u x 1 = x := by
   have : ramp 1 = 1 := by norm_num [ramp]
   simp [ray, slide, this]
@@ -92,6 +95,8 @@ theorem ray_deckA (u : Disk) (t : ℝ) : ray u (deckA (base u)) t = (u, t, 0) :=
 theorem ray_deckB (u : Disk) (t : ℝ) : ray u (deckB (base u)) t = (u, 0, t) := by
   simp [ray, base, deckB, slide_self]
 
+-- Generating loops: at disk center these are core loops;
+-- at `edge` these are seam loops.
 def pathA (u : Disk) : ℝ → DiskBundle := coverProjection ∘ ray u (deckA (base u))
 def pathB (u : Disk) : ℝ → DiskBundle := coverProjection ∘ ray u (deckB (base u))
 
@@ -136,8 +141,9 @@ theorem pathB_edge (p : Slope) :
   rw [mid_edge _ _ (by simp)]
   simp [coverProjection]
 
+/-- Meridian (lifts to a closed loop upstairs). -/
 def mer (p : Slope) : ℝ → DiskBundle :=
-  (tube p).centralSlice ∘ yLoop ![(p.nat : ℤ), -1, 0] 0
+  (tube p).centralSlice ∘ yLoop ![(p.multiplicity : ℤ), -1, (p.index : ℤ)] 0
 
 def merLift (p : Slope) (t : ℝ) : UniversalCover := ((mer p t).1, 0, 0)
 
@@ -148,18 +154,21 @@ theorem coverProjection_merLift (p : Slope) : coverProjection ∘ merLift p = me
   apply Prod.ext
   · rfl
   rw [Function.comp_apply, merLift, coverProjection, mer, Function.comp_apply]
-  set y := yLoop ![(p.nat : ℤ), -1, 0] 0 t
-  change ((↑(0 : ℝ), ↑(0 : ℝ)) : CoreTorus) = (y 0 + p.nat • y 1, y 2)
-  have y0 : y 0 = p.nat • (t : UnitAddCircle) := by
+  set y := yLoop ![(p.multiplicity : ℤ), -1, (p.index : ℤ)] 0 t
+  change ((↑(0 : ℝ), ↑(0 : ℝ)) : CoreTorus) = (y 0 + p.multiplicity • y 1, y 2 + p.index • y 1)
+  have y0 : y 0 = p.multiplicity • (t : UnitAddCircle) := by
     simp [y, yLoop_apply, mul_comm t, ← nsmul_eq_mul]
   have y1 : y 1 = -(t : UnitAddCircle) := by simp [y, yLoop_apply]
-  have y2 : y 2 = 0 := by simp [y, yLoop_apply]
+  have y2 : y 2 = p.index • (t : UnitAddCircle) := by
+    simp [y, yLoop_apply, mul_comm t, ← nsmul_eq_mul]
   simp [y0, y1, y2]
+
+/-! ## Smoothness and monodromy -/
 
 theorem smooth_coverProjection : Smooth ⊤ coverProjection :=
   smooth_fst.prodMk ((smooth_coe_circle.comp smooth_snd.fst).prodMk (smooth_coe_circle.comp smooth_snd.snd))
 
-/-- Local right inverse up to smooth germs; actually globally right inverse. -/
+/-- Set-theoretic section smooth at a specified point. -/
 theorem localLift (x : DiskBundle) :
     ∃ f : DiskBundle → UniversalCover, SmoothAt ⊤ f x ∧ coverProjection ∘ f = id := by
   let sec (a b : UnitAddCircle) := coord a b + circleLog a
@@ -192,7 +201,7 @@ theorem smooth_uncurry_ray (u : Disk) : Smooth ⊤ (Function.uncurry (ray u)) :=
   exact hs.prodMk ((smooth_snd.mul smooth_fst.snd.fst).prodMk (smooth_snd.mul smooth_fst.snd.snd))
 
 theorem smooth_ray (u : Disk) (x : UniversalCover) : Smooth ⊤ (ray u x) := by
-  show Smooth ⊤ ((Function.uncurry (ray u)) ∘ fun t => (x,t))
+  show Smooth ⊤ ((Function.uncurry (ray u)) ∘ fun t => (x, t))
   exact (smooth_uncurry_ray u).comp (smooth_const.prodMk smooth_id)
 
 theorem smooth_toZero (y : Tor3) :
@@ -202,7 +211,9 @@ theorem smooth_toZero (y : Tor3) :
   · funext i; simp
   · funext i; simp
 
-/-- Monodromy-intertwining criterion for a path-parallel section to descend. -/
+/-- Suppose f intertwines path transports A and B upstairs.
+If conjugation by its base value takes A to B around each of
+the two standard loops downstairs, f descends. -/
 theorem descend_of_monodromy {G : Type} [Group G]
     (A B : (ℝ → DiskBundle) → G) (u : Disk) (k : G)
     (hA : k * A (pathA u) * k⁻¹ = B (pathA u))
@@ -215,11 +226,13 @@ theorem descend_of_monodromy {G : Type} [Group G]
       (hg :
         let p := coverProjection ∘ ray u (d (base u))
         k * A p * k⁻¹ = B p) : f ∘ d = f := by
+    -- Intertwining for the ray to d(base) forces f(d(base)) = f(base).
     have db : f (d (base u)) = k := by
       dsimp only at hg
       rw [hpath _ (smooth_ray _ _), ray_one, ray_zero, hbase] at hg
       exact (mul_right_cancel (mul_right_cancel hg)).symm
     funext x
+    -- Now f(d(x)) = f(x), comparing ray and d-translate.
     have hx := hpath (d ∘ ray u x) (sd.comp (smooth_ray u x))
     rw [← Function.comp_assoc, dd, hpath _ (smooth_ray u x),
       Function.comp_apply, Function.comp_apply, ray_one, ray_zero, db, hbase] at hx

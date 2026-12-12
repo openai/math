@@ -1,4 +1,4 @@
-# [Uniform Interior $C^{1,\alpha}$ Estimates for Infinity-Harmonic Functions](interior-c1-infinity-harmonic.pdf)
+# [Uniform Interior C<sup>1,α</sup> Estimates for Infinity-Harmonic Functions](interior-c1-infinity-harmonic.pdf)
 
 **Author:** OpenAI
 

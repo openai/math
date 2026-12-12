@@ -1,4 +1,4 @@
-# [An $L^2$ Einstein Gap for Nonnegatively Curved Four-Manifolds](einstein-gap.pdf)
+# [An L² Einstein Gap for Nonnegatively Curved Four-Manifolds](einstein-gap.pdf)
 
 **Author:** OpenAI
 

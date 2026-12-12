@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.ComplexFourExponentials",
+  "solution_module": "OAI.NumberTheory.Transcendence.Exponential.FourExponentials",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.Exponential.four_exponentials_logarithm"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

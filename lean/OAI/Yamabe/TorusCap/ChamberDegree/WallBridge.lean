@@ -1,40 +1,48 @@
 module
 
-public import OAI.Yamabe.TorusCap.ChamberDegree.ExteriorFlag
+public import OAI.Yamabe.TorusCap.ChamberDegree.SignedExterior
 public import OAI.Yamabe.TorusCap.Chambers.Wall
 import OAI.Yamabe.TorusCap.ChamberDegree.ExteriorIdentities
 import OAI.Yamabe.TorusCap.WallLaw
 import OAI.Yamabe.TorusCap.FlagLowRoot
-import OAI.Yamabe.TorusCap.EulerDegreeComparison
+import OAI.Yamabe.TorusCap.SignedEulerDegree
 import OAI.Yamabe.Degree.AbsoluteDegree
 import OAI.Yamabe.TorusCap.ChamberDegree.RowIdentities
 import OAI.Yamabe.TorusCap.LowModeAnalysis.Cubic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Flag degree transfer at singular axial parameters
 
-At an axial parameter the weak and flag tests have the same underlying
+This file applies the Fredholm Euler and wall formulas to abstract exterior
+data. The results are used with constancy on a closed chamber to propagate
+degrees in `OAI.Yamabe.TorusCap.ChamberDegree.Transfer`.
+
+At a given axial parameter the weak and flag tests have the same underlying
 problem except for the choice of boundary gauge group (connected centralizer
 or fixed torus) and the finite-dimensional equations on discarded components:
 the tuples of negative soft matter coordinates and negative soft transverse
-connection coordinates. Associate products to put these tuples last. This
-gives exactly the inputs for the raw Euler and one-wall theorems.
+connection coordinates. "Negative" is relative to the chamber, i.e., a
+resonant matter weight outside `Chamber.plus`, respectively a resonant
+root `LowModes.lowerAxis`. Associate products in the flag equation to isolate
+these tuples; this is an equivariant target equivalence, so it preserves
+optional absolute degree. It respects the complex structure, thus also
+preserves the signed degree.
 
 * `nonres_transfer`: at a point without matter resonance,
   Euler comparison applies directly between weak and flag equations.
-* `wall_law`: at a selected rank-one point with matter resonance,
-  apply the wall result comparing the incident chambers. Its guard
-  hypothesis is control of weak solutions with nonnegative soft cubic,
-  i.e., exactly the admitted solutions.
+* `wall_law`: at a point as in `Chambers.Wall` (one simple axis has
+  central holonomy, and there is matter resonance), apply
+  `matterWall` to compare the given incident chambers. Its guard
+  hypothesis is control of weak solutions in `U` with nonnegative soft
+  cubic, i.e., exactly the admitted solutions.
 
-The output includes definedness propagation and is insensitive to choosing
-a sign for the degree.
+In the Euler comparison we carry both absolute (optional, propagating
+definedness) and signed counts (with zero convention). For the wall
+law only the signed count is used.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 noncomputable section
 open scoped ContDiff
@@ -44,7 +52,32 @@ namespace Yamabe.TorusCap.ChamberDegree.ExteriorData
 
 variable (e : ExteriorData)
 
-/-! ### Low-mode components of the trace -/
+/-! ### Gauges and complex structures -/
+
+section
+
+open Yamabe.Manifolds
+
+private lemma cenGauge_J (j : e.i.ComplexData gaugeTraceStructure traceStructure) (t : TorusAngles)
+    (ξ : Lie (e.i.Group (parallelSubgroup t))) :
+    (e.cenGauge t).dLie (j.gauge (parallelStructure t) ξ) =
+      centralizerStructure t.roots ((e.cenGauge t).dLie ξ) := by
+  rw [cenGauge, InteriorProblem.dLie_gw, InteriorProblem.dLie_gw, j.gauge_apply]
+
+private lemma inc_J (j : e.i.ComplexData gaugeTraceStructure traceStructure) (t : TorusAngles)
+    (ξ : Lie (e.i.Group torusSubgroup)) :
+    (e.inc t).dLie (j.gauge parallelTorusStructure ξ) = j.gauge (parallelStructure t) ((e.inc t).dLie ξ) := by
+  have h (η) : ((e.inc t).dLie η).1 =
+      (η.1.1, (CentralizerGroup.incl (Finset.empty_subset t.roots)).dLie η.1.2) := by
+    erw [inc, LiePullback.dLie_lift, SmoothGroupHom.dLie_comp, ContinuousLinearMap.comp_apply,
+      diagGauge, InteriorProblem.dLie_gi, InteriorProblem.dLie_gw]
+  apply Subtype.ext
+  rw [h, j.gauge_apply, j.gauge_apply, h]
+  exact Prod.ext rfl (incl_centralizerStructure _ _)
+
+end
+
+/-! ### LowModes components of the trace -/
 
 /-- Gauge action in the weak test. -/
 private abbrev weakAct (t : TorusAngles) := e.i.constrainedAction (parallelSubgroup t)
@@ -118,7 +151,8 @@ private lemma reorder (c : Chamber) (t : TorusAngles) (x : e.i.Configurations) :
 `2` per simple axis with central holonomy. -/
 public theorem nonres_transfer (t : TorusAngles) (c : Chamber)
     (hc : t ∈ c.cell) (hn : t.res = ∅) :
-    e.flagDegree c t = (e.weakDegree t).map ((2 ^ t.roots.card) * ·) := by
+    e.flagDegree c t = (e.weakDegree t).map ((2 ^ t.roots.card) * ·) ∧
+    ∀ j, e.signedFlagDegree j c t = 2 ^ t.roots.card * e.signedWeakDegree j t := by
   -- Append just the negative-root z coordinates to the weak equation.
   let q : e.i.Configurations → LowModes.LowTransverse t := fun x => LowModes.zLow t (z e t x)
   have hq : Degree.Equivariant ((weakAct e t).pull (e.inc t))
@@ -130,9 +164,7 @@ public theorem nonres_transfer (t : TorusAngles) (c : Chamber)
     exact LowModes.zLow_gauge t (e.diagGauge g) _
   have hs : ContDiff ℝ ∞ q := (LowModes.zLow t).contDiff.comp (z_smooth e he t)
   obtain ⟨_, hw⟩ := he.fredholm_weak t
-  obtain ⟨ep⟩ := (he.flagSide t).eulerZLow (t := t)
-  refine Eq.trans ?_ (ep.absDegree?_flag (A := e.U t)
-    hw hq hs (he.isolatedLocus_weakSol hc.1 hn))
+  obtain ⟨ep, hj⟩ := (he.flagSide t).eulerZLow (t := t)
   -- The extra tuple of matter coordinates in the flag equation is empty.
   let : Unique (LowModes.LowSpinor c t) := ⟨⟨0⟩, fun _ => (LowModes.subsingleton_LowSpinor c hn).elim _ _⟩
   let drop : (LowModes.LowSpinor c t × LowModes.LowTransverse t) ≃L[ℝ] LowModes.LowTransverse t :=
@@ -141,16 +173,35 @@ public theorem nonres_transfer (t : TorusAngles) (c : Chamber)
     (auxEquiv e c t).trans
       ((ContinuousLinearEquiv.refl ℝ _).prodCongr drop)
   obtain ⟨_, hf⟩ := he.fredholm_flag c t
+  have hr (x : e.i.Configurations) :
+      reassoc (e.i.equationWithTrace (flagRow c t) x) = (weakF e t x, q x) := by
+    dsimp only [reassoc]
+    rw [ContinuousLinearEquiv.trans_apply, reorder]
+    rfl
   -- Target actions agree by construction:
   -- the weak rep restricts along inc and the soft reps pull along diagGauge.
-  refine Degree.absDegree?_zeros_post (A := e.U t)
-    hf (he.isolatedLocus_with_constraint c hc) reassoc (fun _ _ => rfl) ?_
-  intro x
-  dsimp only [reassoc]
-  rw [ContinuousLinearEquiv.trans_apply, reorder]
-  rfl
+  constructor
+  · refine Eq.trans ?_ (ep.absDegree?_flag (A := e.U t)
+      hw hq hs (he.isolatedLocus_weakSol hc.1 hn))
+    exact Degree.absDegree?_zeros_post (A := e.U t)
+      hf (he.isolatedLocus_with_constraint c hc) reassoc (fun _ _ => rfl) hr
+  · intro j
+    have hp (ξ) : ep.p (j.gauge (parallelStructure t) ξ) = discardedRootStructure t (ep.p ξ) := by
+      funext i
+      rw [discardedRootStructure_apply]
+      refine hj _ _ ?_ i
+      rw [cenGauge_J, CentralizerGroup.dLie_sub]
+      exact coe_centralizerStructure _ _
+    have h := ep.signedDegree_flag (A := e.U t)
+      hw hq hs (he.isolatedLocus_weakSol hc.1 hn)
+      (he.symbol_weak j t) (inc_J e j t) hp
+    rw [Nat.cast_pow, Nat.cast_ofNat] at h
+    refine Eq.trans ?_ h
+    exact Degree.complexDegree_zeros_post (A := e.U t)
+      hf (he.isolatedLocus_with_constraint c hc) reassoc (fun _ _ => rfl) hr
+      (he.symbol_flag j c t) (fun _ => rfl)
 
-/-! ### Guard at a wall -/
+/-! ### Guard for the wall result -/
 
 omit he in
 private lemma guard_eq_admitted (t : TorusAngles) (ht : t ∈ alcove) :
@@ -185,30 +236,35 @@ private lemma guard_ok (t : TorusAngles) (ht : t ∈ alcove) :
 
 /-! ### Spinor-resonant point -/
 
+variable (j : e.i.ComplexData gaugeTraceStructure traceStructure)
+
 private theorem flag_eq (c : Chamber) (t : TorusAngles) (hc : t ∈ c.cell) :
     let f := fun x =>
       (weakF e t x, LowModes.wLow c t (w e t x), LowModes.zLow t (z e t x))
-    e.flagDegree c t =
-      Degree.absDegree? ((weakAct e t).pull (e.inc t))
+    e.signedFlagDegree j c t =
+      Degree.complexDegree ((weakAct e t).pull (e.inc t))
         (((weakRep e t).pull (e.inc t)).prod
           (((LowModes.lowSpinorRepresentation c t).prod (LowModes.lowTransverseRepresentation t)).pull e.diagGauge))
-        f (Degree.zeros f (e.U t)) := by
+        f (Degree.zeros f (e.U t))
+        (j.gauge parallelTorusStructure) j.fieldStructure ((j.equationStructure.prod (weakStructure t)).prod ((discardedSpinorStructure c t).prod (discardedRootStructure t))) := by
   obtain ⟨_, hf⟩ := he.fredholm_flag c t
-  exact Degree.absDegree?_zeros_post (A := e.U t)
+  exact Degree.complexDegree_zeros_post (A := e.U t)
     hf (he.isolatedLocus_with_constraint c hc)
     (auxEquiv e c t) (fun _ _ => rfl) (reorder e c t)
+    (he.symbol_flag j c t) (fun _ => rfl)
 
-/-- Rank-one wall relation, in the vanishing form needed for arithmetic. -/
+/-- Wall relation for the signed counts. -/
 public theorem wall_law (u : Wall) :
-    WallLaw (fun i => e.flagDegree (u.sector i) u.t) := by
+    WallLaw u (fun i => e.signedFlagDegree j (u.sector i) u.t) := by
   obtain ⟨_, hw⟩ := he.fredholm_weak u.t
-  rw [funext (fun i => flag_eq e he (u.sector i) u.t (u.incident i))]
+  rw [funext (fun i => flag_eq e he j (u.sector i) u.t (u.incident i))]
   exact matterWall (u := u) (he.flagSide u.t) hw
     (z e u.t) (w e u.t) (z_smooth e he u.t) (w_smooth e he u.t)
     (fun x => (TangentialTrace.transverseProjection u.t (disp e u.t x)).property)
     (fun x => (TangentialTrace.spinorProjection u.t (disp e u.t x)).property)
     (z_eqv e he u.t) (w_eqv e he u.t)
     (guard_ok e he u.t u.t_mem.1)
+    (he.symbol_weak j u.t) (inc_J e j u.t) (cenGauge_J e j u.t)
 
 end Yamabe.TorusCap.ChamberDegree.ExteriorData
 

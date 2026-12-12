@@ -4,13 +4,13 @@ public import OAI.Yamabe.Localization.ExteriorConditions
 public import OAI.Yamabe.Localization.GuardedSolutions
 public import OAI.Yamabe.CountTransfer.Compatibility
 
-namespace OAI
-
 /-!
-The exterior and cap boundary conditions are combined in a single transmission problem.
+Configurations on the exterior and cap, their boundary traces and the conditions for solving
+the paired equations.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 set_option synthInstance.maxSize 4096
 set_option maxSynthPendingDepth 8
 
@@ -24,12 +24,12 @@ open scoped Yamabe.NormedInstances
 
 noncomputable section
 
-/-- Fixed data in a family of guarded tests. A cap is always included,
-even for Solo (insert a dummy solution). -/
+/-- Data for a family of exterior or transmission problems. For the exterior test one includes
+an auxiliary cap. -/
 structure PairedProblem where
   s : CountTransfer
   e : FramedBundle s.exterior Tor3 SpinGaugeGroup
-  p : Slope
+  p : FillingSide
   φ : TorusAngles
   ρ : ℝ
   pos : 0 < ρ
@@ -37,7 +37,7 @@ structure PairedProblem where
   clampOK : OrbitDistanceControl s
   fact : Fact (e.bundle.Regular ⊤)
   sector : s.Sector e
-  label : φ ∈ p.labels
+  label : φ ∈ (s.slope p).labels
 
 -- Constant cap spaces
 abbrev trivialCapBundle := (1 : Bundle DiskBundle SpinGaugeGroup)
@@ -59,9 +59,9 @@ abbrev actE : P.ExteriorGaugeGroup → P.ExteriorSpace → P.ExteriorSpace :=
     (configurationAction P.e.bundle (gaugeOrder + 1)).act
 
 abbrev tubeE := P.s.exteriorCollar
-abbrev tubeC := DiskBundle.tube P.p
-abbrev cap := DiskBundle.framedSpinBundle P.p P.φ
-abbrev qC := DiskBundle.equation P.p
+abbrev tubeC := DiskBundle.tube (P.s.slope P.p)
+abbrev cap := DiskBundle.framedSpinBundle (P.s.slope P.p) P.φ
+abbrev qC := DiskBundle.equation (P.s.slope P.p)
 
 def dirE (g : P.ExteriorGaugeGroup) : Prop := ∀ z, g (P.tubeE.centralSlice z) = 1
 def dirC (k : CapGaugeGroup) : Prop := ∀ z, k (P.tubeC.centralSlice z) = 1
@@ -104,7 +104,7 @@ structure StrictBounds (ε : ℝ) (tx : Bool) (θ : TorusAngles) (x : P.Exterior
   exteriorSize : P.exteriorSize θ x < P.ρ
   capSize : P.capSize y < P.ρ
   free : ∀ g, P.actE g x = x → g = 1
-  near : tx = true → NearCap P.p P.φ ε (P.exteriorTrace x) (P.capTrace y) y
+  near : tx = true → NearCap (P.s.slope P.p) P.φ ε (P.exteriorTrace x) (P.capTrace y) y
 
 end PairedProblem
 end

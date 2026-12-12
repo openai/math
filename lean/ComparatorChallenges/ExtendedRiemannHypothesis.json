@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.ExtendedRiemannHypothesis",
+  "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+  "theorem_names": [
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+    "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+    "OAI.NumberTheory.ERH.extended_riemann_hypothesis"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

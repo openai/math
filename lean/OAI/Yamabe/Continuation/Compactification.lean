@@ -6,6 +6,10 @@ public import OAI.Yamabe.Monopole.FamilyDef
 public import OAI.Yamabe.Manifolds.Solder.InducedOrientation
 import OAI.Yamabe.Continuation.CanonicalCompactification
 
+/-!
+Compactness modulo gauge for the family of stabilized equations.
+-/
+
 namespace OAI
 
 public section
@@ -15,20 +19,19 @@ open Manifolds Sobolev Monopole RoundSphere
 
 open scoped Yamabe.NormedInstances
 set_option maxSynthPendingDepth 8
-set_option autoImplicit false
 
 venue X (Rn 4)
 variable [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
 variable {P : Bundle X SO4}
 
-/-- Compactness for stabilized paths on a manifold diffeomorphic to the sphere.
+/-- Compactness for stabilized paths on a manifold homeomorphic to the sphere.
 
-The equations should mark the same orientation as the chosen sphere coordinates,
-and along the path a local maximum estimate is required for the spinor solving
-the equation with no forcing. -/
-theorem exists_compactification (r : RoundGeometry P) (q : ℝ → Equation X)
+Assume a smooth path of equations with the same orientation as given by
+the basket, and a uniform estimate at local maxima of spinor norm
+where the equation with no forcing holds nearby. -/
+theorem exists_compactification (r : ChargeRepresentatives P) (q : ℝ → Equation X)
     (hq : Equation.RegularFamily P q)
-    (ho : ∀ t, (q t).solderForm.orient = r.solderForm.orient)
+    (ho : ∀ t, (q t).solderForm.orient = r.θ.orient)
     (hm : UniformMaximumBound P q)
     (m : ℕ) [HighOrder m] :
     Nonempty (Compactification r q m) :=

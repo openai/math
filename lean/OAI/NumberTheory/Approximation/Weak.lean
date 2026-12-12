@@ -1,7 +1,11 @@
-import Mathlib.Analysis.AbsoluteValue.Equivalence
-import Mathlib.NumberTheory.NumberField.Basic
+module
+
+public import Mathlib.Analysis.AbsoluteValue.Equivalence
+public import Mathlib.NumberTheory.NumberField.Basic
 
 /-! # Weak -/
+
+public section
 
 namespace OAI.NumberTheory.Approximation.Weak.HodgeWeakApproximation
 

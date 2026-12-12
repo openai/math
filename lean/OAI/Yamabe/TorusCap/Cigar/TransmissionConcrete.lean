@@ -11,14 +11,14 @@ import OAI.Yamabe.Gauge.FramedTrace
 import OAI.Yamabe.Manifolds.Tube.Domains
 import OAI.Yamabe.Gauge.SobolevEquation
 
-namespace OAI
-
 /-! ## Reference flat as a regular solution
 
 Reducing to the elliptic linearization theorem `AcyclicAtReference`.
 Crucially the allowed boundary gauges - parallel gauges at the
 chosen center - extend to symmetries of this solution.
 -/
+
+namespace OAI
 
 set_option autoImplicit false
 open scoped Yamabe.NormedInstances
@@ -35,7 +35,7 @@ local instance : Sobolev.Domain DiskBundle := .intro (ℂ × ℝ × ℝ)
 open Yamabe.TorusCap.Boundary.Collar
 
 variable {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
 
 private abbrev trivialBundle : Bundle DiskBundle SpinGaugeGroup := 1
 private abbrev TorusCapGG := SobolevGaugeGroup trivialBundle (gaugeOrder + 2)
@@ -97,7 +97,7 @@ private theorem boundary (k : CentralizerGroup t.roots) (g : TorusCapGG)
     SpinGaugeGroup.vert_gauge, parallelInclusion_eval, parallelGauge]
 
 public theorem reference_regular {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (good : (capInteriorProblem p t).IsEquivariantProblem) (ac : AcyclicAtReference t (capInteriorProblem p t) (capField t)) :
     Regular t (capInteriorProblem p t) (capField t) where
   zero := by
@@ -134,17 +134,17 @@ open Yamabe.Manifolds Yamabe.Gauge Yamabe.Monopole
 namespace Yamabe.TorusCap.Cigar
 
 theorem f_capField {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     (capInteriorProblem p t).equation (capField t) = 0 :=
   TransmissionEquations.solution ht
 
 theorem tr_capField {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     (capInteriorProblem p t).traceMap (capField t) = referenceTrace t :=
   TransmissionEquations.trace ht
 
 theorem reference_regular {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (good : (capInteriorProblem p t).IsEquivariantProblem) (ac : AcyclicAtReference t (capInteriorProblem p t) (capField t)) :
     Regular t (capInteriorProblem p t) (capField t) :=
   TransmissionEquations.reference_regular ht good ac

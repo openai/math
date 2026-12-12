@@ -19,13 +19,12 @@ import OAI.Yamabe.TorusCap.Slope.SlopeRoots
 import OAI.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import OAI.Yamabe.Localization.ModelCharge
 
-namespace OAI
-
 /-!
-# Energy bounds for guarded pairs
+The boundary flux and Chern–Weil identities give energy bounds for pairs of solutions
+satisfying the seam conditions. The estimates are uniform over a finite set of slopes.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 set_option maxSynthPendingDepth 8
 open scoped Yamabe.NormedInstances
@@ -35,12 +34,13 @@ namespace Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 open Manifolds TorusCap Monopole
 open Filter Set Topology
 
-public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L η) :
+public theorem _root_.OAI.Yamabe.Localization.Seam.ChernWeil.bound_pair {S : Set Slope} (hS : S.Finite)
+    {A C L η : ℝ} (eff : Energy.EstimateConstants A C L η) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ {s : CountTransfer} {b : HybridGeometry s.exterior} {ε d t : ℝ},
       Energy.Small η ε d t →
       Surgery s b A C ε d t →
       ∀ {e} {p : Slope} {tx φ θ h u v x y},
-        s.Sector e → φ ∈ p.labels →
+        p ∈ S → s.Sector e → φ ∈ p.labels →
         BoundedSolutions s e p tx φ θ h u v ρ x y →
         s.clamp e.bundle x < 0 ∧
         Energy.EstimateHypotheses b s.exteriorOrientation s.exteriorEquation e.bundle x A C t ∧
@@ -48,8 +48,8 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
         Energy.FreePoint x ∧
         Energy.AuxiliaryHypotheses DiskBundle.orient (DiskBundle.equation p) 1 y ∧
         Energy.EnergyBounds (HybridGeometry.ordinary (DiskBundle.equation p).metric) (DiskBundle.equation p) 1 y L ε := by
-  filter_upwards [eventually_good (half_pos eff.eta_pos)] with
-    ρ hρ s b ε d t small surgery e p tx φ θ h u v x y sec label sol
+  filter_upwards [eventually_good hS (half_pos eff.eta_pos)] with
+    ρ hρ s b ε d t small surgery e p tx φ θ h u v x y hp sec label sol
 
   -- Both pieces are standard on their respective sides of the seam.
   have ok := surgery.compatible
@@ -68,7 +68,7 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
 
   -- Small guard plus trace conditions give boundary signs.
   have good : Flux.EnergyBoundsAt (η / 2) u v :=
-    hρ p φ label θ sol.memAlcove sol.edges.test sol.edges.parameterRange
+    hρ p hp φ label θ sol.memAlcove sol.edges.test sol.edges.parameterRange
       (trace_close ex.tube (by rw [ok.width]; norm_num) ex.bundle
         sol.smoothExterior sol.edges.exteriorTrace sol.edges.exteriorSize)
       (trace_close cap.tube (by rw [DiskBundle.tube_width]; norm_num) cap.bundle
@@ -101,7 +101,7 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
     op := sol.solvesCap
     edge := edge cover sol.edges.capTrace good.small_cap }
 
-  -- The input sector charge and drum label pay exactly the target.
+  -- The two charges sum to the prescribed sector value.
   -- Hence ChernWeil surplus is the difference of boundary Chern-Simons
   -- charges.
   have surplus (i) : Energy.surplus s.exteriorOrientation e.bundle x DiskBundle.orient 1 y i =
@@ -136,40 +136,5 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
   exact sub_neg.mpr (fe.clamp.trans_lt (half_lt_self small.scale.1))
 
 end Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
-
-end OAI
-
-namespace OAI
-
-/-!
-# Energy bounds for guarded pairs
--/
-
-set_option autoImplicit false
-
-set_option maxSynthPendingDepth 8
-open scoped Yamabe.NormedInstances
-
-namespace Yamabe.Localization.Seam.ChernWeil
-
-open Manifolds TorusCap Monopole
-open Filter Set Topology
-
-public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L η) :
-    ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ {s : CountTransfer} {b : HybridGeometry s.exterior} {ε d t : ℝ},
-      Energy.Small η ε d t →
-      Surgery s b A C ε d t →
-      ∀ {e} {p : Slope} {tx φ θ h u v x y},
-        s.Sector e → φ ∈ p.labels →
-        BoundedSolutions s e p tx φ θ h u v ρ x y →
-        s.clamp e.bundle x < 0 ∧
-        Energy.EstimateHypotheses b s.exteriorOrientation s.exteriorEquation e.bundle x A C t ∧
-        Energy.EnergyBounds b s.exteriorEquation e.bundle x L ε ∧
-        Energy.FreePoint x ∧
-        Energy.AuxiliaryHypotheses DiskBundle.orient (DiskBundle.equation p) 1 y ∧
-        Energy.EnergyBounds (HybridGeometry.ordinary (DiskBundle.equation p).metric) (DiskBundle.equation p) 1 y L ε :=
-  (ChargeEstimates.bound_pair eff)
-
-end Yamabe.Localization.Seam.ChernWeil
 
 end OAI

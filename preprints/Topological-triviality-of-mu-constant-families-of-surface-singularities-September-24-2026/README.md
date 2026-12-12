@@ -1,4 +1,4 @@
-# [Topological triviality of $\mu$-constant families of surface singularities](main.pdf)
+# [Topological triviality of μ-constant families of surface singularities](main.pdf)
 
 **Author:** OpenAI
 

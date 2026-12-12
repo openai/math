@@ -1,0 +1,1877 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,mathrsfs}
+\usepackage{amscd}
+\usepackage{needspace}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Schanuel's conjecture},
+            pdfauthor={OpenAI}}
+\setcounter{secnumdepth}{3}
+\makeatletter
+\def\l@section{\@tocline{1}{3pt}{0pt}{}{\bfseries}}
+\def\l@subsection{\@tocline{2}{0pt}{1.7em}{3.3em}{}}
+\makeatother
+\setcounter{tocdepth}{2}
+\bookmarksetup{depth=3}
+\renewcommand{\thepart}{\Roman{part}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.10}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=8000 \clubpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\Ga}{\mathbb G_{\mathrm a}}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\an}{\mathrm{an}}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ord}{ord}
+\pdfstringdefDisableCommands{\def\Q{Q}\def\C{C}\def\R{R}\def\theta{theta}\def\omega{omega}\def\Gm{Gm}\def\pi{pi}\def\infty{infinity}\def\ell{ell}\def\eta{eta}\def\alpha{alpha}\def\beta{beta}}
+
+\title[Schanuel's conjecture]
+       {\large Schanuel's conjecture}
+\author{OpenAI}
+\date{December 9, 2026}
+\makeatletter
+\let\article@title\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\article@title}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\editiondate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+  \begingroup\centering\large\authors\par
+  \vskip 4pt\normalfont\normalsize\editiondate\par\endgroup}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}%
+  {-.5em}{\normalfont\bfseries\boldmath}}
+% Preserve the named destinations of incoming links.
+\def\statementdest#1#2{\@namedef{statement@#1}{theorem.#2}}
+\statementdest{corollary.5}{3}
+\statementdest{corollary.7}{4}
+\statementdest{corollary.10}{6}
+\statementdest{theorem.12}{8}
+\statementdest{proposition.17}{13}
+% Preserve the release names under the local hyperref/amsart build.
+\statementdest{theorem.5}{3}
+\statementdest{theorem.7}{4}
+\statementdest{theorem.10}{6}
+\statementdest{theorem.17}{13}
+\@namedef{statement@theorem.21}{lemma.21}
+\@namedef{statement@theorem.23}{proposition.23}
+\@namedef{statement@theorem.33}{lemma.33}
+\@namedef{statement@theorem.36}{lemma.36}
+\@namedef{statement@theorem.38}{proposition.38}
+\@namedef{statement@section.1}{section*.1}
+\@namedef{statement@section.16}{section*.16}
+\@namedef{statement@section.18}{section*.18}
+\@namedef{statement@section.24}{section*.24}
+\@namedef{statement@section.32}{section*.32}
+\@namedef{statement@section.37}{section*.37}
+\@namedef{statement@section.45}{section*.45}
+\@namedef{statement@subsection.11}{subsection*.11}
+\@namedef{statement@subsection.15}{subsection*.15}
+\@namedef{statement@subsection.19}{subsection*.19}
+\@namedef{statement@subsection.20}{subsection*.20}
+\@namedef{statement@subsection.22}{subsection*.22}
+\@namedef{statement@subsection.26}{subsection*.26}
+\@namedef{statement@subsection.30}{subsection*.30}
+\@namedef{statement@subsection.34}{subsection*.34}
+\@namedef{statement@subsection.39}{subsection*.39}
+\@namedef{statement@subsection.43}{subsection*.43}
+\@namedef{statement@equation.25}{equation*.25}
+\@namedef{statement@equation.35}{equation*.35}
+\@namedef{statement@Item.40}{Item*.40}
+\@namedef{statement@Item.41}{Item*.41}
+\@namedef{statement@Item.42}{Item*.42}
+\renewcommand*{\HyperDestNameFilter}[1]{%
+  \ifcsname statement@#1\endcsname\csname statement@#1\endcsname\else#1\fi}
+\makeatother
+
+\begin{document}
+\begin{abstract}
+We prove Schanuel's conjecture. If $m$ complex numbers are linearly
+independent over the rationals, then among these numbers and their
+exponentials at least $m$ are algebraically independent over $\Q$. In particular,
+$e,\pi,\log\pi,e^\pi,\pi^e$ are jointly algebraically independent.
+We also prove the four exponentials conjecture and its strong form.
+By a theorem of Macintyre and Wilkie, Schanuel's conjecture implies
+that the first-order theory of the real exponential field is decidable.
+The proof treats $z$ as an integral of $du/u$ along a path from $1$
+to $e^z$ and uses arithmetic estimates for periods.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
+\section{Introduction}
+
+The Lindemann--Weierstrass theorem asserts that the exponentials
+of rationally independent algebraic numbers are algebraically
+independent. For arbitrary complex arguments even a single
+exponential can be algebraic, as $e^{i\pi}=-1$ illustrates.
+Stephen Schanuel proposed counting the arguments as well as their
+exponentials. He conjectured that for $m$ rationally independent
+complex arguments one can always find $m$ algebraically independent
+numbers among the resulting $2m$ numbers. See Lang
+\cite[historical note to Chapter~III, pp.~30--31]{Lang} and Waldschmidt
+\cite[Conjecture~3.1]{Wal}.
+
+We prove the complex conjecture in the following equivalent form.
+Write $\operatorname{rk}_{\Q}z$ for the
+dimension of the rational span of the entries of a tuple $z$.
+
+\begin{theorem}[Schanuel's conjecture]\label{sc}
+For any $z=(z_1,\dots,z_m)\in\C^m$,
+\[
+    \td_{\Q}\Q(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})
+       \ \ge\ \operatorname{rk}_{\Q} z .
+\]
+\end{theorem}
+
+For rationally independent $z_j$ the lower bound is $m$.
+Conversely, applying this case to a basis chosen from the $z_j$
+gives the stated inequality.
+
+The theory of \emph{arithmetic tensor geometry}, developed with AI,
+enters this proof through estimates for periods. To apply them
+we write $z_j=\int_1^{e^{z_j}}du/u$ along the path
+$u=\exp(sz_j)$, $0\le s\le1$, and study how the integrals vary
+subject to the algebraic relations among the $z_j$ and $e^{z_j}$.
+Adjoin the loop period $\theta=2\pi i$ to the arguments and
+choose a rational basis of the enlarged span beginning with
+$\theta$ and completed from the $z_j$.
+
+Suppose first that all endpoints are algebraic. Work over a
+number field containing them and $i$. In $2$-adic relative
+homology, Galois scales the loop around zero and adds
+multiples of it to the remaining basis paths. Consider polynomials
+of bounded degree in the scaling and translation coordinates.
+The Galois translates of evaluation at the identity span their
+dual over $\Q_2$, even after any finite extension of the ground
+field. Under inverse period comparison this evaluation sends a
+polynomial to its value on the chosen integrals. The fixed line
+test of \emph{Monodromy and algebraic relations among periods}
+\cite[Corollary~7.2]{Est} therefore rules out any nonzero
+polynomial relation among these integrals over $\Qbar$
+(Section~\ref{sec:kummer}).
+
+When an endpoint is transcendental, we let it vary on an
+algebraic variety. We use nearby analytic branches and algebraic
+points with conjugates on specified lifts of those branches
+\cite[\S4, Lemmas~4.1--4.2]{Est}. The arithmetic orbit estimate
+\cite[Theorem~6.1]{Est} gives a rational basis of controlled
+height for the span of the translates. In degree one its
+annihilator gives small equations for the algebraic group
+describing the action on paths (Section~\ref{sec:sheets}).
+In higher degrees the estimate bounds the index of the module
+generated by the translates in its saturated $2$-adic lattice.
+Comparing the proposed periods with the path integrals gives
+a local map from the ambient variety to the space of scalings
+and translations, as we explain in the outline below.
+After translating the image of a point on the branch to the
+identity, we restrict polynomials on the group to its intersection
+with the local image. We measure their orders of vanishing at the
+identity. In a basis adapted to these orders, comparison at
+conjugate points bounds the mean truncated order by a constant
+times the degree, independently of the truncation
+\cite[Proposition~7.1]{Est}. For this comparison Section~\ref{sec:size}
+uses \cite[Theorems~5.2 and~5.5]{Est} with systems presented as
+in \cite[\S8.1]{Est}. If the local image failed to contain the
+group germ, truncation at a sufficiently large multiple of the
+degree would force the mean above this bound for all large degrees.
+
+\Needspace{5\baselineskip}
+\subsection*{Applications of Schanuel's conjecture}
+\subsubsection*{Algebraic independence of special values}
+The algebraic independence of $e$ and $\pi$ is a special case of a
+prediction of Gel'fond recorded by Waldschmidt \cite[\S3.1, p.~22]{Wal}.
+Nesterenko \cite[Corollary~5]{Nesterenko} proved the algebraic
+independence of $\pi$ and $e^\pi$.
+Ribenboim \cite[p.~326, (S7) and proof]{Ribenboim} deduced from
+Schanuel's conjecture the algebraic independence of seventeen
+numbers, including the five below and the examples following the
+proof. See also Kirby \cite[p.~974]{KirbyFields}.
+
+\begin{corollary}[Algebraic independence of five constants]\label{five}
+The numbers $e,\pi,\log\pi,e^\pi,\pi^e$ are algebraically independent
+over $\Q$. Here $\log\pi$ is real and $\pi^e=\exp(e\log\pi)$.
+\end{corollary}
+\begin{proof}
+Start with $1,i\pi$. Their exponentials are $e,-1$, so the bound
+gives independence of $e,\pi$. Thus $\log\pi$ is irrational,
+since $\log\pi=a/b$ with $a,b\in\Z$ and $b>0$ would give
+$\pi^b=e^a$. It follows that $1,i\pi,\log\pi$ have rational rank three.
+The arguments and exponentials for this triple generate
+$\Q(i,\pi,e,\log\pi)$ after adjoining $i$. Since $i$ is algebraic
+and the bound for the triple is three, $\log\pi$ is transcendental
+over $\Q(e,\pi)$.
+
+Now use the five arguments
+\[
+                       1,\ i\pi,\ \pi,\ \log\pi,\ e\log\pi .
+\]
+The imaginary part separates $i\pi$, and the four real entries
+are distinct monomials in the algebraically independent numbers
+$e,\pi,\log\pi$. Thus the five arguments are rationally independent. Their
+exponentials are $e,-1,e^\pi,\pi,\pi^e$. Together the arguments
+and exponentials generate the field of the five constants after
+adjoining $i$. Theorem~\ref{sc} gives transcendence degree at
+least five, unchanged by adjoining $i$.
+\end{proof}
+
+The arguments $i\pi,\log 2,\pi\log 2$ are linearly independent
+over $\Q$: taking imaginary parts removes $i\pi$, and dividing
+a relation among the other two by $\log 2$ gives a relation
+between $1$ and the irrational number $\pi$. Theorem~\ref{sc}
+therefore gives algebraic independence of $\pi,\log 2,2^\pi$
+over $\Q$. Applying it to $1,e$ gives
+algebraic independence of $e,e^e$ over $\Q$.
+
+\subsubsection*{Logarithms of algebraic numbers and four exponentials}
+If all the exponentials are algebraic, the entire transcendence
+degree must come from their logarithms. This gives the algebraic
+independence conjecture for logarithms \cite[Conjecture~3.3]{Wal}.
+It also settles the four exponentials conjecture, attributed by Waldschmidt
+\cite[Conjecture~3.7 and preceding sentence]{Wal} to Schneider,
+Lang and Ramachandra.
+Given two pairs of complex numbers $x_1,x_2$ and $y_1,y_2$,
+form the matrix $(x_i y_j)_{1\le i,j\le 2}$. It has determinant
+zero. If all four $e^{x_i y_j}$ are algebraic, its entries are
+logarithms of algebraic numbers. We shall see why this forces a
+rational dependence in one of the two pairs. For this rank-one
+formulation of the ordinary conjecture see Roy
+\cite[p.~58, after Conjecture~2.6]{Roy}.
+The same argument gives the strong four exponentials conjecture,
+a formulation suggested by Roy's work on matrices of logarithms
+according to Waldschmidt \cite[Conjecture~3.4 and preceding
+discussion]{Wal}.
+
+\begin{corollary}[Logarithms and four exponentials]\label{four}
+Rationally independent logarithms of nonzero algebraic numbers are
+algebraically independent. In particular, $\pi$ and the real
+logarithms of all primes are algebraically independent.
+
+If each of the pairs $x_1,x_2$ and $y_1,y_2$ in $\C$ is linearly
+independent over $\Q$, some $e^{x_i y_j}$ is transcendental.
+If each pair is linearly independent over $\Qbar$, some $x_i y_j$ lies
+outside the $\Qbar$-span of $1$ and all logarithms of algebraic numbers.
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from Theorem~\ref{sc}. For the
+consequence about primes, take $i\pi$ and the real logarithms of any finite list of distinct
+primes. In a rational relation the imaginary part eliminates
+$i\pi$. Clearing denominators and exponentiating then gives a
+multiplicative relation among the primes, necessarily trivial.
+We may divide by $i$ in the first coordinate without affecting
+algebraic independence.
+
+For any list of logarithms of algebraic numbers all polynomial
+relations over $\Qbar$ are generated by rational linear ones,
+by expressing the list in terms of a rational basis chosen from it.
+For this reformulation see Roy \cite[p.~52, after Conjecture~1.1]{Roy}.
+
+To prove the two assertions about four exponentials, suppose
+all four exponentials are algebraic, or in the strong case
+all four products belong to the indicated span. Take a rational basis
+from the finitely many logarithms involved. Express the products
+as affine forms $L_{ij}$ on this basis over $\Q$ in the first case
+and $\Qbar$ in the second. Algebraic independence over either field
+turns the vanishing determinant into the polynomial identity
+$L_{11}L_{22}=L_{12}L_{21}$. All entries are nonzero. If all are
+constant, $y_1/y_2=L_{11}/L_{12}$ lies in the coefficient field,
+contrary to independence. Otherwise permute
+rows and columns so that $L_{11}$ is nonconstant. It is prime, so
+it divides $L_{12}$ or $L_{21}$. Since these have degree at most
+one, the corresponding quotient $L_{12}/L_{11}$ or $L_{21}/L_{11}$
+is constant. Evaluating gives $y_2/y_1$ or $x_2/x_1$ in the coefficient field,
+contrary to the corresponding independence hypothesis.
+\end{proof}
+
+\subsubsection*{Iterated exponentials and logarithms}
+Starting with $\Qbar$, adjoin the exponentials of all its elements
+and take the algebraic closure in $\C$. Repeat this construction
+and let $E$ be the union of the resulting fields. Define $L$ in
+the same way, adjoining at each stage all complex logarithms of
+all nonzero elements instead. Each union is algebraically closed,
+is closed under the indicated operation and lies in every
+algebraically closed subfield of $\C$ closed under that operation.
+
+Cheng, Dietel, Herblot, Huang, Krieger, Marques, Mason, Mereb
+and Wilson \cite[Theorem~1]{Cheng} deduce from Schanuel's
+conjecture that $E$ and $L$ are linearly disjoint over $\Qbar$.
+Theorem~\ref{sc} supplies their hypothesis. In particular $E\cap L=\Qbar$.
+Now $i\pi$ is a logarithm of $-1$, so $\pi\in L$, and $e\in E$.
+Since both are transcendental, $\pi\notin E$ and $e\notin L$.
+In fact $\pi$ and its successive
+logarithms (one choice at each step) are algebraically independent over $E$, and $e$ and
+its successive exponentials are algebraically independent over
+$L$ \cite[Corollaries~3 and~4]{Cheng}. As the authors explain
+on their first page, the logarithmic example develops a remark of Lang.
+
+\subsubsection*{Decidability of the real exponential field}
+Tarski proved that the first-order theory of the ordered real
+field is decidable and asked whether it remains so after adding
+exponentiation (see \cite[pp.~1--2]{BG}). Macintyre and Wilkie
+\cite{MW} reduced Tarski's problem to the real case of
+Schanuel's conjecture (see also \cite[p.~2]{BG}). For Wilkie's
+model completeness theorem see \cite[Second Main Theorem]{Wilkie}.
+Berarducci and Gallinaro \cite{BG} obtained a complete
+axiomatization assuming real Schanuel.
+
+\begin{corollary}[The real exponential field]\label{real}
+The first-order theory of $(\R,<,+,\cdot,\exp)$ is decidable.
+It is axiomatized by the ordered field axioms, definable completeness
+and $\exp'=\exp$, $\exp(0)=1$. Here definable completeness means that
+every nonempty definable set of field elements bounded above has
+a supremum, allowing parameters. We use the definable symbols
+$0,1,\le$ freely.
+\end{corollary}
+\begin{proof}
+Applied to rationally independent real tuples, Theorem~\ref{sc}
+gives the real Schanuel conjecture. Under this hypothesis,
+Berarducci and Gallinaro \cite[Theorem~14.4]{BG} prove completeness
+for the axioms in \cite[Definition~4.5]{BG}, precisely those
+listed above. The real exponential field is a
+model, so this theory is consistent.
+
+To see directly why completeness gives decidability here, observe
+that the axioms are recursively enumerable. The derivative condition
+has a first-order $\varepsilon$--$\delta$ formulation, and we can
+enumerate the supremum axioms by running through formulas and
+universally quantifying their parameters. Thus we can search in
+parallel for a proof of a given sentence and one of its negation.
+By completeness and consistency exactly one search succeeds.
+\end{proof}
+
+\subsection{Differential independence on the exponential graph}
+To prove Theorem~\ref{sc} we need a lower bound on the
+transcendence degree of the field generated by the integrals
+and their endpoints. Write $y=e^z$.
+Along $u=\exp(sz)$, $0\le s\le1$, we have $z=\int_1^y du/u$.
+Analytically, moving the endpoint changes this integral to first
+order by $dy/y$. A field derivation on $\C$, however, need only
+be additive and satisfy the product rule. It need not be
+continuous or obey the chain rule for the exponential.
+
+To test this chain rule, consider the field differential
+\[
+               w(z)=dz-\frac{d(e^z)}{e^z}\in\Omega^1_{\C/\Q}.
+\]
+Here $d$ is the universal derivation into the space of K\"ahler
+differentials. Composing it with complex linear functionals gives
+exactly the field derivations $\C\to\C$. If $y$ is algebraic
+every such derivation kills $y$ and $w(z)=dz$. For the path to
+$e$ with integral $1$, we have instead $w(1)=-de/e$. The product
+rule applied to $e^{z+z'}=e^ze^{z'}$ makes $w$ additive and hence
+rationally linear.
+
+\begin{theorem}[Differential independence]\label{diff}
+For any finite complex tuple $z$, the complex span of the $w(z_j)$
+has dimension $\operatorname{rk}_{\Q}z$. Equivalently, for each
+additive $f:\C\to\C$ there is a field derivation $\delta$ on $\C$
+with $\delta z-\delta(e^z)/e^z=f(z)$ for every $z$.
+\end{theorem}
+
+To see the equivalence, choose a rational basis of $\C$. The rank
+assertion makes the vectors $w(b)$ for the basis elements $b$
+complex linearly independent. Prescribe $w(b)\mapsto f(b)$ on these
+vectors and extend to a linear functional on $\Omega^1_{\C/\Q}$.
+Conversely, arbitrary values on a rationally independent list
+extend to an additive map on $\C$, so a complex linear relation
+among the corresponding $w(z_j)$ would have all coefficients zero.
+
+To deduce Theorem~\ref{sc}, put $K=\Q(z,e^z)$, with exponentiation
+taken coordinatewise. The complex span
+of $dK$ in $\Omega^1_{\C/\Q}$ has dimension $\td_{\Q} K$.
+Indeed, the differentials of a transcendence basis of $K$ span
+by separability and remain independent by extension of the basis
+to $\C$. This space contains every $w(z_j)$, so its dimension
+is at least $\operatorname{rk}_{\Q}z$ by Theorem~\ref{diff}.
+
+\paragraph{Equality in Schanuel's bound.}
+Let $V$ be the locus of $(z,e^z)$ over $\Qbar$ in
+$\C^m\times(\C^\times)^m$, that is, the
+variety cut out by all its polynomial relations over $\Qbar$.
+We claim that the intersection with the exponential graph is
+smooth at $(z,e^z)$, of dimension $\dim V-\operatorname{rk}_{\Q}z$.
+The variety $V$ itself is smooth at this generic point. In coordinates
+$(Z,Y)$ the graph has local equations
+$Z_j-z_j-\log(Y_j/e^{z_j})=0$, using branches zero at $1$.
+On $V$ their differentials have rank $\operatorname{rk}_{\Q}z$
+by Theorem~\ref{diff}, since the cotangent space there is obtained
+from the differentials of the function field by extension of scalars.
+
+To apply the implicit function theorem we must also account for
+the redundant equations.
+Every integral row $u$ with $uz=0$ gives $uZ=0$ and $Y^u=1$
+on $V$ (where the $Y_j$ are units). The corresponding sum of the
+local logarithms has exponential $1$ and vanishes at the center,
+so it vanishes identically as a germ. Thus $u$ annihilates the
+graph equations as germs. It suffices to retain the equations for
+a rational basis chosen from the arguments, and the implicit
+function theorem applies.
+Since $\dim V$ is the transcendence degree in Theorem~\ref{sc},
+equality is equivalent to $(z,e^z)$ being isolated in this intersection.
+
+\paragraph{Related work.}
+Ax's differential theorem \cite[Theorem~3]{Ax} (see also
+\cite[Theorem~5.1]{Kirby}) concerns solutions of $\delta y=y\delta z$
+with $y\ne0$. For $y=e^z$ this says precisely that $\delta$ annihilates $w(z)$.
+Kirby \cite[\S4, Definition~4.1]{Kirby} credits Wilkie for early use
+of exponential derivations and takes the quotient by the corresponding
+differential relations. For a strong extension of finite transcendence
+degree in which both fields are generated by their exponential
+graphs, Kirby proves independence of the relative
+forms $-w(z_j)$ for a rational basis of the exponential domain modulo
+the base domain \cite[Definition~5.3 and proof of Theorem~6.3, after Fact~6.4]{Kirby}.
+Assuming Schanuel's conjecture, this applies to the graph on the
+rational span of any rationally independent list, over $\Q$ with
+exponential domain $\{0\}$. Indeed, Schanuel's inequality on every
+finite tuple in this span gives strength. Adjoining the exponentials of
+rational combinations enlarges $\Q(z,e^z)$ only algebraically, and
+independence of differentials persists on extending scalars to $\C$.
+In Theorem~\ref{diff} we prove independence directly. This allows us
+to prescribe the values of a derivation on these forms and implies
+Schanuel's conjecture.
+
+The interpretation by path integrals also occurs in the theory
+of $1$-motives. Andr\'e observed that the generalized period conjecture
+for $1$-motives without abelian part recovers Schanuel's conjecture
+(see his letter in \cite[p.~26]{BertolinThird}).
+Bertolin \cite[Corollary~1.3 and \S3.5]{Bertolin} proved the
+equivalence as the algebraically closed field of definition varies.
+To deduce Schanuel's conjecture she takes the algebraic closure in
+$\C$ of the field generated over $\Q$ by the endpoints $e^{z_j}$.
+
+\subsection{Outline of the proof}
+Suppose the differential rank in Theorem~\ref{diff} is smaller
+than the rational rank. Adjoining $\theta=2\pi i$ cannot decrease
+the deficit. If $\theta$ is already in the rational span, neither
+rank changes. Otherwise the rational rank increases by one and
+the differential rank by at most one. Choose a shortest
+counterexample among
+rationally independent tuples $\theta,z_1,\ldots,z_s$. As $\delta$
+ranges over field derivations the vectors
+\[
+  \big(\delta\theta,\ \delta z_1-\delta(e^{z_1})/e^{z_1},\ldots,
+                    \delta z_s-\delta(e^{z_s})/e^{z_s}\big)
+\]
+fill a proper subspace of $\C^{s+1}$. This subspace contains
+no nonzero integral vector with first coordinate zero. Indeed,
+choose $s-1$ independent integral rows annihilating the last
+$s$ coordinates of that vector. They give $s-1$ independent
+integral combinations of the
+$z_i$. Keeping $\theta$ and using those combinations projects
+along the forbidden direction. Minimality makes the projected
+subspace full, so containing the kernel would make the original
+subspace all of $\C^{s+1}$.
+
+We produce a forbidden vector by taking residues. When all
+endpoints $y_i=e^{z_i}$ are algebraic, we can already rule out
+a counterexample by studying the Galois action on paths
+(Section~\ref{sec:kummer}). Otherwise let $(t,z,y)$ vary
+subject to the algebraic relations at the original point
+$(\theta,z,e^z)$. Choose local logarithms agreeing with $z$
+there. Keeping $\theta$ fixed, form the affine transformation
+with scalar and translation
+\[
+           (a,b)=\left(\frac{t}{\theta},
+                      \frac{z-\log y}{\theta}\right).
+\]
+The differential at the original point gives the displayed
+vectors divided by $\theta$.
+
+To obtain a nonzero residue we need a zero or pole of some $y_i$,
+yet each $y_i$ is a unit near the original point. We must pass
+to a projective model while keeping the resulting residue in the
+original subspace. In Section~\ref{sec:residue} we reduce
+this to finding the germ of an algebraic subgroup in the local
+image of the map, with one endpoint varying on its inverse image. On the
+graph over this inverse image we have $\log y=z-\theta b$.
+On its Zariski closure we can still form the rational differential
+$dy/y-dz+\theta\,db$. On the smooth locus of the closure, its
+image on the full tangent space is constant wherever it has
+maximal rank.
+The exact terms have zero residue, so at a divisor where an
+endpoint has a zero or pole we obtain a nonzero integral vector
+in this fixed image. Conjugation by $(a,b)$ multiplies translations
+by $a$, which lets us carry the resulting translation back to
+the original subspace.
+
+To find the subgroup we approximate the original point by small
+analytic branches of algebraic varieties. The arithmetic action
+on paths determines a group for each branch. Section~\ref{sec:sheets}
+places the image of the branch inside this group, after
+translating the image of a chosen point on the branch to the
+identity. We need the reverse inclusion for the image
+of the ambient variety, not for the image of the branch. If the
+group has dimension $h$, its polynomial functions of degree at
+most $d$ form a space of dimension on the order of $d^h$. But
+if the group germ is not contained in the ambient image, their
+intersection retains only $O(j^{h-1})$ independent Taylor
+coefficients of order less than $j$, uniformly in the branch
+(Section~\ref{sec:jets}). Truncate at $Ld$ for a fixed positive
+integer $L$. In a basis adapted to order of vanishing on the
+intersection, all but a proportion $O_L(1/d)$ of the vectors
+then have truncated order $Ld$. Thus the mean is at least
+$Ld-O_L(1)$. Section~\ref{sec:size} bounds it above by $Cd$
+with $C$ independent of $d$ and $L$. Choose $L>C$, then $d$
+large and finally a sufficiently late branch in the sequence.
+The two bounds are incompatible, so the group germ lies in
+the ambient image. Section~\ref{sec:finish} then transfers the
+existence of the subgroup and of a tangent moving one endpoint
+to the original point.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\pdfbookmark[1]{Contents}{contents}
+% Keep existing PDF destinations when adding the contents heading.
+\makeatletter
+\edef\savedlinkcount{\the\Hy@linkcounter}
+\NextLinkTarget{contents.heading}
+\tableofcontents
+\global\Hy@linkcounter=\savedlinkcount\relax
+\makeatother
+\end{minipage}
+\par\medskip
+
+\section{The residue argument and the affine group}\label{sec:residue}
+Put $\theta=2\pi i$. Since $w(\theta)=d\theta$, any failure of
+Theorem~\ref{diff} persists on adjoining $\theta$ and choosing a
+rational basis beginning with it. Indeed adjoining one element
+can increase the differential rank by at most the increase in
+rational rank, by rational linearity of $w$. Take $s$ minimal with
+\[
+ \theta,z_1,\ldots,z_s\ \text{rationally independent},\qquad
+ d\theta,w(z_1),\ldots,w(z_s)\ \text{complex linearly dependent}.
+\]
+Write $y_i=e^{z_i}$. No $y_i$ equals $1$, since then $z_i$ would
+be an integral multiple of $\theta$. We shall prove
+in Proposition~\ref{constant} that if all $y_i$ are algebraic,
+$\theta,z_1,\ldots,z_s$ are algebraically independent, including
+when $s=0$. As $dy_i=0$ in that case, this excludes dependence.
+We may therefore arrange that $y_1$ is transcendental.
+
+Let $W$ be a smooth affine open in the locus of $x=(\theta,z,y)$
+over $\Qbar$, the irreducible variety cut out by all polynomial
+relations over $\Qbar$ at this point. Write $(t,z,y)$ for the
+coordinate functions as well, reserving
+$t$ for the coordinate whose value at $x$ is $\theta$. Work
+with $t,y_i,y_i-1$ invertible. Shrinking over $\Qbar$ retains $x$
+by genericity. Near $x$ choose logarithms agreeing with $z$ there.
+
+The discrepancy $z-\log y$ vanishes at $x$. We record it in units
+of the period $\theta$ and keep track of the varying period $t$
+by the ratio $t/\theta$. These quantities are coordinates on the
+affine group in which the multiplicative group $\Gm$ acts by
+common scaling on $s$ copies of the additive group $\Ga$,
+\[
+ M=\Gm\ltimes\Ga^s,\qquad (a,b)(a',b')=(aa',b+ab'),
+\]
+where $a$ is the scalar and $b$ the translation. The map $\Phi$
+and its left logarithmic differential are
+\[
+ \Phi=\left(\frac{t}{\theta},\frac{z-\log y}{\theta}\right),
+ \qquad \omega=\Phi^{-1}d\Phi
+       =\left(\frac{dt}{t},\frac{dz-dy/y}{t}\right).
+\]
+Vector quotients by $y$ are componentwise. Left translation by
+$\Phi^{-1}$ divides both components of $d\Phi$ by $t/\theta$,
+which explains the common denominator in $\omega$.
+Here $d$ on $W$ is
+analytic differentiation, with $t$ varying even though $\theta$
+in the denominator of $\Phi$ is fixed. The formula for $\omega$ is algebraic
+over $\Qbar$, so after shrinking the spaces $A_p=\omega_p(T_pW)$
+have constant dimension. Thus $\Phi$ has constant rank locally.
+
+At $x$ every tangent comes from a field
+derivation of $\C$, since a derivation of $\Qbar(x)$ into $\C$
+extends by a transcendence basis and separability. Pairing
+$d\theta,w(z_1),\ldots,w(z_s)$ with this derivation therefore
+gives the coordinates of $\omega_x$ on that tangent multiplied
+by $\theta$. Thus $A_x$ is
+proper in $\Lie M_{\C}$.
+
+In fact $A_x$ contains no nonzero rational translation.
+For $0\ne m\in\Q^s$ choose a matrix $L$ of $s-1$ independent
+integral rows annihilating $m$. Modulo $\C(0,m)$ the differential at $x$ is
+represented, up to the factor $1/\theta$, by the field differentials
+$d\theta,w((Lz)_j)$, since $e^{Lz}=y^L$ componentwise.
+Since $\theta$ and the entries of $Lz$ are rationally independent,
+minimality gives full rank after projection, also for an empty $L$.
+The projection has one-dimensional kernel, so the proper space
+$A_x$ has codimension one and meets that kernel trivially.
+In particular $(0,m)\notin A_x$.
+
+We will obtain just such a translation by taking residues.
+For this we need a subgroup in the image germ of $\Phi$ and a
+direction in its inverse image along which $y_1$ varies. The following proposition,
+proved in Section~\ref{sec:finish}, supplies both properties.
+
+\begin{proposition}[A subgroup in the local image]\label{germ}
+Let $\theta,z_1,\ldots,z_s$ be rationally independent with
+$\theta=2\pi i$, $y=e^z$ and $y_1$ transcendental. On the locus
+of $(\theta,z,y)$ with $\Phi,\omega$ as above, there is an algebraic
+subgroup $H\subset M_{\C}$
+whose germ at the identity lies in $\Phi(W,x)$ and a vector
+$v\in T_xW$ with $\omega_x(v)\in\Lie H$ and $dy_1(v)\ne0$.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{diff} from Propositions~\ref{constant} and~\ref{germ}]
+By constant rank, $\Phi$ maps onto its smooth image germ
+submersively. Since $\Phi(x)=1$, the local inverse image of $H$
+is therefore smooth at $x$, contains $v$ in its tangent space and
+maps submersively to $H$ near $1$. Let $B$ be a small connected
+representative of this inverse image.
+
+We want a divisor along which $y_1$ has nonzero order. The function
+is a unit near $x$, so we must pass from the analytic germ to an
+algebraic variety on which we can take a projective model.
+We include the values of $\Phi$ in this construction to keep
+track of the constraint imposed by $H$.
+Let $G$ be the complex Zariski closure of the graph of $\Phi|_B$
+in $W_{\C}\times H$, writing $u=(a,b)$ for the second coordinate.
+Analytic continuation makes every nonempty analytic open piece
+of the graph Zariski dense in $G$. This also gives irreducibility,
+and $dy_1(v)\ne0$
+makes $y_1$ nonconstant on $G$.
+
+Since $t=\theta a$ holds on $G$, the product $\Phi u^{-1}$ near
+the graph is a translation by
+\[
+ F=\frac{z-\log y}{\theta}-b,\qquad
+ dF=\frac{dz-dy/y}{\theta}-db .
+\]
+Differentiating along the graph alone would give zero.
+On the full tangent spaces of the smooth locus of $G$, the formula
+for $dF$ gives an algebraic differential independent of the
+logarithm branches.
+
+\emph{The image of $dF$ is a fixed subspace $D\subset\C^s$ on
+the open set where it has maximal rank.}
+We adapt the constancy argument of Bl\'azquez-Sanz,
+Casale, Freitag and Nagloo \cite[Lemma~3.10]{BCFN}. By density
+there is a graph point in this open set. Near it, the constant
+rank theorem identifies the image of $dF$ at
+all nearby graph points with the tangent at zero to the same
+image manifold, since $F$ vanishes there. The algebraic map to
+the Grassmannian is thus constant by density.
+
+To find an integral vector in $D$ we use the simple-pole argument
+of Rosenlicht \cite[proof of Proposition~4]{Rosenlicht} to separate
+logarithmic from exact differentials.
+See also Jaoui and Kirby \cite[Lemma~2.11 and proof of
+Proposition~2.13]{JaouiKirby}.
+On a normal projective model of $G$ choose a prime divisor $E$ with
+$\ord_E y_1\ne0$. Otherwise $y_1$ would be regular and constant.
+On a transverse disk at a general smooth point write
+$y_i=\xi^{m_i}h_i$ with local parameter $\xi$ and holomorphic units
+$h_i$. Then $dy_i/y_i=m_i\,d\xi/\xi+dh_i/h_i$.
+Meromorphic derivatives of $z_i,b_i$ have zero residue, since
+only the constant term of a Laurent series could contribute and
+its derivative is zero.
+The coefficient of $d\xi/\xi$ in $-\theta\,dF$ is consequently
+$m=(m_i)_i$. A constant linear form annihilating $D$ kills
+$-\theta\,dF$ on a dense open set, hence as a rational differential.
+It therefore kills the residue $m$. This proves
+$0\ne m\in D\cap\Z^s$.
+
+It remains to move the residue back to $A_x$.
+At graph points $(p,u)$ where $dF$ has maximal rank, $A_p$ contains
+$\Lie H$ by submersivity on $B$. On the whole tangent space to
+$G$ there we have
+\[
+      (0,dF)=\operatorname{Ad}(u)(\omega-u^{-1}du).
+\]
+This follows by differentiating $\Phi u^{-1}$ at $\Phi=u$.
+Since $u^{-1}du$ takes values in $\Lie H\subset A_p$ and
+$m\in D$, we get $(0,m)\in\Ad(u)A_p$. As
+$\Ad(a,b)(0,m)=(0,am)$, we have $(0,a^{-1}m)\in A_p$ and
+therefore $(0,m)\in A_p$.
+The maximal-rank locus of $dF$ meets every analytic neighborhood
+of $(x,1)$ on the graph, since every open piece of the graph is
+Zariski dense. The spaces $A_p$ have constant dimension near $x$,
+so the fixed vector $(0,m)$ belongs to their limit $A_x$.
+This contradicts the exclusion of nonzero rational translations.
+\end{proof}
+
+\section{The arithmetic action on loops and paths}\label{sec:kummer}
+
+We first treat the case in which all the endpoints are algebraic.
+The fixed line test of \cite[Corollary~7.2]{Est} reduces algebraic
+independence to a question about the Galois action on paths.
+A polynomial relation among $\theta,z_1,\ldots,z_s$ would give
+a nonzero polynomial killed by evaluation at the identity after
+inverse comparison. In each bounded degree we will show that the
+Galois translates of this evaluation span the dual even after
+finite extensions of the ground field. The fixed line test then
+rules out the relation.
+
+We compute the action also in families, since on the branches used
+in Section~\ref{sec:sheets} new multiplicative relations among the
+endpoints may occur.
+
+\subsection{Periods of the loop and the marked paths}
+Take a smooth geometrically integral variety $Z$ over a number field
+$E\subset\C$ and regular units $y_1,\ldots,y_s$ avoiding $1$.
+We allow $Z=\operatorname{Spec}E$. On a simply connected analytic
+chart of $Z(\C)$ choose continuous families of paths in $\C^\times$
+from $1$ to each $y_i$, with integrals $\ell_i=\log y_i$. This
+choice of path classes is our marking. Changing a path by one
+positive loop adds $\theta$ to its integral. For the period matrix and
+rank modulo the loop see Bertolin \cite[Lemma~3.2, Remark~3.3
+and Proposition~3.4]{Bertolin}, and for the paths with a common
+loop see Bakker and Tsimerman \cite[Example~4.4]{BakkerTsimerman},
+who treat multiplicatively independent endpoints together in
+one relative homology group.
+
+In each fiber use the exact sequence of rational relative homology
+\[
+ 0\longrightarrow\Q(1)\longrightarrow
+ V_i=H_1(\Gm,\{1,y_i\};\Q)
+ \xrightarrow{\ \partial\ }\Q(0)\longrightarrow0 .
+\]
+The positive loop generates the Tate line $\Q(1)$ of weight $-2$,
+and $[y_i]-[1]$ generates the weight-zero quotient.
+In the Betti basis of loop and path and the de Rham coordinates of
+integration against $du/u$ and boundary, comparison from Betti to
+de Rham and the connection $d+A_i$ have matrices
+\[
+ c_i=\begin{pmatrix}\theta&\ell_i\\0&1\end{pmatrix},
+ \qquad A_i=\begin{pmatrix}0&-dy_i/y_i\\0&0\end{pmatrix}.
+\]
+The first column of $c_i$ records the integral and boundary of
+the loop, the second those of the path. For one endpoint this
+is the transpose of Bertolin's cohomological period matrix
+\cite[Lemma~3.2]{Bertolin} with both basis orders reversed.
+Differentiation gives $dc_i+A_i c_i=0$.
+The Hodge step $F^0$ in de Rham homology is the second axis,
+the annihilator of the form $du/u$. In the dual logarithmic
+de Rham complex on the projective line relative to the endpoints,
+$F^1$ retains only the degree-one logarithmic forms with poles
+at zero and infinity, spanned globally by $du/u$
+\cite[(3.2.2), (3.2.5)]{DeligneII}
+\cite[(6.3.2)--(6.3.3), (8.3.8)--(8.3.9)]{DeligneIII}.
+
+Keep a separate copy of the Tate line, even when $s=0$.
+The comparison matrices together give $c=(\theta,\ell)\in M(\C)$,
+where $(a,b)$ acts on the Tate line by $a$ and on $V_i$ by the
+matrix with top row $(a,b_i)$ and bottom row $(0,1)$.
+On $W$ we also have the algebraic matrix $\sigma=(t,z)$.
+Thus $\Phi=c^{-1}\sigma$ compares the proposed periods with the
+integrals along the marked paths.
+
+\subsection{The Galois action on roots of the endpoints}
+Write $\Gamma$ for the image of the arithmetic fundamental group
+of $Z/E$ on the integral loop and relative homology lattices tensored
+with $\Z_2$, in this marking. Put $K=E(Z)$.
+The map from the absolute Galois group of $K$ onto the arithmetic
+fundamental group is surjective: connected finite \'etale covers
+of a normal integral variety stay connected over the generic point.
+We can therefore compute $\Gamma$ over $K$. Write $a=\chi$ for the dyadic cyclotomic
+character giving the action on the loop. For $g\in\Gal(\overline K/K)$
+the action adds $b_i(g)$ times the loop to the marked path
+ending at $y_i$. We can read this coefficient modulo
+$N=2^j$ from the endpoint of a lift.
+Lifting the path under $u\mapsto u^N$ from $1$ gives the root
+$\rho_{i,j}=\exp(\ell_i/N)$, viewed as a local algebraic branch.
+With $\zeta_j=\exp(\theta/N)$ the translation is characterized by
+\[
+                   g\rho_{i,j}/\rho_{i,j}=\zeta_j^{b_i(g)} .
+\]
+Indeed lifts of the boundary generator modulo $N$ form a torsor
+under the loop modulo $N$. Adding one loop multiplies the endpoint
+by $\zeta_j$. This identification is arithmetic since it is
+induced by the finite power cover, or equivalently by evaluating
+\'etale paths on that cover. Apply Artin's comparison with finite
+coefficients to the curve and the endpoints, pass to the relative
+cone and then take inverse limits
+\cite[Exp.~XVI, Corollary~1.6 and Theorem~4.1(ii)]{SGA4}.
+
+On the geometric fiber, a relative cohomology class of degree
+one with coefficients in $\Z/N$ is represented by a torsor for
+$\Z/N$ with trivializations at the two endpoints. Pairing a path
+with it compares these trivializations by transport. Trivial
+torsors detect the boundary of the path, and on the kernel of
+the boundary the power cover detects every loop class.
+Indeed $\zeta_j$ identifies $\mu_N$ with $\Z/N$ on this fiber,
+with Galois acting by $\chi$ modulo $N$. Take the $\mu_N$-torsor
+given by the power map with chosen lifts
+at $1$ and $y_i$. Its relative class pairs trivially with the path
+exactly when the second lift is the endpoint of the lifted path. This
+description is equivariant by functoriality, with both the power map
+and the chosen starting lift defined over $K$. See also Deligne
+\cite[(10.1.5)--(10.1.6)]{DeligneIII}.
+
+For the general comparison of unipotent parts for $1$-motives over
+finitely generated subfields of $\C$ see Jossen
+\cite[Theorems~1 and~6.2]{Jossen}. For $s\ge1$ consider the
+$1$-motive $[\Z\to\Gm^s]$ over $K$ sending $1$ to $y$.
+Its graded pieces are fixed over the dyadic cyclotomic tower.
+For these fixed data, Jossen's comparison
+\cite[Theorem~1 and \S6.1]{Jossen} and Bertolin's dimension formula
+\cite[Proposition~3.4]{Bertolin} give the $\Q_2$-dimension of the
+translation span over this tower. It is the rank of the group
+generated by the $y_i$ modulo roots of unity.
+For finite extensions obtained by adjoining roots over function
+fields, Baril Boudreau and Perucca
+\cite[Theorems~1 and~33, Remark~37]{BBP} separate the contribution
+of the constants to the degree from that of an optimal basis
+modulo constants.
+We compute the image directly to keep track of the marking.
+
+For an integral row $\lambda$ write $y^\lambda=\prod_i y_i^{\lambda_i}$.
+A multiplicative relation up to torsion forces a linear equation
+on the translations. The essential point is that these are all
+the equations needed to describe the Zariski closure.
+\begin{lemma}[Kummer image]\label{density}
+Let $L$ be the lattice of $\lambda\in\Z^s$ with $y^\lambda$ a root
+of unity in $K$. For $\lambda\in L$ put $r_\lambda=\lambda\ell/\theta$.
+This is constant and rational on the chart since
+$\exp(\lambda\ell)=y^\lambda$ is a root of unity. The Zariski closure of $\Gamma$ over
+$\Q_2$ is the base change of the rational group
+\[
+         H=\{(a,b)\in M:\lambda b=r_\lambda(a-1)
+                              \text{ for all }\lambda\in L\}.
+\]
+The description persists under dominant finite covers with the
+induced marking and finite extensions of constants.
+\end{lemma}
+\begin{proof}
+For $D$ the order of $y^\lambda$, the product of the marked roots
+with exponents $D\lambda$ equals $\zeta_j^{D r_\lambda}$.
+Applying $g$ multiplies the product by $\zeta_j^{D\lambda b(g)}$
+and the right hand side by $\zeta_j^{(\chi(g)-1)Dr_\lambda}$.
+Passing to the inverse limit gives $D\lambda b=(a-1)Dr_\lambda$.
+We can now divide by $D$ in $\Q_2$ regardless of its parity.
+Thus $\Gamma$ lies in $H$.
+
+For the reverse inclusion we first show that the translations
+on $\ker\chi$ span the common kernel of the rows in $L$ over
+$\Q_2$. The preceding calculation gives containment. To prove
+equality we compute the annihilator. Suppose a row
+$u\in\Q_2^s$ kills these translations. The group law makes $ub$ a cocycle
+which factors through the abelian cyclotomic image. This image is infinite
+because the constants of $K$ form a number field. Choose $g_0$
+with $a_0=\chi(g_0)\ne1$. Comparing the two orders of multiplication
+as in Sah's lemma (see Jossen \cite[after Theorem~6.2]{Jossen}) gives
+\[
+ (a_0-1)ub(g)=(\chi(g)-1)ub(g_0),\qquad
+ ub(g)=(\chi(g)-1)c_0,\quad c_0=\frac{ub(g_0)}{a_0-1}.
+\]
+This identity lets us cancel the Galois action on a product of
+roots by dividing by a root of unity. Multiply $u,c_0$ by the
+same power of two to make them $2$-adically integral.
+For each $j$ take an integral row $u_j$ representing $u$ modulo $2^j$.
+The quotient $\big(\prod_i\rho_{i,j}^{u_{j,i}}\big)/\zeta_j^{c_0}$,
+where the exponent $c_0$ is read modulo $2^j$, is then fixed by
+$\Gal(\overline K/K)$. Raising this element of $K$ to the power
+$2^j$ gives $y^{u_j}$, so the required root already lies in $K$.
+
+The exponent $u_j$ changes with $j$. To use divisibility at all
+levels we put these roots in a single finitely generated group.
+Let $R$ consist of the elements of $K^\times$
+some positive power of which belongs to the group generated by the
+$y_i$. On a normal projective model over $E$ the divisors of
+elements of $R$ are supported on the union of the supports of
+the divisors of the $y_i$. Thus the divisor image is finitely
+generated. The kernel of the divisor map on $R$ is $R\cap E^\times$
+by geometric integrality and properness. The constant products
+of the $y_i$ form a finitely generated group. Choose a finite
+set of places $S$ outside which all its generators are units.
+Every root in $E$ of a constant product is then an $S$-unit.
+Dirichlet's $S$-unit theorem therefore gives finite generation of the kernel.
+Hence $R$ is finitely generated, also when $Z$ is a point.
+
+Map the standard basis of $\Z^s$ to the $y_i$ in the free quotient
+of $R$. The image of $u_j$ is divisible by $2^j$ there since the
+root constructed above belongs to $R$. After tensoring with $\Z_2$,
+the image of $u$ therefore vanishes modulo every $2^j$, and hence
+vanishes in this finite free $\Z_2$-module.
+Thus $u\in L\otimes\Q_2$, since $L$ is the kernel of the map to
+the free quotient.
+
+The translation span is exactly the common
+kernel of $L$, and the additive subgroup is Zariski dense in that
+span by taking integer multiples and sums. Translating this kernel
+by a lift of each cyclotomic value fills the corresponding fiber
+of $H$ in the closure. The fibers over the infinite cyclotomic
+image are dense: a vector $b_*$ satisfying $\lambda b_*=r_\lambda$
+identifies $H$ as a variety with the product of $\Gm$ and the
+common kernel via $(a,b)\mapsto(a,b-(a-1)b_*)$.
+
+On a dominant finite cover or after
+extending the constants, take a component dominating $Z$ and
+use the induced marking. A product $y^\lambda$ becomes a root
+of unity over the larger field only if it was already a root of
+unity over $K$, since the field embedding is injective. The marked
+logarithms pull back, so $r_\lambda$ is unchanged as well.
+In both cases the new function field is a finite extension of
+$K$. Its absolute Galois group therefore maps to a subgroup of
+finite index in $\Gamma$. Finitely many translates of the closure
+of this subgroup cover $H$. Since the product description makes
+$H$ irreducible, the closure is all of $H$. The arithmetic image
+on the component contains this subgroup and lies in $\Gamma$.
+\end{proof}
+
+\subsection{Translation on polynomials and the fixed line test}
+To turn a polynomial relation into the vanishing of one linear
+functional, we let the group act on the polynomials themselves.
+For $d\ge1$ let $A_d$ be the ordinary polynomials of total degree
+at most $d$ in $(a,b)$ with rational coefficients. Use left
+translation $\rho(g)p(u)=p(g^{-1}u)$. Denote evaluation at $1=(1,0)$
+by $e_0$. For $g=(c',h')$ the generators transform by
+\[
+   a\mapsto a/c',\qquad b_i\mapsto(b_i-h'_i)/c',\qquad 1\mapsto1.
+\]
+Consequently $A_1=\Q(-1)\oplus B^\vee$, where $B$ consists of
+tuples in $\bigoplus_i V_i$ with equal boundary. In the dual,
+the loop covectors give the $b_i$, while all boundary covectors
+have the same restriction $1$ to $B$. The coordinate $a$ comes
+from the dual of the separate Tate line.
+For $s=0$ take $B=\Q(0)$. Homogenizing with the basis element $1$
+identifies $A_d$ with $\operatorname{Sym}^d A_1$.
+The same formulas give comparison $\rho(c)$ in the indicated frames.
+
+To apply the arithmetic estimates we check that these systems,
+their duals and their Tate twists are \emph{compatibly presented}
+in the sense of \cite{Est}, \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=subsection.104}{\S8.1}.
+Here we need only Tate objects and the cohomology of smooth
+affine curves relative to smooth divisors, together with finite
+sums, tensor products and compatible subquotients.
+Compatibility means that the defining arrows are flat maps of
+Betti systems respecting the mixed Hodge structures, horizontal
+algebraic maps in de Rham coordinates and arithmetic maps on the
+dyadic side, identified by comparison.
+
+The determinant pairing identifies $V_i$ with
+$V_i^\vee\otimes\Q(1)$ since the boundary sequence gives
+$\det V_i=\Q(1)$. Thus we may use relative homology as well.
+The maps defining $B$ use differences of boundaries,
+and symmetric powers are tensor quotients by permutation
+differences, identified over $\Q$ with the images of the rational
+symmetrizers. These constructions commute with all three
+realizations by the sequences above and functoriality.
+
+Take saturated intersection and quotient lattices before reduction.
+For the symmetric power use the monomial basis of the tensor
+quotient, and for its dual use the dual lattice.
+The substitution formulas preserve these integral lattices for
+unit scalars and integral translations over $\Z_2$. Fixed changes
+of lattice require at most a fixed deeper level. The absolute
+weights and Hodge indices on $A_d$ are at most $2d$ by the
+weights of the Tate line and the $V_i$ and strictness
+\cite[Theorem~2.3.5(ii)--(iii)]{DeligneII}.
+
+We can now prove the assertion used at the start of
+Section~\ref{sec:residue}. Here $\theta=2\pi i$ as before.
+
+\begin{proposition}[Algebraic independence for algebraic endpoints]\label{constant}
+If $\theta,z_1,\ldots,z_s$ are rationally independent and the
+$e^{z_i}$ are algebraic, then $\theta,z_1,\ldots,z_s$ are
+algebraically independent.
+\end{proposition}
+\begin{proof}
+We use the \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.102}{\emph{Fixed line test} (Corollary~7.2)} of \cite{Est}. For a presented
+system over a point and an integral Betti row whose Galois
+translates span the dyadic dual after every finite extension of
+the field of definition, the row applied after inverse comparison
+kills no nonzero $\Qbar$-rational de Rham vector. The line tested is the span
+of the vector. We start over a number field containing $i$ and the
+endpoints; the test may enlarge it to define the line and the
+comparison data. Transversality of the filtration is automatic
+over a point.
+
+Use $A_d$ at the given endpoints, with $\ell=z$. Lemma~\ref{density}
+gives $H=M$, since a nontrivial torsion monomial would give a rational relation
+with $\theta$. The translates $e_0\rho(g)$ evaluate at $g^{-1}$,
+so a polynomial annihilated by all the translates vanishes on
+a Zariski dense set in $M$ and is zero. This proves the spanning
+condition for every $d$. It holds after every finite extension
+as well, since Lemma~\ref{density} gives the same closure there.
+A polynomial relation would give a de Rham polynomial $p$ over
+$\Qbar$ of degree at most $d$ with $p(\theta,z)=0$. Inverse
+comparison substitutes $u\mapsto cu$, so
+$e_0\rho(c)^{-1}p=p(c)=p(\theta,z)=0$. The test forces $p=0$.
+\end{proof}
+
+\section{The image of a branch in the arithmetic monodromy group}\label{sec:sheets}
+
+We return to the moving endpoint $y_1$ of Proposition~\ref{germ}.
+For $p$ close to $x$ put $\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$ and
+$Y_p=\Phi_p(W,p)$, the image germ at $1$. We approximate $x$ by
+points on analytic branches of algebraic varieties mapping to $W$.
+The arithmetic monodromy group $H$ of Lemma~\ref{density}
+is determined by the multiplicative relations up to torsion on
+the variety carrying the branch.
+For a suitable branch $S$ and $p\in S$ we seek
+\begin{equation}\label{two}
+        \Phi_p(S,p)\ \subseteq\ (H_{\C},1)\ \subseteq\ Y_p ,
+                   \qquad d(y_1|_S)_p\ne0 .
+\end{equation}
+Since $d(\Phi_p)_p=\omega_p$, the first inclusion and the
+nonvanishing condition supply a tangent vector whose image lies
+in $\Lie H$ and along which $y_1$ varies. To prove the first
+inclusion we will turn the linear equations of $H$ into identities
+on $S$. The second
+inclusion concerns the whole ambient variety $W$ and will require
+an estimate for orders of vanishing. Both $p$ and $H$ may vary
+as the branches approach $x$.
+
+\subsection{Galois conjugates on the fine and coarse sheets}
+The equations of $H$ change as the branch changes.
+Lemma~\ref{density} identifies them but gives no bound on their
+coefficients. We recall three estimates from \cite{Est} that
+let us choose equations with small coefficients and then deduce
+exact vanishing from an approximation. They use two branches
+of the same cover. For the bounded-degree polynomials with small
+coefficients specified below, every nonzero value on the finer
+branch exceeds the approximation error. The coarser
+branch supplies algebraic points of small height for the proof
+of the arithmetic orbit estimate. We need the same marking on
+both branches.
+
+Include $y_1$ among the coordinates of a closed affine embedding of
+$W$. The base is smooth irreducible affine
+over $\Qbar$, $x$ is generic and $y_1(x)$ transcendental, as required.
+A \emph{fixed spreading} below allows shrinking, a finite \'etale
+cover with chosen lift of $x$, and definition over a fixed number
+field containing $i$. Use the local lift near $x$ throughout.
+Call a positive quantity \emph{subpower} if it is bounded above
+by $k^{o(1)}$ as the integer scale $k$ tends to infinity. For a
+rational basis of subpower height we require this bound on the
+numerators and denominators themselves.
+
+\paragraph{The gap on the fine sheet.}
+We use \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=subsection.43}{\S4.1} and \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.49}{Lemma~4.1} of \cite{Est}.
+For the two lifts and the exponent $\alpha_0$ see also the beginning
+of \S4.2 and Lemma~4.2 of \cite{Est}.
+There are constants $0<\gamma,\alpha_0<1$ and a sequence of scales
+$k\to\infty$ with a smooth geometrically integral component $Z$
+at each scale, mapping to $W$ and defined over a number field $E$
+of subpower degree.
+At this stage $Z$ is a finite \'etale cover of an open subset
+of affine space. The projection to this open set is given by
+a subtuple of the coordinates on $W$, including $y_1$.
+A \emph{sheet} is the image of an analytic section over a
+polydisk. Thus its image in $W$ is a graph over the polydisk,
+and $y_1$ restricts to a submersion. We identify each sheet with
+its graph. One such sheet $S$, the \emph{fine sheet}, satisfies
+\[
+             \sup_{p\in S}\|p-x\|=o(e^{-Ck})
+                         \quad\text{for every fixed }C>0 .
+\]
+Consider a sequence of polynomials in the affine coordinates of $W$
+of bounded degree with coefficients of subpower logarithmic height
+in a fixed number field. Eventually, at every point of this fine
+sheet, the polynomial at that scale either vanishes or has modulus
+at least $\exp(-k^\gamma)$. We use only this case of the gap.
+A second, coarser sheet and a joining path map uniformly towards
+$x$. Hence the same local logarithms near $x$ mark the paths on
+both sheets. After any fixed spreading, lift both sheets and
+the joining path in the chosen chart near $x$. Take the geometric
+component of the pullback over the resulting open subset of $Z$
+that contains these lifts. We continue to call it $Z$. After
+adjoining the fixed data to $E$, defining this component costs
+at most a further extension of degree bounded by the degree of
+the fixed cover. Thus $[E:\Q]$ remains subpower. The exponents
+$\gamma,\alpha_0$ are fixed before these choices.
+
+\paragraph{Returns on a sheet.}
+We shall need conjugates of a single algebraic point realizing
+several different markings. Passing to a finite cover records
+the marking to finite precision.
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.52}{Lemma~4.2} of \cite{Est} gives the following returns.
+For a connected finite \'etale cover of $Z/E$ of degree $D$,
+possibly varying with $k$, there is a single closed point on the
+cover with conjugates on every lift of the chosen sheet. Each
+lift gives a \emph{packet} consisting of the embeddings of the residue field
+extending the chosen embedding of $E$ and carrying the point to
+that lift. The mass of a packet is its size divided by the absolute
+degree of the residue field. The cover may have extra constants.
+Their degree over $E$ is already counted in $D$, as in the
+prescribed lifts argument of \cite[\S2]{Est} for generically
+finite maps. Write $\delta$ for the least packet mass and $h$
+for the absolute logarithmic height of the image point on the
+fixed spreading. For all sufficiently large $k$ the estimates are
+\[
+ \begin{array}{ll}
+ \text{fine sheet} & (1+h+\log k)/\delta\le Dk^{\alpha_0},\\
+ \text{coarse sheet} & 1+h\le k^{o(1)},\qquad 1/\delta\le Dk^{o(1)} .
+ \end{array}
+\]
+The coarse estimate applies also to new covers at enlarged
+scales. The two sheets can use different closed points.
+If we enlarge the residue field to include further data, each
+embedding in a packet has as many extensions as the degree of
+the enlargement. Taking all those extensions multiplies the
+packet size and the absolute field degree by the same number,
+so the packet mass is unchanged.
+
+\paragraph{Actual orbit estimate.}
+We use \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.89}{Theorem~6.1} of \cite{Est}.
+Fix a compatibly presented system on $W$ with marked lattice
+$\Lambda$. Take the fixed spreading for Hodge comparison on a
+Tate twist of its dual with nonnegative Hodge indices. Pull the
+system back to each resulting component $Z$ and write $\Gamma$
+for its arithmetic image there. For a sequence of integral vectors
+$e\in\Lambda$ with subpower entries put $S_2=\langle\Gamma e\rangle_{\Q_2}$.
+For all sufficiently large $k$, the space $S_2$ has a $\Q_2$-basis
+of rational vectors of subpower height. This will bound the
+coefficients of the equations of $H$. At the same scales we also
+have the index bound needed for the mean order estimate,
+\[
+  [S_2\cap(\Lambda\otimes\Z_2):\langle\Gamma e\rangle_{\Z_2}]
+                  \le k^{o(1)} .
+\]
+The coarse estimate remains available when the proof of the orbit
+estimate increases the scale to $k'\ge k$ and uses new covers.
+The degree factor is explicit and a subpower upper bound in $k$
+is still subpower in $k'$.
+
+We apply the orbit estimate to $A_d^\vee$
+for fixed $d$, with vector $e_0$, whose entries are zero or one.
+The presentations in Section~\ref{sec:kummer} allow the required
+twist and fixed spreading. In fact $A_d$ already has
+nonnegative Hodge indices.
+
+\subsection{From approximate relations to equations on the branch}
+Take all the fixed spreadings needed for the chosen degrees and
+jet orders before forming the component $Z/E$ and its arithmetic
+image $\Gamma$. In particular, we use the same $\Gamma$ for the
+orbit estimates in degree one and degree $d$ and for the comparison
+in Section~\ref{sec:size}.
+
+Take $H$ from Lemma~\ref{density} on $Z$ in the common marking.
+The equations of $H$ cut out an affine linear space, which we
+call a plane. The rows of a basis of $L$ are independent in
+the $b$ coordinates, so $a$ is free. Thus $H$ is the dense open
+subset of this plane where $a\ne0$.
+Write
+\[
+ I_d=\{p\in A_d:p|_H=0\},\qquad Q_d=A_d/I_d,\qquad
+ q=\dim Q_d=\binom{d+\dim H}{\dim H}.
+\]
+The dimension follows by extending affine coordinates on the plane.
+All orbit computations use $\Gamma$ on the common fixed
+spreading. We do not replace it by the image of a varying cover
+that records a marking for the return estimate. As in Proposition~\ref{constant},
+the orbit of $e_0$ consists of evaluations on $\Gamma$. Its
+annihilator is $I_d\otimes\Q_2$ by density, so the orbit spans
+$Q_d^\vee\otimes\Q_2$.
+Hence the orbit estimate and elimination in fixed dimension give
+a rational basis of $I_d$ of subpower height. Indeed $I_d$ is the kernel of the rows in a small rational basis
+of the orbit span. Cramer's rule expresses the entries of a
+kernel basis as ratios of minors of bounded size.
+
+In degree one the map $\lambda\mapsto\lambda b-r_\lambda(a-1)$,
+extended rationally from $L$, identifies $L\otimes\Q$ with $I_1$.
+Indeed the defining equations are independent for a basis of $L$
+and cut out the plane. In each member of the small basis of
+$I_1$, the coefficients of $b$ give $\lambda$ and the constant
+term gives $r_\lambda$. Both thus have subpower height.
+
+We can now apply the gap to each of the equations in this
+basis. The identity $\lambda\log y=r_\lambda\theta$ on $S$
+extends from $L$ to its rational span by linearity, so we have
+\[
+              \lambda z-r_\lambda t
+           = \lambda(z-\log y)+r_\lambda(\theta-t)
+                      \qquad\text{on } S .
+\]
+On a fixed neighborhood of $x$ both $z-\log y$ and $\theta-t$
+are analytic and vanish at $x$. Their values at $p$ are therefore
+$O(\|p-x\|)$. Even after multiplication by the varying coefficients,
+the right side is $o(e^{-Ck})$ for every fixed $C$ on $S$.
+The left side is a polynomial covered by the gap. Since
+$\gamma<1$, it vanishes identically on $S$ for large $k$.
+Using $\lambda\log y=r_\lambda\theta$ again and dividing by
+$\theta$ gives
+$\lambda(z-\log y)/\theta=r_\lambda(t/\theta-1)$, precisely the
+equation for $\Phi$ to lie in $H_{\C}$. Thus $\Phi(S)\subset H_{\C}$,
+which proves the first inclusion of \eqref{two} by left translation.
+
+\paragraph{The Hodge structure on the quotient.}
+For the arithmetic comparison we also need $Q_d$ to inherit a
+mixed Hodge structure at every point of $S$. Each nonzero defining
+equation in $A_1$ spans a Tate substructure. Indeed comparison by $\rho(c)$ takes
+$\lambda b-r_\lambda(a-1)$ to
+$\theta^{-1}(\lambda b-r_\lambda a)$ by $\lambda\ell=r_\lambda\theta$.
+The covectors $b_i$ annihilate the second axes computed in
+Section~\ref{sec:kummer}, and $a$ comes from $\Q(-1)$. The image
+therefore lies in $F^1$ and the line projects nontrivially to
+weight two, so it has type $(1,1)$.
+
+Take independent defining equations as part of an affine coordinate
+system on the ambient space. Every monomial of a polynomial
+vanishing on the plane then contains at least one of these
+coordinates. Thus multiplying these lines by $A_{d-1}$ (with
+$A_0=\Q$) and taking the sum gives $I_d$. Hence $I_d$ is a
+sub-mixed Hodge structure throughout the sheet and is stable under
+$\Gamma$ by translation. Although $I_d$ depends on the sheet, the
+filtration we construct next must be defined over the fixed base
+$W$ before a sheet is chosen.
+
+\section{Jets on the intersection of the subgroup and the image germ}\label{sec:jets}
+We have placed $\Phi_p(S,p)$ in $(H,1)$. It remains to show that
+$(H,1)$ lies in $Y_p=\Phi_p(W,p)$. Suppose it does not. Then
+some equation of $Y_p$ cuts the dimension on $H$ by at least one.
+We need a bound that accounts for multiplicities and is uniform
+as $p$ and $H$ vary. We obtain it by counting jets, that is,
+germs modulo terms of a specified order and higher.
+
+For example, on a line with coordinate $u$, the equation $u^r=0$
+leaves $\min(r,j)$ independent coefficients modulo $u^j$.
+For $r\ge j$ all $j$ coefficients survive although the intersection
+has dimension zero. Thus to exploit the drop in dimension we
+first bound the order of contact. The same bound will let us test
+containment by finitely many algebraic conditions at $p$.
+
+For this purpose we can define $Y_p$ at any $p\in W(\C)$.
+Choose local logarithms of the $y_i$ near $p$ in the formula
+for $\Phi$. Their additive constants cancel in
+$\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$.
+
+\begin{lemma}[Uniform order of contact and constructibility]\label{contact}
+After shrinking $W$ over $\Qbar$, take $p\in W(\C)$ and any complex subgroup $H$
+of the form $\Lambda b=r(a-1)$, where $\Lambda$ here denotes a
+complex $c\times s$ matrix of rank $c$ and $r\in\C^c$, allowing $c=0$.
+Write $h=\dim H$. In the local
+analytic ring $\mathcal O$ of $M_{\C}$ at $1$, with maximal ideal
+$\mathfrak m$, denote the ideals of $H$ and $Y_p$ by $J_H,J_Y$.
+If $(H,1)\not\subseteq Y_p$, then for $j\ge1$
+\[
+   \dim_{\C}\mathcal O/(J_H+J_Y+\mathfrak m^j)
+                            \le C_1 j^{h-1}
+\]
+with $C_1$ independent of $p,H,j$. Moreover, the set of $p$
+for which there exist such a group $H$ and a vector $v\in T_pW$
+satisfying
+\[
+ (H,1)\subseteq Y_p,\qquad \omega_p(v)\in\Lie H,\qquad dy_1(v)\ne0
+\]
+is constructible over $\Qbar$.
+\end{lemma}
+\begin{proof}
+Choose \'etale coordinates over $\Qbar$ on a smaller affine open.
+The normalized map is
+\[
+ \Phi_p(w)=\left(\frac{t(w)}{t(p)},
+ \frac{z(w)-z(p)-\log(y(w)/y(p))}{t(p)}\right)
+\]
+using logarithms zero at the center. Expanding $\log(1+v)$ at
+$v=0$ introduces only rational coefficients. Since $t$ and the
+$y_i$ are units and differentiation in \'etale coordinates
+preserves regularity, all Taylor coefficients are regular over
+$\Qbar$ in $p$.
+
+Shrink once more to invert a single full-rank minor of the
+differential. On the slice varying
+just those source coordinates, the chosen output coordinates
+give an invertible germ. Recursive inversion divides only by units
+in the coordinate ring. By constant rank the slice gives the
+whole image germ, so we obtain graph equations of $Y_p$ with
+Taylor coefficients regular in $p$.
+
+Substitute a linear parametrization of the plane through $1$,
+using an ordered basis of its tangent space. The coefficients of
+the resulting series are polynomials in these basis entries over
+$\Qbar[W]$. By Noetherianity the increasing sequence of ideals
+generated by coefficients through order $N$ stabilizes as $N$
+increases. Take a common stabilization index $C$ over the
+possible $h$. Every
+higher coefficient is a polynomial combination of those through
+order $C$. Thus their vanishing through order $C$ tests containment.
+Adjoin the rank and basis tests for the kernel of
+$(\dot a,\dot b)\mapsto\Lambda\dot b-r\dot a$, and the conditions
+on $v$. Projecting out the parameters, basis and vector gives
+constructibility by Chevalley's theorem.
+
+Suppose now that containment fails. One restricted series has
+order $1\le u\le C$.
+On the smooth $h$-plane, multiplication by this series modulo
+degree $j$ is injective on polynomials of degree $<j-u$ by additivity
+of order. Hence the dimension in question is at most
+\[
+ \binom{j+h-1}{h}-\binom{\max(j-u,0)+h-1}{h}
+       \le C\binom{j+h-2}{h-1}.
+\]
+Indeed the difference counts at most $C$ homogeneous degrees
+below $j$, even when $j\le u$. This bounds the dimension by
+$C_1j^{h-1}$ with $C_1$ uniform since $1\le h\le s+1$, and counts
+the intersection with all multiplicities.
+\end{proof}
+
+\subsection{A transverse filtration by order of vanishing}
+We want a filtration on $Q_d$ whose $j$th step consists of
+polynomials vanishing to order at least $j$ on $H\cap Y_p$ at $1$.
+The arithmetic estimate requires a fixed filtration on $W$,
+whereas $H$ varies with the sheet. Moreover, in testing vanishing
+we may multiply the equations of $H$ by arbitrary analytic
+germs at $1$ in $M_{\C}$. Pull these multipliers back to $(W,p)$
+along $\Phi_p$. For a truncation order $n\ge1$ we may replace
+the pullbacks modulo $\mathfrak m_p^n$ by their Taylor polynomials
+of degree less than $n$ at $p$. Here $\mathfrak m_p$ is the
+analytic maximal ideal at $p$.
+Changing the coordinate origin does not increase the degree,
+so these polynomials can use monomials in the fixed coordinates
+on $W$. We reserve one auxiliary copy of $A_d$ for each such
+monomial. We impose the condition that the auxiliary polynomials
+belong to $I_d$ only after choosing the sheet.
+
+Fix $d\ge1$ and $n\ge1$.
+Let $\mathcal T$ consist of the monomials of degree $<n$ in the
+chosen \'etale coordinates on $W$, including $1$. Form
+$U=A_d\oplus A_d^{\mathcal T}$ with its direct sum lattice.
+On each summand write de Rham vectors in the frame $\rho(\sigma)$,
+so their new coordinates are obtained by applying $\rho(\sigma)^{-1}$.
+In this frame define the row
+\[
+           \lambda_w(P,(P_T))=P(1)+\sum_{T\in\mathcal T}T(w)P_T(1).
+\]
+For $1\le j\le n$ let $F^j(p)$ consist of de Rham vectors at $p$
+whose local horizontal extension, paired at $w$ with $\lambda_w$,
+vanishes to order at least $j$ at $w=p$.
+Take the whole space at $j\le0$ and zero above $n$.
+
+To compute these steps, observe that a horizontal vector with
+coordinate $P$ at $p$ has coordinate
+\[
+ \rho\big(\sigma(w)^{-1}c(w)c(p)^{-1}\sigma(p)\big)P
+       =\rho\big(\Phi(w)^{-1}\Phi(p)\big)P
+\]
+at $w$. Evaluation at $1$ gives $P(\Phi_p(w))$ by the inverse
+in the definition of $\rho$. Thus the test is
+\begin{equation}\label{jet}
+     P\circ\Phi_p+\sum_{T\in\mathcal T} T\,(P_T\circ\Phi_p)
+                                      \in\mathfrak m_p^j .
+\end{equation}
+
+This filtration is algebraic and transverse, meaning that the
+connection lowers the step by at most one. Indeed its defining
+rows are the dual covariant derivatives of $\lambda$ through
+order $j-1$, algebraic over $\Qbar$. The jet map is onto:
+take $P=0$ and constant $P_T$ so that $\sum_T T P_T$
+represents the desired scalar jet of order $<j$. Thus the kernels are subbundles.
+If a local section of $F^j$ pairs to zero with a row of order
+$<j-1$, it also pairs to zero with the derivative of that row,
+which has order $<j$. Differentiating the first pairing shows
+that the covariant derivatives of the section annihilate every
+row of order $<j-1$. Thus they lie in $F^{j-1}$.
+
+On a sheet with group $H$ we now require the auxiliary entries
+in \eqref{jet} to lie in $I_d$ and retain the first entry modulo
+$I_d$. The next lemma identifies this test with vanishing on the
+intersection.
+
+\begin{lemma}[Jets on the intersection with the subgroup]\label{slice}
+On the fine sheet take the chain
+\[
+ B_0=I_d\oplus I_d^{\mathcal T}
+    \ \subseteq\ B_1=A_d\oplus I_d^{\mathcal T}
+    \ \subseteq\ U,\qquad B_1/B_0=Q_d .
+\]
+Intersect $F^j(p)$ in the $\sigma$ frame with $B_{1,\C}$ and project
+to $Q_{d,\C}$, obtaining $(F'_p)^j$. Then
+\[
+   (F'_p)^j=\ker\big(Q_{d,\C}\longrightarrow
+              \mathcal O/(J_H+J_Y+\mathfrak m^j)\big)
+                  \quad(1\le j\le n).
+\]
+In particular $(F'_p)^1=\ker e_0$ on $Q_{d,\C}$.
+\end{lemma}
+\begin{proof}
+The restriction map is well defined since $I_d$ vanishes on $H$.
+For a representative $P$ in the kernel, pull back its ideal expression
+by $\Phi_p$. The terms in $J_Y$ disappear. Since the linear
+equations in $I_d$ generate $J_H$,
+modulo $\mathfrak m_p^j$ only a combination of those equations
+composed with $\Phi_p$ remains. Replace the analytic coefficients
+by their Taylor polynomials of degree $<j$ and expand in $\mathcal T$.
+Their negatives give corrections $P_T\in I_{d,\C}$ in \eqref{jet}.
+
+Conversely pull \eqref{jet} back along a local section of the
+submersion to $Y_p$ sending $1$ to $p$. The error still vanishes
+to order at least $j$ on $Y_p$, and the scalar coefficients
+extend from this smooth germ to ambient germs. The inverse
+image in $\mathcal O$ of the $j$th power of the maximal ideal
+on $Y_p$ is $J_Y+\mathfrak m^j$. Since each $P_T$ vanishes on
+$H$, this gives $P\in J_H+J_Y+\mathfrak m^j$. At $j=1$ the
+quotient is the residue field.
+\end{proof}
+
+\section{An arithmetic upper bound for the mean order of vanishing}\label{sec:size}
+
+Write $q=\dim Q_d$. If $(H,1)$ is not contained in $Y_p$,
+Lemmas~\ref{contact} and~\ref{slice} bound the codimension of
+$(F'_p)^j$ by $C_1j^{\dim H-1}$ for $1\le j\le n$. With
+$h=\dim H$ we have $q=\binom{d+h}{h}$. For $n=Ld$ with $L$
+a fixed positive integer, the proportion of an adapted basis
+outside the last step is its codimension divided by $q$, at
+most $C_1(Ld)^{h-1}/q=O_L(1/d)$. Every vector in that step
+has truncated order $Ld$, so failure of containment would force
+a mean order of at least $Ld-O_L(1)$.
+We shall obtain an upper bound linear in $d$ and independent of $L$.
+
+In an adapted basis a vector of truncated order $j$ contributes
+once to each of the first $j$ positive steps. Thus the mean is
+$h(F'_p)/q$, where $h(F'_p)=\sum_{j=1}^n\dim (F'_p)^j$.
+
+Evaluation at $1$ kills the first positive step. Its arithmetic
+translates span the dual but may no longer kill that step. We
+will use evaluation at $1$ in several conjugate fibers. After
+transport back to one fiber these evaluations give the different
+rows we need to span the dual.
+
+With $\alpha_0,\gamma$ from Section~\ref{sec:sheets}, choose once and for all
+\[
+ \alpha_0<\alpha<1,\qquad
+ \max\{\gamma,7/10,(1+\alpha)/2\}<\beta_-<\beta_+<1 .
+\]
+\begin{proposition}[Mean jet order]\label{mean}
+There is $\eta_0=\eta_0(\beta_+)>0$ independent of $d,n$ such that
+for each fixed $d,n$, eventually throughout the fine sheets,
+\[
+          h(F'_p)/q\ \le\ \frac{3-\eta_0}{2\eta_0}\,2d .
+\]
+\end{proposition}
+
+\subsection{The mean order estimate for transverse filtrations}
+We use the \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.99}{\emph{Mean order bound} (Proposition~7.1)} of \cite{Est} in the following
+case on the fine sheets. Take a fixed compatibly presented system
+with an algebraic transverse filtration. Pass to the fixed spreading for
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.85}{\emph{Comparison of transverse filtrations} (Theorem~5.5)} in \cite{Est} before
+forming the arithmetic image $\Gamma$. The following conditions
+are imposed at each scale.
+\begin{enumerate}
+\item In the marked system take a chain of two rational subspaces
+of subpower height stable over $\Q_2$ under $\Gamma$, consisting of
+sub-mixed Hodge structures throughout the sheet. Take saturated
+intersections before reduction. Write $Q$ for the subquotient of
+rank $q>0$, with absolute weights and Hodge indices bounded by
+an integer $a_*\ge0$.
+\item Pull the prescribed transverse filtration back to Betti
+coordinates by comparison. Before intersection with the chain
+one may change this \emph{active flag} by
+$o(e^{-Ck})$ for every fixed $C$. Require a frame simultaneously
+adapted to the resulting flag and the chain, with matrix and inverse
+bounded by $\exp(O(k^\gamma))$, $\gamma<\beta_-$. Thus each
+step of either filtration is spanned by a subset of the same
+basis. Denote the induced flag on $Q$ by $F'$. Here its indices are nonnegative
+and $h(F')$ is the sum of its positive step dimensions.
+\item A single integral row $e$ on the quotient lattice of $Q$,
+of subpower height in weight-adapted bases with subpower lifts,
+must kill $(F')^1$ throughout the sheet. Its arithmetic translates
+must span a module of subpower index in the dual dyadic lattice.
+\end{enumerate}
+For a sufficiently small fixed $\epsilon>0$ put
+$m=\lfloor\epsilon\log_2 k\rfloor$. On the cover recording a
+lattice basis modulo $2^m$, take a packet for the original marking
+and one for each of $q$ translates giving a basis of the orbit
+module, as detailed below. All packets come from one closed point,
+their images converge uniformly to the chosen lift of $x$ and
+their least mass $\delta$ satisfies $1+h+\log k\le\delta k^\alpha$,
+where $h$ here denotes the height of the image point as in
+Section~\ref{sec:sheets}. Under these conditions one can choose
+points in the original packets so that
+\[
+     \limsup_{k\to\infty} h(F')/q\le(3-\eta_0)a_* /(2\eta_0).
+\]
+The constant $\eta_0>0$ depends only on $\beta_+$. In applying
+this result we verify also the frame and packet conditions behind
+the estimate. We need the bound at every point of the sheet and
+will show that all step dimensions are constant there.
+
+To see how the index enters \cite[Proposition~7.1]{Est}, write
+$L_Q$ for the quotient lattice of $Q$. First take the subquotient
+on the full range of digits. A block of $l$ digits is then a
+graded factor of this lattice \cite[\S5.1, Digit bands]{Est}.
+For a block starting at position $b\ge0$ in the filtration by
+powers of two, multiplication by $2^b$ identifies
+\[
+             L_Q/2^lL_Q \ \simeq\ 2^bL_Q/2^{b+l}L_Q.
+\]
+Thus a dyadic integral map acts on this factor by reduction
+modulo $2^l$, regardless of $b$.
+
+Take $q$ translates generating the orbit module of index $D$
+and write $2^{v_1},\ldots,2^{v_q}$ for its elementary divisors.
+Modulo $2^l$ their joint kernel on two copies of $L_Q$
+(one for each real coordinate of a complex entry) has order
+$2^{2\sum_j\min(l,v_j)}\le D^2$. Thus the rows determine the
+block up to at most $D^2$ possibilities. Since $D\le k^{o(1)}$,
+the logarithmic loss is $o(\log k)$ on any fixed number of
+blocks. This allows one to use shorter blocks for the rows than
+for the chain.
+
+The proof of \cite[Proposition~7.1]{Est} applies the comparison
+theorem \cite[Theorem~5.5]{Est} once to select embeddings for
+all blocks and rows. The estimates for the filtrations
+at these embeddings come from
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.71}{\emph{Flag states} (Theorem~5.2)} of \cite{Est}.
+The rows give a joint bound only when measured on the same
+filtration in the original packet. Selecting embeddings separately
+for each row would not ensure this.
+
+\subsection{The jet filtration at conjugate points}
+\begin{proof}[Proof of Proposition~\ref{mean}]
+Fix $d,n$. Take a common fixed spreading for $(U,F)$ of
+Section~\ref{sec:jets} and the Hodge comparisons on $A_1,A_d$
+required for the two orbit estimates. Form $Z/E$ and $\Gamma$
+on this spreading. We verify the conditions above with
+$Q=Q_d$, the filtration $F$ of \eqref{jet} and $e=e_0$.
+
+\emph{The chain and its lattices.}
+By Section~\ref{sec:sheets}, the two spaces $B_0,B_1$ of
+Lemma~\ref{slice} have subpower height, are sub-mixed Hodge
+structures and are preserved by $\Gamma$. Take $a_*=2d$ by
+strictness. The rank $q$ is positive since $1$ survives in $Q_d$.
+Small integral bases adapted to weights on the spaces
+and their quotients exist by integral elimination. In detail,
+intersect the weight filtration with each space, clear denominators
+and extend a primitive vector in the smallest nonzero step to a
+unimodular basis by successive extended Euclidean algorithms.
+Project off this vector and repeat in the remaining coordinates.
+All matrices and inverses stay subpower in fixed dimension.
+Do this first for the chain, then separately for
+the induced weights on each factor, lifting back in the chain
+basis. This gives small lifts without assuming the two filtrations
+split simultaneously over $\Z$.
+
+\emph{Weights and the Hodge filtration.}
+Write $W_m$ for the weight filtration and $G$ for the Hodge
+filtration, called the dormant flag in \cite[\S\S5.2a--b]{Est}.
+Deligne's splitting of these two filtrations
+\cite[Lemmas~1.2.8 and~1.2.11, (1.2.10.1)]{DeligneII}
+is particularly simple here.
+The weight $2j$ grade has only type $(j,j)$ and odd grades vanish.
+Thus $G^j\cap W_{2j}$ maps isomorphically to the grade, since
+$G^j\cap W_{2j-1}=0$ and the induced $j$th Hodge step is full.
+The splitting respects the chain by strictness
+\cite[Theorem~2.3.5(ii)--(iii)]{DeligneII} and varies
+continuously by constancy of the dimensions.
+In each summand choose orthonormal bases adapted to the chain.
+The summands of the ambient Hodge splitting tend to a direct
+sum at $x$, so the combined frames and their inverses stay
+bounded regardless of the choice of orthonormal bases.
+
+To read off bounds on subquotients, use a rational basis adapted
+to both weights and chain, with subpower change and inverse by
+taking intersection bases and complements by minors.
+
+The comparison in \cite[\S\S5.2a--b and 9.2d]{Est} uses coordinates that vary with
+the weight and the scale. To pass to these coordinates multiply the
+lattice basis vectors of weight $m$ by a power of two comparable
+to $k^{-m/2}$. Rescale the chosen Hodge basis vectors of weight
+$m$ by the same factor. Since the original change of basis respects
+weights, a column of weight $m$ has entries only in rows of weight
+$m'\le m$. In the new matrix such an entry is multiplied by the
+ratio of the two scaling factors, hence by $O(k^{(m'-m)/2})$.
+The same argument applies to the inverse. On the subquotients,
+passing to the chosen weight-adapted lattice bases preserves the
+bounds for the matrix and its inverse up to subpower factors.
+
+\emph{The jet filtration.}
+For the active flag the order of operations matters. Two close
+subspaces can have intersections of different dimensions with
+a third subspace. On the full system replace the Betti flag
+$\rho(c)^{-1}F$ by $\rho(\sigma)^{-1}F$ \emph{before} intersecting
+with the chain. Indeed $c(x)=\sigma(x)=(\theta,z(x))$, so analyticity and the
+fine approximation give an error $o(e^{-Ck})$ for every fixed $C$.
+The resulting filtration on the quotient is precisely $F'_p$
+of Lemma~\ref{slice}.
+
+In this new frame the equations for the flag are regular over
+$\Qbar$. All minors testing its intersections with the chain
+have, after clearing fixed denominators, polynomial numerators
+in the original coordinates with subpower logarithmic heights
+over a fixed number field. Here we use the explicit jet formulas
+on $W$ before spreading. The zero set of each numerator is
+closed by continuity and open by the gap: nearby values have
+modulus less than $\exp(-k^\gamma)$ and hence must vanish.
+Since the sheet is connected, each minor vanishes throughout
+or nowhere. Thus the ranks are constant, and pivoting on
+nonzero minors gives bases of the intersections.
+
+For each intersection of an active flag step with a chain
+member, take the sum of the intersections obtained by going
+one step deeper in either filtration. Extend a basis of this
+sum to a basis of the intersection by choosing columns from
+the basis just obtained by pivoting. Retain only the added
+columns. On each graded piece of the chain their images give
+successive bases of the graded pieces of the active flag.
+Together the retained columns therefore form a simultaneously
+adapted basis. Its entries and, by Cramer's rule, those of its
+inverse are ratios of polynomial evaluations. For fixed $d,n$
+the further minors still have bounded degree and subpower
+logarithmic coefficient heights after clearing denominators.
+Since the points stay bounded and the gap applies to the nonzero
+denominators, both matrices are bounded by $\exp(O(k^\gamma))$.
+The bounds descend to the factors since in a basis adapted to
+the chain the change of frame is block triangular. Its diagonal
+blocks and those of its inverse give the required factor bounds
+after subpower changes of lattice coordinates. In particular the
+dimensions in Lemma~\ref{slice} are constant throughout each sheet.
+
+\emph{Transport of evaluation.}
+We now realize the translates of $e_0$ by evaluating at $1$
+in conjugate fibers. The dual of the quotient lattice is the
+intersection of $Q_d^\vee$ with the dual lattice in $A_d^\vee$.
+This intersection is saturated. By the orbit estimate
+\cite[Theorem~6.1]{Est} choose $q$ elements
+$g_i\in\Gamma$ with $e_i=e_0\rho(g_i)$ spanning a module of
+subpower index in this dyadic dual. Indeed inversion permutes
+$\Gamma$, and we may select a basis modulo twice the orbit module
+\emph{inside that module}, then apply Nakayama's lemma.
+
+Mark a full lattice basis of $U$, of rank $r_0$, through
+$m=\lfloor\epsilon\log_2 k\rfloor$ binary digits, where
+$0<\epsilon r_0^2<\alpha-\alpha_0$. The orbit of the marking
+modulo $2^m$ has size at most $2^{m r_0^2}$, so the corresponding
+connected cover has at most this degree.
+By the return estimate and the transport construction following it
+\cite[Lemma~4.2 and \S4.2]{Est}, we obtain packets on the fine
+sheet at one closed point for the original marking
+(packet zero) and its translates by the $g_i$ (packet $i$).
+The degree bound gives
+\[
+  (1+h+\log k)/\delta\le 2^{m r_0^2} k^{\alpha_0}\le k^\alpha .
+\]
+The number of packets is bounded and all images converge uniformly
+to the chosen lift of $x$ over the same fixed embedding. Coincident
+packets may be reused. On adjoining further finite data take all
+lifts of the embeddings, preserving the masses.
+
+Two different precisions enter here. Using the paths within the
+simply connected sheet to identify the fibers with the marked
+fiber, an arithmetic transport is represented by an element of
+$\Gamma$. Thus it preserves the chain at every depth; saturation
+makes passage to the subquotient commute with reduction.
+The packet marking says more, but only to depth $m$: the
+transport from packet zero to packet $i$ is congruent to $g_i$
+modulo $2^m$.
+
+For $Q=Q_d$, Figure~\ref{fig:transport} shows how to measure
+$e_i$ in packet zero on any such block of length $l\le m$.
+Transport the vector across the top and evaluate at $1$ on
+the right. The result is $e_0\rho(g_i)=e_i$ applied to
+the original vector. Transports within a packet fix the rows to
+this precision.
+For the comparison on a range of $O(\log k)$ consecutive
+digits we use the block procedure of \cite[proof of Proposition~7.1]{Est}:
+split the range into boundedly many blocks of length at most
+$m$, taking the chain first on the full range. Evaluation has small entries by the small lifts
+and kills the first step by Lemma~\ref{slice}.
+
+\begin{figure}[htbp]
+\centering
+\[
+\begin{CD}
+ L_Q/2^lL_Q @>{\rho(g_i)\bmod 2^l}>> L_Q/2^lL_Q\\
+ @V{e_i}VV @VV{e_0}V\\
+ \Z/2^l\Z @>{\mathrm{identity}}>> \Z/2^l\Z
+\end{CD}
+\]
+\caption{Transport from packet zero (left) to packet $i$ (right)
+on the quotient modulo $2^l$, with $l\le m$. Here $L_Q$ is the quotient lattice
+of $Q_d$. The square specializes the proof of Proposition~7.1
+of \cite{Est} and applies to each real coordinate of a complex
+entry. The vanishing condition at the receiving point is on
+$e_0$, not on its translate $e_i$ at the source.}\label{fig:transport}
+\end{figure}
+
+This verifies the hypotheses of the mean order bound.
+
+\emph{Uniformity on the sheet.} To pass
+from the selected points to the whole sheet, suppose that the
+claimed inequality fails infinitely often. For fixed $d,n$ there
+are only finitely many possibilities for $q$ and the step dimensions,
+and they are constant on each sheet. Pass to a subsequence on
+which these integers are fixed and the inequality fails everywhere.
+The mean at the selected points is then constant and strictly
+above the bound, contradicting the limit superior estimate.
+\end{proof}
+
+\section{Proof of the subgroup inclusion at the original point}\label{sec:finish}
+\begin{proof}[Proof of Proposition~\ref{germ}]
+On the fine sheet the arithmetic upper bound is linear in $d$,
+independently of the truncation order. Choose an integer
+$L>(3-\eta_0)/\eta_0$ and put $n=Ld$. If the inclusion
+$(H,1)\subseteq Y_p$ fails, the codimension bounds of Lemmas~\ref{contact} and~\ref{slice}
+give, for $h=\dim H$,
+\[
+ \frac{h(F'_p)}q
+   \ge n-\frac{C_1\sum_{j=1}^n j^{h-1}}{\binom{d+h}{h}}
+   \ge Ld-C_1 h! L^h .
+\]
+Indeed the sum is at most $n^h$ and the denominator at least $d^h/h!$.
+Since $1\le h\le s+1$, we can fix $d$ so large that this exceeds
+the upper bound in Proposition~\ref{mean} for every $h$. Taking $k$
+large for these $d,n$ proves the right inclusion in \eqref{two}.
+
+Since $y_1$ is a coordinate on the polydisk, some tangent $v$ to $S$
+moves $y_1$. Differentiating $\Phi_p$ along $v$ in the left inclusion
+of \eqref{two} gives $\omega_p(v)\in\Lie H$.
+
+The group $H$ may vary with the sheet, so we do not take a limit
+of these groups. We transfer the \emph{existence} of $H$ and $v$
+to $x$. By Lemma~\ref{contact} the points
+admitting them with $(H,1)\subseteq Y_p$ form a constructible set
+over $\Qbar$. Its Zariski closure contains $x$ by convergence,
+hence equals
+$W$ by genericity. Thus the set contains a nonempty open subset
+defined over $\Qbar$, hence $x$ itself. Since $\Phi(x)=1$, we have
+$Y_x=\Phi(W,x)$.
+\end{proof}
+
+If all endpoints are algebraic, Proposition~\ref{constant}
+excludes a minimal counterexample. Otherwise Proposition~\ref{germ}
+and the residue argument of Section~\ref{sec:residue} give a nonzero
+integral translation in $A_x$, again a contradiction. This proves
+Theorem~\ref{diff} and hence Theorem~\ref{sc}, since the $w(z_j)$
+lie in the complex span of $dK$ for $K=\Q(z,e^z)$.
+
+\begin{thebibliography}{99}
+\enlargethispage{.5\baselineskip}
+
+\bibitem{SGA4} M.~Artin, A.~Grothendieck and J.-L.~Verdier (eds.),
+\emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}
+(SGA~4), Lecture Notes in Math. \textbf{269}, \textbf{270}, \textbf{305},
+Springer, 1972--1973.
+
+\bibitem{Ax} J.~Ax, \href{https://doi.org/10.2307/1970774}{\emph{On Schanuel's conjectures}},
+Ann. of Math. (2) \textbf{93} (1971), 252--268.
+
+\bibitem{BakkerTsimerman} B.~Bakker and J.~Tsimerman,
+\href{https://doi.org/10.1017/fms.2025.10036}{\emph{Functional transcendence of periods
+and the geometric Andr\'e--Grothendieck period conjecture}},
+Forum Math. Sigma \textbf{13} (2025), e97, 1--24.
+
+\bibitem{BBP}
+F.~Baril Boudreau and A.~Perucca,
+\href{https://doi.org/10.1016/j.jnt.2025.01.004}{\emph{Kummer theory for function fields}},
+J. Number Theory \textbf{271} (2025), 504--525.
+Numbering follows \href{https://arxiv.org/abs/2407.10783v1}{arXiv:2407.10783v1}.
+
+\bibitem{BG} A.~Berarducci and F.~Gallinaro,
+\emph{On the elementary theory of the real exponential field},
+\href{https://arxiv.org/abs/2603.08365v3}{arXiv:2603.08365v3}, 2026.
+
+\bibitem{Bertolin} C.~Bertolin,
+\href{https://doi.org/10.1016/S0022-314X(02)00002-1}{\emph{P\'eriodes de $1$-motifs et transcendance}},
+J. Number Theory \textbf{97} (2002), 204--221.
+
+\bibitem{BertolinThird} C.~Bertolin,
+\emph{Third kind elliptic integrals and $1$-motives},
+with a letter of Y.~Andr\'e and an appendix by M.~Waldschmidt,
+\href{https://arxiv.org/abs/1905.07247v2}{arXiv:1905.07247v2}, 2019.
+
+\bibitem{BCFN} D.~Bl\'azquez-Sanz, G.~Casale, J.~Freitag and J.~Nagloo,
+\href{https://annals.math.princeton.edu/articles/22836}{\emph{A differential approach to Ax--Schanuel, I}},
+Ann. of Math. (2), to appear. Numbering follows
+\href{https://arxiv.org/abs/2102.03384v5}{arXiv:2102.03384v5}.
+
+\bibitem{Cheng} C.~Cheng, B.~Dietel, M.~Herblot, J.~Huang, H.~Krieger,
+D.~Marques, J.~Mason, M.~Mereb and S.~R.~Wilson,
+\href{https://doi.org/10.1016/j.jnt.2008.10.018}{\emph{Some consequences of Schanuel's conjecture}},
+J. Number Theory \textbf{129} (2009), 1464--1467.
+References are to \href{https://arxiv.org/abs/0804.3550v2}{arXiv:0804.3550v2}.
+
+\bibitem{DeligneII} P.~Deligne, \href{https://doi.org/10.1007/BF02684692}{\emph{Th\'eorie de Hodge II}},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{40} (1971), 5--57.
+
+\bibitem{DeligneIII} P.~Deligne, \href{https://doi.org/10.1007/BF02685881}{\emph{Th\'eorie de Hodge III}},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{44} (1974), 5--77.
+
+\bibitem{JaouiKirby} R.~Jaoui and J.~Kirby,
+\emph{Integration in finite terms and exponentially algebraic functions},
+\href{https://arxiv.org/abs/2510.26248v1}{arXiv:2510.26248v1}, 2025.
+
+\bibitem{Jossen} P.~Jossen, \href{https://doi.org/10.1007/s00222-013-0459-y}{\emph{On the Mumford--Tate conjecture for $1$-motives}},
+Invent. Math. \textbf{195} (2014), 393--439.
+References are to \href{https://arxiv.org/abs/1107.5259v2}{arXiv:1107.5259v2}.
+
+\bibitem{Kirby} J.~Kirby,
+\href{https://doi.org/10.1112/blms/bdq044}{\emph{Exponential algebraicity in exponential fields}},
+Bull. Lond. Math. Soc. \textbf{42} (2010), 879--890.
+References are to \href{https://arxiv.org/abs/0810.4285v2}{arXiv:0810.4285v2}.
+
+\bibitem{KirbyFields} J.~Kirby, \href{https://msp.org/ant/2013/7-4/ant-v7-n4-p07-p.pdf#page=33}{\emph{Finitely presented exponential fields}},
+Algebra Number Theory \textbf{7} (2013), 943--980.
+
+\bibitem{Lang} S.~Lang, \emph{Introduction to Transcendental Numbers},
+Addison-Wesley, Reading, MA, 1966.
+
+\bibitem{MW} A.~Macintyre and A.~J.~Wilkie, \emph{On the decidability of the real exponential field},
+in P.~Odifreddi (ed.), \emph{Kreiseliana: About and Around Georg Kreisel},
+A~K Peters, Wellesley, MA, 1996, 441--467.
+
+\bibitem{Nesterenko} Yu.~V.~Nesterenko,
+\href{https://doi.org/10.1070/SM1996v187n09ABEH000158}{\emph{Modular functions and transcendence questions}},
+Sb. Math. \textbf{187} (1996), no.~9, 1319--1348.
+
+\bibitem{Est}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\texttt{OAI:Monodromy-and-algebraic-relations-among-periods-December-11-2026}}},~2026.\par}
+
+\bibitem{Ribenboim} P.~Ribenboim,
+\href{https://link.springer.com/book/10.1007/b98892}{\emph{My Numbers, My Friends.
+Popular Lectures on Number Theory}}, Springer, New York, 2000.
+
+\bibitem{Rosenlicht} M.~Rosenlicht,
+\href{https://doi.org/10.2140/pjm.1976.65.485}{\emph{On Liouville's theory of elementary functions}},
+Pacific J. Math. \textbf{65} (1976), 485--492.
+
+\bibitem{Roy} D.~Roy,
+\href{https://doi.org/10.1007/BF02392486}{\emph{Points whose coordinates
+are logarithms of algebraic numbers on algebraic varieties}},
+Acta Math. \textbf{175} (1995), 49--73.
+
+\bibitem{Wal}
+M.~Waldschmidt,
+\href{https://doi.org/10.17323/1609-4514-2004-4-1-245-305}{\emph{Open Diophantine problems}},
+Mosc. Math. J. \textbf{4} (2004), 245--305.
+References are to \href{https://arxiv.org/abs/math/0312440v2}{arXiv:math/0312440v2}.
+
+\bibitem{Wilkie} A.~J.~Wilkie, \href{https://doi.org/10.1090/S0894-0347-96-00216-0}{\emph{Model
+completeness results for expansions of the ordered field of real numbers by
+restricted Pfaffian functions and the exponential function}},
+J. Amer. Math. Soc. \textbf{9} (1996), 1051--1094.
+
+\end{thebibliography}
+\end{document}

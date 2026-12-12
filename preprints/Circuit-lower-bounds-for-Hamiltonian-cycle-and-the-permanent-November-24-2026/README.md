@@ -2,7 +2,7 @@
 
 OpenAI · November 24, 2026 edition
 
-Arithmetic circuits computing the directed Hamiltonian cycle polynomial of order $N$ over any field require at least $\exp\!\big(c(\log N)^2/(\log\log N)^2\big)$ gates at every sufficiently large $N$. The constant $c>0$ is absolute, and the threshold depends only on the characteristic. The same bound holds for the permanent in every characteristic other than two. Theorem 1.1 allows circuits to approximate the coefficients of the degree-$N$ component.
+Arithmetic circuits computing the directed Hamiltonian cycle polynomial of order $N$ over any field require at least $`\exp\!\bigl(c(\log N)^2/(\log\log N)^2\bigr)`$ gates at every sufficiently large $N$. The constant <i>c</i> &gt; 0 is absolute, and the threshold depends only on the characteristic. The same bound holds for the permanent in every characteristic other than two. Theorem 1.1 allows circuits to approximate the coefficients of the degree-$N$ component.
 
 The [companion paper on Valiant’s hierarchy](../Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf) gives an explicit grid witness for $\mathsf{VP}\ne\mathsf{VNP}$.
 

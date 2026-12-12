@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.HeckeArtin",
+  "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+  "theorem_names": [
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction",
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

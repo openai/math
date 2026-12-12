@@ -1,0 +1,14 @@
+{
+  "solution_module": "OAI.AlgebraicGeometry.ZilberPink.EffectiveTheorems",
+  "challenge_module": "ComparatorChallenges.EffectiveZilberPink",
+  "definition_names": [],
+  "theorem_names": [
+    "OAI.AlgebraicGeometry.ZilberPink.Effective.computable_degree_bound",
+    "OAI.AlgebraicGeometry.ZilberPink.Effective.computable_optimal_listing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -5,41 +5,52 @@ public import OAI.Yamabe.Surgery.ReferenceCoordinates
 public import OAI.Yamabe.Surgery.Drilling.GlueCorner
 import OAI.Yamabe.Surgery.TorusSurgery.Operation
 
-namespace OAI
-
 /-!
-# The closed manifold X(3,4,0)
+# The closed four-manifolds X(8j+3,11j+4,0)
 
-The two glued products of pairs of pants form `blockManifold`. Replacing the
-tube around the arc torus with slope `μ + λ` gives `arcFilling`. The surgery
-below replaces the exceptional corner with a cap of slope `3τ + 4c`.
+Two glued products of pairs of pants form `blockManifold`. Replacing a tube
+about the arc torus with slope μ + λ gives `arcFilling`. Filling its exceptional
+corner with slope (8j+3)τ + (11j+4)c produces `filling j`.
 
-The manifold is fixed as the scale of the collar around the corner varies.
+The choice of collar scale in the metric estimates does not change the manifold.
 -/
+
+namespace OAI
 
 public section
 noncomputable section
 
 open Yamabe.Manifolds
 
-namespace Yamabe.Surgery.ExceptionalCap
+namespace Yamabe.Surgery
 
-/-- Fill the corner by the `p=3` cap instead of the `p=2` cap. -/
-@[expose] def surgery : TorusSurgery arcFilling AmbientCapPoint :=
-  Drilling.cornerSurgery arcFillingChart.width (Drilling.capped 1 arcFillingChart.raw)
+namespace ExceptionalCap
 
-theorem surgery_good : surgery.SurgeryConditions :=
-  (arcFillingChart.cornerChart.capped zero_lt_one arcFillingChart.pos (one_mul _).le).cornerSurgery_good
+/-- Fill the corner by the `p=8j+3` cap instead of the `p=2` cap. -/
+@[expose] def surgery (j : ℕ) : TorusSurgery arcFilling AmbientCapPoint :=
+  Drilling.cornerSurgery j arcFillingChart.width (Drilling.capped 1 arcFillingChart.raw)
+
+theorem surgery_good (j : ℕ) : (surgery j).SurgeryConditions :=
+  (arcFillingChart.cornerChart.capped zero_lt_one arcFillingChart.pos (one_mul _).le).cornerSurgery_good j
 
 /-- The actual corner surgery. -/
-def operation : surgery.Operation (Rn 4) :=
-  surgery_good.operate
+def operation (j : ℕ) : (surgery j).Operation (Rn 4) :=
+  (surgery_good j).operate
 
-/-- The closed manifold X(3,4,0). -/
-abbrev filledManifold : MeasuredManifold.{0} (Rn 4) :=
-  operation.manifold
+/-- The closed manifold X(8j+3,11j+4,0). -/
+abbrev filledManifold (j : ℕ) : MeasuredManifold.{0} (Rn 4) :=
+  (operation j).manifold
 
-end Yamabe.Surgery.ExceptionalCap
+end ExceptionalCap
+
+/-- Our candidate X(8j+3,11j+4,0) with the specified smooth structure. -/
+@[expose] def filling (j : ℕ) : MeasuredManifold.{0} (Rn 4) :=
+  ExceptionalCap.filledManifold j
+
+instance (j : ℕ) : Boundaryless (filling j) :=
+  inferInstanceAs (Boundaryless (ExceptionalCap.filledManifold j))
+
+end Yamabe.Surgery
 
 end
 

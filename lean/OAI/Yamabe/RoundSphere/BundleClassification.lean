@@ -1,43 +1,51 @@
 module
 
 public import OAI.Yamabe.RoundSphere.TopologicalSphere
-public import OAI.Yamabe.Clutching.Classification
-import OAI.Yamabe.Manifolds.Bundle.CoveringLift
+public import OAI.Yamabe.Clutching.ChernWeil
+public import OAI.Yamabe.Manifolds.Solder.InducedOrientation
+public import OAI.Yamabe.Manifolds.Bundle.LineSubbundle
+public import OAI.Yamabe.Monopole.AdjointFactors
+public import OAI.Yamabe.Manifolds.Bundle.Combined
+public import OAI.Yamabe.Manifolds.MeasuredManifold
+public import OAI.Yamabe.RoundSphere.RadialSegments
+import OAI.Yamabe.Clutching.EraseGauge
+import OAI.Yamabe.RoundSphere.TopologicalSpinLift
 import OAI.Yamabe.Manifolds.SmoothContraction
 import OAI.Yamabe.Manifolds.BumpExistence
 import OAI.Yamabe.Manifolds.Bundle.Basic
 import OAI.Yamabe.Manifolds.Bundle.Homotopy
-import OAI.Yamabe.Monopole.SpinCover
-
-namespace OAI
 
 /-!
-# Bundle classification on a topological sphere
-
-For the contradiction we need bundle classification in a situation where
-we have *hypothesized* a diffeomorphism to the standard sphere. Here we show
-that in fact a homeomorphism suffices for the key steps for computing the
-calibrated count.
-Indeed `classify_chart` needs a positive chart, a smooth contraction of the
-punctured manifold, and a Spin lift. All are available:
-
-* by smoothing, the puncture (contractible) contracts smoothly;
-* `Bundle.Regular.exists_lift_spherelike` then produces both chart and lift.
+Clutching over a punctured topological sphere classifies the combined bundles
+by their rotation bundle and charge. A nonzero charge rules out a continuous
+line field in the corresponding adjoint bundle.
 -/
-
-set_option autoImplicit false
 
 public section
 
-namespace Yamabe.RoundSphere.TopologicalSphere
+namespace OAI.Yamabe.RoundSphere.TopologicalSphere
 
 open Manifolds Monopole Clutching
 open scoped Yamabe.NormedInstances
+
+theorem simplyConnected {X : Type} [TopologicalSpace X] (h : TopologicalSphere X) :
+    SimplyConnectedSpace X := by
+  obtain ⟨e⟩ := h
+  exact e.toHomotopyEquiv.simplyConnectedSpace_iff.mpr (sphere_simplyConnected (by simp))
+
+theorem locallyPathConnected {X : Type} [TopologicalSpace X] (h : TopologicalSphere X) :
+    LocallyPathConnectedSpace X := by
+  obtain ⟨e⟩ := h
+  have : LocallyPathConnectedSpace Yamabe.Sphere4 :=
+    ChartedSpace.locallyPathConnectedSpace (H := Yamabe.Coord4) (M := _)
+  exact e.isOpenEmbedding.locallyPathConnectedSpace
 
 venue X E4
 variable [Boundaryless X]
 
 omit [MeasurableSpace X] [BorelSpace X] in
+/-- On a topological four-sphere minus a point, any smooth principal bundle
+has a smooth frame. Used in the argument for orientation preservation. -/
 theorem frame_compl {G : Type} [Group G] [TopologicalSpace G] [Space G] [SmoothGroup G]
     (hs : TopologicalSphere X) (x : X) {B : Bundle X G} (hB : B.RegularOn ⊤ {x}ᶜ) :
     ∃ f, B.SmoothFrameOn ⊤ f {x}ᶜ := by
@@ -47,29 +55,37 @@ theorem frame_compl {G : Type} [Group G] [TopologicalSpace G] [Space G] [SmoothG
   exact Bundle.frame_contractible (HereditarilyLindelofSpace.isLindelof _)
     hB hh hm hy (fun y hy ↦ (h01 y hy).1) (fun y hy ↦ (h01 y hy).2)
 
+omit [MeasurableSpace X] [BorelSpace X] in
+theorem exists_spin (hs : TopologicalSphere X) {o : Orientation X} (ho : o.Regular)
+    {P : Bundle X SO4} (hP : P.Regular ⊤) :
+    ∃ S : Bundle X Spin4, S.Regular ⊤ ∧ S.spinRot = P :=
+  (exists_positiveChart_spinLift hs ho hP).2
+
 variable [CompactSpace X]
 
-/-- Charge integrality, and uniqueness given rotation bundle and charge. -/
+/-- On a topological four-sphere, a combined structure's charge lies on the grid.
+Moreover the rotation bundle and the charge determine the structure up to gauge. -/
 theorem classify (hs : TopologicalSphere X) (o : Orientation X) (ho : o.Regular)
     (B : Bundle X SpinGaugeGroup) (hB : B.Regular ⊤) :
     chargeLattice (charge o B.adjointGaugeBundle) ∧
       ∀ B' : Bundle X SpinGaugeGroup, B'.Regular ⊤ → B'.rotationBundle = B.rotationBundle →
         charge o B'.adjointGaugeBundle = charge o B.adjointGaugeBundle → ∃ g, B.Gauge B' ⊤ g := by
-  have := hs.nontrivial
-  obtain ⟨x⟩ := (inferInstance : Nonempty X)
-  have := hs.puncture x
-  obtain ⟨y₀, hy, h, hh, hm, h01⟩ := smooth_contraction ⊤
-    (show IsOpen ({x}ᶜ : Set X) from isOpen_compl_singleton)
-  have hR : B.rotationBundle.Regular ⊤ := hB.push SpinGaugeGroup.rot
-  obtain ⟨⟨e, e', rfl, hi, he, he', hop, hpos⟩, S, hS, hr⟩ :=
-    hR.exists_lift_spherelike (by simp [E4]) Spin4.rot_isCover o ho
-      (Fredholm.LinearOrientation.coordinateOrientation 4) x y₀ hy h hh hm h01
-  obtain ⟨hgrid, uniq⟩ :=
-    classify_chart o ho e e' hi he he' hop hpos y₀ hy h hh hm h01 S hS B hB hr.symm
+  obtain ⟨⟨w, hp⟩, S, hS, hr⟩ := exists_positiveChart_spinLift hs ho (hB.push SpinGaugeGroup.rot)
+  obtain ⟨hgrid, uniq⟩ := Classification.classify hp hS hB hr.symm
   exact ⟨hgrid, fun B' hB' hR' hk ↦ uniq B' hB' (hR'.trans hr.symm) hk.symm⟩
 
-end Yamabe.RoundSphere.TopologicalSphere
+/-- No continuous line field in the adjoint bundle of a simple node
+when the corresponding charge is nonzero. -/
+theorem noLine {o : Orientation X} {B : Bundle X SpinGaugeGroup} (hs : TopologicalSphere X)
+    (ho : o.Regular) (hB : B.Regular ⊤)
+    (i : Fin 3) (hk : charge o B.adjointGaugeBundle (some i) ≠ 0) :
+    ¬ (B.push (SpinGaugeGroup.adNode i)).HasLineSubbundle := by
+  intro hl
+  obtain ⟨⟨w, hp⟩, S, hS, hr⟩ := exists_positiveChart_spinLift hs ho (hB.push SpinGaugeGroup.rot)
+  obtain ⟨n, h⟩ := Classification.tagged w hS hB hr.symm
+  apply hk
+  rw [h.charge_eq hp hB, ofTriple_some, h.eq_zero hp hB i hl, Int.cast_zero]
+
+end OAI.Yamabe.RoundSphere.TopologicalSphere
 
 end
-
-end OAI

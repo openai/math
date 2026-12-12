@@ -1,4 +1,4 @@
-# [Edit Distance in $\ell_1$: Matching Bounds up to Constants in the Exponent](paper.pdf)
+# [Edit Distance in ℓ₁: Matching Bounds up to Constants in the Exponent](paper.pdf)
 
 OpenAI  
 September 27, 2026

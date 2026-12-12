@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.CurvePeriodSubspace",
+  "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.ApproximationAndSubspace",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.CurvePeriods.projective_subspace",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.integer_subspace"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

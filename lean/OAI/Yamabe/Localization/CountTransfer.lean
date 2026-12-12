@@ -23,11 +23,13 @@ import OAI.Yamabe.Localization.ExteriorLocalization
 import OAI.Yamabe.Localization.ClosedLocalization
 import OAI.Yamabe.Surgery.Drilling.CoreComplete
 
-/-! The path on the original manifold supplies compatible monopole equations on the exterior and on both closed fillings. Energy and holonomy estimates isolate the solutions used to transfer the degree across surgery. -/
+/-!
+Localization of the monopole count at a prescribed filling index. Matching geometries
+transport the integral estimates between the exterior and the two fillings. The resulting
+bounds on energy, curvature and core holonomy give the hypotheses for count transfer.
+-/
 
 namespace OAI
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -39,11 +41,7 @@ open Manifolds Monopole TorusCap
 open scoped Yamabe.NormedInstances
 
 /-!
-## Localized paths of metrics and equations
-
-All data for a surgery comparison, on both closed spaces and exterior.
-From `GeometricInput` we construct these at fixed parameters and variable large `R`;
-at large enough `R` we obtain the conclusions needed for `CountTransfer.AdmitsTransfer`.
+## Localized path data
 -/
 
 section
@@ -69,6 +67,7 @@ structure LocalizedPath (k : LocalizationParameters) (R : ℝ) (s : CountTransfe
   capMatching : TerminalCapMatching s.toPairedFillings (geometryPath.b₂ 1) exterior filling
   exteriorBound : exterior.Bound k.A k.C
   fillingBound : filling.Bound k.A k.C
+  /-- The tolerance is `exp(-t z)` along the path and `exp(-t 1)` at surgery. -/
   t : ℝ → ℝ
   small (z : ℝ) : Energy.Small k.η (geometryPath.scale z) k.η (t z)
   initialScale (z : ℝ) : z < 3 / 4 → t z = k.t₀
@@ -79,7 +78,7 @@ structure LocalizedPath (k : LocalizationParameters) (R : ℝ) (s : CountTransfe
 variable {k : LocalizationParameters} {R : ℝ} {s : CountTransfer}
 
 /-- Endpoint geometry on either closed space. -/
-def LocalizedPath.endpointGeometry (f : LocalizedPath k R s) : (p : Slope) → HybridGeometry (s.filling p)
+def LocalizedPath.endpointGeometry (f : LocalizedPath k R s) : (p : FillingSide) → HybridGeometry (s.filling p)
   | .old => f.geometryPath.b₂ 1
   | .new => f.filling
 
@@ -92,7 +91,9 @@ theorem eventually_depth {δ : ℝ} (h : 0 < δ) :
 
 end
 
-/-! ## Equations on the exterior and both fillings -/
+/-!
+## Construction of the localized path
+-/
 
 section
 
@@ -119,35 +120,30 @@ theorem retune (k : LocalizationParameters) {ε : ℝ} (hε : 0 < ε) :
   · norm_num
     exact hm.le
 
-/-- Construct a compatible family of monopole equations along the geometric path.
+/-- Construct a compatible family of equations from the path of geometries.
 We get compatibly framed rotation bundles on both sides of the cut, for
 both slopes. The pre-surgery path has a prescribed cap coframe all along;
-the transport of the metric ensures compatibility with this. -/
-theorem exists_localizedPath (k : LocalizationParameters) {R : ℝ} {a : PairedFillings} (compatible : a.Compatible)
+the metric transport in the blueprint ensures compatibility with this. -/
+theorem exists_localizedPath (k : LocalizationParameters) {R : ℝ} {a : PairedFillings} (ok : a.Compatible)
     (hR : Real.exp (-1.01 * R) ≤ k.η)
     (bp : GeometryPath a k.coreModel k.A (HybridGeometry.torsionTolerance k.A) k.C R k.η) :
-    ∃ s : CountTransfer, s.filling .new = a.filling .new ∧ Nonempty (LocalizedPath k R s) := by
-  obtain ⟨bE, b₃, ends, boundE, bound₃⟩ :=
-    Surgery.Drilling.extend_to_filling a compatible bp.toInitialCapMatching
+    ∃ s : CountTransfer, s.toPairedFillings = a ∧ Nonempty (LocalizedPath k R s) := by
+  obtain ⟨bE, bₙ, ends, boundE, boundₙ⟩ :=
+    Surgery.Drilling.extend_to_filling a ok bp.toInitialCapMatching
       ((zero_le_one.trans k.eff.A_one).trans k.eff.A_le) (bp.bound 1)
   obtain ⟨t, ht, htol, hot, finale⟩ := retune k (bp.small 1).1
-  obtain ⟨s, rfl, compatible, clamp, ⟨laced⟩⟩ :=
-    exists_surgeryFamily compatible bp.toInitialCapMatching ends k.A ht
+  obtain ⟨s, rfl, ok, clamp, ⟨laced⟩⟩ :=
+    exists_surgeryFamily ok bp.toInitialCapMatching ends k.A ht
       (fun q _ v => Energy.regularOrbitIntegral bE q v - bp.scale 1)
   have small (z : ℝ) : Energy.Small k.η (bp.scale z) k.η (t z) :=
     ⟨⟨(bp.small z).1, (bp.small z).2.trans hR⟩, ⟨k.eff.eta_pos.le, le_rfl⟩, htol z⟩
-  exact ⟨s, rfl, ⟨⟨compatible, bp, bE, b₃, ends, boundE, bound₃, t, small, hot, finale, clamp, laced⟩⟩⟩
+  exact ⟨s, rfl, ⟨⟨ok, bp, bE, bₙ, ends, boundE, boundₙ, t, small, hot, finale, clamp, laced⟩⟩⟩
 
-/-- Quantifier order:
-* Initial calibration parameters (chosen after the coarse bound A)
-* Remaining geometry bounds (pocket model and C)
-* Nominal tolerance, geometry slack
-* Large depth parameter R
-* GeometryPath and equations
--/
-theorem eventually_exists_localizedPath {X : MeasuredManifold.{0} (Rn 4)} (h : GeometricInput X) :
+/-- Parameter choices for the calibration and geometry bounds before choosing the collar
+length. -/
+theorem eventually_exists_localizedPath {j : ℕ} {X : MeasuredManifold.{0} (Rn 4)} (h : GeometricInput j X) :
     ∃ k : LocalizationParameters, ∀ᶠ R in atTop,
-      ∃ s : CountTransfer, s.filling .new = X ∧ Nonempty (LocalizedPath k R s) := by
+      ∃ s : CountTransfer, s.index = j ∧ s.filling .new = X ∧ Nonempty (LocalizedPath k R s) := by
   obtain ⟨A, hA, h⟩ := h
   obtain ⟨coreModel, regularCoreModel, C, hC, h⟩ := h (HybridGeometry.torsionTolerance A) ⟨HybridGeometry.torsionTolerance_pos hA, HybridGeometry.torsionTolerance_le_one hA⟩
   obtain ⟨L, hL, η, hη, eff⟩ := Energy.estimate hA hC
@@ -157,58 +153,58 @@ theorem eventually_exists_localizedPath {X : MeasuredManifold.{0} (Rn 4)} (h : G
   let k : LocalizationParameters := { A, coreModel, regularCoreModel, C, L, η, eff, t₀, ht₀ := ht₀.le }
   use k
   filter_upwards [h η ⟨hη, eff.eta_le⟩, eventually_depth hη] with R h hR
-  obtain ⟨a, compatible, ha, ⟨bp⟩⟩ := h
-  obtain ⟨s, hs, hf⟩ := exists_localizedPath k compatible hR bp
-  exact ⟨s, hs.trans ha, hf⟩
+  obtain ⟨a, hj, ok, ha, ⟨bp⟩⟩ := h
+  obtain ⟨s, rfl, hf⟩ := exists_localizedPath k ok hR bp
+  exact ⟨s, hj, ha, hf⟩
 
 end
 
 /-!
-## Endpoint geometries
+## Matching geometries
 -/
 
 namespace LocalizedPath
 
 variable {k : LocalizationParameters} {R : ℝ} {s : CountTransfer} (f : LocalizedPath k R s)
 
-theorem good (p : Slope) : (f.endpointGeometry p).Regular (s.orientation p) := by
+theorem good (p : FillingSide) : (f.endpointGeometry p).Regular (s.orientation p) := by
   cases p
   · exact f.geometryPath.good.good 1
   · exact f.capMatching.surgeryData_regular
 
-theorem bound (p : Slope) : (f.endpointGeometry p).Bound k.A k.C := by
+theorem bound (p : FillingSide) : (f.endpointGeometry p).Bound k.A k.C := by
   cases p
   · exact f.geometryPath.bound 1
   · exact f.fillingBound
 
-theorem associatedEquation (p : Slope) :
+theorem associatedEquation (p : FillingSide) :
     (f.endpointGeometry p).AssociatedEquation (s.orientation p) (s.rotationBundle p).bundle (s.equation p) k.A (f.t 1) := by
   cases p
   · exact f.surgeryFamily.synth₂
-  · exact f.surgeryFamily.synth₃
+  · exact f.surgeryFamily.newEquation
 
-theorem left (p : Slope) : f.exterior.Matches (f.endpointGeometry p) (s.glue p).left := by
+theorem left (p : FillingSide) : f.exterior.Matches (f.endpointGeometry p) (s.glue p).left := by
   cases p
   · exact f.capMatching.left₂
-  · exact f.capMatching.left₃
+  · exact f.capMatching.matchesNewExterior
 
-theorem right (p : Slope) :
-    (drumBase p).Matches (f.endpointGeometry p) (s.glue p).right := by
+theorem right (p : FillingSide) :
+    (drumBase (s.slope p)).Matches (f.endpointGeometry p) (s.glue p).right := by
   cases p
   · exact f.geometryPath.right
-  · exact f.capMatching.right₃
+  · exact f.capMatching.matchesNewCap
 
-theorem tube (p : Slope) :
+theorem tube (p : FillingSide) :
     ∀ x ∈ (s.glue p).tube.domain, hexBase.MatchesAt (f.endpointGeometry p) (s.glue p).tube.embedding x := by
   cases p
   · exact f.geometryPath.tube
-  · exact f.capMatching.tube₃
+  · exact f.capMatching.matchesNewTube
 
-theorem zero_cap (p : Slope) (z) :
+theorem zero_cap (p : FillingSide) (z) :
     (f.endpointGeometry p).σ ((s.glue p).right z) = 0 :=
   (f.right p z).σ.symm
 
-theorem zero_tube (p : Slope) :
+theorem zero_tube (p : FillingSide) :
     ∀ x ∈ (s.glue p).tube.range, (f.endpointGeometry p).σ x = 0 := by
   rintro _ ⟨z, hz, rfl⟩
   exact (f.tube p z hz).σ.symm
@@ -226,11 +222,7 @@ theorem exteriorAnnulus : Holonomy.ExteriorHolonomy s.exteriorOrientation f.exte
 end LocalizedPath
 
 /-!
-## Transplanting costs
-
-A local isometry carrying the illuminated region identifies the geometry
-costs on that region. Thus we may transplant `Flat` (energy hypotheses for
-releasing the guard) across replacing or cutting away a clean standard cap.
+## Integral estimates under a change of variables
 -/
 
 section
@@ -243,9 +235,7 @@ venue Y (Rn 4)
 variable {u : Set X} {f : X → Y} {a : HybridGeometry X} {b : HybridGeometry Y}
   {o : Orientation X} {p : Orientation Y}
 
-omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
-    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 private theorem la_inv {x} (h : LocalDiffeomorphismAt ⊤ f x) : (diff f x).IsInvertible :=
   ⟨(h.of_le le_top).diffEquiv, rfl⟩
 
@@ -261,7 +251,7 @@ private theorem cov_of_match (hu : IsOpen u)
   rw [diffWithin_of_mem _ (hu.mem_nhds hx)]
   exact (hm x hx).g
 
-/-- Equality of integrals for invariant functions supported on illuminated overlap. -/
+/-- Equality of integrals for invariant functions supported on the overlap. -/
 theorem integral_match (hu : IsOpen u)
     (hs : ∀ x ∈ u, SmoothAt ⊤ f x)
     (hi : InjOn f u)
@@ -279,9 +269,8 @@ theorem integral_match (hu : IsOpen u)
 
 variable [CompactSpace X] [CompactSpace Y]
 
-omit [CompactSpace X] [CompactSpace Y] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y]
-    [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+omit [CompactSpace X] [CompactSpace Y] in
+omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 private theorem clear_match (hb : b.Regular p) (hu : IsOpen u)
     (hf : ∀ x ∈ u, LocalDiffeomorphismAt ⊤ f x)
     (hm : ∀ x ∈ u, a.MatchesAt b f x)
@@ -314,7 +303,7 @@ private theorem hardy_match (ha : a.Regular o) (hb : b.Regular p)
   · intro x hx
     exact (hm x (hcover hx)).axis hx
 
-/-- Transfer flat costs from Y across replacing a dark cap. -/
+/-- Transport the flatness estimates through a cap replacement. -/
 theorem transplant (ha : a.Regular o) (hb : b.Regular p) (hu : IsOpen u)
     (inside : ∀ x ∈ u, Inside x)
     (hf : ∀ x ∈ u, LocalDiffeomorphismAt ⊤ f x)
@@ -370,21 +359,21 @@ theorem transplant (ha : a.Regular o) (hb : b.Regular p) (hu : IsOpen u)
 end
 
 /-!
-## Transplant flat costs across cap surgery
+## Flatness estimates through surgery
 -/
 
 namespace LocalizedPath
 
 variable {k : LocalizationParameters} {R : ℝ} {s : CountTransfer} (f : LocalizedPath k R s)
 
-private theorem clean_cap (p : Slope) {x} (hx : x ∈ range (s.glue p).right) :
+private theorem clean_cap (p : FillingSide) {x} (hx : x ∈ range (s.glue p).right) :
     (f.endpointGeometry p).σ x = 0 ∧ 0 ≤ (f.endpointGeometry p).g.scalar x := by
   rcases hx with ⟨w, rfl⟩
   refine ⟨f.zero_cap p w, ?_⟩
   rw [← HybridGeometry.scalar_eq (Eventually.of_forall (f.right p))
     ((f.compatible.glue p).smooth_right w) (f.compatible.right p w trivial).isInvertible ((f.good p).g _)]
   simpa only [neg_zero] using
-    (bound_drumBase p 0 (le_refl 0) w).scalar zero_lt_one
+    (bound_drumBase (s.slope p) 0 (le_refl 0) w).scalar zero_lt_one
 
 theorem flatE :
     f.exterior.VanishingTransitionMarker (HybridGeometry.torsionTolerance k.A) k.C (f.geometryPath.scale 1) k.η := by
@@ -415,7 +404,7 @@ theorem flatE :
       exact hx ⟨w, h, rfl⟩
     · exact h
 
-theorem flat (p : Slope) :
+theorem flat (p : FillingSide) :
     (f.endpointGeometry p).VanishingTransitionMarker (HybridGeometry.torsionTolerance k.A) k.C (f.geometryPath.scale 1) k.η := by
   let g := s.glue p
   have hg : g.Regular := f.compatible.glue p
@@ -444,9 +433,7 @@ theorem flat (p : Slope) :
 end LocalizedPath
 
 /-!
-## Capture estimates
-
-Energy, clamp and core-power bounds on the closed spaces (both slopes at surgery).
+## Estimates for the restrictions of closed solutions
 -/
 
 section
@@ -457,20 +444,20 @@ namespace LocalizedPath
 
 variable (f : LocalizedPath k R s)
 
-theorem annulus (p : Slope) :
+theorem annulus (p : FillingSide) :
     Holonomy.ExteriorHolonomy (s.orientation p) (f.endpointGeometry p) R (s.glue p).tube := by
   have h := f.exteriorAnnulus
   rw [← f.compatible.left_collar p] at h
   exact Holonomy.ExteriorHolonomy.of_left (f.compatible.glue p) (f.compatible.left p) (f.left p) h
 
-theorem clean {p : Slope} (x)
+theorem clean {p : FillingSide} (x)
     (hx : x ∈ (s.glue p).tube.range ∪ range (s.glue p).right) :
     (f.endpointGeometry p).σ x = 0 := by
   rcases hx with h | ⟨w, rfl⟩
   · exact f.zero_tube _ _ h
   · exact f.zero_cap _ _
 
-variable {p : Slope} {B : Bundle (s.filling p) SpinGaugeGroup} {v : DiskBundle → SpinGaugeGroup} {z : Configuration (s.filling p)}
+variable {p : FillingSide} {B : Bundle (s.filling p) SpinGaugeGroup} {v : DiskBundle → SpinGaugeGroup} {z : Configuration (s.filling p)}
 
 theorem estimateHypotheses (m : s.Mark p B v) (hz : B.SmoothConfig ⊤ z) (hop : (s.equation p).operator B z = 0) :
     Energy.EstimateHypotheses (f.endpointGeometry p) (s.orientation p) (s.equation p) B z k.A k.C (f.t 1) where
@@ -536,15 +523,15 @@ theorem depth (hR : 0 ≤ R) : f.geometryPath.scale 1 ≤ Real.exp (-R) :=
 
 end LocalizedPath
 
-theorem eventually_captureInput (k : LocalizationParameters) {δ : ℝ} (hδ : 0 < δ) :
-    ∀ᶠ R in atTop, ∀ s : CountTransfer, LocalizedPath k R s →
+theorem eventually_captureInput (j : ℕ) (k : LocalizationParameters) {δ : ℝ} (hδ : 0 < δ) :
+    ∀ᶠ R in atTop, ∀ s : CountTransfer, s.index = j → LocalizedPath k R s →
       s.HolonomyBound ∧ Seam.RestrictionData s k.L δ := by
-  obtain ⟨r, hr, h⟩ := Holonomy.eventually_endpointHolonomyBounds k.L hδ
+  obtain ⟨r, hr, h⟩ := Holonomy.eventually_endpointHolonomyBounds j k.L hδ
   filter_upwards [h, eventually_depth hr, eventually_depth hδ, eventually_ge_atTop (0 : ℝ)]
     with R h hr hd hR
-  intro s f
+  intro s hj f
   have power p B v (m : s.Mark p B v) z (hz : B.SmoothConfig ⊤ z) (hop : (s.equation p).operator B z = 0) :=
-    h f.compatible m (f.estimateHypotheses m hz hop) (f.energyBounds m hz hop)
+    h hj f.compatible m (f.estimateHypotheses m hz hop) (f.energyBounds m hz hop)
       (f.depth hR) (f.annulus p) (f.smallEnergy m hz hop ((f.geometryPath.small 1).2.trans hr))
   refine ⟨fun p B v m z hz hop => (power p B v m z hz hop).2.2, ?_⟩
   intro p t e B v u fr _ _ m fit z hz hop
@@ -555,7 +542,7 @@ theorem eventually_captureInput (k : LocalizationParameters) {δ : ℝ} (hδ : 0
 end
 
 /-!
-## Localization implies the count transfer hypotheses
+## Count transfer at a fixed index
 -/
 
 section
@@ -597,38 +584,38 @@ theorem surgery :
 
 end LocalizedPath
 
-/-- For any sufficiently tight guard radii, all sufficiently deep stages are ready
-for the count transfer. -/
-theorem eventually_transfer_hypotheses (k : LocalizationParameters) :
+/-- For a fixed index, sufficiently long collars and sufficiently small gauge bounds give the
+hypotheses for count transfer. -/
+theorem eventually_transfer_hypotheses (j : ℕ) (k : LocalizationParameters) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ ε > 0, ∀ᶠ R in atTop,
-    ∀ s : CountTransfer, LocalizedPath k R s → s.Hypotheses ρ ε := by
-  filter_upwards [Seam.production k.eff, self_mem_nhdsWithin] with ρ he hρ
-  obtain ⟨δ, hδ, hc⟩ := Seam.produce_capture k.L hρ
+    ∀ s : CountTransfer, s.index = j → LocalizedPath k R s → s.Hypotheses ρ ε := by
+  filter_upwards [Seam.production j k.eff, self_mem_nhdsWithin] with ρ he hρ
+  obtain ⟨δ, hδ, hc⟩ := Seam.produce_capture j k.L hρ
   intro ε hε
   filter_upwards [
     Closed.effective k.eff k.t₀ k.regularCoreModel,
-    eventually_captureInput k hδ,
+    eventually_captureInput j k hδ,
     he ε hε, eventually_ge_atTop (0 : ℝ)
   ] with R H hi he hR
-  intro s f
-  have ext := he s _ _ _ _ (f.small 1) (f.depth hR) f.surgery f.exteriorAnnulus
+  intro s hj f
+  have ext := he s _ _ _ _ hj (f.small 1) (f.depth hR) f.surgery f.exteriorAnnulus
   exact {
     compatible := f.compatible
     opening := f.opening H
     endpoint := f.closing H
-    holonomy := (hi s f).1
+    holonomy := (hi s hj f).1
     exterior := ext
-    restriction := hc s f.compatible (hi s f).2 ext.clamp
+    restriction := hc s hj f.compatible (hi s hj f).2 ext.clamp
   }
 
 /-- The geometric hypotheses on the filling suffice to transfer the monopole count. -/
-public theorem count_transfer_hypotheses {X : MeasuredManifold.{0} (Rn 4)}
-    (h : GeometricInput X) : CountTransfer.AdmitsTransfer X := by
+public theorem count_transfer_hypotheses {j : ℕ} {X : MeasuredManifold.{0} (Rn 4)}
+    (h : GeometricInput j X) : CountTransfer.AdmitsTransfer j X := by
   obtain ⟨k, hk⟩ := eventually_exists_localizedPath h
-  filter_upwards [eventually_transfer_hypotheses k] with ρ hr
+  filter_upwards [eventually_transfer_hypotheses j k] with ρ hr
   filter_upwards [self_mem_nhdsWithin] with ε he
-  obtain ⟨R, h, s, eq, ⟨f⟩⟩ := ((hr ε he).and hk).exists
-  exact ⟨s, h s f, eq⟩
+  obtain ⟨R, h, s, hj, eq, ⟨f⟩⟩ := ((hr ε he).and hk).exists
+  exact ⟨s, hj, h s hj f, eq⟩
 
 end
 

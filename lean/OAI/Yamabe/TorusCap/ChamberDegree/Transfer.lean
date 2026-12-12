@@ -1,21 +1,21 @@
 module
 
-public import OAI.Yamabe.TorusCap.ChamberDegree.ExteriorBasic
+public import OAI.Yamabe.TorusCap.ChamberDegree.SignedExterior
 public import OAI.Yamabe.TorusCap.Chambers.Labels
 import OAI.Yamabe.TorusCap.Chambers.Chamber
 import OAI.Yamabe.TorusCap.Chambers.LabelFacts
+import OAI.Yamabe.TorusCap.ChamberDegree.ExteriorIdentities
 import OAI.Yamabe.TorusCap.ChamberDegree.WallBridge
 import OAI.Yamabe.TorusCap.ChamberDegree.Constancy
 import OAI.Yamabe.TorusCap.Chambers.Transfer
 
-namespace OAI
-
 /-!
-# Exterior transfer theorem
-
-* `ExteriorData.active`: transport weak degree between active labels.
-* `ExteriorData.inactive`: inactivity propagation between inactive labels.
+The active labels for the calibration slope and the new slope have equal absolute
+exterior degree. The chamber coefficient transports the signed degree to the other
+labels.
 -/
+
+namespace OAI
 
 public section
 
@@ -23,47 +23,54 @@ namespace Yamabe.TorusCap.ChamberDegree.ExteriorData
 
 open Yamabe.TorusCap.Chambers Yamabe.Monopole
 
-private theorem mul_vanish (n : ℕ) (hn : n ≠ 0) (d : Option ℕ) :
-    (d.map (n * ·) ≠ none → d.map (n * ·) = some 0) ↔
-      (d ≠ none → d = some 0) := by
-  cases d <;>
-    simp only [Option.map, Option.some.injEq, mul_eq_zero, hn, false_or, ne_eq, reduceCtorEq]
-
 variable (D : ExteriorData) (hD : D.DegreeHypotheses)
 include hD
 
 /-- The absolute degree (option-valued) survives calibration-label transfer. -/
-theorem active : D.weakDegree active₃ = D.weakDegree active₂ := by
-  obtain ⟨c, h₂, h₃⟩ := active_transfer
-  have h := hD.flagDegree_const c h₃ h₂
-  rw [D.nonres_transfer hD _ _ h₂ (res_labels₂ active₂_mem),
-      D.nonres_transfer hD _ _ h₃ (res_labels₃ active₃_mem),
-      roots_active₂, roots_active₃] at h
+theorem active (k : ℕ) :
+    D.weakDegree (activeNew k) = D.weakDegree active₂ := by
+  -- One chamber is incident to both labels, and Euler multipliers are 1 there.
+  obtain ⟨c, ho, hn⟩ := active_transfer k
+  have h := (hD.flagDegree_const c hn ho).1
+  rw [(D.nonres_transfer hD _ _ ho (res_labels₂ active₂_mem)).1,
+      (D.nonres_transfer hD _ _ hn (res_labelsNew (activeNew_mem k))).1,
+      roots_active₂, roots_activeNew k] at h
   simpa only [Finset.card_empty, pow_zero, one_mul, Option.map_id'] using h
 
-/-- If all inactive p=2 labels are non-contributing (zero degree or undefined),
-so are all inactive p=3 labels. -/
-theorem inactive
-    (h : ∀ t ∈ inactive₂, D.weakDegree t ≠ none → D.weakDegree t = some 0) :
-    ∀ t ∈ labels₃, t ≠ active₃ → D.weakDegree t ≠ none → D.weakDegree t = some 0 := by
-  -- pick chamber degrees
-  let d := fun c : Chamber => D.flagDegree c c.nonempty_cell.some
-  have atCell (c : Chamber) {t} (ht : t ∈ c.cell) : d c = D.flagDegree c t :=
-    hD.flagDegree_const c c.nonempty_cell.some_mem ht
-  -- chamber and weak tests agree on contribution at a matter-nonresonant label,
-  -- even if the natural gauge group here is larger than that of the chamber
-  have noncontributing (t : TorusAngles) (c : Chamber) (ht : t ∈ c.cell) (nr : t.res = ∅) :
-      (d c ≠ none → d c = some 0) ↔ (D.weakDegree t ≠ none → D.weakDegree t = some 0) := by
-    rw [atCell c ht, D.nonres_transfer hD t c ht nr]
-    exact mul_vanish _ (pow_ne_zero _ (by decide)) _
-  have wall (w : Wall) : WallLaw (fun i => d (w.sector i)) := by
+variable (j : D.i.ComplexData gaugeTraceStructure traceStructure)
+
+private theorem natAbs_label {t : TorusAngles} (ht : t ∈ labels₂) :
+    (D.signedWeakDegree j t).natAbs = (D.weakDegree t).getD 0 :=
+  Degree.complexDegree_natAbs
+    (hD.isolatedLocus_weakSol (labels₂_subset ht).1 (res_labels₂ ht)) (hD.symbol_weak j t)
+
+theorem natAbs_active :
+    (D.signedWeakDegree j active₂).natAbs = (D.weakDegree active₂).getD 0 :=
+  D.natAbs_label hD j active₂_mem
+
+/-- Assuming no contribution from the old inactive labels (absolute count
+zero or undefined), transport from old active label to all new labels with
+explicit integer factors. -/
+theorem signedDegree_transport (k : ℕ)
+    (h : ∀ t ∈ labels₂, t ≠ active₂ → (D.weakDegree t).getD 0 = 0) :
+    ∀ t ∈ labelsNew k, D.signedWeakDegree j t = (degreeCoefficient t : ℤ) * D.signedWeakDegree j active₂ := by
+  -- Pick signed chamber degrees. Constancy means we can apply the wall and
+  -- Euler laws to these. Therefore it's just the arithmetic transport theorem.
+  let d := fun c : Chamber => D.signedFlagDegree j c c.nonempty_cell.some
+  have atCell (c : Chamber) {t} (ht : t ∈ c.cell) : d c = D.signedFlagDegree j c t :=
+    (hD.flagDegree_const c c.nonempty_cell.some_mem ht).2 j
+  apply Chambers.transport k d (D.signedWeakDegree j)
+  · intro w
     rw [show (fun i => d (w.sector i)) = _ from funext fun i => atCell _ (w.incident i)]
-    exact D.wall_law hD w
-  have initial := fun t (ht : t ∈ inactive₂) c hc =>
-    (noncontributing t c hc (res_labels₂ (Set.mem_insert_of_mem _ ht))).2 (h t ht)
-  intro t ht hne
-  obtain ⟨c, hm, hc⟩ := Chambers.transport d wall initial t ht hne
-  exact (noncontributing t c hm (res_labels₃ ht)).1 hc
+    exact D.wall_law hD j w
+  · exact fun c t ht hr => (atCell c ht).trans ((D.nonres_transfer hD t c ht hr).2 j)
+  · intro t ht
+    have ht₂ : t ∈ labels₂ := Or.inr ht
+    rw [← Int.natAbs_eq_zero, D.natAbs_label hD j ht₂]
+    apply h t ht₂
+    rintro rfl
+    obtain ⟨i, hi⟩ := ht.2.1
+    exact hi (active₂_simple i)
 
 end Yamabe.TorusCap.ChamberDegree.ExteriorData
 

@@ -5,18 +5,29 @@ public import OAI.Yamabe.Manifolds.Bundle.SobolevEmbedding
 public import OAI.Yamabe.Manifolds.Bundle.ConvexSections
 import OAI.Yamabe.Manifolds.BumpExistence
 import OAI.Yamabe.Sobolev.MixedBasic
-public import OAI.Yamabe.RoundSphere.Spherical
+public import OAI.Yamabe.RoundSphere.TopologicalSphere
 public import OAI.Yamabe.Gauge.LieGroup
 public import OAI.Yamabe.Continuation.ConstrainedMaps
 public import OAI.Yamabe.Continuation.LocalSplitting
 public import Mathlib.Topology.Homotopy.Equiv
 import OAI.Yamabe.Continuation.GaugePuncture
 import OAI.Yamabe.Gauge.SmoothGauges
-import OAI.Yamabe.RoundSphere.PuncturedFrames
+import OAI.Yamabe.RoundSphere.BundleClassification
+
+/-!
+# Evaluating Sobolev sections in punctured coordinates
+
+Sections (`d` etc.) of an associated vector bundle are given in
+possibly discontinuous reference frames. `observe` gives their values
+in coordinates of another frame, encoded by an arbitrary function `t`
+to the structure group. This function acts as a section of the principal
+bundle; eventually we assume this section smooth off the puncture.
+
+Main subtlety: continuity at the puncture. Compactness of the structure
+group lets us handle cases when the value there is fixed by the group.
+-/
 
 namespace OAI
-
-/-! Evaluation in punctured coordinates, for associated vector bundles. -/
 
 open Set Topology
 
@@ -56,6 +67,8 @@ variable [CompactSpace X]
 variable {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
 variable {m : ℕ} [HighOrder m]
 
+-- Realize an arbitrary value at a single point x. Use the canonical
+-- local frame at x, which agrees at x with the reference frame.
 omit [MeasurableSpace X] [BorelSpace X] [FiniteDimensional ℝ A] in
 private theorem through_value {V : VectorBundle X A} (hV : V.Regular ⊤) (x : X) (a : A) :
     ∃ f, V.SmoothSection ⊤ f ∧ f x = a := by
@@ -81,7 +94,9 @@ variable (P : Bundle X K) (R : K →G (A ≃L[ℝ] A)) (t : X → K)
   map_add' _ _ := map_add _ _ _
   map_smul' _ _ := map_smul _ _ _
 
-omit [SmoothGroup K] [CompactSpace K] [MeasurableSpace X] [BorelSpace X] in
+omit [SmoothGroup K] [CompactSpace K] in
+omit [MeasurableSpace X] [BorelSpace X] in
+/-- Every value is realized by a smooth section. -/
 public theorem observe_surjective (hP : P.Regular ⊤) (x : X) (a : A) :
     ∃ d : (P.push R).SobolevSections m, (P.push R).SmoothSection ⊤ d.val ∧ observe P R t x d = a := by
   obtain ⟨f, hf, hx⟩ := through_value (hP.push R) x ((R (t x)⁻¹).symm a)
@@ -90,6 +105,7 @@ public theorem observe_surjective (hP : P.Regular ⊤) (x : X) (a : A) :
   rw [hx, ContinuousLinearEquiv.apply_symm_apply]
 
 omit [MeasurableSpace X] [BorelSpace X] [SmoothGroup K] [CompactSpace K] in
+/-- Patch local solutions of a pointwise convex constraint. -/
 public theorem observe_soft (hP : P.Regular ⊤) (s : X → Set A) (cvx : ∀ x, Convex ℝ (s x))
     (loc : ∀ x, ∃ d : (P.push R).SobolevSections m, (P.push R).SmoothSection ⊤ d.val ∧
       ∀ᶠ y in 𝓝 x, observe P R t y d ∈ s y) :
@@ -142,15 +158,13 @@ public theorem observe_cont (hP : P.Regular ⊤)
 end Yamabe.Continuation.RationalCohomology.Puncture
 
 end
+
 end OAI
 
 namespace OAI
 
 /-!
-Apply the puncture argument to the actual Sobolev gauge group. `SpinGaugeGroup`
-acts on our fields; gauges take values in the vertical subgroup
-`GaugeGroup`. `SpinGaugeGroup.vert` recovers the GaugeGroup element from a SpinGaugeGroup element in
-that subgroup.
+Gauge transformations in coordinates on the complement of a point in a topological four-sphere.
 -/
 
 noncomputable section
@@ -187,14 +201,13 @@ section
 variable [CompactSpace X]
 variable {P : Bundle X SpinGaugeGroup} [Fact (P.Regular ⊤)] {m : ℕ} [HighOrder m]
 
-omit [Model X (Rn 4)] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (P.Regular ⊤)]
-    [HighOrder m] in
+omit [Model X (Rn 4)] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (P.Regular ⊤)] [HighOrder m] in
 private theorem vert_conjugate (g : SobolevGaugeGroup P m) (k : SpinGaugeGroup) (x : X) :
     SpinGaugeGroup.gauge (SpinGaugeGroup.vert (k * g x * k⁻¹)) = k * g x * k⁻¹ := by
   apply SpinGaugeGroup.gauge_vert_of_rot_eq_one
   rw [map_mul, map_mul, map_inv, g.rot, mul_one, mul_inv_cancel]
 
+-- Evaluate at x in coordinates given by k⁻¹.
 private def framed (k : SpinGaugeGroup) (x : X) : SobolevGaugeGroup P m →ₜ* GaugeGroup where
   toFun g := SpinGaugeGroup.vert (k * g x * k⁻¹)
   map_one' := by
@@ -238,6 +251,8 @@ private theorem exists_evaluationModel (b : X) (t : X → SpinGaugeGroup)
     ret _ (SpinGaugeGroup.rot_gauge g)
   have eqv (c : SpinGaugeGroup) (A : Mat) (h : A ∈ W) :
       changeRep c A ∈ W ∧ r (changeRep c A) = c * r A * c⁻¹ := equiv c A h
+  -- In particular tube membership in our chosen frame gives tube
+  -- membership also in the reference frame.
   have reflect (c : SpinGaugeGroup) (A : Mat) (h : changeRep c A ∈ W) : A ∈ W := by
     have h' := (eqv c⁻¹ _ h).1
     rw [map_inv] at h'
@@ -275,7 +290,10 @@ private theorem exists_evaluationModel (b : X) (t : X → SpinGaugeGroup)
 end
 
 omit [MeasurableSpace X] [BorelSpace X] in
-public theorem gauge_model_proof [CompactSpace X] (b : X) (h : RoundSphere.DiffeomorphicSphere X)
+/-- On a topological four-sphere, the Sobolev gauge group admits a locally
+split map with kernel modeled by the based mapping space. -/
+public theorem gauge_model [CompactSpace X] [Boundaryless X] (b : X)
+    (h : RoundSphere.TopologicalSphere X)
     (P : Bundle X SpinGaugeGroup) [Fact (P.Regular ⊤)] (m : ℕ) [HighOrder m] :
     ∃ p : SobolevGaugeGroup P m →ₜ* GaugeGroup, HasLocalSections p ∧
       ∃ i : p.ker →ₜ* BasedMap b GaugeGroup, ∃ e : p.ker ≃ₕ BasedMap b GaugeGroup, ∀ a, e a = i a := by
@@ -287,26 +305,5 @@ public theorem gauge_model_proof [CompactSpace X] (b : X) (h : RoundSphere.Diffe
 end Yamabe.Continuation.RationalCohomology.Puncture
 
 end
-end OAI
-
-namespace OAI
-
-namespace Yamabe.Continuation.RationalCohomology.Puncture
-
-open Manifolds Monopole Gauge Sobolev ContinuousMap
-
-venue X (Rn 4)
-
-omit [MeasurableSpace X] [BorelSpace X] in
-/-- After evaluating a Sobolev gauge at one point, the kernel has
-the homotopy type of the based mapping space, by an actual continuous
-group homomorphism. -/
-public theorem gauge_model [CompactSpace X] (b : X) (h : RoundSphere.DiffeomorphicSphere X)
-    (P : Bundle X SpinGaugeGroup) [Fact (P.Regular ⊤)] (m : ℕ) [HighOrder m] :
-    ∃ p : SobolevGaugeGroup P m →ₜ* GaugeGroup, HasLocalSections p ∧
-      ∃ i : p.ker →ₜ* BasedMap b GaugeGroup, ∃ e : p.ker ≃ₕ BasedMap b GaugeGroup, ∀ a, e a = i a :=
-  gauge_model_proof b h P m
-
-end Yamabe.Continuation.RationalCohomology.Puncture
 
 end OAI

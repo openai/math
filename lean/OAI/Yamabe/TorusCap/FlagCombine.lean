@@ -5,20 +5,11 @@ public import OAI.Yamabe.TorusCap.EulerProblem
 import OAI.Yamabe.Monopole.QuaternionLieAdjoint
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
-namespace OAI
-
 /-!
-# Flag Euler certificate
-
-We compare a smaller and a larger exterior group, with quotient
-identified with a finite product of flags by boundary restriction.
-Given extra equation rows of diagonal characters of a certain
-pattern, we produce Euler data (see EulerProblem). The key ingredient
-is an explicit section per character; zeros are precisely the poles,
-with differential calibrated at all pole representatives.
+Combining Euler comparisons gives the Euler coefficient of the full boundary flag.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 noncomputable section
 namespace Yamabe.TorusCap.FlagComparison
@@ -92,6 +83,9 @@ theorem right_inv (p : B →L[ℝ] V) (hp : Surjective p) :
     (LinearMap.range_eq_top.mpr hp)
   exact ⟨j.toContinuousLinearMap, fun v => DFunLike.congr_fun hj v⟩
 
+/-- A short exact sequence of Banach spaces with finite-dimensional
+quotient splits. Here we want a left inverse to the inclusion: adjoin
+a section of the quotient to make an isomorphism and invert that. -/
 theorem split_exact [CompleteSpace A] [CompleteSpace B]
     (i : A →L[ℝ] B) (p : B →L[ℝ] V)
     (hi : Injective i) (hex : ∀ b, b ∈ Set.range i ↔ p b = 0)
@@ -130,7 +124,8 @@ variable {D E V : Type*} [Group D]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- Given an action preserving `ker p`, obtain the action downstairs on the
-quotient with explicit formula (also witnessing continuity). -/
+quotient with explicit formula (so we can deduce continuity from
+continuity of the given action). -/
 theorem desc_quot
     (a : D →* (E ≃L[ℝ] E))
     (p : E →L[ℝ] V) (hp : Surjective p)
@@ -164,7 +159,10 @@ end
 
 end
 
-/-! ## Pullback to the larger (possibly infinite-dimensional) group -/
+/-! ## Pullback to the exterior (possibly infinite-dimensional) groups
+
+Everything in this section works for abstract boundary groups C, D.
+-/
 
 section
 
@@ -176,7 +174,9 @@ variable
     [Group C] [TopologicalSpace C] [Space C] [LieGroup C]
     [Group D] [TopologicalSpace D] [Space D] [LieGroup D]
 
-/-- Pulling back the smaller group along πb. -/
+/-- Pullback square: along πb from G to C, the subgroup D (included by d)
+pulls back to H; write τ for the map from H to D. We ask for infinitesimal
+surjectivity of πb. -/
 structure Square
     (πb : G →G C) (inc : H →G G) (τ : H →G D) (d : D →G C) : Prop where
   emb : IsEmbedding inc
@@ -189,7 +189,7 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- Leaner Euler certificate on C in place of G. We ask the differential
 at pole representatives to be the quotient row q on the nose. The
-representation is still specified upstairs on H, with equivariance
+representation is still specified on H, with equivariance
 and triviality on the kernel. -/
 structure FieldTest
     (τ : H →G D) (d : D →G C) (σ : SmoothRepresentation H V) (Index : Type) where
@@ -212,6 +212,8 @@ theorem map_joined {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (h : Joined x y) : Joined (f x) (f y) :=
   ⟨h.somePath.map hf⟩
 
+/-- Onto at the Lie algebra level suffices to get a compact set of lifts,
+via a linear right inverse and exponentials. -/
 theorem compact_lift [CompactSpace C] [PreconnectedSpace C]
     [FiniteDimensional ℝ (Lie C)]
     (f : G →G C) (hf : Surjective f.dLie) :
@@ -288,6 +290,8 @@ theorem tangent_surjective : Surjective τ.dLie := by
 variable [FiniteDimensional ℝ V]
     {σ : SmoothRepresentation H V} {Index : Type} (T : FieldTest τ d σ Index)
 
+/-- Infinitesimal version of the pullback of the field test:
+on Lie G, q pulled back along πb gives the quotient by Lie H. -/
 theorem transfer_split :
     SplitQuot inc.dLie (T.q ∘L πb.dLie) := by
   let p := T.q ∘L πb.dLie
@@ -299,6 +303,8 @@ theorem transfer_split :
 
 variable [CompactSpace D] [PreconnectedSpace D] [FiniteDimensional ℝ (Lie D)]
 
+/-- On V, adjoint quotient action and representation are
+orientation-compatible since both give elements joined to the identity. -/
 theorem transfer_sign (h : H) :
     ∃ u : V ≃L[ℝ] V, Joined (σ.lin h) u ∧ ∀ ξ : Lie G,
       T.q (πb.dLie (Lie.Ad G (inc h) ξ)) = u (T.q (πb.dLie ξ)) := by
@@ -356,8 +362,11 @@ variable [CompactSpace C] [PreconnectedSpace C] [FiniteDimensional ℝ (Lie C)]
     [T2Space C]
 include T
 
+/-- Pull the boundary test back to G via πb. Cosets correspond;
+we can use any lifts of the listed zero representatives. The differential at each such lift
+is exactly the quotient projection in right trivialization. -/
 theorem transfer {N : ℕ} (e : Fin N ≃ Index) :
-    Nonempty (EulerProblem inc σ N) := by
+    ∃ E : EulerProblem inc σ N, E.p = T.q ∘L πb.dLie := by
   obtain ⟨K, hK, conn, lift⟩ := compact_lift πb sq.surjective
   have coset (g k : G) :
       πb g * (πb k)⁻¹ ∈ range d ↔ ∃ h, g = inc h * k := by
@@ -385,7 +394,7 @@ theorem transfer {N : ℕ} (e : Fin N ≃ Index) :
     roots := ?_
     unique := ?_
     ds := ?_
-  }⟩
+  }, rfl⟩
   · rw [show range inc = πb ⁻¹' range d from Set.ext sq.range_inc]
     exact (isCompact_range d.continuous).isClosed.preimage πb.continuous
   · intro g
@@ -413,9 +422,9 @@ end
 section
 
 /-! Explicit weight sections for the two relevant magnitudes in one
-Sp(1) factor. Input z, w means the quaternion z+w j.  For weight-two
-multiply zw by a nonvanishing phase correction so the infinitesimal
-test at 1 and j is literally the same. -/
+Sp(1) factor. Input z, w means the quaternion z+w j. For weight two
+multiply zw by a nonvanishing correction (interpolating between 1 and −1)
+so in right trivialization the differential at 1 and j is the same. -/
 
 def phase (w : ℂ) : ℂ :=
   (1 - conj w * w + Complex.I * (conj w * w)) ^ 2
@@ -491,9 +500,10 @@ theorem atom_unit (k : ℤ) (h : k.natAbs = 1 ∨ k.natAbs = 2)
   rcases h with h | h <;> simp [h, phase_unit]
   ring
 
-/-- At the identity the derivative sees w-prime;
-at j under left multiplication (i.e. along exp(tL) * j)
-it sees minus z-prime. -/
+/-- At the identity, the derivative picks out w′; at j (for magnitude two)
+it picks out −z′. Both up to conjugation according to weight sign. When
+moving by the same curve on the left, these are the same (multiplying
+on the right by j sends z+w j to −w+z j). -/
 theorem atom_deriv (k : ℤ) (z w : ℝ → ℂ) (z' w' v : ℂ)
     (hz : HasDerivAt z z' 0)
     (hw : HasDerivAt w w' 0)
@@ -512,13 +522,13 @@ theorem atom_deriv (k : ℤ) (z w : ℝ → ℂ) (z' w' v : ℂ)
     rwa [← h.2.2]
 
 /-!
-Tuple of such sections on the lifted group. `Q` is bare quaternionic
-coordinates in every factor, including the final circle (where w is
-zero). Rows indexed by the active set s. Off the row's own factor
-fill in required phases using ordinary powers or conjugate powers.
-
-The hypotheses on weights are exactly: signed m on the row's own
-factor, zero on all other active factors. We only need m = 1 or 2.
+Combine across factors. `Q` is bare quaternionic coordinates in every
+factor, including the final factor (where we will plug in a circle
+element, i.e., z of unit norm and w zero). Rows indexed by the active
+set s. Each row has weight ±m on its own factor, zero on the other
+active factors (and at this step we don't constrain the
+remaining weights). Use `atom` on the row's own factor; multiply by
+powers or conjugated powers for the remaining weights.
 -/
 
 abbrev Q := Fin 4 → ℂ × ℂ
@@ -611,6 +621,8 @@ theorem pole_some (hm : m = 1 ∨ m = 2) (u : ℂ × ℂ) :
     (∃ n : Fin m, pole n.val u) ↔ u.2 = 0 ∨ m = 2 ∧ u.1 = 0 := by
   rcases hm with rfl | rfl <;> simp [pole, Fin.exists_fin_succ]
 
+/-- First-derivative data to feed into `atom_deriv`: curve q through 1 or j
+with off-diagonal velocity v in right trivialization. -/
 def PoleCurve (n : ℕ) (q : ℝ → ℂ × ℂ) (v : ℂ) : Prop :=
   ∃ z' w',
     HasDerivAt (fun t => (q t).1) z' 0 ∧
@@ -817,6 +829,22 @@ def wind : GaugeAlgebra →L[ℝ] (s → ℂ) :=
 theorem wind_apply (ξ : GaugeAlgebra) (i : s) :
     P.wind ξ i = sgn (P.k i (ax i)) (off i ξ) := rfl
 
+/-- Effect on the differential of multiplying the raising-root coordinate
+by i: a quarter turn whose sign is determined by the character. -/
+theorem wind_quarter (ξ η : GaugeAlgebra) (i : s)
+    (h : GaugeAlgebra.root (.inl (i, 1)) η = Complex.I * GaugeAlgebra.root (.inl (i, 1)) ξ) :
+    P.wind η i =
+      (if P.k i (ax i) < 0 then -Complex.I else Complex.I) * P.wind ξ i := by
+  have hoff : off i η = Complex.I * off i ξ := by
+    rw [GaugeAlgebra.root_inl, GaugeAlgebra.root_inl, ImaginaryQuaternion.root_one_qb, ImaginaryQuaternion.root_one_qb, ← mul_div_assoc,
+      mul_left_comm Complex.I] at h
+    have hr : (Real.sqrt 2 : ℂ) ≠ 0 := by
+      exact_mod_cast Real.sqrt_ne_zero'.mpr (by norm_num : (0 : ℝ) < 2)
+    exact mul_left_cancel₀ (neg_ne_zero.mpr Complex.I_ne_zero) ((div_left_inj' hr).mp h)
+  rw [wind_apply, wind_apply, hoff]
+  unfold sgn
+  split <;> simp
+
 theorem wind_ker (ξ : GaugeAlgebra) (hξ : ξ ∈ CentralizerAlgebra s) :
     P.wind ξ = 0 ↔ ξ ∈ CentralizerAlgebra ∅ := by
   rw [off_central] at hξ ⊢
@@ -1001,6 +1029,8 @@ theorem field_diag (g : CoveringGaugeGroup) (h : H) (d : DiagonalTorus)
   rw [hσ h d hd, e.apply_symm_apply, e.apply_symm_apply]
   exact P.F_diag d g i
 
+/-- Character compatibility at 1 implies invariance under the central
+kernel: take any d lifting 1 in the torus quotient and use `field_diag`. -/
 theorem field_const (g k : CoveringGaugeGroup) (eq : GaugeGroup.proj g = GaugeGroup.proj k) :
     e.symm (P.F g) = e.symm (P.F k) := by
   obtain ⟨d, hd, h1⟩ := ker_diag (g * k⁻¹) (by simp [eq])
@@ -1018,8 +1048,12 @@ theorem field_down :
   simp_rw [hf]
   exact (smooth_iff.mpr e.symm.contDiff).comp P.smooth_F
 
+/-- Assemble the boundary test on `CentralizerGroup s`:
+root representatives are projections of `tip` (for each active
+factor, m choices); linear quotient map given by `Pattern.wind`. -/
 theorem central_test :
-    Nonempty (FieldTest τ (diagIncl s) σ (s → Fin m)) := by
+    ∃ T : FieldTest τ (diagIncl s) σ (s → Fin m),
+      T.q = e.symm.toContinuousLinearMap ∘L P.wind ∘L embedGA s := by
   obtain ⟨f, sm, hf⟩ := field_down P σ e hσ
   choose root hr using (tip_exists (s := s) (m := m))
   refine ⟨{
@@ -1034,7 +1068,7 @@ theorem central_test :
     zeros := ?_
     unique := ?_
     deriv := ?_
-  }⟩
+  }, rfl⟩
   · intro v
     obtain ⟨ξ, hξ, hv⟩ := P.wind_surjective (e v)
     obtain ⟨ξ, rfl⟩ := (embedGA_range _).mpr hξ
@@ -1088,14 +1122,25 @@ public theorem euler
     (hk : ∀ i : s, (k i i.val.castSucc).natAbs = m)
     (hσ : ∀ h d, τ h = CentralizerGroup.diag ∅ d → ∀ v i,
       e (σ.lin h v) i = (DiagonalTorus.pairing (k i) d : ℂ) * e v i) :
-    Nonempty (EulerProblem inc σ (m ^ s.card)) := by
+    ∃ d : EulerProblem inc σ (m ^ s.card), ∀ (ξ η : Lie G) (i : s),
+      GaugeAlgebra.root (.inl (i, 1)) ((CentralizerGroup.sub s).dLie (πb.dLie η)) =
+        Complex.I * GaugeAlgebra.root (.inl (i, 1)) ((CentralizerGroup.sub s).dLie (πb.dLie ξ)) →
+      e (d.p η) i =
+        (if k i i.val.castSucc < 0 then -Complex.I else Complex.I) * e (d.p ξ) i := by
   have sq : Square πb inc τ (diagIncl s) :=
     ⟨side.embedding, side.range_inc, side.surjective, side.comm, diagIncl_injective⟩
   let P : Pattern s m := ⟨k, hm, hk, sparse⟩
-  obtain ⟨T⟩ := central_test P σ e hσ
+  obtain ⟨T, hq⟩ := central_test P σ e hσ
   let equiv : Fin (m ^ s.card) ≃ (s → Fin m) :=
     (Fintype.equivFinOfCardEq (by simp)).symm
-  exact transfer sq T equiv
+  obtain ⟨d, hp⟩ := transfer sq T equiv
+  refine ⟨d, ?_⟩
+  intro ξ η i h
+  rw [hp, hq]
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, e.apply_symm_apply]
+  apply P.wind_quarter
+  rw [CentralizerGroup.dLie_sub] at h
+  exact h
 
 end
 

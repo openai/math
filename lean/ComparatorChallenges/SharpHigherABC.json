@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.SharpHigherABC",
+  "solution_module": "OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc",
+  "theorem_names": [
+    "OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

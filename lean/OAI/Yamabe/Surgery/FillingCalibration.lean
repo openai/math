@@ -11,8 +11,11 @@ import OAI.Yamabe.Surgery.Drilling.FlatAnnulus
 import OAI.Yamabe.Surgery.Drilling.CompatibleFillings
 
 /-!
-Construction of the calibrated filling. The homeomorphism and the uniform geometric estimates
-give the inputs for the gauge-theoretic degree computation.
+# Reference geometry on each filling
+
+Simple connectivity and Euler characteristic identify each filling with a topological
+four-sphere. Drilling the reference geometry at a sufficiently small scale
+gives calibration estimates on both fillings of the common exterior.
 -/
 
 namespace OAI
@@ -26,19 +29,9 @@ namespace Yamabe.Surgery
 
 open ExceptionalCap
 
-/-- The closed manifold X(3,4,0) with the specified smooth structure.
-See `OAI.Yamabe.Surgery.ExceptionalCap.Filling`. -/
-@[expose] public def filling : MeasuredManifold.{0} (Rn 4) :=
-  filledManifold
-
-public instance : Boundaryless filling :=
-  inferInstanceAs (Boundaryless filledManifold)
-
-/-- The filling is simply connected and has Euler characteristic two.
-Sphere recognition therefore gives a homeomorphism to the standard sphere. -/
-public theorem filling_homeomorphic :
-    Nonempty (filling ≃ₜ Yamabe.Sphere4) :=
-  recognize Holonomy.simplyConnected_filling
+public theorem filling_homeomorphic (j : ℕ) :
+    Nonempty (filling j ≃ₜ Yamabe.Sphere4) :=
+  recognize j (Holonomy.simplyConnected_filling j)
 
 private theorem eventually_small (r : ℝ) (hr : 0 < r) :
     ∀ᶠ R : ℝ in atTop, Real.exp (-R) / 40 * 10 ≤ r := by
@@ -47,36 +40,36 @@ private theorem eventually_small (r : ℝ) (hr : 0 < r) :
   exact h.eventually (Iic_mem_nhds hr)
 
 /-- Deep calibration geometries, with the prescribed final filling. -/
-public theorem filling_calibration : Localization.GeometricInput filling := by
-  change Localization.GeometricInput filledManifold
-  -- Start with reference geometry on the manifold obtained by arc surgery,
+public theorem filling_calibration (j : ℕ) : Localization.GeometricInput j (filling j) := by
+  change Localization.GeometricInput j (filledManifold j)
+  -- Start with reference geometry on the arc filling,
   -- available for all parameters in the indicated order.
   obtain ⟨B, hB, h⟩ := exists_reference
   refine ⟨B, hB, fun ν hν => ?_⟩
   obtain ⟨U, hU⟩ := h ν hν.1
   -- Get the constants for extending to a drilling path.
-  obtain ⟨coreModel, hcoreModel, C, hC, hd⟩ := Drilling.exists_drilling_geometry B ν hB U
-  refine ⟨coreModel, hcoreModel, C, hC, fun e he => ?_⟩
-  filter_upwards [hU, hd e he.1, eventually_ge_atTop (1:ℝ),
+  obtain ⟨model, hmodel, C, hC, hd⟩ := Drilling.exists_drilling_geometry B ν hB U
+  refine ⟨model, hmodel, C, hC, fun e he => ?_⟩
+  filter_upwards [hU, hd e he.1, eventually_ge_atTop (1 : ℝ),
     eventually_small U.radius U.radius_pos, eventually_small _ arcFillingChart.pos]
     with R hr hs hR hsize hsmall
   obtain ⟨o, b, href⟩ := hr
-  -- Cut out a corner tube at the appropriate scale. This realizes
-  -- the two fixed spaces as the paired fillings. Drilling supplies
-  -- the geometry interpolating between the two fillings.
-  let P (X Y : MeasuredManifold.{0} (Rn 4)) (o : Orientation X) (raw : AmbientCapPoint → X) : Prop :=
+  -- The two fillings of the common exterior are the arc filling and
+  -- the specified corner filling. Apply the uniform drilling estimate.
+  let P (i : ℕ) (X Y : MeasuredManifold.{0} (Rn 4)) (o : Orientation X)
+      (raw : AmbientCapPoint → X) : Prop :=
     ∀ b, ReferenceGeometry o b B ν U R raw →
-      ∃ s : PairedFillings, s.Compatible ∧ s.filling .new = Y ∧
-        Nonempty (Localization.GeometryPath s coreModel B ν C R e)
-  have hP : P ArcTorus.operation.manifold filledManifold o arcFillingChart.raw := by
-    have : ConnectedSpace filledManifold := euler_connected
-    refine Drilling.stage ArcTorus.operation.manifold filledManifold arcFillingChart.cornerChart operation.isMarking href.orientation (by positivity)
-      hsmall ?_ P ?_
+      ∃ s : PairedFillings, s.index = i ∧ s.Compatible ∧ s.filling .new = Y ∧
+        Nonempty (Localization.GeometryPath s model B ν C R e)
+  have hP : P j ArcTorus.operation.manifold (filledManifold j) o arcFillingChart.raw := by
+    have : ConnectedSpace (filledManifold j) := euler_connected j
+    refine Drilling.realize_pairedFillings ArcTorus.operation.manifold (filledManifold j)
+      arcFillingChart.cornerChart (operation j).isMarking href.orientation (by positivity) hsmall ?_ P ?_
     · intro w hw
       exact ((href.corner 0).capped_flat href.cornerChart hR hsize w
         (hw.trans_lt (by norm_num))).2
     · intro s hok raw ht b hr
-      exact ⟨s, hok, rfl, hs s hok b raw hr ht⟩
+      exact ⟨s, rfl, hok, rfl, hs s hok b raw hr ht⟩
   exact hP b href
 
 end Yamabe.Surgery

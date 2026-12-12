@@ -1,4 +1,5 @@
 module
+
 public import OAI.Yamabe.Continuation.EvaluatedProbes
 public import OAI.Yamabe.Gauge.Configuration
 public import OAI.Yamabe.Sobolev.Order
@@ -7,7 +8,7 @@ public import OAI.Yamabe.Monopole.BackgroundDefs
 public import OAI.Yamabe.Monopole.Pullback
 public import OAI.Yamabe.Clutching.ChernWeil
 public import OAI.Yamabe.Manifolds.Solder.InducedOrientation
-public import OAI.Yamabe.RoundSphere.Spherical
+public import OAI.Yamabe.RoundSphere.TopologicalSphere
 import Mathlib.Algebra.Module.Submodule.EqLocus
 import OAI.Yamabe.Continuation.ProbeSaturation
 import OAI.Yamabe.Manifolds.Bundle.CentralGauge
@@ -22,26 +23,15 @@ import OAI.Yamabe.Monopole.Background
 import OAI.Yamabe.Monopole.ConfigurationJoin
 import OAI.Yamabe.Manifolds.Bundle.SobolevConfigs
 import OAI.Yamabe.Clutching.ChargeSplitting
-import OAI.Yamabe.RoundSphere.NoLineSection
-
-namespace OAI
+import OAI.Yamabe.Manifolds.Solder.OrientationRegularity
+import OAI.Yamabe.Monopole.SpinOriented
+import OAI.Yamabe.RoundSphere.BundleClassification
 
 /-!
-# Finite probe tuples cut out stabilizers
-
-On a putative standard sphere and with all simple-node charges negative,
-consider a high-regularity configuration (not assumed solving) with
-trilinear spinor not identically zero.
-
-This file assembles the inputs:
-* Saturation setup, using the evaluation API.
-* Existence of suitable starting prescriptions by pointwise realization.
-* Absence of continuous lines, and positivity somewhere of each simple
-  self-dual curvature norm.
-
-Then tuple existence follows from the rank argument. Pointwise control of stabilizers
-comes from the tuple via probe covariance, with constancy via the connection.
+Finite tuples of observations determine the stabilizer of a configuration.
 -/
+
+namespace OAI
 
 noncomputable section
 
@@ -54,6 +44,7 @@ the product of the circle and the trilinear flip.
 -/
 
 namespace Yamabe.Monopole.GaugeGroup
+
 open scoped Yamabe.NormedInstances
 
 theorem split_of_sign (g : GaugeGroup)
@@ -101,6 +92,7 @@ theorem center_split_of_fixed (g : GaugeGroup)
 end Yamabe.Monopole.GaugeGroup
 
 namespace Yamabe.Continuation.ResolventProbe.PointwiseSpan
+
 open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 
@@ -125,6 +117,7 @@ theorem tri_zero_of_fixed (z : Circle) (v : Spinor)
       (Spinor.fixed_circle z (Spinor.charged_tri v)).symm)
   simpa using (Spinor.fixed_triFlip_iff _).mp hf
 
+/-- Pick a finite subfamily testing containment in any submodule. -/
 theorem finite_pick {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
     (v : ι → E) :
     ∃ S : Finset ι, ∀ P : Submodule ℝ E, (∀ i ∈ S, v i ∈ P) → ∀ i, v i ∈ P := by
@@ -139,6 +132,9 @@ theorem finite_pick {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimension
     exact h j (hs.mem_toFinset.mpr hj)
   exact hspan (Submodule.subset_span (Set.mem_range_self i))
 
+/- Criterion for a family in the probe representation.
+We don't assume it arises from probe values yet;
+`p` is an arbitrary condition for requiring trivial stabilizer. -/
 theorem finite_stab (u : ι → AuxiliaryFiber)
     (hd : ∀ i, 1 < Module.finrank ℝ
       (Submodule.span ℝ (Set.range fun s => adPr i (u s))))
@@ -156,17 +152,21 @@ theorem finite_stab (u : ι → AuxiliaryFiber)
     apply ht
     rw [← AuxiliaryFiber.tri_apply]
     exact hS (AuxiliaryFiber.tri.toLinearMap.eqLocus 0) hz s₀
+  -- Apply the test property to the fixed subspace.
   have hfix (s : ι) : uRep (SpinGaugeGroup.gauge g) (u s) = u s :=
     hS ((uRep (SpinGaugeGroup.gauge g)).toLinearMap.eqLocus .id) h s
   have hmat (s : ι) : Spinor.gauge g (AuxiliaryFiber.pos (u s)) = AuxiliaryFiber.pos (u s) := by
     rw [← SpinGaugeGroup.pos_gauge, ← pos_uRep, hfix]
   let V (i : Fin 3) := Submodule.span ℝ (Set.range fun s => adPr i (u s))
+  -- Thus g fixes even the projected spans pointwise.
   have hV (i) : V i ≤ (GaugeGroup.adNode i g).toLinearMap.eqLocus .id := by
     unfold V
     rw [Submodule.span_le]
     rintro _ ⟨s, rfl⟩
     change GaugeGroup.adNode i g (adPr i (u s)) = adPr i (u s)
     rw [← SpinGaugeGroup.adNode_gauge, ← adPr_uRep, hfix]
+  -- Split g as a circle element times an optional flip. A nonzero charged value
+  -- rules out nonidentity circle; a nonzero trilinear value rules out the flip.
   rcases GaugeGroup.center_split_of_fixed g V hd (fun i _ hv => hV i hv) with ⟨z, rfl | rfl⟩
   · refine ⟨⟨z, rfl⟩, fun hp => ?_⟩
     obtain ⟨s, hs⟩ := hc hp
@@ -221,6 +221,7 @@ theorem hasLine_of_sections (v : ι → X → F)
     rw [e] at k
     simp at k
   obtain ⟨s, hs⟩ := exists_nonzero hne
+  -- One section nonzero at x still spans in a neighborhood.
   refine ⟨v s, hs, ((eventually_nonzero (hv s x) hs).mono fun y hy => ?_)⟩
   exact ⟨(hv s y).of_le bot_le, eq_span_singleton_of_mem_of_finrank_eq_one (hd y)
     (Submodule.subset_span (Set.mem_range_self s)) hy⟩
@@ -248,6 +249,11 @@ at any point and input value. -/
 def Starts (P : Bundle X SO4) : Prop :=
   ∀ (y : X) (v : InputFiber) (j : Fin 3), ∃ f : InitialSource P, f.f y v = AuxiliaryFiber.mk (v.1 j) v.2
 
+/- Rank one is impossible by absence of lines and constancy of rank.
+Rank zero is impossible because then every starting prescription on our
+configuration has value with zero projection to the adjoint of that node.
+But we can start with any triple component of F⁺ at any chosen point;
+thus all such components vanish in projection, contradicting `hf`. -/
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem node_rank (hs : SaturationHypotheses P q B c) (hp : Starts P)
     (i : Fin 3)
@@ -268,6 +274,8 @@ theorem node_rank (hs : SaturationHypotheses P q B c) (hp : Starts P)
     change GaugeAlgebra.pr i (q.Fplus B c.A y j) = 0 at hw
     rw [DualityComponents.node_apply, DualityComponents.zero_apply, ← GaugeAlgebra.incl_pr, hw, map_zero]
 
+/- Similarly, zero rank in one of the spinor sectors is impossible if the
+spinor doesn't vanish identically in that sector. -/
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem spinor_seed (hs : SaturationHypotheses P q B c) (hp : Starts P)
     (π : Spinor →L[ℝ] Spinor)
@@ -312,6 +320,7 @@ end Yamabe.Continuation.ResolventProbe.PointwiseSpan
 -/
 
 namespace Yamabe.Continuation.ResolventProbe.PointwiseSpan
+
 open Manifolds Monopole
 open scoped Yamabe.NormedInstances LieCharts
 
@@ -330,6 +339,7 @@ theorem circle_gauge_const {B : Bundle X SpinGaugeGroup} {c : Configuration X}
   let b := (SpinGaugeGroup.adj ∘ k)⁻¹
   have hsm : Smooth 1 b :=
     ((SpinGaugeGroup.adj.smooth.of_le le_top).comp ((B.smoothBundleMap_iff_of_commute hcom).mp hk)).ginv
+  -- Central gauge stabilizing the configuration: connection rule forces zero derivative.
   have hd (x) : Lie.logDerivative b x = 0 := by
     have e := (B.act_A_of_commute c hcom x).symm
     rw [hf] at e
@@ -339,6 +349,7 @@ theorem circle_gauge_const {B : Bundle X SpinGaugeGroup} {c : Configuration X}
   obtain ⟨z, hz⟩ := hc x
   obtain ⟨w, hw⟩ := hc y
   rw [hz, hw] at e ⊢
+  -- Thus k is constant mod the kernel of `SpinGaugeGroup.adj`, which meets the circle trivially.
   rw [SpinGaugeGroup.adj_gauge, SpinGaugeGroup.adj_gauge, AdjointGaugeGroup.proj_circle, AdjointGaugeGroup.proj_circle] at e
   rw [AdjointGaugeGroup.circle_injective e]
 
@@ -360,6 +371,10 @@ variable [Boundaryless X] [CompactSpace X] [ConnectedSpace X]
 variable {P : Bundle X SO4} {B : Bundle X SpinGaugeGroup} {q : Equation X} {c : Configuration X}
 variable {m : ℕ} [HighOrder m]
 
+/- To realize a single component of the self-dual triple as an adjoint value
+(and retain the spinor), it's enough that the gauge stabilizer of the input
+also fixes that value. But the stabilizer fixes each component of the triple
+since we are considering only gauges (no rotation). -/
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] [ConnectedSpace X] in
 private theorem starts (hP : P.Regular ⊤) : Starts P := by
   intro y v j
@@ -369,9 +384,9 @@ private theorem starts (hP : P.Regular ⊤) : Starts P := by
   have hv : SpinGaugeGroup.pos (SpinGaugeGroup.gauge g) v.2 = v.2 := congrArg Prod.snd hg
   rw [uRep_apply, AuxiliaryFiber.ad_mk, AuxiliaryFiber.pos_mk, hv, SpinGaugeGroup.adGauge_gauge, ← SpinGaugeGroup.selfDual_gauge_apply, hs]
 
-omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
+omit [MeasurableSpace X] [BorelSpace X] [ConnectedSpace X] in
 private theorem sat_setup (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
-    (hc : SobolevConfig B (m+1) c) : SaturationHypotheses P q B c := by
+    (hc : SobolevConfig B (m + 1) c) : SaturationHypotheses P q B c := by
   have hP : P.Regular ⊤ := hr ▸ hB.rotationBundle
   refine ⟨hB, hq.metric hP, ?_, fun s => s.c2_eval hB hr hq hc, fun s => s.helm_eval hB hr hq hc⟩
   have ha : B.rotationBundle.SmoothConnection ⊤ q.rotationConnection := by
@@ -384,10 +399,10 @@ private theorem sat_setup (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq :
 /-- At any point, a finite tuple of probe values restricts its pointwise
 stabilizer to the central circle. If the configuration has charged
 spinor not identically zero, even this stabilizer is trivial. -/
-theorem exists_stab_tuple (hs : DiffeomorphicSphere X)
+theorem exists_stab_tuple (hs : TopologicalSphere X)
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
     (hn : ∀ i : Fin 3, charge q.solderForm.orient B.adjointGaugeBundle (some i) < 0)
-    (hc : SobolevConfig B (m+1) c)
+    (hc : SobolevConfig B (m + 1) c)
     (ht : ∃ y, Spinor.tri (c.v y) ≠ 0)
     (x : X) :
     ∃ S : Finset (IteratedProbe P),
@@ -399,17 +414,18 @@ theorem exists_stab_tuple (hs : DiffeomorphicSphere X)
   have hP : P.Regular ⊤ := hr ▸ hB.rotationBundle
   have hθ : P.SmoothSolder ⊤ q.solderForm := fun y => hq.solder y trivial
   refine tuple_of_saturation (sat_setup hB hr hq hc) (starts hP) (fun i => ?_)
-    (fun i => hs.no_lineSection hP hθ rfl hB hr i (hn i).ne) ht x
+    (fun i => hs.noLine hθ.orient hB i (hn i).ne) ht x
   intro hf
   have : Fact (B.Regular ⊤) := ⟨hB⟩
+  -- ASD in this node would contradict its negative charge by Chern-Weil.
   exact (hn i).not_ge (charge_nonneg_of_Fplus_zero hP hθ hB.adjointGaugeBundle hc.xSm.A hf)
 
 /-- Any gauge transformation stabilizing the configuration is constant,
 central-circle-valued, and trivial unless the charged spinor vanishes. -/
-theorem config_stabilizer (hs : DiffeomorphicSphere X)
+theorem config_stabilizer (hs : TopologicalSphere X)
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
     (hn : ∀ i : Fin 3, charge q.solderForm.orient B.adjointGaugeBundle (some i) < 0)
-    (hc : SobolevConfig B (m+1) c)
+    (hc : SobolevConfig B (m + 1) c)
     (ht : ∃ y, Spinor.tri (c.v y) ≠ 0)
     {k : X → SpinGaugeGroup} (hk : B.SmoothBundleMap B 2 k)
     (hv : ∀ y, SpinGaugeGroup.rot (k y) = 1)
@@ -421,6 +437,7 @@ theorem config_stabilizer (hs : DiffeomorphicSphere X)
   have hkx (x : X) : ∃ z, k x = SpinGaugeGroup.gauge (GaugeGroup.circle z) := by
     obtain ⟨_, _, hT⟩ := exists_stab_tuple hs hB hr hq hn hc ht x
     have ex := SpinGaugeGroup.gauge_vert_of_rot_eq_one (hv x)
+    -- Gauge covariance: k fixes every probe field, so its value at x fixes the tuple.
     have hm (s : IteratedProbe P) :
         uRep (SpinGaugeGroup.gauge (SpinGaugeGroup.vert (k x))) (s.eval q B c x) = s.eval q B c x := by
       rw [ex]

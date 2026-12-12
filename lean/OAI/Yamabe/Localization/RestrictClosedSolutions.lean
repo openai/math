@@ -11,12 +11,15 @@ import OAI.Yamabe.Localization.CapEnergyBounds
 import OAI.Yamabe.TorusCap.Boundary.CollarLink
 import OAI.Yamabe.Manifolds.Tube.Differential
 
+/-!
+Restriction of a solution on the closed manifold to the collar and cap, with the estimates
+needed for gluing.
+-/
+
 namespace OAI
 
 @[expose] public section
 noncomputable section
-
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
@@ -29,9 +32,7 @@ venues X EX
 venues Y EY
 variable {q : Equation X} {B : Bundle X SpinGaugeGroup} {C : Bundle Y SpinGaugeGroup} {z : Configuration X}
 
-omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y]
-    [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 /-- Restrict a smooth solution. -/
 private theorem restricts (hq : q.RegularBackground B.rotationBundle) (hB : B.Regular ⊤)
     (hC : C.Regular ⊤)
@@ -55,22 +56,23 @@ private theorem restricts (hq : q.RegularBackground B.rotationBundle) (hB : B.Re
     exact Output.act_zero _
 end
 
-variable {L δ : ℝ} {s : CountTransfer} {p : Slope} {t : TorusAngles}
+variable {L δ : ℝ} {s : CountTransfer} {p : FillingSide} {t : TorusAngles}
   {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} {B : Bundle (s.filling p) SpinGaugeGroup}
   {v : DiskBundle → SpinGaugeGroup} {u : s.exterior → SpinGaugeGroup} {fr : ℝ × Tor3 → SpinGaugeGroup}
 
-theorem collar_width (hs : s.Compatible) (p : Slope) : (s.glue p).tube.width = 1/4 := by
+theorem collar_width (hs : s.Compatible) (p : FillingSide) : (s.glue p).tube.width = 1 / 4 := by
   rw [← (s.glue p).leftTube_width, hs.left_collar, hs.width]
 
 theorem closed_sight (hs : s.Compatible) (hf : s.Matching p t e B v u fr)
     {z : Configuration (s.filling p)} (hz : B.SmoothConfig ⊤ z) (hsol : (s.equation p).operator B z = 0)
     (hd : SmallEnergyOn (s.equation p) B z L δ ((s.glue p).tube.range ∪ range (s.glue p).right)) :
-    CapAndCollarData L p t δ (cutConfig (s.glue p).tube ⟨B,fr⟩ z) (restriction (s.glue p).right B v z) := by
+    CapAndCollarData L (s.slope p) t δ (cutConfig (s.glue p).tube ⟨B, fr⟩ z)
+      (restriction (s.glue p).right B v z) := by
   have hr := hf.glueReady hs
   obtain ⟨hsm, he⟩ := restricts hr.validEquation hr.bundle.whole.regular_bundle hr.bundle.right.regular_bundle hz hsol
     hr.glue.smooth_right hr.glue.invertible_right hr.bundle.regular_right_map
   refine ⟨?_, ?_, hsm, ?_, ?_⟩
-  · exact ⟨s.filling p, (s.glue p).tube, ⟨B,fr⟩, s.equation p, z,
+  · exact ⟨s.filling p, (s.glue p).tube, ⟨B, fr⟩, s.equation p, z,
       ⟨hr.glue.tube, hr.bundle.whole, hr.validEquation, hr.equation_on_collar⟩,
       (s.glue p).tube_side, collar_width hs p, hz, hsol,
       hd.mono le_rfl le_rfl subset_union_left, rfl⟩

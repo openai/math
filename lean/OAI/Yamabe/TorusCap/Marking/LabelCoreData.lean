@@ -4,11 +4,11 @@ public import OAI.Yamabe.Monopole.GaugeWinding
 public import OAI.Yamabe.Monopole.TorusWeights
 public import OAI.Yamabe.TorusCap.DiskBundle.Basic
 
-namespace OAI
-
 /-!
 Lifted holonomy labels and permitted winding shifts.
 -/
+
+namespace OAI
 
 @[expose] public section
 noncomputable section
@@ -38,7 +38,7 @@ def pairProjection : LiftedPair →* GaugeGroup × GaugeGroup := coverProjection
 
 /-- CoreHolonomy condition on ordinary pairs. -/
 def CoreHolonomy (p : Slope) (x : GaugeGroup × GaugeGroup) : Prop :=
-  x.1 ^ p.nat = GaugeGroup.z ∧ x.2 = 1
+  x.1 ^ p.multiplicity = GaugeGroup.z ∧ x.2 = 1
 
 /-- Separation radius for conjugacy classes above core. -/
 def separationRadius (p : Slope) : ℝ :=

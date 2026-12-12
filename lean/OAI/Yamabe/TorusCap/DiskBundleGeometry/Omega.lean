@@ -4,15 +4,15 @@ public import OAI.Yamabe.TorusCap.DiskBundle.GaussData
 import OAI.Yamabe.TorusCap.DiskBundleGeometry.Algebra
 import OAI.Yamabe.TorusCap.DiskBundleGeometry.TubeIdentities
 import OAI.Yamabe.Manifolds.SpaceFiniteDimensional
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-
-namespace OAI
 
 /-!
 The proposed LC form is smooth globally (constant near the axis).
+Also compute its collar pullback (`alpha_tube`): with profile constant there
+we are left with the term 2π dφ, i.e. −2π dy.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 public section
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
@@ -20,7 +20,7 @@ namespace Yamabe.TorusCap.DiskBundleGeometry
 open Manifolds DiskBundle Monopole Filter Set
 open scoped Real Topology Yamabe.NormedInstances
 
-lemma omega01_radial (p w) (t : ℝ) : omega01 p w (t • w.1,0) = 0 := by
+lemma omega01_radial (p w) (t : ℝ) : omega01 p w (t • w.1, 0) = 0 := by
   rw [omega01_apply, darg_apply]
   by_cases h : w.1 = 0
   · simp [h]
@@ -40,13 +40,12 @@ private lemma darg_smoothAt {w} (hw : 0 < radius w) : SmoothAt n darg w := by
 lemma smooth_omega01 (p) : Smooth n (omega01 p) := by
   intro w
   by_cases hw : 0 < radius w
-  · have hd : Smooth ⊤ (deriv (profile p)) :=
-      smooth_iff.mpr (contDiff_infty_iff_deriv.mp (coordinate_identities.profile_spec p).smooth).2
+  · have hd : Smooth ⊤ (profileSlope p) := smooth_iff.mpr (coordinate_identities.slope_smooth p)
     have ht := (hd.of_le (le_top (a := n))).comp_smoothAt (tube_identities.sa_rd hw)
-    let L : Vec →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ ∘L .snd ..
+    let L : Vec →L[ℝ] ℝ := cigarTwist p ∘L .snd ..
     exact (((smoothAt_const (y := 2 * π)).sub ht).smul (darg_smoothAt hw)).sub
-      ((ht.div_const 2).smul (smoothAt_const (y := L)))
-  · have hw' : radius w < 1/100 := (not_lt.mp hw).trans_lt (by norm_num)
+      (ht.smul (smoothAt_const (y := L)))
+  · have hw' : radius w < 1 / 100 := (not_lt.mp hw).trans_lt (by norm_num)
     apply (smoothAt_const (y := omega01 p w)).congr_of_eventuallyEq
     filter_upwards [tube_identities.continuous_rd.continuousAt.eventually (gt_mem_nhds hw')] with x hx
     refine ContinuousLinearMap.ext fun v => ?_
@@ -63,10 +62,11 @@ lemma alpha_tube {p z} (hz : z ∈ (tube p).domain) (v) :
   unfold markedPolar markedPolarTan
   have hr := (tube_r_mem hz).1
   rw [coordinate_identities.omega01_polar p
-    ((reverseRadius z).1, -(reverseRadius z).2 1, (reverseRadius z).2 0 + p.nat • (reverseRadius z).2 1, (reverseRadius z).2 2)
+    ((reverseRadius z).1, -(reverseRadius z).2 1, (reverseRadius z).2 0 + p.multiplicity • (reverseRadius z).2 1,
+      (reverseRadius z).2 2 + p.index • (reverseRadius z).2 1)
     (lt_trans (by norm_num) hr)]
   dsimp only
-  rw [coordinate_identities.deriv_large p (lt_trans (by norm_num) hr)]
+  rw [coordinate_identities.slope_large p (lt_trans (by norm_num) hr)]
   ring_nf
 
 end Yamabe.TorusCap.DiskBundleGeometry

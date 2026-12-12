@@ -1,4 +1,4 @@
-# [The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s)>7/8](paper.pdf)
+# [The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(<i>s</i>) &gt; 7/8](paper.pdf)
 
 **Author:** OpenAI
 

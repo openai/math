@@ -1,4 +1,4 @@
-# [Subset Sum in Time $O(2^{0.49n})$](subset-sum.pdf)
+# [Subset Sum in Time O(2<sup>0.49<i>n</i></sup>)](subset-sum.pdf)
 
 **Author:** OpenAI
 

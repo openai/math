@@ -4,9 +4,12 @@ public import OAI.Yamabe.CountTransfer.FramedEquations
 public import OAI.Yamabe.TorusCap.DiskBundle.SpinCollar
 public import OAI.Yamabe.TorusCap.Boundary.TemporalGaugeData
 
-namespace OAI
+/-!
+Bounds on the traces in temporal gauge defining the open sets of exterior and transmission
+solutions.
+-/
 
-set_option autoImplicit false
+namespace OAI
 
 @[expose] public section
 noncomputable section
@@ -22,9 +25,9 @@ def ExteriorBounds (s : CountTransfer) (e : FramedBundle s.exterior Tor3 SpinGau
 
 /-- Guard in transmission problem. -/
 def TransmissionBounds (s : CountTransfer) (e : FramedBundle s.exterior Tor3 SpinGaugeGroup)
-    (ρ : ℝ) (p : Slope) (φ : TorusAngles)
+    (ρ : ℝ) (p : FillingSide) (φ : TorusAngles)
     (x : Configuration s.exterior) (y : Configuration DiskBundle) : Prop :=
-  ExteriorBounds s e ρ φ x ∧ tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) φ y < ρ
+  ExteriorBounds s e ρ φ x ∧ tubeSize (DiskBundle.tube (s.slope p)) (DiskBundle.framedSpinBundle (s.slope p) φ) φ y < ρ
 
 end Yamabe.Localization.Seam
 

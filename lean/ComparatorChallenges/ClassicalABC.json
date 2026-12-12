@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.ClassicalABC",
+  "solution_module": "OAI.NumberTheory.ABC.Main",
+  "theorem_names": [
+    "OAI.NumberTheory.ABC.abc",
+    "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+    "OAI.NumberTheory.ABC.abc.variants.quality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

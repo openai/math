@@ -1,12 +1,18 @@
 module
+
 public import OAI.Yamabe.TorusCap.DiskBundle.AlgebraData
 import OAI.Yamabe.TorusCap.DiskBundleGeometry.Profile
+import OAI.Yamabe.TorusCap.DiskBundle.MeridianAlignment
 import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Transvection.Basic
 
+/-!
+Expressing the radial coframe in polar coordinates gives its Cartesian determinant and
+its relation to the boundary coframe.
+-/
+
 namespace OAI
 
-set_option autoImplicit false
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Monopole
@@ -16,11 +22,11 @@ open DiskBundle Monopole
 open scoped Real
 
 private lemma cos_add (u v) :
-    rotCos (u+v) = rotCos u * rotCos v - rotSin u * rotSin v := by
+    rotCos (u + v) = rotCos u * rotCos v - rotSin u * rotSin v := by
   simp [rotCos, rotSin, AddCircle.toCircle_add]
 
 private lemma sin_add (u v) :
-    rotSin (u+v) = rotSin u * rotCos v + rotCos u * rotSin v := by
+    rotSin (u + v) = rotSin u * rotCos v + rotCos u * rotSin v := by
   simp [rotCos, rotSin, AddCircle.toCircle_add, add_comm]
 
 private lemma cos_zero : rotCos 0 = 1 := by simp [rotCos]
@@ -32,10 +38,12 @@ private lemma trig (u) : rotCos u ^ 2 + rotSin u ^ 2 = 1 := by
 
 local notation "End4" => E4 →L[ℝ] E4
 
+-- Sufficient checks for lifting to SO(4); the determinant condition is
+-- automatic by divisibility of the circle by 2.
 private structure IsRotation (T : UnitAddCircle → End4) : Prop where
-  add (u v) : T (u+v) = T u * T v
+  add (u v) : T (u + v) = T u * T v
   zero : T 0 = 1
-  norm_sq (u x) : ‖T u x‖^2 = ‖x‖^2
+  norm_sq (u x) : ‖T u x‖ ^ 2 = ‖x‖ ^ 2
 
 private def liftSO (T : UnitAddCircle → End4) (u : UnitAddCircle) : SO4 :=
   Function.invFun SO4.mat (T u)
@@ -47,7 +55,7 @@ private lemma det_nonneg (h : IsRotation T) (u) : 0 ≤ (T u).det := by
   have : ∃ v : UnitAddCircle, v + v = u := by
     induction u using QuotientAddGroup.induction_on with
     | H r =>
-      use (r/2 : ℝ)
+      use (r / 2 : ℝ)
       rw [← AddCircle.coe_add, add_halves]
   obtain ⟨v, rfl⟩ := this
   rw [h.add]
@@ -88,7 +96,7 @@ private lemma lift_zero (h : IsRotation T) : liftSO T 0 = 1 :=
   SO4.mat_injective (by rw [h.mat, h.zero, map_one])
 
 private lemma lift_add (h : IsRotation T) (u v) :
-    liftSO T (u+v) = liftSO T u * liftSO T v :=
+    liftSO T (u + v) = liftSO T u * liftSO T v :=
   SO4.mat_injective (by rw [map_mul, h.mat, h.mat, h.mat, h.add])
 
 private lemma lift_neg (h : IsRotation T) (u) : liftSO T (-u) = (liftSO T u)⁻¹ :=
@@ -105,22 +113,15 @@ private lemma is01 : IsRotation rot01 where
     ext x i; fin_cases i <;> simp [rot01_apply, cos_zero, sin_zero]
   norm_sq u x := by
     simp [E4.norm_sq_eq_sum, Fin.sum_univ_succ, rot01_apply]
-    linear_combination ((x 0)^2 + (x 1)^2) * trig u
-
-private lemma is12 : IsRotation rot12 where
-  add u v := by
-    ext x i
-    simp only [mul_apply_eq_comp, rot12_apply, cos_add, sin_add]
-    fin_cases i <;> simp <;> ring
-  zero := by
-    ext x i; fin_cases i <;> simp [rot12_apply, cos_zero, sin_zero]
-  norm_sq u x := by
-    simp [E4.norm_sq_eq_sum, Fin.sum_univ_succ, rot12_apply]
-    linear_combination ((x 1)^2 + (x 2)^2) * trig u
+    linear_combination ((x 0) ^ 2 + (x 1) ^ 2) * trig u
 
 public theorem rotationIdentities : RotationIdentities where
-  rotCos_coe t := by rw [rotCos, AddCircle.toCircle_apply_mk, div_one]; exact Complex.exp_ofReal_mul_I_re _
-  rotSin_coe t := by rw [rotSin, AddCircle.toCircle_apply_mk, div_one]; exact Complex.exp_ofReal_mul_I_im _
+  rotCos_coe t := by
+    rw [rotCos, AddCircle.toCircle_apply_mk, div_one]
+    exact Complex.exp_ofReal_mul_I_re _
+  rotSin_coe t := by
+    rw [rotSin, AddCircle.toCircle_apply_mk, div_one]
+    exact Complex.exp_ofReal_mul_I_im _
   rotCos_add := cos_add
   rotSin_add := sin_add
   rotCos_neg u := by simp [rotCos, AddCircle.toCircle_neg]
@@ -135,16 +136,7 @@ public theorem rotationIdentities : RotationIdentities where
   rot01SO_zero := is01.lift_zero
   rot01SO_add := is01.lift_add
   rot01SO_neg := is01.lift_neg
-  mat_rot12SO := is12.mat
-  val_rot12SO := is12.val
-  det_rot12 := is12.det
-  rot12_add := is12.add
-  rot12SO_zero := is12.lift_zero
-  rot12SO_add := is12.lift_add
-  rot12SO_neg := is12.lift_neg
-  rot_old := by
-    simp only [rot, delta, AddCircle.coe_zero]
-    exact is12.lift_zero
+  rot_old := rfl
   firstPlaneGenerator_rot u x := by
     ext i
     simp only [firstPlaneGenerator_apply, rot01_apply]
@@ -153,12 +145,18 @@ public theorem rotationIdentities : RotationIdentities where
     simp [area01, rot01_apply]
     linear_combination (x 0 * y 1 - x 1 * y 0) * trig u
 
-/-! ## Determinants -/
+/-!
+## Determinants
+
+The radial solder, relative to a negative reference coframe, is a certain block
+triangular map conjugated by a rotation. Factor this map as a shear (transvection;
+determinant 1) followed by the two diagonal blocks. Multiply determinants.
+-/
 
 local notation "Plane" => ℝ × ℝ
 
 private def split4 : E4 ≃ₗ[ℝ] (Plane) × (Plane) where
-  toFun v := ((v 0,v 1),v 2,v 3)
+  toFun v := ((v 0, v 1), v 2, v 3)
   invFun w := E4.mk w.1.1 w.1.2 w.2.1 w.2.2
   left_inv := E4.mk_coord
   right_inv _ := rfl
@@ -171,12 +169,8 @@ private def diag2 (a b : ℝ) : (Plane) →ₗ[ℝ] (Plane) :=
 private lemma det_diag2 (a b) : (diag2 a b).det = a * b := by
   simp [diag2, LinearMap.det_prodMap]
 
-private lemma det_coreFrame (p) :
-    (coreFrame p).det = firstLongitudeLength p * secondLongitudeLength :=
-  det_diag2 _ _
-
 private lemma det_d2 (d : Radial) : d.d2.toLinearMap.det = d.frame.det / 2 := by
-  have : d.d2.toLinearMap = d.frame.toLinearMap.comp (diag2 (2:ℝ)⁻¹ 1) := by
+  have : d.d2.toLinearMap = d.frame.toLinearMap.comp (diag2 (2 : ℝ)⁻¹ 1) := by
     apply LinearMap.ext
     intro x
     simp [diag2, Radial.d2]
@@ -233,10 +227,6 @@ private lemma det_pos (d : Radial) {r} (hr : 0 ≤ r) (hm : 0 < r → 0 < d.mer)
     have := hm hrp
     positivity
 
-private lemma det_coreFrame_pos (p) : 0 < (coreFrame p).det := by
-  rw [det_coreFrame]
-  exact mul_pos (profileIdentities.firstLongitudeLength_pos p) profileIdentities.secondLongitudeLength_pos
-
 public theorem detIdentities : DeterminantIdentities where
   det_coframeMap := det_coframeMap
   invertible_coframeMap d w h := by
@@ -244,28 +234,43 @@ public theorem detIdentities : DeterminantIdentities where
     apply (ContinuousLinearMap.isInvertible_comp_equiv (e := std.symm)).mp
     exact ⟨(LinearMap.equivOfDetNeZero _ h).toContinuousLinearEquiv, rfl⟩
   det_pos := det_pos
-  det_coreFrame := det_coreFrame
-  det_coreFrame_pos := det_coreFrame_pos
+  det_shear p w := by
+    cases p with
+    | old => exact LinearMap.det_id
+    | new k =>
+      let f := (cigarTwist (.new k) - cigarTwist .old).toLinearMap ∘ₗ LinearMap.snd ℝ ℂ _
+      let v : Vec := (Complex.I * w.1 * (2 * π : ℝ), 0)
+      change (LinearMap.transvection f v).det = 1
+      simp [f, v]
+  det_coreFrame_pos := MeridianAlignment.frame_det_pos
   det_cigar p _ hr := det_pos _ hr (profileIdentities.profile_spec p).pos
-    zero_lt_one (det_coreFrame_pos p)
+    (profileIdentities.speed_pos p _) (MeridianAlignment.frame_det_pos p)
 
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
+
 end OAI
 
 namespace OAI
 
 /-!
-Polar-coordinate and collar algebra, including the slope-specific angle check.
+Polar-coordinate and collar algebra.
+
+In particular we prove three formulas for radial coframes:
+* cancellation of `arg` in the region where the normal-disk coefficients
+  take Euclidean values; this will justify smoothness through the core;
+* polar-coordinate formula away from core;
+* for the specific cigar, transition to the constant Hex coframe
+  on the collar, via a rotation depending only on slope and polar angle.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Monopole Manifolds
 open scoped Real ComplexConjugate
 
+-- Sign change because `std` contains a reflection in the 0-1 plane.
 private lemma rot_std (u : UnitAddCircle) (v : Vec) :
     rot01 u (std v) = std ((AddCircle.toCircle (-u) : ℂ) * v.1, v.2) := by
   rw [rot01_apply, std_apply, std_apply]
@@ -303,7 +308,7 @@ private lemma coframeMap_flat (d : Radial) (w) (hm : d.mer = 2 * π * radius w)
   push_cast
   have h : radius w * (AddCircle.toCircle (arg w.1) : ℂ) = w.1 :=
     norm_mul_toCircle_arg _
-  linear_combination ((π:ℂ) * Complex.I * v.2.1) * h
+  linear_combination ((π : ℂ) * Complex.I * v.2.1) * h
 
 private lemma rd_polar (z) : radius (polar z) = |z.1| := by simp [radius, polar]
 
@@ -337,48 +342,27 @@ private lemma darg_polar (z : ℝ × UnitAddCircle × CoreTorus) (hz : 0 < z.1) 
 
 private lemma coframeMap_cyl (p) (d : Radial) (z : ℝ × Tor3) (hz : 0 < z.1) (v) :
     d.coframeMap (markedPolar p z) (markedPolarTan p z v) = rot01 (z.2 1)
-      (d.inPolar (v.1, -v.2 1, v.2 0 + p.nat * v.2 1, v.2 2)) := by
+      (d.inPolar (v.1, -v.2 1, v.2 0 + p.multiplicity * v.2 1, v.2 2 + p.index * v.2 1)) := by
   rw [markedPolar, markedPolarTan, coframeMap_polar d _ hz]
   simp
 
-private lemma frame_coords (v : ℝ × (Fin 3 → ℝ)) :
-    Hexagonal.frameL v =
-      E4.mk v.1 (v.2 0 / 2)
-        (Real.sqrt 3 * (v.2 1 + v.2 0 / 2)) (secondLongitudeLength * v.2 2) := by
-  rw [Hexagonal.frameL_apply, Hexagonal.hex_apply]
-  ext i; fin_cases i <;> simp [secondLongitudeLength]
-  ring
-
-private lemma delta_cos :
-    rotCos (delta .new) = Real.sqrt 3 / 2 := by
-  rw [rotationIdentities.rotCos_coe,
-    show 2 * π * delta .new = -(π / 6) by rw [delta]; ring,
-    Real.cos_neg, Real.cos_pi_div_six]
-
-private lemma delta_sin :
-    rotSin (delta .new) = -1 / 2 := by
-  rw [rotationIdentities.rotSin_coe,
-    show 2 * π * delta .new = -(π / 6) by rw [delta]; ring,
-    Real.sin_neg, Real.sin_pi_div_six, neg_div]
-
-private lemma polar_hex (p : Slope) (r : ℝ) (hr : 3/5 ≤ r)
-    (v : ℝ × (Fin 3 → ℝ)) :
-    (cigar p r).inPolar (v.1, -v.2 1, v.2 0 + p.nat * v.2 1, v.2 2) =
-      SO4.val (rot p) (Hexagonal.frameL (-v.1,v.2)) := by
-  rw [Radial.inPolar, frame_coords, cigar]
-  simp only [(profileIdentities.profile_spec p).large hr]
+private lemma shear_polar (p) (z : ℝ × UnitAddCircle × CoreTorus) (v) :
+    cigarShear p (polar z) (polarTan z.1 z.2.1 v) =
+      polarTan z.1 z.2.1
+        (v.1, v.2.1 + cigarTwist p v.2.2 - cigarTwist .old v.2.2, v.2.2) := by
   cases p
-  · rw [rotationIdentities.rot_old, map_one]
-    simp [Slope.nat, meridianLength, coreFrame, firstLongitudeLength]
-    congr 1 <;> ring
-  · rw [rot, rotationIdentities.val_rot12SO, rot12_apply, delta_cos, delta_sin]
-    simp [Slope.nat, meridianLength, coreFrame, firstLongitudeLength]
-    congr 1
-    · ring
-    · linear_combination -(v.2 1 + v.2 0 / 2) / 2 * Real.sq_sqrt
-        (show (0:ℝ) ≤ 3 by norm_num)
+  · simp [cigarShear]
+  · simp [polarTan, cigarShear, polar]
+    ring
 
-public theorem coordinate_identities : CoordinateIdentities where
+private lemma ambient_polar (p) (z : ℝ × UnitAddCircle × CoreTorus) (hz : 0 < z.1) (v) :
+    ambient p (polar z) (polarTan z.1 z.2.1 v) =
+      rot01 (-z.2.1) (cigarPolar p z.1 v) := by
+  rw [ambient, ContinuousLinearMap.comp_apply, shear_polar,
+    coframeMap_polar _ _ hz, rd_polar, abs_of_pos hz]
+  simp [Radial.inPolar, cigarPolar, cigar, cigarTwist, div_eq_inv_mul]
+
+public theorem _root_.OAI.Yamabe.TorusCap.coordinate_identities : CoordinateIdentities where
   toRotationIdentities := rotationIdentities
   toProfileBounds := profileIdentities
   toDeterminantIdentities := detIdentities
@@ -391,34 +375,26 @@ public theorem coordinate_identities : CoordinateIdentities where
     ring
   solder_flat := coframeMap_flat
   solder_polar := coframeMap_polar
-  ambient_polar p z hz v := by
-    rw [ambient, coframeMap_polar _ _ hz, rd_polar, abs_of_pos hz]
+  ambient_polar := ambient_polar
   darg_polar := darg_polar
   omega01_polar p z hz v := by
     rw [omega01_apply, darg_polar z hz, rd_polar, abs_of_pos hz, polarTan]
     ring
   omega01_small p w hw v := by
-    rw [omega01_apply, profileIdentities.deriv_small p hw]
+    rw [omega01_apply, profileIdentities.slope_small p hw]
     ring
   solder_cyl := coframeMap_cyl
   shift_cyl p z hz v := by
     have hz' : 0 < z.1 := by linarith
-    rw [ambient, radius_markedPolar, abs_of_pos hz', coframeMap_cyl _ _ _ hz',
-      polar_hex p _ hz, shift, map_mul, ← rotationIdentities.val_rot01SO]
+    rw [markedPolar, markedPolarTan, ambient_polar _ _ hz']
+    dsimp only
+    rw [neg_neg, MeridianAlignment.polar_eq_hexagonal_frame _ _ hz, shift, map_mul, ← rotationIdentities.val_rot01SO]
     rfl
+  rot_normal := MeridianAlignment.rot_normal
+  rot_tilt := MeridianAlignment.rot_tilt
 
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
-
-namespace OAI
-
-namespace Yamabe.TorusCap
-
-public theorem coordinate_identities : CoordinateIdentities :=
-    DiskBundleGeometry.coordinate_identities
-
-end Yamabe.TorusCap
 
 end OAI

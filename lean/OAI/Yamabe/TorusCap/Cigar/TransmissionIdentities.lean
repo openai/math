@@ -1,4 +1,5 @@
 module
+
 public import OAI.Yamabe.TorusCap.Cigar.TransmissionData
 public import OAI.Yamabe.TorusCap.TraceInterface
 import OAI.Yamabe.TorusCap.RelativeDegreeIdentities
@@ -11,15 +12,13 @@ import OAI.Yamabe.Degree.Linearization
 import OAI.Yamabe.Degree.FamilyContinuity
 import OAI.Yamabe.Degree.UpperCompactness
 
-namespace OAI
-
 /-! The comparison from exterior test to transmission. -/
 
-set_option autoImplicit false
+namespace OAI
 
 noncomputable section
 
-open scoped Topology ContDiff
+open scoped Topology ContDiff unitInterval
 open Filter
 open Yamabe.Manifolds Yamabe.Gauge Yamabe.Monopole
 
@@ -29,13 +28,14 @@ variable (t : TorusAngles)
 
 /-! ## Transmission equations -/
 
-public theorem transmissionRow_zero :
+public theorem _root_.OAI.Yamabe.TorusCap.Cigar.transmissionRow_zero :
     transmissionRow t 0 = Prod.map (ChamberDegree.weakRow t) (capRow t) := by
   funext q
   simp only [transmissionRow, zero_smul, sub_zero, pow_two, mul_zero, ChamberDegree.weakRow,
     capRow, Prod.map, ChamberDegree.weakLin_apply, proj_apply]
 
-public theorem transmissionRow_eq_zero (h : ℝ) (u v : TangentialTrace) :
+public theorem _root_.OAI.Yamabe.TorusCap.Cigar.transmissionRow_eq_zero (h : ℝ)
+    (u v : TangentialTrace) :
     transmissionRow t h (u, v) = 0 ↔ Transmission t h u v := by
   simp only [transmissionRow, Prod.mk_eq_zero, sub_eq_zero]
   constructor
@@ -60,7 +60,7 @@ private theorem smooth_transmission :
   have h := e.prodMk c
   exact h
 
-public theorem valid_cap :
+public theorem _root_.OAI.Yamabe.TorusCap.Cigar.valid_cap :
     (capBoundaryTarget t).Valid (capRow t) where
   contDiff := by
     have h : ContDiff ℝ ∞ (fun u : TangentialTrace => u - referenceTrace t) :=
@@ -81,7 +81,7 @@ private theorem equiv_transmission_eval (h : ℝ) (g : CentralizerGroup t.roots)
     TangentialTrace.axialProjection_equiv, TangentialTrace.transverseProjection_equiv, ← map_smul, ← map_sub]
   rfl
 
-public theorem valid_transmission (h : ℝ) :
+public theorem _root_.OAI.Yamabe.TorusCap.Cigar.valid_transmission (h : ℝ) :
     (transmissionCondition t).Valid (transmissionRow t h) where
   contDiff := by
     have hh : ContDiff ℝ ∞ (fun _ : TangentialTrace × TangentialTrace => h) := contDiff_const
@@ -91,48 +91,46 @@ public theorem valid_transmission (h : ℝ) :
 
 /-! ## Ellipticity
 
-Chamber degree the row on the incoming modes. By the disjointness of the
+ChamberDegree the row on the incoming modes. By the disjointness of the
 spectral summands, all the coupling terms vanish, and we just get
 the identity. -/
 
 private abbrev inflow : ChamberDegree.WeakBoundaryTarget t × IncomingTrace t →L[ℝ] TangentialTrace × TangentialTrace :=
   (ChamberDegree.weakIncl t).prodMap (incl t)
 
-private theorem transmissionRow_add (h : ℝ) (q : TangentialTrace × TangentialTrace)
-    (w : ChamberDegree.WeakBoundaryTarget t × IncomingTrace t) :
-    transmissionRow t h (q + inflow t w) = transmissionRow t h q + w := by
-  rcases q with ⟨u, v⟩
-  have hx :
-      (u, v) + inflow t w = (u + ChamberDegree.weakIncl t w.1, v + incl t w.2) := rfl
-  rw [hx]
-  unfold transmissionRow
-  dsimp only
-  rw [add_sub_right_comm u, add_sub_right_comm v]
-  simp only [map_add, ChamberDegree.weakIncl_apply, incl_apply, TangentialTrace.n_mk, TangentialTrace.p_mk, TangentialTrace.l_mk, TangentialTrace.axialProjection_mk,
-    TangentialTrace.transverseProjection_mk, add_zero]
-  rw [add_sub_right_comm _ w.1.1, add_sub_right_comm _ w.1.2.2,
-    add_sub_right_comm _ w.2.1, add_sub_right_comm _ w.2.2.2]
+open ContinuousLinearMap in
+public theorem transmission_derivative (h : ℝ) (q : TangentialTrace × TangentialTrace)
+    (e c : TangentialTrace) :
+    fderiv ℝ (transmissionRow t h) q (e, c) =
+      ((TangentialTrace.negativeProjection t e - h • TangentialTrace.negativeProjection t c, TangentialTrace.longitudinalProjection t e, TangentialTrace.axialProjection t e - h ^ 2 • TangentialTrace.axialProjection t c),
+       (TangentialTrace.positiveProjection t c - h • TangentialTrace.positiveProjection t e, TangentialTrace.longitudinalProjection t c, TangentialTrace.transverseProjection t c - h • TangentialTrace.transverseProjection t e)) := by
+  let E := fst ℝ TangentialTrace TangentialTrace
+  let C := snd ℝ TangentialTrace TangentialTrace
+  let n := TangentialTrace.negativeProjection t ∘L E - h • (TangentialTrace.negativeProjection t ∘L C)
+  let p := TangentialTrace.positiveProjection t ∘L C - h • (TangentialTrace.positiveProjection t ∘L E)
+  let x := TangentialTrace.axialProjection t ∘L E - h ^ 2 • (TangentialTrace.axialProjection t ∘L C)
+  let z := TangentialTrace.transverseProjection t ∘L C - h • (TangentialTrace.transverseProjection t ∘L E)
+  let L := (n.prod ((TangentialTrace.longitudinalProjection t ∘L E).prod x)).prod (p.prod ((TangentialTrace.longitudinalProjection t ∘L C).prod z))
+  have heq : transmissionRow t h = fun u => L (u - (referenceTrace t, referenceTrace t)) := rfl
+  rw [heq]
+  simp only [map_sub]
+  rw [fderiv_sub_const, L.fderiv]
   rfl
 
-private theorem drow_comp
-    {V W : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup W] [NormedSpace ℝ W]
-    (f : V → W) (L : W →L[ℝ] V) (hf : ContDiff ℝ ∞ f)
-    (q : V) (h : ∀ w, f (q + L w) = f q + w) :
-    fderiv ℝ f q ∘L L = ContinuousLinearMap.id ℝ W := by
-  have hfq : HasFDerivAt f (fderiv ℝ f q) (q + L 0) := by
-    rw [map_zero, add_zero]
-    exact (hf.differentiable (by simp) q).hasFDerivAt
-  have h1 : HasFDerivAt (fun w => f (q + L w)) _ 0 :=
-    hfq.comp 0 (L.hasFDerivAt.const_add q)
-  rw [funext h] at h1
-  exact h1.unique ((hasFDerivAt_id 0).const_add _)
+private theorem inbound (h : ℝ) (q : TangentialTrace × TangentialTrace)
+    (w : ChamberDegree.WeakBoundaryTarget t × IncomingTrace t) :
+    fderiv ℝ (transmissionRow t h) q (inflow t w) = w := by
+  rw [show inflow t w = (ChamberDegree.weakIncl t w.1, incl t w.2) from rfl, transmission_derivative]
+  simp only [ChamberDegree.weakIncl_apply, incl_apply, TangentialTrace.n_mk, TangentialTrace.p_mk, TangentialTrace.l_mk, TangentialTrace.axialProjection_mk,
+    TangentialTrace.transverseProjection_mk, smul_zero, sub_zero]
 
 private theorem adm_transmission (h : ℝ) :
     ((ChamberDegree.incoming t).prod (incoming t)).Admissible (transmissionRow t h) := by
   intro q
   change (fderiv ℝ (transmissionRow t h) q ∘L inflow t).IsFredholm
-  rw [drow_comp _ _ (valid_transmission t h).contDiff _ (transmissionRow_add t h q)]
+  have hd : fderiv ℝ (transmissionRow t h) q ∘L inflow t = .id ℝ _ :=
+    ContinuousLinearMap.ext (inbound t h q)
+  rw [hd]
   exact ContinuousLinearMap.isFredholm_id
 
 /-! ## The path of islands -/
@@ -147,8 +145,15 @@ variable {G X Y : Type}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   [CompleteSpace X] [CompleteSpace Y]
 
-/-- A smooth path keeps gauge orientations and absolute integral counts. We put
-compactness in the form used by localization: subsequential convergence after gauges. -/
+public structure Arc (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : I → X → Y)
+    (K : I → Set X) : Prop where
+  fred : ∀ h, ∃ i, Degree.FredholmEquation a b (f h) i
+  reg : ∀ h x, Degree.SmoothFamilyAt f h x
+  islands : ∀ h, Degree.IsolatedFamilyAt a f K h
+
+omit [CompleteSpace X] [CompleteSpace Y] in
+/-- Make an arc from smooth data. We put compactness in the form used by
+localization: subsequential convergence after gauges. -/
 private theorem continuation
     {a : AffineAction G X} {b : SmoothRepresentation G Y} {f : ℝ → X → Y}
     (hf : ∀ h, ∃ i, Degree.FredholmEquation a b (f h) i)
@@ -160,17 +165,14 @@ private theorem continuation
       ∃ p ∈ Icc (0 : ℝ) 1, ∃ y ∈ Degree.zeros (f p) u,
         ∃ s : ℕ → ℕ, StrictMono s ∧ Tendsto (h ∘ s) atTop (𝓝 p) ∧
           ∃ g : ℕ → G, Tendsto (fun n => a.act (g n) (x (s n))) atTop (𝓝 y)) :
-    (∀ h ∈ Icc (0 : ℝ) 1, Degree.IsolatedLocus a (f h) (Degree.zeros (f h) u)) ∧
-    (∀ g, Degree.PreservesOrientation a b (f 0) g ↔ Degree.PreservesOrientation a b (f 1) g) ∧
-    Degree.absDegree? a b (f 0) (Degree.zeros (f 0) u) =
-      Degree.absDegree? a b (f 1) (Degree.zeros (f 1) u) := by
+    Arc a b (fun h => f h) (fun h => Degree.zeros (f h) u) := by
   have hc : ∀ p x, Degree.SmoothFamilyAt f p x :=
     fun _ _ => .of_contDiffAt sm.contDiffAt
-  let fp : Icc (0 : ℝ) 1 → X → Y := fun p => f p
+  let fp : I → X → Y := fun p => f p
   let K := fun p => Degree.zeros (fp p) u
   obtain ⟨i, h0⟩ := hf 0
   -- Graph of K is compact modulo gauges.
-  have hcpt : IsCompact {w : Icc (0 : ℝ) 1 × a.OrbitSpace | w.2 ∈ a.orbitProjection '' K w.1} := by
+  have hcpt : IsCompact {w : I × a.OrbitSpace | w.2 ∈ a.orbitProjection '' K w.1} := by
     have := h0.aGood.metrizableSpace
     apply IsSeqCompact.isCompact
     intro w hw
@@ -186,7 +188,7 @@ private theorem continuation
     simpa only [Function.comp_def, a.q_act, hxq] using
       (a.continuous_q.tendsto y).comp hg
   -- Thus K is a family of islands: upper semicontinuous; slicing by u keeps it isolated.
-  have islands (p : Icc (0 : ℝ) 1) : Degree.IsolatedFamilyAt a fp K p := by
+  have islands (p : I) : Degree.IsolatedFamilyAt a fp K p := by
     have hup := Degree.UpperCompact.of_compact_graph (k := fun h => a.orbitProjection '' K h) hcpt p
     refine
       { stable := ?_
@@ -209,20 +211,26 @@ private theorem continuation
       filter_upwards [(hu.preimage continuous_snd).mem_nhds
         (show (p, x) ∈ Prod.snd ⁻¹' u from hx.1)] with w hw
       exact fun h => ⟨hw, h⟩
-  -- Apply path invariance.
-  refine ⟨fun h hh => (islands ⟨h, hh⟩).toIsolatedLocus, ?_, ?_⟩
-  · exact Degree.family_positive (fun h => (Degree.family_global hf hc 0 h).mp h0) hc 0 1
-  · have : PreconnectedSpace (Icc (0 : ℝ) 1) :=
-      Subtype.preconnectedSpace isPreconnected_Icc
-    exact Degree.absDegree?_family (f := fp) (fun p => hf p)
-      (fun p x => (hc p x).comp_param continuous_subtype_val.continuousAt)
-      islands ⟨0, le_rfl, zero_le_one⟩ ⟨1, zero_le_one, le_rfl⟩
+  exact ⟨fun p => hf p,
+    fun p x => (hc p x).comp_param continuous_subtype_val.continuousAt, islands⟩
+
+variable {a : AffineAction G X} {b : SmoothRepresentation G Y} {f : I → X → Y} {K : I → Set X}
+
+private theorem Arc.positive (c : Arc a b f K) :
+    ∀ g, Degree.PreservesOrientation a b (f 0) g ↔ Degree.PreservesOrientation a b (f 1) g := by
+  obtain ⟨i, h0⟩ := c.fred 0
+  exact Degree.family_positive (fun p => (Degree.family_global c.fred c.reg 0 p).mp h0) c.reg 0 1
+
+private theorem Arc.degree (c : Arc a b f K) :
+    Degree.absDegree? a b (f 0) (K 0) = Degree.absDegree? a b (f 1) (K 1) :=
+  Degree.absDegree?_family c.fred c.reg c.islands 0 1
 
 end Continuation
 
 variable {t} {e c : InteriorProblem traceAction} {z : c.Configurations} {ue : Set e.Configurations} {U : Set (e.Configurations × c.Configurations)}
 
-public theorem fredholm (D : TransmissionData t e c z ue U) (h : ℝ) :
+public theorem _root_.OAI.Yamabe.TorusCap.Cigar.TransmissionData.fredholm
+    (D : TransmissionData t e c z ue U) (h : ℝ) :
     (e.prod c).Fredholm (transmissionCondition t) (transmissionRow t h) :=
   D.ell (transmissionCondition t) (transmissionRow t h) (valid_transmission t h) (adm_transmission t h)
 
@@ -236,28 +244,28 @@ private theorem smooth_equationWithTrace
   have := (hi.contDiff_f.comp hx).prodMk (hr.comp (hh.prodMk (hi.contDiff_tr.comp hx)))
   exact this
 
-private theorem along (D : TransmissionData t e c z ue U) :
-    (∀ h ∈ Set.Icc (0 : ℝ) 1, (e.prod c).IsIsolatedSolutionLocus (transmissionSubgroup t) (transmissionRow t h) U) ∧
-    (∀ g, transmissionPositive t e c 0 g ↔ transmissionPositive t e c 1 g) ∧
-    transmissionDegree? t e c 0 U = transmissionDegree? t e c 1 U := by
+public theorem along (D : TransmissionData t e c z ue U) :
+    Arc ((e.prod c).constrainedAction (transmissionSubgroup t)) ((e.prod c).constrainedRepresentation (transmissionCondition t))
+      (fun h => (e.prod c).equationWithTrace (transmissionRow t h)) (fun h => transmissionSolutions t e c h U) := by
   have sm := smooth_equationWithTrace (D.good.prod D.regular.good) (smooth_transmission t)
   have := continuation (f := fun h => (e.prod c).equationWithTrace (transmissionRow t h))
-    (fredholm D) sm D.transmission_open D.stable D.free D.compact
+    (TransmissionData.fredholm D) sm D.transmission_open D.stable D.free D.compact
   exact this
 
-public theorem isolatedSolutionLocus (D : TransmissionData t e c z ue U) {h : ℝ} (hh : h ∈ Set.Icc 0 1) :
+public theorem _root_.OAI.Yamabe.TorusCap.Cigar.TransmissionData.isolatedSolutionLocus
+    (D : TransmissionData t e c z ue U) {h : ℝ} (hh : h ∈ Set.Icc 0 1) :
     (e.prod c).IsIsolatedSolutionLocus (transmissionSubgroup t) (transmissionRow t h) U :=
-  (along D).1 h hh
+  ((along D).islands ⟨h, hh⟩).toIsolatedLocus
 
-private theorem reflect_back (D : TransmissionData t e c z ue U)
-    (ho : OrientationReflection t e c 1) :
+public theorem reflect_back (D : TransmissionData t e c z ue U) (ho : OrientationReflection t e c 1) :
     OrientationReflection t e c 0 := by
   intro h g
-  exact ((along D).2.1 g).mpr (ho (fun k hk => ((along D).2.1 k).mp (h k hk)) g)
+  have he : ∀ g, transmissionPositive t e c 0 g ↔ transmissionPositive t e c 1 g := (along D).positive
+  exact (he g).mpr (ho (fun k hk => (he k).mp (h k hk)) g)
 
 /-! ## Eliminating the cap -/
 
-public theorem near (H : Regular t c z) :
+public theorem _root_.OAI.Yamabe.TorusCap.Cigar.Regular.near (H : Regular t c z) :
     ∀ᶠ y in 𝓝 z, c.equation y = 0 → capRow t (c.traceMap y) = 0 →
       ∃ g, c.gaugeTrace g = 1 ∧ c.action.act g z = y := by
   have hh := (H.toKernelElimination.result H.good (valid_cap t)).near
@@ -265,12 +273,14 @@ public theorem near (H : Regular t c z) :
   intro h1 h2
   exact hy (Prod.ext h1 h2)
 
-public theorem same (D : TransmissionData t e c z ue U) (ho : OrientationReflection t e c 1) :
+public theorem _root_.OAI.Yamabe.TorusCap.Cigar.TransmissionData.same
+    (D : TransmissionData t e c z ue U) (ho : OrientationReflection t e c 1) :
     e.count? (ChamberDegree.weakBoundaryTarget t) (ChamberDegree.weakRow t) ue = transmissionDegree? t e c 1 U := by
-  refine Eq.trans ?_ (along D).2.2
+  have eqn : transmissionDegree? t e c 0 U = transmissionDegree? t e c 1 U := (along D).degree
+  refine Eq.trans ?_ eqn
   -- At zero the rows are decoupled; use elimination of an inert factor.
-  have hf := fredholm D 0
-  have hi := isolatedSolutionLocus D (h := 0) ⟨le_rfl, zero_le_one⟩
+  have hf := TransmissionData.fredholm D 0
+  have hi := TransmissionData.isolatedSolutionLocus D (h := 0) ⟨le_rfl, zero_le_one⟩
   have hu := D.cap_unique
   have hr := reflect_back D ho
   unfold transmissionSolutions at hu
@@ -284,61 +294,6 @@ public theorem same (D : TransmissionData t e c z ue U) (ho : OrientationReflect
   exact h
 
 end Yamabe.TorusCap.Cigar.TransmissionEquations
-
-end
-end OAI
-
-namespace OAI
-
-set_option autoImplicit false
-
-public section
-noncomputable section
-
-open scoped Topology ContDiff
-open Filter
-open Yamabe.Manifolds Yamabe.Gauge Yamabe.Monopole
-
-namespace Yamabe.TorusCap.Cigar
-
-variable (t : TorusAngles)
-
-theorem valid_cap :
-    (capBoundaryTarget t).Valid (capRow t) := TransmissionEquations.valid_cap t
-
-theorem valid_transmission (h : ℝ) :
-    (transmissionCondition t).Valid (transmissionRow t h) := TransmissionEquations.valid_transmission t h
-
-theorem transmissionRow_eq_zero (h : ℝ) (u v : TangentialTrace) :
-    transmissionRow t h (u,v) = 0 ↔ Transmission t h u v :=
-  TransmissionEquations.transmissionRow_eq_zero t h u v
-
-theorem transmissionRow_zero :
-    transmissionRow t 0 = Prod.map (ChamberDegree.weakRow t) (capRow t) := TransmissionEquations.transmissionRow_zero t
-
-variable {t} {e c : InteriorProblem traceAction} {z : c.Configurations} {ue : Set e.Configurations} {U : Set (e.Configurations × c.Configurations)}
-
-theorem TransmissionData.fredholm (D : TransmissionData t e c z ue U) (h : ℝ) :
-    (e.prod c).Fredholm (transmissionCondition t) (transmissionRow t h) := TransmissionEquations.fredholm D h
-
-theorem TransmissionData.isolatedSolutionLocus (D : TransmissionData t e c z ue U) {h : ℝ} (hh : h ∈ Set.Icc 0 1) :
-    (e.prod c).IsIsolatedSolutionLocus (transmissionSubgroup t) (transmissionRow t h) U := TransmissionEquations.isolatedSolutionLocus D hh
-
-/-- Local uniqueness up to gauges with identity boundary value. -/
-theorem Regular.near (H : Regular t c z) :
-    ∀ᶠ y in 𝓝 z, c.equation y = 0 → capRow t (c.traceMap y) = 0 →
-      ∃ g, c.gaugeTrace g = 1 ∧ c.action.act g z = y :=
-  TransmissionEquations.near H
-
-/-- The transmission comparison, retaining absolute integral count. -/
-theorem TransmissionData.same (D : TransmissionData t e c z ue U)
-    (ho : OrientationReflection t e c 1) :
-    e.count? (ChamberDegree.weakBoundaryTarget t) (ChamberDegree.weakRow t) ue = transmissionDegree? t e c 1 U :=
-  TransmissionEquations.same D ho
-
-end Yamabe.TorusCap.Cigar
-
-end
 
 end
 

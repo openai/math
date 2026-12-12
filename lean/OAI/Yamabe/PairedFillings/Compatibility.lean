@@ -8,7 +8,9 @@ public import OAI.Yamabe.Manifolds.TorusOrientation
 public import OAI.Yamabe.TorusCap.DiskBundle.Tube
 public import OAI.Yamabe.TorusCap.DiskBundle.Orientation
 
-/-! Conditions on the collar gluings and orientations of the paired fillings. -/
+/-!
+The collars and attaching maps required to compare two fillings.
+-/
 
 @[expose] public section
 
@@ -22,17 +24,21 @@ open Manifolds TorusCap
 exactly on the prescribed collars and gives oriented smooth excision. -/
 structure PairedFillings.Compatible (a : PairedFillings) : Prop where
   exterior_oriented : a.exteriorOrientation.Regular
-  oriented (p : Slope) : (a.orientation p).Regular
+  oriented (p : FillingSide) : (a.orientation p).Regular
   exterior_collar : a.exteriorCollar.Regular
   covers : a.exteriorCollar.Covers
   side : a.exteriorCollar.side = .neg
   width : a.exteriorCollar.width = 1/4
-  glue (p : Slope) : (a.glue p).Regular
-  left_collar (p : Slope) : (a.glue p).leftTube = a.exteriorCollar
-  right_collar (p : Slope) : (a.glue p).rightTube = DiskBundle.tube p
-  left (p : Slope) : a.exteriorOrientation.PreservesOrientation (a.orientation p) (a.glue p).left
-  right (p : Slope) : DiskBundle.orient.PreservesOrientation (a.orientation p) (a.glue p).right
+  glue (p : FillingSide) : (a.glue p).Regular
+  left_collar (p : FillingSide) : (a.glue p).leftTube = a.exteriorCollar
+  right_collar (p : FillingSide) : (a.glue p).rightTube = DiskBundle.tube (a.slope p)
+  left (p : FillingSide) : a.exteriorOrientation.PreservesOrientation (a.orientation p) (a.glue p).left
+  right (p : FillingSide) : DiskBundle.orient.PreservesOrientation (a.orientation p) (a.glue p).right
   positive_exterior_collar : a.exteriorCollar.Oriented a.exteriorOrientation threeTorusOrientation
-  positive_filling_collar (p : Slope) : (a.glue p).tube.Oriented (a.orientation p) threeTorusOrientation
+  positive_filling_collar (p : FillingSide) : (a.glue p).tube.Oriented (a.orientation p) threeTorusOrientation
 
 end OAI.Yamabe
+
+end
+
+end

@@ -1,4 +1,4 @@
-# [An $L^3$ bound for the trilinear Hilbert transform](paper.pdf)
+# [An L³ bound for the trilinear Hilbert transform](paper.pdf)
 
 **Author:** OpenAI
 

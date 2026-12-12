@@ -1,4 +1,4 @@
-# [The $\ell^1$-Bass Conjecture for Discrete Groups](l1-bass-conjecture.pdf)
+# [The ℓ¹-Bass Conjecture for Discrete Groups](l1-bass-conjecture.pdf)
 
 **Author:** OpenAI
 

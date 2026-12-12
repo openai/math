@@ -23,9 +23,9 @@ def spin12 (p : Slope) : Spin4 :=
 
 /-- Change of combined frame collar → global. The SO part is the mandated
 solder rotation. The gauge half compensates its meridional spin monodromy,
-provided `DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z`. -/
+provided `DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z`. -/
 def collar (p : Slope) (t : TorusAngles) (y : UnitAddCircle) : SpinGaugeGroup :=
-  SpinGaugeGroup.proj0 (spin01 (circleLog y) * spin12 p, axialTransport t (p.nat * (circleLog y)))
+  SpinGaugeGroup.proj0 (spin01 (circleLog y) * spin12 p, axialTransport t (p.multiplicity * (circleLog y)))
 
 /-- Combined frame data on the cigar. -/
 abbrev framedSpinBundle (p : Slope) (t : TorusAngles) : FramedBundle DiskBundle Tor3 SpinGaugeGroup :=

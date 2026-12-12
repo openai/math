@@ -5,11 +5,12 @@ public import OAI.Yamabe.Monopole.TorusCentralizers
 public import OAI.Yamabe.TorusCap.Chambers.Labels
 import OAI.Yamabe.Monopole.GaugeCoverTopology
 
-namespace OAI
-
 /-!
-Separation of lifted core conjugacy classes, windows, permitted shifts.
+Separation of lifted core conjugacy classes and the allowed shifts of lifted holonomy in
+each marking region.
 -/
+
+namespace OAI
 
 public section
 noncomputable section
@@ -49,6 +50,7 @@ private theorem intertwine {p : ℕ} {x y : Sp1} (h : x ^ p = y ^ p) :
 /-- Equal powers and close imply conjugate in Sp(1). -/
 theorem sp_close_isConj (p : ℕ) (hp : 0 < p) :
     ∃ δ > (0 : ℝ), ∀ x y : Sp1, dist x y < δ → x ^ p = y ^ p → IsConj x y := by
+  -- The averaging sum, nonzero on the diagonal, remains nonzero when close.
   have h : UniformContinuous (fun z : Sp1 × Sp1 => avg p z.1 z.2) := by
     apply CompactSpace.uniformContinuous_of_continuous
     unfold avg term
@@ -103,7 +105,8 @@ theorem conj_prod {x y : G × G} :
 
 variable [MetricSpace G] {r s : ℝ}
 
-/-- Conjugacy classes within `r`. -/
+/-- Close to a conjugacy class. For bi-invariant metrics this is closeness
+of classes; we'll often rewrite a marking as such a predicate. -/
 @[expose] def Near (r : ℝ) (x y : G) : Prop :=
   ∃ a, IsConj a y ∧ dist x a < r
 
@@ -162,8 +165,8 @@ theorem dist_power_le (x y : G) (n : ℕ) :
     exact add_le_add_left ih _
 
 omit [IsIsometricSMul G G] in
-/-- Small distance and projecting equal implies equal, uniformly for
-homomorphisms with identity isolated in kernel. -/
+/-- For a homomorphism with identity isolated in kernel,
+small distance and projecting equal implies equal (uniform in the points). -/
 theorem eq_of_close_and_map {H : Type*} [Group H] (f : G →* H)
     (hf : ∀ᶠ x in 𝓝 (1 : G), f x = 1 → x = 1) :
     ∃ r > (0 : ℝ), ∀ x y : G, dist x y < r → f x = f y → x = y := by
@@ -227,8 +230,8 @@ theorem kernel_central {w : LiftedPair} (hw : pairProjection w = 1) (x : LiftedP
   exact Prod.ext (central (by simp [h₁]) x.1).eq
     (central (by simp [h₂]) x.2).eq
 
-theorem slope_pos (p : Slope) : 0 < p.nat := by
-  cases p <;> simp [Slope.nat]
+theorem slope_pos (p : Slope) : 0 < p.multiplicity := by
+  cases p <;> simp only [Slope.multiplicity] <;> omega
 
 theorem isConj_univ {x y : UniversalGaugeCover}
     (h : ∀ i, IsConj (UniversalGaugeCover.pr i x) (UniversalGaugeCover.pr i y))
@@ -252,13 +255,13 @@ theorem separationRadius_spec (p : Slope) :
       CoreHolonomy p (pairProjection x) → CoreHolonomy p (pairProjection y) → dist x y < 4 * r → IsConj x y from
     Classical.epsilon_spec this
   have hp := slope_pos p
-  obtain ⟨δ, hδ, hsp⟩ := sp_close_isConj p.nat hp
+  obtain ⟨δ, hδ, hsp⟩ := sp_close_isConj p.multiplicity hp
   have hi : ∀ᶠ x in 𝓝 (1 : UniversalGaugeCover), coverProjection x = 1 → x = 1 := by
     obtain ⟨s, hopen, h₁, hinj⟩ := coverProjection_cover.isLocalHomeomorph.isLocallyInjective 1
     filter_upwards [hopen.mem_nhds h₁] with x hx e
     exact hinj hx h₁ (e.trans (map_one coverProjection).symm)
   obtain ⟨r, hr, heq⟩ := eq_of_close_and_map coverProjection hi
-  refine ⟨min (min r δ) (r / p.nat) / 4, by positivity, ?_⟩
+  refine ⟨min (min r δ) (r / p.multiplicity) / 4, by positivity, ?_⟩
   intro x y hx hy hd
   rw [mul_div_cancel₀ _ (by norm_num), Prod.dist_eq] at hd
   obtain ⟨h₁, h₂⟩ := max_lt_iff.mp hd
@@ -267,11 +270,11 @@ theorem separationRadius_spec (p : Slope) :
     ((lt_min_iff.mp (lt_min_iff.mp h₂).1).1)
     (hx.2.trans hy.2.symm)
   refine conj_prod.mpr ⟨?_, e₂ ▸ IsConj.refl _⟩
-  have ep : x.1 ^ p.nat = y.1 ^ p.nat := by
+  have ep : x.1 ^ p.multiplicity = y.1 ^ p.multiplicity := by
     apply heq
     · apply lt_of_le_of_lt (dist_power_le ..)
       rw [mul_comm]
-      exact (lt_div_iff₀ (by positivity : (0 : ℝ) < p.nat)).mp (lt_min_iff.mp h₁).2
+      exact (lt_div_iff₀ (by positivity : (0 : ℝ) < p.multiplicity)).mp (lt_min_iff.mp h₁).2
     · rw [map_pow, map_pow]
       exact hx.1.trans hy.1.symm
   apply isConj_univ
@@ -282,14 +285,14 @@ theorem separationRadius_spec (p : Slope) :
     · rw [← map_pow, ← map_pow, ep]
   · have hl := congrArg UniversalGaugeCover.last ep
     rw [UniversalGaugeCover.last_pow, UniversalGaugeCover.last_pow, nsmul_eq_mul, nsmul_eq_mul] at hl
-    exact mul_left_cancel₀ (by positivity : (p.nat : ℝ) ≠ 0) hl
+    exact mul_left_cancel₀ (by positivity : (p.multiplicity : ℝ) ≠ 0) hl
 
 theorem separationRadius_pos (p : Slope) : 0 < separationRadius p := (separationRadius_spec p).1
 
 theorem core_of_conj {p : Slope} {x y : GaugeGroup × GaugeGroup} (hy : CoreHolonomy p y)
     (h : IsConj x y) : CoreHolonomy p x := by
   obtain ⟨h₁, h₂⟩ := conj_prod.mp h
-  have H := h₁.pow p.nat
+  have H := h₁.pow p.multiplicity
   rw [hy.1] at H
   refine ⟨conj_eq H (fun g => (GaugeGroup.commute_z g).symm), ?_⟩
   rw [hy.2] at h₂
@@ -325,22 +328,22 @@ theorem mem_window_of_core {p : Slope} {x : GaugeGroup × GaugeGroup} (hx : Core
   obtain ⟨a, rfl⟩ := pairProjection_surjective x
   exact ⟨a, ⟨a, hx, by rw [dist_self]; exact separationRadius_pos p⟩, rfl⟩
 
-theorem core_mem_window {p : Slope} {x : GaugeGroup} (hx : x ^ p.nat = GaugeGroup.z) :
+theorem core_mem_window {p : Slope} {x : GaugeGroup} (hx : x ^ p.multiplicity = GaugeGroup.z) :
     (x, 1) ∈ window p :=
   mem_window_of_core ⟨hx, rfl⟩
 
-theorem window_buffer :
-    ∃ δ > (0 : ℝ), ∀ (p : Slope) (x : GaugeGroup × GaugeGroup),
-      dist (x.1 ^ p.nat) GaugeGroup.z ≤ δ → dist x.2 1 ≤ δ → x ∈ window p := by
-  choose δ hδ h using fun p =>
-    exists_buffer (isOpen_window p) (fun x => (x.1 ^ p.nat, x.2))
+theorem window_buffer (p : Slope) :
+    ∃ δ > (0 : ℝ), ∀ (x : GaugeGroup × GaugeGroup),
+      dist (x.1 ^ p.multiplicity) GaugeGroup.z ≤ δ → dist x.2 1 ≤ δ → x ∈ window p := by
+  obtain ⟨δ, hδ, h⟩ :=
+    exists_buffer (isOpen_window p) (fun x => (x.1 ^ p.multiplicity, x.2))
       (by fun_prop) (GaugeGroup.z, 1)
       (fun _ e => mem_window_of_core ⟨congrArg Prod.fst e, congrArg Prod.snd e⟩)
-  refine ⟨min (δ .old) (δ .new), lt_min (hδ _) (hδ _), fun p x h1 h2 => h p x ?_⟩
+  refine ⟨δ, hδ, fun x h1 h2 => h x ?_⟩
   rw [Prod.dist_eq]
-  exact (max_le h1 h2).trans (by cases p <;> simp)
+  exact max_le h1 h2
 
-/-! ## Torus angles and permits -/
+/-! ## TorusAngles and permits -/
 
 theorem coverProjection_liftedExponential (t : TorusAngles) :
     coverProjection (liftedExponential t) = DiagonalTorus.gauge t.diag := rfl
@@ -350,7 +353,7 @@ theorem coverProjection_base (t : TorusAngles) :
   Prod.ext (coverProjection_liftedExponential t) (map_one coverProjection)
 
 theorem base_core {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     CoreHolonomy p (pairProjection (base t)) := by
   rw [coverProjection_base]
   exact ⟨ht, rfl⟩
@@ -365,7 +368,7 @@ theorem centralInvolution_mul_centralInvolution : centralInvolution * centralInv
   · intro i; by_cases hi : i = 0 <;> simp [centralInvolution, hi]
   · simp [centralInvolution]
 
-theorem bc_coverProjection : coverProjection centralInvolution = 1 := by
+theorem centralInvolution_coverProjection : coverProjection centralInvolution = 1 := by
   change GaugeGroup.proj0 (UniversalGaugeCover.toLift0 _) = _
   convert GaugeGroup.proj0_k2 using 2
   apply CoveringGaugeGroup.ext
@@ -409,19 +412,26 @@ theorem permits_finite (t : TorusAngles) :
     Set.Finite {w | Permits t w} :=
   ((Set.finite_singleton (centralInvolution, 1)).insert 1).subset fun _ h => permits_cases h
 
-/-- In the p=3 case the B,C sign is also excluded: take cubes, which are central. -/
-theorem permits_new {t : TorusAngles} (ht : DiagonalTorus.gauge t.diag ^ 3 = GaugeGroup.z)
+/-- In the new case the B,C sign is also excluded: take p-th powers, which are central. -/
+theorem permits_new {k : ℕ} {t : TorusAngles}
+    (ht : DiagonalTorus.gauge t.diag ^ (Slope.new k).multiplicity = GaugeGroup.z)
     {w : LiftedPair} (hw : Permits t w) :
     w = 1 := by
   rcases permits_cases hw with h | rfl
   · exact h
   exfalso
   have h : IsConj (centralInvolution * liftedExponential t) (liftedExponential t) := (conj_prod.mp hw.2).1
-  have ht₃ : coverProjection (liftedExponential t ^ 3) = GaugeGroup.z := by rw [map_pow, coverProjection_liftedExponential, ht]
-  have he : (centralInvolution * liftedExponential t) ^ 3 = liftedExponential t ^ 3 :=
-    conj_eq (h.pow 3) (central (by rw [ht₃]; exact fun g => (GaugeGroup.commute_z g).symm))
-  have hbc : Commute centralInvolution (liftedExponential t) := central (by rw [bc_coverProjection]; simp) _
-  have hc : centralInvolution ^ 3 = centralInvolution := by rw [pow_succ, pow_two, centralInvolution_mul_centralInvolution, one_mul]
+  let p := (Slope.new k).multiplicity
+  change DiagonalTorus.gauge t.diag ^ p = _ at ht
+  have htp : coverProjection (liftedExponential t ^ p) = GaugeGroup.z := by rw [map_pow, coverProjection_liftedExponential, ht]
+  have he : (centralInvolution * liftedExponential t) ^ p = liftedExponential t ^ p :=
+    conj_eq (h.pow p) (central (by rw [htp]; exact fun g => (GaugeGroup.commute_z g).symm))
+  have hbc : Commute centralInvolution (liftedExponential t) := central (by rw [centralInvolution_coverProjection]; simp) _
+  have hc : centralInvolution ^ p = centralInvolution := by
+    have hp : p = 2 * (4 * k + 1) + 1 := by
+      change 8 * k + 3 = _
+      omega
+    rw [hp, pow_succ, pow_mul, pow_two, centralInvolution_mul_centralInvolution, one_pow, one_mul]
   rw [hbc.mul_pow, hc] at he
   exact centralInvolution_ne_one (mul_right_cancel (he.trans (one_mul _).symm))
 
@@ -442,7 +452,7 @@ theorem permits_active : Permits active₂ (centralInvolution, 1) := by
       · rw [show UniversalGaugeCover.pr i centralInvolution = -1 by simp [centralInvolution, hi],
           neg_one_mul, Sp1.coe_neg, Quaternion.re_neg, hzero, neg_zero]
     · simp [centralInvolution]
-  exact ⟨Prod.ext bc_coverProjection (map_one coverProjection),
+  exact ⟨Prod.ext centralInvolution_coverProjection (map_one coverProjection),
     conj_prod.mpr ⟨h, by rw [Prod.snd_mul, one_mul]⟩⟩
 
 theorem active_neg_conj :
@@ -462,13 +472,13 @@ theorem near_kernel_iff {r : ℝ} {x y w : LiftedPair} (hw : pairProjection w = 
   have hwi : pairProjection w⁻¹ = 1 := by rw [map_inv, hw, inv_one]
   simpa only [inv_mul_cancel_left] using h.near_mul_left (kernel_central hwi)
 
-/-- Given `x` in the lifted window, the predicate that it is near a given
-(deck-shifted) base class is locally constant, uniformly in the deck shift.
+/-- For a valid label, whether `x` in the lifted window is near a given
+(deck-shifted) base class is locally constant (one neighborhood for all shifts).
 If along an ultrafilter converging to `x` we have chosen at each point such
 a nearby shift, this shift is eventually constant (only finitely many
 ambiguities from permitted shifts). -/
 theorem near_shift_limit {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     {I : Type} (U : Ultrafilter I) (f w : I → LiftedPair) (x : LiftedPair)
     (hf : Tendsto f (U : Filter I) (𝓝 x))
     (hx : pairProjection x ∈ window p)
@@ -477,6 +487,7 @@ theorem near_shift_limit {p : Slope} {t : TorusAngles}
     ∃ v, pairProjection v = 1 ∧ Near (separationRadius p) x (v * base t) ∧
       ∀ᶠ i in (U : Filter I), w i = v := by
   obtain ⟨y, hy, hxy⟩ := near_of_window hx
+  -- Eventually the shifted classes must coincide at the class of y.
   have ev : ∀ᶠ i in (U : Filter I),
       pairProjection (w i) = 1 ∧ IsConj y (w i * base t) := by
     filter_upwards [h, hf.eventually hxy.eventually] with i hi hiy
@@ -484,6 +495,7 @@ theorem near_shift_limit {p : Slope} {t : TorusAngles}
     rw [map_mul, hi.1, one_mul]
     exact base_core ht
 
+  -- So the shift itself is determined up to at most the B,C sign.
   obtain ⟨j, hj, ej⟩ := ev.exists
   have hj' : pairProjection (w j)⁻¹ = 1 := by rw [map_inv, hj, inv_one]
   have ev₂ : ∀ᶠ i in (U : Filter I), w i = w j ∨ w i = w j * (centralInvolution, 1) := by

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.RiemannZetaValues",
+  "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_seven",
+    "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_nine",
+    "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_eleven",
+    "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_odd",
+    "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.transcendental_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

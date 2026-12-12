@@ -1,7 +1,7 @@
 module
 
 public import OAI.Yamabe.TorusCap.WallGuard
-public import OAI.Yamabe.Degree.AbsoluteDegree
+public import OAI.Yamabe.Degree.ComplexDegree
 public import OAI.Yamabe.TorusCap.DivisorCharacter
 public import OAI.Yamabe.Degree.FiniteRows
 public import OAI.Yamabe.TorusCap.CharacterProduct.Elementary
@@ -9,15 +9,11 @@ import OAI.Yamabe.Degree.IsolatingZeros
 import OAI.Yamabe.Degree.UpperCompactness
 import OAI.Yamabe.Degree.FamilyContinuity
 
-namespace OAI
-
 /-!
-# Tests for the character product law
-
-We strip the soft traces down to the relevant scalar observables (`Line`).
-A `DegreeProblem` problem has compact control of the solutions *subject to an extra constraint*.
-All tests append rows strong enough to force that constraint.
+Scalar observables for the boundary modes associated to a string of weights.
 -/
+
+namespace OAI
 
 @[expose] public section
 noncomputable section
@@ -27,11 +23,8 @@ open Yamabe.Degree Yamabe.Gauge Yamabe.Manifolds
 open Set Filter Topology
 open scoped ContDiff
 
-set_option autoImplicit false
-
-variable {G H X Y : Type}
+variable {G X Y : Type}
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
-  [Group H] [TopologicalSpace H] [Space H] [LieGroup H]
   [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   [CompleteSpace X] [CompleteSpace Y]
@@ -62,7 +55,7 @@ theorem WallGuard.isolatedLocus {T : Set X} (hd : WallGuard a T A)
     (ht : ∀ x, f x = 0 → x ∈ T) :
     IsolatedLocus a f (zeros f A) :=
   (hd.isolatedFamilyAt (f := fun _ => f) (fun _ => hg.equiv)
-    (hg.sm.continuous.comp continuous_snd) (fun _ => ht) (0:ℝ)).toIsolatedLocus
+    (hg.sm.continuous.comp continuous_snd) (fun _ => ht) (0 : ℝ)).toIsolatedLocus
 
 namespace CharacterProduct
 
@@ -74,32 +67,42 @@ structure DegreeProblem (a : AffineAction G X) (Y : Type)
   region : Set X
   exists_index : ∃ i, FredholmEquation a representation equation i
   guard : WallGuard a constraintSet region
+  jg : ComplexStructure (Lie G)
+  jx : ComplexStructure X
+  jy : ComplexStructure Y
+  symbol : EssentiallyComplexSymbol a equation jg jx jy
 
 namespace DegreeProblem
 
 variable (F : DegreeProblem a Y)
 
+/-- Forces the constraint. -/
 def ContainsZeros : Prop := ∀ x, F.equation x = 0 → x ∈ F.constraintSet
 
-def absoluteDegree? : Option ℕ :=
-  absDegree? a F.representation F.equation (zeros F.equation F.region)
+def absoluteDegree? : ℤ :=
+  complexDegree a F.representation F.equation (zeros F.equation F.region) F.jg F.jx F.jy
 
 omit [CompleteSpace X] in
 theorem isolatedLocus (ht : F.ContainsZeros) : IsolatedLocus a F.equation
     (zeros F.equation F.region) :=
   F.guard.isolatedLocus F.exists_index.choose_spec ht
 
+theorem natAbs (ht : F.ContainsZeros) :
+    F.absoluteDegree?.natAbs = (absDegree? a F.representation F.equation (zeros F.equation F.region)).getD 0 :=
+  complexDegree_natAbs (F.isolatedLocus ht) F.symbol
+
 theorem post {Y' : Type} [NormedAddCommGroup Y'] [NormedSpace ℝ Y'] [CompleteSpace Y']
-    {b' : SmoothRepresentation G Y'} {f' : X → Y'}
+    {b' : SmoothRepresentation G Y'} {f' : X → Y'} {j' : ComplexStructure Y'}
     (ht : F.ContainsZeros) (e : Y ≃L[ℝ] Y') (he : ∀ g y, e (F.representation.lin g y) = b'.lin g (e y))
-    (hf : ∀ x, e (F.equation x) = f' x) :
-    F.absoluteDegree? = absDegree? a b' f' (zeros f' F.region) :=
-  absDegree?_zeros_post F.exists_index.choose_spec (F.isolatedLocus ht) e he hf
+    (hf : ∀ x, e (F.equation x) = f' x) (hj : ∀ y, e (F.jy y) = j' (e y)) :
+    F.absoluteDegree? = complexDegree a b' f' (zeros f' F.region) F.jg F.jx j' :=
+  complexDegree_zeros_post F.exists_index.choose_spec (F.isolatedLocus ht) e he hf F.symbol hj
 
 section
 
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [CompleteSpace V] [FiniteDimensional ℝ V]
+variable (j : ComplexStructure V)
 
 def row (c : SmoothRepresentation G V) (r : X → V) (he : Equivariant a c r) (hs : ContDiff ℝ ∞ r) :
     DegreeProblem a (Y × V) where
@@ -109,17 +112,21 @@ def row (c : SmoothRepresentation G V) (r : X → V) (he : Equivariant a c r) (h
   region := F.region
   exists_index := ⟨_, F.exists_index.choose_spec.add_row he hs⟩
   guard := F.guard
+  jg := F.jg
+  jx := F.jx
+  jy := F.jy.prod j
+  symbol := F.symbol.row F.exists_index.choose_spec.sm hs j
 
 theorem row_test (c : SmoothRepresentation G V) (r : X → V)
     (he : Equivariant a c r) (hs : ContDiff ℝ ∞ r)
     (h : ∀ x, F.equation x = 0 → r x = 0 → x ∈ F.constraintSet) :
-    (F.row c r he hs).ContainsZeros :=
+    (F.row j c r he hs).ContainsZeros :=
   fun x hx => h x (congrArg Prod.fst hx) (congrArg Prod.snd hx)
 
 /-- Degree after appending rows, not bundling smoothness/equivariance proofs. -/
-def rowDeg (c : SmoothRepresentation G V) (r : X → V) : Option ℕ :=
+def rowDeg (c : SmoothRepresentation G V) (r : X → V) : ℤ :=
   let f := fun x => (F.equation x, r x)
-  absDegree? a (F.representation.prod c) f (zeros f F.region)
+  complexDegree a (F.representation.prod c) f (zeros f F.region) F.jg F.jx (F.jy.prod j)
 
 theorem row_family {P : Type} [TopologicalSpace P] [PreconnectedSpace P]
     {c : SmoothRepresentation G V} (r : P → X → V)
@@ -127,28 +134,33 @@ theorem row_family {P : Type} [TopologicalSpace P] [PreconnectedSpace P]
     (hs : ∀ p x, SmoothFamilyAt r p x)
     (ht : ∀ p x, F.equation x = 0 → r p x = 0 → x ∈ F.constraintSet)
     (p q : P) :
-    F.rowDeg c (r p) = F.rowDeg c (r q) := by
+    F.rowDeg j c (r p) = F.rowDeg j c (r q) := by
   let g (t : P) (x : X) := (F.equation x, r t x)
   obtain ⟨i, hi⟩ := F.exists_index
-  have hg (t : P) : ∃ j, FredholmEquation a (F.representation.prod c) (g t) j :=
-    ⟨_, hi.add_row (he t) (contDiff_iff_contDiffAt.mpr fun x => (hs t x).1)⟩
+  have sm (t : P) : ContDiff ℝ ∞ (r t) :=
+    contDiff_iff_contDiffAt.mpr fun x => (hs t x).1
+  have hg (t : P) : ∃ i', FredholmEquation a (F.representation.prod c) (g t) i' :=
+    ⟨_, hi.add_row (he t) (sm t)⟩
   have hc (t : P) (x : X) : SmoothFamilyAt g t x := by
     have h₁ : SmoothFamilyNear (fun _ => F.equation) t x :=
       .const_param t (Eventually.of_forall fun _ => hi.sm.contDiffAt)
     have h₂ : SmoothFamilyNear r t x := Eventually.of_forall fun _ => hs _ _
     exact (h₁.prodMk h₂).point
-  exact absDegree?_family hg hc
+  exact complexDegree_family hg hc
     (F.guard.isolatedFamilyAt (fun t => (hg t).choose_spec.equiv)
       (continuous_iff_continuousAt.mpr fun _ => (hc _ _).2.1)
-      fun t x hx => ht t x (congrArg Prod.fst hx) (congrArg Prod.snd hx)) p q
+      fun t x hx => ht t x (congrArg Prod.fst hx) (congrArg Prod.snd hx))
+    (fun t => F.symbol.row hi.sm (sm t) j) p q
 
+/-- For a linear homotopy of added rows: as long as we have valid tests on the
+whole segment, the degrees match. -/
 theorem row_segment {c : SmoothRepresentation G V} (r s : X → V)
     (er : Equivariant a c r) (sr : ContDiff ℝ ∞ r)
     (es : Equivariant a c s) (ss : ContDiff ℝ ∞ s)
-    (ht : ∀ t ∈ Icc (0:ℝ) 1, ∀ x,
-      F.equation x = 0 → (1-t) • r x + t • s x = 0 → x ∈ F.constraintSet) :
-    F.rowDeg c r = F.rowDeg c s := by
-  let m (t : ℝ) (x : X) := (1-t) • r x + t • s x
+    (ht : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x,
+      F.equation x = 0 → (1 - t) • r x + t • s x = 0 → x ∈ F.constraintSet) :
+    F.rowDeg j c r = F.rowDeg j c s := by
+  let m (t : ℝ) (x : X) := (1 - t) • r x + t • s x
   have e (t : ℝ) : Equivariant a c (m t) := by
     intro g x
     dsimp only [m]
@@ -157,10 +169,10 @@ theorem row_segment {c : SmoothRepresentation G V} (r s : X → V)
     ((contDiff_const.sub contDiff_fst).smul (sr.comp contDiff_snd)).add
       (contDiff_fst.smul (ss.comp contDiff_snd))
   have hc (t : ℝ) (x : X) : SmoothFamilyAt m t x := .of_contDiffAt sm.contDiffAt
-  have h := F.row_family (fun t : unitInterval => m t) (fun t => e t)
+  have h := F.row_family j (fun t : unitInterval => m t) (fun t => e t)
     (fun t x => (hc t x).comp_param continuous_subtype_val.continuousAt)
     (fun t => ht t t.property) 0 1
-  change F.rowDeg c (m 0) = F.rowDeg c (m 1) at h
+  change F.rowDeg j c (m 0) = F.rowDeg j c (m 1) at h
   rw [← show m 0 = r by funext x; simp [m],
       ← show m 1 = s by funext x; simp [m]]
   exact h
@@ -168,12 +180,14 @@ theorem row_segment {c : SmoothRepresentation G V} (r s : X → V)
 end
 end DegreeProblem
 
-/-- Character-valued row. -/
+/-- Row transforming by a character. Give the row a complex structure. -/
 structure Line (a : AffineAction G X) where
   χ : G →G Circle
   r : X → ℂ
   sm : ContDiff ℝ ∞ r
   act : ∀ g x, r (a.act g x) = ↑(χ g) * r x
+  j : ComplexStructure ℂ
+  unit : j = ComplexStructure.I ∨ j = -ComplexStructure.I
 
 def Line.rep (z : Line a) := characterRepresentation z.χ
 
@@ -188,12 +202,12 @@ theorem Line.equiv (z : Line a) : Equivariant a z.rep z.r := by
   rw [z.lin, z.act]
 
 def DegreeProblem.line (F : DegreeProblem a Y) (z : Line a) : DegreeProblem a (Y × ℂ) :=
-  F.row z.rep z.r z.equiv z.sm
+  F.row z.j z.rep z.r z.equiv z.sm
 
 theorem DegreeProblem.line_test (F : DegreeProblem a Y) (z : Line a)
     (h : ∀ x, F.equation x = 0 → z.r x = 0 → x ∈ F.constraintSet) :
     (F.line z).ContainsZeros :=
-  F.row_test _ _ _ _ h
+  F.row_test _ _ _ _ _ h
 
 variable {n : ℕ}
 
@@ -203,6 +217,9 @@ def band (d : Fin n → Line a) (x : X) : Fin n → ℂ :=
 omit [LieGroup G] [CompleteSpace X] in
 theorem band_smooth (d : Fin n → Line a) : ContDiff ℝ ∞ (band d) :=
   contDiff_pi.mpr fun j => (d j).sm
+
+def bandStructure (d : Fin n → Line a) : ComplexStructure (Fin n → ℂ) :=
+  ComplexStructure.pi (fun i => (d i).j)
 
 def bandRep (d : Fin n → Line a) : SmoothRepresentation G (Fin n → ℂ) :=
   diagonalRepresentation (fun j => (d j).χ)
@@ -224,7 +241,7 @@ namespace DegreeProblem
 variable (F : DegreeProblem a Y)
 
 def slot (d : Fin n → Line a) : DegreeProblem a (Y × (Fin n → ℂ)) :=
-  F.row (bandRep d) (band d) (band_equiv d) (band_smooth d)
+  F.row (bandStructure d) (bandRep d) (band d) (band_equiv d) (band_smooth d)
 
 /-- Problem from a slot and an additional line. -/
 def close (d : Fin n → Line a) (z : Line a) : DegreeProblem a (Target Y n) :=
@@ -241,13 +258,18 @@ theorem close_lin (d : Fin n → Line a) (z : Line a) (g : G) (w : Target Y n) :
     ((F.representation.lin g w.1.1, (bandRep d).lin g w.1.2), z.rep.lin g w.2) :=
   rfl
 
+theorem close_jy (d : Fin n → Line a) (z : Line a) (w : Target Y n) :
+    (F.close d z).jy w =
+    ((F.jy w.1.1, fun i => (d i).j (w.1.2 i)), z.j w.2) :=
+  rfl
+
 /-- Swap last row across an edge of the string, preserving degree. -/
 theorem deg_swap (d d' : Fin n → Line a) (j : Fin n)
     (h : ∀ i, i ≠ j → d i = d' i)
     (ht : (F.close d (d' j)).ContainsZeros) :
     (F.close d (d' j)).absoluteDegree? = (F.close d' (d j)).absoluteDegree? := by
   apply (F.close d (d' j)).post (b' := (F.close d' (d j)).representation)
-    (f' := (F.close d' (d j)).equation) ht (swap j)
+    (f' := (F.close d' (d j)).equation) (j' := (F.close d' (d j)).jy) ht (swap j)
   · intro g w
     rw [close_lin, close_lin]
     apply swap_eq
@@ -263,6 +285,13 @@ theorem deg_swap (d d' : Fin n → Line a) (j : Fin n)
     refine swap_eq j _ _ rfl (fun i hi => ?_) rfl rfl
     change (d i).r x = (d' i).r x
     rw [h i hi]
+  · intro w
+    rw [close_jy, close_jy]
+    refine swap_eq j _ _ rfl (fun i hi => ?_) ?_ rfl
+    · dsimp only
+      rw [h i hi, swap_coord j w hi]
+    · dsimp only
+      rw [swap_coord_j]
 
 end DegreeProblem
 end CharacterProduct

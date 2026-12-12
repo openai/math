@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.AlgebraicIndependenceEPi",
+  "solution_module": "OAI.NumberTheory.Transcendence.Exponential.EulerPi",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

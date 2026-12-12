@@ -1,4 +1,4 @@
-# [Almost-everywhere Fourier convergence in $L\log L$](paper.pdf)
+# [Almost-everywhere Fourier convergence in L log L](paper.pdf)
 
 **Author:** OpenAI
 

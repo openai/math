@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.ZagierMZV",
+  "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

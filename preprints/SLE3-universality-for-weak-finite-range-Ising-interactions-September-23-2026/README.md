@@ -1,4 +1,4 @@
-# [$\mathrm{SLE}_3$ universality for weak finite-range Ising interactions](paper.pdf)
+# [SLE₃ universality for weak finite-range Ising interactions](paper.pdf)
 
 **Author:** OpenAI  
 **Date:** September 23, 2026

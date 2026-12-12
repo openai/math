@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.UnboundedVojta",
+  "solution_module": "OAI.NumberTheory.Vojta.Unbounded.RelativeTruncatedHeight",
+  "theorem_names": [
+    "OAI.NumberTheory.Vojta.Unbounded.relative_truncated_height_inequality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

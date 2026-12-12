@@ -1,0 +1,1706 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{needspace}
+\let\mathscr\mathcal
+\usepackage{float}
+\usepackage[hyphens]{url}
+\providecommand{\R}{\mathbb R}
+\providecommand{\Qbar}{\overline{\Q}}
+\providecommand{\poly}{\mathrm{poly}}
+\providecommand{\negl}{\mathrm{negl}}
+\providecommand{\id}{\operatorname{id}}
+\providecommand{\rk}{\operatorname{rk}}
+\providecommand{\dist}{\operatorname{dist}}
+
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Algebraic independence of odd zeta values}}
+%
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+% Keep the shared theorem counter in PDF destinations on newer LaTeX releases.
+\usepackage{etoolbox}
+\patchcmd{\lemma}{{lemma}}{{theorem}}{}{}
+\patchcmd{\proposition}{{proposition}}{{theorem}}{}{}
+\patchcmd{\corollary}{{corollary}}{{theorem}}{}{}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\dR}{\mathrm{dR}}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Gr}{Gr}
+\title[Algebraic independence of odd zeta values]{\large Algebraic independence of odd zeta values}
+\author{OpenAI}
+\date{December 9, 2026}
+\hypersetup{pdfauthor={OpenAI}}
+%
+\makeatletter
+\def\l@section{\@tocline{1}{3pt}{0pt}{}{\bfseries}}
+\def\l@subsection{\@tocline{2}{0pt}{1.7em}{3.3em}{}}
+\let\article@title\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\article@title}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\editiondate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+  \begingroup\centering
+  \large\authors\par
+  \vskip 4pt\normalfont\normalsize\editiondate\par
+  \endgroup}
+\makeatother
+\renewcommand{\thepart}{\Roman{part}}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\displaywidowpenalty=5000
+\newcommand{\nextpart}{\par\ifdim\pagetotal>.68\textheight\clearpage\else\bigskip\fi}
+%
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}%
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\makeatother
+
+\begin{document}
+\begin{abstract}
+We prove that \(\pi,\zeta(3),\zeta(5),\ldots\) are algebraically
+independent over \(\overline{\Q}\). We also prove that the multiple
+zeta values indexed by words in \(2\) and \(3\), including the
+empty word, form a basis for the algebra of multiple zeta values
+over either \(\Q\) or \(\overline{\Q}\). In particular, its dimension
+in weight \(w\) is the coefficient of \(t^w\) in
+\(1/(1-t^2-t^3)\), as Zagier conjectured over \(\Q\).
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+\section{Introduction}\label{sec:intro}
+
+Euler's formula for \(\zeta(2n)\) expresses it as a rational
+multiple of \(\pi^{2n}\) for every \(n\ge1\)
+\cite[\S\S16--18]{Euler}, \cite[(4)]{GonECM}. Do these formulas account for
+all polynomial relations over \(\Q\) among \(\pi\) and the values
+of the Riemann zeta function at the integers \(2,3,\ldots\)?
+Eliminating the even values gives the algebraic independence
+conjecture recorded by Waldschmidt~\cite[Conjecture~3.17]{Wal}.
+We prove the equivalent assertion over \(\overline{\Q}\).
+Indeed, given a nonzero polynomial over a number field, apply
+each embedding of the field into \(\overline{\Q}\) to its coefficients.
+The product of the resulting polynomials has rational coefficients,
+is nonzero and vanishes wherever the original polynomial vanishes.
+
+\begin{theorem}\label{thm:headline}
+The numbers \(\pi,\zeta(3),\zeta(5),\zeta(7),\ldots\)
+are algebraically independent over \(\overline{\Q}\).
+\end{theorem}
+
+\subsection{The Hoffman basis and Zagier's conjecture}
+Products of zeta values lead naturally to multiple zeta values.
+For instance, separating the diagonal from the two triangles in
+the double sum for \(\zeta(3)^2\) gives
+\[
+  \zeta(3)^2=2\zeta(3,3)+\zeta(6).
+\]
+In general, for an \emph{admissible} index \(u=(n_1,\ldots,n_r)\),
+meaning that the \(n_i\) are positive integers and \(n_r\ge2\), we put
+\[
+ \zeta(u)=\sum_{0<m_1<\cdots<m_r}
+     \frac{1}{m_1^{n_1}\cdots m_r^{n_r}}.
+\]
+Its \emph{weight} is \(n_1+\cdots+n_r\). In a product, order
+the two sets of summation indices together and add the exponents
+whenever two indices coincide. Each resulting multiple zeta
+value has weight the sum of the two weights. Thus polynomial relations
+among \(\zeta(2),\zeta(3),\zeta(5),\ldots\) can be studied as
+linear relations among multiple zeta values.
+
+Hoffman conjectured that in each weight the values indexed by
+words in \(2\) and \(3\) span over \(\Q\)
+\cite[\S6, Conjecture~C]{Hoffman}. Brown proved this by constructing
+a basis of motivic multiple zeta values~\cite[Theorem~1.1]{Br},
+\cite[Theorem~1.5 and Corollary~1.6]{BrI}. Brown attributes
+the conjecture that these numerical values form a basis over
+\(\Q\) to Hoffman~\cite[Conjecture~3.3]{BrI}.
+We prove that the numerical Hoffman values are linearly independent, even across weights.
+We include the empty word, of weight zero and value \(1\).
+
+\begin{theorem}\label{thm:hoffman}
+Let \(E=\Q\) or \(\overline{\Q}\). The Hoffman family
+\(\bigl(\zeta(u)\bigr)_{u\in\{2,3\}^*}\) is an \(E\)-basis of
+the \(E\)-algebra of multiple zeta values. In each weight \(w\)
+the corresponding subfamily is a basis for the \(E\)-span of
+all multiple zeta values of weight \(w\).
+\end{theorem}
+
+In particular, the weight gives a grading on the numerical
+algebra over either field. Over \(\Q\) this was predicted by
+Hoffman and Goncharov
+\cite[\S6, Conjecture~A]{Hoffman}, \cite[Conjecture~1.1(a)]{GonECM}.
+To compute the dimension \(d_w\) in weight \(w\) over either
+field, separate the
+nonempty Hoffman words according to their last letter. This gives
+\(d_w=d_{w-2}+d_{w-3}\) for \(w\ge1\), with \(d_0=1\) and
+\(d_j=0\) for \(j<0\). Equivalently,
+\begin{equation}\label{eq:zagier}
+     \sum_{w\ge0}d_w t^w=\frac{1}{1-t^2-t^3}.
+\end{equation}
+Zagier conjectured this formula over \(\Q\)~\cite[p.~978, (2)]{Zag23}.
+Zagier credits discussions with Drinfeld, Kontsevich and Goncharov
+\cite[\S9, p.~509]{ZagECM}. The upper bound was proved by
+Terasoma and Goncharov~\cite[Theorem~1.2]{Terasoma},
+\cite[Theorem~1.2]{GonECM}, \cite[p.~978, (3)]{Zag23}.
+
+In weight twelve, for example~\cite[p.~978]{Zag23},
+\cite[Example~1.3]{GonECM},
+there are \(2^{10}\) admissible indices, since subtracting one
+from the last entry identifies them with the compositions of
+eleven. The basis has just twelve elements. Their indices are
+the word of six twos, the word of four threes and the ten
+permutations of \((2,2,2,3,3)\).
+
+\subsection{Irrationality and linear independence}
+Apéry proved that \(\zeta(3)\) is irrational~\cite{Apery}.
+The work of Rivoal and Ball--Rivoal
+\cite[Theorem~1]{Rivoal}, \cite[Theorem~1]{BallRivoal}
+showed that infinitely many odd zeta values are irrational.
+They bounded the dimension of the rational span of
+\(1,\zeta(3),\zeta(5),\ldots,\zeta(s)\) from below by a constant
+times \(\log s\) for large odd \(s\). Fischler improved this
+lower bound to a constant times \(\sqrt{s/\log s}\)
+\cite[Theorem~1]{Fischler}.
+
+Such bounds leave open which individual values are irrational.
+Zudilin proved that at least one of \(\zeta(5),\zeta(7),\zeta(9)\)
+and \(\zeta(11)\) is irrational
+\cite{Zudilin}, \cite[Theorem~3]{ZudilinProof}.
+For sufficiently large odd \(s\), at least
+\(2.78\sqrt{s\log\log s/\log s}\) of the values
+\(\zeta(3),\zeta(5),\ldots,\zeta(s)\) are
+irrational~\cite[Theorem~1.1]{FLSZ}.
+Two preprints report proofs that \(\zeta(5)\) is irrational
+\cite[Theorem~1.1]{Fauzan}, \cite[Theorem~3.1]{Davidson}.
+For a comparison of the two arguments see~\cite[\S3.2]{Davidson}.
+
+Lai combines the Hankel determinant method
+of~\cite{Fauzan} with simultaneous approximations by Zudilin and by
+Dauguet and Zudilin to obtain rational linear independence
+of \(1,\zeta(3),\zeta(4)\)~\cite[Theorem~1.6 and the following paragraph]{LaiTriple}.
+Leibtag et al.\ report a different proof~\cite[Theorem~1]{LBK}.
+A Lean formalization of the linear independence of
+\(1,\zeta(2),\zeta(3)\) over \(\Q\) is reported in~\cite{QTang}.
+Theorem~\ref{thm:headline} gives linear independence over
+\(\overline{\Q}\) of all distinct monomials in \(\pi\) and the
+odd zeta values.
+
+\subsection{Outline of the proof}
+Brown's algebra \(\mathcal H\) of motivic multiple zeta values
+comes with a homomorphism \(\mathrm{per}\) to \(\R\) taking
+\(\zeta^{\mathfrak m}(u)\) to \(\zeta(u)\). Both the basis theorem
+and the algebraic independence of the elements
+\(\zeta^{\mathfrak m}(2),\zeta^{\mathfrak m}(3),
+\zeta^{\mathfrak m}(5),\ldots\) hold in \(\mathcal H\)
+\cite[Theorem~1.1 and (3.6)]{Br}. For example, in weight six the
+motivic basis has indices \((2,2,2)\) and \((3,3)\).
+Knowing that these two elements are linearly independent in \(\mathcal H\)
+does not tell us whether the ratio of their numerical values is
+algebraic. More generally, either a new relation in one weight
+or cancellation between weights would give a nonzero element in the kernel of
+\[
+   \mathrm{per}\colon k\otimes_{\Q}\mathcal H\longrightarrow\C,
+   \qquad k=\overline{\Q}.
+\]
+We prove that this map is injective. For the relation of this
+problem to the period conjecture, see Deligne and Goncharov
+\cite[\S\S5.20, 5.25--5.27]{DG} and Brown
+\cite[Conjectures~3.2--3.4]{BrI}.
+
+The geometric interpretation of \(\mathrm{per}\) begins with
+Kontsevich's representation of multiple zeta values by iterated
+integrals~\cite[\S9, p.~510]{ZagECM}.
+For example,
+\[
+ \zeta(3)=\int_{0<t_1<t_2<t_3<1}
+       \frac{dt_1}{1-t_1}\frac{dt_2}{t_2}\frac{dt_3}{t_3}.
+\]
+The path is always the unit interval, with specified tangents at
+the missing points \(0,1\) of the thrice-punctured projective line.
+Only the word of differential forms changes. Its length is the
+weight of the multiple zeta value.
+
+Now fix a weight bound \(N\). In Section~\ref{sec:system} we
+interpret the motivic values of weight at most \(N\) as regular
+functions on a variety \(T_N\) over \(k\). We keep the functions
+on paths represented in de Rham realization by words of length
+at most \(N\), together
+with the Tate line whose period is \(2\pi i\). The points of
+\(T_N\) are the isomorphisms from Betti to de Rham realization
+that respect the motivic tensor relations on these objects.
+Integration gives one such point
+\(P_N\). The period map evaluates the functions there. If
+\(H_N\) is the group of Betti tensor automorphisms, then
+\(T_N(\C)=P_N H_N(\C)\). It therefore suffices to prove that
+any equation over \(k\) satisfied by \(P_N\) holds throughout
+this orbit.
+
+The arithmetic input is the orbit bound in
+\emph{Monodromy and algebraic relations among periods}
+\cite[\S1 and Theorem~7.3]{Estimates}.
+In Betti coordinates, let \(G_{\Q_2}\) be the identity component
+of the Zariski closure of the \(2\)-adic Galois image. For
+systems presented in the cohomology of smooth varieties as in
+that bound, the group descends to a group \(G\) over \(\Q\).
+The bound says that every polynomial equation over \(k\)
+satisfied by \(P_N^{-1}\) holds on \(G(\C)P_N^{-1}\).
+Inversion takes this left orbit to \(P_NG(\C)\). After clearing
+powers of the determinant, we deduce that every polynomial
+equation over \(k\) satisfied by \(P_N\) holds on \(P_NG(\C)\).
+It remains to show that the bound applies and that \(G=H_N\).
+
+The endpoints of the path are punctures. To apply the orbit
+bound we first express the path's
+truncations in terms of paths between ordinary rational points.
+We realize the latter in smooth affine cohomology
+(Section~\ref{sec:paths}).
+
+For density we return to the original path, whose motive is
+unramified over \(\Z\). The action on the Tate line gives a
+quotient of \(H_N\) isomorphic to the multiplicative group.
+The kernel of this action is unipotent. The cyclotomic
+character already gives a Zariski dense image in the quotient.
+If the Zariski closure of the Galois image met the kernel in a
+proper subgroup, the image of this subgroup in the abelianization
+of the kernel would still be proper. We could then choose a
+nonzero linear form in a single character space vanishing on
+that image. It would give a nonsplit extension of Tate lines
+over \(\Q_2\) as representations of \(H_N\) which would split
+on restriction to the Galois group.
+Section~\ref{sec:density} excludes this by comparing extension
+classes modulo all powers of \(2\). This proves \(G=H_N\).
+Since every proposed relation involves only finitely many indices,
+letting \(N\) vary gives injectivity and hence both theorems
+(Section~\ref{sec:eval}).
+
+\par\medskip
+\noindent\begin{minipage}{\textwidth}
+\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\end{minipage}\par\medskip
+
+\section{Multiple zeta values as periods}\label{sec:system}
+
+Our aim is to express the period map in bounded weight
+as evaluation of matrix coefficients of a single motive.
+
+\subsection{The comparison torsor}
+
+We work in the rational category of mixed Tate motives over \(\Q\).
+Its objects are successive extensions of Tate objects. The weight of
+\(\Q(n)\) is \(-2n\). The weight filtration is exact and compatible
+with tensor products. We use the Betti and filtered de Rham
+realizations of Deligne and Goncharov
+\cite[Sections~1--2, especially Sections~2.9--2.11]{DG}.
+We extend the de Rham fiber functor to \(k\) for the purpose of
+testing polynomial relations.
+
+Let \(\mathcal C\) be the full tensor subcategory generated by
+a finite list of objects, allowing
+finite direct sums, duals and subquotients. Let \(\omega_B\) be
+the rational Betti functor and \(\omega_{\dR}\) the de Rham
+functor over \(k\). We take comparison in the direction
+\(P_{\mathcal C}\colon \omega_B\otimes_{\Q}\C\to
+\omega_{\dR}\otimes_k\C\). We use the same letter for
+its matrix on a generator. On homology its entries are integrals,
+with cycles indexing columns. On the dual the matrix is
+\((P_{\mathcal C}^{-1})^{\mathsf t}\).
+For example, on the Tate line \(\Q(1)=H_1(\Gm)\) the positive Betti loop
+and the de Rham coordinate \(dz/z\) give the entry \(2\pi i\).
+
+The Betti group over \(\Q\) and the comparison torsor over \(k\) are
+\[
+ H_{\mathcal C}=\operatorname{Aut}^{\otimes}(\omega_B|_{\mathcal C}),
+ \qquad
+ T_{\mathcal C}=\operatorname{Isom}^{\otimes}
+    (\omega_B|_{\mathcal C}\otimes_{\Q}k,\omega_{\dR}|_{\mathcal C}).
+\]
+Thus a point of \(T_{\mathcal C}\) identifies the two
+realizations compatibly with all morphisms and tensor products.
+
+The direct sum of the generating list is a tensor generator.
+Tannakian duality identifies \(\mathcal C\) with the rational
+representations of \(H_{\mathcal C}\)
+\cite[Theorems~2.11 and~3.2, Propositions~2.20(b) and~2.21]{DM}.
+Consequently the Betti group is closed in the general linear group
+of this generator. Any two comparison isomorphisms differ by
+composition on the right with a unique Betti automorphism.
+Thus \(T_{\mathcal C}\) is a right \(H_{\mathcal C,k}\)-torsor
+with complex points \(P_{\mathcal C}H_{\mathcal C}(\C)\),
+closed in the space of isomorphisms on the generator.
+
+\subsection{Multiple zeta values as matrix coefficients}
+
+Write \(\mathrm{MZV}\) for the set of numerical multiple zeta
+values. We use Brown's graded rational algebra \(\mathcal H\)
+of motivic multiple zeta values, in which
+\(\zeta^{\mathfrak m}(2)\ne0\). It is a subalgebra of the
+rational motivic period ring of \(\mathrm{MT}(\Z)\), the mixed Tate
+subcategory unramified over \(\Z\)
+\cite[Section~1.3 and Equation~(1.5)]{BrI},
+\cite[Sections~1.6 and~2]{DG}.
+
+For an object \(M\) of \(\mathcal C\), a de Rham vector \(v\)
+and a Betti covector \(\gamma\) of \(M\) give the function
+\begin{equation}\label{eq:coefficient}
+  A\longmapsto\langle\gamma,A_M^{-1}v\rangle
+  \qquad (A\in T_{\mathcal C}).
+\end{equation}
+Here \(A_M\) goes from Betti to de Rham, whereas Brown uses the
+opposite direction. Inversion on the space of isomorphisms is
+regular, so \eqref{eq:coefficient} is a regular function on
+\(T_{\mathcal C}\). It can equally be read as a coefficient of
+\(A_{M^\vee}\).
+
+Take \(Y=\mathbb P^1\setminus\{0,1,\infty\}\) and let
+\(\Pi(y,x)\) denote the unipotent torsor of paths on \(Y\) from
+\(x\) to \(y\). For the unit interval we use Deligne's tangential
+basepoints~\cite[\S4.3]{DG}, the tangent vectors \(x=+1_0\)
+at \(0\) and \(y=-1_1\) at \(1\).
+Deligne and Goncharov construct the coordinate ring of this
+torsor as an ind-object of \(\mathrm{MT}(\Z)\)
+\cite[\S\S5.3, 5.8, with \(N=1\) there]{DG}. For \(N\ge1\) put
+\[
+       M_N=W_{2N}\mathcal O\bigl(\Pi(-1_1,+1_0)\bigr),
+\]
+where \(W\) is the motivic weight filtration. In de Rham
+realization the coordinate ring has a basis of words in
+\(\alpha=dt/(1-t)\) and \(\beta=dt/t\). Each letter contributes
+two to the motivic weight, so \(\omega_{\dR}(M_N)\) has as basis the words
+of length at most \(N\). In particular it is finite-dimensional.
+
+Evaluation of Betti functions on the path along the unit
+interval gives a covector \(\gamma\) of \(M_N\).
+For an admissible index \(u=(n_1,\ldots,n_r)\) of weight at most
+\(N\), take as de Rham vector the word
+\[
+               v=\alpha\beta^{n_1-1}\cdots\alpha\beta^{n_r-1}.
+\]
+The exponents denote repetition, and the variables of integration
+increase from left to right. With these choices
+\eqref{eq:coefficient} represents \(\zeta^{\mathfrak m}(u)\)
+and takes the value \(\zeta(u)\) at comparison
+\cite[\S\S3.7--3.13, 5.16 and Proposition~5.17]{DG},
+\cite[(2.5), Definitions~2.3 and 2.3.1]{BrI}. Deligne and Goncharov write
+the first differential on the right and use \(dt/(t-1)=-\alpha\).
+For Kontsevich's integral representation see~\cite[\S9, p.~510]{ZagECM}.
+
+We can check the index convention by integrating up to
+\(z\in(0,1)\). The resulting series is the defining nested sum
+with an extra factor \(z^{m_r}\). Indeed, appending
+\(\beta\) divides each term by \(m_r\), since we integrate
+\(t^{m_r-1}\) from \(0\) to \(z\). Appending \(\alpha\) introduces
+a new index by the identity
+\[
+ \int_0^z\frac{t^{m_r}}{1-t}\,dt
+   =\sum_{m_{r+1}>m_r}\frac{z^{m_{r+1}}}{m_{r+1}}.
+\]
+Starting with the empty word and \(m_0=0\)
+gives the formula by induction. Since \(n_r\ge2\), the sum
+converges at \(1\), and monotone convergence gives the stated
+integral as \(z\) tends to \(1\).
+
+Let \(\mathcal C_N\) be the tensor subcategory generated by
+\(V_N=M_N\oplus\Q(1)\). We write \(H_N,T_N,P_N\) for its Betti
+group, comparison torsor and comparison point. Restricting tensor
+isomorphisms from \(\mathrm{MT}(\Z)\) to \(\mathcal C_N\)
+gives a map of torsors. By \eqref{eq:coefficient} every motivic
+multiple zeta value of weight at most \(N\) is the pullback of
+a function on \(T_N\). A polynomial in any finite list of
+these values thus comes from a single \(T_N\), by taking
+\(N\) at least as large as the weight of each entry in the list.
+It suffices to prove that evaluation at \(P_N\) is injective
+on \(k[T_N]\) for every \(N\ge1\).
+
+\section{Realizing paths in smooth affine cohomology}\label{sec:paths}
+
+To apply the orbit bound~\cite[\S\S5.3, 7 and 8.1]{Estimates}
+we need a cohomological construction of \(V_N\) compatible
+with the Betti mixed Hodge structure, de Rham comparison and
+the \(2\)-adic Galois action. There are two obstacles.
+The interval has endpoints outside the open curve. Replacing
+them by ordinary points gives us Beilinson's description of
+truncated paths by relative cohomology, but the divisor in
+that description has crossings. We remove the second obstacle
+by realizing the relative group, up to a Tate twist, as a
+summand of the ordinary cohomology of a smooth affine variety.
+
+\subsection{Ordinary and tangential endpoints}\label{sub:path-generators}
+
+Take \(Y=\mathbb A^1\setminus\Sigma\) with \(\Sigma=\{0,1\}\)
+or \(\{0\}\). For ordinary endpoints \(o,r\in Y(\Q)\), let
+\(T_{\le j}(o,r;\Sigma)\), for \(j\ge0\), denote the motive
+of functions of length at most \(j\) on \(\Pi(r,o)\).
+Its de Rham coordinates on paths are Chen's iterated integrals
+of at most \(j\) forms~\cite[\S\S3.11--3.13]{DG}. Comparison on the dual of
+\(T_{\le j}(o,r;\Sigma)\) takes a Betti path to the vector
+of these integrals, in the same direction
+as on relative homology.
+
+We follow Deligne and Goncharov's account of Beilinson's theorem
+on truncated paths~\cite[Proposition~3.4 and \S\S3.6--3.13]{DG}.
+For Wojtkowiak's contribution to the cosimplicial description
+see~\cite[end of \S3.12]{DG} and~\cite[proof of Theorem~2.1]{BrI}.
+In this model the degree-\(s\) space is \(Y^s\),
+with a point in degree zero. The cofaces insert \(o\), repeat a
+coordinate, or insert \(r\), in that order. The codegeneracies
+forget coordinates. To obtain the normalized \emph{bar construction}
+through length \(j\), apply motivic cochains, divide out degenerate
+terms and retain degrees \(0\le s\le j\). The total degree
+of a cochain of degree \(q\) on \(Y^s\) is \(q-s\). The
+endpoint cofaces remain distinct labels even when \(o=r\).
+
+For the filtration by length, the quotient at \(s\) is the
+\(s\)-fold tensor power of the reduced cochains, shifted by
+\([s]\). Indeed, by K\"unneth the degeneracies insert the unit
+in one tensor factor, so dividing them out replaces each factor
+by the cofiber of \(\Q(0)\to C^*(Y)\). For a punctured line
+the residue map identifies this cofiber with
+\(\Q(-1)[-1]\otimes\Q[\Sigma]\), where \(\Q[S]\) denotes the
+rational vector space with basis \(S\). Thus
+\[
+  \Gr_s^{\rm length}T_{\le j}(o,r;\Sigma)=
+       \Q(-s)\otimes\Q[\Sigma^s].
+\]
+The shifts cancel, so every quotient, and hence the total
+complex, lies in the heart of the mixed Tate \(t\)-structure.
+In particular the length filtration here agrees with the weight
+filtration indexed by \(2s\).
+
+\paragraph{Tangential endpoints.}
+Return to \(\Sigma=\{0,1\}\). A tangential basepoint is a nonzero
+tangent vector at a puncture. For a rational basepoint of this kind,
+Deligne and Goncharov
+\cite[Theorem~4.4 and \S\S4.5--4.11]{DG} recover a path to it
+from the transported local monodromy and the image of the path
+in a Kummer torsor.
+
+Choose distinct ordinary points \(x,z\in Y(\Q)\). First
+consider the loops based at \(x\). We write products with
+the path traversed first on the right.
+The map \((p,q)\mapsto p^{-1}q\) from two copies of
+\(\Pi(z,x)\) to the loop group \(\Pi(x,x)\) is surjective, as one
+sees after trivializing the torsor. Loop functions therefore
+embed in the tensor square of the path functions. Linear
+functions on the Lie algebra are obtained as a subquotient.
+Indeed, the continuous
+dual of the Lie algebra of \(\Pi(x,x)\) is the augmentation ideal
+of its function algebra modulo the square of that ideal.
+
+Let \(y\) be a rational tangential basepoint at a puncture
+\(a\). For \(p\in\Pi(y,x)\), transport
+the local monodromy at \(a\) back along \(p^{-1}\). On Lie
+algebras this gives a map from \(\Q(1)\) to \(\Lie \Pi(x,x)\),
+hence a point of \(\Lie \Pi(x,x)(-1)\).
+By~\cite[Lemmas~4.5--4.7]{DG} this map identifies the quotient
+of \(\Pi(y,x)\) by local monodromy with a closed subscheme of
+\(\Lie \Pi(x,x)(-1)\). Winding around \(a\) does not change the
+transported generator. In the completed free Lie algebra the
+centralizer of a free generator is its span, so this is the
+only ambiguity. The completion matters here. At any one
+finite truncation the whole top degree is central.
+Thus functions on the quotient in the limit are generated by the
+linear functions on the twisted Lie algebra.
+
+To recover the missing winding, keep \(a\) and one other puncture \(b\), and
+send them to \(0,\infty\) in a coordinate \(u\). The resulting
+path torsor on \(\Gm\) is the Kummer torsor for
+\(du(y)/u(x)\). The choice of a logarithm of this ratio detects
+winding around \(a\), since local monodromy maps isomorphically
+to the unipotent loop group of \(\Gm\). The Kummer torsor has
+ordinary endpoints \(1\) and \(du(y)/u(x)\), and is split if
+the ratio is one. On each fiber of the quotient by local monodromy,
+the map to the Kummer torsor is equivariant for this isomorphism
+of loop groups. Thus \(\Pi(y,x)\) is the product of the quotient
+and the Kummer torsor~\cite[\S4.8 and Lemma~4.9]{DG}.
+
+For two tangential endpoints \(y_0,y_1\), take paths \(p_i\)
+from \(x\) to \(y_i\). The map \((p_0,p_1)\mapsto p_1p_0^{-1}\)
+is surjective onto \(\Pi(y_1,y_0)\), so pullback on functions
+is again injective. Deligne and Goncharov show that these maps are motivic by working with
+realizations at all embeddings of the field of definition
+\cite[\S\S2.14--2.15 and 4.4--4.11]{DG}. The function algebras
+are unions of finite-dimensional subobjects. In taking a quotient, we can lift
+a basis of any prescribed finite subobject into a single
+finite-dimensional subobject of the source and take the
+inverse image there. Consequently any
+finite truncation is a subquotient of a tensor construction
+using finitely many ordinary path truncations and Tate lines.
+
+For the unit interval take \(x=1/2\) and \(z=-1\).
+For both tangents take \(b=\infty\), with
+\(u=t\) at zero and \(u=1-t\) at one. Both ratios are \(2\),
+so the auxiliary paths on \(\Gm\) have endpoints \(1,2\).
+These auxiliary objects need not be unramified over \(\Z\).
+We use them only to present \(V_N\).
+
+\subsection{Compatibility of the realizations}\label{sub:residual-etale}
+
+The length quotients of the bar construction are sums of Tate lines.
+Comparing the graded pieces alone would tell us nothing about
+the extensions between them. We use comparison on the diagram
+of cochains itself, and naturality for the motivic morphisms
+of Section~\ref{sub:path-generators}.
+For rational étale realization see Cisinski and Déglise
+\cite[\S7.2, Theorem~7.2.24]{CDe} and, under Hypothesis~6.5
+of his paper, Ayoub \cite[\S\S5 and~9, Definition~9.6]{AyoubEt}.
+
+\begin{lemma}[Étale realization and integral extensions]\label{lem:etale-realization}
+For a number field $F_0\subset k$ and any prime $p$, the $p$-adic
+\'etale realization on rational mixed Tate motives over $F_0$ is an
+exact tensor functor to continuous Galois representations. Its
+underlying fiber functor is identified with the Betti functor tensored
+with \(\Q_p\). On finite diagrams constructed from the cochains
+of smooth separated schemes of finite type over \(F_0\),
+realization and comparison agree with those on ordinary
+étale and singular cochains, before taking total complexes.
+
+If an extension of $\Q$ by $\Q(n)$, $n\ge1$, comes from
+\(c\in H^1_{\rm mot}(F_0,\Z(n))\), its realized class has a
+lift to \(H^1(F_0,\Z_p(n))\) whose reduction modulo each
+\(p^a\) is the étale image of \(c\bmod p^a\). Under comparison
+the standard generator of the integral Betti lattice of \(\Q(n)\)
+maps to a \(\Z_p\)-basis of \(\Z_p(n)\).
+\end{lemma}
+
+Appendix~\ref{app:etale} gives the proof. We use the assertion
+on diagrams here and the assertion on extensions in
+Section~\ref{sec:density}.
+
+\subsection{Relative cohomology at distinct endpoints}\label{sub:path-pair}
+
+Fix distinct ordinary endpoints \(o,r\in Y(\Q)\). For
+\(j\ge1\) let \(D_j\) be the following divisor in \(Y^j\).
+\begin{equation}\label{eq:path-faces}
+ D_j=\{t_1=o\}\ \cup\
+          \bigcup_{i=1}^{j-1}\{t_i=t_{i+1}\}\ \cup\ \{t_j=r\}.
+\end{equation}
+A path \(\gamma\colon[0,1]\to Y(\C)\) from \(o\) to \(r\)
+gives a relative \(j\)-cycle by sending \(0\le u_1\le\cdots\le u_j\le1\)
+to \((\gamma(u_1),\ldots,\gamma(u_j))\). In Figure~\ref{fig:path-faces} each side maps into
+one component of \(D_2\). For piecewise smooth \(\gamma\), integrating the
+pullback of an external product of two forms over the triangle
+oriented by \(du_1\wedge du_2\) gives their iterated integral.
+
+\begin{figure}[htb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(208,110)(-58,-12)
+  \linethickness{.65pt}
+  \put(0,0){\line(0,1){80}}
+  \put(0,80){\line(1,0){80}}
+  \put(0,0){\line(1,1){80}}
+  \put(0,0){\circle*{3}}
+  \put(0,80){\circle*{3}}
+  \put(80,80){\circle*{3}}
+  \put(-6,0){\makebox(0,0)[r]{\small \((0,0)\)}}
+  \put(-6,80){\makebox(0,0)[r]{\small \((0,1)\)}}
+  \put(86,80){\makebox(0,0)[l]{\small \((1,1)\)}}
+  \put(-8,40){\makebox(0,0)[r]{\(t_1=o\)}}
+  \put(40,91){\makebox(0,0){\(t_2=r\)}}
+  \put(45,35){\makebox(0,0)[l]{\(t_1=t_2\)}}
+\end{picture}
+\caption{The simplex \(0\le u_1\le u_2\le1\). The vertices
+are labeled in the \(u\)-coordinates. The sides are labeled
+by the equations satisfied by \(t_i=\gamma(u_i)\).}
+\label{fig:path-faces}
+\end{figure}
+
+\begin{proposition}[Beilinson's path construction]\label{prop:path-pair}
+For \(j\ge1\), the relative cohomology \(H^j(Y^j,D_j)\)
+realizes \(T_{\le j}(o,r;\Sigma)\) in the Betti, filtered
+de Rham and étale realizations, compatibly with comparison.
+\end{proposition}
+
+\begin{proof}
+Deligne and Goncharov give Beilinson's construction and
+a functorial normalization~\cite[\S3.3, Propositions~3.4 and~3.10, \S\S3.6--3.13]{DG}.
+We reverse their coordinate order so that the path parameter
+increases from left to right, as in Section~\ref{sec:system}.
+For the integral path interpretation see
+\cite[Theorem~1.1]{Looijenga}.
+The complex of the pair uses many copies of the cochains on
+each \(Y^s\), one for each intersection of faces of that form.
+The bar complex uses just one normalized copy. The comparison
+map sums over intersections and then projects to normalized
+cochains. We show that it is a quasi-isomorphism.
+
+\paragraph{Intersections of faces.}
+Number the components in \eqref{eq:path-faces} from \(0\)
+to \(j\). Each imposes one equality in the chain
+\(o,t_1,\ldots,t_j,r\). The full intersection is empty
+because \(o\ne r\). Omitting a set \(S\) of \(s+1\) equalities
+cuts the chain into \(s+2\) blocks. The first and last blocks
+are fixed. Reading off the \(s\) free coordinates in between
+identifies the intersection with \(Y^s\).
+For \(s>0\), imposing the equality in position \(i\) of the ordered set
+\(S\), starting at position zero, induces the coface
+\(\delta_i\) of the path diagram.
+
+Use the alternating complex of the face intersections,
+augmented by the ambient \(Y^j\), to compute relative cochains.
+Indeed, on the union the closed-cover resolution of the
+constant sheaf is exact on stalks by the augmented simplex
+complex. For the Hodge and de Rham structures, take the
+\v Cech nerve of the proper cover by the disjoint union of
+the faces. Its terms are smooth intersections. Restrict
+cochains to the simplicial subdiagram of weakly increasing
+lists of face labels. This is a quasi-isomorphism since
+on stalks both diagrams resolve the constant sheaf. Removing
+repetitions gives the alternating complex. By functoriality
+and descent it computes the mixed Hodge structure and de Rham
+comparison of the pair~\cite[Example~5.3.7, Proposition~8.1.20
+and \S\S8.3.3--8.3.9]{D3}, \cite[\S3.2.2 and Theorem~3.25]{HW}.
+For the resulting double complex of differential forms on
+the intersections see~\cite[Examples~3.3.4 and~3.3.9]{HMS}.
+
+Write \(B=\{0,\ldots,j\}\setminus S\) for the set of imposed
+faces. In the relative complex take alternating restrictions
+horizontally and \((-1)^{|B|}d\) vertically. Shift by \([j]\).
+The column in degree
+\(-s\) now has a copy of \(C_s=C^*(Y^s)\) for each \(S\)
+of cardinality \(s+1\). We use \((-1)^s d_{C_s}\) vertically
+and \((-1)^{s+i}\delta_i^*\) for deleting
+the element in position \(i\). To obtain these signs from
+the usual order on \(B\),
+multiply the summand by
+\((-1)^{\sum_{b\in B}b+\binom{|B|}{2}}\).
+Indeed, if \(b\) has position \(i\) in \(S\), then \(b-i\)
+labels in \(B\) precede it. Adding \(b\) changes the exponent
+by \(b+|B|\). Including the shift by \(j\) gives sign
+\((-1)^{s+i}\) since \(|B|=j-s\).
+
+\paragraph{Comparison with the normalized bar complex.}
+Sum the copies of \(C_s\) and project to the normalized
+quotient \(NC_s\) by degeneracies. In column \(-s\) of the
+normalized bar we take vertical differential \((-1)^s d\) and,
+for \(s>0\), horizontal differential
+\(\sum_{i=0}^s(-1)^{s+i}\delta_i^*\).
+Thus summation followed by projection is a chain map, since
+deletion in position \(i\) induces the same signed pullback
+for every \(S\).
+
+Starting with the convention of~\cite[\S\S3.6 and~3.11]{DG},
+reverse the \(s\) coordinates and multiply a cochain of degree
+\(q\) by \((-1)^{qs}\). Reversal exchanges the indices \(i\)
+and \(s-i\) in the alternating face sum. The multiplier
+introduces the sign \((-1)^s\) in the vertical differential
+and cancels the factor \((-1)^q\) in the horizontal one.
+
+To prove that the map to the normalized bar is a quasi-isomorphism we group the
+degeneracies according to the degree of the normalized
+cochains from which they arise. By the Dold--Kan decomposition, \(C_s\)
+is a sum of copies of \(NC_h\) indexed by order-preserving
+surjections \([s]\twoheadrightarrow[h]\), where
+\([s]=\{0,\ldots,s\}\).
+Filter both complexes by normalized degree at most \(h\).
+A deletion in the source composes the indexing surjection with
+a face inclusion. If the composite is still surjective, the
+underlying map on \(NC_h\) is the identity. Otherwise it lands
+in a lower filtration step.
+
+On the \(h\)-th quotient of this filtration the target has
+one copy of \(NC_h\) in column \(-h\). The source has a copy
+for every nonempty subset \(S\subseteq[j]\) equipped with
+a weakly increasing labeling by \(0,\ldots,h\) using each
+label at least once. Deletions that lose a label give zero.
+
+In this graded source take the subcomplex spanned by labelings
+in which \(j\) occurs and is the unique element labeled \(h\). On the quotient define
+a contracting homotopy as follows. Append \(j\) with
+label \(h\) when \(j\) is absent
+and take zero when it is present. Deleting the appended
+element has sign \(+1\). The other deletions cancel in pairs or
+land in the subcomplex just set aside. The vertical terms
+cancel because appending \(j\) changes the parity of \(s\). For \(h>0\) that
+subcomplex, with \(j\) removed, is the same calculation for
+\(j-1,h-1\), shifted by one. For \(h=0\) only \(\{j\}\)
+remains. Induction leaves one copy of \(NC_h\), indexed by
+\(\{j-h,\ldots,j\}\) in column \(-h\). The map to the
+graded bar is the identity there. This proves the assertion
+by the finite filtration.
+
+\paragraph{The comparison on the pair.}
+All maps use faces, degeneracies and integral linear
+combinations. Compactify each \(Y^s\) by \((\mathbb P^1)^s\).
+The complement of \(Y^s\) has normal crossings, and the
+coordinate maps pull back forms with logarithmic poles along
+these complements. Summation and normalization act
+within each column, preserving the Hodge filtration and the
+weight filtration with the same column shift on both sides.
+Apply the décalage of the weight filtration after taking
+derived global sections~\cite[\S1.5]{DG}. The map therefore
+respects the filtrations, as well as the cochain comparisons
+and the Galois action.
+Taking degree zero after the shift gives the assertion.
+\end{proof}
+
+\subsection{Suspending the boundary divisors}
+
+For \(j=1\) the divisor \(D_j\) is smooth, as required for
+relative cohomology in the orbit bound. For \(j>1\) its
+components meet. We introduce one equation \(uv=f\) for each
+component \(f=0\). Off that component the fiber is a torus
+\(\Gm\). On it the fiber is a contractible union of two lines.
+Keeping the degree-one cohomology of each torus factor will
+give the desired relative group inside ordinary
+cohomology. For a single smooth hypersurface in affine space,
+compare Kaliman and Zaidenberg's calculation of reduced homology
+\cite[Proposition~4.1]{KalimanZaidenberg}. For the construction
+with one smooth divisor see also~\cite[\S8.1, proof of
+Lemma~8.1]{Estimates}.
+
+\begin{lemma}[Suspension of the path pair]\label{lem:path-suspension}
+Take \(Y,j\) as in Proposition~\ref{prop:path-pair}, with
+\(o,r\) distinct ordinary points. Write \(X=Y^j\) and \(b=j+1\).
+There is a smooth affine variety \(Z\) of dimension \(j+b\)
+over the field of definition with
+\[
+ H^j(X,D_j)(-b)\simeq \epsilon H^{j+b}(Z).
+\]
+Here \(\epsilon\) is an idempotent built from pullbacks by
+algebraic maps. The isomorphism respects the integral Betti
+lattices, the mixed Hodge structures, de Rham comparison and
+the Galois actions in étale cohomology.
+\end{lemma}
+\begin{proof}
+Write the \(b\) components of \(D_j\) as \(f_i=0\),
+using the successive differences in
+\(o,t_1,\ldots,t_j,r\) in an affine coordinate. At a common
+zero of any subset of the \(f_i\), their differentials
+are independent. Indeed,
+the selected edges form disjoint chains with at most one fixed
+endpoint each. Thus the divisor has strict normal crossings.
+Over \(X\) impose \(u_i v_i=f_i\) with \(u_i,v_i\)
+affine coordinates. The resulting variety \(Z\) is affine.
+The Jacobian has full rank, since
+only the equations with \(u_i=v_i=0\) require the base
+differentials. On the open where all \(u_i\ne0\) we get
+\(X\times\Gm^b\). This open is dense by the dimension bound
+on the preimage of \(D_j\), since every fiber has dimension \(b\).
+
+Let \(e_i\colon Z\to Z\) replace \((u_i,v_i)\) by
+\((1,f_i)\). These retractions commute, so
+\(\epsilon=\prod_i(1-e_i^*)\) is an idempotent. On the open
+\(Z^\circ\) where all \(u_i\ne0\), each \(e_i\) sets one torus
+coordinate to \(1\). Write \(Z_D\) for the inverse image of
+\(D_j\). We claim that both arrows
+\[
+ \epsilon H^*(Z)\longleftarrow\epsilon H^*(Z,Z_D)
+  \longrightarrow\epsilon H^*(Z^\circ,Z^\circ\cap Z_D)
+\]
+are isomorphisms. We check them on integral Betti cohomology.
+For the first, over any intersection of components of \(D_j\)
+choose one imposed equality \(f_i=0\). There \(u_i v_i=0\),
+so one can contract both coordinates to zero and then move
+\(u_i\) to one. Thus \(e_i\) is homotopic to the identity
+over the intersection. Applying \(\epsilon\) kills the first
+page of the closed-cover spectral sequence for \(Z_D\), giving
+the first assertion by exactness.
+
+For the second, consider the derived direct images to \(X\)
+of the two relative cochain complexes.
+They agree off \(D_j\). On a small polydisk centered
+on \(D_j\), use the vanishing \(f_i\) as part of the coordinate
+system and trivialize the other factors by their \(u_i\).
+As \(a\) decreases from one to zero, send
+\((u_i,v_i,f_i)\) to \((a u_i,a v_i,a^2 f_i)\) simultaneously
+for all vanishing factors. In the other factors keep \(u_i\)
+fixed and set \(v_i=f_i/u_i\) at the new base point. This
+homotopy preserves the pair and ends inside \(Z_D\).
+On \(Z^\circ\) contract the same base coordinates, now keeping
+every \(u_i\) fixed and setting \(v_i=f_i/u_i\). Thus both
+relative direct images have zero stalk cohomology along \(D_j\).
+This proves the second assertion.
+
+We are left with the pair \((X,D_j)\times\Gm^b\).
+On the \(i\)-th torus factor \(1-e_i^*\) kills \(H^0\)
+and acts as the identity on \(H^1=\Z(-1)\) in integral
+cohomology. K\"unneth therefore gives
+\[
+  \epsilon H^{j+b}(Z^\circ,Z^\circ\cap Z_D)
+       \simeq H^j(X,D_j)\otimes H^1(\Gm)^{\otimes b}.
+\]
+Only maps of pairs and external products enter the comparison,
+so the Betti isomorphisms give the other asserted isomorphisms
+by functoriality and comparison.
+\end{proof}
+
+\paragraph{The presentation of \(V_N\).}
+Proposition~\ref{prop:path-pair} and Lemma~\ref{lem:path-suspension}
+give the required presentation for paths between distinct
+ordinary points. Length zero gives the unit object. To apply
+Section~\ref{sub:path-generators} we must also allow duals.
+For an ordinary path object \(U\) of rank \(d\) we have
+\(U^\vee\simeq\bigwedge^{d-1}U\otimes(\det U)^\vee\),
+and the length quotients show that \(\det U\) is Tate. Thus
+Tate twists, sums, tensors and subquotients suffice to construct
+\(V_N\). Lemma~\ref{lem:etale-realization} ensures compatibility
+of the maps with the Galois action. Start with the
+standard Tate lattices and integral Betti cohomology modulo
+torsion. At each subquotient take saturated intersections
+and quotient lattices. Saturation keeps the quotients free, so
+the sequences remain exact modulo each \(2^a\). The completions
+at \(2\) are Galois-stable by comparison.
+
+\section{Density of the 2-adic Galois image}\label{sec:density}
+
+We now return to \(V_N\) and the tensor category \(\mathcal C_N\)
+it generates. The auxiliary paths need not be unramified, but
+\(V_N\) belongs to \(\mathrm{MT}(\Z)\). In this category the
+only nonsplit extensions of \(\Q(0)\) by \(\Q(n)\) occur for
+\(n=3,5,7,\ldots\)~\cite[\S2.5, p.~956]{Br}, \cite[\S1.1]{BrI}.
+
+The density of the Galois image in the motivic Galois group of
+\(\mathrm{MT}(\Z)\) is recalled by Hain~\cite[p.~25]{Hain}. We give the
+argument for \(V_N\) at the prime \(2\), in the Betti coordinates
+of Section~\ref{sec:system}. The key point is that a nonsplit
+extension must remain nonsplit in étale realization, even when
+we take linear combinations of extension classes over \(\Q_2\).
+
+\subsection{Extensions and the unipotent radical}
+
+Let \(H=H_N\), and let \(U\) be the kernel of the character
+\(H\to\Gm\) given by the action on \(\Q(1)\).
+The image is all of \(\Gm\). Otherwise some positive tensor
+power of \(\Q(1)\) would be trivial, which its weight excludes.
+The kernel acts trivially on the weight quotients, so it is
+unipotent and hence connected in characteristic zero. Thus \(H\)
+is connected and \(U\) is its unipotent radical. Fix a rational
+Levi section \(\Gm\to H\). An element \(t\in\Gm\) acts on \(\Q(n)\) by
+\(t^n\). The characters on \(\Lie U\) are of this form with
+\(n>0\), since the Lie algebra acts by strictly lowering
+the motivic weight.
+
+The abelianization \(U^{\rm ab}=U/[U,U]\) is a vector group.
+Its linear forms can be read off from extensions of Tate lines.
+Deligne and Goncharov's calculation \cite[(A.13.1)]{DG}
+gives, for \(n>0\),
+\begin{equation}\label{eq:tate-ext}
+ \Ext^1_{\mathcal C_N}(\Q(0),\Q(n))
+       \simeq \Hom_{\Gm}(U^{\mathrm{ab}},\Q(n)),
+\end{equation}
+where \(\Hom\) means equivariant group homomorphisms to the
+additive group of the Betti realization of \(\Q(n)\).
+Indeed, split an extension over the Levi torus and lift
+\(1\in\Q(0)\) to a torus-invariant vector \(e\). Then
+\[
+         u\longmapsto u(e)-e\in\Q(n)
+\]
+is additive and independent of the lift, since \(U\) acts trivially
+on \(\Q(n)\). It is equivariant for the torus. Conversely, such
+a map prescribes the action of \(U\) on the torus-split sum, and
+Baer sum adds the maps. Since \(\mathcal C_N\) is full, a splitting
+of one of its extensions in \(\mathrm{MT}(\Z)\) would already be
+a morphism in \(\mathcal C_N\). In particular, only the odd
+characters \(t\mapsto t^n\), \(n\ge3\), occur in \(U^{\rm ab}\).
+
+\subsection{Detecting extensions by 2-adic realization}\label{sub:residual-kummer}
+
+We pass to \(F_0=\Q(i)\) so that the cohomological dimension
+at \(2\) is two. Restriction of rational extension classes is
+injective, since restriction followed by norm is multiplication
+by \([F_0:\Q]\)~\cite[\S2.16]{DG}. In the mixed Tate
+category over \(F_0\) we have
+\[
+ \Ext^1_{\mathrm{MT}(F_0)}(\Q(0),\Q(n))
+       =H^1_{\mathrm{mot}}(F_0,\Q(n))
+\]
+by \cite[\S\S1.1 and 1.6]{DG}. We write \(H^j(F_0,-)\) for
+continuous Galois cohomology.
+
+\begin{lemma}[Injectivity on extensions]\label{lem:higher-kummer}
+For \(n\ge2\), the realization map
+\[
+ \Ext^1_{\mathcal C_N}(\Q(0),\Q(n))\otimes_{\Q}\Q_2
+                 \longrightarrow H^1(F_0,\Q_2(n))
+\]
+is injective.
+\end{lemma}
+
+\begin{proof}
+Put \(B_q^j=H^j_{\rm mot}(F_0,\Z(q))\). By fullness and
+restriction to \(F_0\), independent rational extension classes
+give independent elements of \(B_n^1\otimes\Q\)
+\cite[\S11.2.2]{CD}. Clearing denominators gives integral
+representatives \(c_1,\ldots,c_m\in B_n^1\) of nonzero
+multiples of these classes. We prove below that \(B_n^1\)
+is finitely generated. Let us first see why this suffices.
+
+For each \(a\ge1\) there are maps
+\begin{equation}\label{eq:mod2}
+ B_n^1/2^a B_n^1
+  \lhook\joinrel\longrightarrow H^1_{\rm mot}(F_0,\Z/2^a(n))
+  \xrightarrow{\ \sim\ } H^1(F_0,\Z/2^a(n)).
+\end{equation}
+The first injection comes from the coefficient sequence.
+The second map is the Beilinson--Lichtenbaum comparison,
+a consequence of the norm residue theorem of Rost and Voevodsky.
+The comparison with finite coefficients in degree
+\(r\le q\) and twist \(q\ge0\) applies to every positive modulus \(M\)
+\cite[Theorems~6.16 and~6.17]{Voev}. Indeed, over our field of
+characteristic zero the integral comparison with étale motivic
+cohomology is an isomorphism through degree \(q+1\)
+\cite[\S7.1.7]{CDe}. On each side, cohomology with coefficients
+modulo \(M\) in degree \(r\) is an extension of the \(M\)-torsion
+in degree \(r+1\) by the quotient modulo \(M\) in degree \(r\).
+Comparing the two coefficient sequences gives the assertion.
+Rigidity and the Kummer sequence identify the étale groups
+with Galois cohomology (Appendix~\ref{app:etale}).
+In~\eqref{eq:mod2} we take \(r=1\), \(q=n\) and \(M=2^a\).
+
+By Lemma~\ref{lem:etale-realization} there are integral cocycles
+\(z_i\) representing the realizations of the \(c_i\), whose
+classes reduce to the images in \eqref{eq:mod2}. Suppose
+\(\sum_i b_i z_i\) is the coboundary of \(v\in\Q_2(n)\), with
+\(b_i\in\Q_2\). Scaling by a power of \(2\) makes the \(b_i\)
+and \(v\) integral. Reducing this equality modulo \(2^a\)
+and using injectivity in \eqref{eq:mod2} gives
+\[
+    \sum_i (b_i\bmod 2^a)c_i=0\qquad\text{in } B_n^1/2^a B_n^1
+\]
+for every \(a\). By finite generation,
+\(B_n^1\otimes\Z_2\simeq\varprojlim_a B_n^1/2^a B_n^1\).
+Thus \(\sum_i b_i c_i=0\) in \(B_n^1\otimes\Q_2\).
+The \(c_i\) remain independent under scalar extension from
+\(\Q\) to \(\Q_2\), so all \(b_i=0\).
+
+\paragraph{Finite generation of \(B_n^1\).}
+We show that \(B_n^1\) is a subquotient of the finitely
+generated group \(K_{2n-1}(F_0)\).
+Use the strongly convergent Bloch--Lichtenbaum spectral sequence
+in the form of Friedlander and Suslin~\cite[Theorem~13.6,
+(13.6.1)]{FS},
+\[
+ E_2^{a,b}=B_{-b}^{a-b}\ \Longrightarrow\ K_{-a-b}(F_0).
+\]
+The group \(B_q^j\) vanishes for \(q<0\). For \(j>q\)
+it vanishes because in Bloch's cycle complex computing
+\(\operatorname{CH}^q(F_0,2q-j)\) the simplex of dimension
+\(2q-j<q\) has no cycles of codimension \(q\), and the
+complex is zero in negative degrees~\cite[Example~11.2.3]{CD}.
+Thus the page lies in \(a,b\le0\).
+The term \(B_n^1\) occurs at \((1-n,-n)\). As \(d_r\) has
+bidegree \((r,1-r)\), the outgoing target and incoming source
+have motivic degrees \(2r\) and \(2-2r\), respectively, for \(r\ge2\).
+
+It suffices, therefore, to prove that \(B_q^j=0\) for
+\(j\ge4\) and for \(j<0\).
+Rationally it is the Adams weight-\(q\) summand of
+\(K_{2q-j}(F_0)_\Q\). By Borel's calculation
+\cite[Proposition~12.2]{BorelK} and the Adams grading
+\cite[\S\S1.1 and~1.6, especially the observation of Rapoport
+before (1.6.11) on p.~9 of the journal version]{DG}, the possible contributions are
+\(K_0\) in weight zero and \(K_{2a-1}\) in weight \(a\) for
+\(a\ge1\), giving motivic degrees zero and one. Here one
+passes rationally from the integers to the field in degrees
+at least two by localization and finiteness of the positive
+\(K\)-groups of finite fields~\cite[\S5, corollary to
+Theorem~5]{Qloc}, \cite{Qfinite}.
+
+To exclude torsion, take any prime \(p\). The coefficient
+sequence makes \(B_q^j[p]\) a quotient of
+\(H^{j-1}_{\rm mot}(F_0,\F_p(q))\).
+We may assume \(q\ge0\) and \(j\le q\).
+As in \eqref{eq:mod2}, the comparison theorem
+\cite[Theorem~6.17]{Voev} applies in degree \(j-1\le q\)
+and identifies this group with \(H^{j-1}(F_0,\F_p(q))\).
+It vanishes since \(j-1\)
+is negative or at least three. Indeed Poitou and Tate
+give cohomological dimension two at every prime, including
+two because \(F_0\) has no real places
+\cite[Remark~3.13]{AyoubEt}.
+
+Thus \(B_n^1\) survives to \(E_\infty\) and is a subquotient
+of \(K_{2n-1}(F_0)\). Quillen's localization sequence
+\cite[Section~5, corollary to Theorem~5]{Qloc} gives
+\[
+ K_{2n-1}(\mathcal O_{F_0})\longrightarrow K_{2n-1}(F_0)
+ \longrightarrow\bigoplus_{\mathfrak p}K_{2n-2}(\kappa(\mathfrak p)).
+\]
+The first group is finitely generated by Quillen's theorem
+for rings of integers~\cite[Theorem~1, p.~179]{Qintegers}.
+The last is zero since
+\(2n-2\) is positive and even, by Quillen's calculation
+\cite{Qfinite}, \cite[\S6, Theorem~8, p.~197]{Swan}. Thus
+\(K_{2n-1}(F_0)\) and its subquotient \(B_n^1\) are finitely generated.
+\end{proof}
+
+\subsection{From extension classes to density}
+The group-theoretic implication of
+Lemma~\ref{lem:higher-kummer} comes from
+\eqref{eq:tate-ext}. A proper subspace of the abelianization
+stable under the torus would be annihilated by a nonzero
+linear form of some character. We apply this to the
+unipotent part of the Galois image.
+
+\begin{proposition}\label{prop:density}
+Under Betti--étale comparison, the image of \(\Gal(k/F_0)\)
+on \(\omega_B(V_N)\otimes\Q_2\) is Zariski dense in \(H_{\Q_2}\). It remains dense
+after any finite extension of \(F_0\).
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:etale-realization} the action respects the
+tensor structure and all the motivic morphisms. Its Zariski
+closure \(D\) is therefore a subgroup of \(H_{\Q_2}\). The
+cyclotomic character has infinite image, so \(D\) maps onto
+\(\mathbb G_{m,\Q_2}\).
+
+Let \(W\) be the image of \(D\cap U_{\Q_2}\) in the vector
+group \(U_{\Q_2}^{\mathrm{ab}}\). Conjugation by \(D\) stabilizes
+\(W\) and acts on the abelianization through the torus. If \(W\)
+were proper, there would be a nonzero equivariant linear map
+\[
+  \lambda\colon U_{\Q_2}^{\mathrm{ab}}\longrightarrow\Q_2(n)
+    \quad\text{with}\quad \lambda(W)=0 .
+\]
+The character spaces of the split torus on \(U^{\rm ab}\)
+are defined over \(\Q\). Thus
+\eqref{eq:tate-ext} identifies \(\lambda\) with a nonzero element of
+\(\Ext^1_{\mathcal C_N}(\Q(0),\Q(n))\otimes\Q_2\), with
+\(n\ge3\). To see how this extension restricts to \(D\), write
+\(g\in H_{\Q_2}\) as \(u_g s(t_g)\), where \(s\) is the chosen
+Levi section and \(t_g\) is the image of \(g\) in the torus.
+For the torus-invariant lift \(e\) used in~\eqref{eq:tate-ext},
+the cocycle of the extension is
+\(g\mapsto g(e)-e=\lambda(\bar u_g)\), where \(\bar u_g\)
+denotes the image of \(u_g\) in the abelianization. On \(D\cap U_{\Q_2}\) we
+have \(t_g=1\) and \(\bar u_g\in W\), so this subgroup acts
+trivially on the extension. The restriction to \(D\) factors
+through the torus
+\(D/(D\cap U_{\Q_2})\), so the extension splits on \(D\).
+It then splits on the Galois image. This contradicts
+Lemma~\ref{lem:higher-kummer}.
+
+Hence \(W=U_{\Q_2}^{\rm ab}\), and in characteristic zero
+\(\Lie(D\cap U_{\Q_2})\) surjects onto the
+abelianization of \(\Lie U_{\Q_2}\). Lifts of a spanning set of
+the abelianization generate a nilpotent Lie algebra, since their
+iterated brackets span the successive quotients of the lower
+central series. Hence \(D\) contains \(U_{\Q_2}\), and surjectivity
+onto the torus gives \(D=H_{\Q_2}\). A finite extension restricts
+the action to a subgroup of finite index. Its closure is still
+the whole group by connectedness.
+\end{proof}
+
+\section{Proof of the main theorems}\label{sec:eval}
+
+\subsection{Injectivity of the period map}
+The comparison torsor gives an upper bound for the algebraic
+locus of \(P_N\) over \(k\). The orbit bound and the density
+just proved give the reverse inclusion.
+
+\begin{proposition}\label{prop:evaluation}
+For each \(N\ge1\), evaluation at \(P_N\) embeds \(k[T_N]\) into \(\C\).
+\end{proposition}
+
+\begin{proof}
+Section~\ref{sec:paths} presents \(V_N\) using smooth affine
+cohomology, Tate twists and compatible subquotients. Choose one
+number field containing \(F_0\) over which all these data are
+defined. At a point the horizontality condition is automatic.
+The maps preserve the Betti mixed Hodge structures, are
+algebraic on de Rham spaces and intertwine the \(2\)-adic Galois
+actions. By Proposition~\ref{prop:density}, the identity component
+of the Zariski closure of the arithmetic image is
+\(H_{N,\Q_2}\), even after extending the field for the presentation.
+
+Take rational Betti and algebraic de Rham bases of \(V_N\).
+Apply the \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=period-orbit}{orbit bound} of~\cite[Theorem~7.3]{Estimates}.
+The rational group in that bound is \(H_N\), since the two
+closed subgroups of \(\GL(\omega_B(V_N))\) agree after scalar
+extension to \(\Q_2\). The bound gives, for any polynomial
+\(F\) over \(k\) in the matrix entries,
+\[
+ F(P_N^{-1})=0\quad\Longrightarrow\quad
+ F(hP_N^{-1})=0\quad\text{for every }h\in H_N(\C).
+\]
+
+Let \(f\in k[T_N]\) vanish at \(P_N\). Since \(T_N\) is closed
+in the space of isomorphisms on \(V_N\), for some \(m\ge0\)
+the function \((\det A)^m f(A^{-1})\) on the inverse torsor
+is the restriction of a polynomial \(F(A)\) over \(k\).
+Applying the implication above and dividing by the nonzero
+determinant factor gives \(f(P_Nh^{-1})=0\) for all
+\(h\in H_N(\C)\). These points exhaust \(T_N(\C)\). Over \(\C\), comparison
+identifies \(T_N\) with the algebraic group \(H_{N,\C}\),
+which is smooth in characteristic zero. Thus vanishing on
+all complex points implies that \(f=0\) after extension of
+scalars to \(\C\), and hence over \(k\).
+\end{proof}
+
+\begin{corollary}\label{cor:eval}
+For \(E=\Q\) or \(k\), the period map gives an isomorphism
+\begin{equation}\label{eq:mzv-eval}
+\begin{aligned}
+ \mathrm{per}\colon E\otimes_{\Q}\mathcal H &\xrightarrow{\sim} E[\mathrm{MZV}]\\
+ 1\otimes\zeta^{\mathfrak m}(u)&\longmapsto\zeta(u).
+\end{aligned}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Surjectivity follows from the definition of \(E[\mathrm{MZV}]\).
+For injectivity it suffices to take \(E=k\). View
+\(k\otimes_{\Q}\mathcal H\) as a ring of functions on the
+comparison torsor of \(\mathrm{MT}(\Z)\) over \(k\).
+Restriction to \(\mathcal C_N\) gives a faithfully flat map to
+\(T_N\). Indeed, after extending scalars to \(\C\) and using
+comparison to trivialize both torsors, this is the quotient
+map of Betti groups~\cite[Proposition~2.21(a)]{DM}.
+Thus \(k[T_N]\) embeds in the coordinate ring of the full torsor.
+Any given element of \(k\otimes_{\Q}\mathcal H\) involves only
+finitely many indices \(u\). Choose \(N\ge1\) at least as large
+as their weights. Then \eqref{eq:coefficient} shows that the element
+is the pullback of a function \(f\in k[T_N]\). Its period is
+\(f(P_N)\). If this is zero then \(f=0\) by
+Proposition~\ref{prop:evaluation}.
+\end{proof}
+
+\subsection{Odd zeta values and the Hoffman basis}
+
+\begin{proof}[Proof of Theorem~\ref{thm:headline}]
+We recall Brown's argument for algebraic independence in
+\(\mathcal H\). He constructs an embedding of graded algebras
+\[
+  \mathcal H\ \lhook\joinrel\longrightarrow\
+  \Q[f_2]\otimes_{\Q}\Q\langle f_3,f_5,f_7,\ldots\rangle_{\rm sh},
+\]
+where the second factor has words as a basis and multiplication
+by shuffling. This shuffle algebra also appears in Goncharov's
+conjectural description of the numerical algebra
+\cite[Conjecture~1.1(b) and the discussion after Example~1.3]{GonECM}.
+One can normalize Brown's embedding to send
+\(\zeta^{\mathfrak m}(2)\) to \(f_2\) and
+\(\zeta^{\mathfrak m}(2n+1)\) to \(f_{2n+1}\) for \(n\ge1\)
+\cite[(2.15), (2.21)--(2.22), Lemma~3.2 and~(3.6)]{Br}.
+For example, \(f_3\) shuffled with itself gives twice the word
+\(f_3 f_3\). In general, if a monomial in the odd letters contains \(b_i\)
+copies of \(f_i\) for each odd \(i\ge3\), its shuffle expansion
+contains every word with these multiplicities. Each occurs
+with coefficient \(\prod_i b_i!\), since we can permute the
+copies of each letter. Distinct monomials have disjoint supports.
+Thus the odd letters are algebraically independent over \(\Q\).
+The same proof works over \(k\), and \(f_2\) is an independent
+polynomial variable.
+
+By \eqref{eq:mzv-eval}, \(\zeta(2),\zeta(3),\zeta(5),\ldots\)
+are algebraically independent over \(k\). In particular
+\(\pi^2=6\zeta(2)\) is transcendental over the field generated
+by the odd values over \(k\). Hence \(\pi\) is transcendental
+over that field as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hoffman}]
+The motivic Hoffman words form a homogeneous basis of
+\(\mathcal H\) by Brown's theorem \cite[Theorem~1.1]{Br} in its
+motivic period formulation \cite[Theorem~1.5 and the following
+paragraph]{BrI}.
+Equation~\eqref{eq:mzv-eval} transfers this basis to the
+numerical algebra over both fields. The weight-\(w\) component
+maps onto the span of the numerical values of weight \(w\),
+since every such value has a motivic lift of weight \(w\).
+The basis in this component gives the dimension
+in~\eqref{eq:zagier}.
+\end{proof}
+
+\appendix
+\section{Étale realization on diagrams of cochains}\label{app:etale}
+
+We prove Lemma~\ref{lem:etale-realization}. The argument for
+paths needs a comparison of entire diagrams of cochains, natural
+also for the motivic maps used to take subquotients. The proof of
+Lemma~\ref{lem:higher-kummer} needs the same realization
+on extension classes to agree with reduction modulo \(p^a\).
+We start with finite coefficients to establish both compatibilities.
+
+\subsection{Finite coefficients and diagrams of cochains}
+Let $F_0\subset k$ be a number field. For a prime $p$ and
+\(a\ge1\) put \(R_a=\Z/p^a\Z\). Given an integral geometric
+motive, extend coefficients to \(R_a\) and localize for
+the étale topology. By Suslin--Voevodsky rigidity in the form of
+\cite[Theorem~4.5.2]{CDe}, this gives a realization in the derived
+category of \(R_a\)-sheaves on the small \'etale site of
+\(F_0\). This applies also for \(p=2\), since every
+\(p^a\) is invertible on this base.
+The Kummer sequence identifies the image of \(\Z(1)\)
+with \(\mu_{p^a}\) in degree zero~\cite[Proposition~3.2.3]{CDe}.
+
+Denote the rigidity equivalence from the small site by
+\(\rho_!\) and its inverse by \(\rho^*\). The equivalence is symmetric
+monoidal and commutes with extension of coefficients and
+of fields. Since we need comparison before totalization, we
+use the constructions of~\cite[\S\S2--4, especially \S\S3.1.2--3.1.7]{CDe}
+on the stable categories of complexes, retaining homotopy
+coherent diagrams.
+For the analogous change of coefficients for \(h\)-motives
+see~\cite[\S5.4]{CDe}. Extension from the small site,
+adding transfers, and the two changes of scalars are derived left
+adjoints induced on presheaves. We can change the coefficients
+or the field before or after applying \(\rho_!\). The two
+composites agree on the finite étale schemes, functorially
+in their maps. They therefore agree on presheaves by extension
+by colimits, and through the localizations for descent and
+homotopy invariance.
+
+\paragraph{Recovering the cochains with Galois action.}
+For a smooth separated scheme of finite type
+$f\colon X\to\Spec F_0$ let $M(X)$ be its \'etale motive with
+coefficients \(R_a\). Its dual is the cochain motive.
+We justify dualizability in the next subsection.
+We claim that \(A_X=\rho^*(M(X)^\vee)\) is naturally
+equivalent to \(Rf_*R_a\). We test this on each finite étale
+scheme \(E\) over \(F_0\).
+On the small site of $F_0$, let $R_a[E]$ be the free
+$R_a$-module sheaf generated by the sheaf represented by $E$.
+We have $\rho_!R_a[E]=M(E)$, whence
+\[
+\begin{aligned}
+ R\Gamma(E,A_X)
+   &\simeq R\Hom(R_a[E],A_X)\\
+   &\simeq R\Hom(M(E),M(X)^\vee)\\
+   &\simeq R\Hom(M(E\times_{F_0}X),\mathbf 1)
+      \xleftarrow{\ \sim\ } R\Gamma_{\mathrm{\acute et}}(X_E,R_a).
+\end{aligned}
+\]
+The third equivalence uses duality and
+\(M(E)\otimes M(X)\simeq M(E\times_{F_0}X)\).
+For the last arrow we may work before Tate stabilization
+\cite[Corollary~3.2.5]{CDe}. The constant sheaf with transfers is
+already homotopy local by \'etale homotopy invariance \cite[Theorem~1.3.2]{CDe}. Adding transfers
+to the representable and the unit gives the comparison from ordinary
+cochains, and the right adjoint forgets transfers and takes the unit
+back to the constant sheaf \cite[Corollaries~2.1.9 and~2.1.12 and Propositions~2.1.10 and~2.2.3]{CDe}.
+
+The adjunctions give maps on complexes natural in \(E\)
+and \(X\). The isomorphisms on all shifted Hom groups
+show these maps to be quasi-isomorphisms. They respect
+change of coefficients and external products, using the
+diagonal of \(E\) for products over \(E\). This proves
+the identification on the small site, functorially on
+diagrams. Passing to the filtered union \(k\) of the finite
+extensions of \(F_0\), base change
+\cite[Theorem~1.1.14]{CDe} gives the geometric fiber
+$R\Gamma_{\mathrm{\acute et}}(X_k,R_a)$ with
+its Galois action. In the truncated bar the alternating
+face maps are part of this diagram, and the degeneracies
+split off the normalized terms. Taking summands and
+the finite total complex therefore preserves the comparison,
+including the extensions between length quotients.
+
+\subsection{Passage to \texorpdfstring{\(p\)}{p}-adic coefficients}
+For an integral geometric motive let \(K_a\) be the geometric
+fiber at \(k\) of its realization with coefficients \(R_a\).
+Form \(K=R\!\varprojlim_a K_a\) in complexes of
+\(\Z_p\)-modules with an action of the abstract group
+\(\Gal(k/F_0)\). Forgetting the action commutes with this
+limit. We will check continuity on cohomology. The \(K_a\)
+are perfect by dualizability and compatible under derived
+reduction.
+
+To see why geometric motives are dualizable, it suffices to
+check this for smooth schemes, since dualizable objects are
+closed under shifts, cones and direct summands, and Tate twists
+are invertible. By Mayer--Vietoris we may work with smooth
+affine schemes, one component at a time. In characteristic zero
+we can resolve a projective closure over \(F_0\) and then
+its boundary by blowups away from the original smooth open
+\cite[Part~I, Ch.~0, Main Theorem~I and Corollary~3 to Main
+Theorem~II, pp.~132 and~146]{Hironaka}. The blowups preserve
+projectivity and give a smooth compactification with strict
+normal crossings boundary. Start with smooth projective duality and remove
+the boundary components one at a time by Gysin triangles
+\cite[\S11.3.4(2),(4)]{CD}. At each step the part of the
+next component still present is a smooth closed divisor in
+the current open variety. Its motive is dualizable by induction
+on dimension, so the Gysin triangle gives the same conclusion
+for the complement.
+
+We claim that \(K\) is perfect over \(\Z_p\) and that
+\(K\otimes^{\mathbf L}_{\Z_p}R_a\simeq K_a\).
+For the underlying complexes choose bounded finite free
+models of the \(K_a\) and cancel contractible free
+summands until the differentials are zero modulo \(p\). Reduction of
+a model from \(a+1\) to \(a\) preserves this minimality. In a
+quasi-isomorphism between the reduced model and the minimal
+one at level \(a\), ordinary reduction computes derived
+reduction by freeness and boundedness. Modulo \(p\) the
+map is therefore an isomorphism of graded vector spaces,
+since both differentials vanish.
+Nakayama's lemma then gives a termwise isomorphism at level
+\(a\). The ranks are therefore constant and compatible bases
+give a bounded finite free model for the derived inverse limit
+over \(\Z_p\), since the transition maps are now surjective
+in each degree. Derived reduction recovers \(K_a\).
+The natural tensor comparison map on limits is an isomorphism
+by derived Nakayama, since its reduction modulo \(p\)
+is the tensor comparison at level one.
+
+The inverse systems of the finite cohomology groups satisfy
+the Mittag--Leffler condition. Hence
+\(H^j(K)=\varprojlim_a H^j(K_a)\). The action is continuous
+for the inverse limit topology, since each finite group on the
+right has continuous action. This topology agrees with the
+\(p\)-adic topology on \(H^j(K)\). Indeed, the latter makes
+this finitely generated \(\Z_p\)-module compact, and the
+projections to the finite groups are continuous. Thus the
+identity from the \(p\)-adic topology to the inverse limit
+topology is a continuous bijection from a compact space to
+a Hausdorff space.
+
+Tensoring with \(\Q_p\) makes all nonzero integers invertible,
+so we may extend the functor to
+rational geometric motives by rationalization and passage
+to summands~\cite[Proposition~11.1.5 and Theorem~11.1.13]{CD}.
+On the mixed Tate heart it is concentrated in degree zero, since this
+holds for Tate objects and is preserved by extensions. The long
+exact sequence and the K\"unneth formula now give exactness and the
+tensor property there.
+
+\subsection{Tensor comparison with Betti realization}
+For the underlying fiber functor, extend the geometric
+point from \(k\) to \(\C\). This preserves the finite
+coefficient calculation by base change between algebraically closed
+fields \cite[Exposé~XVI, Corollary~1.6]{SGA4}. Artin comparison on smooth schemes
+\cite[Exposé~XVI, Théorème~4.1(ii)]{SGA4} gives the natural
+equivalence with singular cochains at every finite level. Here we
+use the maps induced by analytification of the \'etale site and by
+the singular resolution of the constant sheaf on the analytic space.
+These derived maps are natural on diagrams before passing to homotopy
+categories, respect external products and commute with reduction of
+coefficients. We take their derived inverse limit and invert $p$.
+For a complex algebraic variety the integral singular cochains
+are perfect by finite CW type. Hence the resulting Betti complex
+is that with rational coefficients tensored with \(\Q_p\).
+These maps are independent of the minimal free models above.
+
+For the normalization on \(\Z(1)\), lift the positive loop on \(\Gm\) through
+\(z\mapsto z^{p^a}\) starting at \(1\). The endpoint is
+\(\exp(2\pi i/p^a)\). These roots give the compatible Kummer
+generator and its tensor powers give the stated Tate bases.
+
+\paragraph{Extending the comparison to motivic morphisms.}
+So far the comparison is natural for maps of smooth schemes.
+To pass to subquotients we must also prove naturality for
+rational motivic maps. For this we use a presentation by bounded
+complexes of smooth schemes over \(F_0\) with rational linear
+combinations of ordinary maps as differentials~\cite[Example~5.3.43 and \S16.2.15]{CD}.
+Impose Nisnevich excision and homotopy invariance, split
+idempotents and invert the Tate object. Since the base is
+excellent and geometrically unibranch, adding transfers
+identifies the plus part of this category with rational
+geometric motives~\cite[Theorems~11.1.13 and~16.1.4 and
+Corollary~16.2.16]{CD}. Here the plus part is the summand
+on which the involution induced by interchanging two factors
+\(\Q(1)[1]\) acts by \(-1\)~\cite[\S16.2.1]{CD}. This projection takes
+place over \(\Q\), even for the comparison with \(\Q_2\).
+
+On such bounded complexes the Betti realization of
+Deligne and Goncharov can be computed by totalizing
+the canonical flasque resolutions of the constant sheaves
+on the analytic spaces~\cite[\S1.5, p.~7 of the journal
+version]{DG}. On ordinary maps these compute singular
+cochains, naturally on diagrams by the singular resolution.
+Dualizing gives the Betti realization by analytification,
+as in Ayoub's construction described in~\cite[Example~17.1.7]{CD}.
+
+Dualizing the comparison on perfect complexes over \(\Q_p\),
+with the Galois action forgotten, gives the comparison on
+chains. We explain why naturality for ordinary maps suffices
+even when the differentials are linear combinations of maps.
+Let \(S\) be the category of smooth schemes in this presentation
+and \(\Q[S]\) its rational linearization. Replace each scheme
+\(X\) in a bounded complex by the right \(\Q[S]\)-module
+\(\Q[\Hom_S(-,X)]\) it represents, obtaining a complex \(P\).
+For either covariant diagram of chains \(F\) on \(S\), the
+realization of this complex is
+\[
+                 P\otimes^{\mathbf L}_{\Q[S]} F.
+\]
+Indeed, the representable modules are projective. Thus for
+a chain model of the diagram we can compute this tensor product
+term by term and totalize. By Yoneda a summand represented by
+\(X\) gives \(F(X)\), and each differential of \(P\) acts by
+the corresponding linear combination of chain maps. The
+comparison of coherent diagrams therefore induces a comparison
+natural in \(P\). Applying
+the same argument in each variable gives compatibility with
+external products.
+
+Both realizations already factor through the localization,
+so the comparison commutes
+also with the inverses of the maps inverted there. It
+respects direct summands and extends to negative twists by
+duality. Restriction to the plus part gives the tensor
+comparison on all rational motivic morphisms, with the
+prescribed map on path cochains~\cite[\S\S3.12--3.13]{DG}.
+
+\subsection{Reduction of extension classes}
+Finally let \(c\in H^1_{\rm mot}(F_0,\Z(n))\) with \(n\ge1\).
+Consider the triangle
+\[
+   \Z(n)\longrightarrow L\longrightarrow\Z
+           \xrightarrow{\ c\ }\Z(n)[1].
+\]
+At level \(a\) it realizes an extension \(L_a\) of \(R_a\)
+by \(\mu_{p^a}^{\otimes n}\), free as an \(R_a\)-module.
+By construction the extension class is the étale image of
+\(c\bmod p^a\). The maps \(L_{a+1}\to L_a\) reduce the two
+end terms. A lift of \(1\) at level \(a+1\) can be adjusted
+to agree with a prescribed lift at level \(a\), since reduction
+on the kernels is surjective. We thus obtain compatible lifts
+\(e_a\in L_a\) of \(1\). The cocycles
+\(\sigma\mapsto \sigma e_a-e_a\) then give a continuous
+cocycle with values in \(\Z_p(n)\). Its class has the prescribed
+reductions and realizes the original rational extension after
+inverting \(p\). This proves Lemma~\ref{lem:etale-realization}.
+\qed
+
+\begin{thebibliography}{99}
+\bibitem{Apery}
+R.~Apéry, Irrationalité de $\zeta(2)$ et $\zeta(3)$,
+\emph{Astérisque} \textbf{61} (1979), 11--13.
+
+\bibitem{SGA4}
+M.~Artin, A.~Grothendieck and J.-L.~Verdier (eds.),
+\emph{Théorie des topos et cohomologie étale des schémas} (SGA~4),
+tome~3, Lecture Notes in Math. \textbf{305}, Springer, 1973.
+
+\bibitem{AyoubEt}
+J.~Ayoub, La réalisation étale et les opérations de Grothendieck,
+\emph{Ann. Sci. École Norm. Sup.} (4) \textbf{47} (2014), 1--145.
+
+\bibitem{BallRivoal}
+K.~Ball and T.~Rivoal, Irrationalité d'une infinité de valeurs de la
+fonction zêta aux entiers impairs, \emph{Invent. Math.} \textbf{146} (2001), 193--207.
+
+\bibitem{BorelK}
+A.~Borel,
+Stable real cohomology of arithmetic groups,
+\emph{Ann. Sci. École Norm. Sup.} (4) \textbf{7} (1974), 235--272.
+
+\bibitem{Br}
+F.~Brown,
+\href{https://doi.org/10.4007/annals.2012.175.2.10}{Mixed Tate motives over $\Z$},
+\emph{Ann. of Math.} (2) \textbf{175} (2012), 949--976.
+
+\bibitem{BrI}
+F.~Brown,
+Motivic periods and $\mathbb{P}^1\setminus\{0,1,\infty\}$,
+in \emph{Proceedings of the International Congress of Mathematicians, Seoul 2014},
+vol.~II, Kyung Moon Sa, Seoul, 2014, 295--318.
+Numbering follows \href{https://arxiv.org/abs/1407.5165v1}{arXiv:1407.5165v1}.
+
+\bibitem{CDe}
+D.-C.~Cisinski and F.~Déglise,
+Étale motives,
+\emph{Compos. Math.} \textbf{152} (2016), 556--666.
+Numbering follows \href{https://arxiv.org/abs/1305.5361v4}{arXiv:1305.5361v4}.
+
+\bibitem{CD}
+D.-C.~Cisinski and F.~Déglise,
+\emph{Triangulated Categories of Mixed Motives},
+Springer Monographs in Mathematics, Springer, Cham, 2019.
+Numbering follows \href{https://arxiv.org/abs/0912.2110v4}{arXiv:0912.2110v4}.
+
+\bibitem{Davidson}
+M.~Davidson, The irrationality of \(\zeta(5)\) and finite windows of odd zeta values,
+preprint (2026), \href{https://arxiv.org/abs/2612.06858v1}{arXiv:\allowbreak 2612.06858v1}.
+
+\bibitem{D3}
+P.~Deligne,
+Théorie de Hodge, III,
+\emph{Publ. Math. Inst. Hautes Études Sci.} \textbf{44} (1974), 5--77.
+
+\bibitem{DG}
+P.~Deligne and A.~B.~Goncharov,
+Groupes fondamentaux motiviques de Tate mixte,
+\emph{Ann. Sci. École Norm. Sup.} (4) \textbf{38} (2005), 1--56.
+Numbering follows \href{https://arxiv.org/abs/math/0302267v2}{arXiv:math/0302267v2}.
+
+\bibitem{DM}
+P.~Deligne and J.~S.~Milne,
+\emph{Tannakian categories}, in \emph{Hodge Cycles, Motives, and Shimura Varieties},
+Lecture Notes in Math. \textbf{900}, Springer, 1982, 101--228.
+See the \href{https://www.jmilne.org/math/xnotes/tc2018.pdf}{corrected text}.
+
+\bibitem{Euler}
+L.~Euler, \href{https://scholarlycommons.pacific.edu/euler-works/41/}{De summis serierum reciprocarum},
+\emph{Comment. Acad. Sci. Petrop.} \textbf{7} (1740), 123--134.
+
+\bibitem{Fauzan}
+A.~Fauzan,
+\href{https://doi.org/10.5281/zenodo.22826419}{$\zeta(5)$ is irrational},
+Zenodo, preprint, 17 September 2026.
+
+\bibitem{Fischler}
+S.~Fischler, Linear independence of odd zeta values using Siegel's lemma,
+\emph{J. Lond. Math. Soc.} (2) \textbf{113} (2026), e70535.
+Numbering follows \href{https://arxiv.org/abs/2109.10136v3}{arXiv:2109.10136v3}.
+
+\bibitem{FLSZ}
+S.~Fischler, L.~Lai, J.~Sprang and W.~Zudilin,
+Many more odd zeta values are irrational,
+\href{https://arxiv.org/abs/2611.16156v1}{arXiv:2611.16156v1}, 2026.
+
+\bibitem{FS}
+E.~M.~Friedlander and A.~Suslin,
+The spectral sequence relating algebraic $K$-theory to motivic cohomology,
+\emph{Ann. Sci. École Norm. Sup.} (4) \textbf{35} (2002), 773--875.
+
+\bibitem{GonECM}
+A.~B.~Goncharov, Multiple \(\zeta\)-values, Galois groups, and geometry
+of modular varieties, in \emph{European Congress of Mathematics},
+Progr. Math. \textbf{201}, Birkhäuser, Basel, 2001, 361--392.
+
+\bibitem{Hain}
+R.~Hain, Periods of limit mixed Hodge structures, in
+\emph{Current Developments in Mathematics, 2002},
+International Press, Somerville, MA, 2003, 113--133.
+Pagination follows \href{https://arxiv.org/abs/math/0305090}{arXiv:math/0305090}.
+
+\bibitem{Hironaka}
+H.~Hironaka, Resolution of singularities of an algebraic variety over
+a field of characteristic zero. I, II,
+\emph{Ann. of Math.} (2) \textbf{79} (1964), 109--203 and 205--326.
+
+\bibitem{Hoffman}
+M.~E.~Hoffman, \href{https://doi.org/10.1006/jabr.1997.7127}{The algebra of multiple harmonic series},
+\emph{J. Algebra} \textbf{194} (1997), 477--495.
+
+\bibitem{HMS}
+A.~Huber and S.~Müller-Stach, \emph{Periods and Nori Motives},
+with contributions by B.~Friedrich and J.~von Wangenheim,
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{65},
+Springer, Cham, 2017. Numbering follows the annotated version
+of July~1, 2025.
+
+\bibitem{HW}
+A.~Huber and G.~Wüstholz,
+\emph{Transcendence and Linear Relations of $1$-Periods},
+Cambridge Tracts in Math. \textbf{227}, Cambridge University Press, Cambridge, 2022.
+Numbering follows \href{https://arxiv.org/abs/1805.10104v8}{arXiv:1805.10104v8}.
+
+\bibitem{KalimanZaidenberg}
+Sh.~Kaliman and M.~Zaidenberg, \emph{Affine modifications and affine
+hypersurfaces with a very transitive automorphism group},
+Transform. Groups \textbf{4} (1999), 53--95.
+Numbering follows \href{https://arxiv.org/abs/math/9801076v2}{arXiv:math/9801076v2}.
+
+\bibitem{LaiTriple}
+L.~Lai, The linear independence of $1$, $\zeta(3)$, and $\zeta(4)$,
+preprint (2026), \href{https://arxiv.org/abs/2610.06838v2}{arXiv:2610.06838v2}.
+
+\bibitem{LBK}
+E.~Leibtag, H.~Barkan, R.~Kalisch, S.~Weinbaum, M.~Shalyt and I.~Kaminer,
+New directions in irrationality, preprint (2026),
+\href{https://arxiv.org/abs/2610.27799v1}{arXiv:2610.27799v1}.
+
+\bibitem{Looijenga}
+E.~Looijenga, On the motivic description of truncated fundamental group rings,
+\emph{J. Topol. Anal.} \textbf{18} (2026), 1185--1197.
+Numbering follows \href{https://arxiv.org/abs/2403.03748v2}{arXiv:2403.03748v2}.
+
+\bibitem{Estimates}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\texttt{OAI:Monodromy-and-algebraic-relations-among-periods-December-11-2026}}},~2026.\par}
+
+\bibitem{Qfinite}
+D.~Quillen,
+On the cohomology and $K$-theory of the general linear groups over a finite field,
+\emph{Ann. of Math.} (2) \textbf{96} (1972), 552--586.
+
+\bibitem{Qloc}
+D.~Quillen,
+Higher algebraic $K$-theory I, in \emph{Algebraic $K$-Theory I},
+Lecture Notes in Math. \textbf{341}, Springer, 1973, 85--147.
+
+\bibitem{Qintegers}
+D.~Quillen,
+Finite generation of the groups $K_i$ of rings of algebraic integers,
+in \emph{Algebraic $K$-Theory I}, Lecture Notes in Math. \textbf{341}, Springer, 1973, 179--198.
+
+\bibitem{Rivoal}
+T.~Rivoal, La fonction zêta de Riemann prend une infinité de valeurs
+irrationnelles aux entiers impairs, \emph{C. R. Acad. Sci. Paris Sér. I Math.}
+\textbf{331} (2000), 267--270.
+
+\bibitem{Swan}
+R.~G.~Swan, Algebraic \(K\)-theory, in \emph{Actes du Congrès
+international des mathématiciens} (Nice, 1970), tome~1,
+Gauthier-Villars, Paris, 1971, 191--199.
+
+\bibitem{QTang}
+Q.~Tang, \href{https://github.com/dtq1997/zeta2-zeta3-linear-independence/blob/669c92bf7a3728e0de9ad80c373bc29fb5ca3d58/Solution.lean\#L6-L23}{\texttt{zeta2-zeta3-linear-independence}},
+Lean formalization, \texttt{Solution.lean}, lines 6--23, 2026.
+
+\bibitem{Terasoma}
+T.~Terasoma, Mixed Tate motives and multiple zeta values,
+\emph{Invent. Math.} \textbf{149} (2002), 339--369.
+Numbering follows \href{https://arxiv.org/abs/math/0104231v2}{arXiv:math/0104231v2}.
+
+\bibitem{Voev}
+V.~Voevodsky,
+On motivic cohomology with $\mathbf Z/l$-coefficients,
+\emph{Ann. of Math.} (2) \textbf{174} (2011), 401--438.
+
+\bibitem{Wal}
+M.~Waldschmidt,
+Open Diophantine problems,
+\emph{Mosc. Math. J.} \textbf{4} (2004), 245--305.
+Numbering follows \href{https://arxiv.org/abs/math/0312440v2}{arXiv:math/0312440v2}.
+
+\bibitem{ZagECM}
+D.~Zagier, Values of zeta functions and their applications,
+in \emph{First European Congress of Mathematics}, vol.~II,
+Progr. Math. \textbf{120}, Birkhäuser, Basel, 1994, 497--512.
+
+\bibitem{Zag23}
+D.~Zagier,
+Evaluation of the multiple zeta values $\zeta(2,\ldots,2,3,2,\ldots,2)$,
+\emph{Ann. of Math.} (2) \textbf{175} (2012), 977--1000.
+
+\bibitem{Zudilin}
+W.~Zudilin, One of the numbers $\zeta(5)$, $\zeta(7)$, $\zeta(9)$,
+$\zeta(11)$ is irrational, \emph{Russian Math. Surveys} \textbf{56} (2001), 774--776.
+
+\bibitem{ZudilinProof}
+W.~Zudilin, Arithmetic of linear forms involving odd zeta values,
+preprint (2002), \href{https://arxiv.org/abs/math/0206176v2}{arXiv:math/0206176v2}.
+
+\end{thebibliography}
+\end{document}

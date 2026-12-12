@@ -1,4 +1,5 @@
 module
+
 public import OAI.Yamabe.TorusCap.DiskBundleRadialData
 import OAI.Yamabe.Manifolds.TorusFlat
 import OAI.Yamabe.TorusCap.DiskBundleGeometry.TubeIdentities
@@ -9,13 +10,19 @@ import OAI.Yamabe.Manifolds.BundleTangentFrame
 import OAI.Yamabe.Manifolds.SpaceFiniteDimensional
 import OAI.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-!
 Smoothness of radial coframes and orientation.
+
+We work parametrically (smooth families of points and coefficients);
+in finite dimensions we test smoothness of linear maps pointwise.
+Away from the core, all the factors in the Cartesian formula are smooth.
+To handle the core, use the cancellation in `solder_flat`; only the Cartesian
+point and `frame` need be smooth when vol=1 and mer=2πr locally (mer itself
+need not be smooth there). Then specialize to the cigar data.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Manifolds Filter Set
@@ -30,7 +37,7 @@ variable {X : Type} [TopologicalSpace X] [Space X] {n : ℕ∞} {s : Set X} {x :
 private lemma smoothWithinAt_mk {f g h i : X → ℝ}
     (hf : SmoothWithin n f s x) (hg : SmoothWithin n g s x) (hh : SmoothWithin n h s x) (hi : SmoothWithin n i s x) :
     SmoothWithin n (fun y => E4.mk (f y) (g y) (h y) (i y)) s x := by
-  have ha : SmoothWithin n (fun y => ![f y,g y,h y,i y]) s x := by
+  have ha : SmoothWithin n (fun y => ![f y, g y, h y, i y]) s x := by
     refine smoothWithin_pi.mpr fun j => ?_
     fin_cases j
     · exact hf
@@ -50,15 +57,6 @@ private lemma smooth_rot01 : Smooth n rot01 := by
     ((smooth_rotCos.smoothWithin.mul smoothWithin_const).sub (smooth_rotSin.smoothWithin.mul smoothWithin_const))
     ((smooth_rotSin.smoothWithin.mul smoothWithin_const).add (smooth_rotCos.smoothWithin.mul smoothWithin_const))
     smoothWithin_const smoothWithin_const
-
-private lemma smooth_rot12 : Smooth n rot12 := by
-  intro x
-  refine smoothWithin_clm_iff.mpr fun v => ?_
-  simp only [rot12_apply]
-  exact smoothWithinAt_mk smoothWithin_const
-    ((smooth_rotCos.smoothWithin.mul smoothWithin_const).sub (smooth_rotSin.smoothWithin.mul smoothWithin_const))
-    ((smooth_rotSin.smoothWithin.mul smoothWithin_const).add (smooth_rotCos.smoothWithin.mul smoothWithin_const))
-    smoothWithin_const
 
 variable {d : X → Radial} {w : X → ℂ × CoreTorus}
 
@@ -99,19 +97,30 @@ private lemma smoothWithinAt_flat (hw : SmoothWithin n w s x)
       (hf.clm_apply smoothWithin_const)).clm std.toContinuousLinearMap
   exact h.congr_of_eventuallyEq_insert (he.mono fun _ hy => coordinate_identities.solder_flat _ _ hy.1 hy.2 _)
 
+private lemma sm_cigarShear (p) : Smooth n (cigarShear p) := by
+  cases p
+  · exact smooth_const
+  · intro w
+    refine smoothWithin_clm_iff.mpr fun v => ?_
+    exact smoothWithin_const.add (smoothWithin_const.smul (((smoothWithin_const.mul smoothWithin_fst).mul smoothWithin_const).prodMk smoothWithin_const))
+
 private lemma smooth_ambient (p) : Smooth n (ambient p) := by
   intro w
-  change SmoothWithin n (fun y => (cigar p (radius y)).coframeMap (id y)) univ w
+  refine SmoothWithin.clm_comp (f := fun y => (cigar p (radius y)).coframeMap (id y))
+    ?_ (sm_cigarShear p).smoothWithin
   by_cases hw : 0 < radius w
   · have hs : Smooth ⊤ (profile p) := smooth_iff.mpr (coordinate_identities.profile_spec p).smooth
+    have ht : Smooth ⊤ (cigarSpeed p) := smooth_iff.mpr (coordinate_identities.speed_smooth p)
     exact smoothWithinAt_coframeMap smoothWithin_id hw
-      ((hs.of_le le_top).comp_smoothAt (tube_identities.sa_rd hw)).smoothWithin smoothWithin_const smoothWithin_const
+      ((hs.of_le le_top).comp_smoothAt (tube_identities.sa_rd hw)).smoothWithin
+      ((ht.of_le le_top).comp_smoothAt (tube_identities.sa_rd hw)).smoothWithin smoothWithin_const
   · refine smoothWithinAt_flat smoothWithin_id ?_ smoothWithin_const
-    have hr : radius w < 1/100 := (not_lt.mp hw).trans_lt (by norm_num)
+    have hr : radius w < 1 / 100 := (not_lt.mp hw).trans_lt (by norm_num)
     rw [insert_eq_of_mem (mem_univ _), nhdsWithin_univ]
     filter_upwards [tube_identities.continuous_rd.continuousAt.eventually (gt_mem_nhds hr)] with y hy
-    exact ⟨(coordinate_identities.profile_spec p).small hy.le, rfl⟩
+    exact ⟨(coordinate_identities.profile_spec p).small hy.le, coordinate_identities.speed_small p hy.le⟩
 
+-- Orientation specified via reference coframe, so positivity measured by det.
 private lemma std_pos : orientation.Pos (LinearOrientation.coordinateOrientation 4) std :=
   LinearOrientation.pos_cmap_symm _ std.bijective
 
@@ -122,9 +131,13 @@ private lemma pos (d : Radial) (w) (h : 0 < d.det (radius w)) :
   exact h
 
 private lemma ambient_pos (p w) : (orientAmbient w).Pos
-    (LinearOrientation.coordinateOrientation 4) (ambient p w) :=
-  pos _ _ (coordinate_identities.det_cigar p (norm_nonneg _))
+    (LinearOrientation.coordinateOrientation 4) (ambient p w) := by
+  refine (pos _ _ (coordinate_identities.det_cigar p (norm_nonneg _))).comp ?_
+  change orientation.Pos orientation (cigarShear p w)
+  rw [LinearOrientation.pos_iff_det_pos, coordinate_identities.det_shear]
+  exact one_pos
 
+-- Constant orientation is good in translation charts.
 private lemma good_const {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Model X E] [RegularModel X 1] [FlatChart X] (o : LinearOrientation E) :
     Orientation.Regular (fun _ : X => o) := by
@@ -135,11 +148,10 @@ private lemma good_const {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [← coe_tangentBundle_frame_symm hy, tangentBundle_flat, Bundle.frame_one]
   exact (LinearOrientation.pos_id o).2
 
-public theorem radial_identities : RadialIdentities where
+public theorem _root_.OAI.Yamabe.TorusCap.radial_identities : RadialIdentities where
   sm_rotCos := smooth_rotCos
   sm_rotSin := smooth_rotSin
   sm_rot01 := smooth_rot01
-  sm_rot12 := smooth_rot12
   sw hw hx hm hv hf := smoothWithinAt_coframeMap hw hx hm hv hf
   sw_flat hw he hf := smoothWithinAt_flat hw he hf
   std_pos := std_pos
@@ -154,14 +166,5 @@ public theorem radial_identities : RadialIdentities where
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
-
-namespace OAI
-
-namespace Yamabe.TorusCap
-
-public theorem radial_identities : RadialIdentities := DiskBundleGeometry.radial_identities
-
-end Yamabe.TorusCap
 
 end OAI

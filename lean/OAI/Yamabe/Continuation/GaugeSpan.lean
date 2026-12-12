@@ -16,14 +16,20 @@ public import OAI.Yamabe.Manifolds.MeasuredManifold
 public import OAI.Yamabe.Monopole.BackgroundDefs
 public import OAI.Yamabe.Clutching.ChernWeil
 public import OAI.Yamabe.Manifolds.Solder.InducedOrientation
-public import OAI.Yamabe.RoundSphere.Spherical
+public import OAI.Yamabe.RoundSphere.TopologicalSphere
 public import OAI.Yamabe.Continuation.MatterSign
-
-namespace OAI
 
 /-!
 # Scalar span criterion from pointwise hitting (Sobolev sections)
+
+Verify `Frame.Sections` for `V.H m` (high integer Sobolev order)
+on the compact base `X`. Multiplication and inversion results
+come from the Sobolev theory; we only need to express the Gram-type
+operator in the frame argument as a Sobolev section of the endomorphism
+bundle.
 -/
+
+namespace OAI
 
 public section
 noncomputable section
@@ -47,7 +53,7 @@ theorem inv_iff {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteS
     (T : A →L[ℝ] A) : T.IsInvertible ↔ Bijective T := by
   refine ⟨?_, fun hb => ⟨ContinuousLinearEquiv.ofBijective T
     (LinearMap.ker_eq_bot.mpr hb.1) (LinearMap.range_eq_top.mpr hb.2), rfl⟩⟩
-  rintro ⟨e,rfl⟩
+  rintro ⟨e, rfl⟩
   exact e.bijective
 
 theorem invert (hV : V.Regular ⊤)
@@ -65,7 +71,7 @@ theorem invert (hV : V.Regular ⊤)
     have h := Bundle.SmoothSectionWithin.eventually_isInvertible (hc x) hx
     rwa [nhdsWithin_univ] at h
   · intro h
-    obtain ⟨e,he⟩ := (inv_iff _).mpr (Bundle.bijective_mapSobolev hV hV hT h)
+    obtain ⟨e, he⟩ := (inv_iff _).mpr (Bundle.bijective_mapSobolev hV hV hT h)
     refine ⟨e.symm, fun v x => ?_⟩
     rw [← Bundle.mapSobolev_apply hV hV hT, ← he]
     exact congrArg (HilbertSections.eval x) (e.apply_symm_apply v)
@@ -74,19 +80,20 @@ theorem sobolev_sections (hV : V.Regular ⊤)
     {s : X → E →L[ℝ] E} (hs : (V.hom V).SmoothSection ⊤ s) (hi : ∀ x, Involutive (s x)) :
     Sections (fun x => (HilbertSections.eval x : V.SobolevSections m →L[ℝ] E))
       (fun x (r : (1 : VectorBundle X ℝ).SobolevSections m) => r x) s := by
-  obtain ⟨g,hg⟩ := hV.exists_smoothFiberMetric
-  obtain ⟨hsm,hgram⟩ := Bundle.smoothFiberMetric_iff.mp hg
+  obtain ⟨g, hg⟩ := hV.exists_smoothFiberMetric
+  obtain ⟨hsm, hgram⟩ := Bundle.smoothFiberMetric_iff.mp hg
   have h1 : (1 : VectorBundle X ℝ).Regular ⊤ := Bundle.regular_one
   have hd (u : V.SobolevSections m) : (V.hom (1 : VectorBundle X ℝ)).SobolevSection m (fun x => g x (u x)) :=
     (hsm.sob (hV.hom (hV.hom h1))).clm_apply u.property hV (hV.hom h1)
   refine ⟨fun _ _ h => HilbertSections.val_injective (funext h), hi, ?_, g,
     (fun x y => (hgram x).self_eq_zero.mp),
-    (fun u => ⟨_,Bundle.mapSobolev_apply hV h1 (hd u)⟩), ?_⟩
-  · exact ⟨_,Bundle.smulSobolev_apply hV⟩
+    (fun u => ⟨_, Bundle.mapSobolev_apply hV h1 (hd u)⟩), ?_⟩
+  · exact ⟨_, Bundle.smulSobolev_apply hV⟩
   intro n u T
+  -- Bundle `T` up as an element `F` of `(V.hom V).H m`.
   let A := (V.hom V).SobolevSections m
-  let I : A := ⟨_,Bundle.smoothSection_clm_id.sob (hV.hom hV)⟩
-  let S : A := ⟨_,hs.sob (hV.hom hV)⟩
+  let I : A := ⟨_, Bundle.smoothSection_clm_id.sob (hV.hom hV)⟩
+  let S : A := ⟨_, hs.sob (hV.hom hV)⟩
   let P (i : Fin n) : A :=
     ⟨fun x => (g x (u i x)).smulRight (u i x), (hd _).smulRight (u i).property hV hV⟩
   let F := I - S + ∑ i, P i
@@ -115,13 +122,15 @@ end Frame
 end Yamabe.Continuation.StratumInduction.Lifting
 
 end
+
 end
+
 end OAI
 
 namespace OAI
 
 /-!
-# Scalar span condition in the concrete gauge problem (implementation)
+Pointwise spanning by perturbations gives a spanning criterion for Sobolev sections.
 -/
 
 public section
@@ -140,13 +149,13 @@ variable [CompactSpace X] [Boundaryless X] [ConnectedSpace X]
 variable {P : Bundle X SO4} {B : Bundle X SpinGaugeGroup} [Fact (B.Regular ⊤)]
     {q : ℝ → Equation X} {m : ℕ} [HighOrder m]
 
-variable (hs : DiffeomorphicSphere X)
+variable (hs : TopologicalSphere X)
     (hr : B.rotationBundle = P) (hq : ∀ t, (q t).RegularBackground P)
     (hn : ∀ t, ∀ i : Fin 3, charge (q t).solderForm.orient B.adjointGaugeBundle (some i) < 0)
 include hs hr hq hn
 
 theorem free_span :
-    HasScalarSpan (freeLocus B (m+1))
+    HasScalarSpan (freeLocus B (m + 1))
       (fun (σ : Source P) t x => σ.configurationOperator (q t) B m x) := by
   have hB : B.Regular ⊤ := Fact.out
   refine Frame.sobolev_span hB.equationTarget Bundle.smoothSection_clm_id (fun _ _ => rfl)
@@ -156,8 +165,8 @@ theorem free_span :
   · intro t z hz x v _
     exact Source.pointwise_span hs hB hr (hq t) (hn t) hz.1 x v (fun h => (h hz).elim)
 
-theorem fixed_span_of_probes {Z : Type} {U : Set Z}
-    (c : Z → ConfigurationSpace B (m+1)) (hc : ∀ z ∈ U, c z ∈ trilinearLocus B (m+1))
+theorem fixed_span {Z : Type} {U : Set Z}
+    (c : Z → ConfigurationSpace B (m + 1)) (hc : ∀ z ∈ U, c z ∈ trilinearLocus B (m + 1))
     {p : Source P → ℝ → Z → Fixed (eqSign B m)}
     (hp : ∀ (σ : Source P) t, ∀ z ∈ U, (p σ t z).val = σ.configurationOperator (q t) B m (c z)) :
     HasScalarSpan U p := by
@@ -171,53 +180,9 @@ theorem fixed_span_of_probes {Z : Type} {U : Set Z}
     rw [hp _ t z hz, hp σ t z hz]
     exact σ.mul_configurationOperator_apply hB hr (hq t) ha _ x
   · intro t z hz x v hv
-    obtain ⟨σ,h⟩ := Source.pointwise_span hs hB hr (hq t) (hn t) (hc z hz) x v
+    obtain ⟨σ, h⟩ := Source.pointwise_span hs hB hr (hq t) (hn t) (hc z hz) x v
       (fun _ => (outSign_fixed_iff v).mp hv)
-    exact ⟨σ,(congrArg (HilbertSections.eval x) (hp σ t z hz)).trans h⟩
-
-end Yamabe.Continuation.StratumInduction.Lifting
-
-end
-end
-end OAI
-
-namespace OAI
-
-/-!
-# Scalar span condition in the concrete gauge problem
-
-For probe sources, on the free locus and for the fixed-point problem.
-The implementation uses the pointwise hitting theorem for probe sources,
-then a finite global frame argument (Gram operator on sections).
--/
-
-public section
-noncomputable section
-
-namespace Yamabe.Continuation.StratumInduction.Lifting
-
-open Manifolds Sobolev Monopole Gauge RoundSphere Clutching ResolventProbe PerturbedEquations
-open scoped Yamabe.NormedInstances
-set_option maxSynthPendingDepth 8
-
-venue X (Rn 4)
-variable [CompactSpace X] [Boundaryless X] [ConnectedSpace X]
-variable {P : Bundle X SO4} {B : Bundle X SpinGaugeGroup} [Fact (B.Regular ⊤)]
-    {q : ℝ → Equation X} {m : ℕ} [HighOrder m]
-
-variable (hs : DiffeomorphicSphere X)
-    (hr : B.rotationBundle = P) (hq : ∀ t, (q t).RegularBackground P)
-    (hn : ∀ t, ∀ i : Fin 3, charge (q t).solderForm.orient B.adjointGaugeBundle (some i) < 0)
-include hs hr hq hn
-
-/-- Scalar span for a probe family obtained by restricting sources, with
-the target restricted to the fixed subspace. -/
-theorem fixed_span {Z : Type} {U : Set Z}
-    (c : Z → ConfigurationSpace B (m+1)) (hc : ∀ z ∈ U, c z ∈ trilinearLocus B (m+1))
-    {p : Source P → ℝ → Z → Fixed (eqSign B m)}
-    (hp : ∀ (σ : Source P) t, ∀ z ∈ U, (p σ t z).val = σ.configurationOperator (q t) B m (c z)) :
-    HasScalarSpan U p :=
-  (fixed_span_of_probes hs hr hq hn c hc hp)
+    exact ⟨σ, (congrArg (HilbertSections.eval x) (hp σ t z hz)).trans h⟩
 
 end Yamabe.Continuation.StratumInduction.Lifting
 

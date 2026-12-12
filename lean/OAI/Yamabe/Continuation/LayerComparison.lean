@@ -10,17 +10,12 @@ import OAI.Yamabe.Gauge.OrbitSpace
 import OAI.Yamabe.Cohomology.HomotopyInvariance
 import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
-
 /-!
-# Comparison along a path
-
-Stabilize the equations by adding perturbation parameters. The relative lifting
-lemma applies on each stratum. Induction then proves the trace vanishing needed
-to compare the endpoint counts.
+The lowest layer has equal endpoint counts when the higher layers have no solutions at either
+endpoint.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 namespace Yamabe.Continuation
 
@@ -57,6 +52,7 @@ private theorem exists_convex_patch (hx : a.Free x) {V : Set E} (hV : V ∈ 𝓝
       ((t.proj_act g (hu y)).symm.trans (congrArg t.proj he)).trans (hg z)
   intro T hT
   obtain ⟨A, hA, rfl⟩ := isOpen_induced_iff.mp hT
+  -- Openness: points near a member of T project back into T.
   apply isOpen_iff_mem_nhds.mpr
   rintro _ ⟨y, hy, rfl⟩
   have hn := t.isOpen.mem_nhds (hu y)
@@ -110,7 +106,7 @@ open Yamabe.Cohomology.AlexanderSpanier Fredholm StratumInduction TopologicalSpa
 variable {S : LayerFamily I} (h : S.Comparison)
 include h
 
-/-- Lifting a compactum of the configuration space into a stabilization,
+/-- Mapping a compactum of parameter × configuration quotient into a stabilization,
 relative to all solutions in that layer over the compactum. -/
 private theorem lift (s : ParameterStage I) (k : ℕ)
     (L : Set (s.parameters × (S.layer k).Configuration))
@@ -141,27 +137,32 @@ private theorem stabilize (s : ParameterStage I) (k : ℕ) (K : Set (S.SolutionS
   rw [← hg z (hk z hz) (mem_range_self (f := f) ⟨z, hz⟩)]
   exact (g _).property.2
 
-private theorem fiber_zero_top {s : ParameterStage I} {z : S.SolutionSpace s} (hz : z.p = 0) :
-    z.k = 0 := by
+private theorem endpoint_top {s : ParameterStage I} {z : S.SolutionSpace s}
+    (hz : z.p = 0 ∨ z.p = s.e) : z.k = 0 := by
   obtain ⟨x, hx, _, he⟩ := z.isSol
-  rw [hz, EquationLayer.eval_zero] at he
   by_contra hn
-  exact (h.start z.k hn).le (show x ∈ _ from ⟨hx, he⟩)
+  rcases hz with hz | hz
+  · rw [hz, EquationLayer.eval_zero] at he
+    exact (h.start z.k hn).le (show x ∈ _ from ⟨hx, he⟩)
+  · rw [hz, EquationLayer.eval_e] at he
+    exact (h.finish z.k hn).le (show x ∈ _ from ⟨hx, he⟩)
 
 /-- Applying stabilization just once yields an initial stage suitable for
-reading the degree: every solution at parameter zero regular. -/
+reading the degree: both endpoint slices are top and regular. -/
 private theorem initial :
-    ∃ s : ParameterStage I, ∀ z : S.SolutionSpace s, z.p = 0 → z.reg := by
+    ∃ s : ParameterStage I, ∀ z : S.SolutionSpace s, z.p = 0 ∨ z.p = s.e → z.k = 0 ∧ z.reg := by
   let s := ParameterStage.base I
-  obtain ⟨J, hJ, j, hj⟩ := h.stabilize s 0 (SolutionSpace.p ⁻¹' {0})
-    (fun _ hz => h.fiber_zero_top hz) ((h.properFamily s).proper.isCompact_preimage isCompact_singleton)
+  have hc : IsCompact ({0, s.e} : Set s.parameters) := isCompact_singleton.insert _
+  obtain ⟨J, hJ, j, hj⟩ := h.stabilize s 0 (SolutionSpace.p ⁻¹' {0, s.e})
+    (fun _ hz => h.endpoint_top hz) ((h.properFamily s).proper.isCompact_preimage hc)
   refine ⟨s.extend j, ?_⟩
   intro z hz
+  refine ⟨h.endpoint_top hz, ?_⟩
   have hr : z ∈ range (enlarge (s := s) j) := by
     rw [range_enlarge]
-    exact congrArg Prod.snd hz
+    rcases hz with hz | hz <;> exact congrArg Prod.snd hz
   obtain ⟨z, rfl⟩ := hr
-  exact hj z (congrArg Prod.fst hz)
+  exact hj z (hz.imp (congrArg Prod.fst) (congrArg Prod.fst))
 
 private theorem acyclic_prod (s : ParameterStage I) (k : ℕ) (hk : k ≠ 0) (hg : 0 ≤ S.grade k) :
     (cochainComplex (s.parameters × (S.layer k).Configuration)).Vanishes (S.grade k) := by
@@ -208,32 +209,14 @@ private noncomputable def inductionData (h : S.Comparison) : InductionData where
     exact ⟨_, ⟨_, _, rfl⟩, h.move s o j o', g, hg,
       fun z hz => Subtype.ext (he z.val z.property.1 hz)⟩
 
-public theorem count_eq_zero_aux (h : S.Comparison) : (S.layer 0).count = 0 := by
+public theorem count_eq (h : S.Comparison) : (S.layer 0).count 0 = (S.layer 0).count 1 := by
   obtain ⟨s, hs⟩ := h.initial
   let o : LinearOrientation s.parameters := Classical.choice inferInstance
-  apply h.count_eq_zero_of_trace_vanish s o hs
+  apply h.count_eq_of_trace_vanish s o hs
   intro b hb hc hr _
   exact h.inductionData.trace_zero (h.state s o) ⟨s, o, rfl⟩ b hb hc (fun z hz => ⟨⟨z, hr hz⟩, rfl⟩)
 
 end LayerFamily.Comparison
 end Yamabe.Continuation
-
-end OAI
-
-namespace OAI
-
-namespace Yamabe.Continuation.LayerFamily
-
-/-- The middle-layer path comparison theorem, in a form designed for a
-comparison from the calibrated endpoint to an ordinary-equations
-endpoint which would have empty moduli in every relevant stratum.
-
-Any good stack as in `Comparison` with the second endpoint empty
-has vanishing calibrated count at the first endpoint. -/
-public theorem Comparison.count_eq_zero {I : Type} {S : LayerFamily I}
-    (h : S.Comparison) : (S.layer 0).count = 0 :=
-  h.count_eq_zero_aux
-
-end Yamabe.Continuation.LayerFamily
 
 end OAI

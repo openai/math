@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.MinimalFourTermException",
+  "solution_module": "OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException",
+  "theorem_names": [
+    "OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

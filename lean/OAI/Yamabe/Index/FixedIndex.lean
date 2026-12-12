@@ -5,9 +5,8 @@ public import OAI.Yamabe.Continuation.MatterSign
 public import OAI.Yamabe.Gauge.MonopoleMap
 public import OAI.Yamabe.Degree.GaugeDegree
 public import OAI.Yamabe.Monopole.BackgroundDefs
-public import OAI.Yamabe.RoundSphere.Spherical
-public import OAI.Yamabe.Clutching.ChernWeil
-public import OAI.Yamabe.Manifolds.Solder.InducedOrientation
+public import OAI.Yamabe.Index.CircleFixedSymbol
+public import OAI.Yamabe.Dirac.CliffordIndexDef
 public import OAI.Yamabe.Manifolds.MeasuredManifold
 import OAI.Yamabe.Continuation.FixedEquations
 import OAI.Yamabe.Dirac.FirstOrder
@@ -20,27 +19,26 @@ import OAI.Yamabe.Index.EllipticSymbol
 import OAI.Yamabe.Elliptic.AdjointDef
 import OAI.Yamabe.Elliptic.SmoothKernel
 import OAI.Yamabe.Sobolev.Domain
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import OAI.Yamabe.Index.SymbolInvariance
 import OAI.Yamabe.Gauge.FredholmAugmentation
 import OAI.Yamabe.Dirac.CliffordIndex
-import OAI.Yamabe.Index.SymbolCharges
 import OAI.Yamabe.Index.CompressedPair
+
+/-!
+The index of the circle-fixed linearization equals the index of the sum of the anti-self-dual and
+trilinear symbols.
+-/
 
 namespace OAI
 
-/-! Index formula on the circle-fixed block, for a manifold diffeomorphic to the 4-sphere.
--/
-
 public section
 
-set_option autoImplicit false
 set_option maxSynthPendingDepth 8
 
 namespace Yamabe.Index.ChargeFormula
 
 open scoped Yamabe.NormedInstances
-open RoundSphere Clutching Manifolds Monopole Gauge Continuation.PerturbedEquations
+open Manifolds Monopole Gauge Continuation.PerturbedEquations
 
 venue X (Rn 4)
 variable [CompactSpace X] [Boundaryless X]
@@ -81,7 +79,7 @@ section Projection
 variable {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
   [FiniteDimensional ℝ D]
 
-private noncomputable def toTrilinear : D × Spinor →L[ℝ] D × TrilinearSummand :=
+private noncomputable def toTrilinearSummand : D × Spinor →L[ℝ] D × TrilinearSummand :=
   (ContinuousLinearMap.id ℝ D).prodMap TrilinearSummand.pr
 
 private noncomputable def includeTrilinear : D × TrilinearSummand →L[ℝ] D × Spinor :=
@@ -95,21 +93,21 @@ private lemma toTri_smooth
     {τ : SpinGaugeGroup →G ((D × TrilinearSummand) ≃L[ℝ] (D × TrilinearSummand))}
     (m : ℕ) [Sobolev.HighOrder m]
     (hB : B.Regular ⊤)
-    (ep : ∀ g x, toTrilinear (ρ g x) = τ g (toTrilinear x))
+    (ep : ∀ g x, toTrilinearSummand (ρ g x) = τ g (toTrilinearSummand x))
     (ei : ∀ g y, includeTrilinear (τ g y) = ρ g (includeTrilinear y)) :
     let V := B.push ρ
     let W := B.push τ
-    let s := V.mapSobolev W m (fun _ => toTrilinear)
+    let s := V.mapSobolev W m (fun _ => toTrilinearSummand)
     let i := W.mapSobolev V m (fun _ => includeTrilinear)
-    (V.hom W).SmoothSection ⊤ (fun _ => toTrilinear) ∧
+    (V.hom W).SmoothSection ⊤ (fun _ => toTrilinearSummand) ∧
       Function.LeftInverse s i ∧
       ∀ z x, i (s z) x = ((z x).1, Spinor.tri (z x).2) := by
   intro V W s i
   have hV : V.Regular ⊤ := hB.push ρ
   have hW : W.Regular ⊤ := hB.push τ
-  have hp : (V.hom W).SmoothSection ⊤ (fun _ => toTrilinear) := Bundle.smoothSection_intertwiner_push ep
+  have hp : (V.hom W).SmoothSection ⊤ (fun _ => toTrilinearSummand) := Bundle.smoothSection_intertwiner_push ep
   have hi : (W.hom V).SmoothSection ⊤ (fun _ => includeTrilinear) := Bundle.smoothSection_intertwiner_push ei
-  have s_apply (z : V.SobolevSections m) (x : X) : s z x = toTrilinear (z x) :=
+  have s_apply (z : V.SobolevSections m) (x : X) : s z x = toTrilinearSummand (z x) :=
     Bundle.mapSobolev_apply hV hW (hp.sob (hV.hom hW)) z x
   have i_apply (z : W.SobolevSections m) (x : X) : i z x = includeTrilinear (z x) :=
     Bundle.mapSobolev_apply hW hV (hi.sob (hW.hom hV)) z x
@@ -127,7 +125,7 @@ omit [MeasurableSpace X] [BorelSpace X] in
 /-- Apply the abstract compression lemma `fixed_index_transfer`.
 Model the index by the augmentation at the principal pair,
 and use the smooth splitting to restrict to fixed part. -/
-private lemma fixed_bridge [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.rotationBundle)
+lemma fixed_bridge [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.rotationBundle)
     (m : ℕ) [Sobolev.HighOrder m] :
     (fixedPair (cfgSign B (m + 1)) (eqSign B m)
         (Degree.linearization (configurationAction B (m + 1)) (monopoleMap B q m) 0)).index =
@@ -187,51 +185,7 @@ private lemma fixed_bridge [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.ro
     apply compact_comm he.domainBundle_regular he.rangeBundle_regular he'.domainBundle_regular he'.rangeBundle_regular hop hop' hf hg
     exact fun x ξ v => Prod.ext rfl (trilinearSymbol_σ_pr _ v.2).symm
 
-theorem sphere_fixed_index (hs : DiffeomorphicSphere X)
-    [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.rotationBundle)
-    (m : ℕ) [Sobolev.HighOrder m] :
-    let k := charge q.solderForm.orient B.adjointGaugeBundle
-    ((fixedPair (cfgSign B (m + 1)) (eqSign B m)
-        (Degree.linearization (configurationAction B (m + 1)) (monopoleMap B q m) 0)).index : ℝ) =
-      -10 + 4 * (k (some 0) + k (some 1) + k (some 2)) := by
-  have hB : B.Regular ⊤ := Fact.out
-  rw [fixed_bridge hq m]
-  exact (formula hs hB (fun x => hq.solder x (Set.mem_univ x))).2
-
 end Yamabe.Index.ChargeFormula
-
-end
-end OAI
-
-namespace OAI
-
-/-! Index formula on the circle-fixed block, for a manifold diffeomorphic to the 4-sphere.
--/
-
-public section
-
-set_option autoImplicit false
-set_option maxSynthPendingDepth 8
-
-namespace Yamabe.Index
-
-open scoped Yamabe.NormedInstances
-open RoundSphere Clutching Manifolds Monopole Gauge Continuation.PerturbedEquations
-
-venue X (Rn 4)
-variable [CompactSpace X] [Boundaryless X]
-  {B : Bundle X SpinGaugeGroup} {q : Equation X}
-
-theorem sphere_fixed_index (hs : DiffeomorphicSphere X)
-    [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.rotationBundle)
-    (m : ℕ) [Sobolev.HighOrder m] :
-    let k := charge q.solderForm.orient B.adjointGaugeBundle
-    ((fixedPair (cfgSign B (m + 1)) (eqSign B m)
-        (Degree.linearization (configurationAction B (m + 1)) (monopoleMap B q m) 0)).index : ℝ) =
-      -10 + 4 * (k (some 0) + k (some 1) + k (some 2)) :=
-  ChargeFormula.sphere_fixed_index (B := B) hs hq m
-
-end Yamabe.Index
 
 end
 

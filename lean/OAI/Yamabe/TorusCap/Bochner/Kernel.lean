@@ -28,18 +28,12 @@ public import OAI.Yamabe.Manifolds.FramedBundle.NormalJets
 public import OAI.Yamabe.Sobolev.Domain
 public import OAI.Yamabe.TorusCap.Boundary.CollarEquations
 
-namespace OAI
-
 /-!
-# Cigar kernels
-
-We identify the boundary flux by using the cylinder decomposition,
-for primal and dual simultaneously. This lets us plug into the Bochner
-lemma. The remaining parallel values are eliminated by the intertwining
-of world and collar frames.
+Cylinder decomposition expresses the primal and adjoint boundary fluxes in collar frames.
+The Bochner identities constrain the corresponding kernels.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 noncomputable section
 namespace Yamabe.TorusCap.Bochner.KernelIdentity
@@ -56,8 +50,10 @@ local notation "θ" => Equation.solderForm (DiskBundle.equation p)
 local notation "K" => joinedConnection P θ (DiskBundle.referenceConnection t)
 local notation "bt" => BoundaryFiber.boundaryHessian t
 
-private theorem pot_eq (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (y : Tor3)
-    (i : Fin 3) :
+/-- At the boundary, potential in tangent direction i is in the gauge factor
+and given by the corresponding component of the axial reference. -/
+private theorem pot_eq (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
+    (y : Tor3) (i : Fin 3) :
     ((F).bundle.pull (I).embedding).potentialWithin (F).frame (Connection.pullWithin (I).embedding (I).domain K)
       (I).domain (0,y) (Hexagonal.col i.succ) =
         (0, (flatReference t).connection i) := by
@@ -89,7 +85,10 @@ private theorem slice_eq (f : Boundary.Collar.Cyl → S)
     diffWithin_inr (Set.mem_univ _) uniqueDiffOnLeaves_univ, Hexagonal.col_succ]
   rfl
 
-private theorem tan_eq (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+/-- The tangential covariant derivatives become the boundary model ones.
+Here `v` denotes the boundary value in collar frame and `BoundaryFiber`
+coordinates (`e`); `hg` says `e` intertwines gauge Lie action. -/
+private theorem tan_eq (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (ρ : SpinGaugeGroup →G (S ≃L[ℝ] S))
     (e : S ≃L[ℝ] BoundaryFiber)
     (hg : ∀ a x, e (ρ.dLie (0,a) x) = BoundaryFiber.ad a (e x))
@@ -105,8 +104,15 @@ private theorem tan_eq (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
 omit [FiniteDimensional ℝ T] in
 /-- Integration-by-parts sign needed for the Bochner argument. We
 also record that if the bulk solution is parallel then its trace is
-in the kernel of B. -/
-private theorem flux (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+in the kernel of B.
+
+`e`, `f` identify source and target with `BoundaryFiber`; in those
+coordinates `h0` says s times the normal symbol is identity,
+`hi` identifies the tangential symbol. `v` is the boundary value
+as in `tan_eq`. We use these inputs for both primal and dual,
+with s = +1 and −1 respectively.
+-/
+private theorem flux (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (r : CliffordAction SpinGaugeGroup.rotRep S T)
     (e : S ≃L[ℝ] BoundaryFiber) (f : T ≃L[ℝ] BoundaryFiber)
     (s : ℝ) (hs : s ≠ 0)
@@ -124,9 +130,11 @@ private theorem flux (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
     (du = 0 → ∀ y, bt v y = 0) := by
   intro du
   let dn (y : Tor3) := du ((I).centralSlice y) (diffWithin I (I).domain (0,y) (1,0))
+  -- Frame transformation from collar to global coordinates.
   let k (y : Tor3) := (F).frame (0,y)
+  -- The Dirac equation computes the normal derivative from the trace.
   have hn (y : Tor3) : e ((r.ρ (k y)).symm (dn y)) = -(s • bt v y) := by
-    -- r.op u = σ₀∇ₙu + B under the frame identifications.
+    -- r.op u = σ₀∇ₙu + B v under the frame identifications.
     have hz : ((F).push r.τ).inTubeFrame I (r.operator θ (F).bundle K u) (0,y) = 0 := by
       rw [hop]
       exact map_zero (r.τ (k y)).symm
@@ -160,26 +168,20 @@ private theorem flux (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
 
 end
 
+/-- At boundary point zero the frame rotation keeps the normal fixed,
+and the two first tangential axes aren't orthogonal. -/
 private theorem tilt_DiskBundle (p : Slope) (t : TorusAngles) :
     let k := (DiskBundle.framedSpinBundle p t).frame (0,0)
     SpinGaugeGroup.rotRep k E4.e0 = E4.e0 ∧ SpinGaugeGroup.rotRep k E4.e1 1 ≠ 0 := by
   intro k
-  have hk (x : E4) : SpinGaugeGroup.rotRep k x = rot12 (DiskBundle.delta p) x := by
+  have hk (x : E4) : SpinGaugeGroup.rotRep k x = SO4.val (DiskBundle.rot p) x := by
     change SO4.val (SpinGaugeGroup.rot (DiskBundle.collar p t 0)) x = _
-    rw [DiskBundle.rot_collar, DiskBundle.shift, coordinate_identities.rot01SO_zero, one_mul,
-      DiskBundle.rot, coordinate_identities.val_rot12SO]
-  have hpos : rotCos (DiskBundle.delta p) ≠ 0 := by
-    rw [coordinate_identities.rotCos_coe]
-    apply ne_of_gt
-    apply Real.cos_pos_of_mem_Ioo
-    cases p <;> constructor <;> simp only [DiskBundle.delta] <;> linarith [Real.pi_pos]
-  rw [hk, hk, rot12_apply, rot12_apply]
-  constructor
-  · ext i; fin_cases i <;> simp
-  · simpa using hpos
+    rw [DiskBundle.rot_collar, DiskBundle.shift, coordinate_identities.rot01SO_zero, one_mul]
+  rw [hk, hk]
+  exact ⟨coordinate_identities.rot_normal p, (coordinate_identities.rot_tilt p).ne'⟩
 
-public theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (hr : t.res = ∅)
+public theorem _root_.OAI.Yamabe.TorusCap.Bochner.capKer_packConfiguration
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) (hr : t.res = ∅)
     (x : ((P).push fullSymbol.ρ).SobolevSections (gaugeOrder+1))
     (hx : fullSymbol.sobolevOperator gaugeOrder θ P K x = 0)
     (hb :
@@ -194,15 +196,18 @@ public theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat
   let v := configurationTrace _ (((F).push fullSymbol.ρ).boundaryTrace I _ x)
   have hv : ∀ y, v.eval y = packConfiguration (((F).push fullSymbol.ρ).inTubeFrame I x (0,y)) :=
     trace_eval h fullSymbol.ρ packConfiguration x
+  -- The trace condition gives the required flux sign.
   obtain ⟨hflux, hz⟩ := flux ht fullSymbol.toCliffordAction packConfiguration packEquation 1 one_ne_zero
     (fun u => (one_smul ℝ _).trans (packEquation_sigma_zero u)) packEquation_sigma_succ
     inner_packConfiguration packConfiguration_dLie hr2 hop hv (by rw [one_mul]; exact FullTrace.primal_flux hb.1 hb.2.1)
+  -- Hence parallel with certain components vanishing; finish at one point by tilt.
   obtain ⟨hd, hc, he⟩ := area_cc p ha (DiskBundle.curvature_referenceConfiguration t) hr2 hop hflux
   obtain ⟨h0, h1⟩ := tilt_DiskBundle p t
   exact HilbertSections.val_injective (he ((I).centralSlice 0) (tilt_packConfiguration _ h0 h1 _
     (hc _).1 (hc _).2.1 _ (hv 0) (FullTrace.primal_axial hr hb.2.2 (hz hd))))
 
-public theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+public theorem _root_.OAI.Yamabe.TorusCap.Bochner.capKer_packEquation
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (x : ((P).push fullSymbol.τ).SobolevSections (gaugeOrder+1))
     (hx : fullSymbol.oppositeSobolev gaugeOrder θ P K x = 0)
     (hb :
@@ -219,9 +224,11 @@ public theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = Ga
     trace_eval h fullSymbol.τ packEquation x
   have hσ (u) : (-1 : ℝ) • packConfiguration (fullSymbol.ς (E4.basis 0) u) = packEquation u := by
     rw [packConfiguration_neg_zero, neg_one_smul, neg_neg]
+  -- The trace condition gives the required flux sign.
   obtain ⟨hflux, hz⟩ := flux ht fullSymbol.flip.toCliffordAction packEquation packConfiguration (-1) (neg_ne_zero.mpr one_ne_zero)
     hσ packConfiguration_neg_succ inner_packEquation packEquation_dLie hr2 hop hv
     (by rw [neg_one_mul]; exact neg_nonpos.mpr (FullTrace.dual_flux hb))
+  -- Hence parallel with certain components vanishing; finish at one point by tilt.
   obtain ⟨hd, hc, he⟩ := area_dd p ha (DiskBundle.curvature_referenceConfiguration t) hr2 hop hflux
   obtain ⟨h0, h1⟩ := tilt_DiskBundle p t
   exact HilbertSections.val_injective (he ((I).centralSlice 0) (tilt_packEquation _ h0 h1 _
@@ -230,23 +237,25 @@ public theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = Ga
 end Yamabe.TorusCap.Bochner.KernelIdentity
 
 end
+
 end OAI
 
 namespace OAI
 
-/-!
-# Symbols and boundary injectivity
--/
-
-set_option autoImplicit false
 set_option maxSynthPendingDepth 8
 
 public section
 
 namespace Yamabe.TorusCap.Bochner
 
-open Yamabe Manifolds Monopole Gauge OAI.Yamabe.Boundary Sobolev Boundary.Collar
+open Yamabe Manifolds Monopole Gauge Boundary Sobolev Boundary.Collar
 open scoped RealInnerProductSpace Yamabe.NormedInstances
+
+/-! ## Symbols
+
+Normal (axis 0 toward the cigar): +Id primal, −Id dual.
+Tangential: same for both (`BoundaryFiber.sym`).
+-/
 
 theorem packEquation_sigma_zero (x : ConfigurationFiber) :
     packEquation (fullSymbol.σ (E4.basis 0) x) = packConfiguration x :=
@@ -263,6 +272,8 @@ theorem packEquation_sigma_succ (i : Fin 3) (x : ConfigurationFiber) :
 theorem packConfiguration_neg_succ (i : Fin 3) (x : EquationFiber) :
     packConfiguration (fullSymbol.ς (E4.basis i.succ) x) = BoundaryFiber.sym i (packEquation x) :=
   KernelIdentity.packConfiguration_neg_succ i x
+
+/-! ## Exterior kernel -/
 
 section
 
@@ -289,34 +300,11 @@ theorem ker_left {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q :
 
 end
 
+/-! ## Cigar kernels -/
+
 variable {p : Slope} {t : TorusAngles}
 
 local notation "P" => (1 : Bundle DiskBundle SpinGaugeGroup)
-
-/-- Cigar primal kernel vanishing. -/
-theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (hr : t.res = ∅)
-    (x : ((P).push fullSymbol.ρ).SobolevSections (gaugeOrder+1))
-    (hx :
-      let θ := (DiskBundle.equation p).solderForm
-      fullSymbol.sobolevOperator gaugeOrder θ P (joinedConnection P θ (DiskBundle.referenceConnection t)) x = 0)
-    (hb :
-      let u := configurationTrace _ (((DiskBundle.framedSpinBundle p t).push fullSymbol.ρ).boundaryTrace (DiskBundle.tube p) _ x)
-      TangentialTrace.positiveProjection t (FullTrace.tan u) = 0 ∧ TangentialTrace.longitudinalProjection t (FullTrace.tan u) = 0 ∧ TangentialTrace.transverseProjection t (FullTrace.tan u) = 0) :
-    x = 0 :=
-  KernelIdentity.capKer_packConfiguration ht hr x hx hb
-
-/-- Cigar dual kernel vanishing. -/
-theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (y : ((P).push fullSymbol.τ).SobolevSections (gaugeOrder+1))
-    (hy :
-      let θ := (DiskBundle.equation p).solderForm
-      fullSymbol.oppositeSobolev gaugeOrder θ P (joinedConnection P θ (DiskBundle.referenceConnection t)) y = 0)
-    (hb :
-      let v := equationTrace _ (((DiskBundle.framedSpinBundle p t).push fullSymbol.τ).boundaryTrace (DiskBundle.tube p) _ y)
-      FullTrace.plus t v + FullTrace.lowModeZ t v = v) :
-    y = 0 :=
-  KernelIdentity.capKer_packEquation ht y hy hb
 
 end Yamabe.TorusCap.Bochner
 

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.HoffmanBasis",
+  "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.HoffmanBasis",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta",
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat",
+    "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_alg"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

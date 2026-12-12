@@ -4,11 +4,14 @@ public import OAI.Yamabe.TorusCap.DegreeGluing.Definitions
 public import OAI.Yamabe.Localization.ExteriorConditions
 import OAI.Yamabe.TorusCap.Cigar.TransmissionIdentities
 
+/-!
+# Translation to localization
+
+Relate solutions of the boundary problems to the guarded solutions
+appearing in localization.
+-/
+
 namespace OAI
-
-/-! Translating guarded solutions between the transmission and localization problems. -/
-
-set_option autoImplicit false
 
 public section
 noncomputable section
@@ -16,6 +19,7 @@ noncomputable section
 namespace Yamabe.TorusCap.DegreeGluing
 open Manifolds Monopole Gauge Cigar
 
+/-- Expand the equation of a transmission problem into its components. -/
 theorem mem_txSol_iff {E C : InteriorProblem traceAction} {t : TorusAngles} {h : ℝ}
     {U : Set (E.Configurations × C.Configurations)} {z : E.Configurations × C.Configurations} :
     z ∈ transmissionSolutions t E C h U ↔
@@ -26,6 +30,7 @@ theorem mem_txSol_iff {E C : InteriorProblem traceAction} {t : TorusAngles} {h :
 variable {s : CountTransfer} {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} [Fact (e.bundle.Regular ⊤)]
 variable {ρ : ℝ} {t : TorusAngles}
 
+/-- Identify the admitted set of the exterior problem. -/
 theorem admitted_iff {x : (outside s e).Configurations} :
     (outsideData s e ρ).Admitted t x ↔ Localization.Seam.ExteriorSolution s e ρ t x := by
   constructor
@@ -34,10 +39,11 @@ theorem admitted_iff {x : (outside s e).Configurations} :
   · intro h
     exact ⟨h.memAlcove, h.strictBounds, h.sol, h.seam⟩
 
-theorem transmission_iff {p : Slope} {h : ℝ}
-    {z : (outside s e).Configurations × (capAt p t).Configurations}
+/-- Identify the solution set of the transmission problem. -/
+theorem transmission_iff {p : FillingSide} {h : ℝ}
+    {z : (outside s e).Configurations × (capAt (s.slope p) t).Configurations}
     (hh : h ∈ Set.Icc 0 1) :
-    z ∈ transmissionSolutions t (outside s e) (capAt p t) h (transmissionDomain s e ρ p t) ↔
+    z ∈ transmissionSolutions t (outside s e) (capAt (s.slope p) t) h (transmissionDomain s e ρ p t) ↔
       Localization.Seam.TransmissionSolution s e ρ p t h z.1 z.2 := by
   rw [mem_txSol_iff, transmissionRow_eq_zero]
   constructor

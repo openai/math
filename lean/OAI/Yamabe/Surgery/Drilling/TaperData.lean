@@ -3,13 +3,12 @@ module
 public import OAI.Yamabe.TorusCap.DiskBundle.Coframe
 public import OAI.Yamabe.Surgery.Drilling.TaperProfiles
 
-namespace OAI
-
 /-!
-# Taper coframe
+The radial and angular components of the coframe interpolating between the flat
+corner and the standard disk bundle.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 @[expose] public noncomputable section
 
@@ -46,7 +45,7 @@ def flat (R : ℝ) (w : ℂ × CoreTorus) : DiskBundle.Vec →L[ℝ] E4 :=
   (flatProfile R ‖w.1‖).coframeMap w
 
 theorem flatMatrix_apply (R : ℝ) (v : ℝ × ℝ) :
-    flatMatrix R v = (Real.exp (-R) / 40) • (8*v.1 + 3*v.2, -(3*v.1) - v.2) := by
+    flatMatrix R v = (Real.exp (-R) / 40) • (8 * v.1 - 21 * v.2, -(3 * v.1) + 8 * v.2) := by
   ext <;> simp [flatMatrix, corner, entryMatrix] <;> ring
 
 end Yamabe.Surgery.Drilling.Taper

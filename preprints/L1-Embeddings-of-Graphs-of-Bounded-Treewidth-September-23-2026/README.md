@@ -1,4 +1,4 @@
-# [$L_1$ Embeddings of Graphs of Bounded Treewidth](paper.pdf)
+# [L₁ Embeddings of Graphs of Bounded Treewidth](paper.pdf)
 
 **Author:** OpenAI
 

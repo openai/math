@@ -1,4 +1,5 @@
 module
+
 public import OAI.Yamabe.TorusCap.DiskBundle.SpinVertical
 public import OAI.Yamabe.TorusCap.DiskBundle.SpinCover
 public import OAI.Yamabe.Localization.Holonomy
@@ -16,26 +17,31 @@ import OAI.Yamabe.Manifolds.FiniteProducts
 import OAI.Yamabe.Monopole.ConfigurationPullback
 import OAI.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-!
-Descend vertical gauges constructed from flat frames on the universal cover.
+# Descend gauges constructed on the universal cover
+
+We factor out a key analytic input: developing a flat
+connection upstairs; see Variation.
 -/
+
+namespace OAI
 
 public section
 noncomputable section
+
 namespace Yamabe.TorusCap.DiskBundle.SpinBundle
+
 open Manifolds Monopole Localization.Holonomy Set
 open scoped Yamabe.NormedInstances
 
 set_option maxSynthPendingDepth 8
-set_option autoImplicit false
 
 section
 
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- Gauge g takes A to B (trivial bundle). -/
 structure IsIso (A B : Connection X GaugeGroup) (g : X → GaugeGroup) : Prop where
   sm : Smooth ⊤ g
   gauge : Bundle.gauge 1 1 g A = B
@@ -81,6 +87,7 @@ structure IsFlat (A : Connection DiskBundle GaugeGroup) : Prop where
   connection_smooth : (1 : Bundle DiskBundle GaugeGroup).SmoothConnection ⊤ A
   curvature : (1 : Bundle DiskBundle GaugeGroup).curvature A = 0
 
+/-- Can trivialize a smooth flat connection upstairs with identity at basepoint. -/
 @[expose] def Develop : Prop :=
   ∀ {A : Connection DiskBundle GaugeGroup} (_ : IsFlat A) (u : Disk),
     ∃ g, IsIso (Connection.pull coverProjection A) 0 g ∧ g (base u) = 1
@@ -110,6 +117,7 @@ private theorem pull_injective {A B : Connection DiskBundle GaugeGroup}
     exact eq
   rw [move A, move B, h]
 
+/-- Check gauge transformation upstairs. -/
 private theorem unpull {A B : Connection DiskBundle GaugeGroup} {g : DiskBundle → GaugeGroup}
     (h : IsIso (Connection.pull coverProjection A) (Connection.pull coverProjection B) (g ∘ coverProjection)) : IsIso A B g := by
   have sg := smooth_descend g h.sm
@@ -119,6 +127,7 @@ private theorem unpull {A B : Connection DiskBundle GaugeGroup} {g : DiskBundle 
   rw [← Bundle.gauge_pull (smooth_coverProjection.of_le le_top) hg]
   exact h.gauge
 
+/-- Transport via a trivialization upstairs. -/
 private theorem universalCover_path {A : Connection DiskBundle GaugeGroup}
     {g : UniversalCover → GaugeGroup} (h : IsIso (Connection.pull coverProjection A) 0 g)
     {γ : ℝ → UniversalCover} (hγ : Smooth ⊤ γ) :
@@ -130,6 +139,7 @@ private theorem universalCover_path {A : Connection DiskBundle GaugeGroup}
 
 namespace Develop
 
+/-- Conjugating both generating holonomies gives a gauge. -/
 theorem descent (hd : Develop) {A B : Connection DiskBundle GaugeGroup} (hA : IsFlat A)
     (hB : IsFlat B)
     (u : Disk) (k : GaugeGroup)
@@ -138,6 +148,8 @@ theorem descent (hd : Develop) {A B : Connection DiskBundle GaugeGroup} (hA : Is
     ∃ g, IsIso A B g ∧ g (coverProjection (base u)) = k := by
   obtain ⟨a, hia, ea⟩ := hd hA u
   obtain ⟨b, hib, eb⟩ := hd hB u
+  -- Upstairs: trivialize both as above;
+  -- in these trivializations use constant gauge k. Descend via monodromy.
   let f : UniversalCover → GaugeGroup := b⁻¹ * ((fun _ => k) * a)
   have hi : IsIso (Connection.pull coverProjection A) (Connection.pull coverProjection B) f :=
     (hia.trans (.const _)).trans hib.symm
@@ -149,6 +161,7 @@ theorem descent (hd : Develop) {A B : Connection DiskBundle GaugeGroup} (hA : Is
     group)
   exact ⟨g, unpull (hg.symm ▸ hi), (congrFun hg _).trans e⟩
 
+/-- Meridian holonomy in global frame is trivial since meridian lifts to a loop. -/
 theorem mer_holonomy (hd : Develop) {A : Connection DiskBundle GaugeGroup} (hA : IsFlat A) (p : Slope)
     (hs : Smooth ⊤ (mer p)) : holonomy A (mer p) = 1 := by
   obtain ⟨g, hg, -⟩ := hd hA edge
@@ -160,19 +173,30 @@ end Develop
 end Yamabe.TorusCap.DiskBundle.SpinBundle
 
 end
+
 end
+
 end OAI
 
 namespace OAI
 
+/-!
+# Developing a flat connection upstairs
+
+Transport along ray paths gives a trivialization: by the variation
+formula at zero curvature, inverse transport gauges the endpoint
+pullback (by the covering map) to the start pullback (zero).
+-/
+
 public section
 noncomputable section
+
 namespace Yamabe.TorusCap.DiskBundle.SpinBundle
+
 open Manifolds Monopole Localization.Holonomy Set
 open scoped Yamabe.NormedInstances
 
 set_option maxSynthPendingDepth 8
-set_option autoImplicit false
 
 theorem develop : Develop := by
   intro A hA u
@@ -208,19 +232,20 @@ theorem develop : Develop := by
 end Yamabe.TorusCap.DiskBundle.SpinBundle
 
 end
+
 end
+
 end OAI
 
 namespace OAI
 
-/-! Classification of flat configurations on the cap. -/
-
-set_option autoImplicit false
+/-! Classification by meridian and longitude holonomy of flat connections on the torus cap. -/
 
 public section
 noncomputable section
-namespace Yamabe.TorusCap.DiskBundle
-open SpinBundle
+
+namespace Yamabe.TorusCap.DiskBundle.SpinBundle
+
 open Yamabe.Manifolds Yamabe.Monopole
 open scoped Yamabe.NormedInstances
 set_option maxSynthPendingDepth 8
@@ -240,21 +265,23 @@ variable (hc : (1 : Bundle DiskBundle SpinGaugeGroup).SmoothConfig ⊤ c)
 variable (hflat : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.curvature c.A = 0)
 include hc hflat
 
-theorem meridionalHolonomy (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+theorem _root_.OAI.Yamabe.TorusCap.DiskBundle.meridionalHolonomy
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     holonomy (Bundle.act 1 1 (fun y : Tor3 => (collar p t (y 1))⁻¹) (Configuration.pull (tube p).centralSlice c)).A
-      (yLoop ![(p.nat : ℤ), -1, 0] 0) = GaugeGroup.z := by
-  let v := ![(p.nat : ℤ), -1, 0]
+      (yLoop ![(p.multiplicity : ℤ), -1, (p.index : ℤ)] 0) = GaugeGroup.z := by
+  let v := ![(p.multiplicity : ℤ), -1, (p.index : ℤ)]
   have sm := (tube_identities.good p).smooth_centralSlice
   have hm := develop.mer_holonomy (isFlat_of_config hc hflat) p (sm.comp (smooth_yLoop v 0))
   have hm' : holonomy (Configuration.pull (tube p).centralSlice c).A (yLoop v 0) = 1 :=
     (seam_holonomy (smooth_yLoop _ _) c).trans hm
   have hc' : (1 : Bundle Tor3 SpinGaugeGroup).SmoothConfig 0 (Configuration.pull (tube p).centralSlice c) :=
     (hc.of_le le_top).pull (sm.of_le le_top) Bundle.regular_one
+  -- The meridian holonomy was trivial in global frame. Now apply spin correction.
   obtain ⟨k, hk⟩ := holonomy_collar ht hc' 0
   rw [hk v, hm', mul_one, mul_inv_cancel, mul_one]
   exact (zpow_neg_one _).trans GaugeGroup.inv_z
 
-theorem exists_gauge (hv : c.v = 0) (k : GaugeGroup)
+theorem _root_.OAI.Yamabe.TorusCap.DiskBundle.exists_gauge (hv : c.v = 0) (k : GaugeGroup)
     (ha : k * holonomy c.A (core ∘ CoreTorus.loopA) * k⁻¹ = DiagonalTorus.gauge t.diag)
     (hb : holonomy c.A (core ∘ CoreTorus.loopB) = 1) :
     ∃ u : DiskBundle → SpinGaugeGroup, Smooth ⊤ u ∧ (∀ x, SpinGaugeGroup.rot (u x) = 1) ∧
@@ -267,10 +294,12 @@ theorem exists_gauge (hv : c.v = 0) (k : GaugeGroup)
   exact ⟨SpinGaugeGroup.gauge ∘ f, SpinGaugeGroup.gauge.smooth.comp hi.sm, fun _ => SpinGaugeGroup.rot_gauge _,
     congrArg SpinGaugeGroup.gauge e, act_vertical (hi.sm.of_le le_top) hi.gauge hv (referenceConfiguration_v _)⟩
 
-theorem exists_gauge_rel (hv : c.v = 0)
+theorem _root_.OAI.Yamabe.TorusCap.DiskBundle.exists_gauge_rel (hv : c.v = 0)
     (hbd : Configuration.pull (tube p).centralSlice c = Configuration.pull (tube p).centralSlice (referenceConfiguration t)) :
     ∃ u : DiskBundle → SpinGaugeGroup, Smooth ⊤ u ∧ (∀ x, SpinGaugeGroup.rot (u x) = 1) ∧
       (∀ y, u ((tube p).centralSlice y) = 1) ∧ Bundle.act 1 1 u c = referenceConfiguration t := by
+  -- Agreement along the seam gives equal transports on seam paths;
+  -- in particular for the two loops we need for descent.
   have eq {γ : ℝ → Tor3} (hγ : Smooth ⊤ γ) :
       holonomy c.A ((tube p).centralSlice ∘ γ) = holonomy (referenceConfiguration t).A ((tube p).centralSlice ∘ γ) := by
     rw [← seam_holonomy hγ, ← seam_holonomy hγ, hbd]
@@ -282,14 +311,17 @@ theorem exists_gauge_rel (hv : c.v = 0)
   refine ⟨SpinGaugeGroup.gauge ∘ f, SpinGaugeGroup.gauge.smooth.comp hi.sm, fun _ => SpinGaugeGroup.rot_gauge _, ?_,
     act_vertical (hi.sm.of_le le_top) hi.gauge hv (referenceConfiguration_v _)⟩
   intro y
+  -- f is trivial along seam by transport from seam basepoint.
   obtain ⟨γ, hγ, e0, e1⟩ := smooth_toZero y
   have h := hi.path hf.connection_smooth ((tube_identities.good p).smooth_centralSlice.comp hγ)
   rw [← eq hγ, Function.comp_apply, Function.comp_apply, e0, e1, e, inv_one, mul_one] at h
   have fy := mul_right_cancel (h.symm.trans (one_mul _).symm)
   rw [Function.comp_apply, fy, map_one]
 
-end Yamabe.TorusCap.DiskBundle
+end Yamabe.TorusCap.DiskBundle.SpinBundle
 
 end
+
 end
+
 end OAI

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.CurvePeriodApproximation",
+  "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.ApproximationAndSubspace",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.polynomial_approximation",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.simultaneous_approximation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

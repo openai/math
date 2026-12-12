@@ -3,9 +3,14 @@ module
 public import OAI.Yamabe.TorusCap.DiskBundle.Space
 public import OAI.Yamabe.TorusCap.DiskBundle.Orientation
 
+/-!
+Radial coframe: smoothness and orientation.
+`sw` is the smoothness criterion away from the core; `sw_flat` is the
+complementary one with hypotheses used near the core.
+-/
+
 namespace OAI
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
 
@@ -16,7 +21,6 @@ structure RadialIdentities : Prop where
   sm_rotCos {n} : Smooth n rotCos
   sm_rotSin {n} : Smooth n rotSin
   sm_rot01 {n} : Smooth n rot01
-  sm_rot12 {n} : Smooth n rot12
 
   sw {X : Type} [TopologicalSpace X] [Space X] {n} {d : X → Radial} {w s x}
     (hw : SmoothWithin n w s x) (hx : 0 < radius (w x))

@@ -10,34 +10,18 @@ import OAI.Yamabe.Manifolds.Bundle.Basic
 import OAI.Yamabe.Manifolds.Bundle.StrictProjection
 import OAI.Yamabe.Manifolds.Bundle.Clutching
 
-namespace OAI
-
 /-!
-# Existence of the round sphere package
-
-Input: a solder structure on X and a diffeomorphism to the sphere.
-We need not assume that this diffeomorphism preserves orientation.
-
-* From the diffeomorphism produce stereographic coordinates and round metric.
-  Move the solder to this metric by positive transport. The charts frame
-  the solder upon rescaling by ρ. We calculate the rotation transition and
-  its spin lift (the pair of inverse unit quaternions).
-* Determinant parity of frames is locally constant even though the raw
-  matrices need not be continuous: we have smoothness after dividing out
-  bundle frames. Reindex the charts by linear isometries so as to align
-  one frame at one point, while maintaining the same overlap map. We obtain
-  even parity everywhere and thus legitimate rotation frames.
-* Lift to spin by clutching and refitting, producing the package. Smoothness
-  inputs collected at the end.
-
-This argument allows the round metric in the contradiction to be paired
-with access to explicit spin bundle topology on X; it is thus also useful
-for other steps en route to that contradiction.
+Pulling back the standard sphere geometry gives a round metric and compatible solder form.
 -/
+
+namespace OAI
 
 noncomputable section
 
+/-! Bundle lifting tool. -/
+
 namespace Yamabe.RoundSphere.ConformalGeometry
+
 open Set
 open Manifolds
 
@@ -58,11 +42,12 @@ theorem liftFrames (ρ : G →G H) {k : ℕ∞}
       EqOn (ρ ∘ A) a s ∧ EqOn (ρ ∘ B) b t ∧
       (∀ x, (B x)⁻¹ * A x = u x) := by
   classical
+  -- Clutch: frames given by 1 and u⁻¹, respectively.
   let R := Bundle.clutch s u
   have hR : R.Regular k := Bundle.clutch_regular hs ht hc hu
-  have hL := Bundle.clutch_left (s := s) (u := u) (k := k)
+  have hL : R.SmoothFrameOn k (fun _ => 1) s := Bundle.clutch_left
   have hB := Bundle.clutch_right hs ht hu
-  -- Identify projected clutch with P by a gauge, lifted arbitrarily to G.
+  -- Identify projected clutch with P by a gauge map, lifted pointwise to G.
   let v : X → G := fun x => σ (if x ∈ s then a x else b x * ρ (u x))
   have vl (x) (hx : x ∈ s) : ρ (v x) = a x := by simp [v, hr, hx]
   have vr (x) (hx : x ∈ t) : ρ (v x) = b x * ρ (u x) := by
@@ -72,14 +57,15 @@ theorem liftFrames (ρ : G →G H) {k : ℕ∞}
   have hv : (R.push ρ).SmoothBundleMap P k (ρ ∘ v) := by
     intro x
     have : x ∈ s ∪ t := hc.symm ▸ mem_univ x
-    rcases this with hx|hx
+    rcases this with hx | hx
     · refine ((ha.mul_inv (hL.push ρ)).congr ?_).smoothBundleMapAt (hs.mem_nhds hx)
       intro y hy
       simpa using vl y hy
     · refine ((hb.mul_inv (hB.push ρ)).congr ?_).smoothBundleMapAt (ht.mem_nhds hx)
       intro y hy
       simpa using vr y hy
-  -- Refit to make projection strict.
+  -- Refit to make projection strict (uses regularity of σ near identity);
+  -- see OAI.Yamabe.Manifolds.Bundle.StrictProjection.
   have hh := hv.refit hR hP hσ
   refine ⟨_, _, _, hR.refit hP hv h1 hσ, R.push_refit ρ σ P v hr,
     hh.smoothBundleMapOn.act hL, hh.smoothBundleMapOn.act hB, ?_, ?_, ?_⟩
@@ -95,6 +81,7 @@ end Yamabe.RoundSphere.ConformalGeometry
 /-! The underlying pair of stereographic charts. -/
 
 namespace Yamabe.RoundSphere.ConformalGeometry
+
 open Manifolds
 open scoped Yamabe.NormedInstances RealInnerProductSpace
 
@@ -144,6 +131,7 @@ theorem Conformal.change (h : Conformal g p) (R : E4 ≃ₗᵢ[ℝ] E4) :
 
 theorem Pair.change (h : Pair g p q) (R : E4 ≃ₗᵢ[ℝ] E4) :
     ∃ q', Pair g (pre p R) q' := by
+  -- Conjugating R by `swap` amounts to conjugating it by C.
   let S := (C.trans R).trans C
   refine ⟨pre q S, ?_, ?_, ?_, h.pos.change R, h.neg.change S⟩
   · change p.f (R 0) = q.pole; rw [map_zero, h.pos_zero]
@@ -155,6 +143,8 @@ theorem Pair.change (h : Pair g p q) (R : E4 ≃ₗᵢ[ℝ] E4) :
     change q.f (C (R (C (chartTransition x)))) = p.f (R x)
     rw [he, h.chartTransition_eq (show R x ≠ 0 by simpa using hx)]
 
+/-- Pullback of the Euclidean inner product; for the composite of a
+diffeomorphism with the inclusion, this is the round metric. -/
 def induced (F : X → R5) : Riemannian X :=
   fun x => (Gram.std R5).pull (diff F x)
 
@@ -184,7 +174,7 @@ theorem Pair.immersion (h : Pair (induced F) p q) (x : X) :
     Function.Injective (diff F x) := by
   have hx : x ∈ p.region ∪ q.region := h.union.symm ▸ Set.mem_univ _
   rw [← p.range, ← q.range] at hx
-  rcases hx with ⟨_, rfl⟩|⟨_, rfl⟩
+  rcases hx with ⟨_, rfl⟩ | ⟨_, rfl⟩
   · exact immersion_of_conformal h.pos _
   · exact immersion_of_conformal h.neg _
 
@@ -194,9 +184,9 @@ theorem induced_diff (hF : Smooth ⊤ F) (p : StereographicCharts X) (x v w : E4
   rw [← diff_selfModel, diff_comp ((hF _).of_le le_top) ((p.smooth _).of_le le_top)]
   rfl
 
-theorem exists_pair (h : DiffeomorphicSphere X) :
-    ∃ (F : X → R5), Smooth ⊤ F ∧ ∃ p q, Pair (induced F) p q := by
-  obtain ⟨e, hf, hb⟩ := h
+/-- Chart pair from any diffeomorphism, before addressing orientation. -/
+theorem exists_pair (e : X ≃ₜ S4) (hf : Smooth ⊤ e) (hb : Smooth ⊤ e.symm) :
+    ∃ p q, Pair (induced (Subtype.val ∘ e)) p q := by
   let F := Subtype.val ∘ e
   have hF : Smooth ⊤ F := smooth_subtype_iff.mp hf
   -- Transport the positive chart and its antipode.
@@ -215,10 +205,10 @@ theorem exists_pair (h : DiffeomorphicSphere X) :
   have cp' : Conformal (induced F) p' := by
     have he : F ∘ p'.f = -A := funext fun x => congrArg Subtype.val (e.apply_symm_apply _)
     intro x v w
-    rw [induced_diff hF, he, fderiv_neg, neg_apply,
-      neg_apply, inner_neg_neg]
+    rw [induced_diff hF, he, fderiv_neg, neg_apply, neg_apply, inner_neg_neg]
     exact InverseChart.fromCoordinates_iso o x v w
-  refine ⟨F, hF, p, pre p' C, ?_, ?_, ?_, cp, cp'.change C⟩
+  -- Insert conjugation so the chart transition becomes negative quaternion reciprocal.
+  refine ⟨p, pre p' C, ?_, ?_, ?_, cp, cp'.change C⟩
   · change e.symm (InverseChart.fromCoordinates o 0) = e.symm (- -o)
     rw [neg_neg, InverseChart.fromCoordinates_zero]
   · change e.symm (-(InverseChart.stereo o).f (C 0)) = e.symm (-o)
@@ -256,6 +246,7 @@ theorem chartTransition_rot {x : E4} (hx : x ≠ 0) (v : E4) :
 
 variable {X : Type} [TopologicalSpace X] [Space X] [Model X E4]
 
+/-- Normalized solder matrix. By conformality, this will be orthogonal. -/
 def N (θ : Solder X E4) (p : StereographicCharts X) (x : E4) : E4 →L[ℝ] E4 :=
   (conformalFactor x)⁻¹ • (θ (p.f x) ∘L diff p.f x)
 
@@ -263,6 +254,7 @@ theorem conformalFactor_N (θ : Solder X E4) (p : StereographicCharts X) (x v : 
     conformalFactor x • N θ p x v = θ (p.f x) (diff p.f x v) :=
   smul_inv_smul₀ (conformalFactor_pos x).ne' _
 
+/-- `N` is smooth when expressed in bundle frames. -/
 def SmoothN (P : Bundle X SO4) (θ : Solder X E4) : Prop :=
   ∀ (p : StereographicCharts X) (x : E4),
     SmoothAt ⊤ (fun y => SO4.mat ((P.frame (p.f x) (p.f y))⁻¹) ∘L N θ p y) x
@@ -322,6 +314,7 @@ theorem Conformal.positive (h : Conformal θ.metric p) (hs : SmoothN P θ)
 
 theorem Pair.positive [RegularModel X ⊤] (h : Pair θ.metric p q) (hs : SmoothN P θ) :
     ∃ p q, Pair θ.metric p q ∧ Positive θ p ∧ Positive θ q := by
+  -- Align N at the center of the first chart with the reference bundle frame.
   let R := (h.pos.iso 0).symm
   obtain ⟨q', h'⟩ := h.change R
   have hp : Positive θ (pre p R) := by
@@ -335,6 +328,7 @@ theorem Pair.positive [RegularModel X ⊤] (h : Pair θ.metric p q) (hs : Smooth
     rw [hid]
     change 0 < LinearMap.det (LinearMap.id : E4 →ₗ[ℝ] E4)
     simp
+  -- Propagate to the other chart via the transition.
   obtain ⟨x, hx⟩ := exists_ne (0 : E4)
   refine ⟨_, _, h', hp, h'.neg.positive hs (chartTransition x) ?_⟩
   rw [← det_right (Spin4.rot (spinTransition x)), h'.clutchN hx]
@@ -391,7 +385,8 @@ theorem fromPair (hs : DiffeomorphicSphere X) {P : Bundle X SO4} {θ : Solder X 
   obtain ⟨Q, A, B, hQ, eQ, hA, hB, eA, eB, eU⟩ :=
     liftFrames Spin4.rot Spin4.pick Spin4.rot_pick Spin4.pick_one Spin4.sa_pick
       hP p.isOpen q.isOpen h.union ha hb hu hu'
-  refine ⟨⟨hs, θ, hP, hθ, p, q, h.pos_zero, h.neg_zero, h.chartTransition_eq, Q, hQ, eQ, A, B, hA, hB, ?_, ?_, ?_⟩, rfl⟩
+  refine ⟨⟨hs, θ, hP, hθ, p, q, h.pos_zero, h.neg_zero, h.chartTransition_eq,
+    Q, hQ, eQ, A, B, hA, hB, ?_, ?_, ?_⟩, rfl⟩
   · intro x v
     have e : Spin4.rot (A (p.f x)) = _ := eA (p.mem x)
     rw [e, ← SO4.mat_apply, ea, conformalFactor_N]
@@ -403,6 +398,8 @@ theorem fromPair (hs : DiffeomorphicSphere X) {P : Bundle X SO4} {θ : Solder X 
     exact congrArg spinTransition (p.left x)
 
 end Yamabe.RoundSphere.ConformalGeometry
+
+/-! Putting it all together. -/
 
 namespace Yamabe.RoundSphere.ConformalGeometry
 
@@ -427,12 +424,17 @@ theorem smoothN_of {P : Bundle X SO4} {θ : Solder X E4} (hθ : P.SmoothSolder �
     Bundle.SmoothSectionAt.smul hr (hθp.clm_comp (hd x))
   exact hn
 
-public theorem roundGeometry
-    (hs : DiffeomorphicSphere X) {P : Bundle X SO4} {θ : Solder X E4}
+/-- The given diffeomorphism pulls back the round metric and its solder form. -/
+theorem roundGeometry_pullback
+    (e : X ≃ₜ S4) (hf : Smooth ⊤ e) (hb : Smooth ⊤ e.symm)
+    {P : Bundle X SO4} {θ : Solder X E4}
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder ⊤ θ) :
-    ∃ r : RoundGeometry P, θ.vary r.g = r.solderForm := by
-  obtain ⟨F, hF, p, q, hpq⟩ := exists_pair hs
+    ∃ r : RoundGeometry P, r.g = induced (Subtype.val ∘ e) ∧ θ.vary r.g = r.solderForm := by
+  have hs : DiffeomorphicSphere X := ⟨e, hf, hb⟩
+  let F := Subtype.val ∘ e
+  have hF : Smooth ⊤ F := smooth_subtype_iff.mp hf
   let g := induced F
+  obtain ⟨p, q, hpq⟩ : ∃ p q, Pair g p q := exists_pair e hf hb
   have hd : ((tangentBundle X).hom 1).SmoothSection ⊤ (diff F) := by
     have h := hF.smoothSection_diff (m := ⊤) le_top
     rw [tangentBundle_self] at h
@@ -445,37 +447,18 @@ public theorem roundGeometry
     have hi := (hθ x).2.self_of_nhdsWithin (Set.mem_insert _ _)
     exact θ.metric_vary hi (hg x).isGram
   obtain ⟨r, er⟩ := fromPair hs hP hv (show Pair _ p q by rw [he]; exact hpq) (smoothN_of hv)
-  refine ⟨r, ?_⟩
-  rw [RoundGeometry.g, er, he]
+  have eg : r.g = g := by rw [RoundGeometry.g, er, he]
+  exact ⟨r, eg, by rw [eg, er]⟩
+
+public theorem _root_.OAI.Yamabe.RoundSphere.DiffeomorphicSphere.roundGeometry
+    (hs : DiffeomorphicSphere X) {P : Bundle X SO4} {θ : Solder X E4}
+    (hP : P.Regular ⊤) (hθ : P.SmoothSolder ⊤ θ) :
+    ∃ r : RoundGeometry P, θ.vary r.g = r.solderForm := by
+  obtain ⟨e, hf, hb⟩ := hs
+  obtain ⟨r, _, hr⟩ := roundGeometry_pullback e hf hb hP hθ
+  exact ⟨r, hr⟩
 
 end Yamabe.RoundSphere.ConformalGeometry
-
-end
-end OAI
-
-/-! A diffeomorphism to the standard sphere supplies round geometry compatible with the prescribed rotation bundle. -/
-
-namespace OAI
-
-public section
-
-namespace Yamabe.RoundSphere
-
-open Manifolds Monopole
-open scoped Yamabe.NormedInstances
-
-variable {X : Type} [TopologicalSpace X] [Space X] [Model X E4] [RegularModel X ⊤]
-
-/-- Given a solder structure and a hypersphere diffeomorphism, we can
-vary the metric to obtain a round structure with the canonical stereographic
-description. No assumption is made on the parity of the diffeomorphism. -/
-theorem DiffeomorphicSphere.roundGeometry (h : DiffeomorphicSphere X) {P : Bundle X SO4}
-    {θ : Solder X E4}
-    (hP : P.Regular ⊤) (hθ : P.SmoothSolder ⊤ θ) :
-    ∃ r : RoundGeometry P, θ.vary r.g = r.solderForm :=
-  ConformalGeometry.roundGeometry h hP hθ
-
-end Yamabe.RoundSphere
 
 end
 

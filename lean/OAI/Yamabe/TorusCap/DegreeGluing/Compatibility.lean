@@ -18,28 +18,28 @@ import OAI.Yamabe.TorusCap.ChamberDegree.ExteriorIdentities
 import OAI.Yamabe.TorusCap.Slope.SlopeFacts
 import OAI.Yamabe.TorusCap.Slope.SlopeRoots
 
-namespace OAI
-
 /-!
 # Producing the exterior and transmission hypotheses
 
-Fix one sector.
-We may complete it by a cap for any of the finitely many labels.
-This supplies the analytic background required by ellipticity and
-regularity of the boundary problems.
-For compactness and freeness, appeal directly to localization.
-Boundary gauge groups here are larger than in the compactness
-hypotheses: instead of only boundary-identity gauges, we allow the
-parallel ones from the connected centralizer. This does not affect
-the guard; nor does it weaken freeness, since localization gives
-freeness with respect to all gauges on the exterior.
+Fix a sector, which we may complete by a cap for any of the finitely
+many required labels for this fixed family index.
 
-At split transmission the guarded cap piece reduces to the reference.
-This last step uses the proximity guarantee of localization at sufficiently
-small tolerance, chosen in advance among the fixed finite caps.
+1. Such completions give the context for `BoundaryProblem.boundary_validity`: ellipticity in
+   the sense of global Fredholm problems for admissible rows, as well as
+   acyclicity of the cap linearization at the reference (split conditions).
+2. For compactness (mod gauges) and freeness on guarded solutions, use the
+   localization input. Instead of only boundary-identity gauges as in
+   the compactness hypotheses, here we also allow parallel boundary values
+   from the identity component of the centralizer. This choice preserves
+   the guard. We still have freeness since we have it for *all* gauges
+   on the exterior, and for boundary-identity gauges on the cap.
+3. At split transmission the guarded cap piece reduces to the reference.
+   For this we apply local uniqueness, using localization for proximity
+   at a tolerance chosen in advance.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 set_option synthInstance.maxSize 4096
 set_option maxSynthPendingDepth 8
 
@@ -51,6 +51,7 @@ open Localization.Seam
 open Filter Topology
 
 section Gauge
+/-! ## Changing gauge group by boundary restriction -/
 
 variable {p : BoundaryAction}
 
@@ -104,6 +105,13 @@ lemma freeTx (I J : InteriorProblem p) (w : BoundarySubgroup p)
 end Gauge
 
 section Radius
+/-! ## Choosing a proximity tolerance
+
+Choose `ε` so small that the needed isolation statement holds wherever the
+cigar regularity hypothesis holds. The set of required labeled caps is fixed and finite; we do
+not yet need to know that regularity will actually hold. Later instantiate
+for the given stage and sector, using the completions.
+-/
 
 variable {t : TorusAngles} {C : InteriorProblem traceAction} {z : C.Configurations} {ε : ℝ}
 
@@ -135,14 +143,15 @@ lemma capture (iso : Isolated t C z ε) (good : C.IsEquivariantProblem)
   · rw [map_mul, map_inv, dir, hk, inv_one, one_mul]
   · rw [AffineAction.mul_act, kh, AffineAction.inv_act_act]
 
-def Small (ε : ℝ) : Prop :=
-  ∀ p : Slope, ∀ t ∈ p.labels,
-    Regular t (capAt p t) (flatAt p t) → Isolated t (capAt p t) (flatAt p t) ε
+def Small (k : ℕ) (ε : ℝ) : Prop :=
+  ∀ p : FillingSide, ∀ t ∈ (p.slope k).labels,
+    Regular t (capAt (p.slope k) t) (flatAt (p.slope k) t) →
+      Isolated t (capAt (p.slope k) t) (flatAt (p.slope k) t) ε
 
-lemma eventually_small : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Small ε := by
+lemma eventually_small (k : ℕ) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Small k ε := by
   unfold Small
   exact eventually_all.mpr fun p =>
-    (eventually_all_finite p.finite_labels).mpr fun _ _ => isolated_small ..
+    (eventually_all_finite (p.slope k).finite_labels).mpr fun _ _ => isolated_small ..
 
 end Radius
 
@@ -152,17 +161,18 @@ variable (hs : s.Compatible) (he : s.Sector e)
 include hs he
 
 section BVP
+/-! ## Completing by a cap -/
 
-variable {p : Slope} {t : TorusAngles}
+variable {p : FillingSide} {t : TorusAngles}
 
 /-- Geometric consequences of completing the sector by one cap. -/
-lemma completed (ht : t ∈ p.labels) :
+lemma completed (ht : t ∈ (s.slope p).labels) :
     Collar.CollarCompatible s.exteriorCollar e s.exteriorEquation ∧
-    Collar.CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p) ∧
+    Collar.CollarCompatible (DiskBundle.tube (s.slope p)) (DiskBundle.framedSpinBundle (s.slope p) t) (DiskBundle.equation (s.slope p)) ∧
     (outside s e).IsEquivariantProblem ∧
-    Regular t (capAt p t) (flatAt p t) ∧
+    Regular t (capAt (s.slope p) t) (flatAt (s.slope p) t) ∧
     (∀ τ, (outside s e).Elliptic (ChamberDegree.incoming τ)) ∧
-    ((outside s e).prod (capAt p t)).Elliptic
+    ((outside s e).prod (capAt (s.slope p) t)).Elliptic
       ((ChamberDegree.incoming t).prod (incoming t)) := by
   obtain ⟨B, v, _, u, fr, hf⟩ := hs.fill he ht
   have hg := hf.glueReady hs
@@ -188,6 +198,7 @@ lemma completed (ht : t ∈ p.labels) :
 end BVP
 
 section Exterior
+/-! ## The exterior test data -/
 
 variable {ρ : ℝ}
 
@@ -215,7 +226,8 @@ lemma preserveE (cl : OrbitDistanceControl s) (t : TorusAngles) (g : (outside s 
 
 lemma exterior (cl : OrbitDistanceControl s) (solo : ExteriorCompactness s e ρ) :
     (outsideData s e ρ).DegreeHypotheses := by
-  obtain ⟨_, ht⟩ := Slope.old.labels_nonempty
+  -- A single completion yields exterior ellipticity for every axial parameter.
+  obtain ⟨_, ht⟩ := (s.slope .old).labels_nonempty
   obtain ⟨pipe, _, good, _, ell, _⟩ := completed hs he ht
   refine
     { good := good, elliptic := ell, openU := ?_, stable := ?_, free := ?_, compact := ?_ }
@@ -226,7 +238,9 @@ lemma exterior (cl : OrbitDistanceControl s) (solo : ExteriorCompactness s e ρ)
   · intro t x hx
     exact freePull (outside s e) (parallelSubgroup t) (parallelInclusion_injective t) x
       (fun {g} => solo.free (admitted_iff.mp hx) g)
-  · intro t x hx
+  · -- The compactness assertion only permits diagonal boundary values,
+    -- but localization already gives compactness using boundary-identity gauges.
+    intro t x hx
     obtain ⟨t', x', hx', f, hf, ht', g, hg, h⟩ :=
       solo.compact t x (fun n => admitted_iff.mp (hx n))
     refine ⟨t', x', admitted_iff.mpr hx', f, hf, ht', ?_⟩
@@ -236,9 +250,10 @@ lemma exterior (cl : OrbitDistanceControl s) (solo : ExteriorCompactness s e ρ)
 end Exterior
 
 section Transmission
+/-! ## The transmission test data -/
 
-variable {ρ ε : ℝ} {p : Slope} {t : TorusAngles}
-variable (cap : Collar.CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p))
+variable {ρ ε : ℝ} {p : FillingSide} {t : TorusAngles}
+variable (cap : Collar.CollarCompatible (DiskBundle.tube (s.slope p)) (DiskBundle.framedSpinBundle (s.slope p) t) (DiskBundle.equation (s.slope p)))
 include cap
 
 omit hs he cap in
@@ -252,32 +267,35 @@ lemma open_transmission (cl : OrbitDistanceControl s) : IsOpen (transmissionDoma
       ((continuous_const (y := t)).prodMk continuous_id')
   have hc := TemporalGauge.continuous_tubeSize cap.tube (cap_width _) cap.bundle
   have h₂ : IsOpen
-      {y : (capAt p t).Configurations | TemporalGauge.tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) t (configuration y) < ρ} :=
+      {y : (capAt (s.slope p) t).Configurations |
+        TemporalGauge.tubeSize (DiskBundle.tube (s.slope p)) (DiskBundle.framedSpinBundle (s.slope p) t) t (configuration y) < ρ} :=
     (isOpen_lt hc (continuous_const (y := ρ))).preimage
       ((continuous_const (y := t)).prodMk continuous_id')
   exact h₁.prod h₂
 
 lemma stable_transmission (cl : OrbitDistanceControl s) :
-    (((outside s e).prod (capAt p t)).constrainedAction (transmissionSubgroup t)).Stable (transmissionDomain s e ρ p t) := by
+    (((outside s e).prod (capAt (s.slope p) t)).constrainedAction (transmissionSubgroup t)).Stable (transmissionDomain s e ρ p t) := by
   refine stablePull _ _ _ ?_
   intro g k hk z hz
   have hk₁ : (outside s e).gaugeTrace g.1 = (parallelSubgroup t).traceHom k := congrArg Prod.fst hk
-  have hk₂ : (capAt p t).gaugeTrace g.2 = (parallelSubgroup t).traceHom k := congrArg Prod.snd hk
+  have hk₂ : (capAt (s.slope p) t).gaugeTrace g.2 = (parallelSubgroup t).traceHom k := congrArg Prod.snd hk
   refine ⟨preserveE hs he cl t _ _ hk₁ hz.1, ?_⟩
-  have hr : traceGaugeAction.act ((capAt p t).gaugeTrace g.2) (referenceTrace t) = referenceTrace t := by
+  have hr : traceGaugeAction.act ((capAt (s.slope p) t).gaugeTrace g.2) (referenceTrace t) = referenceTrace t := by
     rw [hk₂]
     exact parallelInclusion_act_reference t k
   exact lt_of_eq_of_lt
     (TemporalGauge.tubeSize_act cap.tube (cap_width _) cap.bundle hr z.2) hz.2
 
 omit hs he in
+/-- At split transmission local uniqueness modulo gauges applies (at
+the chosen tolerance). -/
 lemma cap_unique
-    (reg : Regular t (capAt p t) (flatAt p t))
-    (iso : Isolated t (capAt p t) (flatAt p t) ε)
+    (reg : Regular t (capAt (s.slope p) t) (flatAt (s.slope p) t))
+    (iso : Isolated t (capAt (s.slope p) t) (flatAt (s.slope p) t) ε)
     (tx : TransmissionCompactness s e ρ ε p t) :
-    ∀ z ∈ transmissionSolutions t (outside s e) (capAt p t) 0 (transmissionDomain s e ρ p t),
-      ∃ g : (capAt p t).GaugeGroup, (capAt p t).gaugeTrace g = 1 ∧
-        (capAt p t).action.act g (flatAt p t) = z.2 := by
+    ∀ z ∈ transmissionSolutions t (outside s e) (capAt (s.slope p) t) 0 (transmissionDomain s e ρ p t),
+      ∃ g : (capAt (s.slope p) t).GaugeGroup, (capAt (s.slope p) t).gaugeTrace g = 1 ∧
+        (capAt (s.slope p) t).action.act g (flatAt (s.slope p) t) = z.2 := by
   intro z hz
   have sol := (transmission_iff (Set.left_mem_Icc.mpr zero_le_one)).mp hz
   obtain ⟨g, hg, near⟩ := (tx.near sol).cap
@@ -288,10 +306,10 @@ lemma cap_unique
 
 end Transmission
 
-lemma works {ρ ε : ℝ} (hρ : 0 < ρ) (hε : Small ε)
+lemma compatibleProblems_of_small {ρ ε : ℝ} (hρ : 0 < ρ) (hε : Small s.index ε)
     (extR : ExteriorConditions s ρ ε) : CompatibleProblems s e ρ := by
-  have ready := exterior hs he extR.clamp (extR.exterior e he)
-  refine ⟨ready, ?_⟩
+  have hExterior := exterior hs he extR.clamp (extR.exterior e he)
+  refine ⟨hExterior, ?_⟩
   intro p t ht
 
   obtain ⟨pipe, cap, good, reg, _, ell⟩ := completed hs he ht
@@ -300,8 +318,8 @@ lemma works {ρ ε : ℝ} (hρ : 0 < ρ) (hε : Small ε)
   refine
     { good := good
       regular := reg
-      weak_fredholm := ready.fredholm_weak t
-      weak_isolatedLocus := ready.isolatedLocus_weakSol (p.labels_subset_alcove ht) (Slope.res_labels ht)
+      weak_fredholm := hExterior.fredholm_weak t
+      weak_isolatedLocus := hExterior.isolatedLocus_weakSol ((s.slope p).labels_subset_alcove ht) (Slope.res_labels ht)
       ell := ell
       transmission_open := open_transmission hs he cap extR.clamp
       stable := stable_transmission hs he cap extR.clamp
@@ -318,26 +336,30 @@ lemma works {ρ ε : ℝ} (hρ : 0 < ρ) (hε : Small ε)
       tx.compact h (fun n => (z n).1) (fun n => (z n).2)
         (fun n => (transmission_iff (hh n)).mp (hz n))
     refine ⟨h', sol'.parameterRange, (x', y'), (transmission_iff sol'.parameterRange).mpr sol', f, hf, hh', ?_⟩
-    exact passLimit ((outside s e).prod (capAt p t)) (transmissionSubgroup t)
+    exact passLimit ((outside s e).prod (capAt (s.slope p) t)) (transmissionSubgroup t)
       (fun n => z (f n)) (x', y') (fun n => (g n, k n))
       (fun n => Prod.ext ((collarProblem_traceGauge_eq_one_iff pipe (g n)).mpr (hg n))
         ((collarProblem_traceGauge_eq_one_iff cap (k n)).mpr (hk n)))
       (hx.prodMk_nhds hy)
-  · intro x
+  · -- Along the reference cap, the transmission guard amounts to the
+    -- exterior guard alone, since the reference has size zero.
+    intro x
     exact ⟨fun h => h.1, fun h => ⟨h, lt_of_eq_of_lt (tubeSize_capField ht) hρ⟩⟩
 
 end Sector
 
-public theorem _root_.OAI.Yamabe.TorusCap.DegreeGluing.eventually_compatibleProblems :
+public theorem _root_.OAI.Yamabe.TorusCap.DegreeGluing.eventually_compatibleProblems (k : ℕ) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ᶠ ε in 𝓝[>] (0 : ℝ),
-      ∀ s : CountTransfer, s.Compatible → Localization.Seam.ExteriorConditions s ρ ε →
+      ∀ s : CountTransfer, s.index = k → s.Compatible → Localization.Seam.ExteriorConditions s ρ ε →
         ∀ (e : FramedBundle s.exterior Tor3 SpinGaugeGroup) [Fact (e.bundle.Regular ⊤)], s.Sector e → CompatibleProblems s e ρ := by
   filter_upwards [self_mem_nhdsWithin] with ρ hρ
-  filter_upwards [eventually_small] with ε hε
-  intro s hs extR e _ he
-  exact works hs he hρ hε extR
+  filter_upwards [eventually_small k] with ε hε
+  intro s hk hs extR e _ he
+  subst k
+  exact compatibleProblems_of_small hs he hρ hε extR
 
 end Yamabe.TorusCap.DegreeGluing.Assembly
 
 end
+
 end OAI

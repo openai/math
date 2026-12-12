@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.YamabeFamily",
+  "solution_module": "OAI.Yamabe.Family",
+  "theorem_names": [
+    "OAI.Yamabe.family"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
