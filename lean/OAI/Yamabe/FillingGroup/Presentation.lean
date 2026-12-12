@@ -2,18 +2,12 @@ module
 
 public import Mathlib.GroupTheory.PresentedGroup
 
+/-! The corner relator in the group presentation of X(8n+3,11n+4,0) is
+`(y * z⁻¹) ^ (8*n+3) * c ^ (11*n+4)`. All other relators are independent of n. -/
+
 namespace OAI
 
 @[expose] public section
-
-/-!
-# Group presentation of the two-torus filling
-
-This is the companion paper’s group presentation, with
-the arc and corner relations for (p,s,t,u) = (3,4,0,0). Capital letters
-in relator names denote inverses. No identification of any manifold’s
-fundamental group is made here.
--/
 
 namespace Yamabe.FillingGroup
 
@@ -38,7 +32,7 @@ inductive Relator
 variable {G : Type*} [Group G]
 
 /-- Evaluation of a relator in an arbitrary group. -/
-def word (φ : Generator → G) (r : Relator) : G :=
+def word (φ : Generator → G) (r : Relator) (n : ℕ := 0) : G :=
   let a := φ .a
   let b := φ .b
   let c := φ .c
@@ -104,29 +98,31 @@ def word (φ : Generator → G) (r : Relator) : G :=
   | .VZ => v⁻¹ * z⁻¹
   | .yVVW => y * v⁻¹ * v⁻¹ * w⁻¹
   | .arc => c * x⁻¹ * f * x * y * i
-  | .corner => (y * z⁻¹) ^ 3 * c ^ 4
+  | .corner => (y * z⁻¹) ^ (8 * n + 3) * c ^ (11 * n + 4)
 
 /-- Allows additional relations, as needed when the group maps onto a fundamental group. -/
-structure Presentation (G : Type*) [Group G] where
+structure Presentation (G : Type*) [Group G] (n : ℕ := 0) where
   gen : Generator → G
-  kills : ∀ r, word gen r = 1
+  kills : ∀ r, word gen r n = 1
   generates : Subgroup.closure (Set.range gen) = ⊤
 
-def relators : Set (FreeGroup Generator) := Set.range (word FreeGroup.of)
+variable (n : ℕ)
 
-abbrev Presented := PresentedGroup relators
+def relators : Set (FreeGroup Generator) := Set.range fun r => word FreeGroup.of r n
+
+abbrev Presented := PresentedGroup (relators n)
 
 theorem map_word {K : Type*} [Group K] (ψ : G →* K) (φ : Generator → G) (r : Relator) :
-    ψ (word φ r) = word (ψ ∘ φ) r := by
+    ψ (word φ r n) = word (ψ ∘ φ) r n := by
   cases r <;> simp only [word, map_mul, map_inv, map_pow, Function.comp_apply]
 
-def canonical : Presentation Presented where
+def canonical : Presentation (Presented n) n where
   gen := PresentedGroup.of
   kills r := by
-    change word (PresentedGroup.mk relators ∘ FreeGroup.of) r = 1
+    change word (PresentedGroup.mk (relators n) ∘ FreeGroup.of) r n = 1
     rw [← map_word]
     exact PresentedGroup.one_of_mem ⟨r, rfl⟩
-  generates := PresentedGroup.closure_range_of relators
+  generates := PresentedGroup.closure_range_of (relators n)
 
 end Yamabe.FillingGroup
 

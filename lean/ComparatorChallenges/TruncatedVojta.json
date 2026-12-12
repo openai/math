@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.TruncatedVojta",
+  "solution_module": "OAI.NumberTheory.Vojta.Main",
+  "theorem_names": [
+    "OAI.NumberTheory.Vojta.truncated_height_inequality",
+    "OAI.NumberTheory.Vojta.height_bound_on_open",
+    "OAI.NumberTheory.Vojta.strong_bombieri_lang"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

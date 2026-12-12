@@ -14,12 +14,14 @@ import OAI.Yamabe.Manifolds.Bundle.Curvature
 import OAI.Yamabe.Manifolds.Alternating.Basic
 import OAI.Yamabe.Manifolds.Tube.Basic
 
+/-!
+Gauge alignment of the collar and cap traces in a marked bundle.
+-/
+
 namespace OAI
 
 @[expose] public section
 noncomputable section
-
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
@@ -32,7 +34,7 @@ set_option maxSynthPendingDepth 8
 structure CorePowerConditions (L : ℝ) (p : Slope) (t : TorusAngles) (δ : ℝ)
     (w : Configuration Cyl) (y : Configuration DiskBundle) : Prop extends CapAndCollarData L p t δ w y where
   mark : Label.MarkedConfiguration p t y
-  holonomyA : dist ((Label.holonomyPair y).1 ^ p.nat) GaugeGroup.z ≤ δ
+  holonomyA : dist ((Label.holonomyPair y).1 ^ p.multiplicity) GaugeGroup.z ≤ δ
   holonomyB : dist (Label.holonomyPair y).2 1 ≤ δ
 
 theorem slab_collar (side : Side) : slab side ⊆ cuffCore := by
@@ -42,7 +44,7 @@ theorem slab_collar (side : Side) : slab side ⊆ cuffCore := by
     exact ⟨lt_of_lt_of_le (by norm_num) hx.1.1, lt_of_le_of_lt hx.1.2 (by norm_num)⟩
 
 private theorem smooth_edge {a : Cyl → SpinGaugeGroup} {s : Set Cyl} (ha : SmoothOn ⊤ a s)
-    (hs : ∀ y : Tor3, (0,y) ∈ s) : Smooth ⊤ (edge a) :=
+    (hs : ∀ y : Tor3, (0, y) ∈ s) : Smooth ⊤ (edge a) :=
   smoothOn_univ.mp (ha.comp (smoothOn_const.prodMk smoothOn_id) (fun _ _ => hs _))
 
 private theorem cap_null {p : Slope} {t : TorusAngles}
@@ -69,6 +71,7 @@ variable {L : ℝ} {p : Slope} {t : TorusAngles} {l : Ultrafilter ℕ} {δ : ℕ
   {a : ℕ → Cyl → SpinGaugeGroup} {u : ℕ → DiskBundle → SpinGaugeGroup}
   {z : Configuration Cyl} {d : Configuration DiskBundle}
 
+/-- After any fixed adjustment of cuff gauges, the limit is still flat. -/
 private theorem flat_shift (h : MatchingCollars p t l w y a u z d)
     {g} (hg : GaugeOnCollar cuffCore ⊤ g) (x) (hx : x ∈ cuffCore) :
     trivialB.adjointGaugeBundle.curvature (adjust g z).A x = 0 := by
@@ -89,7 +92,7 @@ private theorem mark_cap (ht : t ∈ p.labels) (hδ : Tendsto δ l (𝓝 0))
     ∃ k, capB.Gauge capB ⊤ k ∧ capB.act capB k d = DiskBundle.referenceConfiguration t ∧
       ∀ᶠ i in l, HomotopicToOne (k * u i) := by
   have root := Slope.root_labels ht
-  obtain ⟨hv,hflat⟩ := smallEnergy_limitFlat regular_one (DiskBundle.collar_compatible root).validEquation hδ
+  obtain ⟨hv, hflat⟩ := smallEnergy_limitFlat regular_one (DiskBundle.collar_compatible root).validEquation hδ
     (.of_forall fun i => ⟨(hs i).smooth, (hs i).bound⟩) isOpen_univ
     (h.gauges.mono fun _ hi => hi.gaugeOn) h.conv
   exact without_expected_type Label.capture root l
@@ -101,21 +104,21 @@ private theorem mark_cap (ht : t ∈ p.labels) (hδ : Tendsto δ l (𝓝 0))
     (tendsto_iff_dist_tendsto_zero.mpr
       (squeeze_zero (fun _ => dist_nonneg) (fun i => (hs i).holonomyB) hδ))
 
-/-- Reboot at a uniform energy threshold. -/
-theorem gaugedTrace (L : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ δ > 0, ∀ p : Slope, ∀ t ∈ p.labels, ∀ w y,
+/-- Uniform energy threshold for gauge alignment over a finite set of slopes. -/
+theorem gaugedTrace {S : Set Slope} (hS : S.Finite) (L : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ δ > 0, ∀ p ∈ S, ∀ t ∈ p.labels, ∀ w y,
       CorePowerConditions L p t δ w y → HasGaugedTrace cuffCore ρ t w := by
-  refine reduce (CorePowerConditions L) (fun _ t w _ => HasGaugedTrace cuffCore ρ t w) ?_
+  refine reduce hS (CorePowerConditions L) (fun _ t w _ => HasGaugedTrace cuffCore ρ t w) ?_
   intro p t ht l δ w y hδ hs
   -- Patch both, matching boundary gauge traces up to a fixed gauge.
   obtain ⟨a, u, z, d, h⟩ := patch_pair ht hδ (fun i => (hs i).toCapAndCollarData)
-  obtain ⟨b,hb,hu⟩ := h.seam
+  obtain ⟨b, hb, hu⟩ := h.seam
   -- Mark the cap.
-  obtain ⟨k,hk,href,hnull⟩ := mark_cap ht hδ hs h
+  obtain ⟨k, hk, href, hnull⟩ := mark_cap ht hδ hs h
   -- Shift the cuff, so now matching exactly at seam.
   have root := Slope.root_labels ht
   have hr := DiskBundle.collar_compatible root
-  obtain ⟨g,hg,hmatch⟩ := exists_shift zero_collar hr.tube hr.bundle hk hb
+  obtain ⟨g, hg, hmatch⟩ := exists_shift zero_collar hr.tube hr.bundle hk hb
   have he := hu.mono fun i hi => hmatch _ _ hi
   have shifted := h.collar.mul open_collar hg
   -- Coulomb and guard rectification applied to shifted sequence.

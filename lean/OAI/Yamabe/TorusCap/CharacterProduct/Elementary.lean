@@ -2,22 +2,17 @@ module
 
 public import Mathlib.Analysis.Complex.Circle
 
+/-!
+The wall relations for strings of two or three weights imply propagation of vanishing
+between sectors.
+-/
+
 namespace OAI
 
 @[expose] public section
 noncomputable section
 
-/-!
-# Rotation of a lowering-root equation to a product equation
-
-In scalar coordinates at an interior slot, rotate
-`z = 0` to `x * y = 0` using the equation `(1-t) z = t conj (κ x y)`.
-The cubic stays nonnegative on zeros.
--/
-
 namespace Yamabe.TorusCap.CharacterProduct
-
-set_option autoImplicit false
 
 open scoped ComplexConjugate
 
@@ -37,21 +32,21 @@ theorem anti_equiv (hκ : κ ≠ 0) (w : ℂ) (a b : Circle) (h : b * a = 1) :
   rw [anti_apply, anti_apply, mul_left_comm, map_mul]
   rw [show b = a⁻¹ from eq_inv_of_mul_eq_one_left h, Circle.coe_inv_eq_conj, mul_neg]
 
-private theorem rotation {z w : ℂ} {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1)
-    (h : (1-t) • z = t • conj w) : 0 ≤ (w * z).re := by
+private theorem rotation {z w : ℂ} {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
+    (h : (1 - t) • z = t • conj w) : 0 ≤ (w * z).re := by
   rcases ht.2.eq_or_lt with rfl | hlt
   · have : w = 0 := by simpa using h.symm
     simp [this]
   · apply nonneg_of_mul_nonneg_right _ (sub_pos.mpr hlt)
-    calc (0:ℝ) ≤ t * Complex.normSq w := mul_nonneg ht.1 (Complex.normSq_nonneg w)
+    calc (0 : ℝ) ≤ t * Complex.normSq w := mul_nonneg ht.1 (Complex.normSq_nonneg w)
       _ = (t • (Complex.normSq w : ℂ)).re := by simp
-      _ = ((1-t) • (w * z)).re := by
+      _ = ((1 - t) • (w * z)).re := by
             rw [← Complex.mul_conj, ← mul_smul_comm, ← h, mul_smul_comm]
       _ = _ := by simp
 
 theorem rotation_nonneg (hκ : κ ≠ 0) (z x y : ℂ)
-    (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1)
-    (h : (1-t) • z + t • anti hκ (x * y) = 0) :
+    (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1)
+    (h : (1 - t) • z + t • anti hκ (x * y) = 0) :
     0 ≤ (κ * z * x * y).re := by
   rw [show κ * z * x * y = κ * (x * y) * z by ac_rfl]
   apply rotation ht
@@ -61,12 +56,13 @@ theorem rotation_nonneg (hκ : κ ≠ 0) (z x y : ℂ)
 end Yamabe.TorusCap.CharacterProduct
 
 /-!
-# Swap one edge coordinate
+## Swap one edge coordinate
+
+In the equation target we have n+1 additional complex equations;
+swap equation j with the last one.
 -/
 
 namespace Yamabe.TorusCap.CharacterProduct
-
-set_option autoImplicit false
 
 variable {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {n : ℕ}
 
@@ -143,138 +139,56 @@ end
 end Yamabe.TorusCap.CharacterProduct
 
 /-!
-# Propagation on the slot path
+## Propagation on the slot path
 
 Each vertex (slot) carries a degree, as does each edge between consecutive slots.
-Suppose the following local rules:
-* Slots match incident edges in defined-ness.
-* Among a slot and its incident edges, if all but one are known zero then all are zero.
-
-Then defined-ness propagates globally. Also, if all but one slot are known zero, then all
-slots are zero. (Same would work on a tree.)
+Given local equations relating vertices to incident edges, eliminate the edge terms.
 -/
 
 namespace Yamabe.TorusCap.CharacterProduct
 
-set_option autoImplicit false
-
 variable {n : ℕ}
-variable (D : Fin (n+1) → Option ℕ) (B : Fin n → Option ℕ) (k : Fin (n+1))
+variable (D : Fin (n + 1) → ℤ) (B : Fin n → ℤ)
 
-/-- Zero message from edge to left. -/
-def Left : Prop :=
-  ∀ i : Fin n, i.val + 1 = k.val → B i = some 0
+/-- Endpoint slot-edge relation. -/
+def SameVanishingAndFiniteness (n : ℕ) (slot edge : ℤ) : Prop :=
+  ∃ u : ℤ, slot = 2 * u ∧ edge = ((n - 1 : ℕ) : ℤ) * u
 
-def Right : Prop :=
-  ∀ j : Fin n, j.val = k.val → B j = some 0
+structure Identities : Prop where
+  start (j : Fin n) : j.val = 0 → SameVanishingAndFiniteness n (D 0) (B j)
+  finish (i : Fin n) : i.val + 1 = n → SameVanishingAndFiniteness n (D (Fin.last n)) (B i)
+  middle (k : Fin (n + 1)) (i j : Fin n) :
+    i.val + 1 = k.val → j.val = k.val → D k = B i + B j
 
-structure Rule : Prop where
-  none_left (i : Fin n) (hi : i.val + 1 = k.val) : D k = none ↔ B i = none
-  none_right (j : Fin n) (hj : j.val = k.val) : D k = none ↔ B j = none
-  slot : Left B k → Right B k → D k = some 0
-  left : D k = some 0 → Right B k → Left B k
-  right : D k = some 0 → Left B k → Right B k
+variable {D B}
 
-variable {D B k}
+theorem Identities.doublet (h : Identities D B) (hn : n = 2) :
+    D 0 + D 2 = 2 * D 1 := by
+  subst n
+  obtain ⟨u, hu, hu'⟩ := h.start 0 rfl
+  obtain ⟨v, hv, hv'⟩ := h.finish 1 rfl
+  change D 2 = _ at hv
+  rw [hu, hv, h.middle 1 0 1 rfl rfl, hu', hv']
+  omega
 
-/-- Global defined-ness propagation. -/
-theorem none_at (hr : ∀ k, Rule D B k) (i j : Fin (n+1)) :
-    D i = none → D j = none := by
-  suffices h : ∀ l, D l = none ↔ D 0 = none from
-    ((h i).trans (h j).symm).mp
-  apply Fin.induction
-  · rfl
-  · intro k ih
-    rw [(hr _).none_left k rfl, ← (hr k.castSucc).none_right k rfl, ih]
+theorem Identities.triplet (h : Identities D B) (hn : n = 3) :
+    D 0 + D 2 = D 1 + D 3 := by
+  subst n
+  obtain ⟨u, hu, hu'⟩ := h.start 0 rfl
+  obtain ⟨v, hv, hv'⟩ := h.finish 2 rfl
+  change D 3 = _ at hv
+  rw [hu, hv, h.middle 1 0 1 rfl rfl, h.middle 2 1 2 rfl rfl, hu', hv']
+  omega
 
-/-- Global zero message passing. -/
-theorem zero_at (hr : ∀ k, Rule D B k) (i : Fin (n+1))
-    (h : ∀ j, j ≠ i → D j = some 0) : D i = some 0 := by
-  have l : ∀ k, k.val ≤ i.val → Left B k := by
-    apply Fin.induction
-    · intro _ _ _
-      have : (0 : Fin (n+1)).val = 0 := rfl
-      omega
-    · intro k ih hk j hj
-      have h1 : k.castSucc.val = k.val := rfl
-      have h2 : k.succ.val = k.val + 1 := rfl
-      have he : j = k := Fin.ext (by omega)
-      subst j
-      exact (hr k.castSucc).right (h _ (by omega)) (ih (by omega)) k rfl
-  have r : ∀ k, i.val ≤ k.val → Right B k := by
-    apply Fin.reverseInduction
-    · intro _ _ _
-      have : (Fin.last n).val = n := rfl
-      omega
-    · intro k ih hk j hj
-      have h1 : k.castSucc.val = k.val := rfl
-      have h2 : k.succ.val = k.val + 1 := rfl
-      have he : j = k := Fin.ext (by omega)
-      subst j
-      exact (hr k.succ).left (h _ (by omega)) (ih (by omega)) k rfl
-  exact (hr i).slot (l _ (Nat.le_refl _)) (r _ (Nat.le_refl _))
-
-theorem left_iff (i : Fin n) (hi : i.val + 1 = k.val) :
-    Left B k ↔ B i = some 0 := by
-  constructor
-  · intro h
-    exact h i hi
-  · intro h j hj
-    rwa [show j = i from Fin.ext (by omega)]
-
-theorem right_iff (j : Fin n) (hj : j.val = k.val) :
-    Right B k ↔ B j = some 0 := by
-  constructor
-  · intro h
-    exact h j hj
-  · intro h i hi
-    rwa [show i = j from Fin.ext (by omega)]
-
-/-- Endpoint equivalence used in the slot proof. -/
-def SameVanishingAndFiniteness (d b : Option ℕ) : Prop :=
-  (d = none ↔ b = none) ∧ (d = some 0 ↔ b = some 0)
-
-theorem SameVanishingAndFiniteness.of_euler (t : Option ℕ) {d b : Option ℕ} {a c : ℕ}
-    (ha : a ≠ 0) (hc : c ≠ 0)
-    (hd : d = t.map (a * ·)) (hb : b = t.map (c * ·)) : SameVanishingAndFiniteness d b := by
-  rw [hd, hb]
-  cases t <;> simp [SameVanishingAndFiniteness, ha, hc]
-
-theorem Rule.start (hk : k.val = 0)
-    (j : Fin n) (hj : j.val = k.val)
-    (h : SameVanishingAndFiniteness (D k) (B j)) : Rule D B k where
-  none_left _ _ := by omega
-  none_right i _ := by
-    rw [show i = j from Fin.ext (by omega)]
-    exact h.1
-  slot _ r := h.2.mpr (r j hj)
-  left _ _ _ _ := by omega
-  right d _ := (right_iff j hj).mpr (h.2.mp d)
-
-theorem Rule.finish (hk : k.val = n)
-    (i : Fin n) (hi : i.val + 1 = k.val)
-    (h : SameVanishingAndFiniteness (D k) (B i)) : Rule D B k where
-  none_left j _ := by
-    rw [show j = i from Fin.ext (by omega)]
-    exact h.1
-  none_right _ _ := by omega
-  slot l _ := h.2.mpr (l i hi)
-  left d _ := (left_iff i hi).mpr (h.2.mp d)
-  right _ _ _ _ := by omega
-
-theorem Rule.mid
-    (i j : Fin n) (hi : i.val + 1 = k.val) (hj : j.val = k.val)
-    (hl : D k = none ↔ B i = none)
-    (hr : D k = none ↔ B j = none)
-    (hs : B i = some 0 → B j = some 0 → D k = some 0)
-    (hsl : D k = some 0 → B j = some 0 → B i = some 0)
-    (hsr : D k = some 0 → B i = some 0 → B j = some 0) :
-    Rule D B k where
-  none_left x _ := by rwa [show x = i from Fin.ext (by omega)]
-  none_right x _ := by rwa [show x = j from Fin.ext (by omega)]
-  slot l r := hs (l i hi) (r j hj)
-  left d r := (left_iff i hi).mpr (hsl d (r j hj))
-  right d l := (right_iff j hj).mpr (hsr d (l i hi))
+/-- Vanishing propagates: if all other slots have degree zero, so does this one. -/
+theorem Identities.zero_at (h : Identities D B) (hn : n = 2 ∨ n = 3)
+    (i : Fin (n + 1)) (hz : ∀ j, j ≠ i → D j = 0) :
+    D i = 0 := by
+  rcases hn with rfl | rfl
+  · have e := h.doublet rfl
+    fin_cases i <;> simp [Fin.forall_fin_succ] at hz ⊢ <;> omega
+  · have e := h.triplet rfl
+    fin_cases i <;> simp [Fin.forall_fin_succ] at hz ⊢ <;> omega
 
 end Yamabe.TorusCap.CharacterProduct
 

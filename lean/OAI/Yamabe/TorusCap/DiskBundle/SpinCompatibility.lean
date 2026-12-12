@@ -11,9 +11,9 @@ import OAI.Yamabe.TorusCap.DiskBundle.Space
 import OAI.Yamabe.Monopole.Background
 import OAI.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-! Cigar equation compatibility. -/
+
+namespace OAI
 
 set_option autoImplicit false
 
@@ -55,7 +55,7 @@ theorem rot_B (p : Slope) (t : TorusAngles) :
     (framedSpinBundle p t).rotationBundle = framedTangentBundle p := by
   exact push_B_rot p t
 
-theorem collar_compatible {p : Slope} {t : TorusAngles} (h : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+theorem collar_compatible {p : Slope} {t : TorusAngles} (h : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     CollarCompatible (tube p) (framedSpinBundle p t) (equation p) := by
   refine ⟨tube_identities.good p, ok_B h, ?_, ?_⟩
   · rw [← FramedBundle.bundle_rotationBundle, rot_B]

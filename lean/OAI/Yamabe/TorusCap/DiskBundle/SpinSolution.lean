@@ -14,9 +14,9 @@ import OAI.Yamabe.TorusCap.SpinGeometry.SpinAxialIdentities
 import Mathlib.Tactic.Group
 import OAI.Yamabe.Manifolds.Bundle.GaugeTransform
 
-namespace OAI
-
 /-! Reference solution, collar normalization and gauge extensions. -/
+
+namespace OAI
 
 set_option autoImplicit false
 
@@ -72,7 +72,7 @@ end
 private theorem da {p : Slope} (good : (tube p).Regular)
     {z : Cyl} (hz : z ∈ (tube p).domain) (v : TangentFiber Cyl)
     {L : Cyl → ℝ} (hL : SmoothAt 1 L z)
-    (eL : ∀ w : Cyl, (L w : UnitAddCircle) = p.nat • w.2 1) :
+    (eL : ∀ w : Cyl, (L w : UnitAddCircle) = p.multiplicity • w.2 1) :
     (diffWithin (tube p).embedding (tube p).domain z v).2.1 = v.2 0 + Manifolds.diff L z v := by
   let q : ℝ → UnitAddCircle := fun x => x
   have hq : Smooth 1 q := smooth_coe_circle
@@ -89,7 +89,7 @@ private theorem da {p : Slope} (good : (tube p).Regular)
     rfl
   have ea : firstAngle ∘ (tube p).embedding = q ∘ (fun w => X w + L w) := by
     funext w
-    change w.2 0 + p.nat • w.2 1 = _
+    change w.2 0 + p.multiplicity • w.2 1 = _
     rw [Function.comp_apply]
     unfold q
     rw [AddCircle.coe_add, eL]
@@ -144,7 +144,7 @@ theorem cutConfig_referenceConfiguration_v (p : Slope) (t : TorusAngles) :
   exact map_zero _
 
 variable {p : Slope} {t : TorusAngles} {k : GaugeGroup}
-variable (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+variable (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
 include ht
 
 theorem cutG_sym (hk : Commute (DiagonalTorus.gauge t.diag) k)
@@ -154,7 +154,7 @@ theorem cutG_sym (hk : Commute (DiagonalTorus.gauge t.diag) k)
   obtain ⟨x, hx⟩ := show ∃ x : ℝ, (x : UnitAddCircle) = z.2 0 from ⟨_, coe_circleLog _⟩
   obtain ⟨y, hy⟩ := show ∃ y : ℝ, (y : UnitAddCircle) = z.2 1 from ⟨_, coe_circleLog _⟩
   change (collar p t (z.2 1))⁻¹ *
-    SpinGaugeGroup.gauge (axialSymmetry t k (z.2 0 + p.nat • z.2 1)) * collar p t (z.2 1) = _
+    SpinGaugeGroup.gauge (axialSymmetry t k (z.2 0 + p.multiplicity • z.2 1)) * collar p t (z.2 1) = _
   rw [← hx, ← hy]
   apply (mul_right_cancel (b := (collar p t y)⁻¹))
   rw [mul_assoc, mul_inv_cancel, mul_one, inv_mul_eq_iff_eq_mul,
@@ -170,18 +170,18 @@ theorem cutConfig_referenceConfiguration {z : Cyl} (hz : z ∈ (tube p).domain) 
       v.2 0 • ((-(2 * Real.pi)) • TorusAngles.lie t) := by
   let T := tube p
   obtain ⟨Y, hY, eY⟩ := (show SmoothAt 1 (fun w : Cyl => w.2 1) z from smoothAt_snd.apply 1).lift_circle
-  let L (w : Cyl) := p.nat * Y w
+  let L (w : Cyl) := p.multiplicity * Y w
   have hL : SmoothAt 1 L z := smoothAt_const.mul hY
-  have eL (w : Cyl) : (L w : UnitAddCircle) = p.nat • w.2 1 := by
+  have eL (w : Cyl) : (L w : UnitAddCircle) = p.multiplicity • w.2 1 := by
     unfold L
     rw [← nsmul_eq_mul, AddCircle.coe_nsmul]
-    exact congrArg (p.nat • ·) (congrFun eY w).symm
+    exact congrArg (p.multiplicity • ·) (congrFun eY w).symm
   let u (w : Cyl) := (axialTransport t (L w))⁻¹
   have s : Smooth 1 (axialTransport t) := (smooth_axialTransport t).of_le le_top
   have hu : SmoothWithin 1 u T.domain z := (s.comp_smoothAt hL).ginv.smoothWithin
   have eu : SpinGaugeGroup.adj ∘ (framedSpinBundle p t).frame⁻¹ = AdjointGaugeGroup.proj ∘ u := by
     funext w
-    change SpinGaugeGroup.adj ((collar p t (w.2 1))⁻¹) = AdjointGaugeGroup.proj ((axialTransport t (p.nat * Y w))⁻¹)
+    change SpinGaugeGroup.adj ((collar p t (w.2 1))⁻¹) = AdjointGaugeGroup.proj ((axialTransport t (p.multiplicity * Y w))⁻¹)
     have ew : w.2 1 = (Y w : UnitAddCircle) := congrFun eY w
     rw [map_inv, ew, adj_collar_real ht, map_inv]
   have du : Lie.logDerivativeWithin u⁻¹ T.domain z v = Manifolds.diff L z v • ((2 * Real.pi) • TorusAngles.lie t) := by

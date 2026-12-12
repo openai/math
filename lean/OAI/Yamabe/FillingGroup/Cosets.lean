@@ -13,7 +13,7 @@ namespace OAI
 We use a right action on an arbitrary set to follow a short chain of
 forced coset equalities. The four cyclic translates collapse when the
 corner slope is imposed. This bypasses the longer open-exterior subgroup
-enumeration and only applies to the specified closed filling.
+enumeration and is for the specified closed fillings.
 -/
 
 namespace Yamabe.FillingGroup
@@ -41,10 +41,15 @@ theorem step_forth (u : S) (r : G) : u ◃ r⁻¹ ◃ r = u := by
 theorem step_cancel {u q : S} {r : G} (h : u ◃ r = q ◃ r) : u = q := by
   simpa only [step_back] using congrArg (fun s => s ◃ r⁻¹) h
 
-variable (P : Presentation G)
+theorem step_pow {u : S} {r : G} (h : u ◃ r = u) (m : ℕ) : u ◃ r ^ m = u := by
+  induction m with
+  | zero => rw [pow_zero, step_one]
+  | succ m ih => rw [pow_succ, step_mul, ih, h]
+
+variable {n : ℕ} (P : Presentation G n)
 
 theorem transport_relator (r : Relator) (t u : G) :
-    t * word P.gen r * u = t * u := by rw [P.kills, mul_one]
+    t * word P.gen r n * u = t * u := by rw [P.kills, mul_one]
 
 local notation "a" => P.gen Generator.a
 local notation "b" => P.gen Generator.b
@@ -167,12 +172,12 @@ theorem fixed (o : S) (hs : ∀ t, short t → o ◃ P.gen t = o) :
     simpa only [word, step_mul, step_one, e_vc, e_vX, hf, ← same] using
       congrArg (step (o ◃ v)) (P.kills .arc)
   have e_wy : o ◃ w ◃ y = o ◃ w := by simpa only [same, e_xx] using e_vxy
-  have e_zX : o ◃ z = o ◃ x⁻¹ := by
+  have e_zw : o ◃ z ◃ w = o ◃ x := by
     have hxy : o ◃ x ◃ y = o ◃ x := by rw [← same, e_vy]
-    have heq : o ◃ z ◃ w = o ◃ x := by
-      simpa only [step_mul, hxy, step_rev e_zl] using (congrArg (step o) xy).symm
+    simpa only [step_mul, hxy, step_rev e_zl] using (congrArg (step o) xy).symm
+  have e_zX : o ◃ z = o ◃ x⁻¹ := by
     apply step_cancel (r := w)
-    rw [heq, ← xx, step_mul, step_forth]
+    rw [e_zw, ← xx, step_mul, step_forth]
   have e_vw : o ◃ v ◃ w = o ◃ z := by
     apply step_cancel (r := v)
     rw [← step_mul, wv, step_mul, e_vy, za, step_back, step_forth]
@@ -181,16 +186,21 @@ theorem fixed (o : S) (hs : ∀ t, short t → o ◃ P.gen t = o) :
     simpa only [same, ← xx, step_mul, e_zX, step_forth] using heq
   have e_vv : o ◃ v ◃ v = o ◃ w := by
     rw [← step_mul, vv, step_mul, step_rev e_ww, e_wy]
+  have e_zy : o ◃ z ◃ y = o ◃ z := by
+    have ey : y = w * (v * v) := by rw [vv, mul_inv_cancel_left]
+    rw [ey, step_mul, e_zw, ← same, step_mul, e_vv, e_wv]
+  have third : o ◃ (y * v) ^ 3 = o ◃ z := by
+    simp only [pow_succ, pow_zero, step_mul, step_one, hy, e_vy, e_vv, e_wy, e_wv]
+  have fourth : o ◃ (y * v) ^ 4 = o := by
+    rw [pow_succ, step_mul, third, step_mul, e_zy, za, step_forth]
   -- The corner relation makes the third translate equal to the starting point.
+  have pth : o ◃ (y * v) ^ (8 * n + 3) = o ◃ z := by
+    rw [pow_add, step_mul, show 8 * n = 4 * (2 * n) by omega, pow_mul, step_pow fourth, third]
   have e_z : o ◃ z = o := by
-    apply step_cancel (r := c ^ 4)
-    have hco : o ◃ c ^ 4 = o := by simp only [pow_succ, pow_zero, step_mul, step_one, hc]
-    rw [hco]
-    have heq : (y * v) ^ 3 * c ^ 4 = 1 := by
+    have heq : (y * v) ^ (8 * n + 3) * c ^ (11 * n + 4) = 1 := by
       simpa only [word, za, inv_inv] using P.kills .corner
-    rw [show (y * v) ^ 3 = (y * v) * (y * v) * (y * v) by simp [pow_succ]] at heq
-    simpa only [step_mul, step_one, hy, e_vy, e_vv, e_wy, e_wv] using
-      congrArg (step o) heq
+    apply step_cancel (r := c ^ (11 * n + 4))
+    rw [step_pow hc, ← pth, ← step_mul, heq, step_one]
   have e_v : o ◃ v = o := by simpa only [za, inv_inv] using step_rev e_z
   have e_x : o ◃ x = o := same.symm.trans e_v
   have e_w : o ◃ w = o := by rw [← e_xx, e_x, e_x]

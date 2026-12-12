@@ -67,10 +67,10 @@ theorem spin01_add_one (s : ℝ) : spin01 (s + 1) = -spin01 s := by
   simp [spin01, mul_add, Circle.exp_add, diag_pi]
 
 theorem collar_real {p : Slope} {t : TorusAngles}
-    (h : ∀ s : ℝ, axialTransport t (s + p.nat) = axialTransport t s * GaugeGroup.z) (s : ℝ) :
-    collar p t s = SpinGaugeGroup.proj0 (spin01 s * spin12 p, axialTransport t (p.nat * s)) := by
+    (h : ∀ s : ℝ, axialTransport t (s + p.multiplicity) = axialTransport t s * GaugeGroup.z) (s : ℝ) :
+    collar p t s = SpinGaugeGroup.proj0 (spin01 s * spin12 p, axialTransport t (p.multiplicity * s)) := by
   have period : Function.Periodic
-      (fun r : ℝ => SpinGaugeGroup.proj0 (spin01 r * spin12 p, axialTransport t (p.nat * r))) 1 := by
+      (fun r : ℝ => SpinGaugeGroup.proj0 (spin01 r * spin12 p, axialTransport t (p.multiplicity * r))) 1 := by
     intro r
     dsimp only
     rw [spin01_add_one, mul_add, mul_one, h]
@@ -86,9 +86,9 @@ end
 end
 end OAI
 
-namespace OAI
-
 /-! Periodic combined frame. -/
+
+namespace OAI
 
 set_option autoImplicit false
 
@@ -109,8 +109,8 @@ private theorem smooth_shift (p : Slope) : Smooth ⊤ (shift p) := by
   exact Spin4.rot.smooth.comp (smooth_spin p)
 
 private theorem real_formula {p : Slope} {t : TorusAngles}
-    (h : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (s : ℝ) :
-    collar p t s = SpinGaugeGroup.proj (spin01 s * spin12 p, axialTransport t (p.nat * s)) :=
+    (h : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) (s : ℝ) :
+    collar p t s = SpinGaugeGroup.proj (spin01 s * spin12 p, axialTransport t (p.multiplicity * s)) :=
   collar_real (fun _ => by rw [axialTransport_add, axialTransport_natCast, h]) s
 
 theorem ok_P (p : Slope) : (framedTangentBundle p).Compatible (tube p) := by
@@ -132,18 +132,18 @@ theorem push_B_rot (p : Slope) (t : TorusAngles) :
 
 variable {p : Slope} {t : TorusAngles}
 
-theorem adj_collar_real (h : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (s : ℝ) :
+theorem adj_collar_real (h : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) (s : ℝ) :
     SpinGaugeGroup.adj (collar p t (s : UnitAddCircle)) =
-      AdjointGaugeGroup.proj (axialTransport t (p.nat * s)) := by
+      AdjointGaugeGroup.proj (axialTransport t (p.multiplicity * s)) := by
   rw [real_formula h, SpinGaugeGroup.adj_proj]
 
-theorem smooth_collar (h : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+theorem smooth_collar (h : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     Smooth ⊤ (collar p t) := by
   rw [smooth_via_circle_iff]
   simp_rw [real_formula h]
   exact SpinGaugeGroup.proj.smooth.comp ((smooth_spin p).prodMk ((smooth_axialTransport t).comp (smooth_const.mul smooth_id)))
 
-theorem ok_B (h : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+theorem ok_B (h : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     (framedSpinBundle p t).Compatible (tube p) := by
   refine ⟨Bundle.regular_one, Bundle.smoothFrameOn_one.mpr ?_⟩
   exact ((smooth_collar h).comp (smooth_snd.apply 1)).smoothOn

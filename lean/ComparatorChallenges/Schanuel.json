@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.Schanuel",
+  "solution_module": "OAI.NumberTheory.Transcendence.Schanuel",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.schanuel"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

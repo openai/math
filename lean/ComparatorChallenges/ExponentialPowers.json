@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.ExponentialPowers",
+  "solution_module": "OAI.NumberTheory.Transcendence.Exponential.Powers",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.Exponential.transcendental_two_pow_e",
+    "OAI.NumberTheory.Transcendence.Exponential.transcendental_e_pow_e_mul_two_pow_e"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

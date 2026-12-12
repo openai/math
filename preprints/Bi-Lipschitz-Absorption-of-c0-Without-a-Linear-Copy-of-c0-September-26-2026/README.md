@@ -1,4 +1,4 @@
-# [Bi-Lipschitz Absorption of $c_0$ Without a Linear Copy of $c_0$](paper.pdf)
+# [Bi-Lipschitz Absorption of c₀ Without a Linear Copy of c₀](paper.pdf)
 
 **Author:** OpenAI
 

@@ -6,7 +6,7 @@ public import OAI.Yamabe.Sobolev.Order
 public import OAI.Yamabe.Monopole.BackgroundDefs
 public import OAI.Yamabe.Clutching.ChernWeil
 public import OAI.Yamabe.Manifolds.Solder.InducedOrientation
-public import OAI.Yamabe.RoundSphere.Spherical
+public import OAI.Yamabe.RoundSphere.TopologicalSphere
 import OAI.Yamabe.Continuation.ConfigurationSources
 import OAI.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import OAI.Yamabe.Manifolds.BumpExistence
@@ -15,23 +15,23 @@ import OAI.Yamabe.Monopole.PointwiseStabilizers
 import OAI.Yamabe.Monopole.StabilizingTuples
 import OAI.Yamabe.Continuation.PrescribedValues
 
-namespace OAI
-
 /-!
-# Hitting by probe sources
+Spanning the permitted fiber directions by perturbations evaluated at a single point.
 -/
+
+namespace OAI
 
 namespace Yamabe.Continuation.ResolventProbe.Source
 open Manifolds Sobolev Monopole Gauge RoundSphere Clutching
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
+
 set_option maxSynthPendingDepth 8
 
 venue X (Rn 4)
 variable [CompactSpace X] [Boundaryless X] [ConnectedSpace X]
 variable {P : Bundle X SO4} {B : Bundle X SpinGaugeGroup} {q : Equation X} {m : ℕ} [HighOrder m]
 
-public theorem hit_aux (hs : DiffeomorphicSphere X)
+public theorem pointwise_span (hs : TopologicalSphere X)
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
     (hn : ∀ i : Fin 3, charge q.solderForm.orient B.adjointGaugeBundle (some i) < 0)
     {x : ConfigurationSpace B (m+1)} (hx : x ∈ trilinearLocus B (m+1))
@@ -69,41 +69,5 @@ public theorem hit_aux (hs : DiffeomorphicSphere X)
   exact hf
 
 end Yamabe.Continuation.ResolventProbe.Source
-
-end OAI
-
-namespace OAI
-
-public section
-
-namespace Yamabe.Continuation.ResolventProbe.Source
-open Manifolds Sobolev Monopole Gauge RoundSphere Clutching
-open scoped Yamabe.NormedInstances
-set_option autoImplicit false
-set_option maxSynthPendingDepth 8
-
-venue X (Rn 4)
-variable [CompactSpace X] [Boundaryless X] [ConnectedSpace X]
-variable {P : Bundle X SO4} {B : Bundle X SpinGaugeGroup} {q : Equation X} {m : ℕ} [HighOrder m]
-
-/--
-resolvent probe sources fill every fiber of allowed outputs.
-
-At configurations in the free locus these are unrestricted.
-At configurations outside the free locus (but still with trilinear spinor),
-the charged component must vanish.
--/
-theorem pointwise_span (hs : DiffeomorphicSphere X)
-    (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
-    (hn : ∀ i : Fin 3, charge q.solderForm.orient B.adjointGaugeBundle (some i) < 0)
-    {x : ConfigurationSpace B (m+1)} (hx : x ∈ trilinearLocus B (m+1))
-    (y : X) (w : EquationFiber)
-    (hw : x ∉ freeLocus B (m+1) → Spinor.charged w.2 = 0) :
-    ∃ σ : Source P, σ.configurationOperator q B m x y = w :=
-  hit_aux hs hB hr hq hn hx y w hw
-
-end Yamabe.Continuation.ResolventProbe.Source
-
-end
 
 end OAI

@@ -1,4 +1,5 @@
 module
+
 public import OAI.Yamabe.TorusCap.DiskBundleCoframeData
 import OAI.Yamabe.Manifolds.FiniteProducts
 import OAI.Yamabe.TorusCap.DiskBundleGeometry.Algebra
@@ -11,11 +12,6 @@ import OAI.Yamabe.Manifolds.TorusFlat
 
 namespace OAI
 
-/-!
-Collar transition formula for the cigar coframe.
--/
-
-set_option autoImplicit false
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Manifolds Filter Set
@@ -25,6 +21,7 @@ open scoped Yamabe.NormedInstances
 set_option maxSynthPendingDepth 8
 
 open Fredholm Monopole
+
 private abbrev Z := ℝ × Tor3
 private abbrev oZ := Orientation.prod Orientation.real threeTorusOrientation
 
@@ -63,7 +60,7 @@ private lemma cert_coframe (p) : FlatFrame orient (coframe p) :=
 private lemma cert_ambient (p) : FlatFrame orientAmbient (ambient p) :=
   .of_pos (tangentBundle_flat _) (radial_identities.sm_ambient p) (radial_identities.ambient_pos p)
 
-private lemma collar_formula (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) (v : TangentFiber Z) :
+private lemma collar_formula (p) {z} (hz : 3 / 5 ≤ (reverseRadius z).1) (v : TangentFiber Z) :
     ambient p (markedPolar p (reverseRadius z)) (markedPolarTan p (reverseRadius z) (-v.1, v.2)) =
       Solder.rotate (k p) Hexagonal.frame z v := by
   rw [coordinate_identities.shift_cyl _ _ hz]
@@ -71,7 +68,7 @@ private lemma collar_formula (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) (v : Tan
   rw [neg_neg]
   rfl
 
-private lemma pull_collar (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) :
+private lemma pull_collar (p) {z} (hz : 3 / 5 ≤ (reverseRadius z).1) :
     Solder.pull (markedPolar p ∘ reverseRadius) (ambient p) z = Solder.rotate (k p) Hexagonal.frame z := by
   refine ContinuousLinearMap.ext fun v => ?_
   change ambient p _ (diff (markedPolar p ∘ reverseRadius) z v) = _
@@ -92,13 +89,8 @@ private lemma smooth_rot01SO {n} : Smooth n rot01SO := by
   simp only [coordinate_identities.mat_rot01SO]
   exact radial_identities.sm_rot01
 
-public theorem coframe_identities : CoframeIdentities where
+public theorem _root_.OAI.Yamabe.TorusCap.coframe_identities : CoframeIdentities where
   sm_rot01SO := smooth_rot01SO
-  sm_rot12SO := by
-    intro n
-    rw [SO4.smooth_iff]
-    simp only [coordinate_identities.mat_rot12SO]
-    exact radial_identities.sm_rot12
   sm_shift p := (SmoothGroup.smooth_mul.of_le le_top).comp (smooth_rot01SO.prodMk smooth_const)
   orient_coframe p := (cert_coframe p).orient
   goodVB p := (cert_coframe p).goodVB
@@ -123,14 +115,5 @@ public theorem coframe_identities : CoframeIdentities where
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
-
-namespace OAI
-
-namespace Yamabe.TorusCap
-
-public theorem coframe_identities : CoframeIdentities := DiskBundleGeometry.coframe_identities
-
-end Yamabe.TorusCap
 
 end OAI

@@ -24,24 +24,24 @@ solutions of the exterior boundary problem along the branch. -/
 structure CountTransfer extends PairedFillings where
   exteriorBundle : FramedBundle exterior Tor3 SO4
   rotationBundle : ∀ p, FramedBundle (filling p) Tor3 SO4
-  exteriorGauge : ∀ _p : Slope, exterior → SO4
-  capGauge : ∀ _p : Slope, DiskBundle → SO4
+  exteriorGauge : ∀ _p : FillingSide, exterior → SO4
+  capGauge : ∀ _p : FillingSide, DiskBundle → SO4
   exteriorEquation : Equation exterior
   equation : ∀ p, Equation (filling p)
   clamp : Bundle exterior SpinGaugeGroup → Configuration exterior → ℝ
 
 /-- Rotation bundle gluing data. -/
-abbrev CountTransfer.rotationGluing (s : CountTransfer) (p : Slope) :
+abbrev CountTransfer.rotationGluing (s : CountTransfer) (p : FillingSide) :
     BundleGluing s.exterior DiskBundle (s.filling p) Tor3 SO4 :=
-  ⟨s.exteriorBundle, DiskBundle.framedTangentBundle p, s.rotationBundle p,
+  ⟨s.exteriorBundle, DiskBundle.framedTangentBundle (s.slope p), s.rotationBundle p,
     s.exteriorGauge p, s.capGauge p⟩
 
 /-- Data of a CountTransfer over given PairedFillings. -/
 structure CountTransfer.BundleData (a : PairedFillings) where
   exteriorBundle : FramedBundle a.exterior Tor3 SO4
   rotationBundle : ∀ p, FramedBundle (a.filling p) Tor3 SO4
-  exteriorGauge : ∀ _p : Slope, a.exterior → SO4
-  capGauge : ∀ _p : Slope, DiskBundle → SO4
+  exteriorGauge : ∀ _p : FillingSide, a.exterior → SO4
+  capGauge : ∀ _p : FillingSide, DiskBundle → SO4
   exteriorEquation : Equation a.exterior
   equation : ∀ p, Equation (a.filling p)
   clamp : Bundle a.exterior SpinGaugeGroup → Configuration a.exterior → ℝ

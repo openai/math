@@ -2,7 +2,8 @@ module
 
 public import OAI.Yamabe.Degree.EquationEmbedding
 import Mathlib.Analysis.Normed.Operator.Banach
-import OAI.Yamabe.Gauge.EmbeddingOrientation
+public import OAI.Yamabe.Gauge.EmbeddingOrientation
+public import OAI.Yamabe.Degree.Transfer
 import OAI.Yamabe.Degree.Naturality
 import OAI.Yamabe.Degree.Linearization
 import OAI.Yamabe.Gauge.ActionDifferential
@@ -10,16 +11,12 @@ import OAI.Yamabe.Manifolds.Lie.Adjoint
 import Mathlib.Analysis.Calculus.FDeriv.Affine
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 
-namespace OAI
-
 /-!
-# Embeddings of gauge problems
-
-We deduce from the linear embedding criterion the pointwise gauge sign
-comparison, and hence degree equality by naturality.
+A gauge-compatible embedding with an acyclic linearized quotient transports absolute degree
+between corresponding solution regions.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 noncomputable section
 
@@ -114,8 +111,7 @@ variable {n m : ℤ} (e : EquationEmbedding a b f a' b' f' ρ i j r)
 
 include e
 
-omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] [CompleteSpace W]
-    in
+omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] [CompleteSpace W] in
 lemma linearization_comm (g : G) (v : X) :
     i.contLinear (a.lin g v) = a'.lin (ρ g) (i.contLinear v) := by
   have hs : i ∘ a.act g = a'.act (ρ g) ∘ i :=
@@ -125,9 +121,9 @@ lemma linearization_comm (g : G) (v : X) :
   have he := hl.unique ((a'.hasFDerivAt_act (ρ g) (i 0)).comp 0 i.hasFDerivAt)
   exact DFunLike.congr_fun he v
 
-omit [CompleteSpace Y] [CompleteSpace Y'] [CompleteSpace W] [CompleteSpace X] [CompleteSpace X']
-    in
-lemma retraction [Hilbertizable (Lie H)] :
+omit [CompleteSpace Y] [CompleteSpace Y'] [CompleteSpace W] in
+omit [CompleteSpace X] [CompleteSpace X'] in
+public lemma retraction [Hilbertizable (Lie H)] :
     ∃ p : Lie H →L[ℝ] Lie G, LeftInverse p ρ.dLie := by
   -- ρ.dLie injective, range = ker(r vel)
   have he : ρ.dLie.range = (r ∘L a'.velocity (i 0)).ker := by
@@ -151,19 +147,22 @@ include hf hf'
 
 variable {p : Lie H →L[ℝ] Lie G}
 
-omit [CompleteSpace Y] [CompleteSpace Y'] [CompleteSpace W] [CompleteSpace X] [CompleteSpace X']
-    in
-lemma linear (hp : LeftInverse p ρ.dLie) (x) :
+omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] [CompleteSpace W] in
+public lemma eqn_lin (x v) :
+    fderiv ℝ f' (i x) (i.contLinear v) = j (fderiv ℝ f x v) := by
+  have hs : f' ∘ i = j ∘ f := funext e.map_equation
+  have hl := ((hf'.sm.differentiable (by simp) (i x)).hasFDerivAt).comp x i.hasFDerivAt
+  rw [hs] at hl
+  have he := hl.unique (j.hasFDerivAt.comp x ((hf.sm.differentiable (by simp) x).hasFDerivAt))
+  exact DFunLike.congr_fun he v
+
+omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] [CompleteSpace W] in
+public lemma linear (hp : LeftInverse p ρ.dLie) (x) :
     (linearization a f x).Embedding (linearization a' f' (i x)) ρ.dLie i.contLinear j r p where
   source := hf.fredholm x
   target := hf'.fredholm (i x)
   gauge := vel e.map_config x
-  eqn v := by
-    have hs : f' ∘ i = j ∘ f := funext e.map_equation
-    have hl := ((hf'.sm.differentiable (by simp) (i x)).hasFDerivAt).comp x i.hasFDerivAt
-    rw [hs] at hl
-    have he := hl.unique (j.hasFDerivAt.comp x ((hf.sm.differentiable (by simp) x).hasFDerivAt))
-    exact DFunLike.congr_fun he v
+  eqn := e.eqn_lin hf hf' x
   left := hp
   injective_i := e.injective_i
   injective_j := e.injective_j
@@ -177,6 +176,16 @@ lemma linear (hp : LeftInverse p ρ.dLie) (x) :
 
 variable (hp : LeftInverse p ρ.dLie)
 
+/-- It suffices to compare orientations at one point. -/
+public lemma propagate {o o'}
+    (ho : ContinuousOrientation a f o) (ho' : ContinuousOrientation a' f' o') (x : X)
+    (h : (e.linear hf hf' hp x).transport (o x) = o' (i x)) :
+    ∀ y, (e.linear hf hf' hp y).transport (o y) = o' (i y) := by
+  have h' : OperatorPair.orientationBundle.ContinuousSection (linearization a' f') o' := ho'
+  have h₂ := h'.comp i.continuous
+  have h₁ := OperatorPair.Embedding.cont_transport (e.linear hf hf' hp) ho h₂.continuous
+  exact congrFun (h₁.eq h₂ (i := x) h)
+
 lemma match_orient :
     ∃ o o', ContinuousOrientation a f o ∧ ContinuousOrientation a' f' o' ∧
       ∀ x, (e.linear hf hf' hp x).transport (o x) = o' (i x) := by
@@ -184,15 +193,9 @@ lemma match_orient :
   let emb := e.linear hf hf' hp
   obtain ⟨o, ho⟩ := hf.exists_orient
   obtain ⟨o', ho', he⟩ := hf'.exists_orient_eq (i 0) ((emb 0).transport (o 0))
-  refine ⟨o, o', ho, ho', fun x => ?_⟩
-  -- Then matched everywhere by continuity
-  have h' : OperatorPair.orientationBundle.ContinuousSection (linearization a' f') o' := ho'
-  have h₂ := h'.comp i.continuous
-  have h₁ := OperatorPair.Embedding.cont_transport emb ho h₂.continuous
-  exact congrFun (h₁.eq h₂ (i := 0) he.symm) x
+  exact ⟨o, o', ho, ho', e.propagate hf hf' hp ho ho' 0 he.symm⟩
 
-omit [CompleteSpace Y] [CompleteSpace Y'] [CompleteSpace W] [CompleteSpace X] [CompleteSpace X']
-    in
+omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] [CompleteSpace W] in
 lemma step (g : G) (x) :
     (e.linear hf hf' hp x).Step (e.linear hf hf' hp (a.act g x))
       (a.lin g) (b.lin g) (Lie.Ad G g) (a'.lin (ρ g)) (b'.lin (ρ g)) (Lie.Ad H (ρ g)) where
@@ -205,6 +208,8 @@ lemma step (g : G) (x) :
 
 include hp
 
+-- Test the sign at any point with matching orientations on both sides,
+-- using naturality along g.
 lemma positive_iff (g : G) : PreservesOrientation a b f g ↔ PreservesOrientation a' b' f' (ρ g) := by
   obtain ⟨o, o', ho, ho', match_eq⟩ := e.match_orient hf hf' hp
   rw [hf.positive_iff ho 0, hf'.positive_iff ho' (i 0)]
@@ -234,9 +239,17 @@ lemma match_free (x) (hx : x ∈ K) :
     (hf.equiv.free hf.aGood (hf.fredholm _) (hk.zero x hx) (hk.free x hx))
     (hf'.equiv.free hf'.aGood (hf'.fredholm _) (hk'.zero _ (into _ hx)) (hk'.free _ (into _ hx)))
 
+public lemma matches_of_transport {o : OrientationField a f} {o' : OrientationField a' f'}
+    (he : ∀ x, (e.linear hf hf' hp x).transport (o x) = o' (i x)) :
+    Matches a f K a' f' i (fun _ => j) o o' := by
+  intro x hx
+  rw [i.fderiv]
+  exact ((e.match_free hf hf' hp hk hk' into x hx).2 _).trans (he _)
+
 include inj onto
 
-lemma transfer :
+-- `Transfer` with one sheet thanks to orbit bijection.
+public lemma transfer :
     Transfer a b f K a' b' f' K' ρ i (fun _ => j) 1 where
   equiv := e.map_config
   equiv_op := fun g _ => e.map_representation g
@@ -270,14 +283,13 @@ lemma degree_eq (hor : Orientable a b f ↔ Orientable a' b' f') :
       exact hf
   unfold absDegree?
   by_cases h : FredholmEquation a' b' f' 0 ∧ Orientable a' b' f'
-  · rw [ite_eq_left (And.imp hi.mpr hor.mpr h), ite_eq_left h]
+  · -- Both in the index zero orientable case; `Transfer` and matching
+    -- orientations allow naturality of degree.
+    rw [ite_eq_left (And.imp hi.mpr hor.mpr h), ite_eq_left h]
     apply congrArg some
     have ht := e.transfer hf hf' hp hk hk' into inj onto
     obtain ⟨o, o', ho, ho', he⟩ := e.match_orient hf hf' hp
-    have hm : Matches a f K a' f' i (fun _ => j) o o' := by
-      intro x hx
-      rw [i.fderiv]
-      exact ((e.match_free hf hf' hp hk hk' into x hx).2 _).trans (he _)
+    have hm := e.matches_of_transport hf hf' hp hk hk' into he
     simpa only [one_mul] using ht.absoluteDegree_eq (hi.mpr h.1) h.1 (hor.mpr h.2) h.2 hk hk'
       ⟨_, _, ho, ho', hm⟩
   · rw [ite_eq_right (mt (And.imp hi.mp hor.mp) h), ite_eq_right h]

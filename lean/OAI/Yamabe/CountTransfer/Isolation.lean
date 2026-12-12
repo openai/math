@@ -5,22 +5,26 @@ public import OAI.Yamabe.TorusCap.SlopeLabels
 import OAI.Yamabe.TorusCap.Marking.LocalDegree
 import OAI.Yamabe.TorusCap.Slope.SlopeRoots
 
+/-!
+# Isolation for marked counts
+
+Use the window property to shrink the full-gauge island on either filling.
+-/
+
 namespace OAI
 
 namespace Yamabe.CountTransfer.SectorSum
 
-set_option autoImplicit false
-
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.TorusCap Yamabe.Clutching
+open Yamabe.TorusCap.Marking
 
 variable {s : CountTransfer} {ρ ε : ℝ}
-open Yamabe.TorusCap.Marking
 
 public theorem _root_.OAI.Yamabe.CountTransfer.Hypotheses.isolated_marked_solutions
     (hs : s.Hypotheses ρ ε)
-    {p : Slope} {t : TorusAngles} (ht : t ∈ p.labels) {B v} (hm : s.Mark p B v) :
+    {p : FillingSide} {t : TorusAngles} (ht : t ∈ (s.slope p).labels) {B v} (hm : s.Mark p B v) :
     Fredholm.IsolatedLocus (s.equation p) B (gaugeSubgroup (s.glue p).right v)
-      (marked p t (s.glue p).right B v (fun _ => True)) := by
+      (marked (s.slope p) t (s.glue p).right B v (fun _ => True)) := by
   have full : Fredholm.IsolatedLocus (s.equation p) B Set.univ (fun _ => True) := by
     cases p
     · exact hs.opening.some.isolatedLocus B hm.regular_bundle hm.rot hm.charge

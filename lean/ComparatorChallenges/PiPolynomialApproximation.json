@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.PiPolynomialApproximation",
+  "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.PiApproximation",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.CurvePeriods.PiApproximation.polynomial_approximation",
+    "OAI.NumberTheory.Transcendence.CurvePeriods.PiApproximation.simultaneous_approximation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

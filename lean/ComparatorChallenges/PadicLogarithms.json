@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.PadicLogarithms",
+  "solution_module": "OAI.NumberTheory.Transcendence.PadicLogarithms.AlgebraicIndependence",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.PadicLogarithms.algebraicIndependent_logarithms",
+    "OAI.NumberTheory.Transcendence.PadicLogarithms.logarithmRelationIdeal",
+    "OAI.NumberTheory.Transcendence.PadicLogarithms.logarithmMeasure",
+    "OAI.NumberTheory.Transcendence.PadicLogarithms.fourExponentials",
+    "OAI.NumberTheory.Transcendence.PadicLogarithms.leopoldt",
+    "OAI.NumberTheory.Transcendence.PadicLogarithms.grossKuzmin_localNormLog"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

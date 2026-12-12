@@ -14,9 +14,9 @@ import OAI.Yamabe.Manifolds.TorusBasic
 import OAI.Yamabe.Manifolds.FiniteProducts
 import OAI.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-! Periodic spin correction to holonomy, and reference core holonomies. -/
+
+namespace OAI
 
 set_option autoImplicit false
 
@@ -30,13 +30,13 @@ set_option maxSynthPendingDepth 8
 open Localization.Holonomy
 
 private theorem zexp {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (i : ℤ) : axialTransport t (p.nat * (i : ℝ)) = GaugeGroup.z ^ i := by
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
+    (i : ℤ) : axialTransport t (p.multiplicity * (i : ℝ)) = GaugeGroup.z ^ i := by
   let f : Multiplicative ℝ →* GaugeGroup :=
     ⟨⟨fun r => axialTransport t r.toAdd, axialTransport_zero t⟩, fun _ _ => axialTransport_add ..⟩
   calc
-    _ = f (Multiplicative.ofAdd (i • (p.nat : ℝ))) := by rw [zsmul_eq_mul, mul_comm]; rfl
-    _ = (axialTransport t p.nat) ^ i := f.map_zpow _ i
+    _ = f (Multiplicative.ofAdd (i • (p.multiplicity : ℝ))) := by rw [zsmul_eq_mul, mul_comm]; rfl
+    _ = (axialTransport t p.multiplicity) ^ i := f.map_zpow _ i
     _ = _ := by rw [axialTransport_natCast, ht]
 
 private theorem ud : UniqueDiffOnLeaves (Set.Icc (0 : ℝ) 1) :=
@@ -63,14 +63,14 @@ private theorem hvB (t : TorusAngles) (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1)
   exact zero_smul ℝ _
 
 theorem holonomy_collar {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     {c : Configuration Tor3} (hc : (1 : Bundle Tor3 SpinGaugeGroup).SmoothConfig 0 c)
     (o : Tor3) :
     ∃ k : GaugeGroup, ∀ v : Fin 3 → ℤ,
     holonomy (Bundle.act 1 1 (fun y : Tor3 => (collar p t (y 1))⁻¹) c).A (yLoop v o) =
       GaugeGroup.z ^ v 1 * (k * holonomy c.A (yLoop v o) * k⁻¹) := by
   let r := circleLog (o 1)
-  let k := (axialTransport t (p.nat * r))⁻¹
+  let k := (axialTransport t (p.multiplicity * r))⁻¹
   refine ⟨k, fun v => ?_⟩
   let u : Tor3 → SpinGaugeGroup := fun y => (collar p t (y 1))⁻¹
   have su : Smooth 1 u :=
@@ -79,7 +79,7 @@ theorem holonomy_collar {p : Slope} {t : TorusAngles}
   have el (s : ℝ) : yLoop v o s 1 = (l s : UnitAddCircle) := by
     dsimp only [l, r]
     rw [yLoop_apply, AddCircle.coe_add, coe_circleLog]
-  let g (s : ℝ) := (axialTransport t (p.nat * l s))⁻¹
+  let g (s : ℝ) := (axialTransport t (p.multiplicity * l s))⁻¹
   have sl : Smooth ⊤ l := smooth_const.add (smooth_id.mul smooth_const)
   have cg : Continuous g :=
     ((smooth_axialTransport t).comp (smooth_const.mul sl)).ginv.continuous

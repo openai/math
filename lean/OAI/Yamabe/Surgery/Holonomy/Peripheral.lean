@@ -11,18 +11,15 @@ import OAI.Yamabe.Surgery.Pants.CollarTopology
 import OAI.Yamabe.Surgery.Drilling.GlueCoordinateChartIdentities
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
-# Peripheral relations from the exterior path presentation
+# Peripheral relations of the two fillings
 
-The new slopes, read by a flat system extending across the new tubes,
-give the peripheral word relations in the exterior path presentation.
-
-* `Join.arc_relation`: arc relation, walking along meridian and longitude.
-* `Quarter.corner_relation`: corner relation, walking around three times
-  (per turn we cross the two sectors).
+A flat system extending over a new tube has trivial holonomy around
+its meridian. Comparing horizontal frames along successive arcs
+gives the corresponding word relation for each torus.
 -/
+
+namespace OAI
 
 noncomputable section
 
@@ -31,7 +28,7 @@ noncomputable section
 
 This is the bookkeeping part of the arc-word calculation, assuming the
 frames on four coordinate segments. The geometric input from the exterior
-path presentation and collars is plugged in later.
+frames and collars is supplied below.
 
 Compare a frame `K` horizontal on a lift of the new tube with each segment
 frame on its segment; their ratio is constant. At a junction where segment
@@ -221,15 +218,15 @@ end ArcWalk
 end Yamabe.Surgery.Holonomy
 
 /-!
-## The arc relation from the exterior path presentation
+## The arc relation from the exterior frames
 
 The horizontal walk uses four frames as in `ArcWalk`:
 
 * `north` along the top of the meridian diamond at the join;
 * `south` along the bottom;
-* `longA`, `longB` along Ear 0 in each of the two blocks.
+* `longA`, `longB` along the first seam collar in each of the two blocks.
 
-The latter two use the path presentation's front+cuff or cuff+front frames; near the
+The latter two use the exterior front+cuff or cuff+front frames; near the
 joins the comparison to the double-cuff frames (with the correct real
 angle lifts on front) reads off the transition. Between north and south
 we compare across the slit, on one side using near 1/2 and on the other
@@ -329,7 +326,7 @@ private def south (d p : ℝ) := L.cornerSection M ((d - |p|, 0), 0, -angle p)
 private def longA (d t : ℝ) := L.secondSection ⟨false, 0⟩ (seamPath t, d, 0)
 private def longB (d t : ℝ) := L.firstSection ⟨true, 0⟩ ((d, 0), seamPath t)
 
-/-- Replot a path presentation frame over a path of old tube coordinates, supplying
+/-- Replot a horizontal frame over a path of old tube coordinates, supplying
 the exterior membership from puncturedness. -/
 private theorem hor (good : MapsTo tube (zone \ axis) S)
     {X : Type} [TopologicalSpace X] {f : X → blockManifold} {P : Set X}
@@ -480,6 +477,7 @@ private abbrev U : Sector := ⟨⟨true, 0⟩, 1⟩
 private theorem front2 : |H + mark 2| ≤ Q := by
   rw [mark, ite_eq_right (by decide), ite_eq_right (by decide)]
   norm_num
+
 private theorem front1 : |-H + mark 1| ≤ Q := by
   rw [mark, ite_eq_right (by decide), ite_eq_left (by decide)]
   norm_num
@@ -526,6 +524,8 @@ private theorem start (hd : Small d) :
   norm_num at h
   exact h.symm
 
+/-- ArcTorus word `cXfxyi`. Here `S` contains the punctured tube and
+the flat system extends under the twist marking. -/
 public theorem arc_relation (good : MapsTo tube (zone \ axis) S)
     (h : Flat (pull A (tube ∘ MeridianTwist.twist radius)) zone) :
     L.first ⟨false, 2⟩ * (L.seam ⟨false, 0⟩)⁻¹ * L.second ⟨false, 2⟩ * L.seam ⟨false, 0⟩ *
@@ -544,14 +544,14 @@ end Join
 end Yamabe.Surgery.Holonomy
 
 /-!
-## The exceptional-corner relation from the path presentation
+## The exceptional-corner relation from the frame relations
 
 The meridian of the new cap spells the corner word.
 
-Use angle `t/3` along this meridian; after twist and coordinate change
+Use angle `t` along this meridian; after twist and coordinate change
 its lifts are
-`(normal angle = t/2, c angle = 4t/3, f angle = −t/2)`.
-For `t = k + x` we use the half-deck to replace `t` by `x` in those
+`(normal angle = p t/2, c angle = s t, f angle = −p t/2)`.
+For `p t = k + x` we use the half-deck to replace `p t` by `x` in those
 normal and f angles. Now `x` from 0 to 1 goes through just two sectors
 and then turns the corner back into the first sector with matching
 lifted angles (`k` updated by one).
@@ -576,49 +576,65 @@ private theorem continuous_z (r : ℝ) : Continuous (z r) := by
   unfold z
   fun_prop
 
-private def α (k : ℕ) (x : ℝ) := 4 * ((k + x) / 3)
+variable (j : ℕ)
+
+private def α (k : ℕ) (x : ℝ) := (11 * j + 4 : ℝ) * ((k + x) / (8 * j + 3 : ℝ))
 private def β (x : ℝ) := -(x / 2)
 private def p (r x : ℝ) := r * Real.cos (Real.pi * x)
 private def q (r x : ℝ) := r * Real.sin (Real.pi * x)
-private def mer (r : ℝ) (k : ℕ) (x : ℝ) := z r ((k + x) / 3)
+private def mer (r : ℝ) (k : ℕ) (x : ℝ) := z r ((k + x) / (8 * j + 3 : ℝ))
 
 /-- The twisted tube at angle coordinates zero. -/
 private def disk (z : ℂ) : blockManifold :=
-  capped 1 exceptionalChart.raw (cornerTwist (z, 0, 0))
+  capped 1 exceptionalChart.raw (cornerTwist j (z, 0, 0))
 
 private theorem disk_mer {r : ℝ} (hr : 0 < r) (hr' : r < exceptionalChart.width)
     (k : ℕ) (x : ℝ) :
-    disk (mer r k x) =
-      exceptionalChart ((p r x, (α k x : 𝕋)), q r x, (β x : 𝕋)) := by
-  let t := ((k : ℝ) + x) / 3
-  let a := t / 2 - (k : ℝ) / 2
+    disk j (mer j r k x) =
+      exceptionalChart ((p r x, (α j k x : 𝕋)), q r x, (β x : 𝕋)) := by
+  let t := ((k : ℝ) + x) / (8 * j + 3 : ℝ)
+  let a := x / 2 - t
+  let b := j • t
+  have ht' : (8 * j + 3 : ℝ) * t = k + x :=
+    mul_div_cancel₀ _ (by positivity)
   have hc : ((k : ℝ) : 𝕋) = 0 := by
     rw [← nsmul_one, AddCircle.coe_nsmul, AddCircle.coe_period, smul_zero]
-  have h2 : (2 : ℕ) • (a : 𝕋) = (t : 𝕋) := by
-    rw [← AddCircle.coe_nsmul,
-      show (2 : ℕ) • a = t - k by rw [two_smul]; unfold a; ring,
-      AddCircle.coe_sub, hc, sub_zero]
-  have ht : cornerTwist (mer r k x, 0, 0) = doubleAngle (z r t, a, 0) := by
-    simp only [cornerTwist, mer, z, zero_add, doubleAngle, DiskBundle.arg_mul_toCircle _ hr, h2]
+  have ha : (2 : ℕ) • a = (8 * j + 1) • t - k := by
+    unfold a
+    simp only [nsmul_eq_mul]
+    push_cast
+    linear_combination -ht'
+  have hc' : (8 : ℕ) • a - (21 : ℕ) • b = α j k x - (4 : ℕ) • (k : ℝ) := by
+    change _ = (11 * j + 4 : ℝ) * t - _
+    unfold a b
+    simp only [nsmul_eq_mul]
+    push_cast
+    linear_combination -4 * ht'
+  have hf : -((3 : ℕ) • a) + (8 : ℕ) • b = β x + k := by
+    unfold a b β
+    simp only [nsmul_eq_mul]
+    push_cast
+    linear_combination ht'
+  have ht : cornerTwist j (mer j r k x, 0, 0) = doubleAngle (z r t, a, b) := by
+    have h2 : (2 : ℕ) • (a : 𝕋) = (8 * j + 1) • (t : 𝕋) := by
+      rw [← AddCircle.coe_nsmul, ha, AddCircle.coe_sub, hc, sub_zero, AddCircle.coe_nsmul]
+    simp only [cornerTwist, mer, z, zero_add, doubleAngle, DiskBundle.arg_mul_toCircle _ hr,
+      h2, b, AddCircle.coe_nsmul]
     rfl
-  have hb : halfBack 1 (z r t, a, 0) = (z r (x / 2), (α k x : 𝕋), (β x : 𝕋)) := by
-    simp only [halfBack, Complex.ofReal_one, one_mul, smul_zero, add_zero, sub_zero]
+  have hb : halfBack 1 (z r t, a, b) = (z r (x / 2), (α j k x : 𝕋), (β x : 𝕋)) := by
+    simp only [halfBack, Complex.ofReal_one, one_mul]
     refine Prod.ext ?_ (Prod.ext ?_ ?_)
     · dsimp
       unfold z
-      rw [show x / 2 = a + t by unfold a t; ring, AddCircle.coe_add,
+      rw [show x / 2 = a + t by simp [a], AddCircle.coe_add,
         AddCircle.toCircle_add, Circle.coe_mul]
       ring
     · dsimp only
-      rw [← AddCircle.coe_nsmul,
-        show (8 : ℕ) • a = α k x - (4 : ℕ) • (k : ℝ) by
-          unfold a t α
-          simp only [nsmul_eq_mul]
-          ring,
+      rw [← AddCircle.coe_nsmul, ← AddCircle.coe_nsmul, ← AddCircle.coe_sub, hc',
         AddCircle.coe_sub, AddCircle.coe_nsmul, hc, smul_zero, sub_zero]
     · dsimp only
-      rw [← AddCircle.coe_nsmul, ← AddCircle.coe_neg,
-        show -((3 : ℕ) • a) = β x + k by unfold a t β; rw [nsmul_eq_mul]; ring,
+      rw [← AddCircle.coe_nsmul, ← AddCircle.coe_neg, ← AddCircle.coe_nsmul,
+        ← AddCircle.coe_add, hf,
         AddCircle.coe_add, hc, add_zero]
   rw [disk, ht, exceptionalChart.cornerChart.capped_doubleAngle, hb]
   · unfold ExceptionalChart.raw
@@ -634,10 +650,10 @@ private abbrev N : Sector := ⟨⟨false, 2⟩, 2⟩
 private abbrev S : Sector := ⟨⟨true, 2⟩, 2⟩
 
 private def above (r : ℝ) (k : ℕ) (x : ℝ) :=
-  ((p r x, α k x), q r x, β x)
+  ((p r x, α j k x), q r x, β x)
 
 private def below (r : ℝ) (k : ℕ) (x : ℝ) :=
-  ((q r x, β x), -p r x, -α k x)
+  ((q r x, β x), -p r x, -α j k x)
 
 private theorem dev (x : CornerCoord) :
     (DevelopedSector.base S).develop x = (x.2, -x.1) := by
@@ -671,7 +687,7 @@ private theorem q_small (x : ℝ) : |q r x| < exceptionalChart.width := by
   exact (mul_le_of_le_one_right hr.pos.le (Real.abs_sin_le_one _)).trans_lt hr.box
 
 private theorem above_domain (x : ℝ) (hx : x ∈ Icc 0 H) :
-    above r k x ∈ strip ×ˢ strip := by
+    above j r k x ∈ strip ×ˢ strip := by
   have hp : 0 ≤ p r x := by
     have hu : Real.pi * x ≤ Real.pi * H :=
       mul_le_mul_of_nonneg_left hx.2 Real.pi_pos.le
@@ -683,7 +699,7 @@ private theorem above_domain (x : ℝ) (hx : x ∈ Icc 0 H) :
     (abs_lt.mp (q_small hr x)).2.trans_le exceptionalChart_width_le⟩
 
 private theorem below_domain (x : ℝ) (hx : x ∈ Icc H 1) :
-    below r k x ∈ strip ×ˢ strip := by
+    below j r k x ∈ strip ×ˢ strip := by
   have hp : p r x ≤ 0 := by
     have hl : Real.pi * H ≤ Real.pi * x :=
       mul_le_mul_of_nonneg_left hx.1 Real.pi_pos.le
@@ -696,13 +712,13 @@ private theorem below_domain (x : ℝ) (hx : x ∈ Icc H 1) :
     (neg_lt.mp (abs_lt.mp (p_small hr x)).1).trans_le exceptionalChart_width_le⟩
 
 private theorem above_map (x : ℝ) :
-    cornerMap N (above r k x) = disk (mer r k x) := by
-  rw [disk_mer hr.pos hr.box, exceptionalChart_apply]
+    cornerMap N (above j r k x) = disk j (mer j r k x) := by
+  rw [disk_mer j hr.pos hr.box, exceptionalChart_apply]
   rfl
 
 private theorem below_map (x : ℝ) :
-    cornerMap S (below r k x) = disk (mer r k x) := by
-  rw [disk_mer hr.pos hr.box,
+    cornerMap S (below j r k x) = disk j (mer j r k x) := by
+  rw [disk_mer j hr.pos hr.box,
     exceptionalChart_apply_all (p := DevelopedSector.base S) (by decide) ⟨p_small hr x, q_small hr x⟩, dev]
   simp only [cornerMap, below, AddCircle.coe_neg]
   rfl
@@ -725,11 +741,11 @@ private theorem cross (s : Sector) (a b : ℝ)
     (L.cornerSection_mem _ _ _ _ ⟨hr.pos, hr.rot⟩ hb), hj]
 
 private theorem turn (k : ℕ) :
-    L.cornerSection N (above r k H) = L.seam N.edge * L.cornerSection S (below r k H) := by
+    L.cornerSection N (above j r k H) = L.seam N.edge * L.cornerSection S (below j r k H) := by
   have ha : p r H = 0 := by rw [p, mul_one_div, Real.cos_pi_div_two, mul_zero]
   have hb : q r H = r := by rw [q, mul_one_div, Real.sin_pi_div_two, mul_one]
   have hj : L.jump N = L.seam N.edge := by rw [Weights.jump, ite_eq_right (by decide), mul_one]
-  have he : arrival N (α k H) r (β H) = below r k H := by
+  have he : arrival N (α j k H) r (β H) = below j r k H := by
     rw [below, ha, hb]
     rw [arrival, show N.edge.sign = 1 from rfl,
       show N.edge.twist N.cuff = 0 from rfl, show N.edge.shift N.cuff = 0 from rfl]
@@ -738,11 +754,11 @@ private theorem turn (k : ℕ) :
   rfl
 
 private theorem repeat_turn (k : ℕ) :
-    L.cornerSection S (below r k 1) = L.seam S.edge * L.cornerSection N (above r (k + 1) 0) := by
+    L.cornerSection S (below j r k 1) = L.seam S.edge * L.cornerSection N (above j r (k + 1) 0) := by
   have ha : -p r 1 = r := by simp [p]
   have hb : q r 1 = 0 := by simp [q]
   have hj : L.jump S = L.seam S.edge := by rw [Weights.jump, ite_eq_right (by decide), mul_one]
-  have he : arrival S (β 1) r (-α k 1) = above r (k + 1) 0 := by
+  have he : arrival S (β 1) r (-α j k 1) = above j r (k + 1) 0 := by
     rw [arrival, show S.edge.sign = -1 from rfl,
       show S.edge.twist S.cuff = 0 from rfl, show S.edge.shift S.cuff = H from rfl]
     simp [above, p, q, α, β]
@@ -752,81 +768,86 @@ private theorem repeat_turn (k : ℕ) :
 end
 
 private theorem step (hr : Small r)
-    (mem : ∀ k x, disk (mer r k x) ∈ ext)
-    (K : ℂ → G) (hK : Horizontal (pull A disk) (Metric.closedBall 0 r) K)
+    (mem : ∀ k x, disk j (mer j r k x) ∈ ext)
+    (K : ℂ → G) (hK : Horizontal (pull A (disk j)) (Metric.closedBall 0 r) K)
     (k : ℕ) :
-    K (mer r k 0) / L.cornerSection N (above r k 0) * (L.seam N.edge * L.seam S.edge) =
-      K (mer r (k + 1) 0) / L.cornerSection N (above r (k + 1) 0) := by
-  have m (s : Set ℝ) : Horizontal (pull A (disk ∘ mer r k)) s (fun x => K (mer r k x)) := by
-    have hc : Continuous (mer r k) := (continuous_z _).comp (by fun_prop)
+    K (mer j r k 0) / L.cornerSection N (above j r k 0) * (L.seam N.edge * L.seam S.edge) =
+      K (mer j r (k + 1) 0) / L.cornerSection N (above j r (k + 1) 0) := by
+  have m (s : Set ℝ) : Horizontal (pull A (disk j ∘ mer j r k)) s (fun x => K (mer j r k x)) := by
+    have hc : Continuous (mer j r k) := (continuous_z _).comp (by fun_prop)
     apply hK.pull hc.continuousOn
     intro x _
     rw [Metric.mem_closedBall, dist_zero_right, mer, norm_z hr.pos]
-  have n : Horizontal (pull A (disk ∘ mer r k)) (Icc 0 H)
-      (fun x => L.cornerSection N (above r k x)) := by
-    apply replotHor (L.cornerSection_hor N) (above r k)
+  have n : Horizontal (pull A (disk j ∘ mer j r k)) (Icc 0 H)
+      (fun x => L.cornerSection N (above j r k x)) := by
+    apply replotHor (L.cornerSection_hor N) (above j r k)
     · unfold above p α q β
       fun_prop
-    · exact fun x hx => ⟨above_domain hr k x hx,
-        mem_preimage.mpr (by rw [above_map hr]; exact mem k x)⟩
-    · exact fun x _ => above_map hr k x
-  have s : Horizontal (pull A (disk ∘ mer r k)) (Icc H 1)
-      (fun x => L.cornerSection S (below r k x)) := by
-    apply replotHor (L.cornerSection_hor S) (below r k)
+    · exact fun x hx => ⟨above_domain j hr k x hx,
+        mem_preimage.mpr (by rw [above_map j hr]; exact mem k x)⟩
+    · exact fun x _ => above_map j hr k x
+  have s : Horizontal (pull A (disk j ∘ mer j r k)) (Icc H 1)
+      (fun x => L.cornerSection S (below j r k x)) := by
+    apply replotHor (L.cornerSection_hor S) (below j r k)
     · unfold below p α q β
       fun_prop
-    · exact fun x hx => ⟨below_domain hr k x hx,
-        mem_preimage.mpr (by rw [below_map hr]; exact mem k x)⟩
-    · exact fun x _ => below_map hr k x
+    · exact fun x hx => ⟨below_domain j hr k x hx,
+        mem_preimage.mpr (by rw [below_map j hr]; exact mem k x)⟩
+    · exact fun x _ => below_map j hr k x
   have hn : 0 ≤ H := by norm_num
   have hs : H ≤ 1 := by norm_num
-  have cont : mer r k 1 = mer r (k + 1) 0 := by simp [mer]
+  have cont : mer j r k 1 = mer j r (k + 1) 0 := by simp [mer]
   rw [← mul_assoc, (m _).div_eq n isPreconnected_Icc
         (left_mem_Icc.mpr hn) (right_mem_Icc.mpr hn),
-      ratio_step (turn L hr k),
+      ratio_step (turn j L hr k),
       (m _).div_eq s isPreconnected_Icc
         (left_mem_Icc.mpr hs) (right_mem_Icc.mpr hs),
-      ratio_step (repeat_turn L hr k), cont]
+      ratio_step (repeat_turn j L hr k), cont]
 
-private theorem after_three :
-    L.cornerSection N (above r 3 0) = L.first N.edge ^ 4 * L.cornerSection N (above r 0 0) := by
-  have h := L.cornerSection_period N (p r 0) (α 0 0) (q r 0) (β 0) 4 0
-  rw [show α 0 0 + (4 : ℤ) = α 3 0 by norm_num [α]] at h
+private theorem cuffSection_after_turns :
+    L.cornerSection N (above j r (8 * j + 3) 0) =
+      L.first N.edge ^ (11 * j + 4) * L.cornerSection N (above j r 0 0) := by
+  have h := L.cornerSection_period N (p r 0) (α j 0 0) (q r 0) (β 0) (11 * j + 4 : ℕ) 0
+  have hp : (8 * j + 3 : ℝ) ≠ 0 := by positivity
+  rw [show α j 0 0 + ((11 * j + 4 : ℕ) : ℤ) = α j (8 * j + 3) 0 by simp [α, hp]] at h
   rw [← zpow_natCast]
   simpa [above] using h
 
-private theorem mer_three : mer r 3 0 = mer r 0 0 := by
+private theorem meridian_after_turns : mer j r (8 * j + 3) 0 = mer j r 0 0 := by
   have h : ((1 : ℝ) : 𝕋) = 0 := AddCircle.coe_period _
-  norm_num [mer, z, h]
+  have hp : (8 * j + 3 : ℝ) ≠ 0 := by positivity
+  simp [mer, z, hp, h]
 
+/-- Corner word `(yZ)^p c^s`, under analogous extension assumptions. -/
 public theorem corner_relation {w : ℝ} (hw : 0 < w)
     (good : ∀ x : AmbientCapPoint, 0 < ‖x.1‖ → ‖x.1‖ < w → capped 1 exceptionalChart.raw x ∈ ext)
-    (h : Flat (pull A (capped 1 exceptionalChart.raw ∘ cornerTwist)) {x | ‖x.1‖ < w}) :
-    (L.seam ⟨false, 2⟩ * L.seam ⟨true, 2⟩) ^ 3 * L.first ⟨false, 2⟩ ^ 4 = 1 := by
+    (h : Flat (pull A (capped 1 exceptionalChart.raw ∘ cornerTwist j)) {x | ‖x.1‖ < w}) :
+    (L.seam ⟨false, 2⟩ * L.seam ⟨true, 2⟩) ^ (8 * j + 3) *
+      L.first ⟨false, 2⟩ ^ (11 * j + 4) = 1 := by
   obtain ⟨r, hr0, hr'⟩ := exists_between
     (lt_min hw (lt_min exceptionalChart.pos (by norm_num [Seam.rotLo] : 0 < Seam.rotLo)))
   obtain ⟨hrw, hr1⟩ := lt_min_iff.mp hr'
   have hr : Small r := ⟨hr0, (lt_min_iff.mp hr1).1, (lt_min_iff.mp hr1).2.le⟩
-  have hf : Flat (pull A disk) (Metric.closedBall 0 r) :=
+  have hf : Flat (pull A (disk j)) (Metric.closedBall 0 r) :=
     h.pull (f := fun z => (z, 0, 0)) (by fun_prop)
       (fun z hz => lt_of_le_of_lt (mem_closedBall_zero_iff.mp hz) hrw)
   obtain ⟨K, hK⟩ := hf.convex (convex_closedBall ..)
-  have mem (k : ℕ) (x : ℝ) : disk (mer r k x) ∈ ext := by
-    have hz : ‖(cornerTwist (mer r k x, 0, 0)).1‖ = r := norm_z hr.pos _
+  have mem (k : ℕ) (x : ℝ) : disk j (mer j r k x) ∈ ext := by
+    have hz : ‖(cornerTwist j (mer j r k x, 0, 0)).1‖ = r := norm_z hr.pos _
     exact good _ (hz.symm ▸ hr.pos) (hz.symm ▸ hrw)
   let t := L.seam N.edge * L.seam S.edge
-  let P (k : ℕ) := K (mer r k 0) / L.cornerSection N (above r k 0)
+  let P (k : ℕ) := K (mer j r k 0) / L.cornerSection N (above j r k 0)
   have go (k : ℕ) : P 0 * t ^ k = P k := by
     induction k with
     | zero => simp
     | succ k ih =>
       rw [pow_succ, ← mul_assoc, ih]
-      exact step L hr mem K hK k
-  change t ^ 3 * L.first N.edge ^ 4 = 1
+      exact step j L hr mem K hK k
+  change t ^ (8 * j + 3) * L.first N.edge ^ (11 * j + 4) = 1
   apply mul_left_cancel (a := P 0)
   rw [← mul_assoc, go, mul_one]
   unfold P
-  rw [mer_three, ratio_step (after_three L)]
+  rw [meridian_after_turns, ratio_step (cuffSection_after_turns j L)]
 
 end Yamabe.Surgery.Holonomy.Quarter
 

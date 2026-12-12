@@ -9,23 +9,12 @@ import OAI.Yamabe.Degree.TransversePaths
 import OAI.Yamabe.Degree.PathInvariance
 import OAI.Yamabe.Cohomology.SupportedHomotopy
 
-namespace OAI
-
 /-!
-# Endpoint bridge
-
-Near the compact initial slice, where every solution is on the top layer
-and regular in the parameterized sense, choose a regular value of the
-parameter projection (Sard). The pullback of its point cocycle is exact
-with compact support on the total space: compare with a point outside the
-image. On the regular locus of the top layer, the trace of that cocycle
-equals the signed count at that value, since the parameter projection
-gives charts there and its sign is calibrated by the vertical orientation
-of the Fredholm problem. Thus, given a vanishing theorem for such traces,
-we get zero absolute degree on the initial slice.
+The absolute degree is the absolute value of a cohomological trace. Equality of the endpoint
+traces gives equality of the counts.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 noncomputable section
 
@@ -78,22 +67,23 @@ def TraceVanish {M : Set Z} {d : ℤ} (t : TraceAtlas d M) (P : Type)
     supp ((cochainComplex Z).d b) ⊆ M →
     t.trace (cochainComplex.pull ⟨Subtype.val, continuous_subtype_val⟩ ((cochainComplex Z).d b)) = 0
 
-/-- The pullback of the point class is a coboundary on the total space, so on
-restricting to M, trace vanishes. -/
-lemma trace_zero {π : C(Z, P)} {M : Set Z} {d : ℤ} (t : TraceAtlas d M)
-    (o : LinearOrientation P) (hπ : IsProperMap π) {e p : P}
-    (he : π ⁻¹' {e} = ∅) (hp : π ⁻¹' {p} ⊆ M)
+/-- The two pullbacks of point cocycles differ by a compactly supported
+coboundary on the total space, so after restriction their traces agree. -/
+lemma trace_eq {π : C(Z, P)} {M : Set Z} {d : ℤ} (t : TraceAtlas d M)
+    (o : LinearOrientation P) (hπ : IsProperMap π) {p e : P}
+    (hp : π ⁻¹' {p} ⊆ M) (he : π ⁻¹' {e} ⊆ M)
     (hVan : TraceVanish t P) :
-    t.trace (cochainComplex.pull (restrict π M) (thom o p)) = 0 := by
+    t.trace (cochainComplex.pull (restrict π M) (thom o p)) = t.trace (cochainComplex.pull (restrict π M) (thom o e)) := by
   obtain ⟨b, hb, hd⟩ := (thom_move o p e).pull π
   have hs (r : P) : supp (cochainComplex.pull π (thom o r)) ⊆ π ⁻¹' {r} :=
     (supp_pull ..).trans (preimage_mono (supp_thom o r))
-  have h0 : cochainComplex.pull π (thom o e) = 0 := supp_eq_empty.mp
-    (subset_empty_iff.mp <| (hs e).trans he.le)
-  have hd' : (cochainComplex Z).d ((cochainComplex Z).p (Module.finrank ℝ P - 1) b) = cochainComplex.pull π (thom o p) := by
-    rw [← (cochainComplex Z).pd, hd, h0, sub_zero, ((is_thom ..).A_pull π).eq]
-  change t.trace (cochainComplex.pull (π.comp ⟨Subtype.val, continuous_subtype_val⟩) _) = _
-  rw [cochainComplex.pull_comp, ← hd']
+  have hd' : (cochainComplex Z).d ((cochainComplex Z).p (Module.finrank ℝ P - 1) b) =
+      cochainComplex.pull π (thom o p) - cochainComplex.pull π (thom o e) := by
+    rw [← (cochainComplex Z).pd, hd, map_sub]
+    simp only [((is_thom o _).A_pull π).eq]
+  let i : C(M, Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  rw [← sub_eq_zero, ← map_sub, show restrict π M = π.comp i from rfl,
+    cochainComplex.pull_comp, cochainComplex.pull_comp, ← map_sub, ← hd']
   apply hVan _ ((cochainComplex Z).hasDegree_p ..)
   · have hc : IsCompact (segment ℝ p e) := by
       rw [segment_eq_image]
@@ -101,12 +91,18 @@ lemma trace_zero {π : C(Z, P)} {M : Set Z} {d : ℤ} (t : TraceAtlas d M)
     exact (hπ.isCompact_preimage hc).of_isClosed_subset
       (isClosed_supp _) ((supp_p ..).trans hb)
   · rw [hd']
-    exact (hs p).trans hp
+    exact (supp_sub ..).trans (union_subset ((hs p).trans hp) ((hs e).trans he))
 
 section Generic
-/-! The open set M embeds into P × a.Q and describes a regular moduli space.
-Apart from mapping properly to P, we don't need to know the structure of
-the complement Z \ M. -/
+/-! Trace comparison applies independently of the induction on strata.
+
+* Z is the total space, π the projection to parameter space P.
+* M is the regular locus in the top layer. We use that M is open and
+  models a regular moduli space (`OrientedFamily`): the map (π, q) embeds M
+  as an open part of a parameterized solution set modulo gauge, with
+  transversality and orientation.
+* All that is needed about Z outside M is encoded in the properness,
+  metrizability, endpoint, and trace vanishing hypotheses. -/
 
 variable {π : C(Z, P)} {M : Set Z}
 
@@ -134,7 +130,12 @@ lemma image_K (π : C(Z, P)) (q : M → a.OrbitSpace) (p : P) :
   · rintro _ ⟨z, h, rfl⟩
     exact ⟨_, ⟨z, Prod.ext h (Quotient.out_eq _).symm⟩, Quotient.out_eq _⟩
 
-omit [CompleteSpace Y] [CompleteSpace X] [FiniteDimensional ℝ P] in
+omit [CompleteSpace Y] in
+omit [CompleteSpace X] in
+omit [FiniteDimensional ℝ P] in
+/-- At a parameter where the whole slice is regular, we meet the hypotheses
+for local continuation of the degree: in particular the relevant gauge orbits
+are upper compact by properness of π and continuity of q. -/
 lemma familyAt (h : OrientedFamily a b F i (graph π q) o)
     (hs : ∀ p x, FamilyDataAt a b F o 0 p x)
     (hπ : IsProperMap π) (hM : IsOpen M)
@@ -162,6 +163,9 @@ lemma familyAt (h : OrientedFamily a b F i (graph π q) o)
     sound := fun _ _ => Eventually.of_forall fun _ => hs ..
   }
 
+/-- At a regular value (vertical surjectivity), the trace equals the signed degree.
+We identify the finite fiber in M with the gauge orbits to reindex the sign sum;
+`ε` uses the same orbit representatives as `signedCount`. -/
 lemma trace_signed {d : ℤ} [TopologicalSpace.MetrizableSpace Z]
     (h : OrientedFamily a b F i (graph π q) o)
     (oP : LinearOrientation P) (dim : i + Module.finrank ℝ P = d) (hi : i = 0)
@@ -186,31 +190,32 @@ lemma trace_signed {d : ℤ} [TopologicalSpace.MetrizableSpace Z]
     Prod.ext hz (Quotient.out_eq _).symm
   exact h.positive_proj oP dim hi hz' (hr _ ⟨z, hz'⟩)
 
-lemma absoluteDegree_zero {d : ℤ} [TopologicalSpace.MetrizableSpace Z]
+/-- At a clean slice, read the absolute degree by trace; one can take the
+trace at any clean parameter. -/
+lemma absoluteDegree_trace {d : ℤ} [TopologicalSpace.MetrizableSpace Z]
     (h : OrientedFamily a b F i (graph π q) o) (oP : LinearOrientation P)
     (dim : i + Module.finrank ℝ P = d) (hi : i = 0)
     (hs : ∀ p x, FamilyDataAt a b F o i p x)
     (hsmooth : ContDiff ℝ ∞ (Function.uncurry F))
-    (hg : FredholmEquation a b (F 0) 0) (ho : Orientable a b (F 0))
+    {p e : P} (hg : FredholmEquation a b (F p) 0) (ho : Orientable a b (F p))
     (hπ : IsProperMap π) (hM : IsOpen M)
-    (hp : π ⁻¹' {0} ⊆ M) {e : P} (he : π ⁻¹' {e} = ∅)
+    (hp : π ⁻¹' {p} ⊆ M) (he : π ⁻¹' {e} ⊆ M)
     (hVan : TraceVanish (h.atlas oP dim) P) :
-    absoluteDegree a b (F 0) (K π q 0) = 0 := by
+    (absoluteDegree a b (F p) (K π q p) : ℚ) = |(h.atlas oP dim).trace
+      (cochainComplex.pull (restrict π M) (thom oP e))| := by
   subst i
-  have hc : ContinuousOrientation a (F 0) (o 0) := fun x => (hs 0 x).soundAt.plim
+  have hc : ContinuousOrientation a (F p) (o p) := fun x => (hs p x).soundAt.plim
   have hnear := nearby hπ hM hp
   have hfam := hnear.mono fun _ => familyAt h hs hπ hM
   have ht := family_transverse hfam
     (fun _ _ => Eventually.of_forall fun _ => hsmooth.contDiffAt)
     (fun _ hx => (h.reg _ _ hx).surj)
   have heq := eventually_degree_eq hfam
-  have := Transversality.residual_neBot (0 : P)
-  obtain ⟨p, hr, hp', hf, heq⟩ := (ht.and ((hnear.and (hfam.and heq)).filter_mono inf_le_left)).exists
-  have hzero : degree a b (F p) (K π q p) (o p) = 0 := by
-    apply Int.cast_injective (α := ℚ)
-    rw [← trace_signed h oP dim rfl hf.valid hr, Int.cast_zero]
-    exact trace_zero _ _ hπ he hp' hVan
-  rw [hg.absoluteDegree_eq ho hfam.self_of_nhds.toIsolatedLocus hc, ← heq, hzero, Int.natAbs_zero]
+  have := Transversality.residual_neBot p
+  obtain ⟨p', hr, hp', hf, heq⟩ :=
+    (ht.and ((hnear.and (hfam.and heq)).filter_mono inf_le_left)).exists
+  rw [hg.absoluteDegree_eq ho hfam.self_of_nhds.toIsolatedLocus hc, ← heq, Nat.cast_natAbs,
+    Int.cast_abs, ← trace_signed h oP dim rfl hf.valid hr, trace_eq _ _ hπ hp' he hVan]
 
 end Generic
 end Yamabe.Continuation.Endpoint
@@ -219,32 +224,21 @@ namespace Yamabe.Continuation.LayerFamily.Comparison
 open Set Topology Fredholm Degree Endpoint
 open Yamabe.Cohomology.AlexanderSpanier
 
-/-- If we have stabilized enough that the initial slice lies in the regular locus,
-and trace vanishes there on coboundaries from the total space, the initial count vanishes. -/
-public theorem count_eq_zero_of_trace_vanish
+/-- If we have stabilized enough that both endpoint slices lie in the top
+regular locus, and we have trace vanishing there as in `TraceVanish`,
+then we have equality of counts. -/
+public theorem count_eq_of_trace_vanish
     {I : Type} {S : LayerFamily I} (h : S.Comparison)
-    (s : ParameterStage I) (o : LinearOrientation s.parameters) (hr : ∀ z : S.SolutionSpace s, z.p = 0 → z.reg)
+    (s : ParameterStage I) (o : LinearOrientation s.parameters)
+    (hr : ∀ z : S.SolutionSpace s, z.p = 0 ∨ z.p = s.e → z.k = 0 ∧ z.reg)
     (hvan : ∀ b : cochainComplex (S.SolutionSpace s),
       (cochainComplex (S.SolutionSpace s)).HasDegree (h.state s o).n b → IsCompact (supp b) →
       supp ((cochainComplex (S.SolutionSpace s)).d b) ⊆ {z | z.k = 0 ∧ z.reg} →
       ∀ hg, ((h.state s o).atlas 0 hg).trace
         (cochainComplex.pull ⟨Subtype.val, continuous_subtype_val⟩ ((cochainComplex (S.SolutionSpace s)).d b)) = 0) :
-    (S.layer 0).count = 0 := by
+    (S.layer 0).count 0 = (S.layer 0).count 1 := by
   let π : C(S.SolutionSpace s, s.parameters) := ⟨SolutionSpace.p, continuous_p⟩
   let M : Set (S.SolutionSpace s) := {z | z.k = 0 ∧ z.reg}
-  have hp : π ⁻¹' {0} ⊆ M := by
-    intro z hz
-    refine ⟨?_, hr z hz⟩
-    by_contra hne
-    obtain ⟨x, hx, _, hf⟩ := z.isSol
-    rw [show z.p = 0 from hz, EquationLayer.eval_zero] at hf
-    exact (h.start z.k hne).le (show x ∈ _ from ⟨hx, hf⟩)
-  have he : π ⁻¹' {s.e} = ∅ := by
-    apply subset_empty_iff.mp
-    intro z hz
-    obtain ⟨x, hx, _, hf⟩ := z.isSol
-    rw [show z.p = s.e from hz, EquationLayer.eval_e] at hf
-    exact (h.finish z.k).le (show x ∈ _ from ⟨hx, hf⟩)
   have hM : IsOpen M := by
     have hop : IsOpen {z : S.SolutionSpace s | z.k = 0} := by
       simpa using (h.properFamily s).upper 0
@@ -255,26 +249,36 @@ public theorem count_eq_zero_of_trace_vanish
     rw [hset]
     exact hop.isOpenMap_subtype_val _ (h.regOpen s 0)
   let q (z : M) := (S.pq s 0 z).2
-  have hrK : (S.layer 0).roots 0 = K π q 0 := by
-    apply Subset.antisymm
-    · rintro x ⟨hx, hf⟩
-      rw [← EquationLayer.eval_zero _ s] at hf
-      let z : S.SolutionSpace s := ⟨0, 0, ⟨_, x, hx, rfl⟩, x, hx, rfl, hf⟩
-      exact ⟨⟨z, hp rfl⟩, rfl⟩
-    · rintro x ⟨z, hz⟩
-      refine ⟨(h.regular_equations 0).mem_U (show _ = (z.val.cfg z.property.1).val from
-        congrArg Prod.snd hz.symm), ?_⟩
-      rw [← EquationLayer.eval_zero _ s]
-      exact ((h.paramReg s 0).reg _ _ ⟨z, hz⟩).zero
   have hg : 0 ≤ (S.layer 0).index := by unfold EquationLayer.index; rw [h.index]; decide
+  let atlas := (h.orientedReg s 0 hg).atlas o rfl
   have := (h.properFamily s).metrizable
-  rw [EquationLayer.count, ← EquationLayer.eval_zero _ s, hrK]
-  refine absoluteDegree_zero (q := q) (π := π) (h.orientedReg s 0 hg) o rfl h.index
-    ((h.regular_equations 0).family_sound hg s) ((h.regular_equations 0).eval_smooth s) ?_ ?_
-    (h.properFamily s).proper hM hp he (fun b hb hc hd => hvan b hb hc hd hg)
-  · exact h.index ▸ (h.regular_equations 0).eval_global s 0
-  · rw [EquationLayer.eval_zero]
-    exact (h.regular_equations 0).orient hg
+  have hp₀ : π ⁻¹' {0} ⊆ M := fun _ hz => hr _ (.inl hz)
+  have aux (p : s.parameters) (hp : π ⁻¹' {p} ⊆ M) (t : ℝ)
+      (he : (S.layer 0).eval s p = (S.layer 0).f t) :
+      ((S.layer 0).count t : ℚ) = |atlas.trace (cochainComplex.pull (restrict π M) (thom o 0))| := by
+    have hrK : (S.layer 0).roots t = K π q p := by
+      apply Subset.antisymm
+      · rintro x ⟨hx, hf⟩
+        rw [← he] at hf
+        let z : S.SolutionSpace s := ⟨p, 0, ⟨_, x, hx, rfl⟩, x, hx, rfl, hf⟩
+        exact ⟨⟨z, hp rfl⟩, rfl⟩
+      · rintro x ⟨z, hz⟩
+        refine ⟨(h.regular_equations 0).mem_U (show _ = (z.val.cfg z.property.1).val from
+          congrArg Prod.snd hz.symm), ?_⟩
+        rw [← he]
+        exact ((h.paramReg s 0).reg _ _ ⟨z, hz⟩).zero
+    rw [EquationLayer.count, ← he, hrK]
+    refine absoluteDegree_trace (q := q) (π := π) (h.orientedReg s 0 hg) o rfl h.index
+      ((h.regular_equations 0).family_sound hg s) ((h.regular_equations 0).eval_smooth s) ?_ ?_
+      (h.properFamily s).proper hM hp hp₀ (fun b hb hc hd => hvan b hb hc hd hg)
+    · exact h.index ▸ (h.regular_equations 0).eval_global s p
+    · apply (family_orientable ((h.regular_equations 0).eval_global s)
+        (fun _ _ => ((h.regular_equations 0).family_sound hg s ..).familyC) 0 p).mp
+      rw [EquationLayer.eval_zero]
+      exact (h.regular_equations 0).orient hg
+  apply Nat.cast_injective (R := ℚ)
+  rw [aux 0 hp₀ 0 (EquationLayer.eval_zero _ s),
+      aux s.e (fun _ hz => hr _ (.inr hz)) 1 (EquationLayer.eval_e _ s)]
 
 end Yamabe.Continuation.LayerFamily.Comparison
 

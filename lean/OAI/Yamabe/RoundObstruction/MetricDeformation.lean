@@ -11,23 +11,13 @@ import OAI.Yamabe.Monopole.MaximumBounds
 import OAI.Yamabe.Manifolds.Bundle.VectorSections
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-! The metric and coefficients vary from the calibrated to the ordinary monopole equation along a smooth family that preserves orientation. -/
+/-!
+Smooth deformation between coercive monopole equations, with a uniform coercivity bound and fixed
+orientation.
+-/
 
 namespace OAI
 
-/-!
-The terminal deformation from a calibrated equation to an ordinary equation.
-
-As in the path deformation step, vary the metric smoothly, with the
-solder field adjusted by positive square root. We may interpolate
-the curvature prescription and auxiliary spin connection independently:
-the former preserves the quartic bound and compact-parameter controls
-are available on the latter. The fixed bundle is essential so that
-connections and prescription values can be combined directly and so
-that paths use a single rotation background including both endpoints.
--/
-
-set_option autoImplicit false
 set_option maxSynthPendingDepth 8
 
 public section
@@ -44,6 +34,8 @@ variable {X E : Type} [TopologicalSpace X] [Space X]
   {P : Bundle X SO4} {q : Equation X} {g : Riemannian X}
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
+/-- Smoothness of the connection interpolation: passage to local potentials
+is affine. -/
 private lemma affine {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
     {P : Bundle X G} {A B : ℝ → Connection X G} {s : Set X} {t : ℝ} {x : X}
     (ha : P.ConnectionFamilyWithin ⊤ A s t x) (hb : P.ConnectionFamilyWithin ⊤ B s t x)
@@ -78,16 +70,18 @@ private lemma regularFamily_interpolate (hP : P.Regular ⊤)
   · exact fun t x h ↦ affine (hqf.alpha t x h) (hrf.alpha t x h) hw
   · exact (hqf.prescription.smul (smoothOn_const.sub hs)).add (hrf.prescription.smul hs)
 
-theorem exists_deformation (hP : P.Regular ⊤) (hq : q.RegularBackground P)
+/-- Deformation to a compatible second equation, maintaining the orientation and
+uniform coercivity. -/
+theorem exists_coercive_deformation (hP : P.Regular ⊤) (hq : q.RegularBackground P)
     (hc : ∃ C : ℝ, 1 ≤ C ∧ ∀ x, q.Coercive C x)
-    (hg : g.SmoothMetric ⊤) :
+    {r : Equation X} (hr : r.RegularBackground P)
+    (hd : ∃ C : ℝ, 1 ≤ C ∧ ∀ x, r.Coercive C x)
+    (hg : g.SmoothMetric ⊤) (heq : r.solderForm = q.solderForm.vary g) :
     ∃ f : ℝ → Equation X, Equation.RegularFamily P f ∧
       (∀ t ≤ 0, f t = q) ∧
-      (∀ t, 1 ≤ t → f t = Equation.ordinary P (q.solderForm.vary g)) ∧
+      (∀ t, 1 ≤ t → f t = r) ∧
       (∀ t, (f t).solderForm.orient = q.solderForm.orient) ∧
       ∃ C : ℝ, 1 ≤ C ∧ ∀ t x, (f t).Coercive C x := by
-  let r := Equation.ordinary P (q.solderForm.vary g)
-  have hr : r.RegularBackground P := Equation.good_ordinary hP (fun x ↦ (hq.solder x trivial).vary (hg x))
   let w := Real.smoothTransition
   have hw : Smooth ⊤ w := .of_contDiff Real.smoothTransition.contDiff
   have hb (t : ℝ) : w t ∈ Icc (0 : ℝ) 1 :=
@@ -117,19 +111,34 @@ theorem exists_deformation (hP : P.Regular ⊤) (hq : q.RegularBackground P)
   · intro t ht
     have ho : w t = 1 := Real.smoothTransition.one_of_one_le ht
     have he : m t = g := by simp [m, ho]
-    change _ = r
     refine Equation.ext ?_ (funext fun x ↦ ?_) (funext fun x ↦ ?_)
-    · change q.solderForm.vary (m t) = q.solderForm.vary g
-      rw [he]
+    · change q.solderForm.vary (m t) = r.solderForm
+      rw [he, heq]
     · simp [interpolate, ho]
     · simp [interpolate, ho]
   · intro t
     exact funext fun x ↦ q.solderForm.orient_vary (hi x) (hm t x).isGram
   · obtain ⟨C, hC, hc⟩ := hc
-    refine ⟨max C Equation.momentBound, le_max_of_le_left hC, fun t x ↦ ?_⟩
-    have hord : r.Coercive Equation.momentBound x := Equation.coercive_moment rfl
+    obtain ⟨D, hD, hd⟩ := hd
+    refine ⟨max C D, le_max_of_le_left hC, fun t x ↦ ?_⟩
+    -- Take the maximum coercivity cost of the two endpoints and use convexity.
     exact ((hc x).mono hC (le_max_left ..)).mix
-      (hord.mono Equation.one_le_momentBound (le_max_right ..)) (hb t) (fun _ ↦ rfl)
+      ((hd x).mono hD (le_max_right ..)) (hb t) (fun _ ↦ rfl)
+
+/-- Deformation to the ordinary equation for metric g, maintaining the orientation
+and uniform coercivity. -/
+theorem exists_deformation (hP : P.Regular ⊤) (hq : q.RegularBackground P)
+    (hc : ∃ C : ℝ, 1 ≤ C ∧ ∀ x, q.Coercive C x)
+    (hg : g.SmoothMetric ⊤) :
+    ∃ f : ℝ → Equation X, Equation.RegularFamily P f ∧
+      (∀ t ≤ 0, f t = q) ∧
+      (∀ t, 1 ≤ t → f t = Equation.ordinary P (q.solderForm.vary g)) ∧
+      (∀ t, (f t).solderForm.orient = q.solderForm.orient) ∧
+      ∃ C : ℝ, 1 ≤ C ∧ ∀ t x, (f t).Coercive C x := by
+  let r := Equation.ordinary P (q.solderForm.vary g)
+  have hr : r.RegularBackground P := Equation.good_ordinary hP (fun x ↦ (hq.solder x trivial).vary (hg x))
+  exact exists_coercive_deformation hP hq hc hr
+    ⟨_, Equation.one_le_momentBound, fun _ ↦ Equation.coercive_moment rfl⟩ hg rfl
 
 end Yamabe.RoundObstruction.Deformation
 

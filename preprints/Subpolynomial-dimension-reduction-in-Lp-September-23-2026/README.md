@@ -1,4 +1,4 @@
-# [Subpolynomial dimension reduction in $L_p$](paper.pdf)
+# [Subpolynomial dimension reduction in L<sub><i>p</i></sub>](paper.pdf)
 
 **Author:** OpenAI
 

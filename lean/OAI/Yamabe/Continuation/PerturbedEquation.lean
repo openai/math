@@ -5,28 +5,14 @@ public import OAI.Yamabe.NormedInstances.Basic
 public import OAI.Yamabe.Continuation.ProbeSource
 public import OAI.Yamabe.Gauge.ConfigurationAction
 public import OAI.Yamabe.Gauge.MonopoleMap
-public import OAI.Yamabe.RoundSphere.CanonicalBundles
+public import OAI.Yamabe.Continuation.ChargeRepresentatives
 public import OAI.Yamabe.Clutching.ChargeLattice
 
-namespace OAI
-
 /-!
-# Compactness interface for stabilized equations
-
-`forced` is the Sobolev monopole residual after stabilization by an arbitrary
-finite family of probe sources. `SolvesPerturbedEquation` means it vanishes, viewed as a
-condition on the configuration quotient.
-
-On a manifold diffeomorphic to the sphere we use canonical combined bundles
-indexed by charge triples `k : Fin 3 → ℤ`. Consider solutions at arbitrary
-charge ≤ target charge (−1,−1,−1), with a fixed stabilization and with
-parameters (time and source weights) varying.
-
-`Compactification` data lets us topologize these solutions modulo gauge using
-the parameters and weak observations. Thus sequences limiting to bubbled
-solutions see just the root (strictly smaller charge) and forget all bubbles.
-Also includes nonvanishing of the trilinear spinor.
+Compactification data for the perturbed equations over a family of charge representatives.
 -/
+
+namespace OAI
 
 @[expose] public section
 noncomputable section
@@ -36,7 +22,6 @@ open Filter Topology Manifolds Sobolev Gauge Monopole RoundSphere Clutching Reso
 
 open scoped Yamabe.NormedInstances
 set_option maxSynthPendingDepth 8
-set_option autoImplicit false
 
 venue X (Rn 4)
 variable [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
@@ -47,38 +32,47 @@ variable {L : Type} [Fintype L]
   {B : Bundle X SpinGaugeGroup} [Fact (B.Regular ⊤)]
   {m : ℕ} [HighOrder m]
 
-/-- Sobolev residual after forcing. -/
+/-- Sobolev residual after forcing. Intended with bundles and equation data
+smooth, `B.rotationBundle = P`, and the Sobolev order `m` is high. -/
 def forced (g : L → Source P) (q : Equation X) (w : L → ℝ)
-    (x : ConfigurationSpace B (m+1)) : OutputSpace B m :=
+    (x : ConfigurationSpace B (m + 1)) : OutputSpace B m :=
   monopoleMap B q m x + ∑ i, w i • (g i).configurationOperator q B m x
 
-/-- Solution modulo gauge. -/
+/-- The orbit has a solution representative. -/
 def SolvesPerturbedEquation (g : L → Source P) (q : Equation X) (w : L → ℝ)
-    (z : (configurationAction B (m+1)).OrbitSpace) : Prop :=
-  ∃ x, (configurationAction B (m+1)).orbitProjection x = z ∧ forced g q w x = 0
+    (z : (configurationAction B (m + 1)).OrbitSpace) : Prop :=
+  ∃ x, (configurationAction B (m + 1)).orbitProjection x = z ∧ forced g q w x = 0
 
 end
 
 local notation "K" => Fin 3 → ℤ
 
-/-- Configuration quotient on a canonical bundle. -/
-abbrev Orbit (r : RoundGeometry P) (m : ℕ) [HighOrder m] (k : K) : Type :=
-  (configurationAction (r.canonical k) (m+1)).OrbitSpace
+/-- Sobolev configuration quotient on the canonical bundle of charge `k`.
+Orders: `m + 1` for configurations, `m + 2` for gauge transformations. -/
+abbrev Orbit (r : ChargeRepresentatives P) (m : ℕ) [HighOrder m] (k : K) : Type :=
+  (configurationAction (r.representative k) (m + 1)).OrbitSpace
 
 /-- Weak observations with separation and compactness properties. -/
-structure Compactification (r : RoundGeometry P) (q : ℝ → Equation X) (m : ℕ) [HighOrder m] where
+structure Compactification (r : ChargeRepresentatives P) (q : ℝ → Equation X) (m : ℕ)
+    [HighOrder m] where
+  /-- Observations across charges, independent of stabilization. -/
   obs (k : K) : Orbit r m k → ℕ → ℝ
+  /-- Continuous on each quotient. -/
   continuous_obs (k : K) : Continuous (obs k)
+
+  /-- Distinguishes solutions across charges (same stabilization, same parameters). -/
   eq_charge {L : Type} [Fintype L] {g : L → Source P} {t : ℝ} {w : L → ℝ}
       {k k' : K} {z : Orbit r m k} {z' : Orbit r m k'} :
     SolvesPerturbedEquation g (q t) w z → SolvesPerturbedEquation g (q t) w z' →
     obs k z = obs k' z' → k = k'
+  /-- Likewise for solutions at the same charge. -/
   eq_sol {L : Type} [Fintype L] {g : L → Source P} {t : ℝ} {w : L → ℝ}
       {k : K} {z z' : Orbit r m k} :
     SolvesPerturbedEquation g (q t) w z → SolvesPerturbedEquation g (q t) w z' →
     obs k z = obs k z' → z = z'
 
-  /-- For solutions with convergent parameters the charges stay bounded. -/
+  /-- For solutions with convergent parameters the charges (≤ target) are
+  eventually constant along the ultrafilter. -/
   charges {L : Type} [Fintype L] {g : L → Source P}
       {I : Type} (l : Ultrafilter I)
       {t : I → ℝ} {w : I → L → ℝ} {t₀ : ℝ} {w₀ : L → ℝ}
@@ -88,7 +82,8 @@ structure Compactification (r : RoundGeometry P) (q : ℝ → Equation X) (m : �
     (∀ i, SolvesPerturbedEquation g (q (t i)) (w i) (z i)) →
     ∃ k₁, ∀ᶠ i in l, k i = k₁
 
-  /-- Strong convergence within a charge, or a strict charge drop. -/
+  /-- Strong convergence within a charge, or a strict charge drop with weak
+  convergence (meaning: observations converge). -/
   converges {L : Type} [Fintype L] {g : L → Source P}
       {I : Type} (l : Ultrafilter I)
       {t : I → ℝ} {w : I → L → ℝ} {t₀ : ℝ} {w₀ : L → ℝ}
@@ -100,9 +95,10 @@ structure Compactification (r : RoundGeometry P) (q : ℝ → Equation X) (m : �
     (∃ k₀ < k, ∃ z₀ : Orbit r m k₀,
       SolvesPerturbedEquation g (q t₀) w₀ z₀ ∧ Tendsto (obs k ∘ z) l (𝓝 (obs k₀ z₀)))
 
+  /-- For solutions at charge ≤ target, the trilinear spinor isn't identically zero. -/
   mem_trilinearLocus {L : Type} [Fintype L] {g : L → Source P} {t : ℝ} {w : L → ℝ}
-      {k : K} {x : ConfigurationSpace (r.canonical k) (m+1)} :
-    k ≤ targetCharges → forced g (q t) w x = 0 → x ∈ trilinearLocus (r.canonical k) (m+1)
+      {k : K} {x : ConfigurationSpace (r.representative k) (m + 1)} :
+    k ≤ targetCharges → forced g (q t) w x = 0 → x ∈ trilinearLocus (r.representative k) (m + 1)
 
 end Yamabe.Continuation.PerturbedEquations
 

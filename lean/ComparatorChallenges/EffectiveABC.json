@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.EffectiveABC",
+  "solution_module": "OAI.NumberTheory.ABC.Effective.Main",
+  "theorem_names": [
+    "OAI.NumberTheory.ABC.Effective.log_radical_bound",
+    "OAI.NumberTheory.ABC.Effective.explicit_abc_bound",
+    "OAI.NumberTheory.ABC.Effective.strict_cutoff",
+    "OAI.NumberTheory.ABC.Effective.optimal_multiplier",
+    "OAI.NumberTheory.ABC.Effective.primrec_maximizers",
+    "OAI.NumberTheory.ABC.Effective.primrec_optimum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

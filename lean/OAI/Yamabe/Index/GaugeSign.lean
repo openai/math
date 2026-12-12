@@ -1,4 +1,5 @@
 module
+
 public import OAI.Yamabe.Fredholm.ClosedEquations
 public import OAI.Yamabe.Index.SquareCriterion
 import OAI.Yamabe.Degree.Linearization
@@ -7,7 +8,6 @@ import OAI.Yamabe.Index.EllipticSymbol
 import OAI.Yamabe.Elliptic.AdjointDef
 import OAI.Yamabe.Elliptic.SmoothKernel
 import OAI.Yamabe.Sobolev.Domain
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import OAI.Yamabe.Index.SymbolInvariance
 import OAI.Yamabe.Index.ModuloCompact
 import OAI.Yamabe.Manifolds.Bundle.Tensors
@@ -16,27 +16,23 @@ import OAI.Yamabe.Gauge.FredholmAugmentation
 import OAI.Yamabe.Gauge.SmoothAugmentation
 import OAI.Yamabe.Fredholm.MonopoleCount
 import OAI.Yamabe.Gauge.GaugeEvaluation
-import OAI.Yamabe.Index.SymmetryOperators
+import OAI.Yamabe.Index.PrincipalIntertwiners
 import OAI.Yamabe.Manifolds.Bundle.ConnectionExistence
 import OAI.Yamabe.Manifolds.BundleTangentRegularity
 import OAI.Yamabe.Manifolds.Bundle.Projections
 
-namespace OAI
-
 /-!
-# Orientation characters of the gauge group
-
-Symbol symmetries act on gauge generators, variations and equation values. The
-three actions intertwine the gauge equations modulo compact operators. This
-identifies the orientation sign of a gauge with a character of the group of
-invertible symbol symmetries.
+Realizing the orientation character on the principal symbols determines the sign of the gauge
+action.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 set_option maxSynthPendingDepth 8
+
 open scoped Yamabe.NormedInstances
 
-namespace Yamabe.Index
+namespace Yamabe.Index.GaugeIndex
 
 /-!
 ## Character on symbol automorphisms
@@ -173,7 +169,7 @@ private theorem positive_of_symbol
     PreservesOrientation a b f u := by
   have good := (near 0).isFredholm_iff.mpr (hf.fredholm 0)
   obtain ⟨o⟩ : Nonempty P.Orientation := inferInstance
-  -- Orient all linearizations coherently by linking to `P`.
+  -- OrientationField all linearizations coherently by linking to `P`.
   let orient : OrientationField a f := fun z => P.segmentTransport (linearization a f z) o
   have cont : ContinuousOrientation a f orient := by
     intro z
@@ -280,56 +276,13 @@ private theorem Realizes.modK {P : VectorBundle X V} {Q : VectorBundle X W} {m :
 
 end
 
-/-! ## Application to the symbol automorphisms -/
+/-! ## Action of symbol automorphisms -/
 
 open Manifolds Monopole GaugeSign Gauge Sobolev
 
 venue X E4
 variable [Boundaryless X] [CompactSpace X]
     {q : Equation X} {B : Bundle X SpinGaugeGroup}
-
-/-! ### Symbol commutation -/
-
-omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X] in
-private theorem principal_shape (θ : Solder X E4) (x : X) (ξ : E4 →L[ℝ] ℝ) :
-    ∃ (e : Fin 3 → E4), ∃ q,
-      (∀ u i, (principalSymbol θ x ξ u).1 i = u.1 (e i)) ∧
-      (∀ u, (principalSymbol θ x ξ u).2 = Spinor.scalar q u.2) := by
-  let z := (Gram.std E4).inverse (ξ ∘L (θ x).inverse)
-  refine ⟨fun i => (θ x).inverse (AntiSelfDual.complexStructure i z), E4.quat z, ?_, ?_⟩
-  · intro u i
-    exact AntiSelfDual.symbol_fst z (domainIdentification θ x u).1 i
-  · intro u
-    exact Spinor.cliff_apply z u.2
-
-omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X] in
-private theorem principal_comm (θ : Solder X E4)
-    {p : X → SymbolAction} (hp : IsSymbolSymmetry B p) (x : X) (ξ : E4 →L[ℝ] ℝ) (u : ConfigurationFiber X) :
-    principalSymbol θ x ξ (configurationAction p x u) =
-      outputAction p x (principalSymbol θ x ξ u) := by
-  obtain ⟨e, q, h₁, h₂⟩ := principal_shape θ x ξ
-  apply Prod.ext
-  · apply DualityComponents.ext
-    intro i
-    change _ = (p x).1 ((principalSymbol θ x ξ u).1 i)
-    rw [h₁, h₁]
-    rfl
-  · change _ = (p x).2 (principalSymbol θ x ξ u).2
-    rw [h₂, h₂]
-    exact congrArg (fun c : Spinor →L[ℝ] Spinor => c u.2) (hp.comm x q).symm.eq
-
-omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X] in
-private theorem orb_comm (p : X → SymbolAction) (x : X) (ξ : E4 →L[ℝ] ℝ) (v : GaugeAlgebra) :
-    orbitSymbol x ξ ((p x).1 v) = configurationAction p x (orbitSymbol x ξ v) := by
-  apply Prod.ext
-  · apply ContinuousLinearMap.ext
-    intro w
-    change - (ξ w • (p x).1 v) = (p x).1 (- (ξ w • v))
-    rw [map_neg, map_smul]
-  · exact (map_zero (p x).2).symm
 
 /-! ### Preservation modulo compact operators -/
 
@@ -343,8 +296,8 @@ private theorem preserves_principalPair (hB : B.Regular ⊤)
     (hy : Realizes B.equationTarget m (outputAction p) y)
     (hg : Realizes B.gaugeAlgebraBundle (m+2) (fun z => (p z).1) g) :
     Preserves (principalPair B θ A m) x y g :=
-  ⟨hg.modK hx (isOp_orbitDerivative hB hA) (orb_comm p),
-   hx.modK hy (isOp_principal hB hθ hA) (principal_comm θ hp)⟩
+  ⟨hg.modK hx (isOp_orbitDerivative hB hA) (intertwines_orbit_symbol p),
+   hx.modK hy (isOp_principal hB hθ hA) (intertwines_equation_symbol θ hp)⟩
 
 /-! ### For a gauge transformation, we recover the action -/
 
@@ -366,14 +319,13 @@ private theorem realizes_action [Fact (B.Regular ⊤)] {m : ℕ} [HighOrder m]
   · intro u t
     exact SobolevGaugeGroup.Ad_apply g u t
 
-omit [Model X E4] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace
-    X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X] in
+omit [Model X E4] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X] in
 private theorem symbolAutomorphism_ok (p : SymbolAutomorphisms B) :
     IsSymbolSymmetry B p.val.val := p.val.property
 
 omit [MeasurableSpace X] [BorelSpace X] in
 /-- Gauge sign via characters. -/
-public theorem preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
+public theorem _root_.OAI.Yamabe.Index.preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
     (hq : q.RegularBackground B.rotationBundle)
     {g : X → SpinGaugeGroup} (hg : B.Gauge B ⊤ g)
     (h : ∀ χ : SymbolAutomorphisms B →* ℤˣ, χ (gaugeAutomorphism hg) = 1) :
@@ -383,7 +335,7 @@ public theorem preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
   intro u hu
   subst g
 
-  -- Represent the symbol automorphisms on the three spaces in the gauge pair.
+  -- Represent symbol automorphisms on the three spaces in the gauge pair.
   have hc : B.configDifferences.Regular ⊤ := ((regular_tangentBundle X).hom hB.gaugeAlgebraBundle).sum hB.positiveSpinors
   obtain ⟨x, hx⟩ := exists_rep hc (fun p : SymbolAutomorphisms B => configurationAction p.val.val)
     rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).config_smooth) (gaugeOrder+1)
@@ -401,6 +353,6 @@ public theorem preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
     x y z (fun p => preserves_principalPair hB hθ hA (symbolAutomorphism_ok p) (hx p) (hy p) (hz p))
     (gaugeAutomorphism hg) ex ey ez h
 
-end Yamabe.Index
+end Yamabe.Index.GaugeIndex
 
 end OAI

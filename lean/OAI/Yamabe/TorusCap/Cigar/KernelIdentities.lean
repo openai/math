@@ -391,11 +391,11 @@ private theorem criteria
   · intro τ
     exact criterion_of_dirac fullSymbol.flip hg hL hR hX commuteA (polar τ).dual
 
-private theorem nonres (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+private theorem nonres (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     t.res = ∅ := by
   apply Finset.eq_empty_iff_forall_notMem.mpr
   intro w hw
-  have := Spinor.gauge_gauge (t.diag ^ p.nat) (Spinor.mk fun _ => 1) w
+  have := Spinor.gauge_gauge (t.diag ^ p.multiplicity) (Spinor.mk fun _ => 1) w
   rw [map_pow DiagonalTorus.gauge, ht, Spinor.gauge_z, map_pow,
     TorusAngles.mem_res_iff.mp hw, one_pow] at this
   norm_num at this
@@ -407,7 +407,7 @@ public theorem sector_bvp
     (hg : GluingCompatible g b q) (hl : leftEq g b.rotationBundle q = qL)
     (hr : rightEq g b.rotationBundle q = DiskBundle.equation p)
     (htube : g.rightTube = DiskBundle.tube p) (hb : b.right = DiskBundle.framedSpinBundle p t)
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     (hA : b.left.bundle.adjointGaugeBundle.SmoothConnection ⊤ A) :
     let augL := sobolevAugmentedOperator b.left.bundle qL.solderForm A gaugeOrder
     let augR := sobolevAugmentedOperator (DiskBundle.framedSpinBundle p t).bundle (DiskBundle.equation p).solderForm (DiskBundle.referenceConnection t) gaugeOrder

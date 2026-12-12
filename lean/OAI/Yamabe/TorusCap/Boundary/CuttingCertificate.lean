@@ -1,12 +1,17 @@
 module
+
 public import OAI.Yamabe.TorusCap.Boundary.CuttingComparison
+public import OAI.Yamabe.Degree.EquationEmbedding
 import OAI.Yamabe.Degree.EmbeddingInvariance
 import OAI.Yamabe.TorusCap.RelativeDegreeIdentities
 import OAI.Yamabe.Degree.Linearization
 
-namespace OAI
+/-!
+The splitting certificate identifies the corresponding orbits and transports the absolute
+degrees across the cut.
+-/
 
-set_option autoImplicit false
+namespace OAI
 
 @[expose] public section
 noncomputable section
@@ -39,17 +44,17 @@ variable [∀ i, CompleteSpace (N i)] [ConnectedSpace w.GroupType]
   {b : p.TraceSpace → B.Target} {s : (p.prod p).TraceSpace → S.Target}
 
 omit [∀ (i : Fin n), CompleteSpace (N i)] in
-private theorem make_emb (rows : Rows B S b s) (sv : S.Valid s) (gj : j.IsEquivariantProblem) :
-    ∃ u, Degree.EquationEmbedding
+theorem make_emb (rows : Rows B S b s) (sv : S.Valid s) (gj : j.IsEquivariantProblem) :
+    ∃ ι : B.Target →L[ℝ] S.Target, (∀ v, ι (b v) = s (v, v)) ∧ Degree.EquationEmbedding
       (c.constrainedAction w) (c.constrainedRepresentation B) (c.equationWithTrace b)
       (j.constrainedAction w.diag) (j.constrainedRepresentation S) (j.equationWithTrace s)
-      (h.rho w) cfg u r.contLinear := by
+      (h.rho w) cfg (tgt.prodMap ι) r.contLinear := by
   obtain ⟨ι, D, inj, rep, ker, diag, diff⟩ := rows
   have diff' (x) : D (s (j.traceMap x)) = q x := (diff _ _).trans (h.jump x).symm
   have sm : Differentiable ℝ (j.equationWithTrace s) :=
     (gj.contDiff_f.prodMk (sv.contDiff.comp gj.contDiff_tr)).differentiable (by simp)
   have aug := fun x => h.tri.attach ι D ker (fun y => s (j.traceMap y)) diff' x (sm _)
-  exact ⟨tgt.prodMap ι, {
+  exact ⟨ι, diag, {
     map_config := fun g x => h.configuration_act g.fst x
     map_representation := fun g y => Prod.ext (h.target_act g.fst y.1) (rep g.snd y.2)
     map_equation := fun x => Prod.ext (h.chain x) (by
@@ -78,12 +83,34 @@ private theorem lift_normal_solution (rows : Rows B S b s) (x : j.Configurations
   have : j.equation x = 0 := congrArg Prod.fst sx
   exact h.tri.detect x (Prod.ext hx qx) ⟨0, (map_zero _).trans this.symm⟩
 
-private theorem compare (rows : Rows B S b s) (sv : S.Valid s) (gj : j.IsEquivariantProblem)
+omit [∀ (i : Fin n), CompleteSpace (N i)] [ConnectedSpace w.GroupType] in
+/-- Membership and orbits comparing solutions on a region and its preimage. -/
+theorem orbits (rows : Rows B S b s) {u}
+    (eu : Degree.EquationEmbedding
+      (c.constrainedAction w) (c.constrainedRepresentation B) (c.equationWithTrace b)
+      (j.constrainedAction w.diag) (j.constrainedRepresentation S) (j.equationWithTrace s)
+      (h.rho w) cfg u r.contLinear)
+    (K : Set j.Configurations) (island : j.IsIsolatedSolutionLocus w.diag s K) :
+    (∀ x ∈ c.sol b (cfg ⁻¹' K), cfg x ∈ j.sol s K) ∧
+    ∀ x ∈ j.sol s K, ∃ y ∈ c.sol b (cfg ⁻¹' K), ∃ g, (j.constrainedAction w.diag).act g (cfg y) = x := by
+  have iff (x) : cfg x ∈ j.sol s K ↔ x ∈ c.sol b (cfg ⁻¹' K) := by
+    change cfg x ∈ K ∧ j.equationWithTrace s (cfg x) = 0 ↔ cfg x ∈ K ∧ c.equationWithTrace b x = 0
+    rw [eu.map_equation, ← map_zero u, eu.injective_j.eq_iff]
+  refine ⟨fun x => (iff x).2, fun x hx => ?_⟩
+  -- Normalize by a gauge (island preserves membership); now with zero
+  -- normal jump, `lift_normal_solution` puts the solution in the image.
+  obtain ⟨g, _, ng⟩ := h.normalize x (1 : j.Group w.diag)
+  have kg : (j.constrainedAction w.diag).act g x ∈ j.sol s K := island.stable g hx
+  obtain ⟨y, eq⟩ := h.lift_normal_solution rows _ ng kg.2
+  refine ⟨y, (iff _).1 (eq.symm ▸ kg), g⁻¹, ?_⟩
+  rw [eq, ← AffineAction.mul_act, inv_mul_cancel, AffineAction.one_act]
+
+theorem compare (rows : Rows B S b s) (sv : S.Valid s) (gj : j.IsEquivariantProblem)
     (fc : c.Fredholm B b) (fj : j.Fredholm S s) :
     DegreeComparison c j cfg gau B S b s := by
   obtain ⟨i, hi⟩ := fc
   obtain ⟨k, hk⟩ := fj
-  obtain ⟨u, eu⟩ := h.make_emb rows sv gj
+  obtain ⟨ι, -, eu⟩ := h.make_emb rows sv gj
   have res := eu.result hi hk
   have ha : (∀ g, c.Positive B b g) ↔ ∀ g, j.Positive S s g := by
     constructor
@@ -97,18 +124,9 @@ private theorem compare (rows : Rows B S b s) (sv : S.Valid s) (gj : j.IsEquivar
     have eq : h.rho w g = k := LiePullback.ext fst snd
     rw [← eq]
     exact res.positive_iff g
-  · intro K isolatedSolutionLocus island'
-    have iff (x) : cfg x ∈ j.sol s K ↔ x ∈ c.sol b (cfg ⁻¹' K) := by
-      change cfg x ∈ K ∧ j.equationWithTrace s (cfg x) = 0 ↔ cfg x ∈ K ∧ c.equationWithTrace b x = 0
-      rw [eu.map_equation, ← map_zero u, eu.injective_j.eq_iff]
-    refine res.degree ha island' isolatedSolutionLocus (fun x => (iff x).2)
-      (fun x _ y _ => h.orbit_lift x y) ?_
-    · intro x hx
-      obtain ⟨g, _, ng⟩ := h.normalize x (1 : j.Group w.diag)
-      have kg : (j.constrainedAction w.diag).act g x ∈ j.sol s K := isolatedSolutionLocus.stable g hx
-      obtain ⟨y, eq⟩ := h.lift_normal_solution rows _ ng kg.2
-      refine ⟨y, (iff _).1 (eq.symm ▸ kg), g⁻¹, ?_⟩
-      rw [eq, ← AffineAction.mul_act, inv_mul_cancel, AffineAction.one_act]
+  · intro K island island'
+    obtain ⟨maps, lifts⟩ := h.orbits rows eu K island
+    exact res.degree ha island' island maps (fun x _ y _ => h.orbit_lift x y) lifts
 
 omit [ConnectedSpace w.GroupType] in
 /-- A cut certificate proves the whole matching comparison. -/

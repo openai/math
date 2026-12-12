@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.PadicSchanuel",
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "solution_module": "OAI.NumberTheory.Transcendence.PadicSchanuel.Theorem",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.PadicSchanuel.trdeg_ge_rationalRank",
+    "OAI.NumberTheory.Transcendence.PadicSchanuel.finrank_span_discrepancy"
+  ]
+}

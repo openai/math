@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.EffectiveVojta",
+  "solution_module": "OAI.NumberTheory.EffectiveVojta.SolverTheorems",
+  "theorem_names": [
+    "OAI.NumberTheory.EffectiveVojta.Solvers.coverage",
+    "OAI.NumberTheory.EffectiveVojta.Solvers.solve_correct",
+    "OAI.NumberTheory.EffectiveVojta.Solvers.prescribed_correct"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

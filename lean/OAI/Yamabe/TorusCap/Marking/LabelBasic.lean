@@ -15,12 +15,15 @@ import OAI.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import OAI.Yamabe.Manifolds.Bundle.VectorSections
 import OAI.Yamabe.Localization.LiftedHolonomyConfiguration
 import OAI.Yamabe.TorusCap.Chambers.LabelRoots
-
-namespace OAI
+public import OAI.Yamabe.Monopole.TorusCentralizers
+public import OAI.Yamabe.TorusCap.Chambers.Labels
 
 /-!
-Gauge winding and the transformation law for lifted holonomy.
+Winding and lifted holonomy control the action of gauge transformations on marked
+configurations.
 -/
+
+namespace OAI
 
 public section
 noncomputable section
@@ -33,7 +36,7 @@ open scoped Real
 
 /-! ## Exponential in turns -/
 
-theorem liftedExponential_eq (t : TorusAngles) :
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.liftedExponential_eq (t : TorusAngles) :
     Lie.exp UniversalGaugeCover ((2 * π : ℝ) • TorusAngles.lie t) = liftedExponential t := by
   -- Both sides continuous lifts of same parameterized function, equal at zero.
   have h : (fun t : TorusAngles => Lie.exp UniversalGaugeCover ((2 * π : ℝ) • TorusAngles.lie t)) = liftedExponential := by
@@ -75,6 +78,8 @@ theorem vert_continuous {n : ℕ∞} (hg : Bundle.Gauge 1 1 n g) :
     Continuous (SpinGaugeGroup.vert ∘ g) :=
   SpinGaugeGroup.smooth_vert.continuous.comp (Bundle.smoothFrame_one.mp hg.smoothBundleMap.smoothFrame).continuous
 
+/-- Testing homotopy in GaugeGroup or SpinGaugeGroup is equivalent for these gauges,
+as there's a retraction to GaugeGroup. -/
 theorem homotopicToOne_vert (hg : Bundle.Gauge 1 1 0 g) :
     HomotopicToOne (SpinGaugeGroup.vert ∘ g) ↔ HomotopicToOne g := by
   constructor
@@ -100,12 +105,12 @@ theorem homotopicToOne_core {f : DiskBundle → GaugeGroup} (hf : Continuous f) 
     · simp [shrink, DiskBundle.core]
   · exact fun h => h.comp (DiskBundle.smooth_core (n := 0)).continuous
 
-theorem windingPair_eq_one_iff (hg : Bundle.Gauge 1 1 0 g) :
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.windingPair_eq_one_iff (hg : Bundle.Gauge 1 1 0 g) :
     windingPair g = 1 ↔ HomotopicToOne g := by
   rw [← homotopicToOne_vert hg, ← homotopicToOne_core (vert_continuous hg), Prod.ext_iff]
   exact (UniversalGaugeCover.null_iff ((vert_continuous hg).comp (DiskBundle.smooth_core (n := 0)).continuous)).symm
 
-theorem windingPair_one : windingPair 1 = 1 :=
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.windingPair_one : windingPair 1 = 1 :=
   (windingPair_eq_one_iff Bundle.Gauge.one).mpr HomotopicToOne.one
 
 theorem windingPair_ker {n : ℕ∞} (hg : Bundle.Gauge 1 1 n g) :
@@ -116,7 +121,8 @@ theorem windingPair_ker {n : ℕ∞} (hg : Bundle.Gauge 1 1 n g) :
       (by simp [e])
   exact Prod.ext (H A smA A1) (H B smB B1)
 
-theorem windingPair_mul (hg : Bundle.Gauge 1 1 0 g) (hh : Bundle.Gauge 1 1 0 h) :
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.windingPair_mul (hg : Bundle.Gauge 1 1 0 g)
+    (hh : Bundle.Gauge 1 1 0 h) :
     windingPair (g * h) = windingPair g * windingPair h := by
   let run (k : DiskBundle → SpinGaugeGroup) (γ : ℝ → DiskBundle) (s : I) := SpinGaugeGroup.vert (k (γ s))
   have H (γ : ℝ → DiskBundle) (hγ : Smooth 1 γ) (e : γ 1 = γ 0) :
@@ -135,11 +141,13 @@ theorem windingPair_mul (hg : Bundle.Gauge 1 1 0 g) (hh : Bundle.Gauge 1 1 0 h) 
       (by simp [run, e])
   exact Prod.ext (H A smA A1) (H B smB B1)
 
-theorem windingPair_inv (hg : Bundle.Gauge 1 1 0 g) :
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.windingPair_inv (hg : Bundle.Gauge 1 1 0 g) :
     windingPair (g⁻¹) = (windingPair g)⁻¹ := by
   apply eq_inv_of_mul_eq_one_left
   rw [← windingPair_mul (g := g⁻¹) hg.inv hg, inv_mul_cancel, windingPair_one]
 
+/-- Every deck shift is the winding of a smooth gauge; realize on
+the torus first then pull back. -/
 theorem windingPair_range {w : LiftedPair} (hw : pairProjection w = 1) :
     ∃ g : DiskBundle → SpinGaugeGroup, Bundle.Gauge 1 1 ⊤ g ∧ windingPair g = w := by
   obtain ⟨f, hf, ha, hb⟩ := UniversalGaugeCover.wind_realize
@@ -212,7 +220,7 @@ theorem near_act (hc : Bundle.SmoothConfig 1 0 c) (hg : Bundle.Gauge 1 1 1 g) {r
   exact ⟨fun h => h.left (conj_act hc hg).symm, fun h => h.left (conj_act hc hg)⟩
 
 theorem conj_of_two
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hu : DiagonalTorus.gauge u.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) (hu : DiagonalTorus.gauge u.diag ^ p.multiplicity = GaugeGroup.z)
     (hc : Bundle.SmoothConfig 1 0 c) (hg : Bundle.Gauge 1 1 1 g)
     (hm : MarkedConfiguration p t c) (hm' : MarkedConfiguration p u (Bundle.act 1 1 g c)) :
     IsConj (windingPair g * base t) (base u) := by
@@ -226,25 +234,26 @@ end Act
 
 /-! ## Marking -/
 
-theorem mark_of_conj {p : Slope} {t : TorusAngles} {c : Configuration DiskBundle}
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.mark_of_conj {p : Slope} {t : TorusAngles}
+    {c : Configuration DiskBundle}
     (h : IsConj (liftedHolonomy c) (base t)) :
     MarkedConfiguration p t c :=
   Near.of_conj h (separationRadius_pos p)
 
-theorem mark_active {c : Configuration DiskBundle}
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.mark_active {c : Configuration DiskBundle}
     (h : liftedHolonomy c = (liftedExponential (-active₂), 1)) :
     MarkedConfiguration .old active₂ c :=
   mark_of_conj (by rw [h]; exact active_neg_conj)
 
-theorem permits_of_mark {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.permits_of_mark {p : Slope} {t : TorusAngles}
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 0 c)
     {g : DiskBundle → SpinGaugeGroup} (hg : Bundle.Gauge 1 1 1 g)
     (hm : MarkedConfiguration p t c) (hm' : MarkedConfiguration p t (Bundle.act 1 1 g c)) :
     Permits t (windingPair g) :=
   ⟨windingPair_ker hg, conj_of_two ht ht hc hg hm hm'⟩
 
-theorem mark_act_iff {p : Slope} {t : TorusAngles}
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.mark_act_iff {p : Slope} {t : TorusAngles}
     {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 0 c)
     {g : DiskBundle → SpinGaugeGroup} (hg : Bundle.Gauge 1 1 1 g)
     (hw : Permits t (windingPair g)) :
@@ -253,7 +262,7 @@ theorem mark_act_iff {p : Slope} {t : TorusAngles}
   rw [← near_act hc hg]
   exact ⟨fun h => h.right hw.2.symm, fun h => h.right hw.2⟩
 
-theorem mark_act_null {p : Slope} {t : TorusAngles}
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.mark_act_null {p : Slope} {t : TorusAngles}
     {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 0 c)
     {g : DiskBundle → SpinGaugeGroup} (hg : Bundle.Gauge 1 1 1 g) (hn : HomotopicToOne g) :
     MarkedConfiguration p t (Bundle.act 1 1 g c) ↔ MarkedConfiguration p t c := by
@@ -261,8 +270,8 @@ theorem mark_act_null {p : Slope} {t : TorusAngles}
   rw [(windingPair_eq_one_iff (hg.of_le zero_le)).mpr hn]
   exact ⟨map_one _, by rw [one_mul]⟩
 
-theorem isConj_of_mark {p : Slope} {t u : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hu : DiagonalTorus.gauge u.diag ^ p.nat = GaugeGroup.z)
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.isConj_of_mark {p : Slope} {t u : TorusAngles}
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) (hu : DiagonalTorus.gauge u.diag ^ p.multiplicity = GaugeGroup.z)
     {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 0 c)
     {g : DiskBundle → SpinGaugeGroup} (hg : Bundle.Gauge 1 1 1 g)
     (hm : MarkedConfiguration p t c) (hm' : MarkedConfiguration p u (Bundle.act 1 1 g c)) :
@@ -271,36 +280,40 @@ theorem isConj_of_mark {p : Slope} {t u : TorusAngles}
   rw [map_mul, windingPair_ker hg, one_mul, coverProjection_base, coverProjection_base] at h
   exact (conj_prod.mp h).1
 
-theorem mark_cover {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 0 c)
-    (hw : holonomyPair c ∈ window .new) :
-    ∃ t ∈ labels₃, ∃ g : DiskBundle → SpinGaugeGroup,
-      Bundle.Gauge 1 1 ⊤ g ∧ MarkedConfiguration .new t (Bundle.act 1 1 g c) := by
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.mark_cover {idx : ℕ}
+    {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 0 c)
+    (hw : holonomyPair c ∈ window (.new idx)) :
+    ∃ t ∈ labelsNew idx, ∃ g : DiskBundle → SpinGaugeGroup,
+      Bundle.Gauge 1 1 ⊤ g ∧ MarkedConfiguration (.new idx) t (Bundle.act 1 1 g c) := by
   rw [← coverProjection_liftedHolonomy hc] at hw
+  -- x gives a nearby class; downstairs it matches a label t.
   obtain ⟨x, hx, hn⟩ := near_of_window hw
-  obtain ⟨t, ht, h⟩ := labels₃_complete _ hx.1
+  obtain ⟨t, ht, h⟩ := labelsNew_complete idx _ hx.1
   have hcj : IsConj (pairProjection (base t)) (pairProjection x) := by
     rw [coverProjection_base]
     exact conj_prod.mpr ⟨h.symm, by rw [hx.2]⟩
+  -- Find the discrepancy with that marking upstairs (deck shift w).
   obtain ⟨k, hk⟩ := isConj_iff.mp hcj
   obtain ⟨h, rfl⟩ := pairProjection_surjective k
   let w := h * base t * h⁻¹ * x⁻¹
   have hw : pairProjection w = 1 := by
     unfold w
     rw [map_mul, map_mul, map_mul, map_inv, hk, map_inv, mul_inv_cancel]
+  -- Realize the shift.
   obtain ⟨g, hg, eg⟩ := windingPair_range hw
   refine ⟨t, ht, g, hg, ?_⟩
   apply ((near_act hc (hg.of_le le_top)).mpr hn).right
   rw [eg]
   exact (isConj_iff.mpr ⟨h, by unfold w; rw [inv_mul_cancel_right]⟩).symm
 
-theorem mark_open {p : Slope} {t : TorusAngles}
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.mark_open {p : Slope} {t : TorusAngles}
     {T : Type} [TopologicalSpace T] {c : Param T → Configuration DiskBundle} {i : Param T} {n : ℕ∞}
     (h : ∀ x, Bundle.ConfigFamilyAt 1 n c i x)
     (hm : MarkedConfiguration p t (c i)) :
     ∀ᶠ j in 𝓝 i, MarkedConfiguration p t (c j) :=
   (continuousAt_liftedHolonomy h).tendsto.eventually (Near.eventually hm)
 
-theorem mark_eventually {p : Slope} {t : TorusAngles}
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.mark_eventually {p : Slope} {t : TorusAngles}
     {I : Type} {l : Filter I} {c : I → Configuration DiskBundle} {d : Configuration DiskBundle} {n : ℕ∞}
     (h : ∀ x, Bundle.ConfigFamilyAt 1 n (FilterLimit.extend c d) (.limitPoint : FilterLimit l) x)
     (hm : MarkedConfiguration p t d) :
@@ -309,11 +322,15 @@ theorem mark_eventually {p : Slope} {t : TorusAngles}
 
 /-! ## Convergence modulo gauge -/
 
-theorem xsm0 {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 ⊤ c) : Bundle.SmoothConfig 1 0 c := fun x =>
+theorem smoothConfig_zero_of_top {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 ⊤ c) : Bundle.SmoothConfig 1 0 c := fun x =>
   ⟨Bundle.SmoothSectionWithin.of_le (hc x).1 le_top, Bundle.SmoothSectionWithin.of_le (hc x).2 le_top⟩
 
+/-- When the limit after gauge has holonomy pair in the window,
+`near_shift_limit` on the lifted holonomies implies that even
+the windings of the gauges are eventually constant. The limit
+matches the class shifted by that winding. -/
 theorem mark_limit {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     {I : Type} (U : Ultrafilter I)
     {c : I → Configuration DiskBundle} {g : I → DiskBundle → SpinGaugeGroup}
     (h : ∀ᶠ i in (U : Filter I),
@@ -324,13 +341,13 @@ theorem mark_limit {p : Slope} {t : TorusAngles}
     (hw : holonomyPair d ∈ window p) :
     ∃ v, pairProjection v = 1 ∧ Near (separationRadius p) (liftedHolonomy d) (v * base t) ∧
       ∀ᶠ i in (U : Filter I), windingPair (g i) = v := by
-  rw [← coverProjection_liftedHolonomy (xsm0 hd)] at hw
+  rw [← coverProjection_liftedHolonomy (smoothConfig_zero_of_top hd)] at hw
   apply near_shift_limit ht U _ _ _ (tendsto_liftedHolonomy hconv) hw
   filter_upwards [h] with i ⟨hc, hm, hg⟩
-  exact ⟨windingPair_ker hg, (near_act (xsm0 hc) (hg.of_le le_top)).mpr hm⟩
+  exact ⟨windingPair_ker hg, (near_act (smoothConfig_zero_of_top hc) (hg.of_le le_top)).mpr hm⟩
 
-theorem mark_compact {p : Slope} {t : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+theorem _root_.OAI.Yamabe.TorusCap.Marking.Label.mark_compact {p : Slope} {t : TorusAngles}
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z)
     {I : Type} (U : Ultrafilter I)
     {c : I → Configuration DiskBundle} {g : I → DiskBundle → SpinGaugeGroup}
     (h : ∀ᶠ i in (U : Filter I),
@@ -344,11 +361,12 @@ theorem mark_compact {p : Slope} {t : TorusAngles}
       ∀ᶠ j in (U : Filter I), HomotopicToOne ((g i)⁻¹ * g j) := by
   obtain ⟨v, -, hn, ev⟩ := mark_limit ht U h hd hconv hw
   filter_upwards [h, ev] with i ⟨_, _, hg⟩ he
+  -- Adjust by this inverse gauge with winding v⁻¹.
   have hiGauge : Bundle.Gauge 1 1 ⊤ (g i)⁻¹ := hg.inv
   have hi := windingPair_inv (hg.of_le le_top)
   rw [he] at hi
   constructor
-  · have hm := (near_act (xsm0 hd) (hiGauge.of_le le_top)).mpr hn
+  · have hm := (near_act (smoothConfig_zero_of_top hd) (hiGauge.of_le le_top)).mpr hn
     rw [hi, inv_mul_cancel_left] at hm
     exact hm
   · filter_upwards [h, ev] with j ⟨_, _, hg'⟩ he'

@@ -1,4 +1,4 @@
-# [Tree Constructions for the $\ell_1$ Distortion of Binary Edit Distance](paper.pdf)
+# [Tree Constructions for the ℓ₁ Distortion of Binary Edit Distance](paper.pdf)
 
 OpenAI  
 September 27, 2026

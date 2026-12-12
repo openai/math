@@ -1,4 +1,4 @@
-# [Planar Graph Metrics Embed into $L_1$ with Constant Distortion](paper.pdf)
+# [Planar Graph Metrics Embed into L₁ with Constant Distortion](paper.pdf)
 
 **Author:** OpenAI
 

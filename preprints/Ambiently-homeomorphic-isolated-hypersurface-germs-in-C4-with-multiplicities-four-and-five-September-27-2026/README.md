@@ -1,4 +1,4 @@
-# [Ambiently homeomorphic isolated hypersurface germs in $\mathbb{C}^4$ with multiplicities four and five](paper.pdf)
+# [Ambiently homeomorphic isolated hypersurface germs in ℂ⁴ with multiplicities four and five](paper.pdf)
 
 **Author:** OpenAI  
 **Date:** September 27, 2026

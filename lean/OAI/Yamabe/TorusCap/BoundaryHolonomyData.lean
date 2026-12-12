@@ -1,18 +1,22 @@
 module
+
 public import OAI.Yamabe.TorusCap.BoundaryHolonomyConnection
 public import OAI.Yamabe.TorusCap.BoundaryHolonomyLoop
 public import OAI.Yamabe.Manifolds.TorusCharts
 public import OAI.Yamabe.Localization.HolonomyDef
 
+/-!
+Holonomy conditions for continuous tangential connections along loops in the seam torus.
+-/
+
 namespace OAI
 
-/-! # Slice holonomy conditions -/
-
-set_option autoImplicit false
 set_option maxSynthPendingDepth 8
 
 @[expose] public noncomputable section
+
 namespace Yamabe.TorusCap
+
 open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 
@@ -31,8 +35,8 @@ lemma Sampled.mono {u : Tor3 → TangentialFiber} {ε ε' : ℝ} (h : Sampled ε
   exact ⟨o, fun i hi => (ho i hi).trans le⟩
 
 /-- Meridian holonomy is the distinguished central sign (spin disk framing). -/
-def MeridionalHolonomy (p : ℤ) (u : Tor3 → TangentialFiber) : Prop :=
-  sliceHolonomy u ![p,-1,0] 0 = GaugeGroup.z
+def MeridionalHolonomy (p j : ℤ) (u : Tor3 → TangentialFiber) : Prop :=
+  sliceHolonomy u ![p, -1, j] 0 = GaugeGroup.z
 
 end Yamabe.TorusCap
 

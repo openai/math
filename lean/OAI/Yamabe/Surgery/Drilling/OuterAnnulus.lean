@@ -6,9 +6,9 @@ public import OAI.Yamabe.TorusCap.DiskBundleGeometry.CoframeIdentities
 public import OAI.Yamabe.Manifolds.TorusBasic
 public import OAI.Yamabe.Manifolds.TorusDifferential
 
-namespace OAI
-
 /-! # Annulus chart and inner coframe -/
+
+namespace OAI
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 8
@@ -100,11 +100,11 @@ lemma taper_block (hp : 0 < z.1) (hz : z.1 < 10) :
   rw [s.tau_near_apply hz, taper, Taper.solder, norm_cyl hp]
   unfold cyl
   rw [tube_identities.diff_cyl, coordinate_identities.solder_cyl _ _ _ hp, rot01_cancel]
-  have eq : (v.2 0 + Slope.old.nat * v.2 1) / 2 = v.2 0 / 2 + v.2 1 := by
-    unfold Slope.nat
+  have eq : (v.2 0 + Slope.old.multiplicity * v.2 1) / 2 = v.2 0 / 2 + v.2 1 := by
+    unfold Slope.multiplicity
     push_cast
     ring
-  simp only [DiskBundle.Radial.inPolar, eq, concat, neg_mul,
+  simp only [DiskBundle.Radial.inPolar, eq, concat, neg_mul, Slope.index, Nat.cast_zero, zero_mul, add_zero,
     show -v.2 1 + (v.2 0 / 2 + v.2 1) = v.2 0 / 2 by ring]
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -189,7 +189,7 @@ lemma Lift.diff_v (hv : Lift cyl v z) (u : Vec) :
   rw [hv.diff_lift]
   unfold cyl
   rw [tube_identities.diff_cyl]
-  simp only [DiskBundle.markedPolarTan, DiskBundle.polarTan, Slope.nat, wave]
+  simp only [DiskBundle.markedPolarTan, DiskBundle.polarTan, Slope.multiplicity, wave, Slope.index, Nat.cast_zero, zero_mul, add_zero]
   have e : ∀ a b : ℝ, (a:ℂ) + Complex.I * (b:ℂ) = Complex.mk a b := by
     intro a b; apply Complex.ext <;> simp
   rw [e, show (u.2 0 + ↑(2:ℕ) * u.2 1) / 2 = u.2 0 / 2 + u.2 1 by push_cast; ring]

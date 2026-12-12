@@ -16,8 +16,6 @@ import OAI.Yamabe.Manifolds.Bundle.ConfigRegularity
 import OAI.Yamabe.Monopole.ConfigurationPullback
 import OAI.Yamabe.Monopole.Families
 
-namespace OAI
-
 /-!
 # The old slope degree
 
@@ -35,6 +33,8 @@ whenever integrality holds. They transport to the surgery equation
 by island homotopy.
 -/
 
+namespace OAI
+
 namespace Yamabe.TorusCap.Marking.OpeningConstruction
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings Yamabe.Clutching Yamabe.Fredholm Yamabe.TorusCap.Chambers
@@ -43,7 +43,7 @@ set_option autoImplicit false
 set_option maxSynthPendingDepth 8
 
 theorem root {t : TorusAngles} (ht : t ∈ labels₂) :
-    DiagonalTorus.gauge t.diag ^ Slope.old.nat = GaugeGroup.z :=
+    DiagonalTorus.gauge t.diag ^ Slope.old.multiplicity = GaugeGroup.z :=
   root_labels₂ ht
 
 theorem only_active {t : TorusAngles} (ht : t ∈ labels₂)

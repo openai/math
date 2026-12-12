@@ -6,16 +6,12 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import OAI.Yamabe.Gauge.ActionDifferential
 
-namespace OAI
-
 /-!
-# KernelElimination cap elimination
-
-We first show isolation modulo Dirichlet gauge. Then we show the decoupled
-product is an acyclic extension, yielding degree equality.
+Elimination of a decoupled cap with an isolated regular reference orbit preserves absolute
+degree.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 noncomputable section
 open Function Filter
@@ -55,14 +51,16 @@ private lemma locally_orbit {f : X → Y} {o : G → X} {z : X}
     ∀ᶠ x in 𝓝 z, f x = 0 → ∃ g, tg g = 0 ∧ o g = x := by
   obtain ⟨U, hzU, hU⟩ := locally_injective (hd.prodMk r.hasStrictFDerivAt) aug
   have h : Tendsto o (𝓝 0) (𝓝 z) := hz ▸ hl.continuousAt
+  -- Can match any nearby value of r by a small orbit parameter with tg = 0
   have surj : map (fun g => (r (o g), tg g)) (𝓝 0) = 𝓝 (r z, 0) := by
     have hbl := (r.hasStrictFDerivAt.comp 0 hl).prodMk tg.hasStrictFDerivAt
     simpa only [comp_apply, hz, map_zero] using
       hbl.map_nhds_eq_of_surj (LinearMap.range_eq_top.mpr dir.2)
-  have sm : ∀ᶠ w in 𝓝 (r z, (0:T)), ∃ g, o g ∈ U ∧ (r (o g), tg g) = w := by
+  have sm : ∀ᶠ w in 𝓝 (r z, (0 : T)), ∃ g, o g ∈ U ∧ (r (o g), tg g) = w := by
     rw [← surj, eventually_map]
     exact (h.eventually hzU).mono fun g hg => ⟨g, hg, rfl⟩
-  have tend : Tendsto (fun x => (r x, (0:T))) (𝓝 z) (𝓝 (r z, 0)) :=
+  -- Thus for x near z we can match r x; when f x = 0, injectivity gives actual match
+  have tend : Tendsto (fun x => (r x, (0 : T))) (𝓝 z) (𝓝 (r z, 0)) :=
     (r.continuous.prodMk continuous_const).tendsto z
   filter_upwards [tend.eventually sm, hzU] with x hg hx hx0
   obtain ⟨g, hgU, hg⟩ := hg
@@ -74,7 +72,7 @@ end Orbit
 variable {p : BoundaryAction} {w : BoundarySubgroup p} {c : InteriorProblem p}
     {req : BoundaryTarget w} {row : p.TraceSpace → req.Target} {z : c.Configurations}
 
-lemma smooth (hc : c.IsEquivariantProblem) (hr : req.Valid row) :
+public lemma smooth (hc : c.IsEquivariantProblem) (hr : req.Valid row) :
     ContDiff ℝ ∞ (c.equationWithTrace row) :=
   hc.contDiff_f.prodMk (hr.contDiff.comp hc.contDiff_tr)
 
@@ -132,20 +130,19 @@ local notation "f'" => InteriorProblem.equationWithTrace (e.prod c) (Prod.map ro
 section
 
 variable (e) in
-def rho : G →G H :=
+@[expose] public def rho : G →G H :=
   LiePullback.lift
     ((e.gi w).prod (ψ.comp (e.gw w)))
     (e.gw w)
     (fun g => Prod.ext g.cond (tgψ _))
 
 variable (z e) in
-def inc : e.Configurations →ᴬ[ℝ] (e.prod c).Configurations :=
+@[expose] public def inc : e.Configurations →ᴬ[ℝ] (e.prod c).Configurations :=
   (ContinuousAffineMap.id ℝ e.Configurations).prod (.const ℝ _ z)
 
 variable (c req e re)
 
-def zeroExtension : e.EquationSpace × re.Target →L[ℝ] (e.prod c).EquationSpace ×
-    (re.diagProd req).Target :=
+@[expose] public def zeroExtension : e.EquationSpace × re.Target →L[ℝ] (e.prod c).EquationSpace × (re.diagProd req).Target :=
   (ContinuousLinearMap.inl ℝ _ _).prodMap (.inl ℝ _ _)
 
 def proj : (e.prod c).EquationSpace × (re.diagProd req).Target →L[ℝ] c.EquationSpace × req.Target :=
@@ -189,7 +186,7 @@ lemma range_j (y) : y ∈ Set.range j ↔ π y = 0 := by
 variable (ac : Acyclic c row z)
 
 variable (e) in
-def extra : (e.prod c).Configurations →L[ℝ] ac.W :=
+@[expose] public def extra : (e.prod c).Configurations →L[ℝ] ac.W :=
   ac.r ∘L .snd ℝ _ _
 
 local notation "r" => extra e ac
@@ -199,7 +196,7 @@ lemma kill (v) : r ((i).contLinear v) = 0 :=
 
 /-! ## The additional gauge -/
 
-lemma drho (ξ : Lie G) :
+public lemma drho (ξ : Lie G) :
     ((ρ).dLie ξ).1 = ((ξ.1.1, ψ.dLie ξ.1.2), ξ.1.2) := by
   rw [rho, LiePullback.dLie_lift, SmoothGroupHom.dLie_prod, SmoothGroupHom.dLie_comp]
   change (((e.gi w).dLie ξ, ψ.dLie ((e.gw w).dLie ξ)), (e.gw w).dLie ξ) = _
@@ -212,7 +209,7 @@ lemma injective_h : Injective (ρ).dLie := by
   exact Subtype.ext (congrArg (fun u => (u.1.1, u.2)) he)
 
 /-- Lie algebra membership in coordinates. -/
-lemma mem (u : (Lie e.GaugeGroup × Lie c.GaugeGroup) × Lie w.GroupType) :
+public lemma mem (u : (Lie e.GaugeGroup × Lie c.GaugeGroup) × Lie w.GroupType) :
     u ∈ LiePullback.lieSub (e.prod c).gaugeTrace w.diag.traceHom ↔
       e.gaugeTrace.dLie u.1.1 = w.traceHom.dLie u.2 ∧ c.gaugeTrace.dLie u.1.2 = w.traceHom.dLie u.2 := by
   change (e.gaugeTrace.prodMap c.gaugeTrace).dLie u.1 = (w.traceHom.prod w.traceHom).dLie u.2 ↔ _
@@ -296,7 +293,7 @@ include ht hd in
 lemma aug_surjective (x y) (u : ac.W) :
     ∃ v, fderiv ℝ f' (i x) v - y ∈ Set.range j ∧ r v = u := by
   obtain ⟨v, hv⟩ := ac.aug.2 (π y, u)
-  refine ⟨(0,v), ?_, congrArg Prod.snd hv⟩
+  refine ⟨(0, v), ?_, congrArg Prod.snd hv⟩
   rw [range_j, map_sub, targetProjection ht hd]
   exact sub_eq_zero.mpr (congrArg Prod.fst hv)
 
@@ -351,42 +348,49 @@ lemma supported (hk : Injective w.traceHom) (h : H) (hc : h.fst.2 = 1) :
   rw [hk', hc, map_one]
 
 variable {ue : Set e.Configurations} {u : Set (e.Configurations × c.Configurations)}
-    (isolatedSolutionLocus : (e.prod c).IsIsolatedSolutionLocus w.diag (Prod.map rowe row) u)
-    (cut : ∀ x, (x,z) ∈ u ↔ x ∈ ue)
-    (orbit : ∀ x y, (x,y) ∈ (e.prod c).sol (Prod.map rowe row) u →
+    (island : (e.prod c).IsIsolatedSolutionLocus w.diag (Prod.map rowe row) u)
+    (cut : ∀ x, (x, z) ∈ u ↔ x ∈ ue)
+    (orbit : ∀ x y, (x, y) ∈ (e.prod c).sol (Prod.map rowe row) u →
       ∃ g, c.gaugeTrace g = 1 ∧ c.action.act g z = y)
 
 include hz cut in
 lemma mem_sol (x) :
     i x ∈ (t).sol rowt u ↔ x ∈ e.sol rowe ue := by
-  change ((x,z) ∈ u ∧ f' (i x) = 0) ↔ (x ∈ ue ∧ f x = 0)
+  change ((x, z) ∈ u ∧ f' (i x) = 0) ↔ (x ∈ ue ∧ f x = 0)
   rw [equation hz, ← map_zero (j), cut, injective_j.eq_iff]
 
-include hz isolatedSolutionLocus cut orbit in
+include hz island cut orbit in
+-- Orbit surjectivity: realize the cap gauge, trivial on boundary,
+-- by a gauge of the product trivial on exterior
 lemma onto :
     ∀ xy ∈ (t).sol rowt u, ∃ x ∈ e.sol rowe ue, ∃ h, (a').act h (i x) = xy := by
   rintro ⟨x, y⟩ hu
   obtain ⟨g, hg, hy⟩ := orbit x y hu
-  let h : H := LiePullback.mk (1,g) 1 <| by
+  let h : H := LiePullback.mk (1, g) 1 <| by
     change (e.gaugeTrace 1, c.gaugeTrace g) = (w.traceHom 1, w.traceHom 1)
     rw [hg, map_one, map_one]
-  have he : (a').act h (i x) = (x,y) := Prod.ext (e.action.one_act x) hy
+  have he : (a').act h (i x) = (x, y) := Prod.ext (e.action.one_act x) hy
   refine ⟨x, (mem_sol hz cut x).mp ?_, h, he⟩
   rw [← he] at hu
-  have hu' := isolatedSolutionLocus.stable (h⁻¹) hu
+  have hu' := island.stable (h⁻¹) hu
   rw [AffineAction.inv_act_act] at hu'
   exact hu'
 
-include tgψ fixψ ac ht hd hz isolatedSolutionLocus cut orbit in
-lemma degree (hk : Injective w.traceHom) (he : e.Fredholm re rowe)
-    (ie : e.IsIsolatedSolutionLocus w rowe ue)
+include tgψ fixψ ac ht hd hz island cut orbit in
+-- Package the comparison data, also for use in the signed comparison
+public lemma data (hk : Injective w.traceHom) (he : e.Fredholm re rowe)
     (op : (∀ h : H, h.fst.2 = 1 → (t).Positive rt rowt h) →
       ∀ h, (t).Positive rt rowt h) :
-    e.count? re rowe ue = (t).count? rt rowt u := by
+    Degree.EquationEmbedding a b f a' b' f' ρ i j r ∧
+    (Degree.Orientable a b f ↔ Degree.Orientable a' b' f') ∧
+    (∀ x ∈ e.sol rowe ue, i x ∈ (t).sol rowt u) ∧
+    (∀ x ∈ e.sol rowe ue, ∀ y ∈ e.sol rowe ue, ∀ h, (a').act h (i x) = i y →
+      ∃ g, (a).act g x = y) ∧
+    (∀ xy ∈ (t).sol rowt u, ∃ x ∈ e.sol rowe ue, ∃ h, (a').act h (i x) = xy) := by
   obtain ⟨_, he⟩ := he
-  have res := (embedding tgψ fixψ ac ht hd hz).embedding_invariance he ht
-  refine res.degree ?_ ie isolatedSolutionLocus (fun x => (mem_sol hz cut x).mpr) ?_
-    (onto hz isolatedSolutionLocus cut orbit)
+  have em := embedding tgψ fixψ ac ht hd hz
+  have res := em.embedding_invariance he ht
+  refine ⟨em, ?_, fun x => (mem_sol hz cut x).mpr, ?_, onto hz island cut orbit⟩
   · constructor
     · intro ho
       apply op
@@ -403,11 +407,14 @@ public theorem elimination_degree (hz : KernelElimination c req row z)
     (hc : c.IsEquivariantProblem) (hr : req.Valid row) :
     LocalDegree c req row z := by
   refine ⟨near hz hc hr, ?_⟩
-  intro e re rowe ue u t rt rowt hk _ he ht ie isolatedSolutionLocus cut orbit op
+  intro e re rowe ue u t rt rowt hk _ he ht ie island cut orbit op
   obtain ⟨ψ, tgψ, fixψ⟩ := hz.action
   obtain ⟨ac⟩ := hz.acyclic
   obtain ⟨_, ht⟩ := ht
-  exact degree tgψ fixψ ac ht (smooth hc hr) hz.zero isolatedSolutionLocus cut orbit hk he ie op
+  obtain ⟨em, hor, maps, inj, sur⟩ :=
+    data tgψ fixψ ac ht (smooth hc hr) hz.zero island cut orbit hk he op
+  obtain ⟨_, he⟩ := he
+  exact (em.embedding_invariance he ht).degree hor ie island maps inj sur
 
 end Yamabe.TorusCap.Cigar.KernelElimination
 

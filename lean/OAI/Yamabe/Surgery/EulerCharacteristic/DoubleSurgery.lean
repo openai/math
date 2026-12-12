@@ -4,11 +4,9 @@ public import OAI.Yamabe.Surgery.ExceptionalCap.Filling
 public import OAI.Yamabe.Surgery.EulerCharacteristic.HomologicalFormula
 import OAI.Yamabe.Surgery.EulerCharacteristic.SurgeryInvariance
 
-namespace OAI
-
 /-! Apply torus-surgery invariance twice. -/
 
-set_option autoImplicit false
+namespace OAI
 
 namespace Yamabe.Surgery.EulerCharacteristic
 
@@ -26,13 +24,15 @@ lemma arc : HasEulerCharacteristic ℚ blockManifold 2 → HasEulerCharacteristi
 
 open ExceptionalCap
 
-lemma cap : HasEulerCharacteristic ℚ arcFilling 2 → HasEulerCharacteristic ℚ filledManifold 2 :=
-  preserve surgery_good operation.isMarking
+variable (j : ℕ)
+
+lemma cap : HasEulerCharacteristic ℚ arcFilling 2 → HasEulerCharacteristic ℚ (filledManifold j) 2 :=
+  preserve (surgery_good j) (operation j).isMarking
     (Homeomorph.refl _) arcFillingChart.width (fun _ => Iff.rfl) (fun _ => Iff.rfl)
 
 public theorem via_surgeries :
-    HasEulerCharacteristic ℚ blockManifold 2 → HasEulerCharacteristic ℚ filledManifold 2 :=
-  fun h => cap (arc h)
+    HasEulerCharacteristic ℚ blockManifold 2 → HasEulerCharacteristic ℚ (filledManifold j) 2 :=
+  fun h => cap j (arc h)
 
 end Yamabe.Surgery.EulerCharacteristic
 

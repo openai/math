@@ -2,15 +2,15 @@ module
 
 public import OAI.Yamabe.TorusCap.Chambers.Basic
 
-namespace OAI
-
 /-!
 # Rank-one wall test descriptors
 
-`Wall` describes the wall comparisons needed for the lifted-alcove protocol.
-We include data which simplify the geometric proof of the wall law, even where
-it could instead be inferred. Existence will be checked for concrete wall tests.
+Purely numerical data needed at a wall; purely numerical consequence desired there.
+"Wall" does not mean codimension-one face of a chamber here: we use points where a
+whole string of matter weights is resonant.
 -/
+
+namespace OAI
 
 @[expose] public section
 noncomputable section
@@ -18,6 +18,17 @@ noncomputable section
 namespace Yamabe.TorusCap.Chambers
 open Yamabe.Monopole
 
+/-- Descriptor of a wall comparison.
+
+Center `t`, with just one axis having resonant adjoint roots. Matter resonances
+exactly a doublet or triplet string and its negative. We give the string in
+descending order for the positive root selected by `upper`. The coefficients
+off the resonant axis are common and not all zero (`constant`, `moving`).
+
+Supply an incident chamber (`sector`) for each cut index `k`, 0 through the
+length of the string. Its `plus` selection at `t` must consist of the first `k`
+weights of the string and the negatives of the rest. (Here `sector` denotes
+an angular sector, not a sector for the exterior bundle.) -/
 structure Wall where
   t : TorusAngles
   t_mem : t ∈ grid
@@ -38,11 +49,15 @@ structure Wall where
   plus (k : Fin (n + 1)) (w : Weight) :
     w ∈ (sector k).plus t ↔ ∃ i, w = if i.val < k.val then weight i else (weight i).flip
 
-/-- Weak form of the doublet and triplet wall identities,
-in terms of unoriented transport of orientable degrees. -/
-def WallLaw {n : ℕ} (d : Fin (n + 1) → Option ℕ) : Prop :=
-  (∀ i j, d i = none → d j = none) ∧
-  (∀ i, (∀ j, j ≠ i → d j = some 0) → d i ≠ none → d i = some 0)
+/-- IsThirdAxisDoublet case where we will use a signed relation. -/
+def Wall.IsThirdAxisDoublet (w : Wall) : Prop :=
+  w.axis = 2 ∧ w.n = 2
+
+/-- Vanishing propagation at any wall. Also a signed identity in the special case:
+there are three slot values, and they form an arithmetic progression. -/
+def WallLaw (w : Wall) (d : Fin (w.n + 1) → ℤ) : Prop :=
+  (∀ i, (∀ j, j ≠ i → d j = 0) → d i = 0) ∧
+  (w.IsThirdAxisDoublet → d 0 + d 2 = 2 * d 1)
 
 end Yamabe.TorusCap.Chambers
 

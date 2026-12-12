@@ -3,7 +3,7 @@ module
 public import OAI.Yamabe.TorusCap.EulerProblem
 public import OAI.Yamabe.Degree.AbsoluteCount
 public import OAI.Yamabe.TorusCap.EulerComparisonPartial
-import OAI.Yamabe.TorusCap.EulerComparisonTransport
+public import OAI.Yamabe.TorusCap.EulerComparisonTransport
 import OAI.Yamabe.Degree.IsolatingZeros
 import OAI.Yamabe.Degree.UpperCompactness
 import OAI.Yamabe.Gauge.OrbitSpace
@@ -14,8 +14,6 @@ import OAI.Yamabe.Degree.CokernelSpanning
 import OAI.Yamabe.Degree.TransversePaths
 import OAI.Yamabe.Degree.PathInvariance
 
-namespace OAI
-
 /-!
 # Euler law
 
@@ -25,6 +23,8 @@ conveniently. The explicit section on the flag manifold now
 ensures regularity in flag directions and computes the degree
 multiplier.
 -/
+
+namespace OAI
 
 set_option autoImplicit false
 
@@ -141,7 +141,7 @@ theorem isolatedLocus_flag (h : IsolatedLocus a f S) (d : Row η a σ r) :
 
 omit e [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] [NormedSpace ℝ Y] [CompleteSpace
     Y] [NormedSpace ℝ V] [CompleteSpace V] in
-theorem zeros_stack : zeros (stack f r) S = zeros r (zeros f S) :=
+public theorem zeros_stack : zeros (stack f r) S = zeros r (zeros f S) :=
   Set.ext fun _ => (and_congr Iff.rfl stack_zero).trans and_assoc.symm
 
 end
@@ -392,7 +392,7 @@ private theorem liftLink {D D' : DegreeData a Y} {r' : X → V}
   exact ⟨fun t => liftDatum η e.p (R t) (ds t), by simp only [hr0, h0],
     by simp only [hr1, h1], liftPath e hr (d.smooth_slide d') hp⟩
 
-theorem flag_law (d : Row η a σ r) :
+public theorem flag_law (d : Row η a σ r) :
     Law η e.p a b σ f r S (zeros r S) N := by
   intro o hf
   obtain ⟨D, h, hr⟩ := HomotopicData.mk_exists_regular ⟨f, S, o⟩ hf

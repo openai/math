@@ -8,13 +8,15 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 
-namespace OAI
-
 /-!
-Cut-and-paste identifications, at the level of sets, charts and smooth maps.
+# The common boundary of the two caps
+
+Rescaling preserves the surgery marking. In rescaled coordinates the marking
+carries the old cap onto the new cap and intertwines the two collar maps.
+Away from the core the marking and the angular twist are local diffeomorphisms.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 @[expose] public noncomputable section
 
@@ -22,29 +24,32 @@ namespace Yamabe.Surgery.Drilling.CornerGluing
 
 open Manifolds TorusCap Set
 
-def untwist (w : AmbientCapPoint) : AmbientCapPoint := (w.1, w.2.1 - DiskBundle.arg w.1, w.2.2)
+variable (j : ℕ)
 
-theorem untwist_left (w : AmbientCapPoint) : untwist (cornerTwist w) = w := by
+def untwist (w : AmbientCapPoint) : AmbientCapPoint :=
+  (w.1, w.2.1 - (8 * j + 1) • DiskBundle.arg w.1, w.2.2 - j • DiskBundle.arg w.1)
+
+theorem untwist_left (w : AmbientCapPoint) : untwist j (cornerTwist j w) = w := by
   simp [untwist, cornerTwist]
 
-theorem untwist_right (w : AmbientCapPoint) : cornerTwist (untwist w) = w := by
+theorem untwist_right (w : AmbientCapPoint) : cornerTwist j (untwist j w) = w := by
   simp [untwist, cornerTwist]
 
-theorem twist_injective : Function.Injective cornerTwist :=
-  Function.LeftInverse.injective untwist_left
+theorem twist_injective : Function.Injective (cornerTwist j) :=
+  Function.LeftInverse.injective (untwist_left j)
 
 theorem twist_bij (p : ℂ → Prop) :
-    BijOn cornerTwist {w | p w.1} {w | p w.1} :=
-  ⟨fun _ h => h, twist_injective.injOn,
-   fun w hw => ⟨untwist w, hw, untwist_right _⟩⟩
+    BijOn (cornerTwist j) {w | p w.1} {w | p w.1} :=
+  ⟨fun _ h => h, (twist_injective j).injOn,
+   fun w hw => ⟨untwist j w, hw, untwist_right j _⟩⟩
 
 /-- In marked coordinates the twist becomes the identity. -/
 theorem twist_cyl (v : ℝ × Tor3) (hv : 0 < v.1) :
-    cornerTwist (DiskBundle.markedPolar .new v) = DiskBundle.markedPolar .old v := by
+    cornerTwist j (DiskBundle.markedPolar (.new j) v) = DiskBundle.markedPolar .old v := by
   rw [cornerTwist, DiskBundle.arg_markedPolar _ hv]
-  refine Prod.ext rfl (Prod.ext ?_ rfl)
-  simp only [DiskBundle.markedPolar, DiskBundle.polar, Slope.nat]
-  abel
+  refine Prod.ext rfl (Prod.ext ?_ ?_) <;>
+    simp only [DiskBundle.markedPolar, DiskBundle.polar, Slope.multiplicity, Slope.index,
+      add_smul, one_smul, smul_neg, zero_smul] <;> abel
 
 /-! ## Rescaling -/
 
@@ -55,7 +60,7 @@ theorem scale_axis (k : ℝ) (w : AmbientCapPoint) (hw : w.1 = 0) : scale k w = 
   simp [scale, hw]
 
 theorem twist_scale {k : ℝ} (hk : 0 < k) (w : AmbientCapPoint) :
-    cornerTwist (scale k w) = scale k (cornerTwist w) := by
+    cornerTwist j (scale k w) = scale k (cornerTwist j w) := by
   have h : DiskBundle.arg ((k : ℂ) * w.1) = DiskBundle.arg w.1 := by
     by_cases hw : w.1 = 0
     · simp [hw]
@@ -75,17 +80,17 @@ theorem capped_scale (k : ℝ) (raw : AmbientCapPoint → X) (w : AmbientCapPoin
   ring
 
 theorem scale_chart {k : ℝ} (hk : 0 < k) (raw : AmbientCapPoint → X) :
-    capped k raw ∘ cornerTwist = (capped 1 raw ∘ cornerTwist) ∘ scale k := by
+    capped k raw ∘ cornerTwist j = (capped 1 raw ∘ cornerTwist j) ∘ scale k := by
   funext w
-  simp only [Function.comp_apply, twist_scale hk, capped_scale]
+  simp only [Function.comp_apply, twist_scale j hk, capped_scale]
 
 theorem scale_small {r k : ℝ} (hk : 0 < k) (hs : k * 10 ≤ r)
     (w : AmbientCapPoint) (hw : ‖w.1‖ < 10) : ‖(scale k w).1‖ < r := by
   simpa [scale, abs_of_pos hk] using (mul_lt_mul_of_pos_left hw hk).trans_le hs
 
-/-! ## Torus cap cuts -/
+/-! ## TorusCap cuts -/
 
-/-- The drum of radius one in an adapted chart. -/
+/-- The cap of radius one in an adapted chart. -/
 def cap (c : AmbientCapPoint → X) : DiskBundle → X := c ∘ DiskBundle.val
 
 theorem range_cap (c : AmbientCapPoint → X) :
@@ -97,11 +102,12 @@ theorem range_cap (c : AmbientCapPoint → X) :
   · rintro ⟨w, hw, rfl⟩
     exact ⟨(⟨w.1, hw⟩, w.2), rfl⟩
 
-def cutDom : Set (ℝ × Tor3) := Ioo (-(1/4)) (1/4) ×ˢ univ
+def cutDom : Set (ℝ × Tor3) := Ioo (-(1 / 4)) (1 / 4) ×ˢ univ
 
 theorem cut_pos {v} (hv : v ∈ cutDom) : 0 < (DiskBundle.reverseRadius v).1 :=
   sub_pos.mpr (hv.1.2.trans (by norm_num))
 
+/-- From collar to cap coordinates; first convert s to radius 1−s. -/
 def cutCoords (p : Slope) : ℝ × Tor3 → AmbientCapPoint :=
     DiskBundle.markedPolar p ∘ DiskBundle.reverseRadius
 
@@ -115,7 +121,7 @@ theorem cut_small (p : Slope) {v} (hv : v ∈ cutDom) :
   linarith [hv.1.1]
 
 theorem cut_injective (p : Slope) : InjOn (cutCoords p) cutDom := by
-  apply LeftInvOn.injOn (f₁':=DiskBundle.reverseRadius ∘ DiskBundle.uncyl p)
+  apply LeftInvOn.injOn (f₁' := DiskBundle.reverseRadius ∘ DiskBundle.uncyl p)
   intro v hv
   simp only [cutCoords, Function.comp_apply, DiskBundle.uncyl_markedPolar p (cut_pos hv), DiskBundle.reverseRadius_reverseRadius]
 
@@ -134,7 +140,7 @@ theorem cutEmb_injective (ht : CornerChart 10 c) (p : Slope) :
 /-- The two-sided tube through an adapted chart. -/
 def cutTube (ht : CornerChart 10 c) (p : Slope) : Tube X Tor3 where
   side := .both
-  width := 1/4
+  width := 1 / 4
   width_pos := by norm_num
   embedding := c ∘ cutCoords p
   inv := Function.invFunOn (c ∘ cutCoords p) cutDom
@@ -154,54 +160,55 @@ theorem cutTube_no (ht : CornerChart 10 c) (p : Slope) {v} (hv : v ∈ cutDom) (
 
 omit [TopologicalSpace X] [Space X] in
 theorem off_core {x} (hx : x ∉ range (cap c)) :
-    x ∉ (cornerSurgery 10 c).core := by
+    x ∉ (cornerSurgery j 10 c).core := by
   rw [range_cap] at hx
   rintro ⟨w, hw, rfl⟩
   change w.1 = 0 at hw
   exact hx ⟨w, show ‖w.1‖ ≤ 1 by simp [hw], rfl⟩
 
 theorem seam_off_core (ht : CornerChart 10 c) (p : Slope) {x} (hx : x ∈ (cutTube ht p).seam) :
-    x ∉ (cornerSurgery 10 c).core := by
+    x ∉ (cornerSurgery j 10 c).core := by
   rcases hx with ⟨y, rfl⟩
-  have h : ((0 : ℝ),y) ∈ cutDom := ⟨⟨by norm_num, by norm_num⟩, trivial⟩
+  have h : ((0 : ℝ), y) ∈ cutDom := ⟨⟨by norm_num, by norm_num⟩, trivial⟩
   rintro ⟨w, hw, eq⟩
   change w.1 = 0 at hw
-  have e := ht.inj (v:=w) (by rw [hw]; norm_num) (cut_small p h) eq
+  have e := ht.inj (v := w) (by rw [hw]; norm_num) (cut_small p h) eq
   have hz := cut_norm p h
   rw [← e, hw] at hz
   norm_num at hz
 
 /-! ## The two cuts correspond -/
 
-/-- Chart on the new side of the surgery (`f` marks a done surgery).
-The two drums match set-theoretically and the tubes match exactly.
-`f` is a local diffeomorphism off the old drum interior, so the
+/-- Chart on the new side of the surgery with marking `f`.
+The two caps match set-theoretically and the tubes match exactly.
+`f` is a local diffeomorphism off the old core, so the
 exterior gluing can be transported from the old to the new side. -/
-def changed (c : AmbientCapPoint → X) (f : X ≃ Y) : AmbientCapPoint → Y := f ∘ c ∘ cornerTwist
+def changed (c : AmbientCapPoint → X) (f : X ≃ Y) : AmbientCapPoint → Y := f ∘ c ∘ cornerTwist j
 
 variable [TopologicalSpace Y] [Space Y] {f : X ≃ Y}
 
-theorem cornerChart_changed (ht : CornerChart 10 c) (hd : (cornerSurgery 10 c).IsSurgeryMarking f) :
-    CornerChart 10 (changed c f) where
+theorem cornerChart_changed {r : ℝ} (ht : CornerChart r c)
+    (hd : (cornerSurgery j r c).IsSurgeryMarking f) :
+    CornerChart r (changed j c f) where
   pos := ht.pos
-  inj hv hw eq := twist_injective
-    (ht.inj (v:=cornerTwist _) (w:=cornerTwist _) hv hw (f.injective eq))
+  inj hv hw eq := twist_injective j
+    (ht.inj (v := cornerTwist j _) (w := cornerTwist j _) hv hw (f.injective eq))
   la := hd.new_localDiffeomorphismAt
 
-theorem map_cut (ht : CornerChart 10 c) (hd : (cornerSurgery 10 c).IsSurgeryMarking f)
+theorem map_cut (ht : CornerChart 10 c) (hd : (cornerSurgery j 10 c).IsSurgeryMarking f)
     {v} (hv : v ∈ cutDom) :
-    f (cutTube ht .old v) = cutTube (cornerChart_changed ht hd) .new v :=
-  congrArg (f ∘ c) (twist_cyl _ (cut_pos hv)).symm
+    f (cutTube ht .old v) = cutTube (cornerChart_changed j ht hd) (.new j) v :=
+  congrArg (f ∘ c) (twist_cyl j _ (cut_pos hv)).symm
 
 omit [TopologicalSpace X] [Space X] [TopologicalSpace Y] [Space Y] in
 theorem cap_iff (c : AmbientCapPoint → X) (f : X ≃ Y) (x : X) :
-    x ∈ range (cap c) ↔ f x ∈ range (cap (changed c f)) := by
+    x ∈ range (cap c) ↔ f x ∈ range (cap (changed j c f)) := by
   rw [range_cap, range_cap]
   constructor
   · rintro ⟨w, hw, rfl⟩
-    exact ⟨untwist w, hw, congrArg (f ∘ c) (untwist_right w)⟩
+    exact ⟨untwist j w, hw, congrArg (f ∘ c) (untwist_right j w)⟩
   · rintro ⟨w, hw, eq⟩
-    exact ⟨cornerTwist w, hw, f.injective eq⟩
+    exact ⟨cornerTwist j w, hw, f.injective eq⟩
 
 /-! ## Local diffeomorphisms -/
 
@@ -219,32 +226,33 @@ theorem localDiffeomorphismAt_scale {k : ℝ} (hk : 0 < k) (w : AmbientCapPoint)
   · intro; simp [scale, hk.ne']
   · intro; simp [scale, hk.ne']
 
-/-- Done data are unaffected by rescaling the charts to any (sufficiently small) `k`. -/
-theorem scale_done {r k : ℝ} {raw : AmbientCapPoint → X}
-    (hd : (cornerSurgery r (capped 1 raw)).IsSurgeryMarking f)
+/-- IsSurgeryMarking data are unaffected by rescaling the charts to any (sufficiently small) `k`. -/
+theorem isSurgeryMarking_scale {r k : ℝ} {raw : AmbientCapPoint → X}
+    (hd : (cornerSurgery j r (capped 1 raw)).IsSurgeryMarking f)
     (hk : 0 < k) (hs : k * 10 ≤ r) :
-    (cornerSurgery 10 (capped k raw)).IsSurgeryMarking f where
+    (cornerSurgery j 10 (capped k raw)).IsSurgeryMarking f where
   mark_localDiffeomorphismAt x hx := hd.mark_localDiffeomorphismAt x (by
     rintro ⟨w, hw, rfl⟩
     exact hx ⟨w, hw, (capped_scale k raw w).symm.trans
       (congrArg _ (scale_axis k w hw))⟩)
   new_localDiffeomorphismAt w hw := by
-    change LocalDiffeomorphismAt ⊤ (f ∘ capped k raw ∘ cornerTwist) w
-    rw [scale_chart hk]
+    change LocalDiffeomorphismAt ⊤ (f ∘ capped k raw ∘ cornerTwist j) w
+    rw [scale_chart j hk]
     exact (hd.new_localDiffeomorphismAt _ (scale_small hk hs w hw)).comp (localDiffeomorphismAt_scale hk w)
 
-def CylLocal : Prop := ∀ (p : Slope) (v : ℝ × Tor3), 0 < v.1 → LocalDiffeomorphismAt ⊤ (DiskBundle.markedPolar p) v
+def MarkedPolarLocallyDiffeomorphic : Prop := ∀ (p : Slope) (v : ℝ × Tor3), 0 < v.1 → LocalDiffeomorphismAt ⊤ (DiskBundle.markedPolar p) v
 
-theorem localDiffeomorphismAt_twist (hc : CylLocal) (w : AmbientCapPoint) (hw : w.1 ≠ 0) :
-    LocalDiffeomorphismAt ⊤ cornerTwist w := by
-  let v := DiskBundle.uncyl .new w
+theorem localDiffeomorphismAt_twist (hc : MarkedPolarLocallyDiffeomorphic) (w : AmbientCapPoint) (hw : w.1 ≠ 0) :
+    LocalDiffeomorphismAt ⊤ (cornerTwist j) w := by
+  -- Work in cylindrical coordinates so it's the identity.
+  let v := DiskBundle.uncyl (.new j) w
   have hv : 0 < v.1 := norm_pos_iff.mpr hw
-  suffices LocalDiffeomorphismAt ⊤ cornerTwist (DiskBundle.markedPolar .new (DiskBundle.uncyl .new w)) by
+  suffices LocalDiffeomorphismAt ⊤ (cornerTwist j) (DiskBundle.markedPolar (.new j) (DiskBundle.uncyl (.new j) w)) by
     rwa [DiskBundle.markedPolar_uncyl] at this
-  apply (hc .new v hv).comp_right_iff.mp
+  apply (hc (.new j) v hv).comp_right_iff.mp
   apply (hc .old v hv).congr
   filter_upwards [continuousAt_fst.eventually (lt_mem_nhds hv)] with u hu
-  exact twist_cyl u hu
+  exact twist_cyl j u hu
 
 theorem open_zone (r : ℝ) : IsOpen {w : AmbientCapPoint | ‖w.1‖ < r} :=
   isOpen_lt continuous_fst.norm continuous_const
@@ -254,28 +262,28 @@ theorem compact_vertical {s : Set ℂ} (hs : IsCompact s) :
   rw [show {w : AmbientCapPoint | w.1 ∈ s} = s ×ˢ (univ : Set CoreTorus) by ext; simp]
   exact hs.prod isCompact_univ
 
-theorem corner_good (hc : CylLocal) {r : ℝ} (ht : CornerChart r c) :
-    (cornerSurgery r c).SurgeryConditions where
+theorem corner_good (hc : MarkedPolarLocallyDiffeomorphic) {r : ℝ} (ht : CornerChart r c) :
+    (cornerSurgery j r c).SurgeryConditions where
   zone_open := open_zone r
-  axis_compact := compact_vertical (isCompact_singleton (x := (0:ℂ)))
+  axis_compact := compact_vertical (isCompact_singleton (x := (0 : ℂ)))
   axis_sub _ hv := by
     change _ = 0 at hv
     change ‖_‖ < r
     simpa only [hv, norm_zero] using ht.pos
   tube_injective _ hv _ hw := ht.inj hv hw
   tube_localDiffeomorphismAt := ht.la
-  twist_bij := twist_bij (‖·‖ < r)
-  twist_axis := twist_bij (· = 0)
-  twist_localDiffeomorphismAt v hv := localDiffeomorphismAt_twist hc v hv.2
+  twist_bij := twist_bij j (‖·‖ < r)
+  twist_axis := twist_bij j (· = 0)
+  twist_localDiffeomorphismAt v hv := localDiffeomorphismAt_twist j hc v hv.2
   stable := by
-    refine ⟨{w | ‖w.1‖ ≤ r/2}, fun _ hw => lt_of_le_of_lt hw (half_lt_self ht.pos),
-      compact_vertical (s := {z | ‖z‖ ≤ r/2}) ?_, ?_, twist_bij (‖·‖ ≤ r/2)⟩
-    · simpa [Metric.closedBall] using isCompact_closedBall (0 : ℂ) (r/2)
+    refine ⟨{w | ‖w.1‖ ≤ r / 2}, fun _ hw => lt_of_le_of_lt hw (half_lt_self ht.pos),
+      compact_vertical (s := {z | ‖z‖ ≤ r / 2}) ?_, ?_, twist_bij j (‖·‖ ≤ r / 2)⟩
+    · simpa [Metric.closedBall] using isCompact_closedBall (0 : ℂ) (r / 2)
     intro w hw
-    refine interior_maximal ?_ (open_zone (r/2)) ?_
+    refine interior_maximal ?_ (open_zone (r / 2)) ?_
     · exact fun x h => show ‖x.1‖ ≤ r / 2 from le_of_lt h
     change w.1 = 0 at hw
-    change ‖w.1‖ < r/2
+    change ‖w.1‖ < r / 2
     simpa [hw] using half_pos ht.pos
 
 /-! ## Tube and right inclusion -/
@@ -293,7 +301,7 @@ theorem tube_good (t : Tube X Tor3) (h : IsOpen t.domain)
     rw [nhdsWithin_univ]
     exact (hla v hv).localHomeomorphismAt.image_mem (h.mem_nhds hv)
 
-theorem cutTube_good (hc : CylLocal) (ht : CornerChart 10 c) (p : Slope) :
+theorem cutTube_good (hc : MarkedPolarLocallyDiffeomorphic) (ht : CornerChart 10 c) (p : Slope) :
     (cutTube ht p).Regular :=
   tube_good _ (isOpen_Ioo.prod isOpen_univ) fun v hv =>
     (ht.la _ (cut_small p hv)).comp ((hc p _ (cut_pos hv)).comp (localDiffeomorphismAt_rev v))
@@ -317,6 +325,7 @@ theorem smoothOn_cap_inv (ht : CornerChart 10 c) {i : X → DiskBundle}
     have hu : DiskBundle.val u ∈ s := val_small u
     exact ((ht.la _ hu).of_left
       (eventually_of_mem ((open_zone 10).mem_nhds hu) hl)).inv_smoothAt.smoothWithin
+  -- The cap inverse agrees with the chart inverse, landing in the disk bundle.
   have h : SmoothOn ⊤ (DiskBundle.val ∘ i) (range (cap c)) := by
     apply hs.congr
     rintro _ ⟨u, rfl⟩

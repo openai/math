@@ -4,6 +4,14 @@ public import OAI.Yamabe.Gauge.PairOrientation
 
 open OAI
 
+/-!
+# Quasi-isomorphisms of Fredholm pairs
+
+A quasi-isomorphism is a partial ladder of linear maps identifying the two
+homologies (at free pairs). We define the determinant map `OperatorPair.quasiTransport` and
+give a convenient criterion `OperatorPair.Augments` to compute it.
+-/
+
 set_option autoImplicit false
 
 @[expose] public noncomputable section

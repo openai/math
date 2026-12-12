@@ -94,7 +94,7 @@ theorem comm_of_word {u t : G} (ht : u * t * u⁻¹ * t⁻¹ = 1) : Commute u t 
   change u * t = t * u
   simpa [mul_assoc] using congrArg (fun p => p * t * u) ht
 
-variable (P : Presentation G)
+variable {n : ℕ} (P : Presentation G n)
 
 local notation "a" => P.gen Generator.a
 local notation "b" => P.gen Generator.b

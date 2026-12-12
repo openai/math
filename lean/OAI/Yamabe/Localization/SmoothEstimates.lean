@@ -21,19 +21,13 @@ import OAI.Yamabe.Localization.DensityRegularity
 import OAI.Yamabe.TorusCap.Slope.SlopeFacts
 import OAI.Yamabe.Manifolds.Bundle.SobolevConfigs
 
-namespace OAI
-
 /-!
-# Smooth estimates from the geometry
-
-Energy bounds, a sampled short holonomy theorem and frontier clearance give
-the strict guards and other conditions needed for readiness. We choose the
-guard radius small, then allow any requested positive tolerance of approximation
-on the cap, then choose how large the stretched geometry parameter must be.
-The results are uniform over sectors and cap labels.
+Energy and holonomy estimates improve the gauge bounds for smooth solutions on the paired
+domains.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 set_option synthInstance.maxSize 4096
 set_option maxSynthPendingDepth 8
 
@@ -60,7 +54,8 @@ public theorem clampOK {s b A C E e t} (hs : Surgery s b A C E e t) :
     rw [hs.clamp, config_configurationAction_act]
     exact congrArg (fun a => a - E) (Energy.regularOrbitIntegral_act _ _ _ (SobolevGaugeGroup.rot g) _)
 
-public theorem exists_label : ∃ (p : Slope) (φ : TorusAngles), φ ∈ p.labels :=
+public theorem exists_label (s : CountTransfer) : ∃ (p : FillingSide) (φ : TorusAngles), φ ∈
+    (s.slope p).labels :=
   ⟨.old, Slope.labels_nonempty .old⟩
 
 section
@@ -69,8 +64,7 @@ open MeasureTheory
 venues X E
 variable {b : HybridGeometry X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {L ε : ℝ}
 
-omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 private theorem curvatureControlled_of_energyBounds (hr : Energy.RegularDensities b q B z)
     (hz : B.SmoothConfig ⊤ z) (sol : q.operator B z = 0)
     (hf : Energy.EnergyBounds b q B z L ε)
@@ -106,21 +100,24 @@ private theorem small_exp {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ R : ℝ in atTop, Real.exp (-R) ≤ δ :=
   Real.tendsto_exp_neg_atTop_nhds_zero.eventually (ge_mem_nhds hδ)
 
-public theorem safety {A C L η : ℝ} (eff : Energy.EstimateConstants A C L η) :
+public theorem safety (j : ℕ) {A C L η : ℝ} (eff : Energy.EstimateConstants A C L η) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ ε > 0, ∀ᶠ R in atTop,
-      ∀ (P : PairedProblem), P.ρ = ρ → ∀ b E e t, Energy.Small η E e t → E ≤ Real.exp (-R) →
+      ∀ (P : PairedProblem), P.ρ = ρ → P.s.index = j →
+        ∀ b E e t, Energy.Small η E e t → E ≤ Real.exp (-R) →
         Surgery P.s b A C E e t → Holonomy.ExteriorHolonomy P.s.exteriorOrientation b R P.tubeE → P.HasUniformBounds L ε := by
-  filter_upwards [self_mem_nhdsWithin, ChernWeil.bound_pair eff,
-      eventually_clearFrontier _ Chambers.isCompact_alcove L] with ρ pos bounds front
+  have hS := Set.finite_range (FillingSide.slope j)
+  filter_upwards [self_mem_nhdsWithin, ChernWeil.bound_pair hS eff,
+      eventually_clearFrontier hS _ Chambers.isCompact_alcove L] with ρ pos bounds front
   intro ε hε
   -- How tiny the energy and short holonomy must be to improve the frontier
   obtain ⟨δ, hδ, front'⟩ := front (min ε ρ) (lt_min hε pos)
   filter_upwards [Holonomy.ExteriorHolonomy.sampled L hδ, small_exp hδ, small_exp Patch.curvatureThreshold_pos]
     with R sample tiny tiny'
-  rintro P rfl b E e t small exp surgery hol tx θ h x y live clear
+  rintro P rfl rfl b E e t small exp surgery hol tx θ h x y live clear
+  have mem : P.s.slope P.p ∈ Set.range (FillingSide.slope P.s.index) := ⟨P.p, rfl⟩
   have raw := live.raw clear
   obtain ⟨cl, ready, faint, hf, aux, faint'⟩ :=
-    bounds small surgery P.sector P.label raw
+    bounds small surgery mem P.sector P.label raw
   have base := HybridGeometry.good_ordinary DiskBundle.orient (aux.good.metric (aux.bundle.push SpinGaugeGroup.rot))
   have reg := Energy.regular base aux.good aux.orient rfl aux.bundle aux.config
   constructor
@@ -136,7 +133,7 @@ public theorem safety {A C L η : ℝ} (eff : Energy.EstimateConstants A C L η)
     have sampled : Sampled δ ⇑(P.exteriorTrace x) := by
       rw [live.edges.exteriorTrace]
       exact sample ready faint exp hol P.exteriorEstimates
-    obtain ⟨he, hc, near⟩ := front' P.s.exterior P.exteriorEstimates P.sideE P.compatible.width P.label live.memAlcove
+    obtain ⟨he, hc, near⟩ := front' P.s.exterior P.exteriorEstimates P.sideE P.compatible.width mem P.label live.memAlcove
       ready.config ready.op (se.mono le_rfl (exp.trans tiny) (Set.Subset.refl _))
       aux.config aux.op (sc.mono le_rfl (exp.trans tiny) (Set.Subset.refl _))
       live.edges sampled

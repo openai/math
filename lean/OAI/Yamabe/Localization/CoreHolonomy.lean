@@ -1,7 +1,7 @@
 module
 
 public import OAI.Yamabe.Localization.CurvatureProfiles
-public import OAI.Yamabe.Localization.CoreSweeps
+public import OAI.Yamabe.Localization.CoreLoopHomotopy
 public import OAI.Yamabe.Monopole.GaugeQuotients
 public import OAI.Yamabe.TorusCap.Marking.Marker
 public import OAI.Yamabe.Clutching.MarkedFilling
@@ -27,13 +27,15 @@ import OAI.Yamabe.Manifolds.Bundle.Tensors
 import OAI.Yamabe.Localization.AnnulusVolume
 import OAI.Yamabe.Localization.CoreCurvature
 
-namespace OAI
-
 /-!
-# From corridor and trail to holonomy power control
+Bounds on the coordinate holonomies of the core torus. Curvature controls the change in
+transport along a homotopy from the diagonal loop to the concatenated coordinate loops.
+Transport along the concatenation is a product of powers. A bound on the second holonomy
+then gives control of the first power.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 set_option maxSynthPendingDepth 8
 
 @[expose] public noncomputable section
@@ -41,11 +43,7 @@ set_option maxSynthPendingDepth 8
 namespace Yamabe.Localization.Holonomy.CoreEstimates
 
 /-!
-## From tap holonomies to core power control
-
-Use global-frame holonomy on disk bundle. The corridor ends at a tap (slice).
-To read tap holonomies in the periodic frame a twist occurs on the
-first short loop. Homotopic loops at the core translate to powers.
+## Core powers from slice holonomies
 -/
 section
 
@@ -60,7 +58,7 @@ def corePair (H : CapHolonomy) : GaugeGroup × GaugeGroup :=
   (H (DiskBundle.core ∘ CoreTorus.loopA), H (DiskBundle.core ∘ CoreTorus.loopB))
 
 def CorePowerBounds (p : Slope) (x : GaugeGroup × GaugeGroup) (δ : ℝ) : Prop :=
-  dist (x.1 ^ p.nat) GaugeGroup.z ≤ δ ∧ dist x.2 1 ≤ δ
+  dist (x.1 ^ p.multiplicity) GaugeGroup.z ≤ δ ∧ dist x.2 1 ≤ δ
 
 theorem CorePowerBounds.mono {p : Slope} {x : GaugeGroup × GaugeGroup} {δ η : ℝ}
     (h : CorePowerBounds p x δ) (hle : δ ≤ η) :
@@ -74,7 +72,7 @@ def NearbySliceHolonomy (p : Slope) (r : ℝ) (H : CapHolonomy) (η : ℝ) : Pro
 
 variable {p : Slope} {r : ℝ} {H : CapHolonomy} {η : ℝ}
 
-/-- Read periodic-frame holonomies in global frame. -/
+/-- Express periodic-frame holonomies in the global frame. -/
 theorem NearbySliceHolonomy.of_periodic
     (o : Tor3) (h : (Fin 3 → ℤ) → GaugeGroup)
     (small : ∀ i : Fin 3, i ≠ 0 → dist (h (Pi.single i 1)) 1 ≤ η)
@@ -93,26 +91,37 @@ theorem NearbySliceHolonomy.of_periodic
 
 structure HolonomyBounds (K : ℝ) (θ : Solder DiskBundle E4) (d : DiskBundle → ℝ)
     (H : CapHolonomy) : Prop where
-  repeatA (n : ℤ) :
-    H (fun t => (DiskBundle.core ∘ CoreTorus.loopA) ((n:ℝ) * t)) = (corePair H).1 ^ n
+  concatenated_loop (p : Slope) : H (concatenatedCoreLoop p) = (corePair H).2 ^ p.index * (corePair H).1 ^ p.multiplicity
   strip (γ : ℝ × ℝ → DiskBundle) (c : GaugeGroup) (M : ℝ) :
     SmoothOn ⊤ γ square → (∀ s, γ (s, 1) = γ (s, 0)) → (∀ g, Commute c g) →
-    (∀ x ∈ square, d (γ x) * ‖θ (γ x) (diffWithin γ square x (1, 0))‖ *
-      ‖θ (γ x) (diffWithin γ square x (0, 1))‖ ≤ M) →
+    StripCostBound γ θ d M →
     |dist (H (fun t => γ (1, t))) c - dist (H (fun t => γ (0, t))) c| ≤ K * M
 
 variable {K : ℝ} {θ : Solder DiskBundle E4} {d : DiskBundle → ℝ}
 
+private lemma dist_le_dist_pow_mul_add {a b : GaugeGroup} (hb : dist b 1 ≤ η) (n : ℕ) :
+    dist a GaugeGroup.z ≤ dist (b ^ n * a) GaugeGroup.z + n * η := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    let c := b ^ n * a
+    have h : dist c (b * c) ≤ η := by
+      simpa using (dist_mul_right 1 b c).trans_le ((dist_comm 1 b).trans_le hb)
+    have tri := dist_triangle c (b * c) GaugeGroup.z
+    rw [pow_succ', mul_assoc, Nat.cast_succ]
+    dsimp only [c] at h tri
+    linarith
+
 theorem HolonomyBounds.power (hc : HolonomyBounds K θ d H)
-    (hK : 0 < K) (htap : NearbySliceHolonomy p r H (η/2))
-    (hs : BoundedHomotopies p r θ d (η/2/K)) :
-    CorePowerBounds p (corePair H) η := by
+    (hK : 0 < K) (hη : 0 < η) (htap : NearbySliceHolonomy p r H η)
+    (hs : BoundedHomotopies p r θ d (η / K)) (hbend : CoreHomotopyBound p θ d (η / K)) :
+    CorePowerBounds p (corePair H) ((2 * p.index + 3) * η) := by
   obtain ⟨o, h1, h2⟩ := htap
   have sweep (a b : ℝ) (ha : |a| ≤ 1) (hb : |b| ≤ 1)
       (ha0 : (a : UnitAddCircle) = 0) (hb0 : (b : UnitAddCircle) = 0)
       (c : GaugeGroup) (hcen : ∀ g, Commute c g)
-      (near : dist (H (slice p r ∘ short o a b)) c ≤ η/2) :
-      dist (H (target p a b)) c ≤ η := by
+      (near : dist (H (slice p r ∘ short o a b)) c ≤ η) :
+      dist (H (target p a b)) c ≤ 2 * η := by
     obtain ⟨γ, hγ, start, finish, loop, cost⟩ := hs o ha hb ha0 hb0
     have strip := (abs_le.mp (hc.strip γ c _ hγ loop hcen cost)).2
     rw [show (fun t => γ (0, t)) = slice p r ∘ short o a b from funext start,
@@ -121,19 +130,26 @@ theorem HolonomyBounds.power (hc : HolonomyBounds K θ d H)
     linarith
   rw [← short_one] at h1
   rw [← short_two] at h2
-  constructor
-  · have h := sweep 1 0 (by simp) (by simp) (by simp) (by simp)
-      _ (fun g => (GaugeGroup.commute_z g).symm) h1
-    rwa [target_one, hc.repeatA, zpow_natCast] at h
-  · have h := sweep 0 1 (by simp) (by simp) (by simp) (by simp)
+  have central := fun g => (GaugeGroup.commute_z g).symm
+  have near := sweep 1 0 (by simp) (by simp) (by simp) (by simp) _ central h1
+  have second : dist (corePair H).2 1 ≤ 2 * η := by
+    simpa only [target_two, corePair] using sweep 0 1 (by simp) (by simp) (by simp) (by simp)
       _ (fun g => Commute.one_left g) h2
-    rw [target_two] at h
-    exact h
+  have word : dist (H (concatenatedCoreLoop p)) GaugeGroup.z ≤ 3 * η := by
+    by_cases hp : p.index = 0
+    · rw [concatenatedCoreLoop, ite_eq_left hp]; linarith
+    rw [concatenatedCoreLoop, ite_eq_right hp]
+    have strip := (abs_le.mp (hc.strip _ _ _ (smooth_coreLoopHomotopy p).smoothOn
+      (coreLoopHomotopy_closed p) central (hbend hp))).2
+    rw [coreLoopHomotopy_zero, mul_div_cancel₀ _ hK.ne'] at strip
+    linarith
+  rw [hc.concatenated_loop] at word
+  exact ⟨(dist_le_dist_pow_mul_add second p.index).trans (by linarith), second.trans (by gcongr; linarith)⟩
 
 end
 
 /-!
-## Universal strip control constant
+## A uniform bound for strip transport
 -/
 section
 
@@ -145,27 +161,23 @@ open Monopole
 variable {Z E : Type} [TopologicalSpace Z] [Space Z] [Model Z E]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Universal cost-to-holonomy constant. -/
+/-- A uniform bound on the change in holonomy per unit of curvature cost. -/
 def HolonomyConstant (K : ℝ) : Prop :=
   ∀ {X : MeasuredManifold.{0} E4}
     {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {T : FrameTest X DiskBundle},
     q.RegularBackground B.rotationBundle → B.Regular ⊤ → B.SmoothConfig ⊤ z → T.Regular B → T.dom = univ →
     HolonomyBounds K (T.θ q.solderForm) (curv q B z ∘ T.f) (T.holonomy B z)
 
-theorem lower_xsm {B : Bundle Z SpinGaugeGroup} {z : Configuration Z} (h : B.SmoothConfig ⊤ z) :
+theorem smoothConfig_zero_of_top {B : Bundle Z SpinGaugeGroup} {z : Configuration Z} (h : B.SmoothConfig ⊤ z) :
     B.SmoothConfig 0 z :=
   fun x => ⟨SmoothWithin.of_le (h x).1 le_top, SmoothWithin.of_le (h x).2 le_top⟩
 
-theorem exists_control : ∃ K > 0, HolonomyConstant K := by
+theorem exists_holonomyConstant : ∃ K > 0, HolonomyConstant K := by
   obtain ⟨K, hK, strip⟩ := FrameTest.strip
   refine ⟨K, hK, ?_⟩
   intro X q B z T hq hB hz hT hu
   constructor
-  · intro n
-    exact holonomy_repeat uniqueDiffOnLeaves_univ
-      (co_of_xSm (lower_xsm (hT.configuration_univ hu hB hz)))
-      (DiskBundle.smooth_core.comp CoreTorus.smooth_loopA)
-      (fun _ => mem_univ _) periodicA n
+  · exact holonomy_concatenatedCoreLoop (co_of_xSm (smoothConfig_zero_of_top (hT.configuration_univ hu hB hz)))
   · intro γ c M hγ loop hcen cost
     simpa using strip hB hz hq hT zero_le_one hγ
       (by rw [hu]; exact mapsTo_univ _ _)
@@ -174,11 +186,7 @@ theorem exists_control : ∃ K > 0, HolonomyConstant K := by
 end
 
 /-!
-## Tap conversion
-
-A corridor estimate concerns the two short periods on its terminal seam in
-the periodic (untwisted) frame. Convert to global-frame holonomies in disk bundle
-via a belt reference.
+## Conversion to a periodic frame
 -/
 section
 
@@ -190,8 +198,7 @@ open Monopole
 
 variable {X : MeasuredManifold.{0} E4}
 
-/-- Enough to find a tap basepoint: small holonomy in the frame untwisted
-from disk bundle. -/
+/-- A basepoint on a torus slice with small holonomy in the periodic frame. -/
 def Samples (p : Slope) (r : ℝ)
     (θ : Solder X E4) (B : Bundle X SpinGaugeGroup) (z : Configuration X)
     (T : FrameTest X DiskBundle) (η : ℝ) : Prop :=
@@ -208,7 +215,9 @@ theorem Samples.nearbySliceHolonomy {p : Slope} {r η : ℝ}
     (hs : Samples p r θ B z T η) :
     NearbySliceHolonomy p r (T.holonomy B z) η := by
   obtain ⟨t, ht⟩ := p.labels_nonempty
-  have hroot : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z := Slope.root_labels ht
+  -- The collar gauge gives a periodic lift of the frame change to SpinGaugeGroup.
+  -- Its central factor contributes the power of GaugeGroup.z to the holonomy.
+  have hroot : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z := Slope.root_labels ht
   let k : Tor3 → SpinGaugeGroup := fun y => (DiskBundle.collar p t (y 1))⁻¹
   have hk : Smooth ⊤ k := SmoothGroup.smooth_inv.comp ((DiskBundle.smooth_collar hroot).comp (smooth_apply _))
   have hm : ∀ y, slice p r y ∈ T.dom := by rw [hu]; exact fun _ => trivial
@@ -226,7 +235,7 @@ theorem Samples.nearbySliceHolonomy {p : Slope} {r η : ℝ}
 
   obtain ⟨o, ho⟩ := hs U (hS.reframe hk.smoothOn) rfl rfl hrot
   apply NearbySliceHolonomy.of_periodic o (fun v => U.holonomy B z (yLoop v o)) ho
-  obtain ⟨g, hg⟩ := DiskBundle.holonomy_collar hroot (lower_xsm (hS.configuration_univ rfl hB hz)) o
+  obtain ⟨g, hg⟩ := DiskBundle.holonomy_collar hroot (smoothConfig_zero_of_top (hS.configuration_univ rfl hB hz)) o
   refine ⟨g, fun v => ?_⟩
   rw [← hT.holonomy_pull hsl hm (smooth_yLoop v o).smoothOn]
   change holonomy ((S.reframe k).configuration B z).A _ = _
@@ -236,9 +245,7 @@ theorem Samples.nearbySliceHolonomy {p : Slope} {r η : ℝ}
 end
 
 /-!
-## Core control
-
-Combines corridor transport with tap conversion and strip cost.
+## Control along a path to the core
 -/
 section
 
@@ -247,26 +254,29 @@ open Manifolds TorusCap
 open scoped Yamabe.NormedInstances
 open Monopole TorusCap.Marking
 
-def CoreHolonomyTransfer (L η δ R : ℝ) : Prop :=
+def CoreHolonomyTransfer (p : Slope) (L η δ R : ℝ) : Prop :=
   ∀ {X : MeasuredManifold.{0} E4} [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
     {o : Orientation X} {b : HybridGeometry X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
     {A C t ε : ℝ} {j : DiskBundle → X} {r : DiskBundle → SO4} {v : DiskBundle → SpinGaugeGroup}
-    {p : Slope} {θ : Solder DiskBundle E4},
+    {θ : Solder DiskBundle E4},
     Energy.EstimateHypotheses b o q B z A C t → Energy.EnergyBounds b q B z L ε → ε ≤ Real.exp (-R) →
     Smooth ⊤ j → Clutching.MarkedFillings.IsMark j r B v → Solder.rotate r (q.solderForm.pull j) = θ →
+    CoreHomotopyBound p θ (curv q B z ∘ j) δ →
     CoreConnection p o b R j θ (curv q B z ∘ j) δ →
     let pair := Label.holonomyPair (restriction j B v z)
     CorePowerBounds p pair η ∧ pair ∈ Label.window p
 
-theorem bridge (L : ℝ) {η : ℝ} (hη : 0 < η) :
-    ∃ δ > 0, ∀ᶠ R in atTop, CoreHolonomyTransfer L η δ R := by
-  obtain ⟨K, hK, hC⟩ := exists_control
-  obtain ⟨w, hw, window⟩ := Label.window_buffer
+theorem exists_coreHolonomyTransfer (p : Slope) (L : ℝ) {η : ℝ} (hη : 0 < η) :
+    ∃ δ > 0, ∀ᶠ R in atTop, CoreHolonomyTransfer p L η δ R := by
+  obtain ⟨K, hK, hC⟩ := exists_holonomyConstant
+  obtain ⟨w, hw, window⟩ := Label.window_buffer p
   let e := min η w
   have he : 0 < e := lt_min hη hw
-  refine ⟨e/2/K, by positivity, ?_⟩
-  filter_upwards [TorusAnnulus.small L (half_pos he)] with R small
-  intro X _ _ _ o b q B z A C t ε j r v p θ ready faint hε hj mark hθ trail
+  let a : ℝ := 2 * p.index + 3
+  have ha : 0 < a := by unfold a; positivity
+  refine ⟨e / a / K, by positivity, ?_⟩
+  filter_upwards [TorusAnnulus.small L (div_pos he ha)] with R small
+  intro X _ _ _ o b q B z A C t ε j r v θ ready faint hε hj mark hθ bend trail
   let T : FrameTest X DiskBundle := ⟨univ, j, v⟩
   have hT : T.Regular B := ⟨uniqueDiffOnLeaves_univ, hj.smoothOn, fun y _ => mark.sm y⟩
   have hTθ : T.θ q.solderForm = θ := by
@@ -274,26 +284,27 @@ theorem bridge (L : ℝ) {η : ℝ} (hη : 0 < η) :
     have hr : r = fun y => SpinGaugeGroup.rot (v y) := (funext mark.rot).symm
     rw [hr]
     rfl
-  rw [← hTθ] at trail
+  rw [← hTθ] at trail bend
   obtain ⟨u, c, hc, hatt, cheap⟩ := trail
-  have hs : Samples p u q.solderForm B z T (e/2) := by
+  have hs : Samples p u q.solderForm B z T (e / a) := by
     intro S hS hu hf hframe
     refine small ready faint hε hc hS hu ?_ ?_
     · rw [hf]; exact hatt.points
     · intro y v
       apply (SO4.val (DiskBundle.shift p (y 1))).injective
       rw [← hframe, hatt.shift]
-  have hpow : CorePowerBounds p (Label.holonomyPair (restriction j B v z)) e :=
-    (hC ready.associatedEquation.good ready.bundle ready.config hT rfl).power hK
+  have hpow : CorePowerBounds p (Label.holonomyPair (restriction j B v z)) e := by
+    rw [← mul_div_cancel₀ e ha.ne']
+    exact (hC ready.associatedEquation.good ready.bundle ready.config hT rfl).power hK (div_pos he ha)
       (hs.nearbySliceHolonomy (smooth_slice (tube_identities.so_ann p) hatt.radius)
-        ready.bundle ready.config hT rfl) cheap
+        ready.bundle ready.config hT rfl) cheap bend
   have hbuf := hpow.mono (min_le_right _ _)
-  exact ⟨hpow.mono (min_le_left _ _), window p _ hbuf.1 hbuf.2⟩
+  exact ⟨hpow.mono (min_le_left _ _), window _ hbuf.1 hbuf.2⟩
 
 end
 
 /-!
-Pull a smooth solder to Euclidean source; no injectivity assumed.
+## Pullback of the coframe to a subset of a normed space
 -/
 section
 
@@ -317,7 +328,7 @@ theorem solder_flatSource {θ : Solder X V} (h : θ.Regular 1 ⊤)
 end
 
 /-!
-The endpoint estimate.
+## The two endpoint estimates
 -/
 section
 
@@ -326,42 +337,51 @@ open Manifolds TorusCap
 open scoped Yamabe.NormedInstances
 open Monopole TorusCap.Marking
 
-private lemma continuousOn_cover (p : Slope) :
-    ContinuousOn (Solder.pullWithin (endCover p) endDom (DiskBundle.coframe p)) endDom :=
-  (solder_flatSource (coframe_identities.goodVB p)
-    (so_endCover p (tube_identities.so_ann p)) ud_endDom).continuousOn
+private lemma exists_sweep_and_homotopy_threshold (p : Slope) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ σ > 0, ∀ d : DiskBundle → ℝ, (∀ x, 0 ≤ d x) → (∀ x, d x ≤ σ) →
+      BoundedHomotopies p 1 (DiskBundle.coframe p) d δ ∧ CoreHomotopyBound p (DiskBundle.coframe p) d δ := by
+  have good := coframe_identities.goodVB (n := ⊤) p
+  have smooth := so_endCover p (tube_identities.so_ann p)
+  obtain ⟨u, hu, h⟩ := end_threshold p smooth
+    (solder_flatSource good smooth ud_endDom).continuousOn hδ
+  obtain ⟨v, hv, h'⟩ := exists_coreHomotopy_threshold p _
+    (solder_flatSource good (smooth_coreLoopHomotopy p).smoothOn (uniqueDiffOnLeaves_selfModel.mpr ud_square)).continuousOn hδ
+  exact ⟨min u v, lt_min hu hv, fun d hd hs =>
+    ⟨h d hd fun x => (hs x).trans (min_le_left ..),
+     h' d fun x => (hs x).trans (min_le_right ..)⟩⟩
 
-private lemma attaches {s : CountTransfer} (hs : s.Compatible) (p : Slope)
+private lemma attaches {s : CountTransfer} (hs : s.Compatible) (p : FillingSide)
     {c : TorusAnnulus (s.filling p)} (hc : c.Matches (s.glue p).tube) :
-    Attached p 1 c (s.glue p).right (DiskBundle.coframe p) := by
-  refine attached_end hc (tube_identities.good p).smoothOn ?_ ?_
+    Attached (s.slope p) 1 c (s.glue p).right (DiskBundle.coframe (s.slope p)) := by
+  refine attached_end hc (tube_identities.good (s.slope p)).smoothOn ?_ ?_
   · intro y v
-    rw [coframe_identities.pull_tube ((DiskBundle.tube p).centralSlice_domain y)]
+    rw [coframe_identities.pull_tube ((DiskBundle.tube (s.slope p)).centralSlice_domain y)]
     rfl
   · intro y
     rw [← hs.right_collar p]
     exact (s.glue p).right_mid y
 
-private lemma capFrame {s : CountTransfer} (hs : s.Compatible) (p : Slope) :
-    Solder.rotate (s.capGauge p) ((s.equation p).solderForm.pull (s.glue p).right) = DiskBundle.coframe p :=
+private lemma capFrame {s : CountTransfer} (hs : s.Compatible) (p : FillingSide) :
+    Solder.rotate (s.capGauge p) ((s.equation p).solderForm.pull (s.glue p).right) = DiskBundle.coframe (s.slope p) :=
   congrArg Equation.solderForm (hs.equation_on_cap p)
 
-theorem eventually_endpointHolonomyBounds (L : ℝ) {η : ℝ} (hη : 0 < η) :
-    ∃ δ > 0, ∀ᶠ R in atTop, EndpointHolonomyBounds L η δ R := by
-  obtain ⟨cost, hcost, e⟩ := bridge L hη
-
-  obtain ⟨curvature, hcurvature, cheap⟩ := end_threshold
-    (fun p => so_endCover p (tube_identities.so_ann p)) continuousOn_cover hcost
-  obtain ⟨δ, hδ, small⟩ := Seam.exists_cap_small L hcurvature
+theorem _root_.OAI.Yamabe.Localization.Holonomy.eventually_endpointHolonomyBounds (j : ℕ) (L : ℝ) {η : ℝ} (hη : 0 < η) :
+    ∃ δ > 0, ∀ᶠ R in atTop, EndpointHolonomyBounds j L η δ R := by
+  choose cost hcost reach using fun p => exists_coreHolonomyTransfer (FillingSide.slope j p) L hη
+  choose σ hσ cheap using fun p => exists_sweep_and_homotopy_threshold (FillingSide.slope j p) (hcost p)
+  obtain ⟨δ, hδ, small⟩ := Seam.exists_cap_small j L (lt_min (hσ .old) (hσ .new))
   refine ⟨δ, hδ, ?_⟩
-  filter_upwards [e] with R step
-  intro s p b B v z A C t ε hs mark ready faint hε he dim
+  filter_upwards [eventually_all.mpr reach] with R step
+  intro s p b B v z A C t ε hj hs mark ready faint hε he dim
+  subst j
   obtain ⟨c, hc, hm⟩ := he
-  obtain ⟨⟨power, one⟩, window⟩ := step ready faint hε
+  have bound := small s p B v z rfl hs mark ready.config ready.op dim
+  have hmin : min (σ .old) (σ .new) ≤ σ p := by cases p <;> simp
+  obtain ⟨straight, bend⟩ := cheap p (curv (s.equation p) B z ∘ (s.glue p).right)
+    (fun _ => curv_nonneg ..) (fun w => (bound w).trans hmin)
+  obtain ⟨⟨power, one⟩, window⟩ := step p ready faint hε
     (hs.glue p).smooth_right mark.isMark (capFrame hs p)
-    ⟨1, c, hc, attaches hs p hm,
-      cheap p _ (fun _ => curv_nonneg ..)
-        (small s p B v z hs mark ready.config ready.op dim)⟩
+    bend ⟨1, c, hc, attaches hs p hm, straight⟩
   exact ⟨power, one, window⟩
 
 end
@@ -369,13 +389,15 @@ end
 end Yamabe.Localization.Holonomy.CoreEstimates
 
 end
+
 end OAI
 
 namespace OAI
 
-/-! Core holonomy bounds from the estimates in the rescaled chart. -/
+/-!
+## Estimates along the original filling
+-/
 
-set_option autoImplicit false
 set_option maxSynthPendingDepth 8
 
 namespace Yamabe.Localization.Holonomy.CoreEstimates
@@ -383,50 +405,16 @@ namespace Yamabe.Localization.Holonomy.CoreEstimates
 open Filter
 open scoped Yamabe.NormedInstances
 
-public theorem eventually_coreHolonomyBounds {coreModel : CoreModel} (g : coreModel.Regular)
+public theorem _root_.OAI.Yamabe.Localization.Holonomy.eventually_coreHolonomyBounds
+    {coreModel : CoreModel} (g : coreModel.Regular)
     {A : ℝ} (_ : 1 ≤ A) (T L : ℝ) :
     ∀ᶠ R in atTop, CoreHolonomyBounds coreModel A T L R := by
-  obtain ⟨δ,hδ,h⟩ := bridge L one_pos
-  filter_upwards [h,micro_budget g A T L hδ] with R step hb
+  obtain ⟨δ, hδ, h⟩ := exists_coreHolonomyTransfer .old L one_pos
+  filter_upwards [h, micro_budget g A T L hδ] with R step hb
   intro X _ _ _ o b j r q B v z C t ε hot hj inj mark e d hε ht hc
-  exact (step e d hε hj mark rfl (old_trail g hb hj inj mark.sm e d hε ht hc)).2
+  exact (step e d hε hj mark rfl (fun h => (h rfl).elim)
+    (old_trail g hb hj inj mark.sm e d hε ht hc)).2
 
 end Yamabe.Localization.Holonomy.CoreEstimates
-
-end OAI
-
-namespace OAI
-
-/-!
-# Core window via corridor and pocket
-
-In both applications the corridor carries short holonomies to an outer
-torus of the core region. Straight strips carry these to powers of core
-holonomies. At the endpoints this region has fixed geometry; along the
-path we first apply small energy regularity in physical pocket charts.
--/
-
-set_option autoImplicit false
-
-public noncomputable section
-
-namespace Yamabe.Localization.Holonomy
-
-open Filter Set Topology
-open Manifolds TorusCap
-open scoped Yamabe.NormedInstances
-
-theorem eventually_endpointHolonomyBounds (L : ℝ) {η : ℝ} (hη : 0 < η) :
-    ∃ δ > 0, ∀ᶠ R in atTop, EndpointHolonomyBounds L η δ R :=
-  CoreEstimates.eventually_endpointHolonomyBounds L hη
-
-theorem eventually_coreHolonomyBounds {coreModel : CoreModel} (hCoreModel : coreModel.Regular)
-    {A : ℝ} (hA : 1 ≤ A) (T L : ℝ) :
-    ∀ᶠ R in atTop, CoreHolonomyBounds coreModel A T L R :=
-  CoreEstimates.eventually_coreHolonomyBounds hCoreModel hA T L
-
-end Yamabe.Localization.Holonomy
-
-end
 
 end OAI

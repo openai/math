@@ -11,36 +11,31 @@ import OAI.Yamabe.FillingGroup.Triviality
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.FinCases
 
-namespace OAI
-
 /-!
-# Assembling the topology
+# Simple connectivity of the corner fillings
 
-We read off all necessary word relations in the path presentation and assemble the
-recognition proof.
-
-* Condense the group calculation in terms of weight relations.
-* Non-peripheral relations from the path presentation. (See the imported file
-  for the two peripheral relations.)
-* Exterior facts.
-* Apply the simple connectivity criterion to the double filling.
+The horizontal frames on the exterior give a system of transition
+functions. The seam relations and the two peripheral relations make
+their values satisfy the filling group presentation. Triviality of
+that group forces trivial holonomy and hence simple connectivity.
 -/
+
+namespace OAI
 
 noncomputable section
 
 /-!
-## Killing the weight system
+## The group presentation in terms of transition functions
 
-Bridge from the path presentation's block and jump labels to the group presentation
-in the seed. Polarizing all seams first→second reverses the last three
-seam generators; otherwise this is the manuscript presentation literally.
+Orienting each seam from the first face to the second reverses the
+last three seam generators.
 -/
 
 namespace Yamabe.Surgery.Holonomy.Weights
 
 variable {G : Type} [Group G] (w : Weights G)
 
-private structure Relations : Prop where
+private structure Relations (j : ℕ) : Prop where
   fiber (e : Seam) :
     w.first e * w.seam e = w.seam e * w.second e.dst ^ (-e.sign)
   base (s : Sector) (ok : slit s = false) :
@@ -51,7 +46,8 @@ private structure Relations : Prop where
   arc :
     w.first ⟨false, 2⟩ * (w.seam ⟨false, 0⟩)⁻¹ * w.second ⟨false, 2⟩ * w.seam ⟨false, 0⟩ *
       w.seam ⟨false, 2⟩ * w.second ⟨true, 0⟩ = 1
-  corner : (w.seam ⟨false, 2⟩ * w.seam ⟨true, 2⟩) ^ 3 * w.first ⟨false, 2⟩ ^ 4 = 1
+  corner : (w.seam ⟨false, 2⟩ * w.seam ⟨true, 2⟩) ^ (8 * j + 3) *
+    w.first ⟨false, 2⟩ ^ (11 * j + 4) = 1
 
 open Yamabe.FillingGroup
 
@@ -124,7 +120,7 @@ private theorem letter_writing (g m : G) (n : ℤ) :
   · subst n; simp
   · rfl
 
-variable {w} (h : w.Relations)
+variable {w} {j : ℕ} (h : w.Relations j)
 include h
 
 private theorem baseWord (s : Sector) (ok : slit s = false := by decide) :
@@ -154,8 +150,9 @@ private theorem fiberRev (e : Seam) :
     rw [← h.fiber]
     group
   rw [hx]
-  rcases e.sign_cases with H|H <;> rw [H] <;> group
+  rcases e.sign_cases with H | H <;> rw [H] <;> group
 
+-- Continue for n more crossings in the corner cycle.
 private def iterateCrossings (w : Weights G) : ℕ → G → Sector → G
   | 0, g, _ => g
   | n + 1, g, s => iterateCrossings w n (thenJump w g s) s.next
@@ -180,7 +177,7 @@ private theorem vertexWord (s : Sector) (n : ℕ)
   conv => lhs; rhs; rw [← hFinal]
   rw [go _ _ _ (next _ hOrd), one_mul, hp s hOrd, forward_eq, jump, ite_eq_right hsec, mul_one]
 
-private theorem relators : ∀ r, word w.gen r = 1
+private theorem relators : ∀ r, word w.gen r j = 1
   | .abc => w.first_mul false
   | .pantsDEF => w.second_mul false
   | .ghi => cyclicWord (w.second_mul true)
@@ -229,20 +226,21 @@ private theorem relators : ∀ r, word w.gen r = 1
   | .yVVW => vertexWord h ⟨⟨false, 2⟩, 1⟩ 3
   | .arc => h.arc
   | .corner => by
-    change (w.seam ⟨false, 2⟩ * (w.seam ⟨true, 2⟩)⁻¹⁻¹) ^ 3 * w.first ⟨false, 2⟩ ^ 4 = 1
+    change (w.seam ⟨false, 2⟩ * (w.seam ⟨true, 2⟩)⁻¹⁻¹) ^ (8 * j + 3) *
+      w.first ⟨false, 2⟩ ^ (11 * j + 4) = 1
     rw [inv_inv]
     exact h.corner
 
 private theorem Relations.trivial :
     (∀ e, w.first e = 1) ∧ (∀ e, w.second e = 1) ∧ (∀ e, w.seam e = 1) := by
-  have ck : ∀ r ∈ Yamabe.FillingGroup.relators, FreeGroup.lift w.gen r = 1 := by
+  have ck : ∀ r ∈ Yamabe.FillingGroup.relators j, FreeGroup.lift w.gen r = 1 := by
     rintro _ ⟨r, rfl⟩
     rw [map_word, show FreeGroup.lift w.gen ∘ FreeGroup.of = w.gen from
       funext fun _ => FreeGroup.lift_apply_of]
     exact relators h _
   have k (r : Generator) : w.gen r = 1 := by
     rw [← PresentedGroup.toGroup.of ck,
-      fillingGroup_trivial.elim (PresentedGroup.of r) 1, map_one]
+      (fillingGroup_trivial j).elim (PresentedGroup.of r) 1, map_one]
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨_ | _, i⟩ <;> fin_cases i
     · exact k .a
@@ -271,7 +269,7 @@ end Yamabe.Surgery.Holonomy.Weights
 /-!
 ## The non-peripheral relations
 
-Apply the path presentation at interior points of seams to get the fiber and
+Apply the frame relations at interior points of seams to get the fiber and
 base relations, and at ordinary corner basepoints to get the vertex
 compatibility relation.
 -/
@@ -296,6 +294,9 @@ private theorem jump_zero (s : Sector) :
   rw [jump L s _ _ (by intro; norm_num)]
   simp [arrival]
 
+-- Read off the fiber conjugation at the first corner sector of the seam,
+-- where there is no arm correction. Compare at angles (0,0) and (1,0);
+-- these differ by a fiber turn on each side (−sign turns on arrival).
 private theorem fiber_relation (e : Seam) :
     L.first e * L.seam e = L.seam e * L.second e.dst ^ (-e.sign) := by
   let s : Sector := ⟨e, 0⟩
@@ -313,6 +314,8 @@ private theorem fiber_relation (e : Seam) :
   apply mul_right_cancel (b := c)
   rw [mul_assoc, ← h0, ← h1, jump L s _ _ (by intro; norm_num), hd, h2, mul_assoc]
 
+-- When there is no slit in the base angle here, compare at (0,0) and
+-- (−twist,1); after the seam crossing the difference touches only one cuff.
 private theorem base_relation (s : Sector) (ok : slit s = false) :
     L.second ⟨s.edge.block, s.cuff⟩ *
       L.first s.edge ^ (-(s.edge.twist s.cuff)) * L.jump s =
@@ -350,9 +353,9 @@ end Yamabe.Surgery.Holonomy
 /-!
 ## Exterior facts
 
-We are in M₀, looking at the exterior: complement of the two original cores.
+We are in `blockManifold`, looking at the exterior: complement of the two original cores.
 This section puts points into the exterior. The assembly will transport the set
-along markings and use these facts just in M₀.
+along markings and use these facts just in `blockManifold`.
 -/
 
 namespace Yamabe.Surgery.Holonomy
@@ -416,6 +419,9 @@ private theorem torus_preimage {z : BlockPoint} (hz : z ∈ core) (h : blockMap 
     ∃ (s : Sector) (x : CornerCoord), s.fan = 4 ∧ OnCore x ∧ z = sectorMap s x :=
   (blockMap_mem_exceptionalChart_core hz).mp (torus_subset h)
 
+-- Match the frame relations hypothesis: the open block stratum is in S and so are
+-- the open seams away from the slit. Exclude the corner torus just by being
+-- off the corner strata; exclude the arc core by the tube specification.
 private theorem exterior_facts : ExteriorFacts exterior where
   inside z hz := by
     refine ⟨tube_spec.interior hz, ?_⟩
@@ -467,7 +473,7 @@ end Yamabe.Surgery.Holonomy
 /-!
 ## Simple connectivity and recognition
 
-Work in M₀ to read off all flat holonomy by the path presentation, but assuming
+Work in `blockManifold` to read off all flat holonomy by the frame relations, but assuming
 pullbacks across both twisted tubes extend. This kills all such holonomy
 by the weight relations. Thus the simple connectivity criterion for
 the twice surgered manifold applies.
@@ -477,46 +483,47 @@ namespace Yamabe.Surgery.Holonomy
 
 open ExceptionalCap DiscreteConnection Drilling
 
-/-- The second surgery's tube expressed in the marking by M₀. -/
+variable (j : ℕ)
+
+/-- The second surgery's tube expressed in the marking by `blockManifold`. -/
 private theorem tube (x : AmbientCapPoint) :
-    surgery.tube x = ArcTorus.operation.mark (capped 1 exceptionalChart.raw x) :=
+    (surgery j).tube x = ArcTorus.operation.mark (capped 1 exceptionalChart.raw x) :=
   rfl
 
 private theorem corner_core (x : blockManifold) :
-    ArcTorus.operation.mark x ∈ surgery.core ↔ x ∈ torus := by
+    ArcTorus.operation.mark x ∈ (surgery j).core ↔ x ∈ torus := by
   constructor
   · rintro ⟨w, hw, h⟩
     rw [tube] at h
     exact ⟨w, hw, ArcTorus.operation.mark.injective h⟩
   · rintro ⟨w, hw, rfl⟩
-    exact ⟨w, hw, tube w⟩
+    exact ⟨w, hw, tube j w⟩
 
-/-- Every flat discrete connection on the double filling admits a horizontal section. -/
-public theorem simplyConnected_filling : SimplyConnectedSpace filledManifold := by
-  let := euler_connected
+public theorem simplyConnected_filling : SimplyConnectedSpace (filledManifold j) := by
+  let := euler_connected j
   refine TorusSurgery.simply_after_two
     ArcTorus.surgery_good ArcTorus.operation.isMarking TorusSurgery.thin_arc
-    surgery_good operation.isMarking TorusSurgery.thin_corner
-    (fun z hz h => arc_not_torus z hz ((corner_core _).mp h))
+    (surgery_good j) (operation j).isMarking TorusSurgery.thin_corner
+    (fun z hz h => arc_not_torus z hz ((corner_core j _).mp h))
     exterior ?_ ?_
   · ext x
     change (x ∉ ArcTorus.coreTorus ∧ x ∉ torus) ↔
-      (x ∉ ArcTorus.coreTorus ∧ ArcTorus.operation.mark x ∉ surgery.core)
+      (x ∉ ArcTorus.coreTorus ∧ ArcTorus.operation.mark x ∉ (surgery j).core)
     rw [corner_core]
   · intro G _ A hext harc hcorner
-    have heq : (ArcTorus.operation.mark.symm ∘ surgery.tube ∘ surgery.twist) =
-        (capped 1 exceptionalChart.raw ∘ cornerTwist) := by
+    have heq : (ArcTorus.operation.mark.symm ∘ (surgery j).tube ∘ (surgery j).twist) =
+        (capped 1 exceptionalChart.raw ∘ cornerTwist j) := by
       funext x
       rw [Function.comp_apply, Function.comp_apply, tube, Equiv.symm_apply_apply]
       rfl
     rw [heq] at hcorner
     obtain ⟨L⟩ := exists_pathRelations exterior_facts hext
-    have hr : L.toWeights.Relations := {
+    have hr : L.toWeights.Relations j := {
       fiber := fiber_relation L
       base := base_relation L
       vertex := exists_vertex_labels L exterior_vertex
       arc := Join.arc_relation L exterior_arc harc
-      corner := Quarter.corner_relation L arcFillingChart.pos exterior_corner hcorner
+      corner := Quarter.corner_relation j L arcFillingChart.pos exterior_corner hcorner
     }
     obtain ⟨h1, h2, h3⟩ := hr.trivial
     exact L.solve h1 h2 h3

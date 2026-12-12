@@ -31,6 +31,8 @@ cp Paper.pdf ../paper.pdf
 @misc{OAI:VP-and-VNP-are-different-November-23-2026,
   author = {{OpenAI}},
   title = {{VP and VNP are different}},
+  howpublished = {OpenAI Math Release preprint
+                  \href{https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf}{OAI:VP-and-VNP-are-different-November-23-2026}},
   year = {2026},
   note = {November 23 edition}
 }

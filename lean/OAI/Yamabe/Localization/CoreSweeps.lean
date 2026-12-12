@@ -14,13 +14,13 @@ import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import OAI.Yamabe.TorusCap.DiskBundleGeometry.Algebra
 
-namespace OAI
-
 /-!
-# Geometry and sweeps
+Homotopies from short periods on a torus slice to loops on the core. Local coordinates bound
+the two derivatives of each homotopy and hence its curvature cost.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 set_option maxSynthPendingDepth 8
 
 @[expose] public noncomputable section
@@ -28,11 +28,7 @@ set_option maxSynthPendingDepth 8
 namespace Yamabe.Localization.Holonomy.CoreEstimates
 
 /-!
-## Core ball geometry and straight strips
-
-The pocket at tangential scale h. Centers in a bounded box; uniform
-injective-ball radius linear in h. The short periods y and z swept
-straight to twice-a and b have straight physical lifts in this box.
+## Injectivity on core balls
 -/
 section
 
@@ -113,7 +109,7 @@ lemma ball_tube {w : E4} (hw : w ∈ box c C h) :
     Metric.ball w (step c C * h) ⊆ tube c := by
   intro x hx
   rw [Metric.mem_ball, dist_eq_norm] at hx
-  have hd := (normal_le (x-w)).trans_lt (hx.trans_le q.radius_le)
+  have hd := (normal_le (x - w)).trans_lt (hx.trans_le q.radius_le)
   rw [map_sub, Prod.fst_sub] at hd
   change ‖(channels x).1‖ < c
   calc
@@ -129,7 +125,7 @@ private lemma tangent_close {w x y : E4} (hx : x ∈ Metric.ball w (step c C * h
   rw [dist_eq_norm] at hd
   rw [← map_sub, ← Prod.snd_sub, ← map_sub]
   calc
-    _ ≤ ‖M.symm.toContinuousLinearMap‖ * ‖(channels (x-y)).2‖ :=
+    _ ≤ ‖M.symm.toContinuousLinearMap‖ * ‖(channels (x - y)).2‖ :=
       M.symm.toContinuousLinearMap.le_opNorm _
     _ ≤ ‖M.symm.toContinuousLinearMap‖ * (step c C * h + step c C * h) := by
       gcongr
@@ -165,7 +161,7 @@ lemma ball_inj {w : E4} (hw : w ∈ box c C h) :
   rw [Prod.norm_def, Prod.fst_sub, Prod.snd_sub, Real.norm_eq_abs, Real.norm_eq_abs,
     max_le_iff] at hd
   have ha' := period_eq ha (by
-    rw [← mul_sub, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2)]
+    rw [← mul_sub, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     linarith [hd.1])
   have he : M.symm (channels x).2 = M.symm (channels y).2 :=
     Prod.ext (mul_left_cancel₀ (by norm_num) ha') (period_eq hb (hd.2.trans_lt (by norm_num)))
@@ -176,19 +172,20 @@ lemma ball_inj {w : E4} (hw : w ∈ box c C h) :
 
 end Scale
 
-/-- The period a·y+b·z, based at o. -/
+/-- For integer a and b: period a·y+b·z, based at o. -/
 def short (o : Tor3) (a b t : ℝ) : Tor3 :=
-  ![o 0, o 1 + ((t*a : ℝ) : UnitAddCircle), o 2 + ((t*b : ℝ) : UnitAddCircle)]
+  ![o 0, o 1 + ((t * a : ℝ) : UnitAddCircle), o 2 + ((t * b : ℝ) : UnitAddCircle)]
 
-/-- At the core this represents p.nat times a and b. -/
+/-- Corresponding period (p.multiplicity * a, b + p.index * a) on the core. -/
 def target (p : Slope) (a b t : ℝ) : DiskBundle :=
-  DiskBundle.core ((((p.nat : ℝ) * (t*a) : ℝ) : UnitAddCircle), ((t*b : ℝ) : UnitAddCircle))
+  DiskBundle.core ((((p.multiplicity : ℝ) * (t * a) : ℝ) : UnitAddCircle),
+    ((t * b + p.index * (t * a) : ℝ) : UnitAddCircle))
 
 private def period (M : TangentialFrame) (a b : ℝ) : E4 :=
   channels.symm (0, M (a, b))
 
 private lemma period_mul (M : TangentialFrame) (a b t : ℝ) :
-    t • period M a b = period M (t*a) (t*b) := by
+    t • period M a b = period M (t * a) (t * b) := by
   unfold period
   rw [← map_smul, Prod.smul_mk, smul_zero, ← map_smul]
   rfl
@@ -198,15 +195,17 @@ private lemma period_integer (M : TangentialFrame) {a b : ℝ}
     coreMap M (w + period M a b) = coreMap M w := by
   simp [coreMap, period, coreRaw, two_mul, ha, hb]
 
+/-- How to lift a point on a concentric torus, after lifting each
+of its three coordinates to a real number. -/
 private def start (M : TangentialFrame) (r x y z : ℝ) : E4 :=
-  channels.symm ((r : ℂ) * AddCircle.toCircle (((x/2 : ℝ) : UnitAddCircle)), M (x/2+y, z))
+  channels.symm ((r : ℂ) * AddCircle.toCircle (((x / 2 : ℝ) : UnitAddCircle)), M (x / 2 + y, z))
 
 private lemma start_normal (M : TangentialFrame) (r x y z : ℝ) :
     ‖(channels (start M r x y z)).1‖ = |r| := by
   simp [start]
 
 private lemma start_add (M : TangentialFrame) (r x y z a b : ℝ) :
-    start M r x y z + period M a b = start M r x (y+a) (z+b) := by
+    start M r x y z + period M a b = start M r x (y + a) (z + b) := by
   unfold start period
   rw [← map_add, Prod.mk_add_mk, add_zero, ← map_add, Prod.mk_add_mk, add_assoc]
 
@@ -225,12 +224,12 @@ private lemma core_start (M : TangentialFrame) {r : ℝ} (hr : r ∈ Ico (0 : �
     rw [mem_ofPred, start_normal, abs_of_nonneg hr.1]
     exact hr.2
   rw [coreMap_val M htube, DiskBundle.val_ann _ _ ⟨hr.1, hr.2.le⟩]
-  simp [start, DiskBundle.markedPolar, DiskBundle.polar, Slope.nat]
+  simp [start, DiskBundle.markedPolar, DiskBundle.polar, Slope.multiplicity, Slope.index]
 
   constructor
   · rw [mul_left_comm, ← Circle.coe_mul, ← AddCircle.toCircle_add,
       add_assoc, neg_add_cancel, add_zero]
-  · rw [show 2 * (x/2+y) = x + (y+y) by ring]
+  · rw [show 2 * (x / 2 + y) = x + (y + y) by ring]
     simp [two_smul]
 
 lemma representative (u : UnitAddCircle) :
@@ -254,12 +253,12 @@ private lemma period_bound {a b : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) :
     exact (M.toContinuousLinearMap.le_of_opNorm_le q.upper _).trans
       (mul_le_of_le_one_right (mul_nonneg q.CPos.le q.hPos.le) (max_le ha hb))
 
-lemma half_mem : c*h/2 ∈ Ioo (0 : ℝ) 1 :=
+lemma half_mem : c * h / 2 ∈ Ioo (0 : ℝ) 1 :=
   ⟨half_pos (mul_pos q.cPos q.hPos), q.half_le.trans_lt ((half_lt_self q.cPos).trans q.cLt)⟩
 
 private lemma start_bound {x y z : ℝ} (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : |z| ≤ 1) :
-    ‖start M (c*h/2) x y z‖ ≤ 4 * (C * h) := by
-  rw [show 4 * (C * h) = 2 * (C*h*2) by ring]
+    ‖start M (c * h / 2) x y z‖ ≤ 4 * (C * h) := by
+  rw [show 4 * (C * h) = 2 * (C * h * 2) by ring]
   apply norm_le
   · rw [start_normal, abs_of_pos q.half_mem.1]
     nlinarith [mul_le_mul_of_nonneg_right (q.cLt.le.trans q.constant_ge_one) q.hPos.le,
@@ -269,11 +268,12 @@ private lemma start_bound {x y z : ℝ} (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : 
     apply mul_le_mul_of_nonneg_left _ (mul_nonneg q.CPos.le q.hPos.le)
     rw [Prod.norm_def, max_le_iff, Real.norm_eq_abs, Real.norm_eq_abs]
     refine ⟨(abs_add_le _ _).trans ?_, hz.trans (by norm_num)⟩
-    rw [abs_div, abs_of_pos (by norm_num : (0:ℝ) < 2)]
+    rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     linarith
 
 end Scale
 
+/-- Sweep with starting point u and period v. -/
 def straight (u v : E4) (p : ℝ × ℝ) : E4 :=
   (1 - p.1) • u + p.2 • v
 
@@ -288,20 +288,20 @@ def Sweeps (p : Slope) (r : ℝ) (cover : E4 → DiskBundle) (K : Set E4) (D : �
       (∀ s, cover (straight u v (s, 1)) = cover (straight u v (s, 0)))
 
 theorem Scale.sweeps {c C h : ℝ} {M : TangentialFrame} (q : Scale c C h M) :
-    Sweeps .old (c*h/2) (coreMap M) (box c C h) (4*(C*h)) := by
+    Sweeps .old (c * h / 2) (coreMap M) (box c C h) (4 * (C * h)) := by
   intro o a b ha hb ha0 hb0
   obtain ⟨x, hx, ex⟩ := representative (o 0)
   obtain ⟨y, hy, ey⟩ := representative (o 1)
   obtain ⟨z, hz, ez⟩ := representative (o 2)
-  let u := start M (c*h/2) x y z
+  let u := start M (c * h / 2) x y z
   let v := period M a b
   have hu : ‖u‖ ≤ _ := q.start_bound hx hy hz
   have hv : ‖v‖ ≤ _ := q.period_bound ha hb
   refine ⟨u, v, hu, hv.trans (by linarith [norm_nonneg v]), ?_, ?_, ?_, ?_⟩
   · rintro ⟨s, t⟩ ⟨⟨hs, hs'⟩, ⟨ht, ht'⟩⟩
-    have h1 : |1-s| ≤ 1 := by rw [abs_of_nonneg (sub_nonneg.mpr hs')]; exact sub_le_self _ hs
+    have h1 : |1 - s| ≤ 1 := by rw [abs_of_nonneg (sub_nonneg.mpr hs')]; exact sub_le_self _ hs
     have h2 : |t| ≤ 1 := (abs_of_nonneg ht).trans_le ht'
-    change (1-s) • u + t • v ∈ _
+    change (1 - s) • u + t • v ∈ _
     constructor
     · apply (norm_add_le _ _).trans
       rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
@@ -320,7 +320,7 @@ theorem Scale.sweeps {c C h : ℝ} {M : TangentialFrame} (q : Scale c C h M) :
     simp [short, ex, ey, ez]
   · intro t
     simp only [straight, v, sub_self, zero_smul, zero_add, period_mul]
-    exact coreMap_core M _ _
+    simpa [period, target, Slope.index, Slope.multiplicity] using coreMap_core M (t * a) (t * b)
   · intro s
     simp only [straight, v, one_smul, zero_smul, add_zero]
     exact period_integer M ha0 hb0 _
@@ -328,7 +328,7 @@ theorem Scale.sweeps {c C h : ℝ} {M : TangentialFrame} (q : Scale c C h M) :
 end
 
 /-!
-Straight sweeps at both endpoints via polar annulus chart.
+## Endpoint homotopies
 -/
 section
 
@@ -350,7 +350,7 @@ theorem endBox_compact : IsCompact endBox :=
     (isClosed_Icc.preimage (E4.proj 0).continuous)
 
 private lemma sq_le_one {x : ℝ} (h : |x| ≤ 1) :
-    x^2 ≤ 1 := by rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg _) h
+    x ^ 2 ≤ 1 := by rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg _) h
 
 private lemma norm_mk {r x y z : ℝ} (hr : |r| ≤ 1) (hx : |x| ≤ 1)
     (hy : |y| ≤ 1) (hz : |z| ≤ 1) :
@@ -392,11 +392,7 @@ theorem end_sweeps (p : Slope) :
 end
 
 /-!
-## Straight sweeps give cheap homotopies
-
-Cost density is curvature size times both speeds. Conditions on a
-covering map, a limit on its speed scale and pointwise curvature control
-give homotopy bounds over both endpoint and path application.
+## Cost bounds
 -/
 section
 
@@ -406,7 +402,12 @@ open scoped Yamabe.NormedInstances
 
 abbrev square : Set (ℝ × ℝ) := Icc 0 1 ×ˢ Icc 0 1
 
-/-- Homotopies from short loops to core powers with bounded cost density. -/
+def StripCostBound (γ : ℝ × ℝ → DiskBundle) (θ : Solder DiskBundle E4) (d : DiskBundle → ℝ)
+    (η : ℝ) : Prop :=
+  ∀ x ∈ square, d (γ x) * ‖θ (γ x) (diffWithin γ square x (1, 0))‖ *
+    ‖θ (γ x) (diffWithin γ square x (0, 1))‖ ≤ η
+
+/-- Homotopies from short loops to core periods with bounded cost density. -/
 def BoundedHomotopies (p : Slope) (r : ℝ) (θ : Solder DiskBundle E4) (d : DiskBundle → ℝ)
     (η : ℝ) : Prop :=
   ∀ (o : Tor3) {a b : ℝ}, |a| ≤ 1 → |b| ≤ 1 →
@@ -415,10 +416,9 @@ def BoundedHomotopies (p : Slope) (r : ℝ) (θ : Solder DiskBundle E4) (d : Dis
       (∀ t, γ (0, t) = DiskBundle.ann p (r, short o a b t)) ∧
       (∀ t, γ (1, t) = target p a b t) ∧
       (∀ s, γ (s, 1) = γ (s, 0)) ∧
-      (∀ x ∈ square, d (γ x) * ‖θ (γ x) (diffWithin γ square x (1, 0))‖ *
-        ‖θ (γ x) (diffWithin γ square x (0, 1))‖ ≤ η)
+      StripCostBound γ θ d η
 
-private lemma ud_square : UniqueDiffOn ℝ square :=
+lemma ud_square : UniqueDiffOn ℝ square :=
   fun _ hx => (uniqueDiffOn_Icc one_pos _ hx.1).prod (uniqueDiffOn_Icc one_pos _ hx.2)
 
 private lemma smooth_straight (u v : E4) {n} : Smooth n (straight u v) := by
@@ -429,7 +429,7 @@ private lemma smooth_straight (u v : E4) {n} : Smooth n (straight u v) := by
 private lemma diff_straight (u v : E4) {x : ℝ × ℝ} (hx : x ∈ square) (y : ℝ × ℝ) :
     diffWithin (straight u v) square x y = (-y.1) • u + y.2 • v := by
   have h : HasFDerivAt (𝕜 := ℝ) (straight u v) _ x :=
-    (((hasFDerivAt_const (𝕜 := ℝ) (1:ℝ) x).sub hasFDerivAt_fst).smul (hasFDerivAt_const u x)).add
+    (((hasFDerivAt_const (𝕜 := ℝ) (1 : ℝ) x).sub hasFDerivAt_fst).smul (hasFDerivAt_const u x)).add
       ((hasFDerivAt_snd (𝕜 := ℝ) (p := x)).smul (hasFDerivAt_const v x))
   rw [diffWithin_selfModel, h.hasFDerivWithinAt.fderivWithin (ud_square x hx)]
   simp
@@ -441,7 +441,7 @@ theorem Sweeps.boundedHomotopies {p : Slope} {r : ℝ} {θ : Solder DiskBundle E
     (hf : SmoothOn ⊤ f dom) (hd : ∀ x, 0 ≤ d x)
     {S : ℝ} (speed : ∀ w ∈ K, ∀ v : E4, ‖v‖ ≤ D →
       ‖θ.pullWithin f dom w v‖ ≤ S)
-    (cost : ∀ w ∈ K, d (f w) * S^2 ≤ η) :
+    (cost : ∀ w ∈ K, d (f w) * S ^ 2 ≤ η) :
     BoundedHomotopies p r θ d η := by
   intro o a b ha hb ha0 hb0
   obtain ⟨u, v, hu, hv, box, start, finish, loop⟩ := h o ha hb ha0 hb0
@@ -461,27 +461,23 @@ theorem Sweeps.boundedHomotopies {p : Slope} {r : ℝ} {θ : Solder DiskBundle E
   exact mul_le_mul_of_nonneg_left
     (mul_le_mul h₁ h₂ (norm_nonneg _) ((norm_nonneg _).trans h₂)) (hd _)
 
-/-- A threshold for pointwise curvature, sufficient that every
-endpoint sweep is cheap. -/
-theorem end_threshold
-    (smooth : ∀ p, SmoothOn ⊤ (endCover p) endDom)
-    (cont : ∀ p, ContinuousOn (Solder.pullWithin (endCover p) endDom (DiskBundle.coframe p)) endDom)
+/-- A pointwise curvature threshold for the endpoint homotopies. -/
+theorem end_threshold (p : Slope)
+    (smooth : SmoothOn ⊤ (endCover p) endDom)
+    (cont : ContinuousOn (Solder.pullWithin (endCover p) endDom (DiskBundle.coframe p)) endDom)
     {η : ℝ} (hη : 0 < η) :
-    ∃ δ > 0, ∀ p (d : DiskBundle → ℝ), (∀ x, 0 ≤ d x) → (∀ x, d x ≤ δ) →
+    ∃ δ > 0, ∀ (d : DiskBundle → ℝ), (∀ x, 0 ≤ d x) → (∀ x, d x ≤ δ) →
       BoundedHomotopies p 1 (DiskBundle.coframe p) d η := by
-  let frame := fun p => Solder.pullWithin (endCover p) endDom (DiskBundle.coframe p)
-  have hbox (p) : IsCompact (frame p '' endBox) :=
-    endBox_compact.image_of_continuousOn ((cont p).mono inter_subset_right)
-  obtain ⟨C, hC⟩ := (isCompact_iUnion hbox).exists_bound_of_continuousOn continuousOn_id
+  let frame := Solder.pullWithin (endCover p) endDom (DiskBundle.coframe p)
+  obtain ⟨C, hC⟩ := endBox_compact.exists_bound_of_continuousOn (cont.mono inter_subset_right)
   let S := max C 1 * 2
   have hS : 0 < S := by unfold S; positivity
-  refine ⟨η / S^2, by positivity, ?_⟩
-  intro p d hd hb
-  apply (end_sweeps p).boundedHomotopies inter_subset_right (smooth p) hd (S := S)
+  refine ⟨η / S ^ 2, by positivity, ?_⟩
+  intro d hd hb
+  apply (end_sweeps p).boundedHomotopies inter_subset_right smooth hd (S := S)
   · intro w hw v hv
-    have h : ‖frame p w‖ ≤ C :=
-      hC _ (mem_iUnion.mpr ⟨p, w, hw, rfl⟩)
-    exact ((frame p w).le_opNorm v).trans
+    have h : ‖frame w‖ ≤ C := hC w hw
+    exact ((frame w).le_opNorm v).trans
       (mul_le_mul (h.trans (le_max_left ..)) hv (norm_nonneg _) (by positivity))
   · intro w _
     exact (le_div_iff₀ (pow_pos hS 2)).mp (hb _)
@@ -490,7 +486,7 @@ theorem ud_endDom : UniqueDiffOnLeaves endDom := by
   apply uniqueDiffOnLeaves_selfModel.mpr
   apply uniqueDiffOn_convex
   · exact (convex_Icc _ _).linear_preimage (E4.proj 0).toLinearMap
-  · refine ⟨E4.mk (1/2) 0 0 0, mem_interior_iff_mem_nhds.mpr ?_⟩
+  · refine ⟨E4.mk (1 / 2) 0 0 0, mem_interior_iff_mem_nhds.mpr ?_⟩
     exact (E4.proj 0).continuous.continuousAt.preimage_mem_nhds
       (Icc_mem_nhds (by norm_num) (by norm_num))
 
@@ -513,8 +509,8 @@ theorem Scale.boundedHomotopies {c C h : ℝ} {M : TangentialFrame} (s : Scale c
     (sm : SmoothOn ⊤ (coreMap M) (tube c))
     (speed : ∀ w ∈ tube c, ∀ v : E4, ‖θ.pull (coreMap M) w v‖ = ‖v‖)
     (hd : ∀ x, 0 ≤ d x)
-    (cost : ∀ w ∈ box c C h, d (coreMap M w) * (4*(C*h))^2 ≤ η) :
-    BoundedHomotopies .old (c*h/2) θ d η := by
+    (cost : ∀ w ∈ box c C h, d (coreMap M w) * (4 * (C * h)) ^ 2 ≤ η) :
+    BoundedHomotopies .old (c * h / 2) θ d η := by
   apply s.sweeps.boundedHomotopies s.box_tube sm hd _ cost
   intro w hw v hv
   rw [Solder.pullWithin, diffWithin_of_mem _ ((tube_isOpen _).mem_nhds (s.box_tube hw))]
@@ -523,7 +519,7 @@ theorem Scale.boundedHomotopies {c C h : ℝ} {M : TangentialFrame} (s : Scale c
 end
 
 /-!
-## End slices and paths
+## Coordinate periods
 -/
 section
 
@@ -592,29 +588,15 @@ lemma short_two (o : Tor3) :
   funext t i
   fin_cases i <;> simp [short, yLoop_apply]
 
-lemma target_one (p : Slope) :
-    target p 1 0 = fun t => (DiskBundle.core ∘ CoreTorus.loopA) ((↑(p.nat : ℤ) : ℝ) * t) := by
-  funext t
-  simp [target, CoreTorus.loopA]
-
 lemma target_two (p : Slope) :
     target p 0 1 = DiskBundle.core ∘ CoreTorus.loopB := by
   funext t
   simp [target, CoreTorus.loopB]
 
-lemma periodicA :
-    Function.Periodic (DiskBundle.core ∘ CoreTorus.loopA) 1 := by
-  intro t
-  simp [CoreTorus.loopA]
-
 end
 
 /-!
-## Trails from core to seam
-
-The input for holonomy control is a cheap sweep with a corridor attached to
-the sweep's starting slice. Attachment is metric-independent and only
-requires matching solder on angular directions.
+## Paths to the core
 -/
 section
 

@@ -7,9 +7,12 @@ import OAI.Yamabe.Manifolds.Tube.Differential
 import OAI.Yamabe.TorusCap.DiskBundle.Space
 import OAI.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
+/-!
+Transfer the terminal geometry on the old filling to the exterior. Gluing
+the exterior to the new cap preserves regularity and the pointwise bounds.
+-/
 
-/-! Transfer the terminal base geometry across the cap replacement. -/
+namespace OAI
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 8
@@ -178,7 +181,7 @@ open CoreGeometry
 /-- The local core data extend over a compatible filling. -/
 public theorem extend_to_filling (s : PairedFillings) (ok : s.Compatible)
     (L : InitialCapMatching s) {B C : ℝ} (hc : 0 ≤ C) (h : (L.b₂ 1).Bound B C) :
-    ∃ bE b₃, TerminalCapMatching s (L.b₂ 1) bE b₃ ∧ bE.Bound B C ∧ b₃.Bound B C := by
+    ∃ bE bₙ, TerminalCapMatching s (L.b₂ 1) bE bₙ ∧ bE.Bound B C ∧ bₙ.Bound B C := by
   -- Restrict to common exterior.
   let bE : HybridGeometry s.exterior := (L.b₂ 1).pull (s.glue .old).left
   have me : bE.Matches (L.b₂ 1) (s.glue .old).left := HybridGeometry.matches_pull _ _
@@ -190,18 +193,18 @@ public theorem extend_to_filling (s : PairedFillings) (ok : s.Compatible)
   have ml : TubeMatch (s.glue .new).leftTube hexBase bE := by
     rw [ok.left_collar .new, ← ok.left_collar .old]
     exact HybridGeometry.matchesTube_left (ok.glue _) L.tube me
-  have mr : TubeMatch (s.glue .new).rightTube hexBase (drumBase .new) := by
+  have mr : TubeMatch (s.glue .new).rightTube hexBase (drumBase (s.slope .new)) := by
     rw [ok.right_collar]
     exact matches_tube_drumBase _
-  obtain ⟨b₃,ml₃,mr₃,mt₃⟩ := merge (ok.glue .new) ml mr
+  obtain ⟨bₙ,mlₙ,mrₙ,mtₙ⟩ := merge (ok.glue .new) ml mr
   -- Regularity follows on each of the three opens.
-  have fresh : ∀ x, RegularWithBoundAt B C (s.orientation .new) b₃ x := by
+  have fresh : ∀ x, RegularWithBoundAt B C (s.orientation .new) bₙ x := by
     exact regularWithBoundAt_merged (ok.glue _) (ok.left _) (ok.right _) (ok.positive_filling_collar _)
-      ml₃ mr₃ mt₃ (fun x => ⟨eg x, eb x⟩)
+      mlₙ mrₙ mtₙ (fun x => ⟨eg x, eb x⟩)
       (fun x => ⟨good_drumBase _ x, bound_drumBase _ B hc x⟩)
       (fun y => ⟨regular_hexBase _, bound_hexBase B hc _⟩)
-  exact ⟨bE,b₃,
-    ⟨eg, fun x => (fresh x).1, me, ml₃, mr₃, mt₃⟩,
+  exact ⟨bE,bₙ,
+    ⟨eg, fun x => (fresh x).1, me, mlₙ, mrₙ, mtₙ⟩,
     eb, fun x => (fresh x).2⟩
 
 end Yamabe.Surgery.Drilling

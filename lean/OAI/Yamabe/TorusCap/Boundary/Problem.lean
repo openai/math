@@ -17,8 +17,6 @@ import OAI.Yamabe.TorusCap.Cigar.TransmissionField
 import OAI.Yamabe.TorusCap.Cigar.KernelIdentities
 import OAI.Yamabe.Boundary.DirichletLaplacian
 
-namespace OAI
-
 /-!
 # The concrete inputs to the abstract boundary problem bridge
 
@@ -34,6 +32,8 @@ At the cigar solution and matching reference connection, use exact
 versions of the linearization identities; the cigar model boundary problem is
 bijective for the cap incoming row.
 -/
+
+namespace OAI
 
 noncomputable section
 set_option autoImplicit false
@@ -130,7 +130,7 @@ public theorem boundary_validity
     (hg : GluingCompatible g b q) (hl : leftEq g b.rotationBundle q = qL)
     (hr : rightEq g b.rotationBundle q = DiskBundle.equation p)
     (htube : g.rightTube = DiskBundle.tube p) (hb : b.right = DiskBundle.framedSpinBundle p t)
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+    (ht : DiagonalTorus.gauge t.diag ^ p.multiplicity = GaugeGroup.z) :
     (collarProblem g.leftTube b.left qL).IsEquivariantProblem ∧
     (Cigar.capInteriorProblem p t).IsEquivariantProblem ∧
     (∀ τ, (collarProblem g.leftTube b.left qL).Elliptic (ChamberDegree.incoming τ)) ∧

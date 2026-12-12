@@ -21,13 +21,13 @@ import Mathlib.Tactic.NormNum
 import OAI.Yamabe.TorusCap.Boundary.TemporalGaugeSobolev
 import OAI.Yamabe.Gauge.BoundaryRegularity
 
-namespace OAI
-
 /-!
-Restriction and gauge action for the paired problem.
+Gauge invariance, continuity of traces and closedness of the solution conditions for the
+paired problem.
 -/
 
-set_option autoImplicit false
+namespace OAI
+
 set_option synthInstance.maxSize 4096
 set_option maxSynthPendingDepth 8
 
@@ -41,7 +41,7 @@ namespace PairedProblem
 
 variable (P : PairedProblem)
 
--- Geometric facts about a game
+-- Geometric properties of the paired domains
 
 -- Cutting a filled sector gives CollarCompatible on each side and the
 -- interior smoothing hypothesis needed for regularity of pairs.
@@ -90,9 +90,9 @@ public theorem smoothable :
     Smoothable P.e.bundle P.s.exteriorEquation P.tubeE.seam gaugeOrder ∧
     Smoothable trivialCapBundle P.qC P.tubeC.seam gaugeOrder := P.geometry.2.2
 
-public theorem memAlcove : P.φ ∈ Chambers.alcove := P.p.labels_subset_alcove P.label
+public theorem memAlcove : P.φ ∈ Chambers.alcove := (P.s.slope P.p).labels_subset_alcove P.label
 
-/-- We can run a solo test with an auxiliary cap. -/
+/-- Include an auxiliary cap when testing an exterior solution. -/
 public theorem dummy : ∃ y, P.solvesCap y ∧ P.capTrace y = referenceTrace P.φ ∧ P.capSize y = 0 := by
   have h := Slope.root_labels P.label
   exact ⟨Cigar.capField P.φ, Cigar.f_capField h, Cigar.tr_capField h,
@@ -212,7 +212,7 @@ public theorem Solves.edges {θ h x y} (liv : P.Solves tx θ h x y) :
   capSize := liv.capSize
 
 public theorem Solves.raw {θ h x y} (liv : P.Solves tx θ h x y) (cl : P.SmoothPair x y) :
-    BoundedSolutions P.s P.e P.p tx P.φ θ h (P.exteriorTrace x) (P.capTrace y) P.ρ (configuration x) (configuration y) where
+    BoundedSolutions P.s P.e (P.s.slope P.p) tx P.φ θ h (P.exteriorTrace x) (P.capTrace y) P.ρ (configuration x) (configuration y) where
   smoothExterior := cl.1
   solvesExterior := (Q_eq_zero_iff _ gaugeOrder P.exteriorEstimates.validEquation _).mp liv.solvesExterior
   smoothCap := cl.2

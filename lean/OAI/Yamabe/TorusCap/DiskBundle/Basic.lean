@@ -1,37 +1,21 @@
 module
+
+public import OAI.Yamabe.TorusCap.Slope
 public import OAI.Yamabe.Manifolds.ThreeTorus
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
-The cap is a disk times a two-torus. The slope determines the identification of its collar with a
-cylinder over the three-torus.
+The cap is the product of a closed unit disk and a two-torus. Its collar parameter
+increases toward the interior, and angles are measured in turns.
 -/
 
 namespace OAI
-
-/-!
-The cap is a product, in coordinates chosen to make the slope dependence
-of the boundary parametrization simple. Radius `r`, angle `φ` in turns;
-positive collar parameter points **into** the cap.
--/
 
 @[expose] public section
 noncomputable section
 namespace Yamabe.TorusCap
 
 open Manifolds
-
-/-- The two slopes used in corner surgery. -/
-inductive Slope
-  | old
-  | new
-deriving DecidableEq, Inhabited
-
-instance : Fintype Slope := ⟨{.old, .new}, by intro p; cases p <;> simp⟩
-
-def Slope.nat : Slope → ℕ
-  | .old => 2
-  | .new => 3
 
 /-- The core torus. -/
 abbrev CoreTorus := UnitAddCircle × UnitAddCircle
@@ -47,17 +31,20 @@ instance : CompactSpace Disk :=
     change IsCompact {z : ℂ | ‖z‖ ≤ 1}
     simpa [Metric.closedBall] using isCompact_closedBall (0 : ℂ) 1)
 
-/-- Torus cap. Its orientation is negative disk × torus. -/
+/-- TorusCap. Its orientation is negative disk × torus. -/
 abbrev DiskBundle := Disk × CoreTorus
 
 namespace DiskBundle
 
+-- Ambient coordinates.
 def diskCoordinate (w : DiskBundle) : ℂ := w.1.1
 def firstAngle (w : DiskBundle) : UnitAddCircle := w.2.1
 def secondAngle (w : DiskBundle) : UnitAddCircle := w.2.2
 
+/-- Inclusion of the core. -/
 def core (u : CoreTorus) : DiskBundle := (⟨0, by simp⟩, u)
 
+/-- Inclusion of DiskBundle into its ambient. -/
 def val (w : DiskBundle) : ℂ × CoreTorus := (w.diskCoordinate, w.2)
 
 /-- Ambient polar map. -/
@@ -65,9 +52,10 @@ def polar (p : ℝ × UnitAddCircle × CoreTorus) : ℂ × CoreTorus :=
   (p.1 * (AddCircle.toCircle p.2.1 : ℂ), p.2.2)
 
 /-- Ambient positive-radius parametrization in the marked torus coordinates.
-The first component of the input is radius. -/
+Coordinates (r,x,y,z) give (r,φ,a,b) with φ=−y, a=x+P y, b=z+j y
+where P = p.multiplicity and j = p.index. Thus meridian vector (P,−1,j). -/
 def markedPolar (p : Slope) (v : ℝ × Tor3) : ℂ × CoreTorus :=
-  polar (v.1, -v.2 1, v.2 0 + p.nat • v.2 1, v.2 2)
+  polar (v.1, -v.2 1, v.2 0 + p.multiplicity • v.2 1, v.2 2 + p.index • v.2 1)
 
 /-- Ambient radius. -/
 def radius (w : ℂ × CoreTorus) : ℝ := ‖w.1‖
@@ -75,6 +63,7 @@ def radius (w : ℂ × CoreTorus) : ℝ := ‖w.1‖
 lemma radius_markedPolar (p : Slope) (v : ℝ × Tor3) : radius (markedPolar p v) = |v.1| := by
   simp [radius, markedPolar, polar]
 
+/-- `cyl`, with radius clipped to [0,1]. -/
 def ann (p : Slope) (v : ℝ × Tor3) : DiskBundle :=
   (⟨(markedPolar p ((v.1 ⊓ 1) ⊔ 0, v.2)).1, by
     rw [← radius, radius_markedPolar, abs_of_nonneg le_sup_right]

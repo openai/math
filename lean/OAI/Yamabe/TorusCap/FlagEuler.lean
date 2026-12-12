@@ -4,21 +4,13 @@ public import OAI.Yamabe.TorusCap.FlagSide
 public import OAI.Yamabe.TorusCap.EulerProblem
 import OAI.Yamabe.TorusCap.FlagCombine
 public import OAI.Yamabe.TorusCap.DivisorCharacter
-
-namespace OAI
+public import OAI.Yamabe.Monopole.AdjointPolarization
 
 /-!
-# Euler coefficient for the boundary flag
-
-For an exterior group comparison whose quotient is the product of flags from
-some active factors, and a stabilizing equation with one character per active
-factor, get an Euler certificate of power-of-weight multiplicity. We treat
-weights with magnitude m = 1 or 2 on their own factor, zero on other active
-factors. This covers root rows (m = 2), and at one-wall matter jumps also
-the extreme matter row.
+The Euler comparison for the subgroup defining the boundary flag.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 public section
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge
@@ -33,6 +25,14 @@ variable
     {πb : G →G CentralizerGroup s} {inc : H →G G} {τ : H →G CentralizerGroup ∅}
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
+/-- Euler certificate for the pattern given by `k`, the tuples of four
+weights specifying the character of each row in coordinates `e`.
+
+Also records compatibility of the quotient projection with complex
+structures: multiplying a raising-root coordinate by i multiplies the
+corresponding output coordinate by ±i according to the character weight.
+(In particular, with such complex structures on the flag tangent and
+output, the relative orientation gives positive sign.) -/
 theorem FlagSide.euler
     (side : FlagSide πb inc τ) (σ : SmoothRepresentation H V) (e : V ≃L[ℝ] (s → ℂ))
     (k : s → Fin 4 → ℤ)
@@ -41,17 +41,24 @@ theorem FlagSide.euler
     (hk : ∀ i : s, (k i i.val.castSucc).natAbs = m)
     (hσ : ∀ h d, τ h = CentralizerGroup.diag ∅ d → ∀ v i,
       e (σ.lin h v) i = (DiagonalTorus.pairing (k i) d : ℂ) * e v i) :
-    Nonempty (EulerProblem inc σ (m ^ s.card)) :=
+    ∃ d : EulerProblem inc σ (m ^ s.card), ∀ (ξ η : Lie G) (i : s),
+      GaugeAlgebra.root (.inl (i, 1)) ((CentralizerGroup.sub s).dLie (πb.dLie η)) =
+        Complex.I * GaugeAlgebra.root (.inl (i, 1)) ((CentralizerGroup.sub s).dLie (πb.dLie ξ)) →
+      e (d.p η) i =
+        (if k i i.val.castSucc < 0 then -Complex.I else Complex.I) * e (d.p ξ) i :=
   FlagComparison.euler side σ e k sparse m hm hk hσ
 
 end Yamabe.TorusCap
 
 end
+
 end OAI
 
 namespace OAI
 
-set_option autoImplicit false
+/-!
+Euler comparison for one active character.
+-/
 
 public section
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge
@@ -65,7 +72,9 @@ variable
     {s : Finset (Fin 3)}
     {πb : G →G CentralizerGroup s} {inc : H →G G} {τ : H →G CentralizerGroup ∅}
 
-/-- Euler comparison for one character row. -/
+/-- Euler certificate for one character row with weight of magnitude
+1 or 2 on the active factor; compatible with referenceStructure if we use signed i
+on the target (sign of this weight). -/
 theorem FlagSide.eulerLine
     (side : FlagSide πb inc τ)
     {i : Fin 3} (hs : s = {i})
@@ -73,17 +82,24 @@ theorem FlagSide.eulerLine
     (m : ℕ) (hm : m = 1 ∨ m = 2)
     (hk : (k i.castSucc).natAbs = m)
     (hχ : ∀ h d, τ h = CentralizerGroup.diag ∅ d → χ h = DiagonalTorus.pairing k d) :
-    Nonempty (EulerProblem inc (characterRepresentation χ) m) := by
+    ∃ d : EulerProblem inc (characterRepresentation χ) m, ∀ ξ η : Lie G,
+      (CentralizerGroup.sub s).dLie (πb.dLie η) = GaugeAlgebra.referenceStructure ((CentralizerGroup.sub s).dLie (πb.dLie ξ)) →
+      d.p η = (if k i.castSucc < 0 then -Complex.I else Complex.I) * d.p ξ := by
   have all (j : s) : j.val = i := by simpa [hs] using j.property
   let : Unique ↥s :=
     ⟨⟨⟨i, by simp [hs]⟩⟩, fun j => Subtype.ext (all j)⟩
   rw [show m = m ^ s.card by simp [hs]]
-  refine side.euler _ (ContinuousLinearEquiv.funUnique (↥s) ℝ ℂ).symm (fun _ => k) ?_ m hm ?_ ?_
+  refine Exists.elim (side.euler (characterRepresentation χ)
+    (ContinuousLinearEquiv.funUnique (↥s) ℝ ℂ).symm (fun _ => k) ?_ m hm ?_ ?_) ?_
   · exact fun _ _ h => (h (Subsingleton.elim _ _)).elim
   · intro j
     rw [all, hk]
   · intro h d hd v j
     simp [hχ h d hd]
+  · intro d hd
+    refine ⟨d, ?_⟩
+    intro ξ η h
+    exact hd ξ η ⟨i, by simp [hs]⟩ (by rw [h, GaugeAlgebra.root_referenceStructure]; rfl)
 
 end Yamabe.TorusCap
 

@@ -6,13 +6,14 @@ public import OAI.Yamabe.TorusCap.DiskBundle.SpinEquation
 public import OAI.Yamabe.Manifolds.Solder.InducedOrientation
 public import OAI.Yamabe.TorusCap.Boundary.CollarEquations
 
-/-! Compatibility of bundle gluings, orientations and equations on the collars. -/
+/-!
+Compatibility of the bundles and equations under restriction to the common exterior.
+-/
 
 @[expose] public section
 
 noncomputable section
 
-set_option autoImplicit false
 namespace OAI.Yamabe
 
 open Manifolds TorusCap Monopole TorusCap.Boundary TorusCap.Boundary.Collar
@@ -23,15 +24,19 @@ are standard in chosen frames. Nothing required of clamp here. -/
 structure CountTransfer.Compatible (s : CountTransfer) : Prop extends fillings :
     PairedFillings.Compatible s.toPairedFillings where
   exteriorBundle : s.exteriorBundle.Compatible s.exteriorCollar
-  rotationBundle (p : Slope) : (s.rotationBundle p).Compatible (s.glue p).tube
-  rotation_gluing (p : Slope) : (s.rotationGluing p).Compatible (s.glue p)
+  rotationBundle (p : FillingSide) : (s.rotationBundle p).Compatible (s.glue p).tube
+  rotation_gluing (p : FillingSide) : (s.rotationGluing p).Compatible (s.glue p)
   exterior_equation : s.exteriorEquation.RegularBackground s.exteriorBundle.bundle
-  filling_equation (p : Slope) : (s.equation p).RegularBackground (s.rotationBundle p).bundle
+  filling_equation (p : FillingSide) : (s.equation p).RegularBackground (s.rotationBundle p).bundle
   orientation_exterior : s.exteriorEquation.solderForm.orient = s.exteriorOrientation
-  orientation_filling (p : Slope) : (s.equation p).solderForm.orient = s.orientation p
+  orientation_filling (p : FillingSide) : (s.equation p).solderForm.orient = s.orientation p
   exterior_product : StandardEquation s.exteriorCollar s.exteriorBundle s.exteriorEquation
-  filling_product (p : Slope) : StandardEquation (s.glue p).tube (s.rotationBundle p) (s.equation p)
-  equation_on_exterior (p : Slope) : Collar.leftEq (s.glue p) (s.rotationGluing p) (s.equation p) = s.exteriorEquation
-  equation_on_cap (p : Slope) : Collar.rightEq (s.glue p) (s.rotationGluing p) (s.equation p) = DiskBundle.equation p
+  filling_product (p : FillingSide) : StandardEquation (s.glue p).tube (s.rotationBundle p) (s.equation p)
+  equation_on_exterior (p : FillingSide) : Collar.leftEq (s.glue p) (s.rotationGluing p) (s.equation p) = s.exteriorEquation
+  equation_on_cap (p : FillingSide) : Collar.rightEq (s.glue p) (s.rotationGluing p) (s.equation p) = DiskBundle.equation (s.slope p)
 
 end OAI.Yamabe
+
+end
+
+end

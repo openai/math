@@ -1,4 +1,4 @@
-# [Metric Markov Cotype Two of $\ell_1$](l1-markov-cotype.pdf)
+# [Metric Markov Cotype Two of ℓ₁](l1-markov-cotype.pdf)
 
 **Author:** OpenAI
 

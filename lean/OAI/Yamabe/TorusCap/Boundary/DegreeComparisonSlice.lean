@@ -1,14 +1,12 @@
 module
-public import OAI.Yamabe.TorusCap.Boundary.CuttingData
-public import OAI.Yamabe.TorusCap.EulerDegreeComparison
-public import OAI.Yamabe.TorusCap.RelativeDegreeIdentities
+
+public import OAI.Yamabe.TorusCap.Boundary.OrientedMatching
+import OAI.Yamabe.TorusCap.SignedEulerDegree
 import OAI.Yamabe.Degree.Linearization
 import OAI.Yamabe.Manifolds.SmoothGroupHom.BoundarySurjectivity
 import OAI.Yamabe.Gauge.VelocityEquivariance
 import OAI.Yamabe.Gauge.RegularAction
 import Mathlib.Analysis.Normed.Operator.Banach
-
-namespace OAI
 
 /-!
 # Closed/seam comparison on an abstract trace port
@@ -17,7 +15,7 @@ A slice for the boundary action gives a partial gauge fixing on the closed
 problem. With a match to the broken problem, get closed-to-broken comparison.
 -/
 
-set_option autoImplicit false
+namespace OAI
 
 public section
 noncomputable section
@@ -112,13 +110,19 @@ private theorem symbol_split (hc : c.IsEquivariantProblem) (u : p.TraceSpace) (h
   rw [show range _ = {ξ | s.symbol c u ξ = 0} from Set.ext fun ξ => (h ξ).symm]
   exact isClosed_eq (s.symbol c u).continuous continuous_const
 
+private theorem drow (v : p.TraceSpace) : HasFDerivAt row s.proj v :=
+  (s.proj.hasFDerivAt.sub_const (s.proj s.center)).congr_of_eventuallyEq
+    (Eventually.of_forall fun u => (s.row_eq u).trans (map_sub _ _ _))
+
+private theorem surj_drow (v : p.TraceSpace) : Surjective (fderiv ℝ row v) := by
+  rw [(s.drow v).fderiv]
+  intro y
+  obtain ⟨ξ, hξ⟩ := (s.transverse _ s.center_small).1 y
+  exact ⟨p.action.velocity s.center ξ, hξ⟩
+
 private theorem drow_velocity (hc : c.IsEquivariantProblem) (x : c.Configurations) :
     fderiv ℝ (row ∘ c.traceMap) x ∘L c.action.velocity x = s.symbol c (c.traceMap x) := by
-  have hd : HasFDerivAt row s.proj (c.traceMap x) := by
-    -- avoid dependent rewrite on row
-    exact (s.proj.hasFDerivAt.sub_const (s.proj s.center)).congr_of_eventuallyEq
-      (Eventually.of_forall fun u => (s.row_eq u).trans (map_sub _ _ _))
-  rw [(hd.comp x (hc.contDiff_tr.differentiable (by simp) x).hasFDerivAt).fderiv]
+  rw [((s.drow _).comp x (hc.contDiff_tr.differentiable (by simp) x).hasFDerivAt).fderiv]
   ext ξ
   exact congrArg s.proj (hc.velocity_tr x ξ)
 
@@ -259,8 +263,9 @@ private theorem isolatedSolutionLocus (hc : c.IsEquivariantProblem)
 
 /-! ### Comparison -/
 
-/-- Abstract version of `DegreeComparison.joint`: absolute degree comparison and
-orientation reflection. -/
+/-- Abstract version of `DegreeComparison.joint`: absolute degree comparison,
+orientation reflection, signed degree comparison (the last requires
+complex data on the interiors and signed jump comparison). -/
 theorem joint
     {b : BoundaryTarget w.diag} {t : (p.prod p).TraceSpace → b.Target}
     (hb : b.Valid t) (rows : Cutting.Rows r b row t)
@@ -275,10 +280,20 @@ theorem joint
     (hext : ∀ g, ∃ g' ∈ connectedComponent g, (gau g').2 = 1)
     (hin : ∀ x ∈ U, ∃ g, row (c.traceMap (c.action.act g x)) = 0 ∧ cfg (c.action.act g x) ∈ V)
     (hout : ∀ x, c.equation x = 0 → row (c.traceMap x) = 0 →
-      cfg x ∈ (e.prod p').sol t V → x ∈ U ∧ s.small (c.traceMap x)) :
+      cfg x ∈ (e.prod p').sol t V → x ∈ U ∧ s.small (c.traceMap x))
+    -- Complex structures on boundary spaces
+    {jpG : ComplexStructure (Lie p.GaugeGroup)} {jpTr : ComplexStructure p.TraceSpace}
+    (jw : w.ComplexData jpG) (jr : ComplexStructure r.Target) (jb : ComplexStructure b.Target)
+    (projJ : ∀ u, s.proj (jpTr u) = jr (s.proj u))
+    (velJ : ∀ ξ, p.action.velocity s.center (jpG ξ) = jpTr (p.action.velocity s.center ξ))
+    (btJ : b.ComplexLinearRow t (jpTr.prod jpTr) jb) :
     Degree.absDegree? c.action c.representation c.equation U = (e.prod p').count? b t V ∧
       ((∀ g : (e.prod p').Group w.diag, g.fst.2 = 1 → (e.prod p').Positive b t g) →
-        ∀ g, (e.prod p').Positive b t g) := by
+        ∀ g, (e.prod p').Positive b t g) ∧
+      (∀ (jc : c.ComplexData jpG jpTr) (je : e.ComplexData jpG jpTr) (jp : p'.ComplexData jpG jpTr),
+        Cutting.OrientedMatching c (e.prod p') cfg jc (je.prod jp) →
+        Degree.complexDegree c.action c.representation c.equation U jc.gaugeStructure jc.fieldStructure jc.equationStructure =
+          (e.prod p').signedCount (je.prod jp) jw.diag b t jb V) := by
   let j := e.prod p'
   -- `c`: closed problem; `j`: split problem, on the product of pieces.
   -- Restriction sends sliced c-gauges to transmission gauges on j.
@@ -303,38 +318,41 @@ theorem joint
   obtain ⟨_, hcF⟩ := hcF
   -- We have two steps: closed ↔ sliced ↔ transmission.
   have fix := s.partialFixing hc
-  have cmp := hm.compare _ _ _ _ s.conn rows s.valid hb hc (he.prod hp)
-    ⟨_, fix.global_fix hcF⟩ htF
-  constructor
-  · -- degree
-    let W := c.sol row (cfg ⁻¹' V)
-    -- Sliced island: preimage of transmission island
-    have hw (x : c.Configurations) : x ∈ W ↔ cfg x ∈ j.sol t V :=
-      and_congr Iff.rfl (hm.sol_iff rows x)
-    have out (x : c.Configurations) (hx : x ∈ W) : x ∈ U ∧ s.small (c.traceMap x) :=
-      let hx0 := c.equationWithTrace_eq_zero.mp hx.2
-      hout x hx0.1 hx0.2 ((hw x).mp hx)
-    have sub : W ⊆ U := fun _ hx => (out _ hx).1
-    have small : ∀ x ∈ W, s.small (c.traceMap x) := fun _ hx => (out _ hx).2
-    have sat (x : c.Configurations) (hx : x ∈ U) : ∃ g, c.action.act g x ∈ W := by
-      obtain ⟨g, hs, hv⟩ := hin _ hx
-      exact ⟨g, hv, c.equationWithTrace_eq_zero.mpr ⟨hU.zero _ (hU.stable g hx), hs⟩⟩
-    have stable : (c.constrainedAction w).Stable W := by
-      intro g x hx
-      obtain ⟨h, he, _⟩ := res g
-      change c.action.act g.fst x ∈ W
-      rw [hw, hm.configuration_act, he]
-      exact hV.stable h ((hw _).mp hx)
-    have hW := s.isolatedSolutionLocus hc htg hU W stable (fun _ hx => hx.2) sub small sat
-    -- Now apply partial fixing law and jump match
+  have hbF : c.Fredholm r row := ⟨_, fix.global_fix hcF⟩
+  have cmp := hm.compare _ _ _ _ s.conn rows s.valid hb hc (he.prod hp) hbF htF
+
+  -- Sliced island: preimage of transmission island
+  let W := c.sol row (cfg ⁻¹' V)
+  have hw (x : c.Configurations) : x ∈ W ↔ cfg x ∈ j.sol t V :=
+    and_congr Iff.rfl (hm.sol_iff rows x)
+  have out (x : c.Configurations) (hx : x ∈ W) : x ∈ U ∧ s.small (c.traceMap x) :=
+    let hx0 := c.equationWithTrace_eq_zero.mp hx.2
+    hout x hx0.1 hx0.2 ((hw x).mp hx)
+  have sub : W ⊆ U := fun _ hx => (out _ hx).1
+  have small : ∀ x ∈ W, s.small (c.traceMap x) := fun _ hx => (out _ hx).2
+  have sat (x : c.Configurations) (hx : x ∈ U) : ∃ g, c.action.act g x ∈ W := by
+    obtain ⟨g, hs, hv⟩ := hin _ hx
+    exact ⟨g, hv, c.equationWithTrace_eq_zero.mpr ⟨hU.zero _ (hU.stable g hx), hs⟩⟩
+  have stable : (c.constrainedAction w).Stable W := by
+    intro g x hx
+    obtain ⟨h, he, _⟩ := res g
+    change c.action.act g.fst x ∈ W
+    rw [hw, hm.configuration_act, he]
+    exact hV.stable h ((hw _).mp hx)
+  have hW := s.isolatedSolutionLocus hc htg hU W stable (fun _ hx => hx.2) sub small sat
+
+  -- Now apply partial fixing law and jump match
+  have uniq (x : c.Configurations) (hx : x ∈ W) (g : c.GaugeGroup) (hg : c.action.act g x ∈ W) :=
+    s.lift_gauge hc htg x (small _ hx) g (small _ hg)
+  have gen (g : c.GaugeGroup) : ∃ h, c.gi w h ∈ connectedComponent g :=
+    let ⟨h, hh, _⟩ := compress g
+    ⟨h, hh⟩
+  have seg (x : c.Configurations) (hx : x ∈ W) := s.segment hc x (small _ hx)
+
+  refine ⟨?_, ?_, ?_⟩
+  · -- absolute degree
     refine Eq.trans ?_ (cmp.count_eq V hV hW)
-    apply Eq.symm
-    refine fix.absDegree?_eq hcF hU hW sub
-      (fun x hx g hg => s.lift_gauge hc htg x (small _ hx) g (small _ hg)) sat ?_ ?_
-    · exact fun g =>
-        let ⟨h, hh, _⟩ := compress g
-        ⟨h, hh⟩
-    · exact fun x hx t ht => s.segment hc x (small _ hx) t ht
+    exact (fix.absDegree?_eq hcF hU hW sub uniq sat gen seg).symm
   · -- orientation reflection
     -- By match, enough that sliced gauges preserve orientations.
     intro hyp
@@ -350,6 +368,22 @@ theorem joint
     have hc' := (fix.positive_iff hcF g').mp hg'
     exact Eq.mp (hcF.positive_locallyConstant.apply_eq_of_isPreconnected
       isPreconnected_connectedComponent hh mem_connectedComponent) hc'
+  · -- signed degree
+    intro jc je jp jm
+    have rJ : r.ComplexLinearRow row jpTr jr := fun v u => by rw [(s.drow v).fderiv, projJ]
+    refine Eq.trans ?_ (jm _ _ _ _ s.conn rows s.valid hb hc (he.prod hp) hbF htF
+      V hV hW jw jr jb rJ btJ (s.surj_drow 0))
+    apply Eq.symm
+    refine fix.signedDegree_eq hcF hU hW sub uniq sat gen seg jc.symbol ?_ ?_
+      (jc.augmented_complex_symbol jw jr hc s.valid rJ)
+    · -- inclusion of sliced gauges respects J
+      intro ξ
+      rw [InteriorProblem.dLie_gi, InteriorProblem.dLie_gi, jc.gauge_apply]
+    · -- projection at center (slice symbol) respects J
+      intro ξ
+      change s.proj (p.action.velocity s.center (c.gaugeTrace.dLie (jc.gaugeStructure ξ))) = _
+      rw [jc.gaugeTrace_commutes, velJ, projJ]
+      rfl
 
 end Slice
 
