@@ -1,0 +1,3928 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{booktabs,array,longtable,enumitem,graphicx,tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,decorations.pathreplacing,fit,backgrounds}
+\usepackage[a4paper,hmargin=27mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,microtype,xcolor}
+\definecolor{ink}{HTML}{18324C}\definecolor{tealblue}{HTML}{006355}
+\usepackage[breaklinks=true,bookmarksnumbered=true,bookmarksdepth=2,colorlinks=true,linkcolor=ink,urlcolor=tealblue,citecolor=tealblue,pdfauthor={OpenAI},pdftitle={Beal's conjecture and primes of order three}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO]{\small\nouppercase{\leftmark}}
+\fancyhead[RE]{\small\scshape\color{ink}Beal's conjecture and primes of order three}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{.3pt}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\emergencystretch}{1.3em}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
+\setlength{\parskip}{1pt plus .25pt}
+\raggedbottom\allowdisplaybreaks[2]
+\clubpenalty=7000\widowpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}\DeclareMathOperator{\vol}{vol}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}\DeclareMathOperator{\End}{End}\DeclareMathOperator{\Aut}{Aut}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\pdfstringdefDisableCommands{\def\C{C}\def\Z{Z}\def\Q{Q}\def\R{R}\def\E{E}\def\F{F}\def\quad{ }\def\qquad{ }\def\zeta{zeta}\def\rho{rho}\def\ell{l}\def\le{<=}\def\ge{>=}}
+
+\makeatletter
+\AddToHook{begindocument/end}{%
+  \@ifundefined{Hy@theorem@makelinktarget}{}{%
+    \let\Hy@theorem@makelinktarget\@gobble
+    \let\savedtheoremhead\deferred@thm@head
+    \def\deferred@thm@head#1{%
+      \savedtheoremhead{\Hy@raisedlink{\hyper@anchorstart{\@currentHref}\hyper@anchorend}#1}\leavevmode\ignorespaces}}}
+\def\@pnumwidth{2.2em}
+\def\@tocrmarg{3em}
+\makeatother
+\usepackage{needspace}
+\usepackage[figure]{hypcap}
+\urlstyle{same}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \ifnum\c@tocdepth>\z@
+    \addvspace{1.45pt}\@dottedtocline{1}{1.55em}{2em}{#1}{#2}%
+  \fi}
+\makeatother
+\newcommand{\paperpart}[1]{\clearpage\part{#1}\thispagestyle{plain}}
+\definecolor{copper}{HTML}{99431C}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\locator}[4]{%
+  \expandafter\def\csname #1lab@#2\endcsname{#4}%
+  \expandafter\def\csname #1full@#2\endcsname{#3~#4}}
+\newcommand{\getlocator}[2]{\ifcsname #1@#2\endcsname\csname #1@#2\endcsname
+   \else\PackageError{Companion}{Unknown #1 reference #2}{}\fi}
+\newcommand{\Plab}[1]{\getlocator{Plab}{#1}}
+\newcommand{\Pfull}[1]{\getlocator{Pfull}{#1}}
+\newcommand{\Wlab}[1]{\getlocator{Wlab}{#1}}
+\newcommand{\Wfull}[1]{\getlocator{Wfull}{#1}}
+\newcommand{\Hlab}[1]{\getlocator{Hlab}{#1}}
+\newcommand{\Hfull}[1]{\getlocator{Hfull}{#1}}
+\locator{W}{A:cover}{Section}{15.2}
+\locator{W}{A:six}{Equation}{(15.13)}
+\locator{W}{L:local}{Section}{2.3}
+\locator{W}{L:prism}{Lemma}{2.7}
+\locator{W}{def:coefficient}{Definition}{2.8}
+\locator{H}{E1gain}{Equation}{(2.2)}
+\locator{H}{E1opposite}{Equation}{(2.4)}
+\locator{H}{E1same}{Equation}{(2.3)}
+\locator{H}{E1separate}{Equation}{(2.7)}
+\locator{H}{lem:E1layers}{Lemma}{2.4}
+\locator{H}{lem:E1pivots}{Lemma}{2.2}
+\locator{H}{sec:E1}{Section}{2.1}
+\locator{H}{sec:E1joint}{Section}{2.2}
+\locator{H}{sec:E1layers}{Section}{2.3}
+\locator{H}{thm:E}{Theorem}{2.1}
+\locator{H}{thm:W-stability}{Theorem}{3.3}
+\title{\LARGE\bfseries Beal's conjecture and primes of order three}
+\author{OpenAI}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Beal's conjecture. If \(x^i+y^j=z^k\) in positive integers
+with \(i,j,k\ge3\), then \(x,y,z\) have a common prime divisor.
+The case of equal exponents gives a new proof of Fermat's Last
+Theorem. We also solve the Nagell--Ljunggren equation in positive
+integers and the signed Catalan equation over the rationals.
+Two signed powers of nonzero rationals with integer exponents
+at least two, not both two, can sum to one only as \(9-8=1\),
+up to interchanging the terms.
+\end{abstract}
+\section{Introduction}
+
+\begin{theorem}[Beal's conjecture]\label{thm:beal}
+If \(x,y,z\) are positive integers and
+\[
+ x^i+y^j=z^k,\qquad i,j,k\in\Z,\quad i,j,k\ge3,
+\]
+then some prime divides all three of \(x,y,z\).
+\end{theorem}
+
+Mauldin dates Andrew Beal's formulation to the summer of 1993
+\cite[p.~359]{MauldinLetter} and announced the problem in 1997
+\cite[p.~1436]{Mauldin}. Beukers attributes the same conjecture to
+Tijdeman and Zagier in 1994 \cite[p.~121, Conjecture~1.1]{Beukers}.
+For equal exponents the conjecture is equivalent to Fermat's Last
+Theorem \cite[Theorem~0.5]{Wiles}, \cite{TaylorWiles}.
+
+Call \(T_1+T_2+T_3=0\) a \emph{primitive sum} if the terms are
+pairwise coprime nonzero integers. We also write it as \(A=B+C\).
+A prime dividing two bases divides the third, so a counterexample
+would give a primitive sum \(x^i+y^j-z^k=0\).
+
+\subsection{Prime orders}
+
+Call a nonzero integer \(r\)-\emph{full} if every prime dividing it
+occurs to order at least \(r\). Every nonzero integral \(r\)th power is \(r\)-full.
+For a primitive sum put
+\[
+ M=\max_i|T_i|,\qquad H=\log M,\qquad
+ P(T)=\prod_{\substack{p\ge5\\v_p(T)=3}}p .
+\]
+Here \(v_p(T)\) is the exponent of the rational prime \(p\) in
+\(|T|\). The empty product is one, logarithms are natural and
+all decimal bounds denote exact rationals.
+
+\begin{theorem}[Primes of order three]\label{thm:orders}
+In every primitive sum of \(3\)-full integers,
+\begin{align*}
+ M&<2^{65} P(T_iT_j)^{37500/5027} && (i\ne j),\\
+ M&<2^{42} P(T_1T_2T_3)^{17550000/4362877}.
+\end{align*}
+If in at least two of these terms every prime divisor other than \(3\)
+occurs to order at least four, then \(M<2^{57}\).
+\end{theorem}
+
+If at most one of \(i,j,k\) equals three, a counterexample to
+Theorem~\ref{thm:beal} would have at least two \(4\)-full terms.
+The bound \(M<2^{57}\) puts all three powers within reach of a
+short exhaustive computation. This leaves two cubes, each of which
+can have many primes of order three.
+
+The exponents in the two displayed bounds are less than \(7.46\)
+and \(4.023\), respectively. By the first bound, once \(M\ge2^{65}\)
+at least two terms each have a prime divisor \(p\ge5\) of order
+exactly three. Corollary~\ref{cor:witness} removes this threshold
+by a larger computation.
+
+Erd\H{o}s \cite[p.~33]{Erdos1976} conjectured that there are
+infinitely many primitive sums of three \(3\)-full integers.
+Nitaj \cite{Nitaj} proved this conjecture. For three \(4\)-full
+terms Erd\H{o}s suggested that there might be no such sums, or at
+most finitely many. Here \(P(T_1T_2T_3)=1\), so the second bound
+gives \(M<2^{42}\). Corollary~\ref{cor:witness} excludes them all.
+
+An example recorded by Browkin and Brzezi\'nski \cite[Remark~6]{BB}
+shows why the distinction between powers and full numbers matters.
+\[
+ 919^3-271^3=9\cdot438^3=2^3\,3^5\,73^3 .
+\]
+The right side is \(3\)-full, but its prime orders \(3\) and \(5\)
+are coprime, so it cannot be a perfect power.
+Proposition~\ref{prop:family} places this example in an infinite
+family preserving all five indicated prime orders.
+
+\subsection{The generalized Fermat equation}
+
+For \(x^i+y^j=z^k\) with positive integer bases and integer
+exponents at least two, the signature \((i,j,k)\) is hyperbolic
+if \(1/i+1/j+1/k<1\).
+In Beal's range only \((3,3,3)\) fails this condition.
+For each fixed hyperbolic signature Darmon and Granville proved
+finiteness of primitive solutions by passing to curves of genus
+greater than one and applying Faltings's theorem
+\cite[Theorem~2 and \S3]{DarmonGranville}, \cite[Satz~7]{Faltings1983}.
+Their Fermat--Catalan conjecture asks for finiteness of the coprime
+triples of \emph{values} across all these signatures. For example,
+\(1^i+2^3=3^2\) gives the same triple for all \(i\ge7\).
+
+Following Darmon and Granville \cite[\S5.2]{DarmonGranville},
+apply the \(abc\) estimate of \cite[Theorem~A]{abc} with
+\(\varepsilon=1/42\) to a primitive solution with hyperbolic signature.
+It gives
+\[
+ M=z^k\le\max\big\{\rad(xyz)^{43/42},
+                         \operatorname{tow}_6(43\cdot10^{15})\big\},
+\]
+where \(\rad\) denotes the product of distinct prime factors,
+\(\operatorname{tow}_0(t)=t\) and
+\(\operatorname{tow}_{h+1}(t)=2^{\operatorname{tow}_h(t)}\).
+A hyperbolic signature in increasing order dominates one of
+\((2,3,7),(2,4,5),(3,3,4)\) coordinatewise, so its reciprocal
+sum is at most \(41/42\). Hence \(\rad(xyz)\le xyz\le M^{41/42}\)
+and the first term is at most \(M^{1763/1764}<M\). The resulting
+uniform bound by the tower is far beyond the range of exhaustive
+search. Our proof is independent of this estimate.
+
+Poonen, Schaefer and Stoll \cite[Theorem~1.1]{PoonenSchaeferStoll}
+determined the primitive solutions at \((2,3,7)\).
+Siksek and Stoll \cite[Theorem~1.1]{SiksekStoll} excluded such
+solutions at \((3,4,5)\), and Bennett, Chen, Dahmen and Yazdani
+\cite[Theorem~1]{BCDY} did so for the families \((3,3,2n)\) and
+\((4,2n,3)\), \(n\ge2\).
+
+For two cubes, the classical case \(k=3\) and results of Kraus,
+Bruin and Dahmen give the exclusion for \(3\le k\le10^4\).
+Chen and Siksek \cite[p.~2 and Theorem~2]{ChenSiksek} extend
+the range to \(10^9\).
+Freitas \cite[Theorem~3]{Freitas} treats all primes \(k\ge17\)
+congruent to two modulo three. A recent preprint of Jaswal
+\cite[Theorem~A]{Jaswal} announces the exclusion for every \(k\ge3\).
+
+\subsection{Proof outline}
+
+\paragraph{Two cubes.}
+We factor the sum of two cubes over the Eisenstein integers. Put
+\[
+ K=\Q(\zeta),\qquad \E=\Z[\zeta],\qquad
+ \zeta=e^{2\pi i/3},\qquad \rho=\zeta-\zeta^2=1+2\zeta .
+\]
+In \(\E\) we use prime ideal orders for fullness and coprimality,
+and complex modulus in \(M\).
+
+\begin{theorem}[Eisenstein integers]\label{thm:eisenstein}
+Every primitive sum of \(4\)-full Eisenstein integers satisfies
+\[
+ H<37.54,\qquad M<2^{55}.
+\]
+\end{theorem}
+
+Write a hypothetical primitive solution as \(x^3+y^3=z^k\)
+with signed cube bases. For instance, \(x^3+y^k=z^3\) gives
+\(z^3+(-x)^3=y^k\). The three linear factors of \(x^3+y^3\)
+in \(\E\) can be chosen to sum to zero. For \(k\ge4\), removing
+their common factor \(\rho\), if present, gives a primitive sum
+of \(4\)-full terms. Theorem~\ref{thm:eisenstein} then gives
+\(k\le38\), already within the range of Chen and Siksek.
+
+Section~\ref{sec:beal} gives a direct argument by reducing \(k\)
+to an odd prime or four.
+For three cubes we give the classical descent, and for \(k=4,5\)
+we use Bruin's computer-assisted results \cite{BruinCubes}.
+For primes \(k\ge7\) we extract a \(k\)th root of a reduced linear
+factor, restore the removed factor and take the trace. Up to sign
+this gives a divisor of \(x+y\) retaining the full multiplicity of
+each of its prime divisors. The height bound makes this divisor
+small enough to exclude all possibilities by congruences.
+
+\paragraph{Two covers.}
+For a primitive sum \(A=B+C\), Section~\ref{sec:covers} studies
+the fibres above \(-B/C\) on two fixed covers \(D,X\) of the
+projective line. Their degrees are six and twelve, and the mean
+heights of the points in the fibres are \(H/6\) and \(H/12\),
+respectively, up to bounded terms. Both covers turn divisibility
+into proximity to the vertices of the hexagon \(U^6=1\) in the
+source coordinate \(U\). A change of coordinates makes these six
+targets rational.
+
+In Section~\ref{sec:comparison} the absolute spectral height
+inequality of \cite[\Hfull{thm:W-stability}]{Height} bounds a sum
+of local contributions from these approximations by the mean height
+plus a constant. The local bounds come from linear tests parametrized
+by a frequency \(z>0\). At a prime \(p\), tests at \(z\) and \(pz\)
+share an input. Restricting the second test to the kernel of the
+first can raise the minimum valuation of its nonzero outputs.
+We exploit this at two and three. Sections~\ref{sec:rates}
+and~\ref{sec:small} give explicit lower bounds for the contributions
+in terms of prime orders.
+
+Fix a pair \(B,C\) in a primitive sum \(A=B+C\) of \(3\)-full
+rational integers. The identity \(\log|T|=\sum_p v_p(T)\log p\)
+turns rates per prime order into coefficients of \(\log|T|\).
+When \(|A|/M\) is small, \(A\) is the smallest term in absolute
+value and both \(\log|B|\) and \(\log|C|\) are \(H+O(1)\).
+On \(D\) the rates for \(B,C\) at orders at least four sum to
+more than \(1/6\). Order three can reduce the contribution.
+When \(|A|/M\) is bounded away from zero, \(\log|A|=H+O(1)\).
+On \(X\) we measure \(A\) at a rate exceeding \(1/12\) even at
+order three, but primes of order three in \(B\) or \(C\) can
+cause a loss.
+
+On both covers the losses at two and three are bounded, and each
+prime \(p\ge5\) of order three in the pair costs \(O(\log p)\).
+Thus the excess over the coefficient of \(H\) in the mean height
+gives \(H=O(1+\log P(BC))\).
+Section~\ref{sec:orders} gives explicit bounds and combines several
+choices of the pair to prove Theorem~\ref{thm:orders}.
+For Theorem~\ref{thm:eisenstein} we need only measure a largest
+term on \(X\).
+
+\paragraph{Further applications.}
+On \(D\) we can also allow primes of order one or two in \(C\)
+at a cost proportional to the sum of their logarithms.
+Section~\ref{sec:repunit} uses this estimate to prove that for
+integers \(x\ge2,\ n\ge12\), the repunit \(N_n(x)=(x^n-1)/(x-1)\)
+has a prime divisor of order one or two. Combined with earlier
+results this gives the positive Nagell--Ljunggren classification.
+The only repunits satisfying \(N_n(x)=y^q\) for integers
+\(x,y>1,\ n>2,\ q\ge2\) are \(121,400,343\)
+(Corollary~\ref{cor:nagell}).
+
+For \(x,y\in\Q^\times\), \(\epsilon,\delta\in\{1,-1\}\) and
+integers \(i,j\ge2\) with \((i,j)\ne(2,2)\), clearing denominators
+in the signed Catalan equation \(\epsilon x^i+\delta y^j=1\)
+gives a primitive sum of three signed powers.
+Section~\ref{sec:catalan} combines Theorem~\ref{thm:beal} with the
+square cases to show that the only summands are \(9,-8\), with
+exponents \(2,3\) respectively, up to interchange.
+\section{Proof of Beal's conjecture}\label{sec:beal}
+
+We assume Theorems~\ref{thm:orders} and~\ref{thm:eisenstein}
+throughout this section. Their proofs in Sections~\ref{sec:covers}--\ref{sec:orders}
+are independent of the argument here.
+
+\subsection{At most one exponent equal to three}
+
+A term with exponent at least four is \(4\)-full even if it is also
+a cube, as in \(2^{12}=16^3\). If the powers in Theorem~\ref{thm:beal}
+form a primitive sum and at most one of \(i,j,k\) equals three,
+Theorem~\ref{thm:orders} therefore gives \(z^k<2^{57}\).
+
+For primitive solutions with hyperbolic signature, Sikora
+\cite[\S2, p.~2]{Sikora} reports searches with \(z^k\) below
+\(2^{80},2^{100},2^{113}\) for least exponent three, four and
+five through \(113\), respectively. Ratcliffe and Grechuk
+\cite[preprint, Proposition~1.3 and Table~1.2]{RatcliffeGrechuk}
+searched through \(2^{100}\) after omitting the signatures in
+their Table~1.1. The bound \(2^{57}\) lets us enumerate the
+powered values directly without excluding any signatures in advance.
+
+\begin{lemma}[Finite computation]\label{lem:bounded}
+There is no primitive sum \(x^i+y^j=z^k<2^{57}\) with positive
+integers \(x,y,z\) and integer exponents \(i,j,k\ge3\), at most
+one of which equals three.
+\end{lemma}
+\begin{proof}
+Put \(N=2^{57}\). Let \(S\) consist of the powers \(b^e<N\)
+with integers \(b\ge1\) and \(e\ge4\), and let \(T\) be its union
+with the positive cubes below \(N\). At least two of the three
+values belong to \(S\). Choose two such values \(u\le v\).
+If they are the summands, the third value is \(u+v\). Otherwise
+\(v=z^k\) and the third value is \(v-u\). In either case the third
+value belongs to \(T\). Conversely, each such membership gives a
+sum of the specified kind, primitive exactly when \(\gcd(u,v)=1\).
+
+We count one hit per successful membership test, so the same
+identity can give several hits. Each count starts at zero.
+\begin{quote}\small
+\begin{minipage}{\linewidth}
+\begin{tabbing}
+\qquad\=\qquad\=\qquad\=\kill
+\(S\gets\{1\}\)\\
+\textbf{for} \(b=2,3,\ldots\) while \(b^4<N\)\\
+\> \(p\gets b^4\)\\
+\> \textbf{repeat}\\
+\>\> insert \(p\) in \(S\)\\
+\>\> \textbf{if} \(p>\lfloor(N-1)/b\rfloor\) \textbf{break}\\
+\>\> \(p\gets bp\)\\
+\(T\gets S\cup\{b^3:1\le b<2^{19}\}\)\\
+\textbf{for} \(u,v\in S\) with \(u\le v\)\\
+\> \textbf{for} \(w=u+v,\,v-u\)\\
+\>\> \textbf{if} \(w\in T\) count a hit in its row, and a primitive hit if \(\gcd(u,v)=1\).
+\end{tabbing}
+\end{minipage}
+\end{quote}
+We obtain \(|S|=23\,299\), \(|T|=546\,773\) and \(271\,433\,350\)
+pairs, including the diagonal. The counts are
+\[
+\begin{array}{crr}
+ w &\text{hits}&\text{primitive hits}\\ \midrule
+ u+v &167&0\\
+ v-u &258&0
+\end{array}
+\]
+All operations fit in unsigned \(64\)-bit arithmetic. The first
+failed fourth-power test has \(b\le 2^{15}\), products inside
+the loop are guarded by the division test, and \(u+v<2^{58}\).
+\end{proof}
+
+\subsection{Three factors of a sum of two cubes}
+
+Suppose the powers in Theorem~\ref{thm:beal} form a primitive sum
+with at least two exponents equal to three. If one of the two chosen
+cubes lies on the right, move the other to the right by negating its
+base, then interchange sides. After relabelling we have
+\(x^3+y^3=z^k\) with \(z>0\).
+In the factorization
+\[
+ x^3+y^3=(x+y)(x+\zeta y)(x+\zeta^2y),
+\]
+multiply the last two factors by \(\zeta\) and \(\zeta^2\), respectively,
+as in Gauss \cite[p.~389]{GaussCubes}. This preserves the product
+and makes the three factors sum to zero. Removing their common divisor
+above \(3\), if present, lets us apply Theorem~\ref{thm:eisenstein}
+when \(k\ge4\).
+
+\begin{lemma}\label{lem:fourier}
+Let \(x,y,z\) be pairwise coprime nonzero integers with \(z>0\)
+and \(x^3+y^3=z^k\) for an integer \(k\ge3\). Put
+\[
+ S=x+y,\qquad \beta=\zeta x+\zeta^2y,\qquad
+ Q=\beta\bar\beta=x^2-xy+y^2,\qquad j=\mathbf1_{3\mid S}.
+\]
+Then \(S>0\), \(v_3(Q)=j\), and \(Q/3^j\) is coprime to \(6S\).
+The three terms
+\[
+ \frac S{\rho^j},\qquad \frac\beta{\rho^j},\qquad
+ \frac{\bar\beta}{\rho^j}
+\]
+form a primitive sum in \(\E\). Outside \((\rho)\) all prime ideal
+orders in this sum are multiples of \(k\). The last two terms have
+order zero at \((\rho)\). If \(k\ge4\), all three terms are \(4\)-full
+and, writing \(M\) for their maximum modulus, we have
+\[
+ 7^k\le Q/3^j\le M^2<e^{75.08},\qquad k\le38.
+\]
+\end{lemma}
+\begin{proof}
+We have \(SQ=z^k\) with \(Q>0\), so \(S>0\).
+Since \(S+\beta+\bar\beta=0\), a prime ideal dividing two forms
+divides all three, hence also \(\rho y=\zeta S-\beta\).
+As \(\gcd(S,y)=1\), it must divide \(\rho\).
+
+We have \(\rho^2=-3\) and \(\E/(\rho)=\F_3\) with \(\zeta\equiv1\bmod\rho\).
+Thus \(v_\rho(S)=2v_3(S)\) and all three forms reduce to \(S\) modulo
+\(\rho\). If \(3\mid S\), then \(3\nmid y\), so the two summands of
+\(\beta=\zeta S-\rho y\) have orders at least two and exactly one.
+It follows that \(v_\rho(\beta)=v_\rho(\bar\beta)=j\) and \(v_3(Q)=j\).
+Dividing all three forms by \(\rho^j\) therefore gives a primitive sum.
+At every other prime ideal each positive order equals the order of
+\(z^k\), since only one factor contributes.
+Also \(\gcd(x,y)=1\) makes \(Q\) odd and \(S\) coprime to \(xy\).
+Thus \(Q=S^2-3xy\) gives \(\gcd(Q/3^j,6S)=1\).
+
+Assume now that \(k\ge4\). If \(j=1\), then \(v_3(S)=kv_3(z)-1\)
+and \(v_\rho(S/\rho)=2kv_3(z)-3\ge2k-3\).
+Thus all three terms are \(4\)-full. Theorem~\ref{thm:eisenstein} gives
+\[
+ Q/3^j=|\beta/\rho^j|^2\le M^2<e^{75.08}.
+\]
+
+For the lower bound, first observe that \(z^k\ge16\).
+Indeed, two nonzero signed cubes cannot sum to one, since consecutive
+positive cubes differ by at least seven. If \(Q/3^j=1\), the identity
+\(4Q-S^2=3(x-y)^2\) would give \(SQ\le2Q^{3/2}\le6\sqrt3<16\).
+For each prime \(\ell\mid Q/3^j\) we have
+\(v_\ell(Q/3^j)=kv_\ell(z)\ge k\), since \(\ell\nmid3S\).
+Also \(\ell\nmid y\) by coprimality. As \(\ell\mid x^3+y^3\)
+and \(\ell\nmid S\), the residue \(-x/y\) has order three modulo
+\(\ell\). Hence \(3\mid\ell-1\) and \(\ell\ge7\).
+This gives \(Q/3^j\ge7^k\), so \(k\le38\) since \(75.08<39\log7\).
+\end{proof}
+
+For every \(k\ge3\) in Lemma~\ref{lem:fourier} we can extract a
+\(k\)th root of \(\beta/\rho^j\) up to a unit.
+Indeed, \(\E\) is Euclidean for the norm \(N(u+v\zeta)=u^2-uv+v^2\),
+since rounding both coordinates of a quotient gives an error of
+squared modulus at most \(3/4\). Solving \(N=1\) gives the six units
+\(\pm1,\pm\zeta,\pm\zeta^2\). Every prime ideal order of
+\(\beta/\rho^j\) is a multiple of \(k\), so unique factorization gives
+\begin{equation}\label{eq:cube-factors}
+ \frac{\beta}{\rho^j}=\epsilon\alpha^k,\qquad
+ \alpha\in\E,\quad \epsilon\in\E^\times.
+\end{equation}
+\subsection{Descent for three cubes}
+
+Euler proposed a descent to a smaller triple of integer cubes
+\cite[Part~II, Chapter~XV, Article~243]{EulerAlgebra}. We use Gauss's
+congruence modulo $3$ \cite[pp.~389--390]{GaussCubes} to absorb
+the unit in Equation~\eqref{eq:cube-factors} for $k=3$.
+The coordinates $u,v$ of the resulting cube root in the basis
+$1,\zeta$ will themselves be cubes, as will $u-v$.
+
+\begin{lemma}\label{lem:cubic}
+Three nonzero cubes in $\Z$ cannot sum to zero.
+\end{lemma}
+\begin{proof}
+Suppose otherwise and choose a solution minimizing $|xyz|$, where
+$x,y,z$ are the bases. They are pairwise coprime, since a prime dividing
+two divides all three and could be cancelled. Cubes modulo $9$ are
+$0,\pm1$, so exactly one base is divisible by $3$. Permuting the terms
+and adjusting signs, write $x^3+y^3=z^3$ with $z>0$ and $3\mid z$.
+
+Since $S=x+y\equiv x^3+y^3\equiv0\pmod3$, Lemma~\ref{lem:fourier}
+gives $v_3(Q)=1$. From $SQ=z^3$ we get $v_3(S)=3v_3(z)-1\ge2$.
+Equation~\eqref{eq:cube-factors} gives $\beta/\rho=\epsilon\alpha^3$.
+
+Only $\pm1$ are cubes among the six units. To see that $\epsilon$
+is one of these, use $9\mid S$ and $3\nmid y$ to obtain
+$\beta/\rho=\zeta S/\rho-y\equiv\pm1\pmod{3\E}$.
+Every cube in $\E$ reduces modulo $3\E$ to $0$ or $\pm1$, since
+$(u+v\zeta)^3\equiv u+v$. Thus $\epsilon\equiv\pm1\pmod{3\E}$.
+Of the six units, only $\pm1$ have these residues, so we can absorb
+the sign into $\alpha$ and write $\beta=\rho\alpha^3$.
+
+Write $\alpha=u+v\zeta$. The coefficient of $\zeta$ in $\alpha^3$
+is $3uv(u-v)$. Since $\bar\rho=-\rho$, the trace and norm give
+\begin{align*}
+ S&=-(\beta+\bar\beta)=-\rho(\alpha^3-\bar\alpha^3)=9uv(u-v),\\
+ z^3&=S\beta\bar\beta=(3N(\alpha))^3uv(u-v).
+\end{align*}
+The integers $u,v$ are coprime, since a common prime would divide
+$\beta=-y+(x-y)\zeta$ and hence both $x$ and $y$. Thus $u,v,u-v$
+are nonzero and pairwise coprime. Their product is a rational cube,
+so every prime order in each factor is a multiple of three.
+Writing $u=d^3$, $v=e^3$ and $u-v=f^3$ with signed integers gives
+\[
+ d^3-e^3-f^3=0,\qquad |def|=\frac{z}{3N(\alpha)}\le\frac z3<|xyz|,
+\]
+contrary to minimality.
+\end{proof}
+\subsection{The trace of a root}
+
+For $k\ge4$, the bound $k\le38$ in Lemma~\ref{lem:fourier}
+puts the equation within the range of Chen and Siksek
+\cite[Theorem~2]{ChenSiksek}. For prime $k=p\ge7$ we can also
+argue directly from the bound on the factors. The $p$th root of
+$\beta/\rho^j$ in $\E$ has modulus less than $232$. Restoring $\rho^j$
+before taking the trace gives a small divisor of $S=x+y$,
+and we will show that the quotient is a $p$th power.
+For $j=1$ the same root extraction occurs up to a unit in
+\cite[\S6, Equation~(10)]{ChenSiksek}, where the linear factor
+is $x+\zeta y=\zeta^2\beta$.
+
+\begin{lemma}\label{lem:large}
+For every prime $p\ge7$ there are no pairwise coprime nonzero integers
+$x,y,z$ with $z>0$ and $x^3+y^3=z^p$.
+\end{lemma}
+\begin{proof}
+Suppose such a solution exists and use the notation of
+Lemma~\ref{lem:fourier}. Since $p$ is prime to six, raising to the
+$p$th power permutes the six units of $\E$. Absorbing the unit in
+Equation~\eqref{eq:cube-factors}, write
+\[
+ \beta=\rho^j\alpha^p,\qquad
+ \alpha=(a+\rho d)/2,\qquad v=\alpha\bar\alpha=(a^2+3d^2)/4
+\]
+with $a,d$ integers of the same parity. Since $v^p=Q/3^j$, the
+lemma gives $v\ge7$ and $\gcd(v,6S)=1$. Also $SQ=z^p$ gives
+$3^j S=(z/v)^p$, so $z/v$ is a positive integer.
+
+To factor $S=-\Tr_{K/\Q}(\beta)$, put $\gamma=(-1)^{j+1}\bar\alpha$.
+Since $\bar\rho=-\rho$ and $p$ is odd, this sign gives
+\[
+ S=-\rho^j(\alpha^p-\gamma^p)=TB,\qquad
+ B=\sum_{i=0}^{p-1}\alpha^{p-1-i}\gamma^i ,
+\]
+where
+\[
+ T=-\rho^j(\alpha-\gamma)=-\Tr_{K/\Q}(\rho^j\alpha)
+   =\begin{cases}-a&j=0,\\3d&j=1.\end{cases}
+\]
+As $S>0$, we have $T\ne0$ and $B=S/T\in\Q\cap\E=\Z$.
+Theorem~\ref{thm:eisenstein} bounds both $|S/\rho^j|$ and
+$|\alpha|^p$ by $M<2^{55}$, so
+\begin{equation}\label{eq:trace-size}
+ |S|<3^{j/2}2^{55},\qquad |T|\le 2\cdot3^{j/2}|\alpha|
+ <2\cdot3^{j/2}2^{55/p}<804.
+\end{equation}
+
+We claim that $T$ and $B$ are coprime. Let $\ell$ be a rational
+prime dividing $T$. At every prime above $\ell$ we have
+$\alpha\equiv\gamma$, since $\rho$ is a unit there if $\ell\ne3$.
+If $\ell=3$, then $3\mid S$, so $j=1$ and
+$\alpha\equiv\bar\alpha=\gamma\bmod\rho$. Thus
+$B\equiv p\gamma^{p-1}$ at these primes, with $\gamma$ a unit there
+since $\gamma\bar\gamma=v$ is coprime to $S$.
+In particular $\ell\nmid B$ if $\ell\ne p$.
+
+In fact $p\nmid S$. Otherwise, as $\rho$ is invertible modulo $p$,
+we have $\alpha^p\equiv\gamma^p\pmod{p\E}$. Frobenius is injective
+on $\E/p\E$, a product of fields since $p$ is unramified. Hence
+$h=\alpha-\gamma\in p\E$ and $p\mid T$. Expanding gives
+\[
+ B=\frac{(\gamma+h)^p-\gamma^p}{h}
+ \equiv p\gamma^{p-1}+\binom p2\gamma^{p-2}h
+ \equiv p\gamma^{p-1}\pmod{p^2\E}.
+\]
+The last congruence uses $p\mid\binom p2$. Since $\gamma$ is a unit
+modulo $p$, we have $v_p(B)=1$. But $3^jS$ is a $p$th power, so
+$p^{p-1}\mid T$, contrary to Equation~\eqref{eq:trace-size}.
+
+Thus $\gcd(T,B)=1$, so every prime dividing $T$ occurs there
+to its full order in $S$. Since $3\mid T$ when $j=1$, the factors
+of $3^jS=(3^jT)B$ are also coprime. Both are therefore $p$th
+powers in $\Z$, as $p$ is odd. When $j=1$ this forces
+$3^{p-1}\mid T$. The bound $|T|<804$ leaves only
+\[
+ \begin{array}{ccc}
+ p & j & |T|\\ \midrule
+ \ge11 &0&1\\
+ 7 &0&1,\ 128\\
+ 7 &1&729 .
+ \end{array}
+\]
+Write $B=t^p$ with $t\in\Z$. We will combine congruences for $t$
+with the bound $|t|^p=|S|/|T|<3^{j/2}2^{55}/|T|$.
+First, $3\nmid t$ since $3\mid S$ implies $3\mid T$.
+Also $t$ is odd. Indeed, if $2\mid S$ then
+$\alpha^p=\gamma^p$ in $\E/2\E=\F_4$. As $\F_4^\times$ has
+order three, this gives $\alpha=\gamma$ there and hence $2\mid T$.
+
+For $j=0$, reduction modulo $p$ gives $S\equiv T^p\equiv T$,
+and modulo $\rho$ we have $S\equiv T$ since $p$ is odd and
+$\E/(\rho)=\F_3$. Thus $S\equiv T\pmod{3p}$. Cancelling $T$,
+which is prime to $3p$, gives $1\equiv B=t^p\equiv t\pmod{3p}$.
+By oddness $t\equiv1\pmod{6p}$. For $p\ge11$ the table gives
+$j=0$ and $|T|=1$, so $|t|<2^{55/11}=32$ forces $t=1$.
+
+Yet $|T|=1$ rules out $t=1$ for every $p$ under consideration.
+Indeed, $a=\pm1$, so $w=\alpha/a\in\E$ satisfies
+$w+\bar w=1$, $w\bar w=v$ and $B=w^p+\bar w^p$.
+In $(w+\bar w)^p$ all mixed terms are divisible by $pv^2$
+except possibly the two containing $w$ or $\bar w$ to the first power.
+Thus
+\[
+ B\equiv1-pv(w^{p-2}+\bar w^{p-2})\equiv1-pv\pmod{pv^2},
+\]
+where the second congruence follows by expanding
+$(w+\bar w)^{p-2}=1$ modulo $v$. Since $v>1$, this excludes $B=1$.
+
+\medskip\noindent\emph{The exponent seven.}
+Expanding the geometric sum gives
+\[
+ B=
+ \begin{cases}
+ a^6-7v(a^2-v)^2&j=0,\\
+ a^6-5a^4v+6a^2v^2-v^3&j=1 .
+ \end{cases}
+\]
+We use $t^7\equiv t$ modulo $7$, $8$ and $9$, since $t$ is prime to $6$.
+
+For $j=0$, we have $3\nmid a$ and $3\mid a^2-v$, so
+$B\equiv a^6\equiv1\bmod9$. Together with $t\equiv1\bmod42$
+this gives $t\equiv1\bmod126$. If $|T|=1$, oddness of $v$ gives
+$B\equiv1\bmod4$. Thus $t\equiv1\bmod252$ and $|t|<2^{55/7}<232$,
+forcing the excluded value $1$.
+
+If $|T|=128$, then
+$|t|<2^{48/7}<116$ and $t\equiv1\bmod126$ again forces $1$.
+But $v=64^2+3(d/2)^2$ is odd, so $d/2$ is odd and
+$v\equiv3\bmod8$. Hence $B\equiv3\bmod8$, contradicting $t=1$.
+
+For $j=1$, $|T|=729$ gives $|d|=243$. Modulo $7$ we have
+$B\equiv(\alpha-\bar\alpha)^6=(-3)^3d^6\equiv1$.
+Modulo $9$ we have $\alpha\equiv\bar\alpha\equiv a/2$, so
+$B\equiv7(a/2)^6\equiv7$ since $3\nmid v$. Hence
+$t\equiv43\bmod126$. Now $|t|^7<\sqrt3\,2^{55}/729<108^7$,
+leaving $t=-83$ or $43$.
+
+Finally substitute the seven square residues of $a^2$ modulo $13$
+in $v=(a^2+3d^2)/4$ and the formula for $B$.
+\[
+ \begin{array}{crrrrrrr}
+ a^2 &0&1&3&4&9&10&12\\ \midrule
+ B &1&12&1&12&8&3&9
+ \end{array}
+\]
+But $(-83)^7\equiv5$ and $43^7\equiv4$ modulo $13$, and neither
+residue occurs in the row for $B$.
+\end{proof}
+\subsection{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:beal}]
+Assume that no prime divides all three bases. A prime dividing two
+would divide the third, so \(x^i+y^j-z^k=0\) is a primitive sum
+of \(3\)-full integers. If at most one of \(i,j,k\) equals three,
+at least two terms are \(4\)-full. Theorem~\ref{thm:orders} gives
+\(M<2^{57}\), contradicting Lemma~\ref{lem:bounded}.
+
+Otherwise choose two cubes. If one is on the right, move the other
+to the right by negating its base. Interchanging sides if necessary
+and relabelling, we obtain \(x^3+y^3=z^k\) with
+pairwise coprime nonzero integers \(x,y,z\), \(z>0\) and \(k\ge3\).
+Choose an odd prime divisor \(d\) of \(k\) if one exists.
+Otherwise \(k\) is a power of two divisible by four and we take
+\(d=4\). Replacing \(z^k\) by \((z^{k/d})^d\) preserves coprimality.
+
+For \(d=3\) Lemma~\ref{lem:cubic} gives a contradiction, and for
+\(d\ge7\) Lemma~\ref{lem:large} does so. For \(d=4,5\), Bruin
+\cite[Theorems~1 and~2, p.~170]{BruinCubes} excludes such coprime
+nonzero integer solutions, allowing either sign for the cube bases.
+\end{proof}
+
+For Fermat's Last Theorem, divide the bases in \(x^n+y^n=z^n\)
+by their greatest common divisor. Lemma~\ref{lem:cubic} excludes
+the resulting primitive solution for \(n=3\). For \(n\ge4\),
+Theorem~\ref{thm:orders} gives \(z^n<2^{57}\) for the reduced
+bases, and Lemma~\ref{lem:bounded} excludes this range.
+\section{Two covers with the same six flags}\label{sec:covers}
+
+To prove Theorems~\ref{thm:orders} and~\ref{thm:eisenstein}, we
+view a primitive sum \(A=B+C\) as a point \(-B/C\) of the
+projective line. Divisibility of \(B,C,A\) corresponds to local
+proximity to \(0,\infty,1\), respectively. We construct two covers
+on which we can measure this proximity using the same six rational
+targets. The cover \(D\) measures \(B\) and \(C\) together, and
+the cover \(X\) measures \(A\). The mean heights of the points
+above \(-B/C\) have leading terms \(H/6\) and \(H/12\), respectively.
+
+\subsection{The fibres and the rational targets}
+
+We use \(D\) for sums in \(\Z\) with \(|A|\le\min(|B|,|C|)\),
+allowing either order of \(B,C\). We use \(X\) for any primitive
+sum in \(\E\), including those in \(\Z\). In either ring write
+\(L_T=\log|T|\) for \(T=A,B,C\).
+In the source coordinate \(U\) the targets will form two triangles,
+\(U^3=1\) and \(U^3=-1\). To send these triangles to the required
+base points, we follow the cube map by a fractional linear
+transformation and then a square or fourth power. The fibres above
+\(-B/C\) are given by
+\begin{equation}\label{eq:F3maps}
+\begin{array}{c@{\qquad}l@{\qquad}l}
+ D & r^2=-B/C & \displaystyle U^3=\frac{1+r}{1-r}\\[10pt]
+ X & t^4=-B/C & \displaystyle U^3=r=i\frac{1+t}{1-t}
+\end{array}
+\qquad (i^2=-1).
+\end{equation}
+Since \(ABC\ne0\), the base coordinate avoids \(0,1,\infty\).
+Thus neither \(r\) on \(D\) nor \(t\) on \(X\) can be \(0,1,-1\)
+or \(\infty\). Each value gives three distinct points, for a total
+of six on \(D\) and twelve on \(X\). On \(D\) the transformations
+\(U\mapsto\zeta U\) and \(U\mapsto1/U\) respectively fix and negate
+\(r=(U^3-1)/(U^3+1)\). They generate a dihedral group of order
+six over \(K\), accounting for all deck transformations by degree.
+
+Figure~\ref{fig:F3hexagon} traces the images of the hexagon \(U^6=1\).
+We label the base values \(0,\infty,1\) by \(B=0,C=0,A=0\).
+On \(D\) the two triangles exhaust the fibres over \(B=0\) and
+\(C=0\), respectively, with multiplicity two from the squaring of
+\(r\). On \(X\) all six vertices are simple points over \(A=0\).
+The other points over \(A=0\) are
+\(U=0,\infty\) above \(t=-1,1\), each with multiplicity three.
+For instance, at a place of residue characteristic \(p>3\) where
+\(A\) reduces to zero, the four values of \(t\) reduce to the four
+distinct roots of \(t^4=1\), since \(C\) is a unit there.
+Exactly half the points on \(X\) therefore reduce to vertices of
+the hexagon, those with \(t\) reducing to \(i\) or \(-i\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=ink,
+  short/.style={circle,fill=tealblue,inner sep=0pt,minimum size=5.7pt},
+  long/.style={rectangle,draw=copper,fill=white,inner sep=0pt,
+               line width=.85pt,minimum size=5.5pt},
+  route/.style={-{Stealth[length=4.3pt]},line width=.7pt}]
+ \draw[ink!40] (0,0) circle (1.19);
+ \draw[tealblue,line width=.7pt] (0:1.19)--(120:1.19)--(240:1.19)--cycle;
+ \draw[copper,dashed,line width=.7pt] (180:1.19)--(300:1.19)--(60:1.19)--cycle;
+ \foreach \a/\lab in {0/1,120/\zeta,240/\zeta^2} {
+   \node[short] at (\a:1.19) {};
+   \node at (\a:1.60) {$\lab$};
+ }
+ \foreach \a/\lab in {180/-1,300/-\zeta,60/-\zeta^2} {
+   \node[long] at (\a:1.19) {};
+   \node at (\a:1.69) {$\lab$};
+ }
+ \node at (3.35,1.06) {Vertices};
+ \node at (6.51,1.06) {Cover \(D\)};
+ \node at (10.02,1.06) {Cover \(X\)};
+ \draw[ink!45] (2.26,.73)--(11.62,.73);
+ \draw[ink!45] (2.26,-1.09)--(11.62,-1.09);
+ \node[short] at (2.47,.27) {};
+ \node[long] at (2.47,-.63) {};
+ \node at (3.52,.27) {\(U^3=1\)};
+ \node at (3.52,-.63) {\(U^3=-1\)};
+ \node at (5.54,.27) {\(r=0\)};
+ \node at (5.54,-.63) {\(r=\infty\)};
+ \node at (7.51,.27) {\(B=0\)};
+ \node at (7.51,-.63) {\(C=0\)};
+ \draw[route,tealblue] (6.15,.27)--(6.87,.27);
+ \draw[route,copper,dashed] (6.15,-.63)--(6.87,-.63);
+ \node at (9.04,.27) {\(t=-i\)};
+ \node at (9.04,-.63) {\(t=i\)};
+ \node at (11.02,-.18) {\(A=0\)};
+ \draw[route,tealblue] (9.65,.27)--(10.41,-.11);
+ \draw[route,copper,dashed] (9.65,-.63)--(10.41,-.25);
+\end{tikzpicture}
+\caption{On \(D\) the triangles \(U^3=1\) and \(U^3=-1\) lie over
+\(0\) and \(\infty\), respectively, with ramification index two at
+each vertex. On \(X\) all six vertices lie over \(1\) with index one.}
+\label{fig:F3hexagon}
+\end{figure}
+
+\needspace{5\baselineskip}
+The height inequality we use requires rational target lines.
+Conjugation sends each vertex \(\omega\) to \(1/\omega\), which
+interchanges the entries of \((1,\omega)\) up to scaling.
+As for the twelfth roots of unity over \(\Q(\sqrt3)\) in
+\cite[\Wfull{A:cover}]{Windows}, we choose a matrix whose rows
+are also interchanged by conjugation, here up to sign. Put
+\begin{equation}\label{eq:F3row}
+ L(U)=(1,U)\begin{pmatrix}1&\zeta\\-1&-\zeta^2\end{pmatrix}
+       =(1-U,\zeta-\zeta^2 U),\qquad P_U=[L(U)] .
+\end{equation}
+The determinant is \(\rho=\zeta-\zeta^2\), so this is a projective
+transformation over \(K=\Q(\zeta)\). Since
+\(\overline{P_U}=P_{1/\overline U}\), each \(P_\omega\) with
+\(\omega^6=1\) lies in \(\mathbb P^1(K)\) and is fixed by conjugation.
+We call these six rational lines the \emph{flags}. Each point \(P_U\)
+above our sum will serve in turn as the \emph{mark}, the point tested
+for proximity to the flags. For a nonrational mark,
+\cite[\Hfull{thm:W-stability}]{Height} lets us choose a flag and a
+nonnegative weight at each finite place, with only finitely many
+nonzero weights.
+
+\begin{lemma}\label{lem:irr}
+Every mark \(P_U\) above a primitive sum \(A=B+C\) is nonrational
+in the following two cases. On \(D\) take \(A,B,C\in\Z\) with
+\(|A|\le\min(|B|,|C|)\). On \(X\) take any \(A,B,C\in\E\).
+\end{lemma}
+
+\begin{proof}
+If \(P_U\) is rational then the inverse transformation gives \(U\in K\),
+and conjugation gives \(|U|=1\). On \(D\) we have \(BC<0\), since
+otherwise \(|A|=|B|+|C|\). Thus \(r\) is real and nonzero, which
+rules out \(|1+r|=|1-r|\).
+
+On \(X\) we have
+\[
+ U^3+i=\frac{2i}{1-t}\ne0,\qquad
+ t=\frac{U^3-i}{U^3+i}\in K(i).
+\]
+As \(U^3/i\) has modulus one, conjugation sends \(t\) to \(-t\).
+In particular \(t^4>0\). Since \(i\notin K\), the
+\(K\)-automorphism of \(K(i)\) negating \(i\) fixes \(U\) and sends
+\(t\) to \(1/t\). It fixes \(t^4=-B/C\), whence \(t^4=t^{-4}\).
+Positivity gives \(t^4=1\), contrary to \(A\ne0\).
+\end{proof}
+
+\subsection{The metric and local contact}
+
+Work in a finite Galois extension \(E/\Q\) containing \(K,i\) and all
+the roots in Equation~\eqref{eq:F3maps}. We may enlarge \(E\) to
+include homogeneous coordinates. For each finite place \(v\mid p\)
+fix an embedding into \(\C_p\) inducing \(v\), and write
+\[
+ n_v=\frac{[E_v:\Q_p]}{[E:\Q]},\qquad
+ \nu_v=-\log|\cdot|_v,\qquad \nu_v(0)=+\infty,\qquad
+ \mathrm v=\frac{\nu_v}{\log p},\qquad \mathrm v(p)=1.
+\]
+Write \(\langle\cdot\rangle_p\) for the mean over \(v\mid p\) with
+weights \(n_v\), and \(\langle\cdot\rangle_\infty\) for the uniform
+mean over embeddings of \(E\) in \(\C\).
+
+To compute heights without a cross term between the two rows of
+Equation~\eqref{eq:F3row}, choose \(L_\infty\in\SL_2(\R)\) with
+Gram matrix
+\[
+ L_\infty L_\infty^{\mathsf T}
+    =\frac{2}{\sqrt3}\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}.
+\]
+This positive definite matrix has determinant one. The norm
+\(\|x\|_\infty=\|xL_\infty\|_2\) makes the two coefficient rows in
+Equation~\eqref{eq:F3row} orthogonal of equal length \(3^{1/4}\).
+At a finite place take \(\|x\|_v=\max_j |x_j|_v\). The height
+\[
+ h([x])=\big\langle\log\|x\|_\infty\big\rangle_\infty
+                  +\sum_p\sum_{v\mid p}n_v\log\|x\|_v
+\]
+is independent of the nonzero row representing the point by the
+product formula. The flags have two lengths in primitive integral
+coordinates, hence two heights \(S_0,S_1\). Substitution in
+Equation~\eqref{eq:F3row} gives
+\[
+\begin{array}{c@{\quad}c@{\qquad}ccc@{\qquad}l}
+ &\omega & \multicolumn{3}{c}{\text{representatives in order}} &
+ \text{height}\\ \midrule
+ \text{short}&1,\zeta,\zeta^2 &(0,1)&(1,-1)&(1,0)&
+ S_0=\tfrac12\log(2/\sqrt3)\\
+ \text{long}&-1,-\zeta,-\zeta^2 &(2,-1)&(1,1)&(1,-2)&
+ S_1=S_0+\tfrac12\log 3 .
+\end{array}
+\]
+
+At a finite place call a row primitive if its minimum valuation is
+zero. The \emph{contact} of \(P_U\) with \(P_\omega\) is the valuation
+of the determinant of primitive local representatives. Complete the
+integral flag row \(\alpha\) to a basis \(\alpha,\beta\) of \(\Z^2\).
+If the contact is positive, a primitive row for the mark has a unit
+coefficient on \(\alpha\) and a nonunit coefficient on \(\beta\).
+Thus \(P_U=[\alpha+s\beta]\) with \(\mathrm v(s)\) equal to the contact.
+
+For the passage to primitive rows put
+\[
+ e(U)=
+ \begin{cases}
+    \min\{1/2,\mathrm v(1-U)\} & p=3,\ \mathrm v(U)\ge0,\\
+    0 & \text{otherwise}.
+ \end{cases}
+\]
+The second entry of \(L(U)\) is \(\zeta^2(1-U)+\rho\), so the row
+has minimum valuation \(\min(0,\mathrm v(U))+e(U)\).
+Since \(\det(L(U),L(\omega))=\rho(\omega-U)\), the contact is
+\begin{equation}\label{eq:F3contact}
+ \mathrm v(U-\omega)-\min(0,\mathrm v(U))
+        +\mathrm v(\rho)-e(U)-e(\omega).
+\end{equation}
+Write \(\tau=\mathrm v(U-\omega)\) for the depth. For integral \(U\)
+away from \(3\) the contact equals \(\tau\). At \(3\), a short flag with
+\(\tau\ge1/2\) gives \(e(U)=1/2\) and contact \(\tau-1/2\).
+A long flag with \(\tau>0\) gives \(e(U)=0\) and contact \(\tau+1/2\).
+
+For example, let \(p>3\). On \(D\), if \(\mathrm v(B)>0\), then
+\(U^3-1=2r/(1-r)\) has valuation \(\mathrm v(B)/2\). The three
+cube roots of unity remain distinct on reduction, so each mark has
+this contact with one short flag. On \(X\), if \(\mathrm v(A)>0\),
+the six points reducing to vertices retain the full order
+\(\mathrm v(A)\) as contact. Indeed \(1-t^4=A/C\) has just one
+vanishing factor on reduction at each such point, and the
+fractional linear transformation and cube map have unit derivatives
+there.
+
+\subsection{The mean height}
+
+We will apply the height inequality once to each mark and average.
+A bar on a height or local contribution denotes the arithmetic mean
+over the entire fibre of Equation~\eqref{eq:F3maps}. At any one place
+we use the same embedding for \(i,\zeta\) and all the points. The
+images of the points then give
+all the local roots for the embedded data, even when the points
+belong to several Galois orbits.
+
+Put \((m,z)=(2,r)\) on \(D\) and \((m,z)=(4,t)\) on \(X\).
+To treat the numerator and denominator of \(U^3\) symmetrically,
+choose \(\mu^3=1-z\) and set \(\lambda=\mu U\). Then
+\(\lambda^3=\epsilon(1+z)\) with \(\epsilon=1\) on \(D\) and
+\(\epsilon=i\) on \(X\). We represent the mark by
+\[
+ \mu L(U)=\mu(1,\zeta)-\lambda(1,\zeta^2).
+\]
+
+At \(2\) both \(1+z\) and \(1-z\) can have positive valuation,
+lowering the height. To measure this effect put
+\[
+ b_2=\min\{\mathrm v(1+z),\mathrm v(1-z)\}-\min\{0,\mathrm v(z)\}
+ \qquad(v\mid 2).
+\]
+The ultrametric inequality gives \(b_2\ge0\), and the sum \(2\)
+and difference \(2z\) give \(b_2\le1\). The analogous expression
+at every odd prime is zero. Together with the correction from
+the coordinate change at \(3\), this gives the following reductions
+in height, in units of \(\log p\).
+\[
+ \delta_v=
+ \begin{cases}
+   b_2/3 & p=2,\\
+   e(U) & p=3,\\
+   0 & p>3 .
+ \end{cases}
+\]
+
+At infinity orthogonality gives
+\[
+ \|\mu L(U)\|_\infty^2
+      =\sqrt3\bigl(|1+z|^{2/3}+|1-z|^{2/3}\bigr).
+\]
+Cubing the sum in parentheses gives a term linear in that sum
+with coefficient \(3|1-z^2|^{2/3}\). This coefficient is unchanged
+by \(z\mapsto-z\). On \(X\) it can change under \(z\mapsto iz\),
+so we must account for both opposite pairs of fourth roots.
+
+In terms of the normalized magnitudes
+\((a,b,c)=(|A|,|B|,|C|)/M\), put
+\[
+ s=b+c,\qquad q=2(\sqrt b+\sqrt c),\qquad
+ x_\pm=s\pm\sqrt{s^2-a^2}.
+\]
+We will see that \(c|1-z^2|^2\) on \(X\) takes the values
+\(x_+,x_-\), one for each pair. For \(Q>0\) and \(y\ge0\) let
+\(Z_Q(y)\) be the unique positive
+root of \(Z^3=3yZ+Q\). Indeed \(y=(Z^2-Q/Z)/3\) increases from
+zero to infinity on \(Z\ge Q^{1/3}\). Define
+\begin{align}
+ R_D(a,b,c)&=\tfrac12\log Z_{2s}(a^{2/3}),\label{eq:F3RD}\\
+ R_X^*(a,b,c)&=\tfrac14\sum_{\pm}\log Z_q(x_\pm^{1/3}).
+ \label{eq:F3RX}
+\end{align}
+
+\begin{lemma}\label{lem:F3height}
+For a primitive sum as in Equation~\eqref{eq:F3maps}, take
+\(\mathcal R=R_D\) on \(D\) and \(\mathcal R=R_X^*\) on \(X\).
+The mean height is
+\begin{equation}\label{eq:F3height}
+ \overline{h(P_U)}
+  =\frac{H}{3m}+\frac14\log3+\mathcal R(a,b,c)
+   -\big\langle\overline{\delta_v}\big\rangle_2\log2
+   -\big\langle\overline{\delta_v}\big\rangle_3\log3 .
+\end{equation}
+On \(D\) the formula holds for each mark with the bars omitted.
+\end{lemma}
+
+\begin{proof}
+At a finite place the minimum valuation of \(\mu L(U)\) is
+\[
+ \min\{\mathrm v(\mu),\mathrm v(\lambda)\}+e(U)
+      =\tfrac13\min\{0,\mathrm v(z)\}+\delta_v .
+\]
+Since \(z^m=-B/C\) and \(B,C\) are coprime, this gives
+\[
+ \log\|\mu L(U)\|_v
+    =-\frac{1}{3m}\log |C|_v-\delta_v\log p.
+\]
+The first terms sum with weights \(n_v\) to \(L_C/(3m)\) by
+the product formula, since all conjugates of \(C\) have modulus
+\(|C|\).
+
+Combining \(L_C=H+\log c\) with the squared norm at infinity and
+extracting \(H/(3m)+(\log3)/4\) leaves the mean of
+\(\tfrac12\log Y\), where
+\[
+ Y=c^{2/(3m)}\bigl(|1+z|^{2/3}+|1-z|^{2/3}\bigr).
+\]
+Cubing and using \(|z|^m=b/c\) gives
+\[
+ Y^3=2(b^{2/m}+c^{2/m})+3c^{4/(3m)}|1-z^2|^{2/3}Y .
+\]
+On \(D\), \(c|1-r^2|=a\), so each root gives
+\(Y=Z_{2s}(a^{2/3})\).
+
+On \(X\) fix any one fourth root \(t\). The opposite pairs
+\(\{t,-t\}\) and \(\{it,-it\}\) give two values for the quantity
+\(c|1-z^2|^2\), namely \(c|1-t^2|^2\) and \(c|1+t^2|^2\).
+Their sum is \(2s\) and their product is \(c^2|1-t^4|^2=a^2\).
+These are therefore \(x_+,x_-\), counted with multiplicity.
+Each pair gives six marks, so at each embedding the mean is
+exactly Equation~\eqref{eq:F3RX}.
+\end{proof}
+
+For the Eisenstein bound we take \(|A|=M\) and want to replace
+\(b,c\) by \(1,1\) in \(R_X^*(1,b,c)\). As \(b+c\) increases,
+\(x_-\) decreases. We therefore compare the two summands of
+Equation~\eqref{eq:F3RX} together.
+
+\begin{lemma}\label{lem:F3mono}
+On \(a,b,c>0\), \(a\le b+c\), both \(R_D\) and \(R_X^*\) are
+nondecreasing in each variable. For \(h>0\) they satisfy
+\[
+ R_D(ha,hb,hc)=R_D(a,b,c)+\tfrac16\log h,\qquad
+ R_X^*(ha,hb,hc)=R_X^*(a,b,c)+\tfrac1{12}\log h .
+\]
+Moreover
+\begin{equation}\label{eq:F3Jensen}
+ R_X^*(a,b,c)
+ \le \tfrac12\log Z_q\bigl(\tfrac12\exp(2R_D(a,b,c))\bigr)
+ \le \tfrac12\log Z_q(s^{1/3})=:R_X(b,c).
+\end{equation}
+Both inequalities are strict for \(a<b+c\).
+\end{lemma}
+
+\begin{proof}
+Substitution in the cubics gives the scaling laws.
+The function \(Z_Q(y)\) increases in both \(Q\) and \(y\).
+It is concave in \(y\), as its inverse \((Z^2-Q/Z)/3\) is
+increasing and convex on \(Z\ge Q^{1/3}\). This already proves
+the monotonicity of \(R_D\). By cubing we find
+\[
+ x_+^{1/3}+x_-^{1/3}=Z_{2s}(a^{2/3})=\exp(2R_D(a,b,c)).
+\]
+Applying Jensen's inequality first to \(\log Z_q(y)\) and then
+to \(x^{1/3}\) gives Equation~\eqref{eq:F3Jensen}. Both functions
+are strictly concave, and \(x_+=x_-\) exactly when \(a=s\).
+
+For \(R_X^*\) fix \(q\) and set \(\Phi(x)=\log Z_q(x^{1/3})\).
+At fixed \(s\), increasing \(a\) brings \(x_+,x_-\) closer together
+with their sum fixed. Concavity of \(\Phi\) increases the sum of
+the two values. At fixed \(a\), increasing \(s\) moves
+\(\log x_+,\log x_-\) apart with their sum fixed. Now
+\(u\mapsto\Phi(\exp u)\) is convex, since
+\[
+ x\Phi'(x)=\frac{Z^3-q}{3(2Z^3+q)},\qquad Z=Z_q(x^{1/3}),
+\]
+is increasing. Thus the sum again increases. Increasing either
+\(b\) or \(c\) increases both \(s\) and \(q\), as required.
+\end{proof}
+\section{Local gains and the mean height}\label{sec:comparison}
+
+Our aim is to compare a weighted sum of \(L_B,L_C\) on \(D\), or
+a multiple of \(L_A\) on \(X\), with the mean height in
+Lemma~\ref{lem:F3height}. For each term \(T\) the product
+formula gives
+\[
+ L_T=\sum_p\sum_{v\mid p} n_v\,\mathrm v(T)\log p,
+\]
+since every archimedean conjugate of \(T\) has modulus \(|T|\).
+We seek a contribution proportional to \(\mathrm v(T)\) by
+testing how closely the points of the fibre approach the flags over
+\(T=0\).
+
+\subsection{Local tests and order profiles}
+
+Fix a point of the fibre and use \(P=P_U\) as the mark at every
+frequency tested. At \(v\mid p\) take a unimodular integral flag
+basis \(\alpha,\beta\) and give \([\alpha]\) weight
+\(w_v=w\log p\), with \(w\ge0\). Write \(S=h([\alpha])\).
+We use positive weights only at finitely many places and only for
+the six flags, where \(S=S_j\), \(j=0,1\). The choices may depend
+on both \(v\) and \(P\), but are fixed across frequencies.
+
+We describe the tests in the spectral height inequality of
+\cite[\Hfull{thm:E}]{Height}, leaving the algebraic construction
+to Section~\ref{sec:lift}. At a tested frequency \(z>0\) with \(zw\)
+rational, a primitive row representing \(P\) acts on a two-entry
+column over a localized Witt ring. We read the result in one or two
+\emph{layers}, first
+its value in \(\C_p\) and then, when the value vanishes, its
+first-order coefficient. Frequencies whose ratio is a power of
+\(p\) use the same column, with a different evaluation at each
+frequency. For each reading we restrict the column to the common
+kernel of all preceding readings on it. The \emph{pivot} of the
+layer is the minimum valuation of a nonzero output on this kernel.
+For fixed frequencies and reading order we extend the pivots by
+continuity in the weight to real \(zw\).
+
+For example, test a single frequency in isolation at a flag of
+contact \(c>0\). Write \(P=[\alpha+s\beta]\), with \(\mathrm v(s)=c\).
+For rational \(zw\) the first layer reads \(t_1+s t_2\), where
+the evaluations \(t_1,t_2\) of the two flag coordinates range
+independently over elements of \(\C_p\) with valuations at least
+\(zw/2,-zw/2\), respectively. Thus the first pivot, in units
+\(\mathrm v(p)=1\), is
+\[
+             \min\{zw/2,c-zw/2\}
+\]
+for every \(zw\) by \cite[\Hfull{lem:E1layers}]{Height}.
+It reaches its maximum
+\(c/2\) at \(zw=c\). Restricting the column further cannot
+decrease this minimum. A second layer contributes a new pivot
+that can be negative even for integral \(s\). At positive weight
+the second flag coordinate may have negative valuation. Even at
+zero weight the first-order coefficient of \(s\) itself may have
+negative valuation.
+For this reason we retain just one layer at the higher frequencies
+on \(D\) (see Equation~\eqref{Fisolated}). The number of layers,
+called the \emph{order}, is given by the profile
+\begin{equation}\label{Fprofiles}
+ a_D=2\,\mathbf 1_{[1,2)}+\mathbf 1_{[2,5)},\qquad
+ a_X=2\,\mathbf 1_{[1,4)}.
+\end{equation}
+Write \(a(z)\) for the chosen profile and set
+\[
+ dR(z)=\frac{dz}{z^2},\qquad R=\int_0^\infty a(z)\,dR(z)
+ =\begin{cases}13/10&\text{on }D,\\ 3/2&\text{on }X.\end{cases}
+\]
+
+To group frequencies using the same column, write \(z=p^k u\)
+with \(1\le u<p\) and \(k\in\Z\).
+At each such \(u\) the \emph{slots} are the indices \(k\) for which
+\(a(p^k u)>0\). For \(p\ge5\) only \(k=0\) can occur.
+Figure~\ref{fig:slots} shows the overlaps at \(2\) and \(3\).
+
+\begin{figure}[hbp]
+\centering
+\begin{tikzpicture}[x=3.65cm,y=.53cm,font=\small,text=ink,draw=ink]
+  \newcommand{\striporder}[4]{%
+    \ifnum#4=2\def\stripcolor{tealblue}\else\def\stripcolor{copper}\fi
+    \draw[draw=\stripcolor,fill=\stripcolor!10]
+      (#1,{#3-.41}) rectangle ({#2},{#3+.41});
+    \node[text=\stripcolor] at ({(#1+#2)/2},#3) {\(#4\)};}
+  \foreach \dx/\pp in {0/2,5.5/3}{
+    \begin{scope}[xshift=\dx cm]
+      \node at ({(1+\pp)/2},6.5) {\(p=\pp\)};
+      \node at (.67,5) {\(D\)};
+      \node at (.67,1.55) {\(X\)};
+      \foreach \y/\slot in {5.5/u,4.5/\pp u,2/u,1/\pp u}
+        \node[left] at (1,\y) {\(\slot\)};
+      \draw[ink!45] (1,3) -- (\pp,3);
+      \draw (1,.25) -- (\pp,.25) node[right] {\(u\)};
+      \foreach \x in {1,\pp}
+        \draw (\x,.25)--(\x,.1) node[below] {\(\x\)};
+      \ifnum\pp=2
+        \node[left] at (1,3.5) {\(4u\)};
+        \draw[ink!45,densely dotted] (1.25,3.09)--(1.25,.25);
+        \draw (1.25,.25)--(1.25,.1) node[below] {\(5/4\)};
+        \striporder{1}{2}{4.5}{1}
+        \striporder{1}{1.25}{3.5}{1}
+        \striporder{1}{2}{1}{2}
+      \else
+        \foreach \x/\y in {4/1,5/4.5}{
+          \draw[ink!45,densely dotted] ({\x/3},{\y-.41})--({\x/3},.25);
+          \draw ({\x/3},.25)--({\x/3},.1) node[below] {\(\x/3\)};}
+        \draw[ink!45,densely dotted] (2,5.09)--(2,.25);
+        \draw (2,.25)--(2,.1) node[below] {\(2\)};
+        \striporder{2}{3}{5.5}{1}
+        \striporder{1}{5/3}{4.5}{1}
+        \striporder{1}{4/3}{1}{2}
+      \fi
+      \striporder{1}{2}{5.5}{2}
+      \striporder{1}{\pp}{2}{2}
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Slot orders \(a(p^k u)\) against the base frequency \(u\).
+Read vertically within each cover to find the layers tested together.
+For instance, on \(D\) at \(2\), the three frequencies \(u,2u,4u\)
+occur together for \(1\le u<5/4\) with orders \(2,1,1\).}
+\label{fig:slots}
+\end{figure}
+
+Write \(m_{k,i}(u)\) for the pivot of layer \(i\) at slot \(k\)
+in units \(\mathrm v(p)=1\). Since \(dR(p^k u)=p^{-k}dR(u)\), the
+integrated sum \(D_v^0\) of \cite[\Hfull{E1gain}]{Height} satisfies
+\[
+ \frac{D_v^0}{\log p}
+ =\int_1^p\sum_k p^{-k}\sum_{0\le i<a(p^k u)} m_{k,i}(u)\,dR(u).
+\]
+The weighted sum is independent of how the layers of distinct
+slots are interleaved \cite[\Hfull{lem:E1pivots}]{Height}.
+At almost all places the weight is zero, the field is unramified
+and there is at most one slot per column, so every pivot vanishes
+by the same lemma. At the remaining places even a zero weight can
+give a nonzero pivot.
+
+As \emph{local gains} we may take any finitely supported
+lower bounds \(g_v\) on the integrated sums after the flag charge
+and normalization by \(R\),
+\begin{equation}\label{eq:gain}
+                 g_v\le\frac{D_v^0/\log p-Sw}{R}.
+\end{equation}
+Thus the two intervals on \(D\) incur just one flag charge.
+We keep the correction for pairs of layers in distinct slots,
+called the scalar contact in \cite[\Hfull{sec:E1joint}]{Height},
+separate from \(g_v\). It depends only on \(p\) and the profile.
+
+\paragraph{Comparison at a single point.}
+Use the Galois field \(E\) and metric \(L_\infty\) of
+Section~\ref{sec:covers}. By Lemma~\ref{lem:irr} the mark is
+nonrational, so \cite[\Hfull{thm:W-stability}]{Height} allows all
+the weights above. Its charge per unit weight is
+\(\max\{S,-\tfrac12\int_0^\infty a(z)\,dz/z\}=S\) at every
+positively weighted flag, since both \(S_j\) are positive.
+We need no lower bound on \(h(P)\).
+With \(C_P,D_P\) the two archimedean forms in
+\cite[Equations~\Hlab{E1same} and~\Hlab{E1opposite}]{Height}
+and \(C_p^0\) the scalar contact, the theorem gives
+\[
+ \sum_p\sum_{v\mid p}n_v
+    \bigl(D_v^0-\tfrac12 C_p^0-w_v S\bigr)
+ \le R h(P)+\tfrac12(C_P+D_P).
+\]
+Use \(+1\) throughout the reflection integral \(D_P\), obtaining an
+upper bound \(D_+\). Move the scalar contacts to the right, using
+\(\sum_{v\mid p}n_v=1\), and divide by \(R\). Thus
+\begin{equation}\label{Fcomparison}
+ \sum_p\sum_{v\mid p} n_v g_v\log p\le h(P)+\Phi,
+ \qquad \Phi=\frac{C_P+D_++\sum_p C_p^0}{2R}.
+\end{equation}
+Since the mark is constant in frequency, \(\Phi\) depends only on
+the profile. We use the bounds
+\begin{equation}\label{Ffee}
+ \Phi_D<f_D=-.256040,\qquad \Phi_X<f_X=-.31891,
+\end{equation}
+proved in the next subsection.
+
+\paragraph{Height comparison over a fibre.}
+Take a primitive sum \(A=B+C\) over \(\Z\) with
+\(|A|\le\min(|B|,|C|)\) on \(D\), or any primitive sum over
+\(\E\) on \(X\). At each \(v\) choose target rates \(r_{v,T}\),
+allowed to depend on the multiplicities at \(v\) but fixed
+across the fibre. Set
+\begin{equation}\label{eq:F3loss}
+ \gamma_v=
+ \begin{cases}
+ r_{v,B}\mathrm v(B)+r_{v,C}\mathrm v(C)&\text{on }D,\\
+ r_{v,A}\mathrm v(A)&\text{on }X,
+ \end{cases}
+ \qquad
+ \lambda_v=\gamma_v-\overline{g_v+\delta_v}.
+\end{equation}
+The bar averages over the whole fibre. We count the finite height
+correction \(\delta_v\) from Lemma~\ref{lem:F3height} as a gain,
+so \(\lambda_v\) measures the loss relative to the target.
+For given targets, a local lower bound on the gain or upper bound
+on the loss asserts that there are choices satisfying
+Equation~\eqref{eq:gain} and the support conditions above for which
+the bound holds. For each place and mark we use the same flag basis
+and weight at all frequencies.
+
+Averaging Equation~\eqref{Fcomparison} and using
+Equations~\eqref{eq:F3height} and~\eqref{Ffee} gives
+\begin{equation}\label{eq:master}
+ \sum_p\sum_{v\mid p}n_v\gamma_v\log p
+ <\frac H{3m}+\mathcal R(a,b,c)+\frac14\log3+f
+       +\sum_p\sum_{v\mid p}n_v\lambda_v\log p,
+\end{equation}
+where \((a,b,c)=(|A|,|B|,|C|)/M\) and \((m,\mathcal R,f)\) is
+\((2,R_D,f_D)\) on \(D\) or \((4,R_X^*,f_X)\) on \(X\).
+Thus a negative loss improves the height bound.
+
+\subsection{Evaluation of the two constants}
+The scalar contact in \cite[\Hfull{E1gain}]{Height} counts each
+pair of layers in distinct slots once. Writing the higher frequency
+as \(z=p^j u\) and the lower as \(z/p^{j-k}=p^k u\) gives
+\[
+ \frac{C_p^0}{\log p}
+    =\int_1^p\sum_{k<j} p^{-j} a(p^k u)a(p^j u)\,dR(u).
+\]
+For example, on \(D\) at \(2\) the slots at \(u,2u\) contribute
+\(\int_1^2 dR(u)=1/2\), and the pairs involving \(4u\) add
+\(\tfrac34\int_1^{5/4}dR(u)=3/20\). Reading all the overlaps in
+Figure~\ref{fig:slots} gives
+\[
+ \sum_p C_p^0=
+ \begin{cases}
+   \tfrac{13}{20}\log 2+\tfrac4{15}\log 3&\text{on }D,\\
+   \log 2+\tfrac13\log 3&\text{on }X.
+ \end{cases}
+\]
+
+In reciprocal frequency \(t=1/z\), \(dR\) becomes length. The
+intervals \([l,h]\) and their orders \(b\), ignoring endpoints, are
+\[
+ D\colon\ ([1/5,1/2],1),\ ([1/2,1],2),\qquad
+ X\colon\ ([1/4,1],2).
+\]
+Put \(F(t)=t\log t\) with \(F(0)=0\), and
+\(\Gamma=\gamma+\log(2\pi)\) with \(\gamma\) Euler's constant.
+By \cite[\Hfull{E1same}]{Height}, each interval contributes to \(C_P\)
+\[
+ \tfrac12 b^2\bigl[F(h)-F(l)-F(h-l)-(h-l)\Gamma\bigr].
+\]
+On \(D\) the second interval \([l',h']\) of order \(b'\) also
+contributes one cross term with the first,
+\[
+ -\tfrac12 bb'\bigl[F(h'-l)-F(l'-l)-F(h'-h)+F(l'-h)\bigr].
+\]
+For this cross term the marks agree and the kernel is \(1/|t-t'|\). We
+integrate using \(F''(t)=1/t\) and continuity of \(F\) at zero.
+For \(D_+\) the kernel \(1/(t+t')\) gives, for each ordered pair
+including repetitions,
+\[
+ \tfrac14 bb'\bigl[F(h+h')-F(h+l')-F(l+h')+F(l+l')\bigr].
+\]
+Substitution in Equation~\eqref{Fcomparison} yields
+\[
+ \begin{aligned}
+ 156\Phi_D&=132\log2-137\log3+90\log5+21\log7-69\Gamma,\\
+ 18\Phi_X&=69\log2-7\log3-15\log5-9\Gamma .
+ \end{aligned}
+\]
+To bound the logarithms here and in the local estimates,
+extract powers of two to reduce their arguments to
+\(1\le t\le2\). For \(y=(t-1)/(t+1)\) the series for the logarithm
+and a geometric bound on its tail give
+\begin{equation}\label{eq:logs}
+ 0\le\log t-2\sum_{j=0}^{11}\frac{y^{2j+1}}{2j+1}
+ \le\frac{2y^{25}}{25(1-y^2)}.
+\end{equation}
+For \(\log 2,\log 3,\log 5,\log 7\) this gives respective lower
+bounds
+\[
+ .69314718,\quad 1.09861228,\quad 1.60943791,\quad 1.94591014,
+\]
+with upper bounds obtained by adding \(10^{-8}\).
+
+To bound Euler's constant, set
+\[
+ g(n)=\sum_{j=1}^n\frac1j-\log n-\frac1{2n}
+           +\frac1{12n^2}-\frac1{120n^4},\qquad
+ g_+(n)=g(n)+\frac1{252n^6}.
+\]
+Both tend to \(\gamma\). In each forward difference cancel the
+harmonic sums and replace \(n\) by \(x>0\). The two resulting
+functions tend to zero, and their derivatives, with \(q=x(x+1)\),
+are respectively
+\[
+ -\frac{5q+1}{30q^5},\qquad \frac{63q^2+35q+5}{210q^7}.
+\]
+Thus \(g\) increases and \(g_+\) decreases. Use
+\(g(10)<\gamma<g_+(10)\), with harmonic sum \(7381/2520\).
+Ten terms of each alternating series in
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\), bounding the error by
+the next term, give \(3.14159265358<\pi<3.14159265360\).
+Equation~\eqref{eq:logs} now gives
+\(2.41509272<\Gamma<2.41509275\). Using the lower endpoint
+for \(\Gamma\), whose coefficients are both negative, and the
+logarithm bounds above proves Equation~\eqref{Ffee}.
+\subsection{Local lifts and pivots}\label{sec:lift}
+
+To bound the losses in Equation~\eqref{eq:master} we need lower
+bounds for the pivots. Fix a place \(v\mid p\) and regard \(E\)
+as a subfield of \(\overline{\Q}_p\subset\C_p\) via the embedding
+inducing \(v\). Choose a basis \(\alpha,\beta\) of \(\Z^2\) in
+which \(P=[\alpha+s\beta]\) with \(s\in E\) integral at \(v\).
+When no particular flag is required we can always do this by
+ordering the coordinate axes.
+The row \(\alpha+s\beta\) is then primitive.
+The first layer measures proximity to \([\alpha]\) through
+\(\mathrm v(s)\). The calculation uses two lifts of \(s\).
+One belongs to the ring used for the common column and has
+evaluation \(s^{p^k}\) at slot \(k\). The other is chosen at
+each slot to have evaluation \(s\) there. At the base slot \(k=0\)
+the evaluations agree, and the difference of the lifts enters
+the second layer. We recall the construction from
+\cite[Sections~\Hlab{sec:E1}--\Hlab{sec:E1layers}]{Height}.
+
+\paragraph{Two lifts.}
+We take \(A_{\inf}=W(\OO_{\C_p^\flat})\), the ring of
+\(p\)-typical Witt vectors \cite{Witt1937} over the tilt valuation ring
+\(\OO_{\C_p^\flat}=\varprojlim_{x\mapsto x^p}(\OO_{\C_p}/p)\).
+For \(t\in\OO_{\C_p}\) choose roots \(t^{(0)}=t\),
+\((t^{(i+1)})^p=t^{(i)}\) for \(i\ge0\).
+Their reductions give an element of the tilt whose Teichm\"uller
+lift we denote by \(\langle t\rangle\), a \emph{bracket} of \(t\).
+Multiplication of brackets corresponds to multiplication of the
+root systems. In particular
+\(\langle t\rangle\) divides \(\langle t'\rangle\) in \(A_{\inf}\)
+when \(t\ne0\) and \(\mathrm v(t')\ge\mathrm v(t)\), by coordinatewise
+division. Brackets of equal finite valuation differ by a unit factor.
+
+The ring \(A_{\inf}\) is a domain with Frobenius automorphism
+\(\varphi\) and Fontaine's surjection
+\(\theta:A_{\inf}\to\OO_{\C_p}\)
+\cite[Section~1.2.2]{FontainePeriodes}. Fix a bracket of \(p\).
+For \(k\ge0\) we have
+\[
+ \begin{array}{lll}
+ \varphi\langle t\rangle=\langle t\rangle^p,&
+ \theta_k=\theta\varphi^k,&
+ \theta_k\langle t\rangle=t^{p^k},\\
+ \xi=p-\langle p\rangle,&
+ \xi_k=\varphi^{-k}\xi,&
+ \ker\theta_k=\xi_k A_{\inf}.
+ \end{array}
+\]
+In \(H_{k,2}=A_{\inf}[1/p]/(\xi_k^2)\), evaluation by \(\theta_k\)
+has image \(\C_p\) and square-zero kernel. Write \(\xi_k V\) for
+\(\xi_k\) times any lift of \(V\in\C_p\). This identifies the kernel
+with \(\C_p\) as a vector space over \(\C_p\), since \(\xi_k\) is
+regular before taking the quotient. Localize \(A_{\inf}\) at the
+set of nonzero brackets. In this subring of
+\(\operatorname{Frac}(A_{\inf})\) put
+\(\langle t\rangle=\langle 1/t\rangle^{-1}\) for nonintegral \(t\).
+The map \(A_{\inf}\to H_{k,2}\) extends to this localization since
+every nonzero bracket has nonzero evaluation and hence is a unit there.
+
+The inclusion \(\overline{\Q}_p\subset\C_p\) has a unique lift to a
+\(\Q_p\)-algebra map \(t\mapsto\widetilde t_k\) into \(H_{k,2}\)
+by \cite[\Wfull{L:prism}]{Windows} at \(k=0\) and transport by
+\(\varphi^k:H_{k,2}\to H_{0,2}\) in general. Thus
+\(\theta_k\widetilde t_k=t\) and \(\varphi^k\widetilde t_k=\widetilde t_0\).
+Define \(\partial t\in\C_p\) by
+\[
+ \widetilde t_0=\langle t\rangle+\xi\,\partial t
+ \qquad(t\in\overline{\Q}_p)
+\]
+as in \cite[\Wfull{def:coefficient}]{Windows} for integral \(t\).
+Brackets need not respect addition. With \(\langle1\rangle=1\)
+we have \(p\langle1\rangle-\langle p\rangle=\xi\), so
+\(\partial1=0\) and \(\partial p=1\) for these choices.
+
+In the local estimates \(c\) is a lower bound on the
+contact with the flag. We use data
+\begin{equation}\label{Fdata}
+ \mathrm v(s)\ge c,\qquad \mathrm v(\partial s)\ge d,\qquad
+ c\ge0,\quad d\le c .
+\end{equation}
+The restriction \(d\le c\) makes these bounds independent of
+the choice of roots for \(s\), as Lemma~\ref{lem:Fcoefficient}
+below will show.
+
+\paragraph{Reading the layers.}
+At base frequency \(1\le u<p\), put \(x=wu\). First take \(x\)
+rational. Let \(T\) be a bracket of valuation \(x/2\), meaning
+\(\mathrm v(\theta T)=x/2\). All slots at \(u\) use the same
+input column \(\boldsymbol y\in A_{\inf}[1/T]^2\), with
+\[
+ Y_1=\alpha\boldsymbol y\in T A_{\inf},\qquad
+ Y_2=\beta\boldsymbol y\in T^{-1}A_{\inf}.
+\]
+The two coordinates range independently by unimodularity.
+At slot \(k\) the bracket \(T\) evaluates to an element of
+valuation \(p^k x/2=zw/2\), where \(z=p^k u\). Since \(\theta_k\)
+maps \(A_{\inf}\) onto \(\OO_{\C_p}\), this gives the two ranges
+in the isolated test above. Form
+\[
+ F_k=Y_1+\widetilde s_k Y_2\quad\text{in }H_{k,2}.
+\]
+Read \(\theta_k F_k\) at layer zero and, for a slot of order two,
+\(\theta_k(F_k/\xi_k)\) at layer one. At each step restrict the
+input to the common kernel of all preceding readings. Thus at
+layer one we have \(F_k\in\xi_k H_{k,2}\). Any two quotients
+by \(\xi_k\) differ by an element of \(\xi_k H_{k,2}\), so they
+give the same evaluation. The
+pivot \(m_{k,i}(u)\) is the minimum valuation \(\mathrm v\) of a
+nonzero output at layer \(i\). These minima exist and extend continuously
+to real \(x\). Their sum with weights \(p^{-k}\) is independent
+of the order of readings, provided layer zero precedes layer one
+in each slot \cite[\Hfull{lem:E1pivots}]{Height}.
+
+For compatible brackets the first-order coefficient satisfies
+the product rule exactly. For sums of integral elements we have
+to allow an integral error.
+
+\begin{lemma}[First-order coefficients]\label{lem:Fcoefficient}
+For algebraic arguments over \(\Q_p\), \(\partial\) obeys the
+product rule when the brackets multiply compatibly. For \(t\ne0\)
+put \(\partial\log t=(\partial t)/t\). With \(\xi\) fixed,
+changing the roots for \(t\) changes \(\partial\log t\) by an
+integral element. For a polynomial
+\(Q\) over \(\Z_p\) and integral algebraic arguments \(\mathbf t\),
+\[
+ Q(\mathbf t)=0\quad\Longrightarrow\quad
+ \sum_i Q_{X_i}(\mathbf t)\,\partial t_i\in\OO_{\C_p}.
+\]
+In a finite tame extension of \(\Q_p\) of ramification index \(e_0\),
+\[
+ \mathrm v(\partial\log t)\ge-1\quad(t\ne0),\qquad
+ \mathrm v(\partial t)\ge\max\{-1+1/e_0,\mathrm v(t)-1\}
+       \quad(t\ \text{integral}).
+\]
+For an unramified unit \(a\) and \(m\in\Z\),
+\(\partial\log(p^m a)\equiv m/p\pmod{\OO_{\C_p}}\).
+\end{lemma}
+
+\begin{proof}
+Multiply the expansions in \(H_{0,2}\) for the product rule.
+Two brackets for \(t\ne0\) have ratio in \(1+\xi A_{\inf}\)
+by division of root systems and evaluation at \(\theta\).
+This proves the assertion on choices. Replacing \(\xi\) by another
+generator of \(\ker\theta\) in \(A_{\inf}\) multiplies the coefficients
+by the evaluation of a unit of \(A_{\inf}\). For the polynomial rule,
+\(Q\) vanishes on the algebraic lifts. Its value on the brackets
+belongs to \(\xi A_{\inf}\), since it evaluates to zero. Expanding
+to first order gives the claimed integrality. Applying this to
+\(YB(\mathbf t)-A(\mathbf t)=0\) for polynomials over \(\Z_p\)
+allows the usual quotient rule modulo integral error when
+\(B(\mathbf t)\) is a unit and the inputs are integral.
+
+The polynomial rule gives integrality of \(\partial\) on unramified
+integers by using a generator with separable reduction and then
+polynomials in that generator. For a uniformizer \(\pi\) over the
+maximal unramified subfield, its Eisenstein polynomial has derivative
+at \(\pi\) of valuation \(1-1/e_0\). Indeed the leading term of the
+derivative has this valuation since \(p\nmid e_0\), and the other
+terms have valuation at least one. Treating the coefficients as
+arguments of the polynomial rule gives
+\(\mathrm v(\partial\pi)\ge-1+1/e_0\). This bound extends to all
+integers of the field by polynomial expression in \(\pi\).
+Factoring a nonzero \(t\) into a power of \(\pi\) and a unit
+now gives the logarithmic bound, hence the other estimate for
+\(\partial t\). The final congruence follows by using
+\(\partial p=1\) and integrality of \(\partial a\).
+\end{proof}
+
+For example, let \(p\) be odd and \(s^2=p\), taking
+\(\langle p\rangle=\langle s\rangle^2\) as in
+\cite[\Wfull{L:local}]{Windows}. Then \(2s\,\partial s=1\), so
+\(\mathrm v(\partial s)=-1/2\) although \(s\) is integral.
+
+We can choose compatible brackets separately for each product
+or quotient when proving nonpositive lower bounds for
+\(\mathrm v(\partial\log t)\). This suffices in Equation~\eqref{Fdata}
+since \(d\le c\). To retain a positive bound for
+\(\mathrm v(\partial s)\), we will often factor \(s\) before using
+the product rule.
+\subsection{Isolated frequencies and pairs}\label{subsec:pair}
+
+We first test each frequency in isolation. Dropping conditions
+from other slots enlarges the kernel on which a layer is read,
+so its minimum valuation can only decrease
+\cite[\Hfull{E1separate}]{Height}. The constant \(\Phi\) in
+Equation~\eqref{Fcomparison} already accounts for the scalar contacts.
+For the bounds \(c,d\) in Equation~\eqref{Fdata},
+\cite[\Hfull{lem:E1layers}]{Height} therefore allows the following
+choice of lower bound in Equation~\eqref{eq:gain}, in units of \(\log p\).
+\begin{equation}\label{Fisolated}
+ \begin{aligned}
+ g_v&=\frac1R\left(\int_0^\infty I_{a(z)}(wz)\,dR(z)-Sw\right),\\
+ I_0(x)&=0,\qquad I_1(x)=\min\{x/2,c-x/2\},\\
+ I_2(x)&=\min\{x,d,2c-x\}.
+ \end{aligned}
+\end{equation}
+For example, with \((c,d)=(3/2,1/2)\) and \(w=1/2\), at \(z=3\)
+the one-layer bound is \(3/4\) and the two-layer bound is \(1/2\).
+This is one reason to use just one layer at high frequencies on \(D\).
+
+For \(p\ge5\) each base frequency \(u\) has at most one slot.
+At \(2\) and \(3\) we can test \(u\) and \(pu\) together.
+As Figure~\ref{fig:slots} shows, their orders are \(2,1\)
+on \(D\) for \(1\le u<\min(2,5/p)\) and \(2,2\) on \(X\)
+for \(1\le u<4/p\).
+
+The key is to retain both kernel conditions at \(u\) when reading
+\(pu\). For instance, at weight zero a negative valuation of
+\(\partial s\) forces \(\theta(Y_2)\) to have positive valuation
+on this kernel. We will see that \(\theta_1(Y_2)\) then has
+positive valuation too, improving the bound for the first pivot at \(pu\).
+
+\begin{lemma}[Two frequencies]\label{lem:Fpair}
+Assume Equation~\eqref{Fdata}. Let \(1\le u<p\), \(q=p^k\)
+with integer \(k\ge1\), and suppose the slots at \(u,qu\)
+have orders \(2,j\). Put \(x=wu\). Since \(dR(qu)=dR(u)/q\),
+each upper pivot carries weight \(1/q\) against \(dR(u)\).
+For any measurable choice of disjoint pairs we may replace
+\(I_2(x)+I_j(qx)/q\) in Equation~\eqref{Fisolated} as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For \(j=1\) and \(x\le c\) we may use
+\begin{equation}\label{FJ}
+ \begin{aligned}
+ J_q(x;c,d)=\min\big\{&x/2+c/q,\ x/2+d+1/q,\\
+                      &3x/2+2/q,\ d-x/2+(c+1)/q\big\}.
+ \end{aligned}
+\end{equation}
+For \(c=w=0\) and \(d\le0\) this is \(\min\{0,d+1/q\}\).
+
+More precisely, fix a bracket of \(s\) independently of \(x,q\)
+and put \(\delta=\mathrm v(\partial s)\). When the two layers at
+\(u\) are read first, their sum is \(L=\min(x,\delta)\) and
+the upper pivot satisfies
+\[
+                 m_{k,0}(u)/q\ \ge\ J_q(x;c,\delta)-L .
+\]
+Use the same minimum in Equation~\eqref{FJ} even if
+\(\delta>c\), including \(\delta=+\infty\).
+\item For \(j=2\), \(q=p\), \(w=0\) and \(d\le0\) we may use
+\begin{equation}\label{Foff}
+              \min\{0,(2+(p+1)d)/p\}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+For example, at \(p=2\) take \(c=w=0,\ d=-1/2\).
+For \(1\le u<2\) the isolated bounds for the pair \(u,2u\)
+sum to \(-1/2\) on \(D\) and \(-3/4\) on \(X\) against \(dR(u)\).
+Equations~\eqref{FJ} and~\eqref{Foff} raise both bounds to zero.
+
+\begin{proof}
+At each \(u\) we may treat each pair separately by dropping
+conditions from all other slots. The resulting bounds can be
+integrated since there are finitely many choices, each with a
+bounded piecewise continuous estimate. Read the two layers at \(u\)
+first. To use their common kernel at \(qu\), observe that for \(Y\in A_{\inf}\),
+\begin{equation}\label{Ftransport}
+ \mathrm v(\theta_k Y)\ge\min\{1,q\,\mathrm v(\theta Y)\}.
+\end{equation}
+Indeed \(Y-\langle\theta Y\rangle\in\xi A_{\inf}\), and
+\(\theta_k\langle t\rangle=t^q\) while \(\theta_k\xi=p-p^q\)
+has valuation one.
+
+\emph{The two lower layers.}
+In both cases \(x\le c\). Fix \(\langle s\rangle\) as in
+\textup{(i)} and write \(D_s=\partial s\), so \(\delta=\mathrm v(D_s)\).
+First suppose \(x\) is rational. For the
+bracket \(T\) of valuation \(x/2\) used in the input, take
+\(r=\theta(T^2)\) and \(\langle r\rangle=T^2\).
+Thus \(\mathrm v(r)=x\) and the flag coordinates are
+\[
+   (Y_1,Y_2)=T^{-1}(\langle r\rangle y_1,y_2),
+   \qquad y_1,y_2\in A_{\inf}.
+\]
+We compute without the common factor \(T^{-1}\), then subtract
+\(x/2\) per layer to restore it. Indeed it is a unit in each
+\(H_{k,2}\), so it leaves the kernels unchanged, and its valuation
+at \(qu\) is \(-qx/2\) while upper pivots have weight \(1/q\).
+
+Before this adjustment the first pivot is \(x\), from the evaluation
+\(r\theta(y_1)+s\theta(y_2)\). Its kernel is given by
+\[
+ y_1=-\langle s/r\rangle y_2+\xi y,\qquad y\in A_{\inf},
+ \qquad \langle r\rangle\langle s/r\rangle=\langle s\rangle .
+\]
+The quotient bracket is integral since \(\mathrm v(s)\ge x\).
+Using \(\widetilde s_0=\langle s\rangle+\xi D_s\), the output
+on this kernel in \(H_{0,2}\) becomes
+\[
+ \langle r\rangle y_1+\widetilde s_0 y_2
+    =\xi\bigl(r\theta(y)+D_s\theta(y_2)\bigr).
+\]
+The second layer reads the coefficient of \(\xi\).
+Since \(y,y_2\) vary independently, its pivot is
+\(\min(x,\delta)\). Thus the adjusted sum at \(u\) is
+\[
+                    L=x+\min(x,\delta)-2(x/2)=\min(x,\delta).
+\]
+On the common kernel \(r\theta(y)=-D_s\theta(y_2)\).
+Since \(y,y_2\) are integral, the common valuation is at least
+\(\max(x,\delta)\). Thus, writing \(t_+=\max(t,0)\), we have
+\[
+ \begin{aligned}
+  \mathrm v(\theta y_2)&\ge (x-\delta)_+,
+  &\mathrm v(\theta_k y_2)&\ge e_2=\min\{1,q(x-\delta)_+\},\\
+  \mathrm v(\theta y)&\ge (\delta-x)_+,
+  &\mathrm v(\theta_k y)&\ge e_y=\min\{1,q(\delta-x)_+\},
+ \end{aligned}
+\]
+where the right column follows from Equation~\eqref{Ftransport}.
+If \(D_s=0\) the second layer forces \(\theta(y)=0\), giving
+\(e_2=0,\ e_y=1\).
+
+\emph{The first upper layer.}
+At the upper slot \(\theta_k\widetilde s_k=s\), whereas
+\(\theta_k\langle s\rangle=s^q\). Substituting for \(y_1\)
+therefore gives the first upper reading before adjustment,
+\begin{equation}\label{Fhigh}
+       (s-s^q)\theta_k(y_2)+r^q\theta_k(\xi)\theta_k(y).
+\end{equation}
+Since \(\mathrm v(s-s^q)\ge c\) and \(\mathrm v(\theta_k\xi)=1\),
+after restoring \(T^{-1}\) we have
+\begin{equation}\label{Fextra}
+ \frac{m_{k,0}(u)}q
+ \ge\frac1q\min\{c+e_2,qx+1+e_y\}-\frac x2
+          =J_q(x;c,\delta)-L.
+\end{equation}
+To expand the minimum use \(L+(x-\delta)_+=x\) and
+\(L+(\delta-x)_+=\delta\). The four terms in Equation~\eqref{FJ}
+are nondecreasing in the last argument, so after adding \(L\)
+we can replace \(\delta\) by \(d\). By continuity of the pivots
+\cite[\Hfull{lem:E1pivots}]{Height}, the formula for \(L\) and the
+bound in Equation~\eqref{Fextra} hold for real \(x\) as well.
+
+\emph{The second upper layer at zero weight.}
+In case~\textup{(ii)} take \(q=p\), \(x=0\) and \(T=1\).
+We must divide the upper output by \(\xi_1\) on the kernel of
+its first reading. Apply \(\varphi\) to work in \(H_{0,2}\),
+where the divisor becomes \(\xi\). By uniqueness, the algebraic
+lift of \(s\) there is again \(\langle s\rangle+\xi D_s\). Put
+\[
+ a_s=\langle s\rangle-\langle s\rangle^p,\qquad
+ b=\varphi(\xi)=b_0+\xi,\qquad b_0=\langle p\rangle-\langle p\rangle^p .
+\]
+On the lower kernel the upper output in \(H_{0,2}\) is
+\[
+              b\varphi(y)+(a_s+\xi D_s)\varphi(y_2).
+\]
+Evaluating this expression by \(\theta\) gives the first upper
+layer of Equation~\eqref{Fhigh}, since \(\theta\varphi=\theta_1\).
+
+If \(\delta\ge-1/p\), use the weaker contact bound \(c=0\)
+in Equation~\eqref{Fextra}. Adding \(L\), we find that the first
+three weighted pivots sum to at least
+\(J_p(0;0,\delta)=\min\{0,\delta+1/p\}=0\).
+On the kernel of the first upper reading the integral part
+\(b\varphi(y)+a_s\varphi(y_2)\) belongs to \(\xi A_{\inf}\).
+The remaining contribution to the second layer, \(D_s\theta_1(y_2)\),
+is integral too, since \(\delta+e_2\ge0\).
+
+Now let \(\delta=-\ell<-1/p\). Here we can keep a factor of
+\(\langle p\rangle\) in part of the output even after division by
+\(\xi\). By the second lower equation we can
+write \(y_2=-\langle1/D_s\rangle y+\xi t\) with \(t\in A_{\inf}\).
+Set \(Y=\varphi(y)\), \(Z=\varphi(t)\) and \(h=\langle1/D_s\rangle^p\),
+so \(\varphi(y_2)=-hY+bZ\). Use a subscript \(*\) for evaluation
+by \(\theta\). Since \(\mathrm v(h_*)=p\ell>1\) and
+\(\mathrm v(b_*)=1\), the first upper pivot is at least one.
+On its kernel we have
+\[
+          b_*(Y_*+a_{s,*}Z_*)=a_{s,*}h_*Y_* .
+\]
+Expanding \(b=b_0+\xi\) gives the full output in \(H_{0,2}\) as
+\[
+ b_0(Y+a_s Z)-a_s hY
+     +\xi\bigl(Y_*+a_{s,*}Z_*+D_s\,\theta_1(y_2)\bigr).
+\]
+The difference \(b_0(Y+a_s Z)-a_s hY\) in \(A_{\inf}\) has zero
+evaluation. Both \(b_0\) and \(h\) are divisible by
+\(\langle p\rangle\), the latter since \(p\ell>1\).
+After removing that bracket the quotient still has zero evaluation,
+hence belongs to \(\xi A_{\inf}\). The difference therefore
+contributes valuation at least one to the second layer.
+For the explicit \(\xi\)-term the kernel equation gives
+\(\mathrm v(Y_*+a_{s,*}Z_*)\ge p\ell-1\), and \(e_2=1\)
+gives \(\mathrm v(D_s\theta_1(y_2))\ge1-\ell\).
+Thus the pair contributes at least
+\[
+ -\ell+\frac{1+\min\{p\ell-1,1-\ell\}}p
+         =\min\{0,(2-(p+1)\ell)/p\}.
+\]
+As \(d\le\delta\), this proves Equation~\eqref{Foff}.
+\end{proof}
+
+\paragraph{A third frequency at two.}
+On \(D\) at \(p=2\), for \(1\le u<5/4\) we may read \(4u\)
+after \(u,2u\).
+The extra condition at \(2u\) only shrinks the kernel for \(4u\),
+so the bound for \(m_{k,0}(u)/q\) in Lemma~\ref{lem:Fpair}\textup{(i)}
+applies to both upper slots. For \(x\le c\) we obtain the lower
+bound against \(dR(u)\)
+\[
+           J_2(x;c,\delta)+J_4(x;c,\delta)-L,\qquad
+           L=\min(x,\delta).
+\]
+Both pairs include the same two lower layers, which we count
+only once. We may weaken \(J_2(x;c,\delta)\) to \(J_2(x;c,d)\).
+In \(J_4(x;c,\delta)-L\) we keep the actual \(\delta\) because
+the subtracted term also depends on it. For \(w=0\),
+Equation~\eqref{Fextra} gives this bound for \(4u\) as
+\begin{equation}\label{Ffour}
+ J_4(0;c,\delta)-\min(0,\delta)
+ =\tfrac14\min\{c+\min(1,4(-\delta)_+),\ 1+\min(1,4\delta_+)\}.
+\end{equation}
+It is at least \(1/4\) if \(c\ge1\) or \(\delta\le-1/2\).
+For \(\delta\ge d\ge0\) it is at least \(\min\{c,2,1+4d\}/4\).
+\section{Local gains from prime orders}\label{sec:rates}
+
+We now choose the rates in Equation~\eqref{eq:F3loss}. Our aim
+is to exceed the coefficients of \(H\) in Equation~\eqref{eq:master},
+\(1/6\) on \(D\) and \(1/12\) on \(X\). On \(D\) we measure
+\(B,C\) at rates \(G_0,G_1\) respectively, and on \(X\) we
+measure \(A\) at rate \(G\). In the local estimates \(m\) denotes
+a valuation, distinct from the degree parameter in
+Equation~\eqref{eq:master}. At a place above \(p>3\) where a
+measured term has valuation \(m\ge k\), we will obtain a mean
+gain \(\overline{g_v}\) of at least \(m\) times the indicated rate.
+\begin{equation}\label{eq:rates}
+ \begin{array}{c|cc|c}
+ k & G_0(k) & G_1(k) & G(k)\\ \midrule
+ 3 & .09989 & .04202 & .10009\\
+ 4 & .12199 & .05112 & .10729
+ \end{array}
+\end{equation}
+On \(D\) the two rates sum to \(.14191<1/6\) at order three and
+\(.17311>1/6\) at order four. On \(X\) even \(G(3)\) exceeds
+\(1/12\), but an order of three in either unmeasured term can
+cause a loss.
+
+\subsection{Evaluating the local tests}
+
+The two covers in Figure~\ref{fig:F3hexagon} give different
+averages. Suppose a measured term has valuation \(k=3\) or \(4\)
+above \(p>3\). On \(D\) all six marks have contact \(c=k/2\)
+with flags of the same type, short (\(j=0\)) for \(B\) and long
+(\(j=1\)) for \(C\). On \(X\) three marks approach short flags
+and three approach long flags, all with contact \(c=k\). Each
+type therefore contributes a quarter of its gain to the mean on
+\(X\). We will justify these contacts in Lemma~\ref{lem:F4good}.
+
+In both cases tameness allows the lower bound \(d=c-1\) in
+Equation~\eqref{Fdata}. For each further unit of valuation both
+bounds rise by \(1/2\) on \(D\) and by \(1\) on the two quarters
+of \(X\). We therefore evaluate the isolated tests both for the
+indicated \(k\) and for the unit increment \(c=d=1\).
+
+\paragraph{Isolated frequencies.}
+For data \(c,d\) as in Equation~\eqref{Fdata} and a flag of
+height \(S_j\), take \(0<w\le c/2\).
+On \(D\) put \(z_1=\min(2,d/w)\), \(z_2=c/w\), assuming
+\(1\le z_1\le 2\le z_2\le5\). On \([1,2)\) the minimum
+\(I_2(wz)\) follows \(wz\) up to \(z_1\) and then \(d\).
+On \([2,5)\) the minimum \(I_1(wz)\) follows \(wz/2\) up to
+\(z_2\) and then \(c-wz/2\). An antiderivative of
+\((az+b)\,dR(z)\) is \(a\log z-b/z\). The first integral is
+\(w\log z_1+d(1/z_1-1/2)=w\log z_1+w-wz_1/2\), also when
+\(z_1=2\). Adding the second and subtracting the flag charge in
+Equation~\eqref{Fisolated} gives
+\begin{equation}\label{eq:gainD}
+ \frac{13}{10}g_v
+ =w\left(\log(z_1z_2)-\tfrac12\log 10-S_j\right)
+     +2w-\frac{wz_1}{2}-\frac c5 .
+\end{equation}
+On \(X\) put \(z_1=d/w\), \(z_2=\min(4,(2c-d)/w)\), assuming
+\(1\le z_1\le z_2\). The three successive pieces of
+\(I_2(wz)\) are \(wz,d,2c-wz\), with changes at \(z_1,z_2\).
+Here and on \(D\) a piece may have length zero. Thus
+\begin{equation}\label{eq:gainX}
+ \frac32 g_v
+ =w\left(\log(z_1z_2/4)-S_j\right)
+      +w+\frac{2c-d}{z_2}-\frac c2 .
+\end{equation}
+When both breakpoints are interior, the derivative in \(w\)
+of each right side is its parenthesized expression. Thus the
+stationary condition is \(z_1z_2=\sqrt{10}\exp S_j\) on \(D\)
+and \(z_1z_2=4\exp S_j\) on \(X\). We use these conditions to
+guide the choice of rational weights. On \(D\) with \(c=d=1\)
+we have \(z_1=2\) throughout and use the endpoint \(w=1/2\)
+for the short flags.
+
+In the table take \(w=w_j\) for flags of type \(j\). The rows
+without a \(k\) give the unit increments. The logarithm columns
+give strict lower bounds for \(\log(z_1z_2)\) on \(D\) and
+\(\log(z_1z_2/4)\) on \(X\). The last two columns give strict
+lower bounds for \(g_v\) at a single mark.
+\begin{equation}\label{eq:weightcheck}
+ \begin{array}{cc|cc|cc|rr|rr}
+  & k&c&d&w_0&w_1&\multicolumn{2}{c|}{\text{logarithm}}
+        &\multicolumn{2}{c}{\text{gain}}\\
+  & &&&&&j=0&j=1&j=0&j=1\\ \midrule
+ D&3&3/2&1/2&.47&.36&1.2223630&1.7556204&.299692&.126089\\
+  &4&2&1&.77&.58&1.2158767&1.7826015&.487962&.204498\\
+  &\text{--}&1&1&.50&.34&1.3862943&1.7719568&.293492&.107545\\ \midrule
+ X&3&3&2&1.36&1.04&.0781777&.6147057&.819006&.382145\\
+  &4&4&3&1.87&1.42&.0698789&.6204420&1.157454&.559256\\
+  &\text{--}&1&1&.48&.37&.0816439&.6022101&.309777&.155309
+ \end{array}
+\end{equation}
+Only a few terms of the series in Equation~\eqref{eq:logs} are
+needed for the logarithm columns. For the argument \(t\) of the
+logarithm take \((n,N)=(2,5)\) on \(D\) and \((j,3)\) on \(X\).
+Then \(y=(t-2^n)/(t+2^n)\) satisfies \(|y|<1/5\) on \(D\) and
+\(|y|<1/20\) on \(X\). In either case
+\[
+ \log t>n(.69314718)+2\sum_{i=0}^{N-1}\frac{y^{2i+1}}{2i+1}
+                   -4\cdot10^{-9},
+\]
+since the absolute tail is at most
+\(2|y|^{2N+1}/((2N+1)(1-y^2))\). For the gain columns use
+the displayed logarithm bounds together with
+\[
+ S_0<.071921,\qquad S_1<.621227,\qquad \tfrac12\log 10<1.15129256 .
+\]
+For the long flags on \(D\) with \(c=d=1\) and \(w=.34\), the breakpoints are
+\(2,50/17\), giving \(t=100/17\) and \(y=4/21\). The five terms
+give \(\log t>1.7719568\), so Equation~\eqref{eq:gainD} yields
+\[
+ \frac{13}{10}g_v>
+ .34(1.7719568-1.15129256-.621227)+.34-.2
+ =.1398086616>\frac{13}{10}\cdot .107545 .
+\]
+For the short flags on \(D\) at \(k=4\), the breakpoints \(100/77,200/77\)
+give \(t=20000/5929\) and \(y=-929/10929\). The same substitution
+gives \(g_v>.48796201>4G_0(4)\).
+
+\begin{lemma}[Increments]\label{lem:F4inc}
+Let \(s'\ge0\). On a flag of height \(S_j\), suppose that both
+\((c,d)\) and \((c+s',d+s')\) satisfy Equation~\eqref{Fdata}.
+When passing from the first bounds to the second, increase \(w\) by
+\(s'w_j\), where \(w_j\) is the weight for this cover in the row
+\(c=d=1\) of Equation~\eqref{eq:weightcheck}.
+Then the lower bound for \(g_v\) in Equation~\eqref{Fisolated}
+increases by at least
+\(s'T_j\) on \(D\) or \(s'T_{X,j}\) on \(X\), where
+\[
+ T_0=.29349,\qquad T_1=.107545,\qquad
+ T_{X,0}=.30977,\qquad T_{X,1}=.15530 .
+\]
+On \(D\) the same increment holds for \(w\le c/2\) if we use
+\(J_q(x;c,d)\) from Equation~\eqref{FJ} on a fixed measurable
+choice of disjoint pairs and isolated tests elsewhere.
+\end{lemma}
+
+\begin{proof}
+Each isolated minimum is superadditive in \((c,d,w)\), being a
+minimum of linear forms, and the flag charge is linear. Thus we
+can add the isolated gain for data \((s',s')\), obtained by
+scaling the row \(c=d=1\).
+
+For a pair \(u,qu\) put \(x=wu\) and \(y=s'w_j u\).
+Since the lower slot has two layers on \(D\), we have \(u<2\).
+Thus \(x\le c\) and \(y\le s'\), giving \(x+y\le c+s'\) as
+required for the increased weight. We increase the bound \(d\),
+keeping the actual valuation \(\mathrm v(\partial s)\) fixed.
+The four entries of the minimum in Equation~\eqref{FJ} increase by
+\[
+ y/2+s'/q,\qquad y/2+s',\qquad 3y/2,\qquad s'-y/2+s'/q .
+\]
+Since \(y\le s'\), their least increase is
+\(\min\{y/2+s'/q,3y/2\}\). For data \((s',s')\) this is exactly
+\(I_2(y)+I_1(qy)/q\). Thus each pair adds at least the isolated
+increment for its two slots.
+\end{proof}
+
+Weighting the two flag types by their shares of the fibre on \(X\),
+put
+\[
+ T_X=(T_{X,0}+T_{X,1})/4=.1162675 .
+\]
+The increments per unit of prime order satisfy \(T_j/2>G_j(4)\)
+and \(T_X>G(4)\). Thus the tests at orders three and four will
+suffice for all higher orders once we verify the increase in \(c,d\).
+
+Marks away from the flags also enter the mean. At weight zero
+the second layer can still cause a loss.
+
+\begin{lemma}[Zero weight]\label{lem:F4off}
+In an integral chart with \(\mathrm v(\partial s)\ge-\ell\),
+\(\ell\ge0\), take \(c=w=0\), \(d=-\ell\). We can use the
+following lower bounds \(\mathcal O_{D,p}(\ell)\),
+\(\mathcal O_{X,p}(\ell)\) for \(g_v\).
+\[
+ \begin{array}{c|cc}
+ p&\mathcal O_{D,p}(\ell)&\mathcal O_{X,p}(\ell)\\ \midrule
+ >3&-5\ell/13&-\ell/2\\[2pt]
+ 2&-5\ell/13+\tfrac5{13}\min\{\ell,1/2\}
+     &\min\{0,1/3-\ell/2\}\\[2pt]
+ 3&-5\ell/13+\tfrac4{13}\min\{\ell,1/3\}
+     &-5\ell/18+\min\{0,(1-2\ell)/9\}
+ \end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+In isolation \(I_1(0)=0\) and \(I_2(0)=-\ell\). The two-layer
+slots have \(dR\)-measure \(1/2\) on \(D\) and \(3/4\) on \(X\).
+Dividing the integrals by \(R\) gives the first row.
+
+On \(D\) at \(2,3\), Lemma~\ref{lem:Fpair} saves
+\(\min\{\ell,1/p\}\) on the lower slots of the pairs \(u,pu\).
+These slots have measures \(1/2,2/5\), respectively, from the
+intervals \([1,2)\) and \([1,5/3)\) in Figure~\ref{fig:slots}.
+Unpaired slots of order one contribute zero in isolation.
+
+On \(X\) at \(2\) all slots are paired, with lower slots of measure \(1/2\).
+At \(3\) the lower and upper slots have measures \(1/4,1/12\),
+leaving \(5/12\) unpaired. Thus on \(X\) we integrate
+the bound \(\min\{0,(2-(p+1)\ell)/p\}\) of Equation~\eqref{Foff}
+over the lower slots, subtract \(\ell\) times the unpaired
+measure and divide by \(3/2\).
+\end{proof}
+
+\subsection{Primes greater than three}
+
+We now prove the rates in Equation~\eqref{eq:rates}. On \(D\)
+we include orders one and two in \(C\) for the application to
+repunits in Section~\ref{sec:repunit}.
+
+\begin{lemma}\label{lem:F4good}
+In the setting of Equation~\eqref{eq:master}, take a place
+\(v\mid p\) with \(p>3\).
+If all three terms are units at \(v\), we may take
+\(\overline{g_v}=0\). Otherwise let \(m\) be the valuation of
+the unique divisible term. For \(k\in\{3,4\}\) with \(k\le m\),
+the following mean gains are available.
+\[
+ \begin{array}{c|c|l}
+  &\text{divisible term}&\text{lower bound for }\overline{g_v}\\ \midrule
+ D&B\ (j=0),\ C\ (j=1)& kG_j(k)+(m-k)T_j/2\\
+ D&A&0\\
+ X&A&kG(k)+(m-k)T_X\\
+ X&B\text{ or }C&-\max(0,4-m)/8
+ \end{array}
+\]
+On \(D\) we also allow \(m=1,2\) in \(C\) with
+\(\gamma_v=mG_1(3)\) and loss \(\lambda_v\le .235\).
+\end{lemma}
+
+\begin{proof}
+The base is unramified at \(p>3\), so \(m\) is integral. Adjoining
+\(i,\zeta\) gives all the required roots of unity in an unramified
+extension. Each root extraction in Equation~\eqref{eq:F3maps}
+therefore has degree dividing its exponent, so the parameters on
+each branch lie in a tame field. For positive contact \(c\),
+Lemma~\ref{lem:Fcoefficient} applied to the flag coordinate allows
+\(d=c-1\).
+
+When no particular flag is needed, use \(L(U)\) if \(U\) is
+integral and \(L(U)/U\)
+otherwise. The matrix in Equation~\eqref{eq:F3row} has unramified
+entries and unit determinant, so the resulting row has a unit
+coordinate. Dividing by this coordinate and applying
+Lemma~\ref{lem:Fcoefficient} carries any nonpositive lower bound
+for \(\mathrm v(\partial U)\) or \(\mathrm v(\partial(1/U))\),
+respectively, over to \(\mathrm v(\partial s)\) in the resulting
+integral chart.
+
+If all three terms are units, \(1-r^2=A/C\) on \(D\) and
+\(1-t^4=A/C\) on \(X\) show that \(1\pm r\) on \(D\) and
+\(1\pm t\) on \(X\) are units. All the roots are then unramified
+by simple-root lifting, so Lemma~\ref{lem:F4off} applies with
+\(\ell=0\).
+
+\paragraph{The dihedral cover.}
+When \(B\) has order \(m\), \(\mathrm v(r)=m/2\) and
+\(U^3-1=2r/(1-r)\). When \(C\) has order \(m\),
+\(\mathrm v(1/r)=m/2\) and \(U^3+1=2/(1-r)\).
+The cube roots of each sign are distinct on reduction, so by
+Equation~\eqref{eq:F3contact} every point has contact \(c=m/2\)
+with a short flag in the first case and a long flag in the second.
+For \(m\ge k\), first use \(c=k/2,\ d=k/2-1\). The \(D\) rows
+of Equation~\eqref{eq:weightcheck} give more than \(kG_j(k)\)
+at every mark, hence also in the mean. Increasing both bounds
+by \((m-k)/2\) adds at least \((m-k)T_j/2\) by
+Lemma~\ref{lem:F4inc}.
+
+For \(m=1,2\) in \(C\) keep the long flag. In its chart
+\(\mathrm v(\partial s)\ge m/2-1\), so we can take zero weight
+with \(\ell=1-m/2\) in Lemma~\ref{lem:F4off}. Then
+\[
+ \lambda_v\le mG_1(3)+\frac5{13}(1-m/2)<.235
+ \qquad (m=1,2).
+\]
+When \(A\) has order \(m\ge3\), the factors \(1-r,1+r\)
+of \(A/C\) have valuations \(0,m\) in some order. Thus \(U\)
+or \(1/U\) has valuation \(m/3\ge1\), giving an integral
+first-order coefficient and gain zero at zero weight.
+
+\paragraph{The cover \(X\).}
+When \(A\) has order \(m\ge3\), \(t^4-1=-A/C\) gives one root
+at depth \(m\) from each of \(1,-1,i,-i\), by simple-root
+lifting. Each gives three points. At the first two roots \(U\)
+or \(1/U\) has valuation \(m/3\), again giving gain zero.
+At the last two roots \(r=i(1+t)/(1-t)\) has depth \(m\) from
+\(-1,1\), respectively, since the transformation has unit
+determinant and unit denominator there. Taking cube roots preserves
+the depth at the corresponding flags. Thus on each of these two
+quarters we may take \(c=m,d=m-1\). For \(k\le m\) start with
+\(c=k,d=k-1\). At \(k=3,4\) respectively the mean gains
+from Equation~\eqref{eq:weightcheck} exceed
+\[
+ \frac{.819006+.382145}{4}>3G(3),\qquad
+ \frac{1.157454+.559256}{4}>4G(4).
+\]
+Increase both bounds by \(m-k\). By Lemma~\ref{lem:F4inc} the
+two quarters together add at least \((m-k)T_X\) to the mean.
+
+Finally, when \(B\) or \(C\) has order \(m\ge3\), take
+\(T=t\) or \(1/t\) of valuation \(m/4\). The tame bound gives
+\(\mathrm v(\partial T)\ge m/4-1\).
+In \(r=\pm i(1+T)/(1-T)\) the denominator is a unit, and
+\(U^3=r\) is a unit with \(3U^2\) a unit. Hence
+Lemma~\ref{lem:Fcoefficient} gives
+\(\mathrm v(\partial U)\ge\min(0,m/4-1)\).
+Taking \(\ell=\max(0,1-m/4)\) in Lemma~\ref{lem:F4off} proves
+the last row.
+\end{proof}
+
+At \(p>3\) the correction \(\delta_v\) vanishes. Thus for
+\(3\)-full terms, choosing the rates of Equation~\eqref{eq:rates}
+at \(k=\min(m,4)\) leaves only one possible positive loss in
+Equation~\eqref{eq:master}, at most \(1/8\) on \(X\) when an
+unmeasured term has order three.
+\section{The primes two and three}\label{sec:small}
+
+At two and three we use the rates for order four even when a
+measured term has order three. This lets us count only primes
+\(p\ge5\) in the product \(P\) of Theorem~\ref{thm:orders}.
+To bound the losses in Equation~\eqref{eq:master} at two we use
+both the height reduction \(b_2/3\) and the joint tests at several
+frequencies. At three the cube roots of unity all have the same
+reduction. Sufficiently near the flags we separate the roots by
+rescaling the cubic.
+
+\paragraph{Contact at two.}
+On either cover let \(v\mid2\). The signs \(1,-1\) have the same
+reduction, but for each fixed sign \(\epsilon\) the three roots
+of \(\omega^3=\epsilon\) have distinct reductions. Thus if
+\(\mathrm v(U^3-\epsilon)=c>0\), exactly one of these roots
+satisfies \(\mathrm v(U-\omega)=c\).
+In the chart at this flag, for \(h\ge0\) we have
+\begin{equation}\label{eq:twochart}
+ \mathrm v\bigl(\partial\log(U^3-\epsilon)\bigr)\ge-h
+ \quad\Longrightarrow\quad
+ \mathrm v(s)=c,\qquad \mathrm v(\partial s)\ge c-h .
+\end{equation}
+Indeed \(\mathrm v(\partial(U^3-\epsilon))\ge c-h\), so
+Lemma~\ref{lem:Fcoefficient} gives
+\(\mathrm v(\partial U)\ge\min(0,c-h)\) since \(3U^2\) is a unit.
+To retain the full bound \(c-h\) when it is positive, we factor
+the cubic before passing to the chart.
+The two unit factors of \(U^3-\epsilon\) have logarithmic
+coefficients of valuation at least \(-h\), as the roots are
+unramified. The product rule gives the same bound for
+\(\partial\log(U-\omega)\).
+
+Since \(L(\omega)\) is proportional to \(\alpha\), in the flag basis
+we can write
+\[
+ L(U)=\ell(U)\alpha+\kappa(U-\omega)\beta .
+\]
+Here \(\ell\) is affine linear and \(\kappa\) is constant, with
+integral unramified coefficients. By Equation~\eqref{eq:F3row}
+the determinant \(\kappa\ell(\omega)=\pm\rho\) is a unit. Thus
+\(\ell(U)\) is a unit too, since \(U\) and \(\omega\) have the
+same reduction. In \(s=(U-\omega)\kappa/\ell(U)\) the unit factor
+\(\kappa/\ell(U)\) has logarithmic coefficient of valuation at
+least \(-h\) by the bound on \(\partial U\).
+This proves Equation~\eqref{eq:twochart}.
+
+\subsection{The dihedral cover at two}
+
+In a primitive sum over \(\Z\) exactly one term is even. If it is
+\(B\) or \(C\), the factor two in \(U^3-1=2r/(1-r)\) or the
+corresponding formula for \(U^3+1\) increases the contact by one.
+At orders at least three this extra depth gives a saving even
+after allowing for the square root in \(r\).
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:Dtwo}
+For a primitive sum \(A=B+C\) over \(\Z\) on \(D\), let \(v\mid2\)
+and write \(m\) for the order of the even term. Suppose first \(m\ge3\).
+If \(A\) is even, take \(\gamma_v=0\). Otherwise put
+\(j=0\) for \(B\) even and \(j=1\) for \(C\) even, and take
+\[
+ \gamma_v=
+ \begin{cases}
+  3G_j(4)&m=3,\\
+  4G_j(4)+(m-4)T_j/2&m\ge4.
+ \end{cases}
+\]
+The table gives lower bounds for the saving \(-\lambda_v\).
+The last column bounds its mean over the two orderings of \(B,C\),
+whichever term is even.
+\[
+ \begin{array}{c|ccc|c}
+ & A\text{ even}& B\text{ even}& C\text{ even}&\text{mean}\\ \midrule
+ m=3   &4/13&.2383&.3081&.273\\
+ m\ge4 &4/13&.3065&.3097&4/13
+ \end{array}
+\]
+The bounds hold also with target \(mG_j(4)\) on the measured terms.
+For \(C\) even of order \(m=1,2\), the target \(mG_1(3)\) gives
+\(\lambda_v\le .04202-1/26,\ .08404-5/26\), respectively.
+\end{lemma}
+
+\begin{proof}
+We bound \(g_v+b_2/3-\gamma_v\) at each point of the fibre.
+Its mean is \(-\lambda_v\) by Equation~\eqref{eq:F3loss}.
+We pair \(u,2u\) on \(1\le u<2\). The slot at
+\(4u\) occurs for \(1\le u<5/4\), a set of \(dR\)-measure \(1/5\).
+Thus an improvement of \(1/4\) in the sum against \(dR(u)\) on
+this interval increases \(g_v\) by \(1/26\) after division by
+\(R=13/10\).
+
+\paragraph{The term \(A\) is even.}
+Since \(r^2=1-A/C\) and \(m>2\), Hensel's lemma at \(1\)
+gives a root in \(\Q_2\) with \(\mathrm v(1-r)>1\).
+The product of \(1\pm r\) is \(A/C\), so their valuations
+are \(1,m-1\) in some order for either root and \(b_2=1\).
+After adjoining \(\zeta\) in an unramified extension, extracting
+the cube root \(U\) gives an extension of degree dividing three.
+Thus the integral chart coordinate \(s\) lies in a tame field of
+ramification index at most three, giving \(\delta=\mathrm v(\partial s)\ge-2/3\)
+by Lemma~\ref{lem:Fcoefficient}. Take \(w=c=0\). If
+\(\delta\ge-1/2\), Equation~\eqref{FJ} gives a nonnegative gain.
+Otherwise \(J_2(0;0,\delta)\ge-1/6\) and Equation~\eqref{Ffour}
+adds \(1/4\) wherever \(4u\) occurs. In both cases
+\[
+ g_v+b_2/3\ \ge\ -\frac{10}{13}\cdot\frac12\cdot\frac16
+                   +\frac1{26}+\frac13=\frac4{13}.
+\]
+
+\paragraph{The term \(B\) or \(C\) is even.}
+Take \(z=r\) for \(j=0\) and \(z=1/r\) for \(j=1\), with
+\(\epsilon=(-1)^j\). For all \(m\ge1\),
+\[
+ U^3-\epsilon=\frac{2\epsilon z}{1-z},\qquad
+ \mathrm v(z)=m/2,\qquad b_2=0 .
+\]
+As \(z^2\in\Q_2^\times\), Lemma~\ref{lem:Fcoefficient} gives
+\(\mathrm v(\partial\log(z^2))\ge-1\). With compatible brackets
+\(\partial\log(z^2)=2\partial\log z\), so
+\(\mathrm v(\partial\log z)\ge-2\).
+Thus \(\mathrm v(\partial(1-z))\ge\min(0,m/2-2)\) by the polynomial
+rule. As \(1-z\) is a unit, the product rule gives
+\(\mathrm v(\partial\log(U^3-\epsilon))\ge-2\).
+Equation~\eqref{eq:twochart} now allows
+\[
+                    c=1+m/2,\qquad d=c-2 .
+\]
+For \(C\) of order one or two, weight zero gives \(J_2=0,1/2\),
+respectively. In the first case Equation~\eqref{Ffour} adds
+\(1/4\) on \(1\le u<5/4\). Hence the gains are at least \(1/26\)
+and \(5/26\), as required.
+
+\paragraph{Orders three and four.}
+First use the paired bound for \(u,2u\) and test \(4u\) in
+isolation. Since \(dR(4u)=dR(u)/4\), this gives the integral
+\[
+ \mathcal I=\int_1^2 J_2(wu;c,d)\,dR(u)
+          +\int_1^{5/4}\frac{I_1(4wu)}4\,dR(u).
+\]
+At order three we improve the integrand by at least \(\Delta\)
+on \(1\le u<5/4\) by testing all three slots together.
+At order four we keep \(4u\) isolated and set \(\Delta=0\).
+After the flag charge we obtain
+\[
+ g_v\ge\frac{10}{13}\bigl(\mathcal I+\Delta/5-S_jw\bigr).
+\]
+Here are the weights and estimates, with \(t\) the breakpoint of
+\(J_2\) when present. All weights satisfy \(wu\le c\) on \(1\le u<2\).
+\[
+ \begin{array}{cc|cc|lc}
+ m&j&w& t & \mathcal I &\Delta\\ \midrule
+ 3&0&3/4&5/3 &3/4+(3/8)\log(10/9)&1/4\\
+ 3&1&0  &\text{--}&1/2&1/2\\
+ 4&0&7/8&12/7&41/40+(7/16)\log(288/245)&0\\
+ 4&1&1/2&\text{--}&3/4+(1/4)\log(5/2)&0
+ \end{array}
+\]
+For the short flags \(J_2\) is the minimum of
+\(d+1/2+wu/2\) and \(d+(c+1)/2-wu/2\), switching at
+\(t=c/(2w)\). Here \(I_1(4wu)/4=c/4-wu/2\).
+For the long flags the first branch of \(J_2\) applies throughout
+and \(I_1(4wu)/4=wu/2\).
+For example, integrating the two branches and the isolated slot
+in the first row gives
+\[
+ \mathcal I=\frac25+\frac9{40}+\frac18
+ +\frac38\left(\log\frac53-\log\frac65-\log\frac54\right).
+\]
+
+At order three on the long flag, Equation~\eqref{Ffour} gives
+\(\Delta=1/2\) since \(\delta=\mathrm v(\partial s)\ge d=1/2\).
+On the short flag put \(x=3u/4\), so \(3/4\le x<15/16\)
+on the interval with three slots. A larger \(\delta\) can improve
+the paired estimate, while a smaller one can improve the contribution
+of \(4u\). We therefore keep the same actual \(\delta\) in both
+estimates and count the lower sum \(L=\min(x,\delta)\) only once.
+Equations~\eqref{FJ} and~\eqref{Fextra} give
+\[
+ \begin{aligned}
+ J_2(x;c,\delta)&\ge 1+x/2+\min\{1/4,\delta-1/2\},\\
+ J_4(x;c,\delta)-L&\ge 5/8-x/2+\min\{1/4,(x-\delta)_+\}.
+ \end{aligned}
+\]
+In the first line \(1+x/2=J_2(x;c,d)\).
+In the second \(4x+1\ge c+1\), and \(5/8-x/2=I_1(4x)/4\).
+The two extra minima sum to at least \(1/4\) since \(x\ge3/4\).
+Thus \(\Delta=1/4\) suffices.
+
+Subtracting \(mG_j(4)\) from the bound for \(g_v\) gives the
+four savings for \(B,C\) in the lemma, using
+\(S_0<.07193,\ S_1<.62123\) and the lower bounds
+\(.10536,.16170,.91629\) for the three logarithms in table order
+from Equation~\eqref{eq:logs}.
+For \(m>4\) the data \(c,d\) both increase from the order-four
+values by \((m-4)/2\). The order-four tests use disjoint pairs
+and weights at most \(c/2\), so Lemma~\ref{lem:F4inc} adds
+\((m-4)T_j/2\) to the gain. This covers the increased target and
+also \(mG_j(4)\), since \(T_j/2>G_j(4)\).
+
+When \(B\) or \(C\) is even, averaging the two savings gives at
+least \(.2732\) for \(m=3\) and \(.3081>4/13\) for \(m\ge4\).
+When \(A\) is even both orderings give at least \(4/13\).
+\end{proof}
+\subsection{The cover \texorpdfstring{\(X\)}{X} at two}
+
+When \(A\) has order three at two, the height correction \(b_2/3\)
+lets us use the full rate \(G(4)\) on \(X\). At higher orders
+the contact with the flags increases on half the fibre. We will
+see that the gain on this half alone covers the increase in the
+target for the whole fibre.
+
+\begin{lemma}\label{lem:Xtwo}
+Let \(A=B+C\) be primitive over \(\Z\) or \(\E\), and let \(v\mid2\).
+Suppose each positive valuation of \(A,B,C\) at \(v\) is at least three.
+On \(X\), with \(\gamma_v=G(4)\mathrm v(A)\), we can bound the loss
+in Equation~\eqref{eq:master} by
+\[
+ \lambda_v\le
+ \begin{cases}
+  3G(4)-1/6 & \mathrm v(A)\ge3,\\
+  7/24      & \mathrm v(BC)=3,\\
+  1/6       & \mathrm v(A)=0,\quad \mathrm v(BC)\ne3.
+ \end{cases}
+\]
+In particular \(\lambda_v\le1/6\) unless \(\mathrm v(BC)=3\).
+\end{lemma}
+
+\begin{proof}
+The base field is unramified at two in both cases, since
+\(x^2+x+1\) is separable modulo two. By Lemma~\ref{lem:Fcoefficient},
+\(i^2=-1\) gives \(\mathrm v(\partial i)\ge-1\).
+When \(U\) or \(1/U\) is integral, a nonpositive lower bound for
+the valuation of its first-order coefficient passes to an integral
+coordinate chart. Indeed the matrix in Equation~\eqref{eq:F3row}
+has unramified entries and unit determinant, so we can divide by a
+unit coordinate.
+
+\paragraph{The term \(A\) is a unit at \(v\).}
+Set \(m=\mathrm v(BC)\). Over \(\E\) we may have \(m=0\), as in
+\(1=-\zeta-\zeta^2\). Choose \(T=t\) or \(1/t\) with \(\mathrm v(T)=m/4\).
+Both \(1\pm T\) are units, even for \(m=0\) since \(1-t^4=A/C\)
+is then a unit. As \(T^4\) lies in the unramified
+base field, its logarithmic coefficient has valuation at least \(-1\),
+and at least zero if \(m=0\). Using compatible brackets gives
+\[
+ \mathrm v(\partial T)=m/4-2+\mathrm v(\partial\log(T^4))\ge
+ \begin{cases}
+   -2 & m=0,\\
+   m/4-3 & m\ge3 .
+ \end{cases}
+\]
+In \(r=\pm i(1+T)/(1-T)\) the coefficient of \(\partial T\)
+modulo integral error is \(\pm 2i/(1-T)^2\). Its factor of two
+recovers one unit of valuation. Together with the bound for
+\(\partial i\) this gives \(\mathrm v(\partial r)\ge-\ell\),
+where \(\ell=5/4\) for
+\(m=3\) and \(\ell=1\) otherwise. The same bound holds for
+\(\partial U\) since \(U^3=r\) is a unit. Here \(\gamma_v=0\) and
+\(b_2=0\), since replacing \(t\) by \(1/t\) leaves \(b_2\) unchanged.
+The zero-weight estimate of Lemma~\ref{lem:F4off} gives
+\(\lambda_v\le-\mathcal O_{X,2}(\ell)=\ell/2-1/3\), as required.
+
+\paragraph{The term \(A\) has order \(m\ge3\).}
+Now \(B\) and \(C\) are units. We first find a root \(t_0=1+2z\)
+of \(t^4=1-A/C\) in an unramified extension. Expanding gives
+\[
+ z+3z^2+4z^3+2z^4=-\frac{A}{8C}.
+\]
+The left side reduces to \(z+z^2\), with derivative one.
+For \(m=3\) take a root in a finite residue field extension.
+It is different from \(0,1\) since the right side is a unit.
+For \(m>3\) take the root zero. Hensel's lemma lifts either choice.
+Since both \(1+z\) and \(1+3z+4z^2+2z^3\) are units, we have
+\(\mathrm v(z)=m-3\).
+
+For \(t=\pm t_0\), the valuations of \(1\pm t\) are \(1,m-2\)
+in some order, so \(b_2=1\). Here \(r\) is \(i\) times an element
+of an unramified field. Thus \(\mathrm v(\partial\log r)\ge-1\).
+The same bound holds for the logarithmic coefficients of \(U\)
+and \(1/U\) since three is a unit. Apply Lemma~\ref{lem:F4off}
+with \(\ell=1\) to a chart obtained from whichever of \(U,1/U\)
+is integral. At zero weight we obtain \(g_v\ge-1/6\), hence
+\(g_v+b_2/3\ge1/6\) throughout this half of the fibre.
+
+For \(t=\epsilon i t_0\), \(\epsilon=\pm1\), we have \(b_2=1/2\)
+since \(\mathrm v(1\pm i)=1/2<\mathrm v(t_0-1)\).
+Multiplying numerator and denominator of \(r\) by \(1+t\) gives
+\[
+ U^3+\epsilon=r+\epsilon
+   =-2z\,\frac{i(1+z)-\epsilon z}{1+2z(1+z)} .
+\]
+The fraction reduces to \(1+z-\epsilon z=1\) in characteristic two.
+Its logarithmic
+coefficient has valuation at least \(-1\) by the bound for
+\(\partial i\) and the integrality of \(\partial z\).
+The same bound holds for \(-2z\) by unramifiedness. Hence
+Equation~\eqref{eq:twochart} gives \(c=m-2,\ d=m-3\)
+on a short flag for \(\epsilon=-1\) and a long flag for \(\epsilon=1\).
+
+Each of \(t=\pm i t_0\) accounts for a quarter of the fibre.
+On both quarters the isolated estimate with \((c,d,w)=(1,0,0)\)
+gives \(g_v=0\), so again \(g_v+b_2/3=1/6\).
+Increase \(c,d\) by \(m-3\), taking \(w=.48(m-3)\) on the
+short flags and \(w=.37(m-3)\) on the long flags.
+By Lemma~\ref{lem:F4inc} these two quarters add at least
+\((m-3)T_X\) to the lower bound for the mean over the whole fibre.
+Since \(T_X>G(4)=.10729\), we obtain
+\[
+ \lambda_v\le mG(4)-\frac16-(m-3)T_X
+             \le 3G(4)-\frac16<\frac16 .
+ \qedhere
+\]
+\end{proof}
+\subsection{Cube roots at three}\label{sec:three}
+
+Fix \(v\mid3\). The height correction in Equation~\eqref{eq:F3loss}
+is \(\delta_v=e(U)\), abbreviated to \(e\). Since \(\mathrm v(3)=1\),
+an order \(n\) at \(\rho\) gives valuation \(n/2\).
+On both covers taking the last cube root can cost one unit of
+valuation in the logarithmic coefficient. Indeed, with compatible brackets,
+\(\partial\log(U^3)=3\partial\log U\)
+(compare the sixth root in \cite[\Wfull{A:six}]{Windows}).
+Take \(U_0=U\) if \(U\) is integral and \(U_0=1/U\) otherwise.
+We use two estimates with overlapping ranges. When \(U_0\) does
+not reduce to \(1\), the determinant of the coordinate change
+recovers half a unit in the term involving the cube root.
+When \(\mathrm v(U^3-\epsilon)\ge3/2\) for \(\epsilon=\pm1\),
+rescaling the cubic separates its three roots on reduction and
+lets us compute contact with the flags.
+
+\paragraph{An integral chart.}
+When \(U_0\) does not reduce to \(1\), we have \(e=0\), and the
+ratio \(s\) of the second coordinate of \(L(U)\) to the first is
+integral. For \(U_0=U\) and \(U_0=1/U\), respectively, it is
+\[
+ \frac{\zeta-\zeta^2U_0}{1-U_0},
+ \qquad \frac{\zeta U_0-\zeta^2}{U_0-1}.
+\]
+By Lemma~\ref{lem:Fcoefficient} we may apply the quotient rule
+modulo integral error. The coefficient of \(\partial U_0\) is
+\(\pm\rho/(1-U_0)^2\), and \(\partial\zeta,\partial(\zeta^2)\)
+have valuations at least \(-1/2\) by tameness. Thus
+\begin{equation}\label{eq:F4chart}
+ \mathrm v(\partial U_0)\ge d_0\quad\Longrightarrow\quad
+ \mathrm v(\partial s)\ge\min\{-1/2,d_0+1/2\}.
+\end{equation}
+For the resulting zero-weight tests, Lemma~\ref{lem:F4off}
+gives the following bounds for \(g_v\) at \(d=-\ell\).
+\[
+\begin{array}{c|cc}
+ \ell & \mathcal O_{D,3}(\ell) & \mathcal O_{X,3}(\ell)\\ \midrule
+ 1/2 & -7/78 & -5/36\\
+ 1   & -11/39 & -7/18
+\end{array}
+\]
+
+The three roots of \(U^3=\epsilon\) have pairwise differences
+of valuation \(1/2=\mathrm v(\rho)\). To separate them we scale
+\(\epsilon U-1\) by \(1/\rho\), which divides the error in the
+cubic by \(\rho^3\).
+
+\begin{lemma}[Cube roots near a sign]\label{lem:F4cube}
+Let \(F/\Q_3\) be a finite tame extension containing \(\rho\), with
+ramification index \(h\). For \(j\in\{0,1\}\) put \(\epsilon=(-1)^j\).
+Suppose \(q\in F^\times\) has valuation \(b\ge3/2\).
+All roots of \((\epsilon U)^3=1+q\) lie in an unramified extension
+of \(F\). For each root one may take
+\[
+ c=b-3/2+j,\qquad d=\max\{c-1,-1+1/h\},
+ \qquad e=(1-j)/2 .
+\]
+For \(c>0\) use a short flag if \(j=0\) and a long flag if \(j=1\).
+At \(c=0\) use an integral coordinate chart with weight zero.
+\end{lemma}
+
+\begin{proof}
+Since \(\rho^2=-3\), the equation for \(x=(\epsilon U-1)/\rho\) is
+\[
+ x^3-\rho x^2-x=q/\rho^3 .
+\]
+Its reduction has derivative \(-1\). Hensel's lemma therefore lifts
+all three roots over an unramified extension. When \(b=3/2\) all
+three \(x\)'s are units, so \(\mathrm v(U-\epsilon)=1/2\).
+When \(b>3/2\), the root reducing to zero has valuation \(b-3/2\),
+since \(x^2-\rho x-1\) is a unit there. Multiplying the corresponding
+\(U\) by the cube roots of unity gives all three choices.
+Thus in both cases each \(U\) has \(\mathrm v(U-\omega)=b-1\)
+for some \(\omega^3=\epsilon\). Equation~\eqref{eq:F3contact} gives
+the displayed \(c,e\). The integral chart parameter lies in the same
+tame field as the root and \(\zeta\), so Lemma~\ref{lem:Fcoefficient}
+gives \(d\).
+\end{proof}
+
+\paragraph{Zero-weight tests on both covers.}
+When all terms are units, \(B,C\) have the same residue in \(\F_3\).
+Thus \(r^2\) on \(D\) and \(t^4\) on \(X\) reduce to \(-1\).
+By simple-root lifting, \(r\) on \(D\), \(t\) on \(X\) and \(i\)
+belong to unramified extensions of the local base, \(\Q_3\) or
+\(\Q_3(\rho)\). By Equation~\eqref{eq:F3maps},
+\(U^3\) is a unit and cannot reduce to \(1\), which would require
+\(r\) to reduce to zero on \(D\) or \(t\) to reduce to \(-i\)
+on \(X\). Thus Lemma~\ref{lem:Fcoefficient} bounds the valuation
+of \(\partial\log(U^3)\) below by \(0\) for rational inputs and
+by \(-1/2\) for Eisenstein inputs.
+After division by \(3\), Equation~\eqref{eq:F4chart} allows
+\(\ell=1/2\) and \(1\), respectively, throughout the fibre.
+
+Suppose now \(m=\mathrm v(A)>0\). On the branches where \(r\) on
+\(D\) or \(t\) on \(X\) reduces to \(1\) or \(-1\), the difference
+from that sign has valuation \(m\), by factoring \(1-r^2=A/C\)
+or \(1-t^4=A/C\). Both signs are simple roots modulo the maximal
+ideal. Thus \(U_0^3\) belongs to a tame field and has valuation
+\(m\), so \(U_0\) reduces to zero. The logarithmic coefficient
+\(\partial\log(U_0^3)\) has valuation at least \(-1\), giving
+\[
+ \mathrm v(\partial U_0)\ge m/3-2,\qquad
+ \mathrm v(\partial s)\ge-\max\{1/2,3/2-m/3\}
+\]
+by Equation~\eqref{eq:F4chart}. These branches account for all of
+the fibre on \(D\) and half on \(X\). We may use \(\ell=1/2\)
+for \(m\ge3\) and \(\ell=1\) for \(m\ge2\).
+
+\begin{lemma}[The dihedral cover at three]\label{lem:Dthree}
+For rational inputs on \(D\), suppose every positive order at \(3\)
+is at least three. At rates \(G_0(4),G_1(4)\) on \(B,C\), even
+at order three, the loss \(\lambda_v\) in Equation~\eqref{eq:master}
+is at most \(7/78\). At order \(m\ge4\) in either measured term
+of index \(j\), we may raise the target from \(mG_j(4)\) to
+\(4G_j(4)+(m-4)T_j/2\).
+If we allow \(C\) to have order \(m=1\) or \(2\), the target
+\(mG_1(3)\) at these orders gives loss at most \(7/78+.235\).
+\end{lemma}
+
+\begin{proof}
+The cases of three units and of \(3\mid A\) follow from the preceding
+tests with \(\ell=1/2\) and \(\gamma_v=0\). If \(3\) divides
+\(B\) or \(C\) to order \(m\), let \(j=0\) or \(1\) respectively,
+and take \(z=r\) or \(1/r\) in the same order. Then
+\[
+ \big((-1)^jU\big)^3-1=\frac{2z}{1-z},\qquad \mathrm v(z)=m/2 .
+\]
+Since \((z/\rho^m)^2\) is a rational \(3\)-adic unit, \(z\) lies
+in an unramified extension of \(\Q_3(\rho)\).
+
+For \(m\ge3\), apply Lemma~\ref{lem:F4cube} with \(b=m/2\)
+and \(h=2\). At \(m=3,4\) take weight zero. The frequencies
+in \([1,5/3)\) pair with those in \([3,5)\), leaving
+\([5/3,2)\) for the isolated two-layer test. The isolated single
+layers contribute zero. By Equation~\eqref{FJ} we can take
+\[
+ g_v=\frac{10}{13}\left(\frac25 J_3(0;c,d)
+                   +\frac1{10}\min(0,d)\right).
+\]
+For \(j=0\) we have \(c=m/2-3/2\) and \(d=-1/2\), using an
+integral coordinate chart at \(m=3\) where \(c=0\).
+Thus \(J_3=-1/6\) and \(g_v+e=1/2-7/78\). Since \(4G_0(4)<1/2\),
+the loss is below \(7/78\).
+For \(j=1\) we have
+\(c=(m-1)/2\) and \(d=c-1\), so \(J_3=c/3\) and
+\(g_v+e=2(m-1)/39\). Since \(G_1(4)<2/39\), the loss is
+\(mG_1(4)-2(m-1)/39<2/39<7/78\).
+
+For \(m>4\) both \(c\) and \(d\) exceed the order-four values
+by \((m-4)/2\). Keeping the same pairs of frequencies,
+Lemma~\ref{lem:F4inc} adds \((m-4)T_j/2\) to the lower bound
+for the gain, covering the increased target.
+
+Finally take \(j=1\) and \(m=1,2\). Here \(U\) reduces to \(-1\).
+Tameness gives \(\mathrm v(\partial z)\ge m/2-1\), and the
+unit denominator \(1-z\) passes this nonpositive bound to
+\(\partial(U^3)\). Thus \(\mathrm v(\partial U)\ge m/2-2\),
+so Equation~\eqref{eq:F4chart} allows \(\ell=1,1/2\), respectively.
+The two loss bounds are
+\[
+ G_1(3)+11/39,\qquad 2G_1(3)+7/78 ,
+\]
+both less than \(7/78+.235\).
+\end{proof}
+
+\begin{lemma}[The cover \(X\) at three]\label{lem:Xthree}
+On \(X\) use \(\gamma_v=G(4)\mathrm v(A)\).
+For rational inputs with all positive orders at \(3\) at least
+three, \(\lambda_v\le5/36\). For Eisenstein inputs with all positive
+orders at \(\rho\) at least four, \(\lambda_v\le7/18\).
+\end{lemma}
+
+\begin{proof}
+First suppose \(A\) is a unit, so \(\gamma_v=0\).
+The zero-weight tests above suffice when all three terms are units.
+If \(B\) or \(C\) has positive valuation \(m\), take \(T=t\) or
+\(1/t\), respectively.
+After adjoining \(i\), the fourth root gives an extension of degree
+dividing four. Thus \(T\) lies in a tame field and \(\mathrm v(T)=m/4\).
+Now \(U^3=\pm i(1+T)/(1-T)\) reduces to \(\pm i\).
+For Eisenstein inputs \(m\ge2\), giving
+\(\mathrm v(\partial T)\ge m/4-1\ge-1/2\).
+For rational inputs we need integrality of \(\partial T\).
+The tame bound suffices for \(m\ge4\), but gives only \(-1/4\)
+at \(m=3\). In this case write \(T^4=3^3a\) with \(a\in\Z_3^\times\).
+By Lemma~\ref{lem:Fcoefficient}, with compatible brackets,
+\[
+ 4\partial\log T=\partial\log(T^4)\equiv 3/3
+                   \pmod{\OO_{\C_3}} .
+\]
+Since \(3/3\) is integral and \(4\) is a unit, both
+\(\partial\log T\) and \(\partial T\) are integral.
+
+Since \(i\) is unramified and \(1-T\) a unit, the bounds
+\(-1/2,0\) for \(\mathrm v(\partial T)\) over \(\E,\Z\)
+pass to \(\mathrm v(\partial(U^3))\). Dividing by \(3U^2\)
+costs one unit of valuation. Equation~\eqref{eq:F4chart} recovers
+half, allowing \(\ell=1\) over \(\E\) and \(\ell=1/2\) over \(\Z\).
+
+It remains to treat \(m=\mathrm v(A)>0\). By simple-root lifting,
+the four values of \(t\) lie in an unramified extension of
+\(\Q_3(\rho)\) containing \(i\), and approach \(1,-1,-i,i\)
+to depth \(m\), one at each root. Each accounts for a quarter
+of the fibre. On the half where \(t\) reduces to \(\pm1\), the
+zero-weight tests give \(g_v\ge-7/18\) over \(\E\) and \(g_v\ge-5/36\)
+over \(\Z\). At \(-i,i\) the fractional linear map to \(U^3\)
+has unit determinant and unit denominator, giving depth \(m\)
+at \(1,-1\) respectively. With \(j=0,1\) in this order,
+Lemma~\ref{lem:F4cube} with \(b=m,\ h=2\) allows
+\[
+ c=m-3/2+j,\qquad d=c-1,\qquad e=(1-j)/2 .
+\]
+On these two quarters it suffices to calculate the isolated bounds
+at \(m_0=2\) over \(\E\) and \(m_0=3\) over \(\Z\).
+Indeed, on each flag we can first use the weaker data at \(m_0\)
+and then increase both \(c,d\) by \(m-m_0\), possibly a half-integer.
+Lemma~\ref{lem:F4inc} adds at least \((m-m_0)T_X\) to the lower
+bound for the mean gain, while \(e\) and the bound on the other
+half stay fixed. This suffices since \(T_X>G(4)\).
+
+Over \(\E\) at \(m=2\) take weight zero. With \(d=-1/2,1/2\)
+the isolated tests give \(g_v=-1/4,0\), respectively, since
+\(\int_1^4 dR=3/4\) and \(R=3/2\). Including \(e\), these quarters
+contribute \((-1/4+1/2)/4=1/16\) to the mean. Thus
+\[
+ \lambda_v\le 2G(4)+7/36-1/16<7/18 .
+\]
+Over \(\Z\) at \(m=3\) take \(w=1/2\) on the short flags
+and \(w=3/4\) on the long flags. The minima \(I_2(wz)\) in
+Equation~\eqref{Fisolated} are \(1/2\) and
+\(\min(3z/4,3/2)\) on \([1,4)\). Splitting the latter at \(2\)
+gives the respective gains
+\[
+ \frac23\left(\frac38-\frac{S_0}2\right)>.226,\qquad
+ \frac23\left(\frac34\log 2+\frac38-\frac34 S_1\right)>.2855
+\]
+using \(S_0<.072,\ S_1<.622,\ \log2>.693\). The short flags
+also supply \(e=1/2\) on their quarter of the fibre. Thus
+\[
+ \lambda_v\le 3G(4)+\frac5{72}-\frac18
+                    -\frac{.226+.2855}{4}<.13844<\frac5{36}.
+ \qedhere
+\]
+\end{proof}
+\section{From local orders to height bounds}\label{sec:orders}
+
+For \(4\)-full Eisenstein integers we can measure a largest term
+on \(X\) without any positive loss at primes above \(p>3\).
+For \(3\)-full rational integers we want a bound using only the
+primes \(p>3\) of order three in a given pair.
+If the remaining term is small, both members of the pair are
+large and we measure them together on \(D\).
+Otherwise we measure the remaining term on \(X\), where only
+the pair can cause a positive loss at \(p>3\).
+
+\subsection{The Eisenstein bound}
+
+Write \(G_4=G(4)=.10729\) and \(\Delta=G_4-1/12>0\).
+All logarithmic comparisons below follow from Equation~\eqref{eq:logs}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:eisenstein}]
+Choose a largest term as \(A\) in \(A=B+C\). On \(X\) take
+\(\gamma_v=G_4\mathrm v(A)\). The product formula gives
+\(G_4\log|A|=G_4H\) on the left of Equation~\eqref{eq:master},
+since the two complex embeddings give the same modulus.
+At \(p>3\), Lemma~\ref{lem:F4good} with \(k=4\) and \(T_X>G_4\)
+gives no positive loss. At two, \(4\)-fullness rules out
+\(\mathrm v(BC)=3\), so Lemma~\ref{lem:Xtwo} gives loss at most
+\(1/6\). At three each positive order at \(\rho\) is at least
+four, hence each positive valuation is at least two.
+Lemma~\ref{lem:Xthree} gives loss at most \(7/18\). Thus
+\[
+ \Delta H<R_X^*(1,b,c)+
+   (1/4+7/18)\log3+f_X+\tfrac16\log2
+ <R_X^*(1,b,c)+.49851 .
+\]
+By Lemma~\ref{lem:F3mono} we can replace \(b,c\) by \(1,1\).
+For precision we keep the two roots in Equation~\eqref{eq:F3RX}
+separate. The arguments \((2\pm\sqrt3)^{1/3}\) of \(Z_4\) are bounded
+above by \(1.55114,.64470\), respectively, using
+\(1.73205<\sqrt3<1.732051\). Substitution in \(Z^3-3yZ-4\)
+bounds the roots above by \(2.50061,1.98681\). Hence
+\[
+ R_X^*(1,1,1)<\tfrac14\log(2.50061\cdot1.98681)<.4008,\qquad
+ H<.89931/\Delta<37.54<55\log2 .
+ \qedhere
+\]
+\end{proof}
+
+\subsection{The two rational inequalities}
+
+We turn to Theorem~\ref{thm:orders}. Fix a primitive sum of
+\(3\)-full rational integers. For any nonzero integer \(T\) put
+\[
+ L_T=\log|T|,\qquad \sigma(T)=3\log P(T)
+       =\sum_{\substack{p\ge5\\v_p(T)=3}}3\log p .
+\]
+Since \(P(T)^3\mid T\), we have \(0\le\sigma(T)\le L_T\).
+Pairwise coprimality gives
+\(\Sigma=\sigma(T_1T_2T_3)=\sum_i\sigma(T_i)\).
+For any one term \(T\), put \(a_T=|T|/M\). To measure \(T\) on
+\(X\) we take \(A=\pm T\) in \(A=B+C\). Thus the arguments
+of \(R_X^*\) are \(a_T\) and the normalized magnitudes \(b,c\)
+of the other two terms, in either order.
+
+For \(D\) set
+\[
+ g_0=G_0(4)=.12199,\quad g_1=G_1(4)=.05112,\quad F=g_0+g_1=.17311 .
+\]
+For \(X\) set \(G_3=G(3)=.10009\), \(d=G_4-G_3=.00720\)
+and \(z=1/24\).
+
+\begin{lemma}\label{lem:combine}
+On \(D\), when \(A\) is smallest in modulus, either ordering of
+\(B,C\) gives
+\begin{equation}\label{eq:Drat}
+ g_0 L_B+g_1 L_C-.02210\sigma(B)-.00910\sigma(C)
+ < H/6+R_D(a,b,c)+C_D(q_2),
+\end{equation}
+where \(C_D(q_2)=(1/4+7/78)\log3+f_D-q_2\log2\) and \(q_2\)
+is the lower bound for the saving at two in Lemma~\ref{lem:Dtwo}.
+On \(X\), measuring any term \(T\) gives
+\begin{equation}\label{eq:Xrat}
+ \Delta H< z\Sigma-(z-d)\sigma(T)
+             +R_X^*(a_T,b,c)+C_X-G_4\log a_T,
+\end{equation}
+where one may take
+\[
+ C_X=.31050-.0945\,\mathbf1_{2\mid T}.
+\]
+If neither of the other two terms has order three at \(2\), one may also
+take \(C_X=.224\).
+\end{lemma}
+
+\begin{proof}
+In Equation~\eqref{eq:master} use the rates for order four except
+at primes \(p>3\) of order three in a measured term \(T\).
+There we use the rates for order three. Since these primes contribute
+\(\sigma(T)\) to \(L_T\), the total
+reduction for \(T\) is the difference of the rates times \(\sigma(T)\).
+
+On \(D\) the differences in Equation~\eqref{eq:rates} are
+\(.02210,.00910\) for \(B,C\), respectively.
+Lemma~\ref{lem:F4good} gives no positive loss at \(p>3\).
+Indeed, beyond order four the increments per unit of order from
+Lemma~\ref{lem:F4inc} satisfy \(.29349/2>g_0\) and
+\(.107545/2>g_1\). Lemmas~\ref{lem:Dtwo}
+and~\ref{lem:Dthree} give the remaining contributions to \(C_D(q_2)\).
+
+On \(X\) the left side of Equation~\eqref{eq:master} is
+\(G_4(H+\log a_T)-d\sigma(T)\).
+By Lemma~\ref{lem:F4good}, the only possible positive losses at
+\(p>3\) are at primes of order three in the other two terms.
+Each costs at most \((\log p)/8=z(3\log p)\), giving a total
+of at most \(z(\Sigma-\sigma(T))\).
+By Lemmas~\ref{lem:Xtwo} and~\ref{lem:Xthree}
+the remaining constant is at most
+\[
+ (1/4+5/36)\log3+f_X+(7/24)\log2<.31050 .
+\]
+When \(T\) is even, the saving is at least
+\((7/24+1/6-3G_4)\log2>.0945\).
+If neither of the other two terms has order three at \(2\), coprimality
+gives \(v_2(BC)\ne3\) for this choice of \(A\). Lemma~\ref{lem:Xtwo}
+then bounds the coefficient of \(\log2\) by \(1/6\), giving
+the stated alternative.
+\end{proof}
+
+Over \(\Z\) the largest magnitude is the sum of the other two.
+This lets us bound both archimedean terms using just one variable.
+
+\begin{lemma}[Archimedean bounds]\label{lem:arch}
+In the two inequalities of Lemma~\ref{lem:combine}, we have
+\[
+\begin{array}{c|ccc}
+ a\le &1/6&.455&1/2\\ \midrule
+ R_D< &.277&.309&.313
+\end{array}
+\qquad
+ R_X^*<
+ \begin{cases}
+ .3652&a_T<1,\\
+ .368&a_T=1 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+On \(D\) we have \(a\le1/2\) and the other normalized magnitudes
+are \(1,1-a\). The root \(Z=Z_{4-2a}(a^{2/3})>1\) increases with
+\(a\), since at fixed \(Z>1\) the derivative of \(3a^{2/3}Z+4-2a\)
+is \(2a^{-1/3}Z-2>0\).
+For the three endpoints in order, bound \(a^{2/3}\) above by
+\(.303,.5916,.63\) and substitute \(1.74,1.855,1.87\) as upper
+tests for \(Z\) in Equation~\eqref{eq:F3RD}.
+
+On \(X\), if \(a_T=1\) then \(b+c=1\), so \(x_\pm=1\) and
+\(q=2(\sqrt b+\sqrt c)\le2\sqrt2\). Both roots in
+Equation~\eqref{eq:F3RX} are at most \(Z_{2\sqrt2}(1)<2.087\).
+If \(a_T<1\), put \(v=(1-a_T)^{1/4}\). Then \(b,c\) are \(1,v^4\)
+in some order, so \(q=2(1+v^2)\) and \(x_\pm=(1\pm v^2)^2\).
+Cubing shows that the
+two roots are
+\[
+ 2(1+v^2)^{1/3},\qquad (1+v)^{2/3}+(1-v)^{2/3}.
+\]
+To bound their product put \(h=((1-v)/(1+v))^{1/3}\)
+and \(u=h/(1+h^2)\). Then
+\[
+ 1-3u^2=\frac{1+h^6}{(1+h^2)^3},\qquad
+ D_*:=1-3u^2+2u^3=\frac{(1+h^3)^2}{(1+h^2)^3}.
+\]
+Substituting \(v=(1-h^3)/(1+h^3)\) gives
+\[
+ \exp(12R_X^*)=64\,\frac{(1+h^6)(1+h^2)^3}{(1+h^3)^4}
+              =64\,\frac{1-3u^2}{D_*^2}.
+\]
+The last expression is less than \(80\), since \(u>0\) and
+\[
+ 5D_*^2-4(1-3u^2)
+ =5(D_*-2/3)^2+\tfrac49\big((30u+6)(u-2/5)^2+1/25\big)>0 .
+\]
+Thus \(R_X^*<(\log80)/12<.3652\).
+\end{proof}
+
+\subsection{Bounds using any pair}
+
+Fix a pair \(T_i,T_j\) and let \(T\) be the remaining term.
+We seek a bound for \(H\) in terms of
+\(\sigma_*=\Sigma-\sigma(T)=3\log P(T_iT_j)\).
+Write \(V=.6757\) and \(W=.6785\). By Lemma~\ref{lem:arch}
+these bound \(R_X^*+.31050\) for \(a_T<1\) and \(a_T=1\),
+respectively.
+
+On \(D\) we add the estimates for the two orderings of the pair.
+The two reductions then sum to \(D_0\sigma_*\), with
+\(D_0=.02210+.00910=.03120\).
+On \(X\) we use \(G_3\) as a lower bound for both rates on \(T\).
+The resulting coefficients of \(H\) in the lower bounds for
+\(\sigma_*\) are \(\alpha,\beta\), respectively, where
+\[
+ \alpha=\frac{2F-1/3}{D_0}=\frac{1933}{4680},\qquad
+ \beta=\frac{G_3-1/12}{z}=.40216<\alpha .
+\]
+We prove \(H<65\log2+\sigma_*/\beta\) by switching covers at
+\(a_T=.455\).
+
+If \(a_T\le .455\), then \(T\) is smallest. Take \(A=\pm T\) on
+\(D\), so \(L_B+L_C=2H+\log(1-a_T)\).
+Since \(R_D\) is symmetric in \(b,c\), adding
+Equation~\eqref{eq:Drat} in the two orders gives
+\begin{equation}\label{eq:Dsum}
+ \sigma_*>\alpha H-
+ \frac{2(R_D+C_D(q_{\mathrm{av}}))-F\log(1-a_T)}{D_0},
+\end{equation}
+where \(q_{\mathrm{av}}\) is the mean of the two values of \(q_2\).
+Lemma~\ref{lem:Dtwo} gives \(q_{\mathrm{av}}\ge.273\), so
+\(C_D(q_{\mathrm{av}})<-.072\). Hence
+\[
+ H<\frac{\sigma_*}{\alpha}+
+       \frac{2(.309-.072)-F\log(.545)}{2F-1/3}
+ <\frac{\sigma_*}{\beta}+65\log2 .
+\]
+If \(a_T\ge .455\), measure \(T\) on \(X\).
+In Equation~\eqref{eq:Xrat} write
+\(z\Sigma-(z-d)\sigma(T)=z\sigma_*+d\sigma(T)\)
+and use \(\sigma(T)\le H+\log a_T\). This gives
+\begin{equation}\label{eq:Xpair}
+ (G_3-1/12)H<z\sigma_*+R_X^*+C_X-G_3\log a_T .
+\end{equation}
+Here \(\max(V-G_3\log(.455),W)<65(G_3-1/12)\log2\).
+This proves the pair bound since \(3/\beta=37500/5027\).
+
+Suppose now that both terms in the chosen pair are \(4\)-full
+outside \(3\). Then \(\sigma_*=0\), and neither has order three
+at \(2\). Lemmas~\ref{lem:Dthree} and~\ref{lem:Xthree} already
+allow order three at \(3\).
+For \(a_T\le1/2\) take \(A=\pm T\) on \(D\). With
+\(\sigma(B)=\sigma(C)=0\) we can use just one ordering.
+Give the larger rate \(g_0\) to the largest term by putting it
+in position \(B\). Then \(L_B=H\) and \(L_C\ge H-\log2\).
+If \(A\) is even, Lemma~\ref{lem:Dtwo} gives \(q_2\ge4/13\).
+Otherwise the even term has order at least four at \(2\),
+giving \(q_2\ge.3065\). Thus \(q_2\ge.306\) and
+\(C_D(q_2)<-.0948\). For \(a_T\ge1/2\) measure \(T\) on
+\(X\) and use Equation~\eqref{eq:Xpair} with \(C_X=.224\)
+by Lemma~\ref{lem:combine}. In the two ranges respectively,
+\[
+ H<\frac{.313-.0948+g_1\log2}{F-1/6}
+ \quad\text{or}\quad
+ H<\frac{.368+.224+G_3\log2}{G_3-1/12}.
+\]
+Both quotients are less than \(57\log2\).
+
+\subsection{The product over all three terms}
+
+Label the terms \(A,B,C\) by increasing magnitude, with normalized
+magnitudes \(a,1-a,1\). We keep these labels as we vary the term
+\(T\) measured on \(X\). Each application of Equation~\eqref{eq:Xrat}
+reduces the contribution \(z\Sigma\) by \((z-d)\sigma(T)\).
+Measuring \(B\) and \(C\) in turn therefore gives a reduction of
+\((z-d)\sigma(BC)\) in the sum of the two inequalities.
+When \(a\) is small, Equation~\eqref{eq:Dsum} bounds \(\sigma(BC)\)
+below with coefficient \(\alpha\) on \(H\). This suggests the choice
+\[
+ \gamma=\frac{2\Delta+(z-d)\alpha}{2z}
+       =\frac{4362877}{5850000},\qquad h_0=42\log2 .
+\]
+We will prove \(H<h_0+\Sigma/\gamma\).
+
+Suppose first that \(a\le1/6\). By Equation~\eqref{eq:Dsum},
+\[
+ \sigma(BC)>\alpha H-I,\qquad
+ I=\frac{2(.277+C_*)-F\log(5/6)}{D_0},
+\]
+where \(C_*\) is an upper bound on \(C_D(q_{\mathrm{av}})\). Use
+\((C_*,S)=(-.096,0)\) if \(A\) is even and
+\((C_*,S)=(-.072,.0945)\) otherwise. Indeed in the first case
+\(q_{\mathrm{av}}\ge4/13\). In the second case one of \(B,C\) is even,
+giving the saving \(S\) when we add Equation~\eqref{eq:Xrat}
+at \(B\) and \(C\). In both cases
+\[
+ 2\Delta H<2z\Sigma-(z-d)(\alpha H-I)+V+W-S-G_4\log(5/6).
+\]
+Since \(1/(2z)=12\) and \((z-d)/(2z)=.4136\), this gives
+\[
+ H<\frac{\Sigma}{\gamma}
+   +\frac{12\big(V+W-S-G_4\log(5/6)\big)+.4136 I}{\gamma}
+ <\frac{\Sigma}{\gamma}+29.101<\frac{\Sigma}{\gamma}+h_0 .
+\]
+
+For \(a\ge1/6\) we can measure all three terms in turn on \(X\).
+Suppose for a contradiction that \(H\ge h_0+\Sigma/\gamma\).
+Every positive \(\sigma(T)\) is at least \(3\log5\). We will
+force \(\Sigma\) below this threshold.
+Adding the three instances of Equation~\eqref{eq:Xrat}
+gives the coefficient \(3z-(z-d)=2z+d\) on \(\Sigma\).
+Exactly one term is even, and \(a(1-a)\ge5/36\), so
+\[
+ \Sigma<
+ \frac{2V+W-.0945-G_4\log(5/36)-3\Delta h_0}
+      {3\Delta/\gamma-(2z+d)}<9.42 .
+\]
+Since \(z-\Delta/\gamma=(z-d)\alpha/(2\gamma)>0\), the estimate
+for \(C\) alone now gives
+\[
+ (z-d)\sigma(C)+.0945\,\mathbf1_{2\mid C}
+ <W-\Delta h_0+(z-\Delta/\gamma)\Sigma<.0711 .
+\]
+Both \(.0945\) and \((z-d)3\log5\) exceed \(.0711\).
+Thus \(C\) is odd and \(\sigma(C)=0\). In particular
+\(\sigma(A)+\sigma(B)=\Sigma\), so adding the estimates for
+\(A,B\) gives the coefficient \(2z-(z-d)=z+d\). One of them is even,
+hence
+\[
+ \Sigma<
+ \frac{2V-.0945-G_4\log(5/36)-2\Delta h_0}
+      {2\Delta/\gamma-(z+d)}<4.81<3\log5 .
+\]
+Both denominators used to bound \(\Sigma\) are positive.
+Consequently \(\Sigma=0\). The estimate for \(C\) would require
+\(\Delta h_0<W\), whereas \(\Delta h_0>.697\).
+This proves \(H<h_0+\Sigma/\gamma\). Since
+\(3/\gamma=17550000/4362877\), exponentiating gives the
+total product bound and completes the proof of
+Theorem~\ref{thm:orders}. \hfill\(\square\)
+\subsection{Two terms with primes of order three}
+
+\begin{corollary}\label{cor:witness}
+In every primitive sum of \(3\)-full rational integers, at least two terms
+each have a prime divisor \(p\ge5\) of order exactly three.
+In particular, no primitive sum in \(\Z\) has three \(4\)-full terms.
+\end{corollary}
+
+\begin{proof}
+Suppose two terms have absolute values \(x,y\) with \(P(x)=P(y)=1\).
+By coprimality \(P(xy)=1\), so Theorem~\ref{thm:orders} gives
+\(M<2^{65}\). The third absolute value is \(x+y\) or \(|x-y|\).
+We use the sum and difference tests of Lemma~\ref{lem:bounded}
+with full integers in place of powers. The order at \(2\)
+determines the range of the search.
+
+\emph{Case I.} If \(v_2(xy)\ne3\), both \(x,y\) are \(4\)-full
+outside \(3\), so Theorem~\ref{thm:orders} gives the sharper bound
+\(M<2^{57}\). By symmetry take \(x\le y\).
+
+\emph{Case II.} If \(v_2(xy)=3\), exactly one of \(x,y\) is even
+by coprimality. Take it to be \(x\). Then \(x/8\) and \(y\) are odd
+and \(4\)-full outside \(3\), and the remaining term is odd.
+
+For \(r=3,4\), the positive \(r\)-full integers below \(L\) form the set
+\[
+ F_r(L)=\left\{n<L:\ n=\prod_{i=r}^{2r-1} b_i^i,\quad b_i\in\Z_{\ge1}\right\}.
+\]
+Indeed, every positive prime order in such a product is at least \(r\).
+Conversely, writing \(e\ge r\) as \(qr+s\) with \(0\le s<r\) gives
+\(e=(q-1)r+(r+s)\), so every \(p^e\) can be included in the product.
+The positive \(3\)-full integers below \(L\) that are \(4\)-full
+outside \(3\) form
+\[
+ F_4^*(L)=F_4(L)\cup 27F_4(L/27).
+\]
+For such an \(n\) with \(v_3(n)=3\), \(n/27\) is \(4\)-full.
+Multiplying any \(4\)-full integer by \(27\) gives order at
+least three at \(3\) and preserves the other prime orders.
+
+Write a subscript \(\mathrm o\) for the odd elements of a set.
+With \(N\) the upper bound on \(M\), the sets of candidates
+\(S_x,S_y,T\) for \(x,y\) and the third absolute value are
+\[
+ \begin{array}{ccccc}
+ &N&S_x&S_y&T\\ \midrule
+ \mathrm I&2^{57}&F_4^*(N)&F_4^*(N)&F_3(N)\\
+ \mathrm{II}&2^{65}&8F_{4,\mathrm o}^*(N/8)&F_{4,\mathrm o}^*(N)&F_{3,\mathrm o}(N).
+ \end{array}
+\]
+To generate \(cF_r(N/c)\) or \(cF_{r,\mathrm o}(N/c)\) with
+\(c=1,8,27\) or \(216\), use nested loops over
+\(b_{2r-1},\ldots,b_r\). Try bases in increasing
+order from one, using only odd bases in Case II. For each trial of
+\(b_i\) reset \(u\) to \(c\) times the product of the previously fixed
+powers. Multiply \(u\) by \(b_i\) a total of \(i\) times, testing
+\(u\le\lfloor(N-1)/b_i\rfloor\) before each multiplication. At the
+first failure end the loop over \(b_i\), since every larger base
+also fails. Discard repetitions in each set.
+
+For each pair in \(S_x\times S_y\), subject only to \(x\le y\)
+in Case I, count a hit for each of \(x+y,|x-y|\) that belongs to \(T\).
+Subtract the smaller value from the larger when computing \(|x-y|\).
+Unsigned \(128\)-bit arithmetic suffices since \(x+y<2^{66}\).
+The counts in parentheses impose \(\gcd(x,y)=1\).
+\[
+ \begin{array}{crrrrrr}
+ &|S_x|&|S_y|&|T|&\text{pairs}&x+y&|x-y|\\ \midrule
+ \mathrm I&176\,552&176\,552&2\,332\,938&15\,585\,392\,628&
+ 1\,258\,883\ (0)&2\,271\,445\ (0)\\
+ \mathrm{II}&110\,224&188\,136&4\,436\,106&20\,737\,102\,464&
+ 226\,264\ (0)&427\,429\ (0)
+ \end{array}
+\]
+Neither case yields a coprime hit, as a primitive sum would require.
+\end{proof}
+\subsection{An infinite family with two cubes}
+
+By Corollary~\ref{cor:witness}, at least two of the products
+\(P(T_i)\) exceed one in any primitive sum of \(3\)-full integers.
+We construct infinitely many such sums with two cubes in which
+each of the three products retains a prime divisor from a fixed example.
+
+Nitaj~\cite{Nitaj} proved Erd\H{o}s's conjecture that there are
+infinitely many primitive sums of three \(3\)-full integers.
+Cohn~\cite{Cohn} constructed infinitely many in which none of the
+terms is a cube. For sums with two cubes, Walsh~\cite[Theorem~1.1]{Walsh}
+showed that \(u^3+v^3=p^4w^3\) has infinitely many solutions
+in pairwise coprime integers whenever \(p\) is an odd prime and
+\(Y^2=X^3-432p^2\) has positive rank over \(\Q\). He also related
+\(u^3+v^3=p^5w^3\) to \(Y^2=X^3-432p^4\)
+\cite[Section~3]{Walsh}. We use this second curve at \(p=3\) to
+preserve the five prime orders in the example
+\(919^3=271^3+9\cdot438^3\) recorded by Browkin and
+Brzezi\'nski~\cite[Remark~6]{BB}.
+
+\begin{proposition}\label{prop:family}
+Infinitely many triples of positive integers \(m,n,h\) give primitive sums
+\[
+ m^3=n^3+9h^3,\qquad
+ v_{919}(m)=v_{271}(n)=v_{73}(h)=v_2(h)=v_3(h)=1.
+\]
+\end{proposition}
+
+\begin{proof}
+With \((u,v,w)=(m,-n,h/3)\), the equation \(u^3+v^3=3^5w^3\) becomes
+\((m/h)^3-(n/h)^3=9\). On the elliptic curve
+\(E_9\colon Y^2=X^3-34\,992\), put
+\[
+ x=\frac{Y+324}{6X},\qquad y=\frac{Y-324}{6X}
+ \qquad (X\ne0).
+\]
+Then \(x^3-y^3=9(Y^2+34\,992)/X^3=9\). The point
+\(Q=(73,595)\) gives \((x,y)=(919/438,271/438)\).
+To keep \(x,y\) positive and preserve their orders at the five
+primes in \(S=\{2,3,73,271,919\}\), we seek rational points close
+to \(Q\) both over \(\R\) and over each \(\Q_p\) for \(p\in S\).
+
+First, \(Q\) has infinite order. If \(R=(X,Y)\in E_9(\Q)\) has
+\(s=v_2(X)\le0\), then \(v_2(Y^2)=3s\). The two terms in the tangent
+formula
+\[
+ X(2R)=\left(\frac{3X^2}{2Y}\right)^2-2X
+\]
+have orders \(s-2\) and \(s+1\). Thus \(v_2(X(2^jQ))=-2j\)
+for every \(j\ge0\).
+
+By projectivity the group
+\[
+ E_9(\R)\times\prod_{p\in S}E_9(\Q_p)
+\]
+is compact. Choose a convergent subsequence \(k_iQ\) of the positive
+multiples of \(Q\), thinning it so that \(k_{i+1}-k_i\) increases
+strictly. The differences \((k_{i+1}-k_i)Q\) tend to the identity.
+Adding \(Q\) gives distinct rational points converging to \(Q\).
+
+By continuity near \(Q\), the numbers \(x,y\) are eventually positive
+and have the same orders at every \(p\in S\) as at \(Q\).
+Take \(h\) to be their least positive common denominator and put
+\(m=hx,\ n=hy\). Since
+\(v_p(h)=\max\{0,-v_p(x),-v_p(y)\}\), the five asserted orders follow.
+Any prime dividing two terms of \(m^3=n^3+9h^3\) divides all three,
+hence divides \(m,n,h\) since \(3\mid h\). This contradicts the
+minimality of \(h\). Finally \(X=108/(x-y)\) and
+\(Y=324(x+y)/(x-y)\), so distinct points give distinct triples.
+\end{proof}
+
+The three products \(P(m^3),P(n^3),P(9h^3)\) contain the primes
+\(919,271,73\), respectively. Since a bound on \(m\) bounds both
+\(n\) and \(h\), we have \(M=m^3\to\infty\) along the sequence of
+distinct triples. By Theorem~\ref{thm:orders}, \(P(T_i)P(T_j)\to\infty\)
+for every \(i\ne j\).
+Every prime order in the sum is a multiple of
+three except the order five at \(3\). This order and the order
+three at \(73\) are coprime, so \(9h^3\) cannot be a perfect power.
+\section{Repunits and the Nagell--Ljunggren equation}\label{sec:repunit}
+
+For integers \(x\ge2\) and \(n\ge1\), the base-\(x\) repunit of length
+\(n\) is
+\[
+ N_n(x)=1+x+\cdots+x^{n-1}=\frac{x^n-1}{x-1}.
+\]
+In the Nagell--Ljunggren equation \(N_n(x)=y^q\) with \(n>2\)
+and integers \(y,q>1\), a solution with \(q\ge3\) forces
+\(N_n(x)\) to be \(3\)-full.
+
+\begin{theorem}[Prime orders in repunits]\label{thm:repunit}
+For integers \(x\ge2\) and \(n\ge12\), some prime occurs to order
+one or two in \(N_n(x)\).
+\end{theorem}
+
+\begin{proof}
+Suppose \(N_n(x)\) is \(3\)-full. In the dihedral estimate for
+\(1=x^n-(x-1)N_n(x)\), the cost of primes of order one or two in
+\(x^n-1\) grows at most as a constant times \(\log x\), while the
+gain from the high orders in \(x^n\) grows with \(n\log x\).
+This will exclude \(n\ge16\) directly and bound \(x\) for \(n=14,15\).
+For \(n=13\) an extra saving will force \(N_{13}(x)\) to be a cube.
+For \(n=12\) we will apply the estimate to the factor \(x^6+1\).
+
+For \(n\ge13\) take
+\[
+ A=1,\qquad B=x^n,\qquad C=1-x^n,\qquad H=n\log x .
+\]
+This primitive sum has \(A\) smallest. Let \(E_0\) be the product
+of the exceptional primes, those of order one or two in \(C\).
+At each such prime the entire order comes from \(x-1\), so
+\(E_0\mid x-1\).
+
+To overcome the height term \(H/6\) in Equation~\eqref{eq:master}
+on \(D\), we use the increment \(T_0/2=.146745\) per unit of
+order in \(B\), since
+\[
+ G_0(4)+G_1(3)<1/6<T_0/2+G_1(3).
+\]
+At each prime \(p\mid B\) the order \(m_p=v_p(B)\) is at least
+\(n\). We make a fixed deduction \(\eta\) from the target at each
+such prime, taking
+\[
+ \gamma_v=
+ \begin{cases}
+ .146745m_p-\eta & p\mid B,\\
+ G_1(3)v_p(C)=.04202v_p(C)& p\nmid B ,
+ \end{cases}
+ \qquad
+ \eta=
+ \begin{cases}
+ .034&n=13,\\
+ .031&n\ge14 .
+ \end{cases}
+\]
+Since the distinct prime factors of \(B\) have product at most \(x\),
+the left side of Equation~\eqref{eq:master} is at least
+\[
+ .146745H-\eta\log x+.04202\log|C|.
+\]
+
+For odd \(p\mid B\) we use a short flag with \(d=c-1\).
+At \(p>3\) the proof of Lemma~\ref{lem:F4good} gives contact
+\(c=m_p/2\). At \(3\) Lemma~\ref{lem:F4cube} as applied in
+Lemma~\ref{lem:Dthree} gives \(c=m_p/2-3/2\) and \(\delta_v=1/2\).
+Take \(w=c/2\) in Equation~\eqref{eq:gainD}.
+The breakpoints are \(2(1-1/c),2\), so by comparison with the
+row \(c=d=1\) in Equation~\eqref{eq:weightcheck},
+\[
+ g_v>.29349c+\frac{c\log(1-1/c)+1}{2.6}.
+\]
+The fraction increases with \(c>1\) by the logarithm series and
+exceeds \(-.045,-.034,-.031\) at \(5,13/2,7\), respectively, by
+Equation~\eqref{eq:logs}. Thus \(g_v+\delta_v>\gamma_v\) in
+both cases, since \(1/2-(3/2)(.29349)>.045\).
+If \(2\mid B\), Lemma~\ref{lem:Dtwo} gives
+\[
+ -\lambda_v\ge4G_0(4)+(m_2-4)T_0/2+.3065-\gamma_v\ge.23848 .
+\]
+
+For \(p\nmid B\), Lemmas~\ref{lem:F4good} and~\ref{lem:Dthree}
+bound the loss by zero at \(p\ge5\) and \(7/78\) at \(3\),
+with an extra \(.235\) at an exceptional prime.
+Indeed \(G_1(3)<G_1(4)<T_1/2\). If \(2\mid C\),
+Lemma~\ref{lem:Dtwo} gives loss at most \(-.30\) for orders
+at least three and at most
+\(\max\{.04202-1/26,.08404-5/26\}<.235-.2314\) otherwise.
+Thus in all cases
+\[
+ \sum_p(\log p)\sum_{v\mid p}n_v\lambda_v
+ \le .235\log E_0+\frac7{78}\log3-.2314\log2 .
+\]
+
+Here \(a=x^{-n}\le2^{-13}\), so \(a^{2/3}<.0025\).
+Equation~\eqref{eq:F3RD} gives
+\[
+ R_D=\tfrac12\log Z_{4-2a}(a^{2/3})
+ <\tfrac12\log 1.589<.232,
+\]
+since \(1.589^3>4+3(.0025)(1.589)\). Also
+\(H-\log|C|=-\log(1-a)\le a/(1-a)<.0002\).
+Combining the estimates and using Equation~\eqref{eq:logs} yields
+\begin{equation}\label{eq:repunit}
+\begin{aligned}
+ &\bigl[(.146745+.04202-1/6)n-\eta\bigr]\log x-.235\log E_0\\
+ &\hspace{12mm}<.2321+f_D+\left(\tfrac14+\tfrac7{78}\right)\log3
+    -.2314\log2<.189 .
+\end{aligned}
+\end{equation}
+
+\paragraph{Lengths at least fourteen.}
+For \(n\ge16\), using \(E_0\le x-1\) bounds the left side of
+Equation~\eqref{eq:repunit} below by
+\(.32257\log x-.235\log(x-1)\). At \(x=2,3,4\) this exceeds
+\(.2235,.1914,.189003\), respectively. It increases for \(x\ge4\), since
+\(.235x/(x-1)\le .235(4/3)<.32257\).
+
+For \(n=15\) the coefficient of \(\log x\) is \(.300475\).
+Replacing \(E_0\) by \(x-1\) gives an increasing lower bound for
+\(x\ge14\) already exceeding \(.189\) at \(14\). Hence \(x\le13\).
+In \(N_{15}(x)=N_3(x)N_5(x^3)\) the second factor is \(5\)
+modulo the first. The prime \(3\) can occur in \(N_3(x)\) only to
+order one, by expansion at \(x\equiv1\bmod3\). For any other prime
+divisor \(p\), the multiplicative order of \(x\) modulo \(p\) is three,
+so \(p\equiv1\bmod3\) and \(p\ge7\).
+Thus the factors are coprime and \(N_3(x)\) must be
+\(3\)-full, impossible since \(1<N_3(x)<7^3\).
+
+For \(n=14\) the left side exceeds \(.04337\log x\), forcing
+\(x<80\). If \(x\) is odd, then \(8\mid x^{14}-1\), so
+\(E_0\le(x-1)/2\). This raises the lower bound to
+\((.04337+.235)\log2>.189\).
+For even \(x\), write \(N_{14}(x)=(x+1)N_7(x^2)\).
+The second factor is \(7\) modulo \(x+1\), and is \(7\)
+modulo \(49\) when \(7\mid x+1\), by expansion at \(x^2\equiv1\bmod7\).
+Thus \(x+1\) is \(3\)-full away from \(7\) and cannot have order
+one at \(7\). The only such odd integers from \(3\) to \(80\)
+are \(27,49\). Iterating \(N_{r+1}(x)=1+xN_r(x)\) gives
+\[
+ N_{14}(26)\equiv21\cdot71^2\pmod{71^3},\qquad
+ N_{14}(48)\equiv47\cdot71\pmod{71^2},
+\]
+excluding both.
+
+\paragraph{Length thirteen.}
+We first show that \(3\)-fullness forces \(N_{13}(x)\) to be a cube.
+Every prime divisor of \(N_{13}(x)\) is at least \(53\). Indeed
+\(13\) could occur only to order one, by expansion at \(x\equiv1\bmod13\),
+and every other such prime is \(1\) modulo \(13\) since \(x\) has
+multiplicative order \(13\) there. If some prime \(p\) occurs to
+order at least four in \(N_{13}(x)\), then \(v_p(C)\ge4\), so
+Lemma~\ref{lem:F4good} with \(k=4\) gives
+\(-\lambda_v\ge4(G_1(4)-G_1(3))=.0364\) at every \(v\mid p\).
+Thus we may add \(.0364\log53\) to the left of
+Equation~\eqref{eq:repunit}. The coefficient of \(\log x\) is
+greater than \(.25327\). Using \(E_0\le x-1\) and
+\(\log(x/(x-1))>1/x\), the new left side exceeds
+\[
+ .018\log x+\frac{.235}{x}+.0364\log53
+ \ \ge\ .018\bigl(1+\log(.235/.018)\bigr)+.0364\log53>.189 .
+\]
+Here the minimum over positive real \(x\) occurs at \(x=.235/.018\).
+This contradicts Equation~\eqref{eq:repunit}, so every prime divisor
+of \(N_{13}(x)\) occurs to order three.
+
+Ljunggren~\cite[Sats~2]{Ljunggren} excluded cubes at this length.
+We give a direct proof by locating the cube root between consecutive
+integers. Compare the Laurent expansions for products of repunits in
+Bennett and Levin~\cite[pp.~19--22]{BennettLevin}.
+Let \(F(x)=x^4+x^3/3+2x^2/9+14x/81+35/243\) be the polynomial
+part of \(x^4(1-1/x)^{-1/3}\). The coefficients in the binomial
+series are positive and decreasing, with next coefficient
+\(91/729\). We have
+\[
+ F(x)<N_{13}(x)^{1/3}<F(x)+\frac{91}{729(x-1)}.
+\]
+Indeed \(F(x)^3\) is bounded coefficientwise by the polynomial part
+\(N_{13}(x)\) of \(x^{12}(1-1/x)^{-1}\), strictly in degree seven.
+For the upper bound, \(N_{13}(x)^{1/3}<x^4(1-1/x)^{-1/3}\),
+and the tail after \(F(x)\) is bounded by a geometric series.
+
+It suffices to show that the upper bound is below \(\lceil F(x)\rceil\),
+or \(3b(x-1)>91\) for \(b=243(\lceil F(x)\rceil-F(x))\).
+This integer is \(1\) modulo \(3\), so either \(b\ge4\) or \(b=1\).
+In the latter case
+\(27x^3+18x^2+14x+12\equiv0\bmod81\), so \(3\mid x\) and
+\(14x+12\equiv0\bmod81\), giving \(x\equiv57\bmod81\).
+Consequently \(3b(x-1)>91\) in both cases for \(x\ge9\).
+For \(x=2,\ldots,8\) the respective values
+\(232,82,67,187,199,103,142\) of \(b\) give the same inequality.
+Thus \(N_{13}(x)^{1/3}\) cannot be an integer.
+
+\paragraph{Length twelve.}
+Isolating the factor \(x^6+1\) eliminates the cost of exceptional
+odd primes. First we use another factor to bound \(x\) from below.
+In \(N_{12}(x)=N_3(x)N_4(x^3)\), the second factor is \(4\)
+modulo the first. Since \(N_3(x)\) is odd, the factors are coprime,
+so \(N_3(x)\) is \(3\)-full.
+As for length fifteen, this gives \(N_3(x)\ge7^3\) and \(x\ge18\).
+Now \(N_{12}(x)=N_6(x)(x^6+1)\), and \(N_6(x)\mid x^6-1\)
+gives \(\gcd(N_6(x),x^6+1)\mid2\). Every odd prime dividing
+\(x^6+1\) therefore occurs to order at least three.
+
+Apply Equation~\eqref{eq:master} on \(D\) to \(1=B+C\) with
+\(B=-x^6,\ C=x^6+1,\ H=\log C\).
+Take \(\gamma_v=.813v_p(x)+.04202v_p(C)\).
+For \(p\mid x\) start with \(v_p(B)=6\).
+At \(p>3\), Equation~\eqref{eq:gainD} with
+\((c,d,w)=(3,2,4/3)\) gives
+\[
+ g_v=\frac{10}{13}\left[
+ \frac43\left(\log(27/8)-\frac12\log10-S_0\right)
+ +\frac{16}{15}\right]>.813 .
+\]
+At \(3\), Lemma~\ref{lem:F4cube} gives \((c,d)=(3/2,1/2)\)
+and \(\delta_v=1/2\), so Equation~\eqref{eq:weightcheck}
+gives \(g_v+\delta_v>.799\). The loss is less than \(.813-.799<7/78\).
+At these odd primes each further unit of \(v_p(x)\) increases
+both \(c,d\) by three, giving an increment \(3T_0>.813\)
+by Lemma~\ref{lem:F4inc}.
+If \(2\mid x\), Lemma~\ref{lem:Dtwo} gives
+\(\overline{g_v+\delta_v}\ge 3T_0v_2(x)-.09902+.3065>\gamma_v\).
+
+Thus the loss at odd primes is at most \(7/78\) at \(3\) and
+zero elsewhere, using the previous bounds when \(p\nmid x\).
+If \(2\mid C\) then \(v_2(C)=1\), giving loss at most
+\(.04202-1/26\). Since \(1/C<2^{-13}\), again \(R_D<.232\).
+The target sum exceeds the height term by
+\[
+ .813\log x+.04202 H-H/6
+ =.06512\log x-(1/6-.04202)(H-6\log x).
+\]
+Using \(H-6\log x=\log(1+x^{-6})<18^{-6}\) we obtain
+\[
+ .06512\log x
+ <.2321+f_D+\left(\tfrac14+\tfrac7{78}\right)\log3
+   +(.04202-1/26)\log2<.352<.06512\log223 .
+\]
+Hence \(x<223\), so \(N_3(x)<50\,000<7^3\cdot13^3\).
+Its prime divisors are \(1\) modulo \(3\) and occur to order
+at least three. Thus \(N_3(x)\) is a prime power, with odd exponent
+since \(x^2<N_3(x)<(x+1)^2\).
+Of the five possibilities \(7^3,13^3,19^3,31^3,7^5\), only the first makes
+\(4N_3(x)-3=(2x+1)^2\) a square. This gives \(x=18\),
+but \(N_{12}(18)\equiv114\bmod19^2\), a final contradiction.
+\end{proof}
+
+Nagell \cite{Nagell} studied the perfect powers among repunits in
+1920. Ljunggren \cite[Sats~1]{Ljunggren} settled the squares.
+For solutions beyond the classical examples, Bugeaud and
+Mih\u{a}ilescu \cite[Theorem~1]{BugeaudMihailescu} bounded the
+number of prime factors of \(n\), counted with multiplicity, by four.
+Bennett and Levin \cite[Theorem~1]{BennettLevin} lowered this to
+three. Theorem~\ref{thm:repunit} makes the lower bound on the
+\emph{least} prime factor of \(n\) decisive.
+
+\begin{corollary}[Positive Nagell--Ljunggren equation]\label{cor:nagell}
+The integer solutions of \(N_n(x)=y^q\) with \(x,y>1\), \(n>2\)
+and \(q\ge2\) are
+\[
+ (x,y,n,q)=(3,11,5,2),\quad (7,20,4,2),\quad (18,7,3,3).
+\]
+\end{corollary}
+
+\begin{proof}
+The three repunits are \(121,400,343\), respectively.
+Any other solution has \(q\ge3\) by Ljunggren's square theorem.
+By Bugeaud and Mih\u{a}ilescu \cite[Theorem~1]{BugeaudMihailescu}
+the least prime divisor of \(n\) is at least \(29\).
+Hence Theorem~\ref{thm:repunit} contradicts the \(3\)-fullness of
+\(y^q\).
+\end{proof}
+
+The lower bound \(29\) uses earlier computations. For the odd prime
+divisors of \(n\), Bugeaud and Mih\u{a}ilescu
+\cite[Lemma~3]{BugeaudMihailescu} combine the exclusions of Bugeaud,
+Hanrot and Mignotte \cite{BugeaudHanrotMignotte} with
+Mih\u{a}ilescu's work on the diagonal case
+\cite{MihailescuDiagonal}. The proof of Theorem~\ref{thm:repunit}
+is independent of those computations.
+\section{Catalan's equation over the rationals}\label{sec:catalan}
+
+Catalan \cite{CatalanLetter} conjectured that \(2^3\) and \(3^2\)
+are the only consecutive perfect powers greater than one.
+Mih\u{a}ilescu proved this in \cite{Mihailescu}.
+Over \(\Q\) two nonzero squares can differ by one, as in
+\((5/4)^2-(3/4)^2=1\). In 1985 Tijdeman \cite[p.~1]{Tijdeman1985}
+suggested that for nonzero rationals \(x,y\) and integers \(i,j\ge2\)
+with \((i,j)\ne(2,2)\), the only solutions of \(x^i-y^j=1\) are
+\((\pm3)^2-2^3=1\). Mih\u{a}ilescu later studied the case of distinct
+prime exponents greater than three
+\cite[Theorem~5 and Section~11]{MihailescuRational}.
+We allow an independent sign on each power.
+
+\begin{theorem}[Signed rational Catalan equation]\label{thm:catalan}
+Let \(x,y\in\Q^\times\), \(\epsilon,\delta\in\{1,-1\}\) and let
+\(i,j\ge2\) be integers with \((i,j)\ne(2,2)\). If
+\[
+ \epsilon x^i+\delta y^j=1,
+\]
+then, up to interchanging the terms,
+\((i,j)=(2,3)\) and \((\epsilon x^i,\delta y^j)=(9,-8)\).
+\end{theorem}
+
+\begin{proof}
+We clear denominators as in Tijdeman
+\cite[Equations~(1)--(3)]{Tijdeman1985} and, for distinct odd prime
+exponents, Mih\u{a}ilescu \cite[Lemma~3]{MihailescuRational}.
+Write \(\epsilon x^i=a/q\) in lowest terms with \(q>0\).
+Then \(\delta y^j=b/q\) with \(b=q-a\), so \(a,b,q\) are pairwise
+coprime. Raising a reduced fraction to a power preserves coprimality.
+Thus \(|a|\) and \(|b|\) are respectively an \(i\)-th and a \(j\)-th
+power, and \(q\) is both. In particular \(\lcm(i,j)\) divides every
+prime order in \(q\). If \(i,j\ge3\), moving the negative terms of
+\(a+b-q=0\) to the other side yields a primitive sum of positive powers
+forbidden by Theorem~\ref{thm:beal}, even for \(q=1\).
+
+After interchanging the terms if necessary, take \(i=2<j\) and
+write \(a=\sigma w^2\) with \(\sigma=\pm1\) and \(w\in\Z_{>0}\).
+In \(w^2=\sigma q-\sigma b\) both terms on the right are signed
+\(j\)-th powers.
+Write \(j=2^e d\) with \(d\) odd. If \(d\ge5\), absorbing the signs
+into the bases gives \(w^2=s^d+t^d\) with \(s,t,w\) pairwise coprime
+nonzero integers. We have \(|stw|>1\), since two signs cannot sum
+to one. This contradicts Darmon and Merel
+\cite[Main Theorem, Part~2]{DarmonMerel}.
+
+We use two descents proved below. If \(4\mid j\), then \(w^2\)
+is a sum or a positive difference of two nonzero fourth powers,
+both impossible by Lemma~\ref{lem:quartic-square}.
+This leaves \(e\le1\) and \(d\le3\), hence \(j=3\) or \(6\).
+In either case \(b/q\) is a rational cube. Write
+\(a/q=\sigma v^2\) and \(b/q=-\sigma u^3\) with \(u,v\in\Q^\times\).
+Then \(v^2=u^3+\sigma\). Since \(uv\ne0\), Lemma~\ref{lem:cube-square}
+gives \(\sigma=1,\ u=2,\ v=\pm3\).
+Thus the summands are \(9,-8\). Since \(j\mid v_2(-8)=3\),
+we have \(j=3\).
+\end{proof}
+
+\begin{lemma}\label{lem:quartic-square}
+Neither \(s^4+t^4\) nor \(s^4-t^4\) is a nonzero square for
+nonzero integers \(s,t\).
+\end{lemma}
+
+\begin{proof}
+These are classical descents \cite[Theorems~1 and~2]{Euler98}.
+Recall that in a primitive integer right triangle the odd leg, even
+leg and hypotenuse have the form
+\[
+ r^2-h^2,\qquad 2rh,\qquad r^2+h^2,
+\]
+where \(r>h>0\) are coprime and of opposite parity. Indeed, reduction
+modulo four forces exactly one leg to be even. For odd leg \(a\),
+even leg \(b\) and hypotenuse \(c\), the coprime integers
+\((c+a)/2,(c-a)/2\) have product \((b/2)^2\), so are squares
+\(r^2,h^2\).
+
+Suppose \(s^4+t^4=w^2\) with \(s,t,w>0\) and \(w\) minimal.
+Then \(s,t\) are coprime, since a common divisor \(d>1\) would
+allow us to replace \(w\) by \(w/d^2\). Take \(s\) odd. Applying the
+parametrization to the legs \(s^2,t^2\) gives
+\[
+ s^2=r^2-h^2,\qquad t^2=2rh,\qquad w=r^2+h^2 .
+\]
+Modulo four the first equality forces \(r\) odd. Since \(r\) and
+\(h/2\) are coprime with product \((t/2)^2\), write
+\(r=u^2,\ h=2v^2\). Now \(s,h,r\) form another primitive right
+triangle, with even leg \(2v^2\). Its coprime parameters \(k,\ell\)
+satisfy \(k\ell=v^2\) and \(k^2+\ell^2=r=u^2\). Thus \(k,\ell\) are
+themselves squares, giving a solution with \(u<w\).
+
+If \(s^4-t^4=w^2>0\), the triangle with legs \(2s^2t^2,w^2\) and
+hypotenuse \(s^4+t^4\) has square area \((stw)^2\). We recall
+Fermat's descent \cite[Observation~XLV, pp.~340--341]{FermatObservation}.
+Choose an integer right triangle of square area with least hypotenuse.
+It is primitive, since removing the common divisor of the sides leaves
+an integral area that is a rational square, hence an integer square.
+In the parametrization above its area is
+\[
+ rh(r+h)(r-h).
+\]
+The four factors are pairwise coprime by coprimality and opposite
+parity of \(r,h\). Write \(r=u^2,\ h=v^2,\ r+h=f^2,\ r-h=g^2\).
+Since \(f,g\) are odd, \((f+g)/2,(f-g)/2\) are positive integer
+legs of a right triangle with hypotenuse \(u\) and area
+\((f^2-g^2)/8=(v/2)^2\), again an integer square.
+Since \(u<r^2+h^2\), this contradicts minimality.
+\end{proof}
+
+Euler treated a rational cube increased by one and also recorded the
+case of a cube decreased by one \cite[Theorem~10 and its Corollary~1]{Euler98}.
+A single descent by \(2\)-isogenies works for both signs.
+
+\begin{lemma}\label{lem:cube-square}
+For \(\sigma=\pm1\), the rational affine points on \(v^2=u^3+\sigma\)
+are
+\[
+\begin{array}{c|l}
+ \sigma & (u,v)\\ \hline
+  1 & (-1,0),\ (0,\pm1),\ (2,\pm3)\\
+ -1 & (1,0).
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(F_{A,B}\) for the curve \(y^2=x(x^2+Ax+B)\) with origin
+at infinity. Put \(x=u+\sigma,\ y=v,\ a=-3\sigma\).
+The given curve \(E\) has a point \(T=(0,0)\) of order two.
+Writing \(E'\) for the quotient by \(\langle T\rangle\), we have
+\[
+ E=F_{a,3},\qquad E'=F_{-2a,-3},\qquad a^2-4\cdot3=-3.
+\]
+To prove that \(E\) has rank zero, it suffices to show that every
+point of \(E(\Q)\) is a double up to translation by \(T\).
+We factor doubling, up to sign, through \(E'\). For each of the two
+isogenies we will show that every rational point on the target lifts
+over \(\Q\) after translation by \((0,0)\) if necessary.
+
+We recall the maps in the descent
+\cite[Example~X.4.8 and Remark~X.4.9.1]{Silverman}.
+On either curve the isogeny \(F_{A,B}\to F_{-2A,A^2-4B}\) sends
+infinity and \((0,0)\) to infinity. For \(x\ne0\) it is given by
+\[
+ (x,y)\longmapsto (X,Y)=
+ \left((y/x)^2,\ (y/x)(B/x-x)\right).
+\]
+Indeed \(X=x+A+B/x\),
+so \(Y^2=X((X-A)^2-4B)\). Every rational point of the target with
+\(X=r^2\ne0\), \(r\in\Q\), lifts to a rational point. Take
+\[
+ x=(X-A-Y/r)/2,\qquad y=rx .
+\]
+The product of \(x\) and \((X-A+Y/r)/2\) is \(B\ne0\).
+Thus \(x+B/x=X-A\) and \(B/x-x=Y/r\), as required.
+
+On \(E\) this gives \(\phi\colon E\to E'\). On \(E'\) the target is
+\(F_{4a,48}\). Identifying it with \(E\) by
+\((X,Y)\mapsto(X/4,Y/8)\) gives \(\psi\colon E'\to E\).
+For \(X\ne0\), the abscissas \(X\) and \(X/4\) represent the same
+square class. The composition has abscissa
+\[
+ x(\psi\phi(P))=\frac{(x^2-3)^2}{4y^2}=x(2P)
+ \qquad(P=(x,y)\in E(\Q),\ y\ne0)
+\]
+by the tangent formula. Thus \(\psi\phi(P)=\pm2P\), also at
+infinity and \(T\).
+
+To apply the lifting criterion we determine the square classes of the
+nonzero abscissas. On either curve the quadratic
+factor has no rational root, its discriminant being \(-3\) or \(48\).
+For \(x\ne0\) and \(p\ne3\), a nonzero \(v_p(x)\) is even.
+Indeed \(v_p(y^2)=3v_p(x)\) if \(v_p(x)<0\), while \(v_p(y^2)=v_p(x)\)
+if \(v_p(x)>0\), since \(B=\pm3\).
+Hence the possible classes of \(x\) in \(\Q^\times/\Q^{\times2}\) are
+\(1,-1,3,-3\). On \(E\) positivity of \(x^2+ax+3\) leaves \(1,3\).
+On \(E'\) the class \(-1\) would give \(x=-s^2/t^2\) with
+coprime nonzero integers \(s,t\), and then
+\[
+ (yt^3/s)^2=-s^4-2as^2t^2+3t^4.
+\]
+Thus \(yt^3/s\) is an integer. Modulo three we see that both this
+integer and \(s\) are divisible by three. Modulo nine the equation
+then forces \(3\mid t\), a contradiction.
+
+For \(x\ne0\), translation by \((0,0)\) on \(F_{A,B}\) sends
+\((x,y)\) to \((B/x,-By/x^2)\) by the chord formula. On \(E'\) it exchanges the
+classes \(3\) and \(-1\), so \(3\) is impossible as well.
+Thus on each curve only \(1,B\) remain. By translating if necessary,
+every rational point becomes infinity or a point of square abscissa,
+hence lifts along the incoming isogeny.
+Writing \(T'=(0,0)\) on \(E'\), we obtain
+\[
+ E(\Q)=\{O,T\}+\psi(E'(\Q)),\qquad
+ E'(\Q)=\{O',T'\}+\phi(E(\Q)),
+\]
+where \(O,O'\) denote the respective points at infinity.
+Since \(\psi(T')=O\) and \(\psi\phi(P)=\pm2P\), this yields
+\(E(\Q)=\{O,T\}+2E(\Q)\).
+
+By Mordell--Weil \cite[Theorem~VIII.4.1]{Silverman}, the quotient
+of \(E(\Q)\) by torsion is free of finite rank. Multiplication by two
+is surjective on it, so the rank is zero. The Lutz--Nagell theorem
+\cite[Corollary~VIII.7.2]{Silverman} applied to \(v^2=u^3+\sigma\)
+now gives \(u,v\in\Z\) and either \(v=0\) or \(v^2\mid27\).
+Substitution of \(v^2=0,1,9\) gives the list.
+\end{proof}
+
+\Needspace{16\baselineskip}
+For distinct odd primes \(m,n\) with \(m>3\), Mih\u{a}ilescu
+\cite[Theorem~1 and Equation~(1)]{MihailescuStrong} has proposed a
+cyclotomic proof that \(A^m+B^m=Z^n\) has no primitive integer
+solutions with \(ABZ\ne0\). We deduce the following more general
+exclusion from Beal's theorem and the square cases.
+
+\begin{corollary}[A repeated exponent]\label{cor:repeat}
+For coprime nonzero integers \(A,B\) and positive integers \(m,n,Z\)
+with \(m\ge4\) and \(n\ge2\), one has
+\(\lvert A^m\pm B^m\rvert\ne Z^n\) for both choices of sign.
+\end{corollary}
+
+\begin{proof}
+For \(n\ge3\) this follows from Theorem~\ref{thm:beal} after moving
+terms to make the bases positive. For \(n=2\) and \(m\) odd, absorb
+the signs into the two bases. If \(|ABZ|=1\), two signs would sum
+to one. For \(|ABZ|>1\), apply Darmon and Merel
+\cite[Main Theorem, Part~2]{DarmonMerel}.
+For \(n=2\) and \(m\) even, an equality would give
+\(A^m+\eta B^m=\theta Z^2\) with \(\eta,\theta=\pm1\).
+Dividing by \(\eta B^m\) gives
+\[
+ \eta\theta\left(\frac{Z}{B^{m/2}}\right)^2
+ -\eta\left(\frac AB\right)^m=1,
+\]
+contrary to Theorem~\ref{thm:catalan} since \(m\ge4\).
+\end{proof}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\markboth{References}{}
+\begin{thebibliography}{99}
+\small\raggedright
+\interlinepenalty=10000
+\setlength{\itemsep}{2.4pt plus .5pt minus .5pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{BCDY}
+M.~A.~Bennett, I.~Chen, S.~R.~Dahmen and S.~Yazdani,
+\href{https://doi.org/10.1142/S179304211530001X}{\emph{Generalized Fermat equations: a miscellany}},
+Int. J. Number Theory \textbf{11} (2015), 1--28.
+
+\bibitem{BennettLevin}
+M.~A.~Bennett and A.~Levin,
+\href{https://doi.org/10.1007/s00605-015-0748-1}{\emph{The Nagell--Ljunggren equation via Runge's method}},
+Monatsh. Math. \textbf{177} (2015), 15--31.
+
+\bibitem{Beukers}
+F.~Beukers,
+\href{https://smf.emath.fr/publications/lequation-de-fermat-generalisee}{\emph{The generalized Fermat equation}},
+in \emph{Explicit methods in number theory: rational points and Diophantine equations},
+Panoramas et Synth\`eses \textbf{36}, Soci\'et\'e Math\'ematique de France, Paris, 2012, pp.~119--149.
+
+\bibitem{BB}
+J.~Browkin and J.~Brzezi\'nski,
+\href{https://doi.org/10.1090/S0025-5718-1994-1218341-2}{\emph{Some remarks on the $abc$-conjecture}},
+Math. Comp. \textbf{62} (1994), 931--939.
+
+\bibitem{BruinCubes}
+N.~Bruin,
+\href{https://doi.org/10.1007/10722028_9}{\emph{On powers as sums of two cubes}},
+in \emph{Algorithmic Number Theory} (Leiden, 2000), W.~Bosma (ed.),
+Lecture Notes in Comput. Sci., vol.~1838, Springer, Berlin, 2000,
+pp.~169--184.
+
+\bibitem{BugeaudHanrotMignotte}
+Y.~Bugeaud, G.~Hanrot and M.~Mignotte,
+\href{https://doi.org/10.1112/plms/84.1.59}{\emph{Sur l'\'equation diophantienne $(x^n-1)/(x-1)=y^q$, III}},
+Proc. London Math. Soc. (3) \textbf{84} (2002), 59--78.
+
+\bibitem{BugeaudMihailescu}
+Y.~Bugeaud and P.~Mih\u{a}ilescu,
+\href{https://doi.org/10.7146/math.scand.a-15038}{\emph{On the Nagell--Ljunggren equation $(x^n-1)/(x-1)=y^q$}},
+Math. Scand. \textbf{101} (2007), 177--183.
+
+\bibitem{CatalanLetter}
+E.~Catalan,
+\href{https://doi.org/10.1515/crll.1844.27.192}{\emph{Note extraite d'une lettre adress\'ee \`a l'\'editeur par Mr.~E.~Catalan, R\'ep\'etiteur \`a l'\'ecole polytechnique de Paris}},
+J. Reine Angew. Math. \textbf{27} (1844), 192.
+
+\bibitem{ChenSiksek}
+I.~Chen and S.~Siksek,
+\href{https://doi.org/10.1016/j.jalgebra.2009.03.010}{\emph{Perfect powers expressible as sums of two cubes}},
+J. Algebra \textbf{322} (2009), no.~3, 638--656.
+Numbering follows the \href{https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf}{author manuscript of February~12, 2009}.
+
+\bibitem{Cohn}
+J.~H.~E.~Cohn,
+\href{https://doi.org/10.1090/S0025-5718-98-00881-3}{\emph{A conjecture of Erd\H{o}s on $3$-powerful numbers}},
+Math. Comp. \textbf{67} (1998), 439--440.
+
+\bibitem{DarmonGranville}
+H.~Darmon and A.~Granville,
+\href{https://doi.org/10.1112/blms/27.6.513}{\emph{On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$}},
+Bull. Lond. Math. Soc. \textbf{27} (1995), 513--543.
+
+\bibitem{DarmonMerel}
+H.~Darmon and L.~Merel,
+\href{https://doi.org/10.1515/crll.1997.490.81}{\emph{Winding quotients and some variants of Fermat's Last Theorem}},
+J. Reine Angew. Math. \textbf{490} (1997), 81--100.
+
+\bibitem{Erdos1976}
+P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1976-39.pdf}{\emph{Problems and results on number theoretic properties of consecutive integers and related questions}},
+in \emph{Proceedings of the Fifth Manitoba Conference on Numerical Mathematics}
+(Winnipeg, 1975), Congressus Numerantium \textbf{16}, Utilitas Mathematica, Winnipeg, 1976, pp.~25--44.
+
+\bibitem{EulerAlgebra}
+L.~Euler,
+\href{https://doi.org/10.1017/CBO9780511693519}{\emph{Elements of algebra}},
+third English edition, translated in large part by F.~Horner and revised by J.~Hewlett,
+Longman, Hurst, Rees, Orme and Co., London, 1822.
+Reprinted by Cambridge University Press, Cambridge, 2009.
+
+\bibitem{Euler98}
+L.~Euler,
+\href{https://scholarlycommons.pacific.edu/euler-works/98/}{\emph{Theorematum quorundam arithmeticorum demonstrationes}},
+Comment. Acad. Sci. Petrop. \textbf{10} (1738), published 1747, 125--146.
+
+\bibitem{Faltings1983}
+G.~Faltings,
+\href{https://doi.org/10.1007/BF01388432}{\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}},
+Invent. Math. \textbf{73} (1983), 349--366.
+\href{https://doi.org/10.1007/BF01388572}{Erratum}, ibid. \textbf{75} (1984), 381.
+
+\bibitem{FermatObservation}
+P.~de Fermat, \emph{\OE uvres de Fermat}, vol.~I,
+P.~Tannery and C.~Henry (eds.), Gauthier-Villars, Paris, 1891.
+
+\bibitem{FontainePeriodes}
+J.-M.~Fontaine,
+\emph{Le corps des p\'eriodes $p$-adiques},
+in \emph{P\'eriodes $p$-adiques, S\'eminaire de Bures, 1988},
+Ast\'erisque \textbf{223} (1994), expos\'e II, 59--101.
+
+\bibitem{Freitas}
+N.~Freitas,
+\href{https://doi.org/10.4171/CMH/386}{\emph{On the Fermat-type equation $x^3+y^3=z^p$}},
+Comment. Math. Helv. \textbf{91} (2016), 295--304.
+
+\bibitem{GaussCubes}
+C.~F.~Gauss,
+\href{https://doi.org/10.1017/CBO9781139058230.016}{\emph{Zur Theorie der complexen Zahlen}},
+in \emph{Werke}, vol.~II, K\"onigliche Gesellschaft der Wissenschaften,
+G\"ottingen, 1863, pp.~387--398.
+
+\bibitem{Jaswal}
+M.~Jaswal,
+\emph{The generalized Fermat equation $x^3+y^3=z^n$},
+preprint (2026), \href{https://hexagonmath.org/2610.00136v2}{Hexagon 2610.00136v2}.
+
+\bibitem{Ljunggren}
+W.~Ljunggren,
+\emph{Noen setninger om ubestemte likninger av formen $(x^n-1)/(x-1)=y^q$},
+Norsk Mat. Tidsskr. \textbf{25} (1943), 17--20.
+
+\bibitem{Mauldin}
+R.~D.~Mauldin,
+\href{https://www.ams.org/notices/199711/beal.pdf}{\emph{A generalization of Fermat's Last Theorem: the Beal conjecture and prize problem}},
+Notices Amer. Math. Soc. \textbf{44} (1997), no.~11, 1436--1437.
+
+\bibitem{MauldinLetter}
+R.~D.~Mauldin,
+\href{https://www.ams.org/journals/notices/199803/199803FullIssue.pdf\#page=9}{\emph{Beal conjecture and prize}},
+letter to the editor, Notices Amer. Math. Soc. \textbf{45} (1998), no.~3, 359.
+
+\bibitem{Mihailescu}
+P.~Mih\u{a}ilescu,
+\href{https://doi.org/10.1515/crll.2004.048}{\emph{Primary cyclotomic units and a proof of Catalan's conjecture}},
+J. Reine Angew. Math. \textbf{572} (2004), 167--195.
+
+\bibitem{MihailescuDiagonal}
+P.~Mih\u{a}ilescu,
+\href{https://doi.org/10.1007/978-3-211-74280-8_15}{\emph{Class number conditions for the diagonal case of the equation of Nagell and Ljunggren}},
+in \emph{Diophantine Approximation},
+H.~P.~Schlickewei, K.~Schmidt and R.~F.~Tichy (eds.),
+Developments in Mathematics, vol.~16, Springer, Vienna, 2008,
+pp.~245--273.
+
+\bibitem{MihailescuRational}
+P.~Mih\u{a}ilescu,
+\emph{A cyclotomic investigation of the Catalan--Fermat conjecture},
+preprint (2007), \href{https://arxiv.org/abs/math/0702766v1}{arXiv:math/0702766v1}.
+
+\bibitem{MihailescuStrong}
+P.~Mih\u{a}ilescu,
+\emph{The strong Fermat--Catalan equation},
+preprint (2025), \href{https://arxiv.org/abs/2509.18275v1}{arXiv:2509.18275v1}.
+
+\bibitem{Nagell}
+T.~Nagell,
+\emph{Note sur l'\'equation ind\'etermin\'ee $(x^n-1)/(x-1)=y^q$},
+Norsk Mat. Tidsskr. \textbf{2} (1920), 75--78.
+
+\bibitem{Nitaj}
+A.~Nitaj,
+\href{https://doi.org/10.1112/blms/27.4.317}{\emph{On a conjecture of Erd\H{o}s on $3$-powerful numbers}},
+Bull. Lond. Math. Soc. \textbf{27} (1995), 317--318.
+
+\bibitem{Height}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{\emph{Absolute spectral height inequalities on the projective line}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\fontsize{9}{11}\selectfont\texttt{OAI:Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}}},~2026.\par}
+
+\bibitem{abc}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The abc conjecture}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\fontsize{9}{11}\selectfont\texttt{OAI:The-abc-conjecture-December-11-2026}}},~2026.\par}
+
+\bibitem{Windows}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{\emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\fontsize{8.4}{11}\selectfont\texttt{OAI:The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026}}},~2026.\par}
+
+\bibitem{PoonenSchaeferStoll}
+B.~Poonen, E.~F.~Schaefer and M.~Stoll,
+\href{https://doi.org/10.1215/S0012-7094-07-13714-1}{\emph{Twists of $X(7)$ and primitive solutions to $x^2+y^3=z^7$}},
+Duke Math. J. \textbf{137} (2007), 103--158.
+Preprint \href{https://arxiv.org/abs/math/0508174v1}{arXiv:math/0508174v1}.
+
+\bibitem{RatcliffeGrechuk}
+A.~Ratcliffe and B.~Grechuk,
+\href{https://doi.org/10.1016/j.exmath.2025.125688}{\emph{Generalized Fermat equation: a survey of solved cases}},
+Expo. Math. \textbf{43} (2025), article~125688.
+Preprint \href{https://arxiv.org/abs/2412.11933v2}{arXiv:2412.11933v2}.
+
+\bibitem{Sikora}
+A.~S.~Sikora, \emph{Fermat--Catalan and Tijdeman--Zagier conjectures for products},
+preprint (2024), \href{https://arxiv.org/abs/2410.21552v1}{arXiv:2410.21552v1}.
+
+\bibitem{SiksekStoll}
+S.~Siksek and M.~Stoll,
+\href{https://doi.org/10.1112/blms/bdr086}{\emph{Partial descent on hyperelliptic curves and the generalized Fermat equation $x^3+y^4+z^5=0$}},
+Bull. Lond. Math. Soc. \textbf{44} (2012), 151--166.
+Preprint \href{https://arxiv.org/abs/1103.1979v1}{arXiv:1103.1979v1}.
+
+\bibitem{Silverman}
+J.~H.~Silverman,
+\href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The arithmetic of elliptic curves}},
+2nd ed., Graduate Texts in Mathematics, vol.~106, Springer, New York, 2009.
+
+\bibitem{TaylorWiles}
+R.~Taylor and A.~Wiles,
+\href{https://doi.org/10.2307/2118560}{\emph{Ring-theoretic properties of certain Hecke algebras}},
+Ann. of Math. (2) \textbf{141} (1995), 553--572.
+
+\bibitem{Tijdeman1985}
+R.~Tijdeman,
+\href{https://www.mathematik.de/images/DMV/Jahresberichte/Jahresberichte_Archiv/JB_DMV_087_1.pdf\#page=5}{\emph{On the Fermat--Catalan equation}},
+Jahresber. Deutsch. Math.-Verein. \textbf{87} (1985), no.~1, 1--18.
+
+\bibitem{Walsh}
+P.~G.~Walsh,
+\href{https://doi.org/10.21857/y7v64t4jky}{\emph{A question of Erd\H{o}s on $3$-powerful numbers and an elliptic curve analogue of the Ankeny--Artin--Chowla conjecture}},
+Rad Hrvat. Akad. Znan. Umjet. Mat. Znan. \textbf{29} (2025), 83--87.
+
+\bibitem{Wiles}
+A.~Wiles,
+\href{https://doi.org/10.2307/2118559}{\emph{Modular elliptic curves and Fermat's Last Theorem}},
+Ann. of Math. (2) \textbf{141} (1995), 443--551.
+
+\bibitem{Witt1937}
+E.~Witt, \emph{Zyklische K\"orper und Algebren der Charakteristik \(p\)
+vom Grad \(p^n\). Struktur diskret bewerteter perfekter K\"orper mit
+vollkommenem Restklassenk\"orper der Charakteristik \(p\)},
+J. Reine Angew. Math. \textbf{176} (1937), 126--140.
+
+\end{thebibliography}
+\end{document}

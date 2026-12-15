@@ -2,6 +2,17 @@
 
 For any withdrawn papers, their README files explain the gap and link to the retracted manuscript. For any updated papers, previously published editions remain accessible through the version notes in their README.
 
+## December 14, 2026
+
+**New Results Added**
+
+*Beal’s conjecture and powerful progressions* ([family 385](CONTENTS.md#family-385)). Four manuscripts develop [arithmetic tensor geometry](preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) further to study sums of perfect powers and gaps between powerful integers. They prove Beal’s conjecture, giving a new proof of Fermat’s Last Theorem, and settle the Erdős–Mollin–Walsh conjecture on three consecutive powerful integers. The applications include the positive Nagell–Ljunggren equation and the signed Catalan equation over the rationals.
+
+- [Beal’s conjecture and primes of order three](preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf)
+- [The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions](preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf)
+- [Simultaneous adelic comparison and arithmetic tensor geometry](preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf)
+- [Absolute spectral height inequalities on the projective line](preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf)
+
 ## December 12, 2026
 
 **New Results Added**

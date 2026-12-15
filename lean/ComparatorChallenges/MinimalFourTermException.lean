@@ -68,6 +68,9 @@ namespace Effective
 -- Match the characteristic-zero instance used by the coefficient decoder.
 local instance (priority := 2000) realCharZero : CharZero ℝ := inferInstance
 
+local instance (priority := 2000) realAlgebraicFieldSubsemiring :
+    SubsemiringClass (IntermediateField ℚ ℝ) ℝ := inferInstance
+
 open scoped Classical
 
 /-- Numerator and denominator of a rational number. A zero denominator decodes to zero. -/
@@ -95,18 +98,21 @@ def decodeAlg (z : AlgCode) : algebraicClosure ℚ ℝ :=
     h.exists.choose
   else 0
 
+attribute [local instance high] NormedField.toNormedCommRing Real.normedCommRing
+
 open Polynomial in
+theorem I_mem_qbar : Complex.I ∈ qbar := by
+  apply mem_algebraicClosure_iff.mpr
+  refine ⟨X ^ 2 + 1, ?_, ?_⟩
+  · intro h
+    simpa using congrArg (eval (0 : ℚ)) h
+  · simp
+
 def mkAlgComplex (x y : algebraicClosure ℚ ℝ) : qbar :=
   ⟨⟨x, y⟩, by
     have h (z : algebraicClosure ℚ ℝ) : ((z : ℝ) : ℂ) ∈ qbar :=
       mem_algebraicClosure_iff.mpr
         ((mem_algebraicClosure_iff.mp z.property).isIntegral.map Complex.ofRealAm).isAlgebraic
-    have I_mem_qbar : Complex.I ∈ qbar := by
-      apply mem_algebraicClosure_iff.mpr
-      refine ⟨X ^ 2 + 1, ?_, ?_⟩
-      · intro h
-        simpa using congrArg (eval (0 : ℚ)) h
-      · simp
     rw [Complex.mk_eq_add_mul_I]
     exact qbar.add_mem (h x) (qbar.mul_mem (h y) I_mem_qbar)⟩
 
@@ -133,8 +139,8 @@ namespace OAI.NumberTheory.Vojta.Unbounded.Four
 
 open OAI.NumberTheory.Transcendence
 
--- Use the characteristic-zero instance from the module defining the algebraic numbers.
-attribute [local instance high] SubsemiringClass.instCharZero
+-- Match the instances used for the algebraic numbers and their polynomial rings.
+attribute [local instance high] SubsemiringClass.instCharZero instIsDomain
 
 /-- The type of complex algebraic numbers. -/
 abbrev AlgebraicNumbers : Type := qbar

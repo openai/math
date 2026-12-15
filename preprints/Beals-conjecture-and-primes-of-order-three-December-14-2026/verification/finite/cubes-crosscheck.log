@@ -1,0 +1,7 @@
+bits=1 norm limits and root counts agree in 74 rows, direct signed cube checks agree in 74 rows
+bits=8 norm limits and root counts agree in 74 rows, direct signed cube checks agree in 74 rows
+bits=24 norm limits and root counts agree in 74 rows, direct signed cube checks agree in 74 rows
+bits=40 norm limits and root counts agree in 74 rows, direct signed cube checks agree in 74 rows
+bits=56 norm limits and root counts agree in 74 rows, direct signed cube checks agree in 74 rows
+bits=112 norm limits and root counts agree in 74 rows, direct signed cube checks agree in 66 rows
+PASS

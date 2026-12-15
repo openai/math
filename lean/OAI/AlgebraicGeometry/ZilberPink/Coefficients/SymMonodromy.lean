@@ -106,6 +106,7 @@ theorem HasTransverseShifts.rich {V : ArithmeticSystem 2 H (Fin 2)} (h : HasTran
   have stable (x y z) : ∀ v ∈ W,
       DP.mat m ((g⁻¹).val * (V.shift x y z).val.map (algebraMap ℚ ℂ) * g.val) *ᵥ v ∈ W := by
     intro v hv
+    apply Submodule.mem_comap.mpr
     change (DP.mat m g.val *ᵥ _ *ᵥ v) ∈ R
     rw [mulVec_mulVec, ← DP.mat_mul, ← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul,
       DP.mat_mul, DP.mat_map, ← mulVec_mulVec]

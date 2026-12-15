@@ -1,0 +1,15 @@
+bits=1 values=1 residual=0 direct counts agree
+bits=4 values=1 residual=0 direct counts agree
+bits=5 values=2 residual=0 direct counts agree
+bits=8 values=7 residual=4 direct counts agree
+bits=9 values=8 residual=4 direct counts agree
+bits=12 values=17 residual=10 direct counts agree
+bits=16 values=34 residual=19 direct counts agree
+bits=24 values=121 residual=58 direct counts agree
+bits=31 values=357 residual=142 direct counts agree
+bits=32 values=415 residual=160 direct counts agree
+bits=33 values=486 residual=182 direct counts agree
+bits=40 values=1461 residual=438 direct counts agree
+bits=41 values=1714 residual=497 direct counts agree
+Full input counts verified {'limit_exclusive': '18889465931478580854784', 'values': '406323', 'residual': '35596'}
+PASS

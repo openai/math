@@ -329,6 +329,11 @@ sources:
     id: ../preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026/paper.pdf
     type: article
 
+  - title: "Beal's conjecture and primes of order three"
+    authors: ["OpenAI"]
+    id: ../preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
+    type: article
+
   - title: "Beyond the Square-Root Exponent for Depth-Three Boolean Circuits"
     authors: ["OpenAI"]
     id: ../preprints/Beyond-the-Square-Root-Exponent-for-Depth-Three-Boolean-Circuits-September-23-2026/main.pdf
@@ -1185,6 +1190,10 @@ status:
       declaration: OAI.BassTrace.RightProjective.bassTraceModules_vanishing_and_support
       file: OAI/RingTheory/BassTrace/Main.lean
 
+    - comparator_config: ComparatorChallenges/Beal.json
+      declaration: BealConjecture.beal_conjecture
+      file: OAI/NumberTheory/Beal/GCD.lean
+
     - comparator_config: ComparatorChallenges/BiholderTransport.json
       declaration: OAI.WeakMTWTransport.uniform_biHolder_transport
       file: OAI/Analysis/BiholderTransport/Main.lean
@@ -1520,6 +1529,10 @@ status:
     - comparator_config: ComparatorChallenges/FactorGeneration.json
       declaration: OAI.Generator.single_generation_of_II1_separable_predual
       file: OAI/Analysis/FactorGeneration/Main.lean
+
+    - comparator_config: ComparatorChallenges/FermatLastTheorem.json
+      declaration: OAI.NumberTheory.Beal.fermatLastTheorem
+      file: OAI/NumberTheory/Beal/FermatLastTheorem.lean
 
     - comparator_config: ComparatorChallenges/FinitisticAsymmetry.json
       declaration: OAI.LittleFinitistic.extreme_left_right_asymmetry
