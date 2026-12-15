@@ -47,7 +47,7 @@ lemma field {k : Type} [Field k] {Y : Cell (SchFT k)}
   have inj := ((c.isCart_lift (X.isCart_bc _) _ e).bijective_pullB ℂ i q).injective
   rw [back inj (m.map_W j), back inj (m.map_F j), ← Along.pullB_comp' ℂ i q p _ e]
   rw [c.lift_comp']
-  exact ⟨.rfl,.rfl⟩
+  exact ⟨Submodule.mem_comap.symm, Submodule.mem_comap.symm⟩
 
 lemma along {Y : Cell (SFT T)}
     {u : T ⟶ S} {y : T.pt ℂ} {f : Along Y X u}
@@ -56,7 +56,7 @@ lemma along {Y : Cell (SFT T)}
     (f.pullB ℂ i p v ∈ F Y y i j ↔ v ∈ F X x i j) := by
   have a := field ((Y.isCart_bc y.hom).comp c) (Along.pt_comp' (idpt_pt y) p rfl) i j v
   rw [Along.pullB_comp ℂ i (idpt_pt y) p] at a
-  exact a
+  exact ⟨Submodule.mem_comap.trans a.1, Submodule.mem_comap.trans a.2⟩
 
 omit [Mixed] in
 private lemma transfer {V V' W W' : Type}

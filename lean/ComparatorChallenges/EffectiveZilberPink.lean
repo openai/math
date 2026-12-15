@@ -281,6 +281,10 @@ instance {n : Type} [Fintype n] [DecidableEq n] : HasSigma (GL n ℂ) where
 def Fixes (σ : GalC) (K : Type) [Field K] [Algebra K ℂ] : Prop :=
   ∀ x : K, σ (algebraMap K ℂ x) = algebraMap K ℂ x
 
+theorem Fixes.rat (σ : GalC) : Fixes σ ℚ := by
+  intro x
+  rw [eq_ratCast, map_ratCast]
+
 section
 
 variable (K : Type) [Field K] [Algebra K ℂ]
@@ -323,7 +327,7 @@ def eval (D : ZTangent x) (f : X → ℂ) : ℂ :=
 end ZTangent
 
 section
-variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
+variable {K L n : Type*} [Field K] [Fintype n] [DecidableEq n]
 
 def IsUnip (g : GL n K) : Prop := IsNilpotent (g.val - 1)
 
@@ -374,7 +378,7 @@ variable (G : QGrp)
 abbrev Mat := Matrix G.n G.n ℂ
 
 def gal (σ : GalC) (g : G) : G :=
-  ⟨twist σ g.val, G.rational σ (fun x => map_ratCast σ x) g.property⟩
+  ⟨twist σ g.val, G.rational σ (.rat _) g.property⟩
 
 abbrev pts (R : Type) [CommRing R] [Algebra R ℂ] : Subgroup G := subpoints G.sub R
 
@@ -500,19 +504,22 @@ def decodeAlg (z : AlgCode) : algebraicClosure ℚ ℝ :=
     h.exists.choose
   else 0
 
+open Polynomial in
+theorem I_mem_qbar : Complex.I ∈ qbar := by
+  apply mem_algebraicClosure_iff.mpr
+  refine ⟨X ^ 2 + 1, ?_, ?_⟩
+  · intro h
+    simpa using congrArg (eval (0 : ℚ)) h
+  · simp
+
+attribute [local instance high] InnerProductSpace.toNormedSpace Real.normedCommRing in
 def mkAlgComplex (x y : algebraicClosure ℚ ℝ) : qbar :=
   ⟨⟨x, y⟩, by
     have h (z : algebraicClosure ℚ ℝ) : ((z : ℝ) : ℂ) ∈ qbar :=
       mem_algebraicClosure_iff.mpr
         ((mem_algebraicClosure_iff.mp z.property).isIntegral.map Complex.ofRealAm).isAlgebraic
-    have hi : Complex.I ∈ qbar := by
-      apply mem_algebraicClosure_iff.mpr
-      refine ⟨Polynomial.X ^ 2 + 1, ?_, ?_⟩
-      · intro h
-        simpa using congrArg (Polynomial.eval (0 : ℚ)) h
-      · simp
     rw [Complex.mk_eq_add_mul_I]
-    exact qbar.add_mem (h x) (qbar.mul_mem (h y) hi)⟩
+    exact qbar.add_mem (h x) (qbar.mul_mem (h y) I_mem_qbar)⟩
 
 def decodeComplex (z : ComplexCode) : qbar := mkAlgComplex (decodeAlg z.1) (decodeAlg z.2)
 

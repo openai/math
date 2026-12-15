@@ -1,0 +1,5 @@
+limit_exclusive=18889465931478580854784 values=406323 residual=35596
+target=3 Q=15561 R=49321 S=298351 pairs=82549393326 first_sum=1431643734 first_diff=3394268999 tested=11019572 equal_sum=162 equal_diff=228 primitive=0
+target=4 Q=17680 R=43993 S=236009 pairs=82549393326 first_sum=1214688536 first_diff=8676383129 tested=19509310 equal_sum=166 equal_diff=310 primitive=0
+target=residual Q=257 R=499979 S=499973 pairs=633555406 first_sum=633555406 first_diff=0 tested=2988241 equal_sum=68 equal_diff=0 primitive=0
+PASS

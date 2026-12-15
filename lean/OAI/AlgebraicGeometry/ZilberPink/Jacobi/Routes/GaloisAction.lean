@@ -25,8 +25,8 @@ variable {X Y : Scheme.{0}} (π : X ⟶ Sp ℚ) {x y z : X.pt ℂ}
 abbrev q := Sp.pt (algebraMap ℚ ℂ)
 abbrev Color := ComplexEtalePath q q
 
-def color (r : ComplexEtalePath x y) : Color :=
-  mapEtalePath π (Subsingleton.elim ..) (Subsingleton.elim ..) r
+def color : (r : ComplexEtalePath x y) → Color :=
+  mapEtalePath π (Subsingleton.elim ..) (Subsingleton.elim ..)
 
 lemma color_send (ρ : Y ⟶ Sp ℚ) (f : X ⟶ Y) {u v : Y.pt ℂ}
     (a : f.pt x = u) (b : f.pt y = v) (r : ComplexEtalePath x y) :

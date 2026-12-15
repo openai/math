@@ -670,6 +670,7 @@ variable {F : Type} [Field F] [CharZero F]
 def coordHeight (vs : List F) : ℝ :=
   OAI.NumberTheory.Transcendence.Arith.projectiveHeight vs.get
 
+attribute [local instance high] EuclideanDomain.toNontrivial in
 /-- Absolute logarithmic projective height, using a choice of coordinates.
 For algebraic fields only. -/
 def Generator.height (G : Generator Y) (y : Y.pt F) : ℝ :=
@@ -692,6 +693,8 @@ abbrev HeightCode := Recipe × Recipe
 
 variable {X Y : Scheme.{0}} {K : Type} [Field K] {π : X ⟶ Sp K}
 
+attribute [local instance 1500] Field.instIsLocalRing Semifield.toCommSemiring in
+attribute [local instance 2000] ValuationRing.isLocalRing in
 /-- Geometric meaning of a recipe on a patch of X. -/
 def Generator.Realizes (G : Generator Y)
     (f : Y ⟶ X) (a : Patch π) (α : K) (r : Recipe) : Prop :=
@@ -798,6 +801,8 @@ def Equations (m : ModelContact π D) (q : Patch m.model)
     (B : List (MvPolynomial (Fin q.n) (OAI.NumberTheory.Vojta.Geometry.countingBase m.S))) : Prop :=
   ∀ y ∈ q.U, (y ∈ m.target ↔ ∀ b ∈ B, ¬ IsUnit (q.eval b y))
 
+attribute [local instance 1500] Field.instIsLocalRing Semifield.toCommSemiring in
+attribute [local instance 2000] ValuationRing.isLocalRing in
 /-- The recipe describes on field points exactly the graph
 from `p` to the (generic fibre of the) model chart `q`. -/
 def Graph (m : ModelContact π D) (α : k) (p : Patch π) (q : Patch m.model)

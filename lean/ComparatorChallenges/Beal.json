@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.Beal",
+  "solution_module": "OAI.NumberTheory.Beal.GCD",
+  "theorem_names": [
+    "BealConjecture.beal_conjecture"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
