@@ -5,46 +5,76 @@ import OAI.NumberTheory.Transcendence.Tensor.Price.Basic
 import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Extraction
 import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Energy
 
+/-! # Crossing and joint convexity in a LogPrice
+
+Combine the fermion identity with state count to get two transversely
+factored tensors whose sum is the crossing (cf.
+`SpectralBooks/Fermion/FermionCrossing`). Routing through two centers
+gives the law `WireLaws.crossing`. The same decomposition will be used to
+get joint convexity.
+-/
+
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.WireGeometry
 
+
+public structure FieldLogPrice (K : Type) [Field K] (S : Type) where
+  val : ∀ {X : Type} [Finite X], Layout S X → (X → K) → ℝ
+  d : Distance S
+  penalty : ℝ
+  penalty_nonneg : 0 ≤ penalty
+  restriction : ∀ {X Y : Type} [Finite X] [Finite Y]
+    {L : Layout S X} {T : X → K} {M : Layout S Y} {U : Y → K},
+    U ≠ 0 → L.Res T M U → val M U ≤ val L T
+  prod : ∀ {X Y : Type} [Finite X] [Finite Y] (L : Layout S X) (M : Layout S Y)
+    {T : X → K} {U : Y → K},
+    T ≠ 0 → U ≠ 0 → val (L.prod M) (tmul T U) = val L T + val M U
+  pow : ∀ {X : Type} [Finite X] (L : Layout S X) {T : X → K},
+    T ≠ 0 → ∀ n, val (L.pow n) (tpow T n) = n * val L T
+  wire : ∀ (s t : S) (X : Type) [Finite X] [Nonempty X],
+    val (Layout.wire s t X) (wire X K) = d s t * bits X
+  add : ∀ {X : Type} [Finite X] (L : Layout S X) {T U : X → K},
+    T ≠ 0 → U ≠ 0 → T + U ≠ 0 → val L (T + U) ≤ max (val L T) (val L U) + penalty
+
 open Filter Topology
 
-abbrev W (X : Type) := wire X ℂ
+variable {K : Type} [Field K]
+
+abbrev W (K : Type) [Field K] (X : Type) := wire X K
 abbrev wl {S : Type} := @Layout.wire S
 abbrev Quad (X Y : Type) := (X × X) × (Y × Y)
 def rev {X Y : Type} (q : Quad X Y) : Quad X Y := (q.1, q.2.swap)
 
 variable {X Y R R' : Type}
 
-structure Cut (X Y R : Type) where
-  left : X → Y → R → ℂ
-  right : X → Y → R → ℂ
+structure Cut (K : Type) (X Y R : Type) where
+  left : X → Y → R → K
+  right : X → Y → R → K
 
-def Cut.eval [Fintype R] (f : Cut X Y R) (q : Quad X Y) : ℂ :=
+def Cut.eval [Fintype R] (f : Cut K X Y R) (q : Quad X Y) : K :=
   ∑ r, f.left q.1.1 q.2.1 r * f.right q.1.2 q.2.2 r
 
-def Works [Fintype R] [Fintype R'] (f : Cut X Y R) (g : Cut X Y R') :=
-  tmul (W X) (W Y) = f.eval + g.eval ∘ rev
+def Works [Fintype R] [Fintype R'] (f : Cut K X Y R) (g : Cut K X Y R') :=
+  tmul (W K X) (W K Y) = f.eval + g.eval ∘ rev
 
 /-! ## The shifted decomposition -/
 
 open OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion
 
 /-- Predicate on dimension rates and scale, with all the types existential. -/
-def CutSizes (x y r r' : ℝ) (n : ℕ) :=
+def CutSizes (K : Type) [Field K] (x y r r' : ℝ) (n : ℕ) :=
   ∃ (X Y R R' : Type) (_ : Fintype X) (_ : Fintype Y) (_ : Fintype R) (_ : Fintype R')
-    (f : Cut X Y R) (g : Cut X Y R'),
+    (f : Cut K X Y R) (g : Cut K X Y R'),
     bits X = x * n ∧ bits Y = y * n ∧ bits R = r * n ∧ bits R' = r' * n ∧ Works f g
 
-theorem shifted (t u δ : ℝ) (ht : 0 < t) (hu : 0 < u)
+theorem shifted (K : Type) [Field K] (t u δ : ℝ) (ht : 0 < t) (hu : 0 < u)
     (hl : -(t^2 + u^2) < δ) (hr : δ < t^2 + u^2) :
     ∃ x y r r' : ℕ → ℝ,
       Tendsto x atTop (𝓝 t) ∧ Tendsto y atTop (𝓝 u) ∧
       Tendsto r atTop (𝓝 (Real.sqrt (t^2 + u^2 + δ))) ∧
       Tendsto r' atTop (𝓝 (Real.sqrt (t^2 + u^2 - δ))) ∧
-      ∀ᶠ n in atTop, CutSizes (x n) (y n) (r n) (r' n) n := by
+      ∀ᶠ n in atTop, CutSizes K (x n) (y n) (r n) (r' n) n := by
   obtain ⟨H,E,s, _, hx,hy,hp,hm⟩ := exists_scaled_dimensions t u δ ht hu hl hr
   refine ⟨_,_,_,_, hx,hy,hp,hm, ?_⟩
   filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
@@ -63,7 +93,7 @@ theorem shifted (t u δ : ℝ) (ht : 0 < t) (hu : 0 < u)
   · rw [card_channel, Fintype.card_coe]
   · funext ⟨⟨i,j⟩,a,b⟩
     by_cases he : a = b <;> by_cases he' : i = j <;>
-      simpa [W, wire, Cut.eval, rev, Factors.entry, he, he'] using congrArg (Int.cast : ℤ → ℂ) (hF i j a b).symm
+      simpa [W, wire, Cut.eval, rev, Factors.entry, he, he'] using congrArg (Int.cast : ℤ → K) (hF i j a b).symm
 
 theorem nonempty_of_bits_eq {x : ℝ} {n : ℕ} (hn : 0 < n) (hx : 0 < x)
     (he : bits X = x * n) : Nonempty X := by
@@ -71,26 +101,26 @@ theorem nonempty_of_bits_eq {x : ℝ} {n : ℕ} (hn : 0 < n) (hx : 0 < x)
   rw [bits_subsingleton] at he
   exact (mul_pos hx (by exact_mod_cast hn)).ne he
 
-def Cut.sub {X' : Type} (f : Cut X Y R) (i : X' → X) : Cut X' Y R :=
+def Cut.sub {X' : Type} (f : Cut K X Y R) (i : X' → X) : Cut K X' Y R :=
   ⟨f.left ∘ i, f.right ∘ i⟩
 
-theorem Works.sub {X' : Type} [Fintype R] [Fintype R'] {f : Cut X Y R} {g : Cut X Y R'}
+theorem Works.sub {X' : Type} [Fintype R] [Fintype R'] {f : Cut K X Y R} {g : Cut K X Y R'}
     (h : Works f g) {i : X' → X} (hi : Function.Injective i) :
     Works (f.sub i) (g.sub i) := by
   funext ⟨⟨a,b⟩,q⟩
   classical
-  have he : W X' (a,b) = W X (i a, i b) := if_congr hi.eq_iff.symm rfl rfl
+  have he : W K X' (a,b) = W K X (i a, i b) := if_congr hi.eq_iff.symm rfl rfl
   rw [tmul_apply, he]
   exact congrFun h ((i a, i b), q)
 
 /-- A very unbalanced crossing. With prescribed first wire X, we can
 shift the cut sizes by any rate c with arbitrarily small error, relative
 to the size of the (large) auxiliary wire Y. -/
-theorem unbalanced (X : Type) [Fintype X] (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
+theorem unbalanced (K : Type) [Field K] (X : Type) [Fintype X] (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n in atTop,
       ∃ (Y R R' : Type) (_ : Fintype Y) (_ : Fintype R) (_ : Fintype R')
         (_ : Nonempty Y) (_ : Nonempty R) (_ : Nonempty R')
-        (f : Cut (Fin n → X) Y R) (g : Cut (Fin n → X) Y R'),
+        (f : Cut K (Fin n → X) Y R) (g : Cut K (Fin n → X) Y R'),
         Works f g ∧ bits R ≤ bits Y + (c + ε)*n ∧ bits R' ≤ bits Y + (-c + ε)*n := by
   obtain ⟨t,htx,htc⟩ := exists_gt (max (bits X) |c|) |>.imp fun _ => max_lt_iff.mp
   have ht := (bits_nonneg _).trans_lt htx
@@ -99,7 +129,7 @@ theorem unbalanced (X : Type) [Fintype X] (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
   rw [max_lt_iff, div_lt_iff₀ (by positivity : 0 < 2*ε)] at hu
   have hp : 0 < t^2 + u^2 + 2*u*c := by linarith only [hsq, sq_nonneg (u+c)]
   have hm : 0 < t^2 + u^2 - 2*u*c := by linarith only [hsq, sq_nonneg (u-c)]
-  obtain ⟨x,y,r,r', hx,hy,hr,hr', hs⟩ := shifted t u (2*u*c) ht (ht.trans hu.1)
+  obtain ⟨x,y,r,r', hx,hy,hr,hr', hs⟩ := shifted K t u (2*u*c) ht (ht.trans hu.1)
     (by linarith only [hp]) (by linarith only [hm])
   have hpr : Real.sqrt (t^2 + u^2 + 2*u*c) < u + (c+ε) := by
     rw [Real.sqrt_lt' (by linarith only [hu.1,(abs_lt.mp htc).1,hε])]
@@ -129,31 +159,31 @@ theorem unbalanced (X : Type) [Fintype X] (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
 
 /-! ## A charge calculus (compare TP) -/
 
-theorem w_ne (X : Type) [Nonempty X] : W X ≠ 0 := by
+theorem w_ne (K : Type) [Field K] (X : Type) [Nonempty X] : W K X ≠ 0 := by
   intro h
   let x : X := Classical.ofNonempty
   simpa [W, wire] using congrFun h (x,x)
 
-theorem tmul_ne {T : X → ℂ} {U : Y → ℂ} :
+theorem tmul_ne {T : X → K} {U : Y → K} :
     tmul T U ≠ 0 ↔ T ≠ 0 ∧ U ≠ 0 := by
   simp [Function.ne_iff, exists_and_right, exists_and_left]
 
-namespace LogPrice
+namespace FieldLogPrice
 
-variable {S : Type} (P : LogPrice S)
+variable {S : Type} (P : FieldLogPrice K S)
 
-def Charge [Finite X] (L : Layout S X) (T : X → ℂ) (p : ℝ) : Prop :=
+def Charge [Finite X] (L : Layout S X) (T : X → K) (p : ℝ) : Prop :=
   T ≠ 0 → P.val L T ≤ p
 
 section Calculus
 
 variable [Finite X]
-variable {L : Layout S X} {T : X → ℂ} {M : Layout S Y} {U : Y → ℂ} {p q : ℝ}
+variable {L : Layout S X} {T : X → K} {M : Layout S Y} {U : Y → K} {p q : ℝ}
 
-theorem bound (L : Layout S X) (T : X → ℂ) : P.Charge L T (P.val L T) := fun _ => le_rfl
+theorem bound (L : Layout S X) (T : X → K) : P.Charge L T (P.val L T) := fun _ => le_rfl
 
 /-- Pick a valuable summand. -/
-theorem winner (L : Layout S X) {T' : X → ℂ} (h : T + T' ≠ 0) :
+theorem winner (L : Layout S X) {T' : X → K} (h : T + T' ≠ 0) :
     (T ≠ 0 ∧ P.val L (T+T') ≤ P.val L T + P.penalty) ∨
     (T' ≠ 0 ∧ P.val L (T+T') ≤ P.val L T' + P.penalty) := by
   by_cases hT : T = 0
@@ -183,11 +213,11 @@ theorem Charge.pull [Finite Y] (h : P.Charge L T p) {f : Y → X} (hf : M.Local 
     P.Charge M (fun y => T (f y)) p :=
   h.res (Layout.res_pull _ hf)
 
-theorem Charge.contract [Fintype Y] {V : X × Y → ℂ} (h : P.Charge (L.prod M) V p) :
+theorem Charge.contract [Fintype Y] {V : X × Y → K} (h : P.Charge (L.prod M) V p) :
     P.Charge L (fun x => ∑ y, V (x,y)) p :=
   h.res (Layout.res_contract ..)
 
-theorem Charge.mul {T' : X → ℂ} (h : P.Charge L T p) (k : P.Charge L T' q) :
+theorem Charge.mul {T' : X → K} (h : P.Charge L T p) (k : P.Charge L T' q) :
     P.Charge L (fun x => T x * T' x) (p+q) := by
   apply Charge.pull (T := tmul T T') _ (L.local_id.prod L.local_id)
   intro he
@@ -195,7 +225,7 @@ theorem Charge.mul {T' : X → ℂ} (h : P.Charge L T p) (k : P.Charge L T' q) :
   rw [P.prod _ _ he he']
   exact add_le_add (h he) (k he')
 
-theorem Charge.add {T' : X → ℂ} (h : P.Charge L T p) (k : P.Charge L T' q) :
+theorem Charge.add {T' : X → K} (h : P.Charge L T p) (k : P.Charge L T' q) :
     P.Charge L (T+T') (max p q + P.penalty) := by
   intro he
   rcases P.winner L he with ha|ha
@@ -215,17 +245,17 @@ theorem equiv [Finite Y] {e : Y ≃ X} (he : M.Local L e) (hne : T ≠ 0)
   · rw [hr]; exact Layout.res_pull _ he.symm
 
 theorem wire_charge (a b : S) (X : Type) [Finite X] [Nonempty X] :
-    P.Charge (wl a b X) (W X) (P.d a b * bits X) :=
+    P.Charge (wl a b X) (W K X) (P.d a b * bits X) :=
   fun _ => (P.wire ..).le
 
 theorem at_charge {a : S} (h : L.At a T) : P.Charge L T 0 := by
-  have hr := Layout.res_pull_mul (W Unit) (L.local_const (wl a a Unit) ((),())) h.pure
+  have hr := Layout.res_pull_mul (W K Unit) (L.local_const (wl a a Unit) ((),())) h.pure
   simpa [W, Tensor.wire, bits_subsingleton] using (P.wire_charge a a Unit).res hr
 
 variable {P}
 
 /-- Send an argument. -/
-theorem Charge.send [Fintype Y] [Nonempty Y] {a b : S} {T : X × Y → ℂ}
+theorem Charge.send [Fintype Y] [Nonempty Y] {a b : S} {T : X × Y → K}
     (h : P.Charge (L.prod (.atom b Y)) T p) {f : X → Y} (hf : L.At a f) :
     P.Charge L (fun x => T (x,f x)) (p + P.d a b * bits Y) := by
   have hk : (L.prod (.atom b Y)).Local (wl a b Y) (fun x => (f x.1, x.2)) :=
@@ -236,7 +266,7 @@ theorem Charge.send [Fintype Y] [Nonempty Y] {a b : S} {T : X × Y → ℂ}
 end Calculus
 
 theorem move_first [Fintype X] [Nonempty X] [Finite Y] (a b : S) (L : Layout S Y)
-    {T : X × Y → ℂ} (ht : T ≠ 0) :
+    {T : X × Y → K} (ht : T ≠ 0) :
     P.val ((Layout.atom a X).prod L) T ≤
     P.val ((Layout.atom b X).prod L) T + P.d a b * bits X := by
   have he : (((Layout.atom a X).prod L).prod (.atom b X)).Local ((Layout.atom b X).prod L)
@@ -245,22 +275,22 @@ theorem move_first [Fintype X] [Nonempty X] [Finite Y] (a b : S) (L : Layout S Y
   exact (((P.bound _ T).pull he).send hf) ht
 
 theorem triangle (a b c : S) : P.d a c ≤ P.d a b + P.d b c := by
-  have h := P.move_first a b (.atom c Bool) (w_ne Bool)
-  change P.val (Layout.wire _ _ Bool) (Tensor.wire Bool ℂ) ≤ P.val (Layout.wire _ _ Bool) (Tensor.wire Bool ℂ) + _ at h
+  have h := P.move_first a b (.atom c Bool) (w_ne K Bool)
+  change P.val (Layout.wire _ _ Bool) (Tensor.wire Bool K) ≤ P.val (Layout.wire _ _ Bool) (Tensor.wire Bool K) + _ at h
   rwa [P.wire, P.wire, bits_bool, mul_one, mul_one, mul_one, add_comm] at h
 
 theorem comm (a b : S) : P.d a b = P.d b a := by
   have he : (Layout.wire a b Bool).Local (Layout.wire b a Bool) (Equiv.prodComm ..) :=
     fun _ _ _ h => ⟨h.2,h.1⟩
-  have h := (P.equiv he (w_ne Bool) (U := W Bool)
+  have h := (P.equiv he (w_ne K Bool) (U := W K Bool)
     (fun _ => by simp [W, Tensor.wire, eq_comm])).2
   unfold W at h
   simpa [P.wire] using h
 
 theorem self (a : S) : P.d a a = 0 := by
-  have ha : (Layout.wire a a Bool).At a (Tensor.wire Bool ℂ) :=
+  have ha : (Layout.wire a a Bool).At a (Tensor.wire Bool K) :=
     fun _ _ h => congrArg _ (Prod.ext (h.1 rfl) (h.2 rfl))
-  have he := P.at_charge ha (w_ne _)
+  have he := P.at_charge ha (w_ne K _)
   rw [P.wire, bits_bool, mul_one] at he
   linarith only [he, P.triangle a a a]
 
@@ -271,7 +301,7 @@ section Cut
 
 variable [Fintype X] [Nonempty X] [Fintype Y] [Nonempty Y]
 
-theorem centered {I : Type} [Finite I] {L : Layout S I} (f : X → Y → R → ℂ)
+theorem centered {I : Type} [Finite I] {L : Layout S I} (f : X → Y → R → K)
     {i : I → X} {j : I → Y} {r : I → R} {x y p : S}
     (hi : L.At x i) (hj : L.At y j) (hr : L.At p r) :
     P.Charge L (fun a => f (i a) (j a) (r a)) (P.d x p * bits X + P.d y p * bits Y) := by
@@ -284,7 +314,7 @@ theorem centered {I : Type} [Finite I] {L : Layout S I} (f : X → Y → R → �
 def cost (x y z w p p' : S) (t u v : ℝ) :=
   t * (P.d x p + P.d y p') + u * (P.d z p + P.d w p') + v * P.d p p'
 
-theorem cut [Fintype R] [Nonempty R] (f : Cut X Y R) (x y z w p p' : S) :
+theorem cut [Fintype R] [Nonempty R] (f : Cut K X Y R) (x y z w p p' : S) :
     P.Charge ((wl x y X).prod (wl z w Y)) f.eval
       (P.cost x y z w p p' (bits X) (bits Y) (bits R)) := by
   let L := ((wl x y X).prod (wl z w Y)).prod (.atom p R)
@@ -300,7 +330,7 @@ theorem cut [Fintype R] [Nonempty R] (f : Cut X Y R) (x y z w p p' : S) :
   · rfl
   · unfold cost; ring
 
-theorem cut_rev [Fintype R] [Nonempty R] (f : Cut X Y R) (x y z w p p' : S) :
+theorem cut_rev [Fintype R] [Nonempty R] (f : Cut K X Y R) (x y z w p p' : S) :
     P.Charge ((wl x y X).prod (wl z w Y)) (f.eval ∘ rev)
       (P.cost x y w z p p' (bits X) (bits Y) (bits R)) :=
   (P.cut f x y w z _ _).pull (f := rev) (fun _ _ _ h => ⟨h.1,h.2.2,h.2.1⟩)
@@ -313,7 +343,7 @@ theorem crossing (x y z w : S) (t u δ : ℝ)
     t * P.d x y + u * P.d z w ≤
       max (P.cost x y z w p p' t u (Real.sqrt (t^2+u^2+δ)))
           (P.cost x y w z m m' t u (Real.sqrt (t^2+u^2-δ))) := by
-  obtain ⟨t',u',r,s,ht',hu',hr',hs,h⟩ := shifted t u δ ht hu hl hr
+  obtain ⟨t',u',r,s,ht',hu',hr',hs,h⟩ := shifted K t u δ ht hu hl hr
   have cp (z w p p' : S) {v : ℝ} {v' : ℕ → ℝ} (hv : Tendsto v' atTop (𝓝 v)) :
       Tendsto (fun n => P.cost x y z w p p' (t' n) (u' n) (v' n)) atTop
         (𝓝 (P.cost x y z w p p' t u v)) :=
@@ -333,8 +363,8 @@ theorem crossing (x y z w : S) (t u δ : ℝ)
   have := nonempty_of_bits_eq hn hd hR'
   have hq := (P.cut f x y z w p p').add (P.cut_rev g x y z w m m')
   rw [← hw] at hq
-  have hv := hq (tmul_ne.mpr ⟨w_ne _,w_ne _⟩)
-  rw [P.prod _ _ (w_ne _) (w_ne _)] at hv
+  have hv := hq (tmul_ne.mpr ⟨w_ne K _,w_ne K _⟩)
+  rw [P.prod _ _ (w_ne K _) (w_ne K _)] at hv
   unfold W wl at hv
   rw [P.wire,P.wire,hX,hY,hR,hR'] at hv
   have hnp : 0 < (n : ℝ) := by positivity
@@ -376,7 +406,7 @@ abbrev placed (X Z : Type) (L : Layout S I) (x y : S) :=
 /-- f is an affine rescaling of a two-leg cost. -/
 def Landscape (f : S → S → ℝ) : Prop :=
   ∃ (X Z I : Type) (_ : Fintype X) (_ : Fintype Z) (_ : Fintype I)
-    (L : Layout S I) (T : X × Z × I → ℂ) (k b : ℝ),
+    (L : Layout S I) (T : X × Z × I → K) (k b : ℝ),
     T ≠ 0 ∧ 0 < k ∧ ∀ x y, P.val (placed X Z L x y) T = k * f x y + b
 
 theorem landscape_d : P.Landscape P.d := by
@@ -384,16 +414,16 @@ theorem landscape_d : P.Landscape P.d := by
   let e : Bool × Bool × Unit ≃ Bool × Bool :=
     ⟨fun v => (v.1,v.2.1), fun v => (v.1,v.2,()), fun _ => rfl, fun _ => rfl⟩
   refine ⟨_,_,_, inferInstance, inferInstance, inferInstance,
-    L, W Bool ∘ e, 1, 0, ?_, zero_lt_one, ?_⟩
+    L, W K Bool ∘ e, 1, 0, ?_, zero_lt_one, ?_⟩
   · intro h
-    apply w_ne Bool
+    apply w_ne K Bool
     funext v
     obtain ⟨v,rfl⟩ := e.surjective v
     exact congrFun h v
   · intro x y
     have he : (placed Bool Bool L x y).Local (Layout.wire x y Bool) e :=
       fun _ _ _ h => ⟨h.1,h.2.1⟩
-    simpa [W,P.wire] using (P.equiv he (w_ne Bool) (U := W Bool ∘ e) (fun _ => rfl)).2
+    simpa [W,P.wire] using (P.equiv he (w_ne K Bool) (U := W K Bool ∘ e) (fun _ => rfl)).2
 
 variable {P} {f : S → S → ℝ}
 
@@ -458,14 +488,14 @@ variable [Fintype X]
 
 /-- Tensor term after inserting four-point tensor V into the first leg.
 The exposed pair of auxiliary legs is appended to I. -/
-def insertCut (T : X × Z × I → ℂ) (V : Quad X Y → ℂ)
+def insertCut (T : X × Z × I → K) (V : Quad X Y → K)
     (w : X × Z × I × (Y × Y)) :=
   ∑ j, T (j,w.2.1,w.2.2.1) * V ((w.1,j),w.2.2.2)
 
 variable [Fintype Z] [Fintype I] [Fintype Y]
 
-theorem charge_insert (L : Layout S I) (T : X × Z × I → ℂ)
-    {x z a b : S} (y : S) {V : Quad X Y → ℂ} {q : ℝ}
+theorem charge_insert (L : Layout S I) (T : X × Z × I → K)
+    {x z a b : S} (y : S) {V : Quad X Y → K} {q : ℝ}
     (h : P.Charge ((wl x z X).prod (wl a b Y)) V q) :
     P.Charge (placed X Z (L.prod (wl a b Y)) x y)
       (insertCut T V) (P.val (placed X Z L z y) T + q) := by
@@ -478,19 +508,19 @@ theorem charge_insert (L : Layout S I) (T : X × Z × I → ℂ)
 
 variable [Nonempty Y]
 
-theorem price_insert_sum {V V' : Quad X Y → ℂ}
-    (hv : tmul (W X) (W Y) = V + V')
-    (L : Layout S I) {T : X × Z × I → ℂ} (ht : T ≠ 0)
+theorem price_insert_sum {V V' : Quad X Y → K}
+    (hv : tmul (W K X) (W K Y) = V + V')
+    (L : Layout S I) {T : X × Z × I → K} (ht : T ≠ 0)
     (a b x y : S) :
     insertCut T V + insertCut T V' ≠ 0 ∧
     P.val (placed X Z (L.prod (wl a b Y)) x y) (insertCut T V + insertCut T V') =
       P.val (placed X Z L x y) T + P.d a b * bits Y := by
-  rw [← P.wire, ← P.prod _ _ ht (w_ne _)]
+  rw [← P.wire, ← P.prod _ _ ht (w_ne K _)]
   let e : (X × Z × I × (Y × Y)) ≃ (X × Z × I) × (Y × Y) :=
     ⟨fun w => ((w.1,w.2.1,w.2.2.1),w.2.2.2),
      fun w => (w.1.1,w.1.2.1,w.1.2.2,w.2), fun _ => rfl, fun _ => rfl⟩
   refine P.equiv (e := e) (fun _ _ _ hw => ⟨⟨hw.1,hw.2.1,hw.2.2.1⟩,hw.2.2.2⟩)
-    (tmul_ne.mpr ⟨ht,w_ne _⟩) ?_
+    (tmul_ne.mpr ⟨ht,w_ne K _⟩) ?_
   intro w
   have he := congrFun hv
   unfold W at he
@@ -501,9 +531,9 @@ theorem price_insert_sum {V V' : Quad X Y → ℂ}
 
 theorem split_finite
     [Fintype R] [Nonempty R] [Fintype R'] [Nonempty R']
-    {T : X × Z × I → ℂ} (ht : T ≠ 0) {k B : ℝ} (hk : 0 < k) (L : Layout S I)
+    {T : X × Z × I → K} (ht : T ≠ 0) {k B : ℝ} (hk : 0 < k) (L : Layout S I)
     (h : ∀ x y, P.val (placed X Z L x y) T = k * f x y + B)
-    {a b : S} (x₀ y₀ : S) {F : Cut X Y R} {G : Cut X Y R'} (hw : Works F G)
+    {a b : S} (x₀ y₀ : S) {F : Cut K X Y R} {G : Cut K X Y R'} (hw : Works F G)
     {c ε : ℝ} (hp : (bits R - bits Y) * P.d a b ≤ k*(c+ε))
     (hm : (bits R' - bits Y) * P.d a b ≤ k*(-c+ε))
     (hpen : P.penalty ≤ k*ε) :
@@ -516,7 +546,7 @@ theorem split_finite
   have hg V x y : pr V x y = k * g V x y + B' := by
     unfold g
     rw [mul_div_cancel₀ _ hk.ne', sub_add_cancel]
-  have win (V : Quad X Y → ℂ)
+  have win (V : Quad X Y → K)
       (hw : insertCut T V ≠ 0 ∧
         k * f x₀ y₀ + B + P.d a b * bits Y ≤ pr V x₀ y₀ + P.penalty)
       (hp : P.PullTo a b f (g V) (c+ε) ∨ P.PullTo b a f (g V) (-c+ε)) :
@@ -572,7 +602,7 @@ theorem Landscape.split (hf : P.Landscape f) (a b x y : S) (c : ℝ)
   have hs : 0 < s := div_pos hk he
   obtain ⟨n,hn,hpen,Y,R,R',_,_,_,_,_,_,F,G,hw,hp,hm⟩ := (eventually_gt_atTop (0:ℕ)).and
     ((tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (P.penalty/(k*ε)))).and
-      (unbalanced X (s*c) (mul_pos hs hε))) |>.exists
+      (unbalanced K X (s*c) (mul_pos hs hε))) |>.exists
   -- Power landscape
   let e : ((Fin n → X) × (Fin n → Z) × (Fin n → I)) ≃ (Fin n → X × Z × I) :=
     ⟨fun w i => (w.1 i,w.2.1 i,w.2.2 i),
@@ -689,17 +719,17 @@ theorem Landscape.joint [Nonempty S] (hf : P.Landscape f)
     linarith only [hz, hi, mul_le_mul_of_nonneg_left ha hl, mul_le_mul_of_nonneg_left hb hr,
       mul_le_mul_of_nonneg_left hc h0, mul_le_mul_of_nonneg_right he hε.le]
 
-end LogPrice
+end FieldLogPrice
 
-public theorem PriceGeometry.assemblyStep : PriceGeometry := by
-  constructor
-  intro S _ _ P
-  exact {
-    self := P.self
-    comm := P.comm
-    triangle := P.triangle
-    convex := fun _ _ _ _ _ _ _ => P.landscape_d.joint
-    crossing := P.crossing
-  }
+public theorem FieldLogPrice.laws {S : Type} [Nonempty S] (P : FieldLogPrice K S) :
+    WireLaws P.d where
+  self := P.self
+  comm := P.comm
+  triangle := P.triangle
+  convex := fun _ _ _ _ _ _ _ => P.landscape_d.joint
+  crossing := P.crossing
+
+public theorem PriceGeometry.assemblyStep : PriceGeometry where
+  laws {S} _ _ P := FieldLogPrice.laws ({ P with } : FieldLogPrice ℂ S)
 
 end OAI.NumberTheory.Transcendence.Tensor.WireGeometry

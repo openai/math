@@ -30,6 +30,7 @@ from terms in some larger sum. The compressed data works for all such evaluation
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
 /-- Disk slab: signed sum on a fixed graph. -/
 structure Slab (b : ℕ) where
@@ -90,7 +91,7 @@ structure Compression (s : Scale) (z t : ℕ) {A : Type} {b : A → ℕ}
       (h : ∑ i, b (a i) ≤ s.N * s.B z)
       (x : ∀ i, Fin (b (a i)) → Bool) (j : ℤ) (hj : j ≤ 0) :
       Near (err (s.N * s.B z * s.B 1))
-        ((2:ℝ)^j * ((∏ i, (S (a i)).value (x i) : ℤ) : ℝ))
+        (cash j * ((∏ i, (S (a i)).value (x i) : ℤ) : ℝ))
         (bundleValue (fun i => kit (a i)) costGate x j)
   bounds {I : Type} [Fintype I] (a : I → A)
       (h : ∑ i, b (a i) ≤ s.N * s.B z)

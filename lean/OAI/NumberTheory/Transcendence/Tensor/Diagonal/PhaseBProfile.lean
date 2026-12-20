@@ -37,6 +37,7 @@ these zeros).
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut
+variable {flavor : Flavor} [Working flavor]
 
 open Classical
 
@@ -411,9 +412,9 @@ theorem weights_sum (S : Soup s) {I : Type} [Fintype I] (f : I → Multiset S.Ro
 theorem val_eq (x : s.Input) :
     A.val x =
       ∑ᶠ p : {p // A.Allowed x p},
-        (2:ℝ) ^ A.temperature p.val * ((∏ j : p.val, A.factor j.val : ℤ) : ℝ) := by
+        cash (A.temperature p.val) * ((∏ j : p.val, A.factor j.val : ℤ) : ℝ) := by
   refine (A.faithful.tally_prod A.term (A.Valid x) (A.Allowed x)
-    (fun p => (2:ℝ) ^ A.temperature p)
+    (fun p => cash (A.temperature p))
     (fun j v => (A.weights (A.emit j v) : ℝ))
     (A.localize x) (fun _ h => h.distinct) (A.aggregate_valid x) ?_).trans ?_
   · intro p v

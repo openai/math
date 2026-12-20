@@ -1,4 +1,5 @@
 module
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Flavor
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
 public import Mathlib.Basic.Real.Basic
@@ -63,6 +64,7 @@ theorem card_of_cardBound (n : ℕ) {P : Multiset α → Prop} (h : ∀ m, P m �
 end Multiset
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
 /-- See file header. -/
 structure Soup (s : Scale) where
@@ -109,7 +111,7 @@ instance (x : s.Input) : Finite (S.Config x) :=
   Multiset.finite_of_cardBound S.cap (fun _ h => h.size)
 
 def term (m : Multiset S.Row) : ℝ :=
-  (2 : ℝ) ^ (S.exponent m) * S.weights m
+  cash (S.exponent m) * S.weights m
 
 def val (x : s.Input) : ℝ := ∑ᶠ m : S.Config x, S.term m.val
 
@@ -139,7 +141,7 @@ structure SmallA : Prop where
 def SmallB : Prop := S.cap ≤ s.N * s.B (peak - gap/10)
 
 theorem val_by_pin (x : s.Input) :
-    S.val x = ∑ i : Fin (s.D+1), (2 : ℝ) ^ (-(i.val : ℤ)) * S.pinCounts x i.val := by
+    S.val x = ∑ i : Fin (s.D+1), cash (-(i.val : ℤ)) * S.pinCounts x i.val := by
   let := Fintype.ofFinite (S.Config x)
   simp only [val, pinCounts, finsum_eq_sum_of_fintype, Int.cast_sum, Finset.mul_sum]
   rw [Finset.sum_comm]
@@ -194,7 +196,7 @@ def pinCounts (x : s.Input) (i : s.Pin) : ℤ :=
   ∑ᶠ c : s.Wiring, ∏ p, F p (x p) i (c.val p)
 
 def val (x : s.Input) : ℝ :=
-  ∑ i : s.Pin, (2 : ℝ) ^ (-(i.val : ℤ)) * F.pinCounts x i
+  ∑ i : s.Pin, cash (-(i.val : ℤ)) * F.pinCounts x i
 
 /-- To show `F.val x = 1 + S.val x` (for diagonalization), it suffices to check
 integer pin counts. -/

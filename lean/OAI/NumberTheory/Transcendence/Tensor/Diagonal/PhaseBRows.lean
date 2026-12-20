@@ -26,6 +26,7 @@ libraries, with a huge number of workers, will still have fast
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut
+variable {flavor : Flavor} [Working flavor]
 
 open Classical
 

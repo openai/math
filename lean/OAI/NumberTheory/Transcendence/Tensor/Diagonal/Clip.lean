@@ -166,6 +166,7 @@ theorem Near.omit_pos {d : ℤ} (hd : 0 < d) (v : ℤ) :
   obtain ⟨n,hn⟩ : ∃ n : ℕ, d = n + 1 := ⟨(d - 1).toNat, by omega⟩
   refine ⟨2 ^ n * v, ?_⟩
   rw [hn, zpow_add_one₀ (by norm_num : (2:ℝ) ≠ 0), zpow_natCast]
+  rw [show modulus = 2 from rfl]
   push_cast
   rw [abs_nonpos_iff]
   ring
@@ -288,5 +289,54 @@ theorem clip_prod [DecidableEq I] {J : I → Type} [∀ i, Fintype (J i)]
     (fun j => d + ∑ i, e i (j i)) (fun j => ∏ i, v i (j i))
   rw [filter_filter] at z
   simpa only [Clip, deep, true_and, add_zero] using mid.trans z
+
+theorem expands_prod [DecidableEq I] {J : I → Type} [∀ i, Fintype (J i)]
+    {flavor : Flavor} [Working flavor]
+    (B C L w N : ℕ) (d : ℤ)
+    (e v : (i : I) → J i → ℤ) (x : I → ℤ)
+    (hB : 0 < B) (hw : 0 < w) (hL : 8*B*(C+2) ≤ L)
+    (hd : d ≤ 0)
+    (hI : Fintype.card I ≤ N)
+    (hJ : ∀ i, Fintype.card (J i) ≤ 2 ^ (C*w))
+    (hx : ∀ i, |x i| ≤ 2 ^ (C*w))
+    (hv : ∀ i j, |v i j| ≤ 2 ^ (C*w))
+    (he : ∀ i, Expands (x i) (e i) (v i)) :
+    Near (err (C*w*N))
+      (cash d * ∏ i, (x i : ℝ))
+      (∑ j : ∀ i, J i with Clip B L w N d (fun i => e i (j i)),
+        cash (d + ∑ i, e i (j i)) * ((∏ i, v i (j i) : ℤ) : ℝ)) := by
+  cases flavor with
+  | dyadic =>
+    exact clip_prod B C L w N d e v _ hB hw hL hd hI hJ (fun i => by exact_mod_cast hx i) hv he
+  | residue m hm =>
+    have hz i j : e i j = 0 := (he i).1 j
+    simp_rw [hz, sum_const_zero, add_zero]
+    apply (Near.mono · (err_nonneg _))
+    by_cases h : d = 0
+    · subst d
+      have hprod : (0 : ℤ) < (L : ℤ) * w := by
+        have : 0 < L := lt_of_lt_of_le (by positivity) hL
+        positivity
+      have hc : Clip B L w N 0 (fun _ : I => 0) := by
+        refine ⟨?_, ?_, by simp⟩
+        · rw [neg_mul, neg_mul, neg_nonpos]
+          positivity
+        · have : ¬(0 : ℤ) ≤ -(L : ℤ)*w := by rw [neg_mul]; omega
+          simp only [mul_zero, this, filter_false, card_empty, Nat.zero_le]
+      rw [filter_true_of_mem (fun _ _ => hc)]
+      simp only [cash_zero, one_mul]
+      have hz' i : (x i : ZMod m) = ∑ j, (v i j : ZMod m) := (he i).2
+      have cong : (m : ℤ) ∣ (∏ i, x i) - ∑ j : ∀ i, J i, ∏ i, v i (j i) := by
+        rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+        push_cast
+        simp_rw [hz', Fintype.prod_sum, sub_self]
+      obtain ⟨z,hz⟩ := cong
+      refine ⟨z,?_⟩
+      rw [abs_nonpos_iff, sub_eq_zero]
+      show _ = (m : ℝ) * z
+      exact_mod_cast hz
+    · have : cash d = 0 := by simp [cash,h]
+      simp only [this, zero_mul, sum_const_zero]
+      exact Near.refl _
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

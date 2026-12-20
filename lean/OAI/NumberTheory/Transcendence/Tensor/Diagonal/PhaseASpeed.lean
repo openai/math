@@ -18,6 +18,7 @@ the costs.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
 open Codec
 

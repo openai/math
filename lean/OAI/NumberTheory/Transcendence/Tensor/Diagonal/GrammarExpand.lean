@@ -31,6 +31,7 @@ are handled separately.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
+variable {flavor : Flavor} [Working flavor]
 
 open CutDeck
 
@@ -394,12 +395,12 @@ def CanPatch (w : ℕ) := Patch.CanExpand p.K p.M p.L p.H (patchBits w)
 private theorem alternatives (h : Ready U w Z n) (patch : p.CanPatch w) (d : U.Desc) :
     ∃ (c : ℕ) (a : Fin c → Alt d), c ≤ 2^(2 * patchBits w) ∧
       (∀ i, p.AltBounds w (a i)) ∧
-      ∀ y, (d.value y : ℝ) = ∑ i, (2:ℝ) ^ (a i).e * (a i).value y := by
+      ∀ y, Expands (d.value y) (fun i => (a i).e) (fun i => (a i).value y) := by
   by_cases hf : 0 < d.terms ∨ ∃ v, 0 < U.heat (d.row v)
   · refine ⟨1, fun _ => cooled p d, Nat.one_le_pow _ _ (by decide),
       fun _ => cooled_bounds p h d hf, fun y => ?_⟩
-    change _ = ∑ _i : Fin 1, (2:ℝ) ^ (0:ℤ) * d.value y
-    simp
+    change Expands (d.value y) (fun _i : Fin 1 => 0) (fun _ => d.value y)
+    cases flavor <;> simp [Expands]
   push Not at hf
   have hd : d.terms = 0 := by omega
   have hc (v : d.W.V) : (d.rule v).Small (patchBits w) :=
@@ -415,7 +416,7 @@ structure Correct (w Z n : ℕ) (G : CostGate D) (A : U.Catalog (Extended D)) : 
   count (d : U.Desc) : A.count d ≤ 2^(2 * patchBits w)
   alt (d : U.Desc) (i : A.J d) : p.AltBounds w (A.alt d i)
   exact_expansion (d : U.Desc) (y : Fin d.k → Socket ℕ) :
-    (d.value y : ℝ) = ∑ i : A.J d, (2:ℝ) ^ (A.alt d i).e * (A.alt d i).value y
+    Expands (d.value y) (fun i => (A.alt d i).e) (fun i => (A.alt d i).value y)
   charge (d : U.Desc) (i : A.J d) :
     A.charge d i = p.tariff w G d.cost (d.mass p.q) (A.alt d i).e
 
@@ -598,7 +599,7 @@ theorem joint_value [DecidableEq I] {Y : Type} [Fintype Y]
     (hj : ∀ i, Fintype.card (J i) ≤ 2^(p.C * patchBits w))
     (hx : ∀ y i, |x y i| ≤ 2^(p.C * patchBits w))
     (hv : ∀ y i z, |v y i z| ≤ 2^(p.C * patchBits w))
-    (hex : ∀ y i, (x y i : ℝ) = ∑ z, (2:ℝ) ^ e i z * v y i z) :
+    (hex : ∀ y i, Expands (x y i) (e i) (v y i)) :
     Near (err (4 * patchBits w * N))
       (G.coeff j (∑ i, q i) * ((∑ y, ∏ i, x y i : ℤ) : ℝ))
       (∑ z : ∀ i, J i, (p.gate w N G).coeff j
@@ -610,9 +611,9 @@ theorem joint_value [DecidableEq I] {Y : Type} [Fintype Y]
   refine Near.sum_budget (n := p.C * patchBits w * N)
     (k := 2 * p.bits w * N) ?_ (by simpa using hy) ?_
   · intro y _
-    have h := clip_prod p.B p.C p.L (patchBits w) N _ e (v y)
-      (fun i => (x y i : ℝ)) p.bpos (Nat.mul_pos (by decide) hw) (le_max_left ..)
-      (hg.nonpos ha) hc hj (fun i => by exact_mod_cast hx y i) (hv y) (hex y)
+    have h := expands_prod p.B p.C p.L (patchBits w) N _ e (v y)
+      (x y) p.bpos (Nat.mul_pos (by decide) hw) (le_max_left ..)
+      (hg.nonpos ha) hc hj (hx y) (hv y) (hex y)
     rw [Finset.sum_filter] at h
     simp only [CostGate.coeff, accept_sum, exponent_sum,
       ha, hm, true_and, ↓reduceIte, ite_mul, zero_mul]

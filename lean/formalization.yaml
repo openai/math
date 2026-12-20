@@ -454,6 +454,11 @@ sources:
     id: ../preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/main.pdf
     type: article
 
+  - title: "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+    authors: ["OpenAI"]
+    id: ../preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf
+    type: article
+
   - title: "Fixed Points of Nonexpansive Maps in Reflexive Banach Spaces"
     authors: ["OpenAI"]
     id: ../preprints/Fixed-Points-of-Nonexpansive-Maps-in-Reflexive-Banach-Spaces-September-24-2026/paper.pdf
@@ -557,6 +562,11 @@ sources:
   - title: "Nonuniqueness for Bounded Measurable Scalar Conductivities in Three Dimensions"
     authors: ["OpenAI"]
     id: ../preprints/Nonuniqueness-for-Bounded-Measurable-Scalar-Conductivities-in-Three-Dimensions-September-23-2026/paper.pdf
+    type: article
+
+  - title: "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ"
+    authors: ["OpenAI"]
+    id: ../preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
     type: article
 
   - title: "Paths, trees and grids separate Valiant’s hierarchy"
@@ -929,6 +939,11 @@ sources:
     id: ../preprints/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026/paper.pdf
     type: article
 
+  - title: "The Tate conjecture for divisors in positive characteristic"
+    authors: ["OpenAI"]
+    id: ../preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf
+    type: article
+
   - title: "The trace cone classifies Razak–Jacelon stabilizations"
     authors: ["OpenAI"]
     id: ../preprints/The-trace-cone-classifies-Razak-Jacelon-stabilizations-September-25-2026/The-trace-cone-classifies-Razak-Jacelon-stabilizations-September-25-2026.pdf
@@ -1181,6 +1196,10 @@ status:
     - comparator_config: ComparatorChallenges/AuslanderReiten.json
       declaration: OAI.ArExplicit.Statement.main
       file: OAI/Algebra/AuslanderReiten/All.lean
+
+    - comparator_config: ComparatorChallenges/BSD.json
+      declaration: WeierstrassCurve.Affine.Rat.weakBSD
+      file: OAI/NumberTheory/BSD/WeakBSD.lean
 
     - comparator_config: ComparatorChallenges/BackwardIntertwiners.json
       declaration: OAI.BackwardIntertwiners.direct_algebra_corollary
@@ -1561,6 +1580,10 @@ status:
     - comparator_config: ComparatorChallenges/FreeIsing.json
       declaration: OAI.Problem367.free_ising_factor_iff_threshold
       file: OAI/Probability/FreeIsing/Main.lean
+
+    - comparator_config: ComparatorChallenges/FunctionFieldBSD.json
+      declaration: OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+      file: OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean
 
     - comparator_config: ComparatorChallenges/GaussianMoat.json
       declaration: OAI.GaussianMoat.fullMain
@@ -2074,6 +2097,14 @@ status:
       declaration: OAI.SeymourSecondNeighborhood.exists_goodVertex
       file: OAI/Combinatorics/SecondNeighborhood/Main.lean
 
+    - comparator_config: ComparatorChallenges/ShaAV.json
+      declaration: SAV.AbVar.finite_tateShafarevich
+      file: OAI/NumberTheory/ShaAV/Comparator.lean
+
+    - comparator_config: ComparatorChallenges/ShaFiniteness.json
+      declaration: WeierstrassCurve.Affine.Rat.finite_tateShafarevich
+      file: OAI/NumberTheory/ShaFiniteness/Comparator.lean
+
     - comparator_config: ComparatorChallenges/SharpHigherABC.json
       declaration: OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc
       file: OAI/NumberTheory/Vojta/Unbounded/SharpHigherAbc.lean
@@ -2189,6 +2220,14 @@ status:
     - comparator_config: ComparatorChallenges/TamingCompatibility.json
       declaration: OAI.TamingCompatibility.taming_implies_compatibility
       file: OAI/Geometry/TamingCompatibility/Main.lean
+
+    - comparator_config: ComparatorChallenges/TateDivisorsSurface.json
+      declaration: OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface
+      file: OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean
+
+    - comparator_config: ComparatorChallenges/TateDivisorsSurface.json
+      declaration: OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral
+      file: OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean
 
     - comparator_config: ComparatorChallenges/ThompsonNonamenability.json
       declaration: OAI.ThompsonNonamenability.thompson_F_nonamenable_composition

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.ShaFiniteness",
+  "solution_module": "OAI.NumberTheory.ShaFiniteness.Comparator",
+  "theorem_names": [
+    "WeierstrassCurve.Affine.Rat.finite_tateShafarevich"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

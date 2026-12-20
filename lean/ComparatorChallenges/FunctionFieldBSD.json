@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.FunctionFieldBSD",
+  "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+  "theorem_names": [
+    "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer"
+  ],
+  "definition_names": [],
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

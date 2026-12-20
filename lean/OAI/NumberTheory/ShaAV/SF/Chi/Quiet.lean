@@ -1,0 +1,46 @@
+module
+
+public import OAI.NumberTheory.ShaAV.SF.Chi.Cover
+public import OAI.NumberTheory.ShaAV.SF.Activation.Quiet
+
+/- Modified from ShaFiniteness.Chi.Quiet; see also credits in ShaFiniteness. -/
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.ShaFiniteness
+
+namespace Activation.SceneV
+open OAI.NumberTheory.RankCircuits EC OAI.NumberTheory.HeckeWeil.AR
+
+variable [TapeTheory] [FlagTheory.{1}]
+variable {u : ParamV} {d : ActDataV u} (c : SceneV d)
+
+/-- Shift through charge, using only the ordinary budget. -/
+lemma quiet (low : c.initial.mass ≤ scale c.q * u.L ^ 4)
+    {Y : c.Flag} (seed : c.Pulse Y) : c.Quiet Y := by
+  obtain ⟨m⟩ : Nonempty c.Duo := inferInstance
+  refine ⟨_, fun w => mul_nonneg u.L_pos.le (m.leakage w 0).leak_nonneg,
+    m.leak_ave _ low, fun w a => ?_⟩
+  rw [← c.iris_day, ← c.iris_day, c.wind_iris]
+  have o := m.destination w
+  obtain ⟨n,p⟩ := m.orthos seed w
+  refine ((m.leakage w a).transport_push (c.day w).grade o.eq n p ?_ ?_).trans
+    (add_le_add (by money) le_rfl)
+  · rw [size_sq_cadd, p, show (c.day w).depth = u.P from rfl]
+    have k := o.small
+    rw [c.rate_flag] at k
+    money only [seed.size_sq, k]
+  · dsimp only
+    change dist (push _ ((c.day w).iris _) : F (c.day w).bar.Cut) _ ^ 2 ≤ _
+    rw [← c.wind_iris]
+    refine ((c.day w).dist_sq ..).trans ?_
+    rw [show (c.day w).depth = u.P from rfl]
+    money only [m.absorb seed w a]
+
+end Activation.SceneV
+
+instance [TapeTheory] [FlagTheory.{1}] : PulseTheoryV where
+  quiet low _ seed := Activation.SceneV.quiet _ low seed
+
+end OAI.NumberTheory.ShaFiniteness

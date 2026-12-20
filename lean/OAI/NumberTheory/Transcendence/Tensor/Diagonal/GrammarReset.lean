@@ -27,6 +27,7 @@ We also give initialization from a slab here.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
+variable {flavor : Flavor} [Working flavor]
 
 open Function
 
@@ -599,7 +600,7 @@ variable {u : ℕ} (S : ∀ i, Slab (b i)) (hb : ∀ i, 0 < b i)
 
 theorem bundle (hj : j ≤ 0) :
     bundleValue (fun i => kit (S i) (hb i) (hs i)) gate x j =
-      (2:ℝ)^j * ((∏ i, (S i).value (x i) : ℤ) : ℝ) := by
+      cash j * ((∏ i, (S i).value (x i) : ℤ) : ℝ) := by
   classical
   have ha : gate.Accept j 0 := fun _ => by simpa [gate] using hj
   simp only [bundleValue, cost, Finset.sum_const_zero, ha, ↓reduceIte]
