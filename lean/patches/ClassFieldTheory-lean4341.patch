@@ -31755,3 +31755,20 @@ index 12359f9..ba8ebf2 100644
 @@ -1 +1 @@
 -leanprover/lean4:v4.34.0
 +leanprover/lean4:v4.34.1
+diff --git a/Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/AdicPower.lean b/Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/AdicPower.lean
+index 49c1e46f..abc74690 100644
+--- a/Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/AdicPower.lean
++++ b/Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/AdicPower.lean
+@@ -5,5 +5,9 @@ Authors: Naganori Yamaguchi (assisted by OpenAI Codex)
+ -/
+-
+-import Mathlib.RingTheory.AdicCompletion.Functoriality
+-
++
++module
++
++public import Mathlib.RingTheory.AdicCompletion.Functoriality
++
++public section
++
+ set_option autoImplicit false

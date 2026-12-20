@@ -1,0 +1,8 @@
+{
+  "challenge_module": "ComparatorChallenges.BSD",
+  "solution_module": "OAI.NumberTheory.BSD.WeakBSD",
+  "theorem_names": ["WeierstrassCurve.Affine.Rat.weakBSD"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

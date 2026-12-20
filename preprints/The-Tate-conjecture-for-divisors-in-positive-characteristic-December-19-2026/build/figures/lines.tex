@@ -1,0 +1,34 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink]
+  \node[font=\bfseries] at (65,64) {Four lines through $v$};
+  \begin{scope}[shift={(65,0)}]
+    \foreach \dx/\dy/\clr/\l/\r in {
+    41/0/marine/a/b,0/41/ink/c/d,41/41/oxide/e/f,41/-41/ink/g/h}{
+      \draw[\clr!72,line width=1pt] (-\dx,-\dy) -- (\dx,\dy);
+      \foreach \sgn/\name in {-1/\l,1/\r}{
+        \node[draw=\clr,fill=white,text=\clr,circle,minimum size=17pt,inner sep=0pt]
+         at (\sgn*\dx,\sgn*\dy) {$\name$};
+      }
+    }
+    \node[draw=ink,dashed,fill=white,circle,inner sep=0pt,minimum size=19pt] at (0,0) {$x$};
+  \end{scope}
+  \node[font=\bfseries] at (233,64) {Stored line sums};
+  \node[font=\bfseries] at (355,64) {Rows of sum $x-j$};
+  \foreach \i/\clr/\l/\r in {1/marine/a/b,2/ink/c/d,3/oxide/e/f,4/ink/g/h}{
+    \node[text=\clr] at (233,67-24*\i) {$S_{\i}=x+\l+\r$};
+    \foreach \col/\name in {0/S_{\i},1/-\l,2/-\r}{
+       \node[fill=\clr!9,text=\clr,minimum width=23pt,minimum height=19pt]
+         at (316+26*\col,67-24*\i) {$\name$};}
+    \node[draw=ink!65,minimum width=23pt,minimum height=19pt] at (401,67-24*\i) {$-j$};
+  }
+  \draw[ink!60] (305,-42) -- (305,-46) -- (379,-46) -- (379,-42);
+  \node at (342,-57) {stored};
+  \node at (401,-57) {guess};
+\end{tikzpicture}
+\caption{Incidence for a comparison at the center of $\F_3^2$. The labels
+$x,a,\ldots,h,j$ denote the chosen representatives in $\Z/n$. Each row uses a different stored line sum and
+two different point cells. None reads the center. There is a fresh
+guess cell for each row. For a negative row use the opposite signs.}
+\label{fig:lines}
+\end{figure}

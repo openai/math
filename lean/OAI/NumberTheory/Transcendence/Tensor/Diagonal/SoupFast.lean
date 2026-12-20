@@ -28,6 +28,7 @@ and bit costs have the same definitions.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
 open Classical
 

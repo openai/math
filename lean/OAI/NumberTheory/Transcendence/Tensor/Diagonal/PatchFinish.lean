@@ -252,7 +252,8 @@ public theorem CrossingImpliesPatch.assemblyStep : CrossingImpliesPatch := by
       _ ≤ 2^w + 2^w := by omega
       _ = 2^(w+1) := by rw [pow_succ, mul_two]
       _ ≤ _ := Nat.pow_le_pow_right (by decide) (by omega)
-  · conv => lhs; rw [← mask_id w r leg hr]
+  · simp only [Expands]
+    conv => lhs; rw [← mask_id w r leg hr]
     simp only [Piece.masked, Piece.eval, partition_mask]
     by_cases hx : Legal w x
     · simp only [ite_eq_left hx]

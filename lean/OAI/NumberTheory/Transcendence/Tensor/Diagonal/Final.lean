@@ -18,6 +18,8 @@ both phases we can set the input by diagonalization.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+section
+variable {flavor : Flavor} [Working flavor]
 
 def PhaseA : Prop :=
   ∃ T : ℕ, ∀ s : Scale, T ≤ s.T →
@@ -40,6 +42,7 @@ theorem diagonal_impossible (diag : HostDiagonal) (a : PhaseA) (b : PhaseB) : Fa
   have := ((f x).trans (g x)).diag hx
   norm_num at this
 
+end
 theorem NoCrossing.assemblyStep
     (diag : HostDiagonal) (patch : CrossingImpliesPatch)
     (compress : PatchImpliesCompression)

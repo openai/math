@@ -32,6 +32,7 @@ weaving is established separately.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
 open Classical
 
@@ -315,7 +316,7 @@ theorem valid_iff (hb : B.Bounded) (h : B.Correct) (t : B.Deal x) :
   exact ⟨Loom.Valid.toChecks, fun hc => ⟨hc, V, _, f, G, hf, hg.woven⟩⟩
 
 theorem records_term (t : B.Deal x) :
-    B.loom.term (B.records t) = (2 : ℝ) ^ B.exponent t *
+    B.loom.term (B.records t) = cash (B.exponent t) *
       ((∏ p, B.kit.weight (t.2 p).rows : ℤ) : ℝ) := by
   rw [Loom.term, B.sum_exp, records, mmap_sum]
   simp only [Multiset.prod_sum, Multiset.map_map]

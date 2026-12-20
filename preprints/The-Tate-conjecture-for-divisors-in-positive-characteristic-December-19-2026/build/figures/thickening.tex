@@ -1,0 +1,33 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,1,2}{
+\begin{scope}[shift={(\i*4.65,0)}]
+\ifnum\i=1
+\fill[teal!17] (-.20,-.77) rectangle (.20,.77);
+\fill[oxide!20] (-1.38,-.20) rectangle (1.38,.20);
+\draw[ink,thin] (.20,.20)--(.57,.57) node[above right,inner sep=1pt] {\small $D$};
+\fi
+\ifnum\i=2
+\draw[ink!45,dashed](-1.38,0)--(1.38,0) (0,-.77)--(0,.77);
+\fill[ink](-.20,-.20) rectangle (.20,.20);
+\else
+\draw[oxide,thick](-1.38,0)--(1.38,0) node[right] {\small $H_1$};
+\draw[teal,thick](0,-.77)--(0,.77) node[above] {\small $H_2$};
+\fi
+\ifnum\i=0
+\fill[ink](0,0) circle(1.7pt) node[above right]{\small $z$};
+\fi
+\end{scope}}
+\node at (0,-1.14) {\small $H_1\cup H_2$};
+\node at (4.65,-1.14) {\small $2H_1\cup 2H_2$};
+\node at (9.30,-1.14) {\small $2H_1\cap 2H_2$};
+\end{tikzpicture}
+
+\caption{The curves $H_1$ and $H_2$ meet at $z$. In local parameters
+$u,v$ at $z$ their equations are $v=0$ and $u=0$. Here $D$ is the
+union of the two shaded first-order neighborhoods. Its equation is
+$u^2v^2=0$.
+On the dark overlap, sections must agree modulo $(u^2,v^2)$,
+so even the coefficient of $uv$ must agree.}\label{fig:thick}
+\end{figure}

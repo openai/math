@@ -114,6 +114,8 @@ lean_lib OAI.Algebra where
 lean_lib OAI.AlgebraicGeometry where
   roots := #[`OAI.AlgebraicGeometry]
   globs := #[`OAI.AlgebraicGeometry.+]
+lean_lib OAI.ArithmeticGeometry.FunctionField where
+  globs := #[`OAI.ArithmeticGeometry.FunctionField.+]
 lean_lib OAI.AlgebraicTopology where
   roots := #[`OAI.AlgebraicTopology]
   globs := #[`OAI.AlgebraicTopology.+]
@@ -165,6 +167,20 @@ lean_lib OAI.RepresentationTheory where
 lean_lib OAI.NumberTheory where
   roots := #[`OAI.NumberTheory]
   globs := #[`OAI.NumberTheory.+]
+
+-- Preserve Lean 4.32 elaboration behavior within the RADCOM proof.
+private def radcomOptions : Array LeanOption := #[
+  ⟨`backward.isDefEq.respectTransparency, false⟩,
+  ⟨`backward.inferInstanceAs.wrap.reuseSubInstances, false⟩
+]
+
+lean_lib OAI.NumberTheory.BSD.RADCOM where
+  leanOptions := radcomOptions
+
+lean_lib OAI.NumberTheory.BSD.RADCOM.Chase where
+  leanOptions := radcomOptions
+  precompileModules := true
+
 lean_lib OAI.MeasureTheory where
   roots := #[`OAI.MeasureTheory]
   globs := #[`OAI.MeasureTheory.+]

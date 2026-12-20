@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.ShaAV",
+  "solution_module": "OAI.NumberTheory.ShaAV.Comparator",
+  "theorem_names": [
+    "SAV.AbVar.finite_tateShafarevich"
+  ],
+  "definition_names": [],
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

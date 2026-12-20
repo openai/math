@@ -1,0 +1,50 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=.90pt,text=ink,font=\small]
+\foreach \h/\heading/\amount in {0/Two possible blocks/1,208/Addition modulo five/3}{
+ \begin{scope}[xshift=\h pt]
+ \node[font=\normalsize\bfseries] at (110,0) {\heading};
+ \node at (116,-20) {First input $x$};
+ \node[rotate=90] at (12,-106) {First output};
+ \foreach \j in {0,...,4}{
+   \node at (64+26*\j,-34) {$\j$};
+   \node at (39,-56-26*\j) {$\j$};
+   \ifnum\h=0
+    \pgfmathtruncatemacro{\a}{mod(\j,2)}
+   \else\def\a{\j}\fi
+   \ifcase\a\def\op{I}\or\def\op{S}\else\def\op{S^{\a}}\fi
+   \ifnum\j=3\def\shadebox{oxide}\else\def\shadebox{teal}\fi
+   \fill[\shadebox!12] (51+26*\j,-43-26*\j) rectangle ++(26,-26);
+   \node[font=\normalsize,text=\shadebox] at (64+26*\j,-56-26*\j) {$\op$};
+ }
+ \foreach \j in {0,...,5}{
+   \draw[ink!45] (51+26*\j,-43) -- ++(0,-130);
+   \draw[ink!45] (51,-43-26*\j) -- ++(130,0);
+ }
+ \draw[oxide,very thick] (129,-121) rectangle ++(26,-26);
+ \node[text=oxide,font=\bfseries] at (110,-193) {Inside the $x=3$ block};
+ \node at (116,-211) {Second input $y$};
+ \node[rotate=90] at (38,-277) {Second output};
+ \fill[oxide!12] (71,-234) rectangle ++(18,-90);
+ \foreach \j in {0,...,4}{
+   \node at (80+18*\j,-225) {$\j$};
+   \node at (60,-243-18*\j) {$\j$};
+   \pgfmathtruncatemacro{\rout}{mod(\j+\amount,5)}
+   \ifnum\j=0\def\shadebox{oxide}\else\def\shadebox{ink}\fi
+   \node[text=\shadebox,font=\bfseries] at (80+18*\j,-243-18*\rout) {1};
+ }
+ \foreach \j in {0,...,5}{
+   \draw[ink!45] (71+18*\j,-234) -- ++(0,-90);
+   \draw[ink!45] (71,-234-18*\j) -- ++(90,0);
+ }
+ \node[text=oxide,font=\normalsize] at (115,-342) {$(3,0)\longmapsto(3,\amount)$};
+ \end{scope}
+}
+\end{tikzpicture}
+
+\caption{Two operators on the 25 pairs $(x,y)$ of residues modulo five. Each upper
+square is a $25\times25$ matrix in blocks. The lower square expands
+the block for $x=3$. In its shaded column the second input is zero.
+The output there is $1$ on the left and $3$ on the right. Blanks
+denote zeros.}\label{fig:shifts}
+\end{figure}

@@ -1,0 +1,36 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,font=\small]
+\foreach \x/\titletext in {0/Exchange,4.9/Block operator,9.8/Rank error}{
+ \begin{scope}[shift={(\x,0)}]
+  \draw[gray!55,densely dashed] (0,0)--(3.5,0) (0,1.15)--(3.5,1.15);
+  \node at (1.75,-.48) {\titletext};
+ \end{scope}
+}
+\node[left] at (0,0) {$B$};
+\node[left] at (0,1.15) {$A$};
+\draw[ink] (0,0)--(3.5,1.15);
+\draw[marine,preaction={draw=white,line width=3.2pt}] (0,1.15)--(3.5,0);
+\draw[ink] (4.9,0)--(8.4,0) (4.9,1.15)--(8.4,1.15);
+\draw[marine] (4.9,1.15)--node[below left=-1pt] {$w$}(6.65,0)--node[below right=-1pt] {$w$}(8.4,1.15);
+\fill[marine] (6.65,0) circle (2pt);
+\draw[ink] (9.8,0)--(10.967,0) (12.133,0)--(13.3,0);
+\draw[marine] (9.8,1.15)--(10.967,0)--node[above] {$R$}(12.133,0)--(13.3,1.15);
+\foreach \x in {10.967,12.133} \fill[marine] (\x,0) circle (2pt);
+\foreach \x in {0,4.9,9.8}{
+ \begin{scope}[shift={(\x,0)}]
+  \foreach \t in {0,3.5} {
+    \fill (\t,0) circle (1.6pt);
+    \fill (\t,1.15) circle (1.6pt);
+  }
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The dashed lines mark the two levels. At left only the two
+message wires are drawn. They cross without interacting. The
+remaining factors travel straight. The middle panel shows one
+time interval enlarged to the panel width. A factor of dimension \(w\) meets \(B\)
+halfway through one operation. The straight upper wire carries the row index of dimension $r$. At right both registers pass through
+a common index of dimension \(R\) over the middle third.}
+\label{fig:routes}
+\end{figure}

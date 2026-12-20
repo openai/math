@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.TateDivisorsSurface",
+  "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+  "theorem_names": [
+    "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface",
+    "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral"
+  ],
+  "definition_names": [],
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

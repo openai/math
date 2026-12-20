@@ -24,6 +24,7 @@ inequalities, and assemble the compressor.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
+variable {flavor : Flavor} [Working flavor]
 
 namespace Step
 
@@ -405,7 +406,7 @@ structure Stage (r : ℕ) where
   invariant {I : Type} [Fintype I] (a : I → X)
       (ha : ∑ i, b (a i) ≤ terminals z s)
       (x : ∀ i, Fin (b (a i)) → Bool) (j : ℤ) (hj : j ≤ 0) :
-    Near (err (p.quota z s r)) ((2:ℝ)^j * ((∏ i, (S (a i)).value (x i) : ℤ) : ℝ))
+    Near (err (p.quota z s r)) (cash j * ((∏ i, (S (a i)).value (x i) : ℤ) : ℝ))
       (bundleValue (fun i => U (a i)) G x j) ∧
     Budgeted (fun i => U (a i)) G x j p.q (p.quota z s r)
       (if r = 0 then fun _ => True else fun v => -(s.D:ℤ) ≤ v)
@@ -699,8 +700,9 @@ end Params
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
-theorem PatchImpliesCompression.assemblyStep
+theorem PatchImpliesCompression.stepFlavor
     [HasPanelCert] [HasOpenLift] [SparseGenus] [HasSeparator] :
     PatchImpliesCompression := by
   intro patch m z t _
@@ -709,5 +711,13 @@ theorem PatchImpliesCompression.assemblyStep
   let p : Grammar.Params := ⟨2^(m+1), K, M, Nat.pow_pos (by decide), hK⟩
   obtain ⟨T,hT⟩ := p.plan m z t e rfl (exp p.L p.H p.ML (p.ML.trans_le p.LH))
   exact ⟨T, fun s hs _ _ _ => (hT s hs).compress sep⟩
+
+end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+theorem PatchImpliesCompression.assemblyStep
+    [HasPanelCert] [HasOpenLift] [SparseGenus] [HasSeparator] :
+    PatchImpliesCompression := PatchImpliesCompression.stepFlavor
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

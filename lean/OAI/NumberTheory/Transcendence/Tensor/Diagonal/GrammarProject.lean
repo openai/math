@@ -21,6 +21,7 @@ numerical states.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
 variable {b : ℕ} {D : Type}
 
@@ -429,7 +430,7 @@ theorem Grammar.sum_pi_fiber {R : Type*} [AddCommMonoid R]
   rfl
 
 def CostGate.coeff (C : CostGate D) (j : ℤ) (q : D → ℤ) : ℝ :=
-  if C.Accept j q then 2 ^ (C.exponent j q) else 0
+  if C.Accept j q then cash (C.exponent j q) else 0
 
 /-- Regroup the bundle value by structural configurations. -/
 theorem Deck.bundle_eq {b : I → ℕ} (L : ∀ i, Deck (b i) D) (C : CostGate D)

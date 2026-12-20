@@ -1,4 +1,5 @@
 module
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Flavor
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchLocal
@@ -57,7 +58,7 @@ structure Bounds (t : Piece s) (K M L H w : ℕ) : Prop where
 end Piece
 
 /-- All patches of size ≤ K and width w expand within given budgets. -/
-def CanExpand (K M L H w : ℕ) : Prop :=
+def CanExpand {flavor : Flavor} [Working flavor] (K M L H w : ℕ) : Prop :=
   ∀ {V : Type} [Finite V] (_ : Nat.card V ≤ K)
     (G : Map V) (r : V → LocalRule) (_ : ∀ v, (r v).Small w)
     {s : ℕ} (_ : 0 < s)
@@ -67,12 +68,12 @@ def CanExpand (K M L H w : ℕ) : Prop :=
     ∃ (c : ℕ) (t : Fin c → Piece s),
       c ≤ 2^(2*w) ∧
       (∀ i, (t i).Bounds K M L H w) ∧
-      ∀ x : Fin s → ℕ × ℕ, (G.partition r leg x : ℝ) =
-        ∑ i, (2 : ℝ) ^ (t i).e * (t i).eval x
+      ∀ x : Fin s → ℕ × ℕ, Expands (G.partition r leg x)
+        (fun i => (t i).e) (fun i => (t i).eval x)
 
 end Patch
 
-def PatchRule : Prop :=
+def PatchRule {flavor : Flavor} [Working flavor] : Prop :=
   ∀ K : ℕ, ∃ M : ℕ, 0 < M ∧
     ∀ L H : ℕ, 2*M < L → 2*M < H →
       ∀ᶠ w in Filter.atTop, Patch.CanExpand K M L H w

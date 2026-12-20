@@ -1,0 +1,29 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+ \fill[ink!12] (-2.65,-.24) rectangle (1.9,.24);
+ \fill[marine!17] (-.24,-1.15) rectangle (.24,1.25);
+ \fill[black!25] (-.24,-.24) rectangle (.24,.24);
+ \draw[ink,thin] (-2.65,0)--(1.9,0);
+ \draw[marine,thin] (0,-1.15)--(0,1.25);
+ \fill (0,0) circle (1.25pt);
+ \node[above left] at (-.02,.02) {$z$};
+ \node[above] at (-1.55,.24) {$dH_1$};
+ \node[right] at (.24,1) {$dH_2$};
+ \draw[->,thin] (.22,-.2)--(2.55,-.83) node[midway,below] {$Z_d$};
+ \begin{scope}[shift={(3,-1.04)}]
+  \fill[black!4] (0,0) rectangle (2.1,2.1);
+  \draw[step=.42,thin,black!45] (0,0) grid (2.1,2.1);
+  \fill[marine!25] (.845,1.265) rectangle (1.255,1.675);
+  \node at (1.05,1.47) {\scriptsize$\bullet$};
+  \draw[->] (0,-.14)--(2.2,-.14) node[right] {$i$};
+  \draw[->] (-.14,0)--(-.14,2.2) node[above] {$j$};
+  \draw[->] (1.22,1.47)--(2.58,1.47) node[right] {$[x^2y^3]\,e_{a,2}^{-1}e_{a,1}=u_{a,2,3}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The bands depict nilpotent thickenings. At their intersection,
+the monomials $x^iy^j$ index the coefficients of the transition from
+the first frame to the second, illustrated for $d=5$.
+Each square of the grid contains an endomorphism of $M_t$. The lower left square gives the constant coefficient.}
+\label{fig:cross-letters}
+\end{figure}

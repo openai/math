@@ -11,6 +11,7 @@ import Mathlib.Tactic.NormNum
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut
+variable {flavor : Flavor} [Working flavor]
 
 open Classical
 
@@ -259,7 +260,7 @@ def value (x : s.Input) : ℝ :=
 global temperature factor. -/
 theorem bundle_near (x : s.Input) (p : A.Profile) (h : A.Allowed x p) :
     Near (err (volume s * s.B 1))
-      ((2:ℝ) ^ A.temperature p * ((∏ j : p, A.factor j.val : ℤ) : ℝ))
+      (cash (A.temperature p) * ((∏ j : p, A.factor j.val : ℤ) : ℝ))
       (E.bundle p) := by
   simp_rw [← E.spec]
   exact E.C.near _ (A.sum_terminals h) _ _ (A.temperature_le h)
@@ -287,7 +288,7 @@ def exponent (p : A.Profile) (v : Jobs.Choices E.State p) :=
   E.gate.exponent (A.temperature p) (E.cost p v)
 
 def term (p : A.Profile) (v : Jobs.Choices E.State p) : ℝ :=
-  (2:ℝ) ^ E.exponent p v *
+  cash (E.exponent p v) *
     ((∏ j : p, (E.kit j.val.index).weight (v j).rows : ℤ) : ℝ)
 
 theorem bounds {x : s.Input} {p : A.Profile} (h : A.Allowed x p)

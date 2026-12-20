@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**752 manuscripts covering 380 result families.**
+**756 manuscripts covering 381 result families.**
 
 [**Read the overview PDF**](overview.pdf).
 
@@ -9489,6 +9489,51 @@ We compare geometric and local values of nonzero tensors with algebraic integer 
 &emsp;[Absolute spectral height inequalities on the projective line](preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf)
 
 We bound how closely algebraic points on the projective line can approach rational targets at several finite places. The points and orders of approximation may vary from one frequency interval to the next. Under a balance condition the bound uses absolute heights and an explicit quadratic form, with no error depending on the degrees of the points. For nonrational points we remove the condition by adjusting the target heights.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+<a name="family-386"></a>**386. The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups.** For every elliptic curve over ℚ, the rank of the group of rational points equals the order of vanishing of its <i>L</i>-function at 1. This resolves the Birch and Swinnerton-Dyer conjecture in its Millennium Prize formulation. The Riemann hypothesis holds for these curves and all their symmetric powers.
+
+Every abelian variety over a number field has a finite Tate–Shafarevich group. In positive characteristic, we prove the Tate conjecture for divisors. For abelian varieties over global function fields, this yields both finiteness of the Tate–Shafarevich group and the full Birch and Swinnerton-Dyer formula. ([Lean](lean/docs/386.md))
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ](preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf)
+
+We prove that for every elliptic curve $`E/\mathbb Q`$ the rank of $`E(\mathbb Q)`$ equals the order of vanishing of $`L(E,s)`$ at 1. This establishes the rank equality in the Birch and Swinnerton–Dyer Conjecture for elliptic curves over ℚ.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Finiteness of Tate–Shafarevich groups of abelian varieties over number fields](preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf)
+
+We prove that for every abelian variety over a number field, the Tate–Shafarevich group is finite.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers](preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf)
+
+For every elliptic curve <i>E</i> over ℚ and every integer $`m\ge1`$, we prove that all zeros of the completed <i>L</i>-function of $`\mathop{\mathrm{Sym}}\nolimits ^m E`$ have real part $`(m+1)/2`$. We develop an arithmetic analogue of the intersection theory of Frobenius graphs over finite fields. A global height inequality gives a lower bound for an arithmetic degree, while local intersection estimates at the primes give an upper bound for the same degree. Comparing these bounds yields enough cancellation in weighted sums of Frobenius traces to rule out zeros off the critical line.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[The Tate conjecture for divisors in positive characteristic](preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf)
+
+We prove the Tate conjecture for divisors on smooth proper varieties over finitely generated fields of positive characteristic. Over finite fields the result holds integrally at every invertible prime. We deduce the full Birch and Swinnerton-Dyer formula and finiteness of the Tate–Shafarevich group for all abelian varieties over global function fields.
 
 </td>
 </tr></tbody>

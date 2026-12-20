@@ -1,4 +1,5 @@
 module
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Flavor
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SocketCharge
@@ -30,6 +31,7 @@ and certifying them independently of the host.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
 open Classical
 
@@ -82,7 +84,7 @@ instance (x : s.Input) : Finite (L.Config x) :=
   Multiset.finite_of_cardBound s.loomCap (fun _ h => h.size)
 
 def term (m : Multiset L.R) : ℝ :=
-  (2 : ℝ) ^ (m.map L.exp).sum * (m.map L.weight).prod
+  cash (m.map L.exp).sum * (m.map L.weight).prod
 
 def val (x : s.Input) : ℝ := ∑ᶠ m : L.Config x, L.term m.val
 

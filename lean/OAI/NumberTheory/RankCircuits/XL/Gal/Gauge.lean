@@ -1,0 +1,162 @@
+module
+
+public import OAI.NumberTheory.RankCircuits.XL.Gal.Packet
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.RankCircuits.XL.Gal
+
+open North
+
+variable {p q : Nat.Primes} {ι : Type}
+
+lemma sample_ink (R : Subalgebra ℤ_[p] (ι → QL p)) (a : ℤ_[p]) :
+    (fun _ => ink p a) ∈ R := R.algebraMap_mem a
+
+def MatIn (R : Subalgebra ℤ_[p] (ι → QL p)) (X : ι → Mat (QL p)) : Prop :=
+  ∀ i j, (fun k => X k i j) ∈ R
+
+namespace MatIn
+
+variable {R : Subalgebra ℤ_[p] (ι → QL p)} {X Y : ι → Mat (QL p)}
+
+lemma ink_map (R : Subalgebra ℤ_[p] (ι → QL p)) (X : Mat ℤ_[p]) :
+    MatIn R (fun _ => (ink p).mapMatrix X) := fun _ _ => sample_ink _ _
+
+protected lemma one : MatIn R (fun _ => 1) := by
+  simpa only [map_one] using ink_map R 1
+
+lemma trace (h : MatIn R X) : (fun k => (X k).trace) ∈ R := by
+  simp only [Matrix.trace_fin_two]
+  exact R.add_mem (h 0 0) (h 1 1)
+
+protected lemma add (h : MatIn R X) (k : MatIn R Y) : MatIn R (fun i => X i + Y i) :=
+  fun _ _ => R.add_mem (h ..) (k ..)
+
+protected lemma mul (h : MatIn R X) (k : MatIn R Y) : MatIn R (fun i => X i * Y i) := by
+  intro i j
+  simp only [Matrix.mul_apply, Fin.sum_univ_two]
+  exact R.add_mem (R.mul_mem (h i 0) (k 0 j)) (R.mul_mem (h i 1) (k 1 j))
+
+end MatIn
+
+variable {G : Type} [Group G] [TopologicalSpace G] {χ : G →* ℤ_[p]ˣ} {r : Resid χ}
+
+/-- Matrix entries on a family ("sample") of lifts, viewed as functions on the sample's
+index type, lie in a given subalgebra R. Used to express generation relationships. -/
+def EntriesIn (R : Subalgebra ℤ_[p] (ι → QL p)) (z : ι → Lifting r) : Prop :=
+  ∀ g, MatIn R (fun i => (z i).rho g)
+
+def TracesIn (R : Subalgebra ℤ_[p] (ι → QL p)) (z : ι → Lifting r) : Prop :=
+  ∀ g, (fun i => (z i).tr g) ∈ R
+
+lemma EntriesIn.traces {R : Subalgebra ℤ_[p] (ι → QL p)} {z : ι → Lifting r}
+    (h : EntriesIn R z) : TracesIn R z := fun g => (h g).trace
+
+/-- A gauge consists of a basis change by a matrix congruent to 1, depending
+"algebraically" on the lift (exact polynomial on any finite sample). -/
+structure Gauge (r : Resid χ) where
+  spin : Lifting r → Mat (QL p)
+  back : Lifting r → Mat (QL p)
+  spin_back (V) : spin V * back V = 1
+  back_spin (V) : back V * spin V = 1
+  spin_reduction (V) : MatRed (spin V) 1
+  back_reduction (V) : MatRed (back V) 1
+  generate {ι : Type} [Finite ι] {R : Subalgebra ℤ_[p] (ι → QL p)} {z} :
+    EntriesIn R z → MatIn R (spin ∘ z) ∧ MatIn R (back ∘ z)
+
+namespace Gauge
+
+variable (b : Gauge r)
+
+/-- The gauge-transformed lift. -/
+def slice (V : Lifting r) : Lifting r where
+  rho :=
+    { toFun := fun g => b.spin V * V.rho g * b.back V
+      map_one' := by rw [map_one, mul_one, b.spin_back]
+      map_mul' g h := by
+        rw [map_mul]
+        simp only [mul_assoc]
+        rw [← mul_assoc (b.back V), b.back_spin, one_mul] }
+  continuous := (continuous_const.mul V.continuous).mul continuous_const
+  det g := by
+    change (b.spin V * V.rho g * b.back V).det = _
+    rw [Matrix.det_mul, Matrix.det_mul, mul_comm (b.spin V).det, mul_assoc, ← Matrix.det_mul,
+        spin_back, Matrix.det_one, mul_one, V.det]
+  reduction g := by
+    change MatRed (b.spin V * V.rho g * b.back V) _
+    simpa only [one_mul, mul_one] using
+      ((b.spin_reduction V).mul (V.reduction g)).mul (b.back_reduction V)
+
+lemma slice_rho (V : Lifting r) (g : G) :
+    (b.slice V).rho g = b.spin V * V.rho g * b.back V := rfl
+
+lemma unslice_rho (V : Lifting r) (g : G) :
+    b.back V * (b.slice V).rho g * b.spin V = V.rho g := by
+  rw [slice_rho, ← mul_assoc, ← mul_assoc, back_spin, one_mul, mul_assoc, back_spin, mul_one]
+
+lemma slice_tr (V : Lifting r) (g : G) : (b.slice V).tr g = V.tr g := by
+  rw [Lifting.tr, slice_rho, Matrix.trace_mul_cycle, back_spin, one_mul]
+  rfl
+
+lemma entries_slice [Finite ι] {R : Subalgebra ℤ_[p] (ι → QL p)} {z}
+    (h : EntriesIn R z) : EntriesIn R (b.slice ∘ z) :=
+  fun g => ((b.generate h).1.mul (h g)).mul (b.generate h).2
+
+lemma traces_of_slice {R : Subalgebra ℤ_[p] (ι → QL p)} {z}
+    (h : EntriesIn R (b.slice ∘ z)) : TracesIn R z := by
+  intro g
+  have h' : (fun i => (b.slice (z i)).tr g) ∈ R := h.traces g
+  simpa only [b.slice_tr] using h'
+
+lemma slice_rho_eq_one (V : Lifting r) (g : G) :
+    (b.slice V).rho g = 1 ↔ V.rho g = 1 := by
+  constructor
+  · intro h; rw [← b.unslice_rho, h, mul_one, back_spin]
+  · intro h; rw [slice_rho, h, mul_one, spin_back]
+
+end Gauge
+
+/-- Ink membership via sampling on a singleton. -/
+lemma isInk_iff_unit {x : QL p} :
+    IsInk x ↔ (fun _ : Unit => x) ∈ (⊥ : Subalgebra ℤ_[p] (Unit → QL p)) := by
+  constructor
+  · rintro ⟨a, rfl⟩
+    exact sample_ink _ _
+  · rintro ⟨a, ha⟩
+    exact ⟨a, congrFun ha ()⟩
+
+lemma solid_iff_unit {V : Lifting r} :
+    V.Solid ↔ EntriesIn ⊥ (fun _ : Unit => V) :=
+  ⟨fun h _ _ _ => isInk_iff_unit.mp (h ..), fun h _ _ _ => isInk_iff_unit.mpr (h ..)⟩
+
+lemma Gauge.slice_solid (b : Gauge r) {V : Lifting r} (h : V.Solid) : (b.slice V).Solid :=
+  solid_iff_unit.mpr (b.entries_slice (solid_iff_unit.mp h))
+
+/-- Generated by sliced entries on every sample. -/
+def Gauge.Generates (b : Gauge r) (f : Lifting r → QL p) : Prop :=
+  ∀ ⦃ι : Type⦄ [Finite ι] ⦃R : Subalgebra ℤ_[p] (ι → QL p)⦄
+    ⦃z : ι → Lifting r⦄, EntriesIn R (b.slice ∘ z) → f ∘ z ∈ R
+
+lemma Gauge.Generates.ink {b : Gauge r} {f : Lifting r → QL p}
+    (h : b.Generates f) {V : Lifting r} (hv : V.Solid) : IsInk (f V) :=
+  isInk_iff_unit.mpr (h (b.entries_slice (solid_iff_unit.mp hv)))
+
+namespace Gauge
+
+variable {r : LRes p q} (b : Gauge r)
+
+lemma slice_profile (V : Lifting r) : (b.slice V).profile = V.profile :=
+  funext fun _ => b.slice_tr V _
+
+lemma slice_ur (V : Lifting r) : (b.slice V).Ur ↔ V.Ur := by
+  simp only [Lifting.Ur, slice_rho_eq_one]
+
+lemma slice_stSign (V : Lifting r) (s : ℤˣ) :
+    (b.slice V).StSign s ↔ V.StSign s := by
+  rw [Lifting.StSign, Lifting.StSign, slice_profile, slice_tr]
+
+end Gauge
+
+end OAI.NumberTheory.RankCircuits.XL.Gal

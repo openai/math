@@ -23,6 +23,7 @@ a soup with mesoscopic grouping sparsity.
 noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+variable {flavor : Flavor} [Working flavor]
 
 namespace PhaseA
 
@@ -82,7 +83,7 @@ def Works (slab : Slab s.arity) (F : Host s) : Prop :=
   ∀ u, slab.value (s.ask u) = F.run u
 
 theorem sum_host {F : Host s} (h : Works slab F) (x : s.Input) :
-    F.val x = ∑ a : s.Call, (2 : ℝ) ^ s.shift a.1 *
+    F.val x = ∑ a : s.Call, cash (s.shift a.1) *
       ((∏ p, slab.value (s.query x a p) : ℤ) : ℝ) := by
   unfold Works at h
   rw [Fintype.sum_prod_type]
@@ -135,7 +136,14 @@ theorem final [SparseGenus] [HasMeso] : CompressionImpliesPhaseA := by
 
 end PhaseA
 
-public theorem CompressionImpliesPhaseA.assemblyStep [SparseGenus] [HasMeso] :
+public theorem CompressionImpliesPhaseA.stepFlavor [SparseGenus] [HasMeso] :
     CompressionImpliesPhaseA := PhaseA.final
+
+end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+public theorem CompressionImpliesPhaseA.assemblyStep [SparseGenus] [HasMeso] :
+    CompressionImpliesPhaseA := CompressionImpliesPhaseA.stepFlavor
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

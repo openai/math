@@ -2,6 +2,19 @@
 
 For any withdrawn papers, their README files explain the gap and link to the retracted manuscript. For any updated papers, previously published editions remain accessible through the version notes in their README.
 
+## December 19, 2026
+
+**New Results Added**
+
+*The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups* ([family 386](CONTENTS.md#family-386)). Four manuscripts give proofs of the rank conjecture for every elliptic curve over ℚ, the Riemann hypothesis for these curves and their symmetric powers, and finiteness of Tate–Shafarevich groups for abelian varieties over number fields. The rank result over ℚ leaves the leading coefficient undetermined in general. Our [earlier paper on low Selmer corank](preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf) gives the full formula in coranks zero and one.
+
+Over global function fields, the paper on the Tate conjecture for divisors deduces the full Birch and Swinnerton-Dyer formula and finiteness of Tate–Shafarevich groups for all abelian varieties.
+
+- [On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ](preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf)
+- [Finiteness of Tate–Shafarevich groups of abelian varieties over number fields](preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf)
+- [The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers](preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf)
+- [The Tate conjecture for divisors in positive characteristic](preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf)
+
 ## December 14, 2026
 
 **New Results Added**

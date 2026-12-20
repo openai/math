@@ -29,6 +29,7 @@ It remains to show the score universal. Fix a small, simple soup to simulate.
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
+variable {flavor : Flavor} [Working flavor]
 
 set_option exponentiation.threshold 6000
 
@@ -449,11 +450,18 @@ theorem diagonal :
 end Session
 end Sim
 
-theorem assemblyStep : HostDiagonal := by
+theorem stepFlavor : HostDiagonal := by
   intro s
   refine ⟨verifier s, verifier_fast s, ?_⟩
   rintro A h ⟨d⟩
   obtain ⟨J⟩ := Sim.exists_session (A := A) ⟨h, d⟩
   exact ⟨J.input, J.diagonal⟩
+
+end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
+
+namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
+
+theorem assemblyStep :
+    HostDiagonal := stepFlavor
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
