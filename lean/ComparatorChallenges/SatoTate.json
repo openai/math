@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.SatoTate",
+  "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.SatoTate",
+  "theorem_names": [
+    "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Equidistribution.sato_tate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

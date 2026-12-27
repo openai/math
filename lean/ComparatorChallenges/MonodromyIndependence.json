@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.MonodromyIndependence",
+  "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.MonodromyIndependence",
+  "theorem_names": [
+    "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Monodromy.monodromy_independence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

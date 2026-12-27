@@ -1,0 +1,219 @@
+module
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Artin.Artin
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Theorem
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.StatementsSACTally
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Laurent.Theorem
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Laurent.Layers.Unwire
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Laurent.Canonical
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Volumes.Cone
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Ports.Appendix.Theorem
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Ports.Evaluates
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Ports.Exact
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Laurent.Pointed
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Zephyr.Zephyr
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Timepiece.Assembly
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Ports.Theorem
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Ports.ArchUnique
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Ports.Spec
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P5.P5
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Ratio.Ratio
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Raw.StatementsRaw
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Surface.Surface
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Track.Factorization
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Signal
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.StatementsRecoveryTarget
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Prime
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Box
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Elliptic
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Ell.Equation
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Discrepancy.Discrepancy
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Carleman.Disk
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Taylor.Taylor
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Probe
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Model.Decoder
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Exact.Exact
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Recovery.Ambiguity
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Elliptic.Elliptic
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Elliptic.EllipticCounts
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Elliptic.EllipticIntegral
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Elliptic.EllipticQuotient
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Samples.Arithmetic
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.Harmonics
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.TateVanishing.TateVanishing
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Three89.Three89
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Taylor.Taylor
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Taylor.TaylorConductor
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.CM23.CM23
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Taylor.TaylorEffective
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Higher.Higher
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Higher.Higher389
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Arithmetic
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Integral.Integral
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Etale.Etale
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.P7
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.TraceJoint
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.ArtinTwists
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.StatementsBMCMain
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Quintic.Quintic
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Quintic.Theta.Theta
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Quintic.P8Symphony
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Quintic.Margins.Margins
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.Theorem
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Independence
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.BiHeight
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Restriction
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Integral
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Affine.Affine
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Models
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Variance
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.Theorem
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Quintic.Contact
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Prescribe.Prescribe
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Cassels
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Hub
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Law.StatementsP8LawTheorem
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.LiftWorkshop
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Simultaneous.Simultaneous
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Twist
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Concord.Concord
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Mazur.Mazur
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Choir.Gaussian
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Coupler.Coupler
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Sharp
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.OneClass.OneClass
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Window
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Weighted.SonarWeighted
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Trim.Moving.Moving
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Trim.Center.Center
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Trim.Pixels.Pixels
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Trim.Keys.Keys
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Sonar.Trim.Syzygy
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Tariff.Goal
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Recovery.Recovery
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Recovery.Recognition
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Recovery.OneTwist.OneTwist
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.VII.Regular
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.VII.Coefficient
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.VII.Finale
+
+namespace OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec
+
+/-- The standalone specifications, packaged together as a single challenge.
+For the proof, see `OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.theorems`
+in `Solution.lean`. -/
+public structure Theorems : Prop where
+  artinStatement : Artin.Statement
+  sacTheorem : SAC.Theorem
+  sacTallyTheorem : SAC.TallyTheorem
+  laurentTheorem : Laurent.Theorem
+  laurentLayersUnwire : Laurent.Layers.Unwire
+  laurentCanonical : Laurent.Canonical
+  volumesStatement : Volumes.Statement
+  portsAppendixAnalytic : Ports.Appendix.Analytic
+  portsAnalyticDisks : Ports.AnalyticDisks
+  portsPV : Ports.PV
+  laurentPointedSites : Laurent.PointedSites
+  zephyrChange : Zephyr.Change
+  timepieceTheorem : Timepiece.Theorem
+  portsTheorem : Ports.Theorem
+  portsArchUnique : Ports.ArchUnique
+  portsRigid : Ports.Rigid
+  p5Absolute : P5.Absolute
+  ratioTheorem : Ratio.Theorem
+  rawTheorem : Raw.Theorem
+  surfaceTheorem : Surface.Theorem
+  trackFactorization : Track.Factorization
+  trackRightGrowth : Track.RightGrowth
+  sonarExplicit : Sonar.Explicit
+  recoveryFounded : Recovery.Founded
+  recoveryPrimeTest : Recovery.PrimeTest
+  recoveryBoxRecovery : Recovery.BoxRecovery
+  recoveryEllipticRecovery : Recovery.EllipticRecovery
+  recoveryEllEquations : Recovery.Ell.Equations
+  recoveryDiscrepancyResults : Recovery.Discrepancy.Results
+  recoveryCarlemanResult : Recovery.Carleman.Result
+  recoveryTaylorResults : Recovery.Taylor.Results
+  recoveryProbing : Recovery.Probing
+  recoveryModelFromCounts : Recovery.Model.FromCounts
+  recoveryExactRecoveryTheorem : Recovery.Exact.RecoveryTheorem
+  recoveryAmbiguity : Recovery.Ambiguity
+  recoveryPoleAmbiguity : Recovery.PoleAmbiguity
+  ellipticStrong : Elliptic.Strong
+  ellipticPointCounts : Elliptic.PointCounts
+  ellipticPeriodIntegral : Elliptic.PeriodIntegral
+  ellipticQuotientValue : Elliptic.QuotientValue
+  samplesArithmeticSamples : Samples.ArithmeticSamples
+  katoHarmonics : Kato.Harmonics
+  tateVanishingTheorem : TateVanishing.Theorem
+  three89Result : Three89.Result
+  taylorResult : Taylor.Result
+  taylorConductorResult : Taylor.ConductorResult
+  cm23Result : CM23.Result
+  taylorEffective : Taylor.Effective
+  higherTheorem : Higher.Theorem
+  higherDetermination : Higher.Determination
+  higherExample389 : Higher.Example389
+  abelianStrong : Abelian.Strong
+  abelianIntegralComparison : Abelian.Integral.Comparison
+  abelianEtaleComparison : Abelian.Etale.Comparison
+  p7Nonvanishing : P7.Nonvanishing
+  p7Cancellation : P7.Cancellation
+  traceJoint : Trace.Joint
+  p8Artin : P8.Artin
+  p8Rational : P8.Rational
+  p8RealStructure : P8.RealStructure
+  p8BMC : P8.BMC
+  quinticPrior : Quintic.Prior
+  quinticResult : Quintic.Result
+  quinticThetaStatement : Quintic.Theta.Statement
+  quinticSymphony : Quintic.Symphony
+  quinticMarginsPrior : Quintic.Margins.Prior
+  quinticMarginsStatement : Quintic.Margins.Statement
+  katoTheorem : Kato.Theorem
+  katoLarge : Kato.Large
+  abelianIndependence : Abelian.Independence
+  abelianBiHeight : Abelian.BiHeight
+  abelianWeilRestriction : Abelian.WeilRestriction
+  p8Integral : P8.Integral
+  p8AffineRelative : P8.Affine.Relative
+  p8AffineGrowth : P8.Affine.Growth
+  p8AffineAbsolute : P8.Affine.Absolute
+  p8Models : P8.Models
+  p8Variance : P8.Variance
+  p8FluteTheorem : P8.Flute.Theorem
+  quinticCaseObstruction : Quintic.CaseObstruction
+  prescribeTheorem : Prescribe.Theorem
+  abelianCasselsOk : Abelian.CasselsOk
+  abelianHubOk : Abelian.HubOk
+  p8LawCentralValues : P8.Law.CentralValues
+  abelianLiftWorkshop : Abelian.LiftWorkshop
+  p8SimultaneousTheorem : P8.Simultaneous.Theorem
+  abelianTwistValues : Abelian.TwistValues
+  concordTheorem : Concord.Theorem
+  mazurTheorem : Mazur.Theorem
+  sonarChoirGaussian : Sonar.Choir.Gaussian
+  sonarCouplerTheorem : Sonar.Coupler.Theorem
+  sonarSharp : Sonar.Sharp
+  sonarOneClassResult : Sonar.OneClass.Result
+  sonarWindows : Sonar.Windows
+  sonarWeightedGoal : Sonar.Weighted.Goal
+  sonarTrimMovingRecovery : Sonar.Trim.Moving.Recovery
+  sonarTrimMovingPairCorrelation : Sonar.Trim.Moving.PairCorrelation
+  sonarTrimCenterEvery : Sonar.Trim.Center.Every
+  sonarTrimPixelsResults : Sonar.Trim.Pixels.Results
+  sonarTrimKeysTheorem : Sonar.Trim.Keys.Theorem
+  sonarTrimSyzygy : Sonar.Trim.Syzygy
+  tariffGoal : Tariff.Goal
+  p8RecoveryCubicRecovery : P8.Recovery.CubicRecovery
+  p8RecoveryFullFaithfulness : P8.Recovery.FullFaithfulness
+  p8RecoveryRecognition : P8.Recovery.Recognition
+  p8RecoveryTorsionRecognition : P8.Recovery.TorsionRecognition
+  p8RecoveryOneTwistAllCoincidences : P8.Recovery.OneTwist.AllCoincidences
+  p8RecoveryOneTwistDistinction : P8.Recovery.OneTwist.Distinction
+  p8VIICriterion : P8.VII.Criterion
+  p8VIIPrior : P8.VII.Prior
+  p8VIIRelative : P8.VII.Relative
+  p8VIILeading : P8.VII.Leading
+  p8VIIFinale : P8.VII.Finale
+
+end OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec

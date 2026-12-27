@@ -102,14 +102,9 @@ lemma liftZ_real :
   rw [i.commutes]
   exact hg x
 
-
-omit ha
-
-/-- The Tate–Shafarevich group maps into everywhere-local twists. -/
-lemma liftH_twist {x} (hx : x ∈ Sha W) :
-    F.liftH base x ∈ Set.range Twist.toClass := by
-  obtain ⟨a,rfl⟩ := mkH_surjective x
-  choose ctr cov fix using F.liftZ_ctr base a hx
+/-- Lift a locally trivial representative to an everywhere-local twist. -/
+lemma liftZ_twist : ∃ T : Twist E, T.coc = F.liftZ base a := by
+  choose ctr cov fix using F.liftZ_ctr base a ha
   exact ⟨{
     coc := F.liftZ base a
     coc_mul := F.liftZ_mul base a
@@ -118,8 +113,17 @@ lemma liftH_twist {x} (hx : x ∈ Sha W) :
     ctr := ctr _
     cov := cov _
     fix := fix _
-    atInfinity := F.liftZ_real a hx
+    atInfinity := F.liftZ_real a ha
   },rfl⟩
+
+omit ha
+
+/-- The Tate–Shafarevich group maps into everywhere-local twists. -/
+lemma liftH_twist {x} (hx : x ∈ Sha W) :
+    F.liftH base x ∈ Set.range Twist.toClass := by
+  obtain ⟨a,rfl⟩ := mkH_surjective x
+  obtain ⟨T, hT⟩ := F.liftZ_twist a hx
+  exact ⟨T, by rw [Twist.toClass, hT, liftH_mkH]⟩
 
 end OAI.NumberTheory.ShaFiniteness.Descent.Frame
 

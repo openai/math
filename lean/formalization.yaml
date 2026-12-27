@@ -309,6 +309,16 @@ sources:
     id: ../preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf
     type: article
 
+  - title: "Artin holomorphy and positive interpolation"
+    authors: ["OpenAI"]
+    id: ../preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf
+    type: article
+
+  - title: "Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture"
+    authors: ["OpenAI"]
+    id: ../preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf
+    type: article
+
   - title: "Asymptotic midpoint uniform convexity and unbounded diamond distortion in a reflexive tree space"
     authors: ["OpenAI"]
     id: ../preprints/Asymptotic-midpoint-uniform-convexity-and-unbounded-diamond-distortion-in-a-reflexive-tree-space-September-27-2026/manuscript.pdf
@@ -754,6 +764,26 @@ sources:
     id: ../preprints/Symplectic-Balls-in-Symmetric-Polar-Products-September-22-2026/paper.pdf
     type: article
 
+  - title: "Synthetic arithmetic cohomology I. Construction and Riemann–Roch"
+    authors: ["OpenAI"]
+    id: ../preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf
+    type: article
+
+  - title: "Synthetic arithmetic cohomology II. Comparison to Galois cohomology"
+    authors: ["OpenAI"]
+    id: ../preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf
+    type: article
+
+  - title: "Synthetic arithmetic cohomology III. Periods, heights and regulators"
+    authors: ["OpenAI"]
+    id: ../preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf
+    type: article
+
+  - title: "Synthetic arithmetic cohomology IV. L-functions of abelian varieties"
+    authors: ["OpenAI"]
+    id: ../preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf
+    type: article
+
   - title: "Talagrand's discrete-convexity conjecture"
     authors: ["OpenAI"]
     id: ../preprints/Talagrands-discrete-convexity-conjecture-September-23-2026/paper.pdf
@@ -772,6 +802,11 @@ sources:
   - title: "The Bass trace conjecture and the characteristic-zero Kaplansky idempotent conjecture"
     authors: ["OpenAI"]
     id: ../preprints/The-Bass-trace-conjecture-for-complex-group-rings-September-24-2026/The-Bass-trace-conjecture-for-complex-group-rings-September-24-2026.pdf
+    type: article
+
+  - title: "The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields"
+    authors: ["OpenAI"]
+    id: ../preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf
     type: article
 
   - title: "The circulant Hadamard conjecture"
@@ -914,6 +949,11 @@ sources:
     id: ../preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf
     type: article
 
+  - title: "The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers"
+    authors: ["OpenAI"]
+    id: ../preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf
+    type: article
+
   - title: "The second Kahn–Kalai conjecture"
     authors: ["OpenAI"]
     id: ../preprints/The-second-Kahn-Kalai-conjecture-September-24-2026/paper.pdf
@@ -922,6 +962,11 @@ sources:
   - title: "The sharp factor-of-IID threshold for the free Ising model on regular trees"
     authors: ["OpenAI"]
     id: ../preprints/The-sharp-factor-of-IID-threshold-for-the-free-Ising-model-on-regular-trees-September-26-2026/article.pdf
+    type: article
+
+  - title: "The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over ℚ"
+    authors: ["OpenAI"]
+    id: ../preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf
     type: article
 
   - title: "The strong thin tree conjecture"
@@ -1157,6 +1202,10 @@ status:
   scope: "Partial progress."
   # Entries use source-qualified declaration names and the files containing them.
   main_results:
+    - comparator_config: ComparatorChallenges/AbelianVarietyLFunctionNonvanishing.json
+      declaration: OAI.AlgebraicGeometry.AbelianVariety.exists_hasseWeilLFunction_and_nonvanishing
+      file: OAI/AlgebraicGeometry/AbelianVariety/LFunctionNonvanishing.lean
+
     - comparator_config: ComparatorChallenges/AbhyankarSathaye.json
       declaration: OAI.AbhyankarSathaye.exists_noncoordinate_polynomial
       file: OAI/AlgebraicGeometry/AbhyankarSathaye/Counterexample.lean
@@ -1345,6 +1394,10 @@ status:
       declaration: OAI.ScalarConductivity.main_nonuniqueness
       file: OAI/Analysis/Conductivity/Main.lean
 
+    - comparator_config: ComparatorChallenges/ConjugateEigenformRanks.json
+      declaration: OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.conjugate_eigenform_ranks
+      file: OAI/NumberTheory/BirchSwinnertonDyer/ConjugateEigenformRanks.lean
+
     - comparator_config: ComparatorChallenges/ConjugatePoints.json
       declaration: OAI.ThreeManifold.main_theorem
       file: OAI/Geometry/ConjugatePoints/ThreeManifold.lean
@@ -1501,9 +1554,17 @@ status:
       declaration: OAI.Problem337.prescribed_denominator_corollary
       file: OAI/NumberTheory/EgyptianFractions/Main.lean
 
+    - comparator_config: ComparatorChallenges/EllipticCurveRiemannHypothesis.json
+      declaration: OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis
+      file: OAI/NumberTheory/EllipticCurve/LSeries/CriticalLine.lean
+
     - comparator_config: ComparatorChallenges/EntangledGames.json
       declaration: OAI.ThresholdParallelRepetition.threshold_parallel_repetition
       file: OAI/Probability/EntangledGames/Main.lean
+
+    - comparator_config: ComparatorChallenges/EquivariantBSDRank.json
+      declaration: OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank
+      file: OAI/NumberTheory/BirchSwinnertonDyer/EquivariantBSDRank.lean
 
     - comparator_config: ComparatorChallenges/EuclideanFiveColor.json
       declaration: OAI.EuclideanFiveColor.no_proper_five_coloring
@@ -1544,6 +1605,10 @@ status:
     - comparator_config: ComparatorChallenges/ExtendedRiemannHypothesis.json
       declaration: OAI.NumberTheory.ERH.extended_riemann_hypothesis
       file: OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean
+
+    - comparator_config: ComparatorChallenges/FCStrongBSD.json
+      declaration: WeierstrassCurve.Affine.Rat.strongBSD
+      file: OAI/NumberTheory/EllipticCurve/BSD/FormalConjectures.lean
 
     - comparator_config: ComparatorChallenges/FactorGeneration.json
       declaration: OAI.Generator.single_generation_of_II1_separable_predual
@@ -1737,6 +1802,10 @@ status:
       declaration: OAI.Kaplansky.kaplansky_quasitrace_counterexample
       file: OAI/Analysis/Kaplansky/Main.lean
 
+    - comparator_config: ComparatorChallenges/KatoMainConjecture.json
+      declaration: OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.kato_main_conjecture
+      file: OAI/NumberTheory/BirchSwinnertonDyer/KatoMainConjecture.lean
+
     - comparator_config: ComparatorChallenges/LinearProgramming.json
       declaration: OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility
       file: OAI/Optimization/LinearProgramming/Feasibility.lean
@@ -1849,6 +1918,10 @@ status:
       declaration: OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception
       file: OAI/NumberTheory/Vojta/Unbounded/Four/MinimalException.lean
 
+    - comparator_config: ComparatorChallenges/MonodromyIndependence.json
+      declaration: OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Monodromy.monodromy_independence
+      file: OAI/NumberTheory/BirchSwinnertonDyer/MonodromyIndependence.lean
+
     - comparator_config: ComparatorChallenges/MultitapeWeakETH.json
       declaration: OAI.Computability.MultitapeWeakETH.main_of_weakETH
       file: OAI/Computability/MultitapeWeakETH/Main.lean
@@ -1868,6 +1941,10 @@ status:
     - comparator_config: ComparatorChallenges/NearSquareRootMultiplication.json
       declaration: OAI.Computability.NearSquareRoot.uniformIntegerMultiplication
       file: OAI/Computability/NearSquareRoot/Main.lean
+
+    - comparator_config: ComparatorChallenges/NumberFieldBSD.json
+      declaration: OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer
+      file: OAI/AlgebraicGeometry/AbelianVariety/BirchSwinnertonDyer.lean
 
     - comparator_config: ComparatorChallenges/OddKaplansky.json
       declaration: OAI.OddKaplansky.main_theorem
@@ -1977,6 +2054,10 @@ status:
       declaration: OAI.QuarticPowerFree.allDegrees
       file: OAI/NumberTheory/PowerFree/Main.lean
 
+    - comparator_config: ComparatorChallenges/PrescribedSha.json
+      declaration: OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.prescribed_sha
+      file: OAI/NumberTheory/BirchSwinnertonDyer/PrescribedSha.lean
+
     - comparator_config: ComparatorChallenges/ProjectionCounterexample.json
       declaration: OAI.ProjectionCounterexample.universal_simplex_upper_bound_false
       file: OAI/Geometry/ProjectionBody/Counterexample.lean
@@ -2064,6 +2145,10 @@ status:
     - comparator_config: ComparatorChallenges/RyserOddExtensions.json
       declaration: OAI.RyserOdd.eventualOddFailures_and_infinite
       file: OAI/Combinatorics/Ryser/OddExtensions.lean
+
+    - comparator_config: ComparatorChallenges/SatoTate.json
+      declaration: OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Equidistribution.sato_tate
+      file: OAI/NumberTheory/BirchSwinnertonDyer/SatoTate.lean
 
     - comparator_config: ComparatorChallenges/Saxl.json
       declaration: OAI.Saxl.saxl_conjecture
@@ -2160,6 +2245,10 @@ status:
     - comparator_config: ComparatorChallenges/StrictMeans.json
       declaration: OAI.StrictInverseFirstPower.main
       file: OAI/Analysis/StrictMeans/Main.lean
+
+    - comparator_config: ComparatorChallenges/StrongBSD.json
+      declaration: OAI.NumberTheory.EllipticCurve.BSD.strong_bsd
+      file: OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean
 
     - comparator_config: ComparatorChallenges/StrongThinTree.json
       declaration: OAI.StrongThinTree.strongThinTree

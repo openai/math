@@ -133,12 +133,17 @@ lean_lib HodgeConjecture where
   srcDir := "ComparatorChallenges/HodgeConjectureCMAbelianVarieties"
   globs := #[.submodules `HodgeConjecture]
 
--- Preserve the helper modules' original names when enumerating ComparatorChallenges.
+-- Respect each sublibrary's options and source root when collecting modules.
 @[«library_facet»] def comparatorSourceModules : LibraryFacetDecl :=
   .mk LeanLib.modulesFacet <|
     mkFacetJobConfig (buildable := false) fun (lib : LeanLib) => do
       let some builtin := initLibraryFacetConfigs.get? LeanLib.modulesFacet
         | error "Missing built-in library module collector"
+      if lib.pkg.baseName == `OAI && lib.name == `OAI.NumberTheory then
+        let some series := lib.pkg.findLeanLib? `OAI.NumberTheory.BirchSwinnertonDyer
+          | error "Missing OAI.NumberTheory.BirchSwinnertonDyer library"
+        return (← builtin.run lib).map fun mods =>
+          mods.map fun m => (series.findModule? m.name).getD m
       if lib.pkg.baseName != `OAI || lib.name != `ComparatorChallenges then
         return ← builtin.run lib
       let modules ← lib.getModuleArray
@@ -167,6 +172,10 @@ lean_lib OAI.RepresentationTheory where
 lean_lib OAI.NumberTheory where
   roots := #[`OAI.NumberTheory]
   globs := #[`OAI.NumberTheory.+]
+
+lean_lib OAI.NumberTheory.BirchSwinnertonDyer where
+  globs := #[.andSubmodules `OAI.NumberTheory.BirchSwinnertonDyer]
+  leanOptions := #[⟨`backward.isDefEq.respectTransparency, false⟩]
 
 -- Preserve Lean 4.32 elaboration behavior within the RADCOM proof.
 private def radcomOptions : Array LeanOption := #[

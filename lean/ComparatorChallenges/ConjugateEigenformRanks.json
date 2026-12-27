@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.ConjugateEigenformRanks",
+  "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.ConjugateEigenformRanks",
+  "theorem_names": [
+    "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.conjugate_eigenform_ranks"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
