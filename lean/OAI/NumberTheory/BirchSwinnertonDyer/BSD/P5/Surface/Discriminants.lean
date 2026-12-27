@@ -1,0 +1,435 @@
+module
+
+public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Surface.Core
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.Algebra.Polynomial.Eval.Irreducible
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.NormNum.Prime
+
+
+public noncomputable section
+
+namespace OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Surface
+
+open Module Polynomial NumberField
+
+namespace Fields
+
+section
+variable {K L : Type} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
+  [Algebra.IsSeparable K L]
+
+lemma norm_eval (b : PowerBasis K L) (g : K[X]) {n : ℕ} (hn : g.natDegree ≤ n) :
+    Algebra.norm K (aeval b.gen g) =
+      resultant (minpoly K b.gen) g (minpoly K b.gen).natDegree n := by
+  classical
+  let F := AlgebraicClosure K
+  apply (algebraMap K F).injective
+  rw [Algebra.norm_eq_prod_embeddings, ← resultant_map_map,
+    ← natDegree_map (p := minpoly K b.gen) (algebraMap K F),
+    resultant_eq_prod_eval _ _ _ (natDegree_map_le.trans hn) (IsAlgClosed.splits _),
+    ((minpoly.monic b.isIntegral_gen).map _).leadingCoeff,
+    one_pow, one_mul]
+  have nd : ((minpoly K b.gen).aroots F).Nodup :=
+    nodup_roots (.map (Algebra.IsSeparable.isSeparable K b.gen))
+  simp_rw [eval_map_algebraMap, ← aeval_algHom_apply]
+  -- as in mathlib's norm_eq_prod_embeddings_gen: liftEquiv'
+  rw [← Finset.prod_mk _ nd]
+  refine Finset.prod_bij (fun σ _ => σ b.gen) ?_ ?_ ?_ (by intros; rfl)
+  · exact fun σ _ => (b.liftEquiv' σ).2
+  · exact fun _ _ _ _ h => b.liftEquiv'.injective (Subtype.ext h)
+  · intro y hy
+    exact ⟨b.liftEquiv'.symm ⟨y, hy⟩, Finset.mem_univ _,
+      congrArg Subtype.val (b.liftEquiv'.apply_symm_apply _)⟩
+
+lemma discr_power (b : PowerBasis K L) : Algebra.discr K b.basis =
+    (minpoly K b.gen).discr := by
+  rw [Algebra.discr_powerBasis_eq_norm, norm_eval _ _ (natDegree_derivative_le _),
+    resultant_deriv (minpoly.degree_pos b.isIntegral_gen),
+    (minpoly.monic b.isIntegral_gen).leadingCoeff, mul_one, b.finrank, b.natDegree_minpoly,
+    ← mul_assoc, ← mul_pow, neg_mul_neg, one_mul, one_pow, one_mul]
+
+end
+
+section
+variable {R K L ι κ : Type} [Field R] [Field K] [Field L] [Algebra R K] [Algebra K L]
+  [Algebra R L] [IsScalarTower R K L]
+  [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+open scoped Kronecker
+
+lemma discr_tower (b : Basis ι R K) (c : Basis κ K L) :
+    Algebra.discr R (b.smulTower' c) =
+      Algebra.discr R b ^ Module.finrank K L * Algebra.norm R (Algebra.discr K c) := by
+  have := Module.Finite.of_basis b
+  have := Module.Finite.of_basis c
+  let f := (Algebra.leftMulMatrix b).toRingHom
+  -- Write down the trace form of the product basis. Then det_det.
+  have h : Algebra.traceMatrix R (b.smulTower' c) =
+      ((1 : Matrix κ κ R) ⊗ₖ Algebra.traceMatrix R b) *
+        Matrix.comp κ κ ι ι R ((Algebra.traceMatrix K c).map f) := by
+    ext ⟨i, p⟩ ⟨j, q⟩
+    simp only [Matrix.mul_apply, Fintype.sum_prod_type_right, Matrix.kronecker_apply,
+      Matrix.one_apply, ite_mul, zero_mul, one_mul, Finset.sum_ite_eq, Finset.mem_univ, _root_.ite_true,
+      Matrix.comp_apply, Matrix.map_apply, Algebra.traceMatrix_apply, Algebra.traceForm_apply,
+      Basis.smulTower'_apply]
+    rw [← Algebra.trace_trace (S := K), smul_mul_smul_comm, map_smul, smul_eq_mul, mul_assoc]
+    rw [mul_comm (b q), ← b.sum_repr (_ * b q), Finset.mul_sum, map_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [mul_smul_comm, map_smul, smul_eq_mul, mul_comm]
+    change _ = _ * Algebra.leftMulMatrix b _ _ _
+    rw [Algebra.leftMulMatrix_apply, LinearMap.toMatrix_apply]
+    rfl
+  rw [finrank_eq_card_basis c, Algebra.discr_def, Algebra.discr_def, Algebra.discr_def, h,
+    Matrix.det_mul, Matrix.det_kronecker, Matrix.det_one, one_pow, one_mul, ← Matrix.det_det,
+    Algebra.norm_eq_matrix_det b]
+  rfl
+
+end
+
+section
+variable {ι K L : Type} [Fintype ι] [DecidableEq ι] [Field K] [NumberField K]
+  [Field L] [NumberField L] [Algebra K L]
+
+-- same basis-change computation as mathlib
+-- Algebra.discr_eq_discr_of_toMatrix_coeff_isIntegral
+lemma discr_integral (b : Basis ι ℚ K) (h : ∀ i, IsIntegral ℤ (b i)) :
+    ∃ z : ℤ, Algebra.discr ℚ b = (z : ℚ) ^ 2 * NumberField.discr K := by
+  let c := integralBasis K
+  let e := b.indexEquiv c
+  have hp : IsIntegral ℤ (c.toMatrix (b ∘ e.symm)).det := by
+    refine IsIntegral.det fun i j => IsIntegrallyClosed.isIntegral_iff.mpr ?_
+    exact ⟨_, (integralBasis_repr_apply K ⟨_, h (e.symm j)⟩ i).symm⟩
+  obtain ⟨z, hz⟩ := IsIntegrallyClosed.isIntegral_iff.mp hp
+  refine ⟨z, ?_⟩
+  rw [← Algebra.discr_reindex ℚ b e, ← c.toMatrix_map_vecMul (b ∘ e.symm),
+    Algebra.discr_of_matrix_vecMul, ← hz, coe_discr]
+  rfl
+
+/-- Signed version. Discriminant of a field extension generated by a basis of
+absolute-integral elements, the norm of whose relative trace discriminant
+is squarefree. No freeness or class-number assumptions. -/
+lemma discr_of_squarefree (c : Basis ι K L) (h : ∀ i, IsIntegral ℤ (c i))
+    {d : ℤ} (hd : Algebra.norm ℚ (Algebra.discr K c) = d) (hs : Squarefree d) :
+    NumberField.discr L = NumberField.discr K ^ Module.finrank K L * d := by
+  obtain ⟨z, hz⟩ := discr_integral ((integralBasis K).smulTower' c) (by
+    intro i
+    rw [Basis.smulTower'_apply, Algebra.smul_def, integralBasis_apply]
+    exact (IsIntegral.map (IsScalarTower.toAlgHom ℤ K L)
+      ((RingOfIntegers.basis K) i.2).property).mul (h i.1))
+  rw [discr_tower, hd, ← coe_discr] at hz
+  let e := NumberField.discr K ^ Module.finrank K L
+  have he : e ≠ 0 := pow_ne_zero _ (NumberField.discr_ne_zero _)
+  have ha : e * d = z ^ 2 * NumberField.discr L := by
+    dsimp only [e]
+    exact_mod_cast hz
+  -- Index is one since different multiplicativity forces z^2 ∣ d
+  have hu : IsUnit z := by
+    have : e ∣ NumberField.discr L := by
+      rw [← Int.natAbs_dvd_natAbs, Int.natAbs_pow,
+        natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow K (𝓞 K) L (𝓞 L)]
+      exact dvd_mul_left _ _
+    obtain ⟨r, hr⟩ := this
+    refine hs z ⟨r, mul_left_cancel₀ he ?_⟩
+    rw [ha, hr, pow_two, mul_left_comm (z * z) e]
+  rw [ha, show z ^ 2 = 1 by rcases Int.isUnit_iff.mp hu with rfl | rfl <;> norm_num, one_mul]
+
+end
+
+-- Compare mathlib Field.powerBasisOfFiniteOfSeparable
+lemma power_of_degree {K L : Type} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
+    (a : L) (h : (minpoly K a).natDegree = Module.finrank K L) :
+    ∃ b : PowerBasis K L, b.gen = a :=
+  ⟨(IntermediateField.adjoin.powerBasis (Algebra.IsIntegral.isIntegral a)).map
+    ((IntermediateField.equivOfEq
+      ((Field.primitive_element_iff_minpoly_natDegree_eq K a).mpr h)).trans
+      IntermediateField.topEquiv), rfl⟩
+
+lemma exists_root {K : Type} [Field K] [NumberField K] (f : K[X]) (hf : Irreducible f) :
+    ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L) (a : L),
+      aeval a f = 0 ∧ Module.finrank K L = f.natDegree := by
+  have : Fact (Irreducible f) := ⟨hf⟩
+  let b := AdjoinRoot.powerBasis hf.ne_zero
+  have := Module.Finite.of_basis b.basis
+  exact ⟨_, _, NumberField.of_module_finite K _, _, AdjoinRoot.root f,
+    AdjoinRoot.eval₂_root f, b.finrank⟩
+
+end Fields
+
+variable {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M] [Algebra K M]
+
+namespace BaseField
+
+variable (s : BaseField K)
+
+private def quad : ℚ[X] := X ^ 2 + C 2 * X - 1
+
+private lemma quad_mon : quad.Monic := by unfold quad; monicity!
+private lemma quad_deg : quad.degree = 2 := by unfold quad; compute_degree!
+
+private lemma quad_deg' : quad.natDegree = 2 := natDegree_eq_of_degree_eq_some quad_deg
+
+private lemma quad_irred : Irreducible quad := by
+  refine irreducible_of_degree_le_three_of_not_isRoot (by rw [quad_deg']; decide) ?_
+  intro x h
+  have he : (x + 1) ^ 2 = 2 := by
+    simp [IsRoot, quad] at h
+    linear_combination h
+  exact irrational_sqrt_two.ne_rat |x + 1| (by
+    rw [Rat.cast_abs]
+    convert Real.sqrt_sq_eq_abs _ using 2
+    exact_mod_cast he.symm)
+
+private lemma quad_min : minpoly ℚ s.b = quad := by
+  refine (minpoly.eq_of_irreducible_of_monic quad_irred ?_ quad_mon).symm
+  simp only [quad, map_sub, map_add, map_pow, aeval_X, map_mul, map_ofNat, map_one]
+  linear_combination s.eqn
+
+lemma inhabited_field :
+    ∃ (K : Type) (_ : Field K) (_ : NumberField K), Nonempty (BaseField K) := by
+  obtain ⟨L, fld, num, alg, a, h, d⟩ := Fields.exists_root _ quad_irred
+  have : alg = DivisionRing.toRatAlgebra := Subsingleton.elim _ _
+  subst alg
+  refine ⟨L, fld, num, ⟨a, ?_, ?_⟩⟩
+  · simp [quad] at h
+    linear_combination h
+  · exact d.trans quad_deg'
+
+lemma power : ∃ p : PowerBasis ℚ K, p.gen = s.b :=
+  Fields.power_of_degree s.b (by rw [s.quad_min, quad_deg', s.degree])
+
+lemma integral_b : IsIntegral ℤ s.b := by
+  exact ⟨X ^ 2 + C 2 * X - 1, by monicity!, by
+    rw [← aeval_def]
+    simp only [map_sub, map_add, map_pow, aeval_X, map_mul, map_ofNat, map_one]
+    linear_combination s.eqn⟩
+
+include s in
+lemma discr_value : NumberField.discr K = 8 := by
+  obtain ⟨p, hp⟩ := s.power
+  obtain ⟨z, h⟩ := Fields.discr_integral p.basis (fun i => by
+    rw [p.basis_eq_pow, hp]
+    exact s.integral_b.pow _)
+  have hd : quad.discr = 8 := by
+    rw [discr_of_degree_eq_two quad_deg, quad]
+    simp only [coeff_sub, coeff_add, coeff_X_pow, coeff_C_mul, coeff_X, coeff_one]
+    norm_num
+  rw [Fields.discr_power, hp, s.quad_min, hd] at h
+  have he : (8 : ℤ) = z ^ 2 * NumberField.discr K := by exact_mod_cast h
+  have ha : (8 : ℤ) = z ^ 2 * |NumberField.discr K| := by
+    simpa [abs_mul] using congrArg abs he
+  have hd' := NumberField.abs_discr_gt_two (K := K) (by rw [s.degree]; decide)
+  have hz : z ^ 2 < 4 := by
+    by_contra! hbad
+    nlinarith
+  have hz' : -1 ≤ z ∧ z ≤ 1 := by constructor <;> nlinarith
+  obtain ⟨h₁, h₂⟩ := hz'
+  interval_cases z <;> norm_num at he
+  all_goals exact he.symm
+
+lemma embed_ext {F : Type} [Field F] [CharZero F] (f g : K →+* F)
+    (h : f s.b = g s.b) : f = g := by
+  obtain ⟨p, hp⟩ := s.power
+  exact congrArg AlgHom.toRingHom
+    (p.algHom_ext (f := f.toRatAlgHom) (g := g.toRatAlgHom) (hp.symm ▸ h))
+
+lemma embed {F : Type} [Field F] [CharZero F] (z : F) (hz : z ^ 2 = 1 - 2 * z) :
+    ∃ f : K →+* F, f s.b = z := by
+  obtain ⟨p, hp⟩ := s.power
+  have h : aeval z (minpoly ℚ p.gen) = 0 := by
+    rw [hp, s.quad_min]
+    simp only [quad, map_sub, map_add, map_pow, aeval_X, map_mul, map_ofNat, map_one]
+    linear_combination hz
+  exact ⟨(p.lift z h).toRingHom, by rw [← hp]; exact p.lift_gen ..⟩
+
+include s in
+lemma norm_conjugation : ∃ σ : K ≃ₐ[ℚ] K, σ s.b = -2 - s.b ∧
+    ∀ x : K, algebraMap ℚ K (Algebra.norm ℚ x) = x * σ x := by
+  classical
+  let : Algebra.IsQuadraticExtension ℚ K := { finrank_eq_two' := s.degree }
+  have hc : Fintype.card (K ≃ₐ[ℚ] K) = 2 := by
+    rw [← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank, s.degree]
+  let : Nontrivial (K ≃ₐ[ℚ] K) := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
+  obtain ⟨σ, hσ⟩ := exists_ne (1 : K ≃ₐ[ℚ] K)
+  refine ⟨σ, ?_, fun x => ?_⟩
+  · have h : σ s.b ≠ s.b := by
+      intro e
+      apply hσ
+      ext x
+      exact DFunLike.congr_fun (s.embed_ext σ.toAlgHom.toRingHom (.id _) e) x
+    have hq := congrArg σ s.eqn
+    simp only [map_pow, map_sub, map_one, map_mul, map_ofNat] at hq
+    apply sub_eq_zero.mp
+    refine (mul_eq_zero.mp ?_).resolve_left (sub_ne_zero.mpr h)
+    linear_combination hq - s.eqn
+  · rw [Algebra.norm_eq_prod_automorphisms,
+      ← Finset.eq_univ_of_card _ ((Finset.card_pair hσ.symm).trans hc.symm),
+      Finset.prod_pair hσ.symm]
+    rfl
+
+lemma norm_b : Algebra.norm ℚ s.b = -1 := by
+  obtain ⟨σ, h, m⟩ := s.norm_conjugation
+  apply (algebraMap ℚ K).injective
+  rw [m, h, map_neg, map_one]
+  linear_combination -s.eqn
+
+lemma norm_linear (i : ℤ) : Algebra.norm ℚ (s.b - i) = i ^ 2 + 2 * i - 1 := by
+  obtain ⟨σ, h, m⟩ := s.norm_conjugation
+  apply (algebraMap ℚ K).injective
+  rw [m, map_sub σ, h, map_intCast]
+  simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, map_intCast, map_one]
+  linear_combination -s.eqn
+
+@[expose] def integer : 𝓞 K := ⟨s.b, s.integral_b⟩
+
+end BaseField
+
+namespace Fields
+
+section
+variable {R S : Type} [CommRing R] [CommRing S]
+
+@[expose] def cubic (b : R) : R[X] :=
+  X ^ 3 - C (1 + b) * X ^ 2 + C b * X - C (b ^ 4)
+
+lemma cubic_mon [Nontrivial R] (b : R) : (cubic b).Monic := by unfold cubic; monicity!
+lemma cubic_deg [Nontrivial R] (b : R) : (cubic b).degree = 3 := by unfold cubic; compute_degree!
+lemma cubic_degree [Nontrivial R] (b : R) : (cubic b).natDegree = 3 :=
+  natDegree_eq_of_degree_eq_some (cubic_deg _)
+
+lemma cubic_map (f : R →+* S) (b : R) : (cubic b).map f = cubic (f b) := by simp [cubic]
+lemma cubic_eval (f : R →+* S) (b : R) (x : S) :
+    eval₂ f x (cubic b) = x * (x - 1) * (x - f b) - f b ^ 4 := by
+  rw [← eval_map, cubic_map]
+  simp [cubic]
+  ring
+
+end
+
+lemma cubic_two : Irreducible (cubic (1 : ZMod 2)) := by
+  refine irreducible_of_degree_le_three_of_not_isRoot (by rw [cubic_degree]; decide) ?_
+  intro x
+  rw [IsRoot, eval, cubic_eval]
+  fin_cases x <;> decide
+
+lemma abs_linear (s : BaseField K) (M : Type) [Field M] [NumberField M] [Algebra K M] (i : ℤ) :
+    Ideal.absNorm (Ideal.span {algebraMap (𝓞 K) (𝓞 M) s.integer - i}) =
+      (i ^ 2 + 2 * i - 1).natAbs ^ Module.finrank K M := by
+  rw [Ideal.absNorm_span_singleton, ← Int.natAbs_pow]
+  congr 1
+  apply Int.cast_injective (α := ℚ)
+  rw [Algebra.coe_norm_int]
+  push_cast
+  rw [← Algebra.norm_norm (S := K)]
+  change Algebra.norm ℚ (Algebra.norm K (algebraMap K M s.b - i)) = _
+  rw [show algebraMap K M s.b - i = algebraMap K M (s.b - i) by rw [map_sub, map_intCast],
+    Algebra.norm_algebraMap, map_pow, s.norm_linear]
+
+-- Needed only for the following lemma `irreducible`.
+private lemma char_two (s : BaseField K) : ∃ r : 𝓞 K →+* ZMod 2, r s.integer = 1 := by
+  let I := Ideal.span {s.integer - 1}
+  let R := 𝓞 K ⧸ I
+  have hc : Nat.card R = 2 := by
+    have h := abs_linear s K 1
+    rw [Int.cast_one, Module.finrank_self, pow_one] at h
+    exact h.trans (by decide)
+  have : Finite R := Nat.finite_of_card_ne_zero (by rw [hc]; decide)
+  let := Fintype.ofFinite R
+  rw [Nat.card_eq_fintype_card] at hc
+  have : Nontrivial R := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
+  have : CharP R 2 := (CharP.charP_iff_prime_eq_zero Nat.prime_two).mpr
+    (by rw [← hc, ← nsmul_one]; exact card_nsmul_eq_zero)
+  let f := (ZMod.ringEquiv R hc).symm
+  refine ⟨f.toRingHom.comp (Ideal.Quotient.mk _), ?_⟩
+  rw [RingHom.comp_apply]
+  have h : Ideal.Quotient.mk I (s.integer - 1) = 0 :=
+    Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)
+  rw [map_sub, map_one, sub_eq_zero] at h
+  rw [h, map_one]
+
+lemma irreducible (s : BaseField K) : Irreducible (cubic s.b) := by
+  obtain ⟨r, h⟩ := char_two s
+  change Irreducible (cubic (algebraMap (𝓞 K) K s.integer))
+  rw [← cubic_map]
+  refine (cubic_mon _).irreducible_iff_irreducible_map_fraction_map.mp
+    (Monic.irreducible_of_irreducible_map r _ (cubic_mon _) ?_)
+  rw [cubic_map, h]
+  exact cubic_two
+
+lemma cubic_discr (s : BaseField K) : (cubic s.b).discr = 10118 * s.b - 4191 := by
+  rw [discr_of_degree_eq_three (cubic_deg _), cubic]
+  simp only [coeff_sub, coeff_add, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C]
+  norm_num
+  linear_combination (-27 * s.b ^ 6 + 50 * s.b ^ 5 - 121 * s.b ^ 4 + 298 * s.b ^ 3 - 720 * s.b ^ 2
+    + 1736 * s.b - 4191) * s.eqn
+
+lemma cubic_discr_norm (s : BaseField K) : Algebra.norm ℚ (cubic s.b).discr = -367 := by
+  obtain ⟨σ, h, m⟩ := s.norm_conjugation
+  apply (algebraMap ℚ K).injective
+  rw [cubic_discr, m, map_sub, map_mul, h]
+  simp only [map_neg, map_ofNat]
+  linear_combination -(10118 ^ 2) * s.eqn
+
+end Fields
+
+lemma BaseField.intersection (s : BaseField K) :
+    ∃ (M : Type) (_ : Field M) (_ : NumberField M) (_ : Algebra K M),
+      Nonempty (Intersection s M) := by
+  obtain ⟨M, f, n, a, x, h, d⟩ := Fields.exists_root _ (Fields.irreducible s)
+  rw [aeval_def, Fields.cubic_eval, sub_eq_zero] at h
+  exact ⟨M, f, n, a, ⟨x, h, d.trans (Fields.cubic_degree _)⟩⟩
+
+namespace Intersection
+
+open Fields
+
+variable {s : BaseField K} (t : Intersection s M)
+
+omit [NumberField M] in
+lemma minpoly_α : minpoly K t.α = cubic s.b := by
+  refine (minpoly.eq_of_irreducible_of_monic (irreducible s) ?_ (cubic_mon _)).symm
+  rw [aeval_def, cubic_eval, t.eqn, sub_self]
+
+lemma power : ∃ p : PowerBasis K M, p.gen = t.α :=
+  power_of_degree t.α (by rw [t.minpoly_α, cubic_degree, t.degree])
+
+omit [NumberField M] in
+lemma integral_α : IsIntegral ℤ t.α := by
+  refine isIntegral_trans (A := 𝓞 K) _ ⟨_, cubic_mon s.integer, ?_⟩
+  rw [cubic_eval]
+  exact sub_eq_zero.mpr t.eqn
+
+include t in
+lemma discr_value : NumberField.discr M = -(8 ^ 3 * 367) := by
+  obtain ⟨p, h⟩ := t.power
+  rw [discr_of_squarefree p.basis _ (d := -367), s.discr_value, t.degree]
+  · ring
+  · rw [discr_power, h, t.minpoly_α, cubic_discr_norm]
+    norm_num
+  · apply Prime.squarefree
+    rw [Int.prime_iff_natAbs_prime]
+    norm_num
+  · intro i
+    rw [p.basis_eq_pow, h]
+    exact t.integral_α.pow _
+
+lemma absolute_degree (t : Intersection s M) : Module.finrank ℚ M = 6 := by
+  rw [← Module.finrank_mul_finrank ℚ K, s.degree, t.degree]
+
+lemma embed (F : Type) [Field F] (f : K →+* F) (x : F)
+    (hx : x * (x - 1) * (x - f s.b) = f s.b ^ 4) :
+    ∃ g : M →+* F, g.comp (algebraMap K M) = f ∧ g t.α = x := by
+  let := f.toAlgebra
+  obtain ⟨p, hp⟩ := t.power
+  have h : aeval x (minpoly K p.gen) = 0 := by
+    rw [hp, t.minpoly_α, aeval_def, cubic_eval]
+    exact sub_eq_zero.mpr hx
+  exact ⟨(p.lift x h).toRingHom, RingHom.ext (p.lift x h).commutes,
+    by rw [← hp]; exact p.lift_gen ..⟩
+
+end Intersection
+
+end OAI.NumberTheory.BirchSwinnertonDyer.BSD.P5.Surface

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.PrescribedSha",
+  "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.PrescribedSha",
+  "theorem_names": [
+    "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.prescribed_sha"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

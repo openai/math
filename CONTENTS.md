@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**756 manuscripts covering 381 result families.**
+**764 manuscripts covering 382 result families.**
 
 [**Read the overview PDF**](overview.pdf).
 
@@ -9534,6 +9534,87 @@ For every elliptic curve <i>E</i> over ℚ and every integer $`m\ge1`$, we prove
 &emsp;[The Tate conjecture for divisors in positive characteristic](preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf)
 
 We prove the Tate conjecture for divisors on smooth proper varieties over finitely generated fields of positive characteristic. Over finite fields the result holds integrally at every invertible prime. We deduce the full Birch and Swinnerton-Dyer formula and finiteness of the Tate–Shafarevich group for all abelian varieties over global function fields.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+<a name="family-387"></a>**387. The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields.** For every abelian variety <i>A</i> over a number field <i>K</i>, the Taylor series of $`L(A/K,s)`$ at 1 begins in degree $`\mathrm{rank}\,A(K)`$ with the coefficient predicted by Birch and Swinnerton-Dyer. Periods, heights and the integral Selmer complex define a volume in synthetic arithmetic cohomology. Comparison with the Euler product gives the coefficient’s absolute value. Cancellation in sums of Frobenius traces keeps <i>L</i> positive for real $`s>1`$. ([Lean](lean/docs/387.md))
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Artin holomorphy and positive interpolation](preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf)
+
+Let $`K/\mathbb{Q}`$ be finite Galois with group <i>G</i>. Given a real $`h\in C_c^\infty(\mathbb{R}\times G)`$ and a closed half-line <i>I</i>, we construct a nonnegative smooth function <i>P</i> supported in $`I\times G`$. For each irreducible representation of <i>G</i> and each zero of multiplicity <i>m</i> of its completed Artin <i>L</i>-function, the corresponding Fourier matrices of <i>P</i> and <i>h</i> agree through order $`m-1`$. We may prescribe any exponential rate of decay for <i>P</i> and all its derivatives. We also give another proof of Artin holomorphy and the Riemann hypothesis for finite-image representations over all number fields.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Synthetic arithmetic cohomology I. Construction and Riemann–Roch](preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf)
+
+We construct synthetic arithmetic cohomology and prove a Riemann–Roch formula. On two axes the Euler characteristic is the product of the adjusted pole widths minus the energy of the diagonal multiplicity, a sum of squares over Artin zeros. For divisors with either width zero, only $`H^1`$ can contribute, so its length equals that sum. At each finite Galois level we give a sequence of such divisors, chosen without knowing the zeros. The resulting lengths determine the zero divisor of every completed irreducible Artin <i>L</i>-function at that level. For several axes we form a symmetric matrix with the adjusted widths on the diagonal and the square roots of the pair energies off the diagonal. Its determinant is the Euler characteristic whenever the pairs of positive energy form a forest.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Synthetic arithmetic cohomology II. Comparison to Galois cohomology](preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf)
+
+For finite Galois modules over a number field <i>k</i>, Laurent expansion on complexes of synthetic arithmetic sections in two variables recovers the localization maps up to isomorphism in the derived category of diagrams. We use auxiliary finite coefficients and one finite cyclotomic layer per coefficient prime. For an abelian variety $`A/k`$, we embed $`A[p^m]`$ in a larger local module so that exactly the classes in the Kummer image become zero. The resulting Selmer comparison gives finite certificates that specified points in $`A(k)`$ span $`A(k)\otimes_{\mathbb{Z}}\mathbb{Q}`$. We also prove a product formula for local determinants whose defect is the alternating sum of lengths of cone cohomology.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Synthetic arithmetic cohomology III. Periods, heights and regulators](preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf)
+
+We use <i>synthetic arithmetic cohomology</i> to compare the leading coefficients predicted by the Birch and Swinnerton-Dyer conjecture. We give a determinant formula for their ratio when the two abelian varieties over ℚ have the same Mordell–Weil rank and are isogenous over $`\overline{\mathbb{Q}}`$. On an extension of each variety by a split torus we integrate along loops and paths to rational points. The resulting matrix records both the real Néron periods and the height pairing with the dual. At each finite prime the same loops and paths give the rational basis in which we compute the integral determinant of the strict Selmer complex.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over ℚ](preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf)
+
+We prove the Birch and Swinnerton-Dyer leading coefficient formula for every elliptic curve <i>E</i> over ℚ. If <i>E</i> has rank <i>r</i>, take quadratic twists $`T_0,T_1`$ of ranks zero and one. Using exact samples at higher integers, we identify the central value of $`L(E,s)L(T_0,s)^{r-1}/L(T_1,s)^r`$ with a relative volume in synthetic arithmetic cohomology. We also prove that the values $`L(E,m)`$, indexed by ℚ-isogeny classes and integers $`m\ge2`$, are algebraically independent over the field of pure periods.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Synthetic arithmetic cohomology IV. <i>L</i>-functions of abelian varieties](preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf)
+
+We continue the <i>L</i>-function of every abelian variety <i>A</i> over a number field <i>K</i> from its Euler product to $`s=1`$. On every branch reaching 1, the order of vanishing is $`\mathrm{rank}\,A(K)`$ and the absolute value of the leading coefficient is given by the Birch and Swinnerton-Dyer formula. Relative volume comparisons determine the logarithm of this absolute value up to one constant per Galois orbit of simple geometric isogeny classes. We realize the Lie coordinates at all places by a single isomorphism in synthetic arithmetic cohomology. The product formula for its change of volume forces each constant to vanish.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields](preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf)
+
+We prove the Birch and Swinnerton-Dyer conjecture for every abelian variety over a number field. A volume comparison in synthetic arithmetic cohomology gives the central order and the absolute value of the leading coefficient. For Frobenius traces divided by the square root of the norm, we prove a bound $`O(X^{1/2+\varepsilon})`$ for smooth sums over good places of norm comparable to <i>X</i>. This gives a holomorphic Euler logarithm on $`\Re s>1`$, also for Artin twists. For the untwisted <i>L</i>-function the logarithm is real on $`(1,\infty)`$, giving positivity of the leading coefficient.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture](preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf)
+
+Let $`A/K`$ be an abelian variety and $`F/K`$ a finite Galois extension of number fields. For each irreducible complex representation $`\tau`$ of $`\mathrm{Gal}(F/K)`$, the order of $`L(A/K,\tau,s)`$ at 1 equals the multiplicity of $`\tau`$ in $`A(F)\otimes\mathbb{C}`$. Determinants in synthetic arithmetic cohomology give the modulus of the leading coefficient. A general arithmetic formula for its phase remains open. For rational-valued characters, BSD invariants over intermediate fields give the coefficient itself. For a quintic trace kernel, height pairings and Gauss sums give the phases of four derivatives. These characterwise formulas leave the integral equivariant Tamagawa number conjecture open.
+
+For each prime <i>p</i> we realize every finite abelian <i>p</i>-group as $`\text{Ш}(Z/\mathbb{Q})[p^\infty]`$ for some abelian variety $`Z/\mathbb{Q}`$. Fix finitely many abelian varieties over number fields and a sufficiently large prime $`\ell`$. For a positive density of primes $`q\equiv1\bmod\ell`$, all their twists by Dirichlet characters of conductor <i>q</i> and $`\ell`$-power order have nonzero central values. We also prove Kato’s cyclotomic main conjecture for elliptic curves over ℚ at every height-one prime not containing two.
 
 </td>
 </tr></tbody>

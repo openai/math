@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.StrongBSD",
+  "solution_module": "OAI.NumberTheory.EllipticCurve.BSD.MinimalEquation",
+  "theorem_names": [
+    "OAI.NumberTheory.EllipticCurve.BSD.strong_bsd"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

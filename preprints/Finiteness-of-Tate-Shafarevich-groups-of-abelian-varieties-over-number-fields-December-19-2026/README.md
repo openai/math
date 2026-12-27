@@ -8,6 +8,20 @@ The proof uses arithmetic lattice estimates from the [symmetric powers paper](..
 
 See the [Lean guide](../../lean/docs/386.md) for the scope of the formalization.
 
+## Correction (December 25, 2026)
+
+In the proof of [Proposition 18.3 (p. 479)](paper.pdf#page=479), the moderateness bound at $S$ applies only to the station list.
+
+**Original sentence**
+
+> The station and generator lists are moderate at $S$.
+
+**Corrected wording**
+
+> The station list is moderate at $S$. The generator count is at most a fixed power of $e_{18}$, so its logarithm is $O((\log d)^{18})$, which fits the Mid query budget.
+
+The same paragraph now makes explicit that the number of inputs per added operation is moderate at High. The theorem statement is unchanged.
+
 ## Manuscript files
 
 The [LaTeX source](build/main.tex) includes the bibliography. The build uses `glyphtounicode-cmr.tex` from the TeX Live `pdfx` package. From this manuscript directory, rebuild the [PDF](paper.pdf) with pdfLaTeX through latexmk.

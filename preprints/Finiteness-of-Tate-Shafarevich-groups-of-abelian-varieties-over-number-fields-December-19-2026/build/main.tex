@@ -40444,14 +40444,14 @@ Bundled predicates for the generator parameters allow us
 to avoid a separate variable for each lane. The calculations
 giving the output representatives are internal.
 
-To bound the number of queries, observe that expanding a
-formula of depth \(a\) with at most \(b\) inputs per operation
-gives log size \(O((1+a)\log(2+b))\). The station and generator
-lists are moderate at \(S\). For \(b\) moderate we have
-\(\log(2+b)=d^{o(1)}\), so at Mid depth the log size after
-expansion is still Mid. Adding the log counts of stations and
-generators to the maximum log count for a single token
-calculation likewise leaves a Mid bound. All the syntax has
+If each added operation has at most \(b\) inputs, unfolding \(a\)
+levels adds \(O((1+a)\log(2+b))\) to the maximum log size of the
+inputs. The station list is moderate at \(S\). The generator
+count is at most a fixed power of \(e_{18}\), so its logarithm is
+\(O((\log d)^{18})\), which fits the Mid query budget. We can
+take \(b\) moderate at High, so \(\log(2+b)=d^{o(1)}\). Thus at
+Mid depth the maximum log count per token remains Mid after we
+add the log sizes of both lists. All the syntax has
 bounded types. We use the prescribed PP calculation on valid
 data and extend each recipe arbitrarily on invalid syntax.
 In this way we need no simultaneous test of the countably

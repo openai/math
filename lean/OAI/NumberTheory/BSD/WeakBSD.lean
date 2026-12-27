@@ -17,7 +17,7 @@ This file was modified.
 -/
 module
 
-public import Mathlib
+public import OAI.NumberTheory.BSD.FormalConjectures
 import OAI.NumberTheory.BSD.RADCOM
 import OAI.NumberTheory.RankCircuits.LT.Coda
 import OAI.NumberTheory.RankCircuits.XL.Classic.Song
@@ -60,18 +60,6 @@ private theorem lSeries_eq (E : WeierstrassCurve ℚ) [E.IsElliptic]
 end OAI.NumberTheory.BSD
 
 @[expose] public section
-
-namespace HasseWeil
-
-variable {K : Type*} [Field K] [NumberField K]
-
-/-- The $L$-series of `E` has the meromorphic continuation `L` if `L` is meromorphic on
-$\mathbb{C}$ and agrees with `E.LSeries` on $\operatorname{Re} s > 3/2$, where the series
-converges absolutely. -/
-def HasMeromorphicContinuation (E : WeierstrassCurve K) (L : ℂ → ℂ) : Prop :=
-  Meromorphic L ∧ ∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s
-
-end HasseWeil
 
 namespace WeierstrassCurve.Affine
 

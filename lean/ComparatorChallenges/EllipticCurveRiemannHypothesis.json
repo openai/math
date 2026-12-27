@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.EllipticCurveRiemannHypothesis",
+  "solution_module": "OAI.NumberTheory.EllipticCurve.LSeries.CriticalLine",
+  "theorem_names": [
+    "OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

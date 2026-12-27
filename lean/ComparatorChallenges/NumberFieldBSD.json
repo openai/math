@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.NumberFieldBSD",
+  "solution_module": "OAI.AlgebraicGeometry.AbelianVariety.BirchSwinnertonDyer",
+  "theorem_names": [
+    "OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,2840 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{mathtools,amssymb,enumitem}
+\usepackage{xcolor,tikz,needspace,etoolbox}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{19394C}
+\definecolor{marine}{HTML}{065C5A}
+\colorlet{teal}{marine}
+\definecolor{brick}{HTML}{92532A}
+\usepackage[pdfencoding=auto,psdextra,bookmarksnumbered,hidelinks,linktoc=all]{hyperref}
+\usepackage{bookmark}
+\usepackage[figure]{hypcap}
+\hypersetup{pdfauthor={OpenAI},pdflang={en-US},pdfdisplaydoctitle=true,
+ pdftitle={Artin holomorphy and positive interpolation}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=2pt}
+\setcounter{tocdepth}{2}
+\bookmarksetup{depth=2}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2.25em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lemma}[thm]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\tr}{tr}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\urlstyle{same}
+\ifdefined\pdfglyphtounicode
+\input glyphtounicode.tex
+\input glyphtounicode-cmr.tex
+\pdfgentounicode=1
+\fi
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\reservehead}[1]{%
+  \BeforeBeginEnvironment{#1}{\Needspace{3.5\baselineskip}}}
+\forcsvlist{\reservehead}{thm,prop,cor,lemma,definition,example,rem}
+\title[Artin holomorphy and positive interpolation]
+{\large Artin holomorphy and positive interpolation}
+\author{OpenAI}
+\date{}
+\makeatletter
+% Use the first page's extra top space for the author and date.
+\let\article@title\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\article@title}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\editiondate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+  \begingroup\centering
+  \large\authors\par
+  \ifx\editiondate\@empty\else\vskip 4pt\normalfont\normalsize\editiondate\par\fi
+  \endgroup}
+\makeatother
+
+\renewcommand{\thepart}{\Roman{part}}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+% Bold run-in headings, including any inline mathematics.
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}%
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\makeatother
+
+% Links to numbered results in the companion PDFs.
+\newcommand{\inConstruction}[2]{\href{../Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf\##1.#2}{#2}}
+
+\begin{document}
+\pdfbookmark[1]{Title and abstract}{cover}
+
+\begin{abstract}
+Let $K/\Q$ be finite Galois with group $G$. Given a real
+$h\in C_c^\infty(\R\times G)$ and a closed half-line $I$, we
+construct a nonnegative smooth function $P$ supported in $I\times G$.
+For each irreducible representation of $G$ and each zero of
+multiplicity $m$ of its completed Artin $L$-function, the corresponding
+Fourier matrices of $P$ and $h$ agree through order $m-1$.
+We may prescribe any exponential rate of decay for $P$ and all
+its derivatives. We also give another proof of Artin holomorphy
+and the Riemann hypothesis for finite-image representations
+over all number fields.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
+\section{Introduction}\label{sec:intro}
+
+Let $K/\Q$ be a finite Galois extension with group $G$.
+Artin's factorization \cite{Artin24,Artin31}, with all local factors
+as in \cite[Chapter~VII, 10.4 and 12.3]{Neukirch}, gives
+\[
+ \zeta_K(s)=\prod_{\rho\in\widehat G} L_\Q(s,\rho)^{d_\rho},
+ \qquad d_\rho=\dim\rho,
+\]
+where $\widehat G$ indexes the irreducible complex representations
+of $G$. At a zero of the Dedekind zeta function $\zeta_K$ this gives just one relation
+among the orders of the factors. Even a pole of one factor might be
+hidden by zeros of the others. Artin conjectured that the
+$L$-function of every nontrivial irreducible representation is
+entire \cite[discussion following Satz~3]{Artin24}.
+
+We prove Artin's conjecture over every number field and locate
+all the zeros of the completed functions. We write $\Lambda_F(s,V)$
+for the completion of $L_F(s,V)$, with arithmetic Frobenius,
+all ramified Euler factors and the normalization by induction
+to $\Q$ of Section~\ref{sec:explicit}.
+
+\begin{thm}[Artin holomorphy and the Riemann hypothesis]\label{main}
+Let $F$ be a number field, $G_F$ its absolute Galois group and
+$V$ a continuous finite-dimensional complex representation of $G_F$
+with finite image. Write $a=\dim V^{G_F}$. Then
+\[
+                  [s(s-1)]^a\Lambda_F(s,V)
+\]
+is entire, is nonzero at $0$ and $1$, and has all its zeros on
+$\Re s=1/2$. In particular, if $a=0$, both $L_F(s,V)$ and its
+completion $\Lambda_F(s,V)$ are entire.
+\end{thm}
+
+Alp\"oge, an anonymous collaborator and Claude gave Lean proofs
+of Artin's holomorphy conjecture and the Riemann hypothesis for
+Dedekind zeta functions~\cite{AlpAnn,AlpLean}. Together these results
+imply the Riemann hypothesis for Artin $L$-functions by the
+factorization above. The original exercises in \cite[Part~I]{Nelson}
+describe a deduction of holomorphy from the Dedekind result and a prime sum inequality.
+The Dedekind result alone locates the zeros and possible poles
+in the strip \cite[Theorem~1.1 and Corollary~1.2]{ERH}.
+We make no claim of priority for Theorem~\ref{main}.
+
+\subsection{Synthetic arithmetic cohomology}
+
+Positive interpolation enters the proof of the strong Birch and
+Swinnerton-Dyer conjecture when we extend the definition of
+arithmetic sections from one class of divisors to another.
+
+Suppose we knew the spaces of sections for some divisors on a
+smooth projective curve $C$. How could we recover $H^0(C,D)$ for
+another divisor $D$? It suffices to know the spaces for $D+p$
+and $D+q$, where $p,q$ are effective with disjoint supports.
+In the function field of~$C$ we have
+\begin{equation}\label{eq:intersection}
+ H^0(C,D)=H^0(C,D+p)\cap H^0(C,D+q).
+\end{equation}
+No extra pole is allowed in both spaces.
+
+\Needspace{7\baselineskip}
+On a product of two arithmetic axes, the multiplicities of a
+divisor $D$ along translates of the diagonal specify a \emph{seam}
+$a(x,g)$~\cite[Definition~\inConstruction{theorem}{2.3}]{II}. Here $x=x_1-x_2$ for the real
+coordinates $x_i$, and $g=g_1g_2^{-1}$ for the Galois labels $g_i$.
+The seam is \emph{null} if the Fourier matrices of $f(x,g)=e^{x/2}a(x,g)$
+vanish at the Artin zeros. We first construct the synthetic
+arithmetic sections $\Gamma_{\mathrm{arith}}(D)$ for null $a$
+and sufficiently large pole bounds~\cite[Theorem~\inConstruction{theorem}{10.4}]{II}.
+
+For a general seam, prescribe a half-line and find nonnegative
+functions $P,P'$ supported there that interpolate the matrices
+of $-f,f$ respectively at the zeros. Then $a+e^{-x/2}P$ is null.
+The effective correction $e^{-x/2}P$ is itself bounded above by
+a null divisor, $e^{-x/2}(P+P')$. Doing this on two disjoint
+half-lines gives two effective divisors to play the roles of
+$p,q$ in~\eqref{eq:intersection}, with disjoint null majorants.
+For sufficiently large pole bounds the intersection recovers
+$\Gamma_{\mathrm{arith}}(D)$~\cite[Lemmas~\inConstruction{theorem}{11.16} and~\inConstruction{theorem}{12.12}]{II}.
+A finite \v{C}ech complex of these sections then computes
+cohomology at arbitrary twists~\cite[Lemma~\inConstruction{theorem}{11.9} and Section~\inConstruction{section}{12}]{II}.
+
+\subsection{Positive interpolation}
+
+\begin{definition}[Fourier matrices]\label{def:matrix}
+Give $G$ uniform probability measure $dg$, and choose unitary models
+of the representations $\rho\in\widehat G$. For a function $h$ on
+$\R\times G$ we write
+\[
+ F_\rho(s;h)=\int_{\R\times G}e^{(s-1/2)x}h(x,g)\rho(g)^{-1}\,dx\,dg
+\]
+where the integral converges absolutely. At $s_y=1/2+iy$ this
+is the \emph{Fourier matrix} of $h$ at $(\rho,y)$.
+We abbreviate it to $F_\rho(s_y)$ when the test is understood.
+\end{definition}
+
+\begin{thm}[Positive interpolation on a half-line]\label{halfline}
+Let $K/\Q$ and $G$ be as above. Fix a closed half-line $I\subset\R$
+and $B>0$. For every real $h\in C_c^\infty(\R\times G)$ there
+is a nonnegative $P\in C^\infty(\R\times G)$ supported in $I\times G$
+with $\partial_x^jP(x,g)=O_j(e^{-B|x|})$ for every $j\ge0$.
+For each $\rho\in\widehat G$ and every zero $s_\gamma$ of
+$\Lambda_\Q(s,\rho)$ of order $m$,
+\[
+  F_\rho^{(l)}(s_\gamma;P)=F_\rho^{(l)}(s_\gamma;h)
+                     \qquad (0\le l<m),
+\]
+where we differentiate with respect to $s$.
+\end{thm}
+
+For example, take $G$ trivial and apply Theorem~\ref{halfline} to
+$h=-\varphi$, where $\varphi$ is a nonzero nonnegative smooth
+bump. We obtain a nonnegative smooth function $P$, supported
+arbitrarily far to the right of $\varphi$, such that the transform
+of $\varphi+P$ vanishes at every nontrivial zeta zero to at least
+its multiplicity. We can prescribe any exponential rate of decay
+for $P$, but its support must be unbounded (Example~\ref{ex:bump}).
+
+Corollary~\ref{artinjets}, used in~\cite[Theorem~\inConstruction{theorem}{5.13}]{II},
+allows exponentially decreasing $h$ and more general support
+sets for $P$.
+
+\subsection{Detecting the order of one Artin factor}
+
+The factorization of $\zeta_K$ weights each order by the dimension
+of the representation. We can vary the weights by labeling
+intervals in the explicit formula. Separate two intervals by
+$t$ and label the moving one by $g\in G$. A zero or pole at $s$
+contributes a multiple of $e^{(s-1/2)t}$ to the normalized
+cross term~\eqref{oneband}. The arithmetic inequality
+from~\cite[Section~3.6.11]{H} bounds the sum below by $-C(1+t)$.
+After adding $C(1+t)$, each label's sum is nonnegative and
+therefore at most $|G|$ times the mean.
+
+In the mean only the trivial character survives. Since $\zeta$
+has no real zero in the open strip, Landau's argument as used by
+Liu~\cite[Lemma~7.1]{Liu} gives convergence of the Laplace integral
+of the mean throughout the right half-plane. The bound by the mean
+gives the same convergence for each label separately. For
+$1/2<\Re s<1$, the residue at $s-1/2$ in a character component
+is a nonzero multiple of the order of the corresponding Artin
+factor at $s$. Holomorphy of the integral forces this residue
+to vanish. Reflection gives the same conclusion on the other
+side of the line in the strip (Proposition~\ref{location}).
+
+\Needspace{9\baselineskip}
+To determine the signs on the line we repeat intervals at times
+$t_i$ when the phases $e^{i\gamma t_i}$ return close to their
+initial values on a prescribed finite set of ordinates $\gamma$.
+These returns have bounded gaps. With amplitudes $b_i$ comparable
+to $1/t_i$ we may therefore make $A=\sum_i b_i$ arbitrarily large.
+Upon dividing the test by $A$, the error bound for the Weil form
+in Corollary~\ref{bands} tends to zero because
+\[
+        \frac{1+\sum_i t_i b_i^2}{A^2}
+          \ll \frac{1+\sum_i b_i}{A^2}
+          =\frac{1+A}{A^2}.
+\]
+This gives positivity on limits of nonnegative sums of translates
+(Proposition~\ref{recurrence}). A nonnegative character weight
+adapted from Alp\"oge and collaborators
+\cite[original ART~3, Definition~3.3.1]{Nelson} isolates one
+representation at one ordinate together with its conjugate.
+Their common order must therefore be nonnegative.
+
+A nonnegative interpolant need not preserve the integral of
+$h$, which may be negative. This integral is the Fourier datum
+of the trivial type at ordinate zero, absent from our constraints
+because $\zeta(1/2)\ne0$. In the character test this freedom
+lets us add a constant to make the weight nonnegative. For exact
+interpolation in Section~\ref{sec:exact}, we interpolate nearby
+zeros together, then add a positive majorant common to all
+labels and invisible at every nonzero ordinate in the data.
+We cut off inside the prescribed set and interpolate the
+discarded tails. This iteration converges with all derivatives,
+giving a function with both the exact jets and the required support.
+
+\subsection{Classical results on Artin holomorphy}
+
+Artin introduced his factors in~\cite{Artin24} and developed the
+local induction law in~\cite{Artin31}. His reciprocity law~\cite{Recip}
+and Hecke's theory~\cite{Hecke} give holomorphy for nontrivial linear
+characters, and hence for irreducibles induced from them.
+For the later adelic proof of the analytic continuation see Tate~\cite{Tate}.
+Brauer's induction theorem~\cite{Brauer} expresses every character
+as an integral combination of characters induced from linear
+characters of subgroups. Negative coefficients put Hecke
+functions in the denominator. This explains both the meromorphic
+continuation and the question about cancellation at their zeros.
+
+Automorphy gives a different way to control the individual factors.
+For two-dimensional representations with tetrahedral projective
+image, Langlands constructed a cuspidal realization. He also
+treated some octahedral cases~\cite[argument leading to
+Theorem~3.3 and Theorems~3.3--3.5]{Langlands}. For Tunnell's
+completion of the octahedral case~\cite{Tunnell} see the account
+over $\Q$ on p.~1 (PDF p.~2) of the linked version of~\cite{BDST}.
+
+For odd two-dimensional representations, the correspondence with modular
+forms of weight one led beyond solvable image. Deligne and Serre
+showed that every cuspidal
+newform of weight one has the same $L$-function as an odd
+irreducible Artin representation~\cite[Theorems~4.1 and~4.6]{DS}.
+In the converse direction over $\Q$, Buzzard, Dickinson,
+Shepherd-Barron and Taylor proved modularity in the icosahedral
+case when the projective representation is unramified at $2$ and
+$5$ and the projective image of Frobenius at $2$ has order three
+\cite[Theorem~A]{BDST}. Khare reduced the odd irreducible case
+of dimension two to Serre's conjecture, as explained after
+\cite[Theorem~0.3]{PS}. Khare and Wintenberger obtained the
+conclusion in~\cite[Corollary~10.2(ii)]{KW}. Pilloni and Stroh
+treated totally odd irreducible representations of dimension two
+with finite image over totally real fields~\cite[Theorem~0.3]{PS}.
+
+\Needspace{31\baselineskip}
+\pdfbookmark[1]{Contents}{i.contents}
+\tableofcontents
+
+\section{The explicit formula with signed orders}\label{sec:explicit}
+
+We shall apply the explicit formula twice, first to locate the
+divisor and then to determine the signs of its multiplicities.
+For the first application it matters that a pole anywhere in the
+open strip contributes a negative order.
+
+\subsection{Artin formalism}
+Fix $K/\Q$ as in the introduction, put $d=|G|$ and denote by
+$V_\rho$ the space of $\rho\in\widehat G$. Write $\chi_\rho=\tr\rho$.
+For each prime $p$ choose a place $v\mid p$ of $K$. Write $I_v$ for inertia and $h_v$
+for a lift of arithmetic Frobenius in the decomposition group.
+For $\Re s>1$ put
+\[
+ L_\rho(s)=\prod_p\det(1-p^{-s}\rho(h_v)\mid V_\rho^{I_v})^{-1},
+ \qquad \Lambda_\rho(s)=Y_\rho(s)L_\rho(s),
+\]
+where, for Artin conductor $N_\rho$ and dimensions $d_\rho^\pm$ of the
+two eigenspaces of complex conjugation,
+\[
+ Y_\rho(s)=N_\rho^{s/2}\Gamma_{\R}(s)^{d_\rho^+}
+                           \Gamma_{\R}(s+1)^{d_\rho^-},
+ \qquad \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2).
+\]
+For $V$ over $F$ as in Theorem~\ref{main}, we normalize the
+completion by induction to $\Q$.
+For a place $w\mid p$ of $F$ of residue degree $f_w$, the
+embeddings at $w$ form $f_w$ inertia orbits. In the induced
+representation, taking inertia invariants leaves one copy of
+$V^{I_w}$ per orbit. Arithmetic Frobenius cycles the copies,
+returning by Frobenius at $w$. Thus the determinant for this
+cycle is the local determinant over $F$ with variable
+$p^{-f_ws}$, also at ramified primes
+\cite{Artin31}, \cite[Chapter~VII, Proposition~10.4(iv)]{Neukirch}.
+At a real place we use $\Gamma_{\R}(s)$ on the even subspace
+and $\Gamma_{\R}(s+1)$ on the odd subspace for complex conjugation.
+At a complex place the two embeddings give
+$\Gamma_{\R}(s)\Gamma_{\R}(s+1)=2(2\pi)^{-s}\Gamma(s)$
+per dimension. The conductor of the induction is
+$|D_F|^{\dim V}$ times the absolute norm of the conductor ideal,
+where $D_F$ is the field discriminant
+\cite[Chapter~VII, 11.7(iii), 11.11 and 12.2--12.3]{Neukirch}.
+
+Brauer induction~\cite{Brauer}, \cite[Section~10.5]{Serre}, \cite[Chapter~VII, Theorem~10.3]{Neukirch}
+expresses $\chi_\rho$ as an integral combination of characters
+induced from linear characters of subgroups. For each linear
+character take the abelian extension of the fixed field cut out
+by its kernel. Reciprocity sends uniformizers at unramified
+places to arithmetic Frobenius. Using the conductor of the
+character itself gives the primitive Hecke function. At a place
+where inertia acts nontrivially the local factor is one. Where
+the character is unramified we retain its Euler factor even if
+the original extension ramifies there
+\cite[Chapter~VII, 10.6 and the following remark, 11.10 and 12.5]{Neukirch}.
+Thus $\Lambda_\rho$ is a product with integer exponents of
+completed primitive finite-order Hecke $L$-functions over
+intermediate fields. In particular
+\begin{equation}\label{fe}
+ \Lambda_\rho(s)=\epsilon_\rho\Lambda_{\bar\rho}(1-s),\qquad
+ \Lambda_{\bar\rho}(\bar s)=\overline{\Lambda_\rho(s)},\qquad
+ |\epsilon_\rho|=1 .
+\end{equation}
+Here $\bar\rho$ denotes the conjugate type.\par For the functional equation see Hecke
+on ordinary ideal class characters~\cite[1917, \S4, pp.~315--316]{Hecke} and on the other primitive
+characters~\cite[Zweite~Mitteilung, \S6, (44)--(45), pp.~33--35]{Hecke}, and Tate~\cite[Sections~4.4--4.5]{Tate}.
+For the continuation, poles and passage to the Artin equation see~\cite[Chapter~VII, Theorem~5.9, Corollary~8.6 and Theorem~12.6]{Neukirch}.
+Among the Hecke factors only those for trivial characters have
+poles, simple at $0$ and $1$.
+After clearing their poles, the completed Hecke factors are entire
+of order one, as recalled in~\cite[Section~2B, p.~1141]{TZ}.
+Indeed splitting the theta integral at one and removing the
+constant terms bounds the result on $|s|\le R$ by
+$(1+R)^{O(1)}\Gamma(C(R+1))$ for a sufficiently large $C$.
+Stirling's formula on the positive real axis gives the lower bound
+for the order.
+
+\Needspace{11\baselineskip}
+\begin{lemma}[Boundary orders and zero count]\label{lem:boundary}
+Write $n_\rho(s)=\ord_s\Lambda_\rho$. Outside $0<\Re s<1$
+the only divisor points of the completions are simple poles of
+the trivial representation at $0$ and $1$. For $T\in\R$,
+\begin{equation}\label{count}
+  \sum_\rho\sum_{T\le\Im s\le T+1}|n_\rho(s)|\ll_K\log(2+|T|),
+\end{equation}
+where the inner sum runs over distinct divisor points in the open
+strip. The same bound holds for the total number of zeros with
+multiplicity of the individual Hecke factors in fixed Brauer
+expressions, before cancellation.
+\end{lemma}
+
+\begin{proof}
+A Dedekind zeta function $\zeta_E$ has a simple pole at $1$.
+For nonvanishing on $\Re s=1$ we use the argument of Mertens
+described in~\cite[p.~176, Exercise~4 and pp.~192--193]{MV}.
+Indeed
+\[
+ \zeta_E(\sigma)^3|\zeta_E(\sigma+it)|^4
+                       |\zeta_E(\sigma+2it)|\ge1\quad(\sigma>1)
+\]
+by $3+4\cos u+\cos(2u)\ge0$ in the Euler logarithm. A zero at
+$1+it$, $t\ne0$, would make the left side tend to zero.
+For a linear character over an intermediate field $B$, take
+$E/B$ to be the abelian extension it cuts out. In the factorization
+of $\zeta_E$ the trivial factor $\zeta_B$ accounts for the simple
+pole. All the other factors are entire, so none can vanish at $1$
+or elsewhere on the boundary. If
+$\chi_\rho=\sum_j a_j\operatorname{Ind}_{H_j}^G\lambda_j$
+is the Brauer expression, the order at $1$ is therefore
+\[
+ -\sum_j a_j\langle\lambda_j,\one\rangle_{H_j}
+ =-\langle\chi_\rho,\one\rangle_G=-\dim V_\rho^G .
+\]
+Here the middle equality is Frobenius reciprocity. Absolute
+convergence in $\Re s>1$ and reflection by~\eqref{fe} give the
+rest of the boundary assertion, including the same order at $0$.
+
+For a pole-cleared Hecke factor the real part of its logarithmic
+derivative at $2+iT$ is a constant plus
+\[
+ \sum_{\beta+i\gamma}
+ \frac{2-\beta}{(2-\beta)^2+(T-\gamma)^2}.
+\]
+This follows from Hadamard factorization. The real parts of the
+genus-one correction terms are absolutely summable since
+$0<\beta<1$ and $\sum |\beta+i\gamma|^{-2}<\infty$.
+The Euler expansion and Stirling's formula bound the logarithmic
+derivative by $O_K(\log(2+|T|))$. Each summand is positive and
+bounded below by an absolute positive constant if $|T-\gamma|\le1$.
+This proves the count for each Hecke factor. Summing with the
+absolute Brauer coefficients gives~\eqref{count}.
+\end{proof}
+
+\subsection{The Weil form}
+
+After his criterion for Hecke functions~\cite{Weil}, Weil gave
+a joint criterion for Artin holomorphy and the Riemann hypothesis
+for the Artin--Hecke functions of a relative Weil group.
+He required positivity on convolution squares in the explicit
+formula~\cite[Sections~13--16]{Weil2}. For finite-image
+representations we start with the signed orders, allowing
+poles anywhere in the open strip. To distinguish the coefficients
+at a common divisor point we give each one a weight depending
+on a Fourier matrix. Chen~\cite[Theorem~2.1]{ChenEquiv} gives
+a signed explicit formula under a critical-line hypothesis.
+For its relation to the arithmetic height inequality over
+totally imaginary fields, see~\cite[Proposition~2.3]{ChenEquiv}.
+
+\begin{definition}[Signed Weil form]\label{def:weil}
+Let $f$ be real, compactly supported on $\R\times G$ and of
+bounded variation in $x$ at each label. With $F_\rho(s)=F_\rho(s;f)$
+as in Definition~\ref{def:matrix}, put
+\[
+ H_\rho(s)=\tr\!\left(F_\rho(s)F_\rho(1-\bar s)^*\right),
+\]
+where the star denotes adjoint. The \emph{signed Weil form} is
+\begin{equation}\label{W}
+                     \W(f)=\frac12\sum_{\rho,s}n_\rho(s)H_\rho(s).
+\end{equation}
+We sum over $\rho\in\widehat G$ and the distinct divisor points
+in the open strip for each $\rho$.
+\end{definition}
+
+The functions $F_\rho,H_\rho$ are entire. The trace is independent
+of the unitary model, and on the line
+$H_\rho(s_y)=\norm{F_\rho(s_y)}_{\HS}^2$ with
+$\norm{A}_{\HS}^2=\tr(AA^*)$. In bounded vertical strips,
+integration by parts gives $F_\rho(s)=O_f((1+|\Im s|)^{-1})$.
+Hence the sum in~\eqref{W} converges absolutely by~\eqref{count}.
+Conjugation $(\rho,s)\mapsto(\bar\rho,\bar s)$ pairs conjugate
+summands, so $\W(f)$ is real.
+
+\begin{definition}[Frobenius law]\label{def:law}
+For a prime $p$ and $k\ge1$ choose $v\mid p$ uniformly and then
+choose $h$ uniformly from $h_v^k I_v$. Denote expectation for
+this \emph{Frobenius law} by $\EE_{p,k}$.
+\end{definition}
+
+The coset is independent of the lift $h_v$, since $h_v$
+normalizes $I_v$. Conjugation permutes the places and transports
+the cosets, so the law is conjugation invariant. At an unramified
+prime we obtain a uniformly conjugated $k$th power of Frobenius.
+At a ramified prime we average over inertia after taking the power.
+
+\begin{prop}[Signed explicit formula]\label{explicit}
+Let $f$ be as in Definition~\ref{def:weil}. Denote its two masses by
+$m_\pm=\int_{\R\times G} e^{\pm x/2}f(x,g)\,dx\,dg$. Then
+\begin{align}
+\W(f)
+={}& m_+m_-+
+  \sum_\rho\int_\R H_\rho(s_y)\Re\frac{Y_\rho'}{Y_\rho}(s_y)
+                                               \frac{dy}{2\pi}\notag\\
+ &-\sum_{p,\,k\ge1}\frac{\log p}{p^{k/2}}
+  \int_{\R\times G} f(x,g)\,\EE_{p,k} f(x+k\log p,hg)\,dx\,dg.
+ \label{ef}
+\end{align}
+\end{prop}
+
+\begin{proof}
+We use Weil's contour argument \cite{Weil}, \cite[Sections~13--16]{Weil2}.
+For the Frobenius correlation under the Riemann hypothesis for
+Dedekind zeta functions, see \cite[original ART~4, Proposition~4.1.1]{Nelson}.
+Here we keep the ramified terms and do not yet know the location
+of the divisor. Integrate $H_\rho\Lambda_\rho'/\Lambda_\rho$
+counterclockwise around a rectangle with vertical sides $-1$ and $2$,
+dividing by $2\pi i$. Choose heights tending to $+\infty$ and
+$-\infty$, each at distance $\gg_K1/\log(2+|T|)$ from all Hecke
+zero ordinates in the chosen expressions. Lemma~\ref{lem:boundary}
+before cancellation permits this choice in every distant unit
+interval by excluding short intervals around the ordinates.
+On a horizontal side, subtract the logarithmic
+derivative at $2+iT$ in the Hadamard expansion of each pole-cleared
+factor. The difference is $O_K(\log^2(2+|T|))$ for the sum over
+$|\gamma-T|\le1$. The other summands are
+$O((T-\gamma)^{-2})$ each and contribute $O_K(\log(2+|T|))$.
+The horizontal integrals therefore vanish.
+
+The two endpoint residues of the trivial type are
+$-H_{\one}(0)=-m_-m_+$ and $-H_{\one}(1)=-m_+m_-$. Moving them
+to the side of the contour integrals gives the first term
+of~\eqref{ef} after division by two.
+Reflection of the left integral by~\eqref{fe} gives another right
+integral. After summing over types it is identical to the first,
+since $H_{\bar\rho}(1-s)=H_\rho(s)$ by reality of $f$ and invariance
+of trace under transposition.
+Thus $\W(f)-m_+m_-$ is the sum of the integrals on $\Re s=2$.
+
+Split off $Y'_\rho/Y_\rho$ and expand $L'_\rho/L_\rho$ on this
+line. The expansion is absolutely integrable against $H_\rho$.
+Shift the completion term and each individual prime-power term
+to $\Re s=1/2$. No poles are crossed. Conjugation pairs the
+completion terms for $(\rho,y)$ and $(\bar\rho,-y)$, so we may
+take the real part of the multiplier there.
+
+For $w=k\log p$ the transform of $f(x+w,hg)$ on the critical
+line is $e^{-iyw}F_\rho(s_y)\rho(h)$. Averaging over $I_v$
+projects onto $V_\rho^{I_v}$. Averaging over places then gives
+a scalar by Schur's lemma, and taking its trace gives
+\[
+   \EE_{p,k}\rho(h)=
+   \frac{\tr(\rho(h_v)^k\mid V_\rho^{I_v})}{d_\rho}\Id .
+\]
+Use Plancherel with the shifted function in the first slot of
+$\tr(AB^*)$. In finite-group
+Plancherel the weight is $d_\rho$. Indeed, expanding the two
+matrices gives the kernel
+$\sum_\rho d_\rho\tr\rho(g^{-1}g')=d\one_{\{g=g'\}}$
+of inversion for probability Haar measure
+\cite[Section~6.2, Proposition~11]{Serre}. This weight cancels
+the denominator above. Ordinary Fourier Plancherel now gives
+\begin{align*}
+ &\int_{\R\times G} \EE_{p,k} f(x+w,hg)\, f(x,g)\,dx\,dg\\
+ &\hspace{2em}=
+ \sum_\rho \tr\!\left(\rho(h_v)^k\mid V_\rho^{I_v}\right)
+       \int_\R e^{-iyw} H_\rho(s_y)\,\frac{dy}{2\pi}.
+\end{align*}
+The trace on the right multiplied by $\log p$ is the coefficient
+of $p^{-ks}$ in $-L'_\rho/L_\rho$, with no conjugation. This
+gives the last term of~\eqref{ef}. Only finitely many correlations
+are nonzero by compact support, so this calculation uses the
+Euler expansion only on the initial line.
+\end{proof}
+
+\subsection{The Heilbronn character}
+
+In Section~\ref{sec:location} we shall need the signed orders
+$n_\rho(s)$ for fixed $s$ and varying $\rho$. Since $Y_\rho$
+is regular and nonvanishing in the open strip, these are the
+coefficients of the following virtual character.
+
+\begin{definition}[Heilbronn character]\label{def:heilbronn}
+For $0<\Re s<1$ the \emph{Heilbronn character} of $K/\Q$ at $s$ is
+\[
+   \Theta_s=\sum_{\rho\in\widehat G}
+             \big(\ord_s L_\Q(\cdot,\rho)\big)\chi_\rho ,
+\]
+where a pole has negative order.
+\end{definition}
+
+Heilbronn~\cite[Section~2, pp.~871--872]{Heilbronn} introduced this
+virtual character in the study of real simple zeros.
+For its general form see \cite[preprint, (2.4)]{Booker}.
+
+We adapt Stark's argument for a simple zero~\cite[proof of
+Theorem~3, (20)--(21), pp.~144--145]{Stark}.
+For a cyclic subgroup $H$ and a character $\lambda$ of degree one,
+Frobenius reciprocity and induction give
+\[
+ \langle\Theta_s|_H,\lambda\rangle_H
+ =\ord_s L_{K^H}(\cdot,\lambda)\ge0 .
+\]
+Indeed the Hecke function on the right is holomorphic in the
+strip. Thus the restriction is an actual character. Taking
+$H=\langle h\rangle$ gives
+$|\Theta_s(h)|\le\Theta_s(1)=\ord_s\zeta_K$.
+Squaring and averaging over $h$, we obtain by character orthogonality
+the bound attributed to Foote and Murty~\cite{FM} in
+\cite[preprint, (2.6)]{Booker},
+\[
+ \sum_{\rho\in\widehat G}\big(\ord_s L_\Q(\cdot,\rho)\big)^2
+                      \le (\ord_s\zeta_K)^2 .
+\]
+Away from the zeros of $\zeta_K$ all orders vanish.
+At a multiple zero this bound can leave the signs undetermined.
+Theorem~\ref{main} gives nonnegative orders in every case.
+
+\section{The arithmetic inequality for intervals}\label{sec:arithmetic}
+
+In~\eqref{ef} the prime sum occurs with a minus sign. We need
+an upper bound for its unramified part in terms of the pole term.
+We first write these two quantities in the coordinates used for
+the arithmetic comparison in \cite[Section~3.6.11]{H}.
+
+\subsection{Overlaps at prime powers}
+
+\begin{definition}[Labeled profiles]\label{def:profile}
+A \emph{labeled profile} consists of a real function $D$ of bounded
+variation and compact support in $(0,\infty)$ and a label $g_0\in G$.
+It gives the test $e^{-x/2}D(e^x)\one_{\{g=g_0\}}$ on $\R\times G$.
+We use the Mellin transform
+\[
+ M_D(s)=\int_0^\infty D(u)u^{-s}\frac{du}{u},\qquad
+ \ell_D=M_D(0),\qquad \mu_D=M_D(1).
+\]
+\end{definition}
+
+Substitution of $u=e^x$ gives
+\[
+ m_+=\ell_D/d,\qquad m_-=\mu_D/d,\qquad
+ F_\rho(s)=d^{-1}M_D(1-s)\rho(g_0)^{-1}.
+\]
+Alp\"oge and collaborators
+\cite[original ART~2, Definition~2.1.1 and Theorem~2.3.1]{Nelson}
+sum over labels with weight one. Passing to probability measure on $G$
+divides each mass by $d$ and the unramified prime form by $d$.
+For a list $(D_i,g_i)$ write $\ell_i=\ell_{D_i}$ and $\mu_i=\mu_{D_i}$.
+
+\begin{definition}[Pair contributions]\label{def:pair}
+For $j<i$ define the \emph{pole term} $P_{ji}$ and the
+\emph{unramified overlap} $C_{ji}$ by
+\begin{align}
+ P_{ji}&=\ell_j\mu_i+\ell_i\mu_j,\notag\\
+ C_{ji}&=\sum_{\substack{p\ \mathrm{unramified\ in}\ K\\ k\ge1}}
+  (\log p)\,\EE_{p,k}\one_{\{g_i=hg_j\}}
+  \int_0^\infty D_j(u)D_i(p^ku)\frac{du}{p^ku^2}
+       \qquad (j<i).\label{coll}
+\end{align}
+\end{definition}
+
+Suppose the intervals supporting the profiles are disjoint and
+ordered from left to right. A positive shift $k\log p$ can then
+take a point of interval $j$ only to the right. The two factors
+$e^{-x/2}$ and $e^{-(x+k\log p)/2}$, together with
+$p^{-k/2}\,dx$, give $du/(p^ku^2)$. Thus the pair contributes
+$P_{ji}/d^2-C_{ji}/d$ to the pole and unramified terms of~\eqref{ef}.
+
+\begin{example}[Splitting in a quadratic field]\label{ex:split}
+Let $K$ be quadratic and take indicator profiles on
+$(1,3/2)$ and $(3,9/2)$, with labels $1$ and $g$. Suppose $3$
+is unramified. Its $k=1$ term in~\eqref{coll} is zero unless
+$g$ is the Frobenius at $3$, in which case it is
+\[
+     (\log 3)\int_1^{3/2}\frac{du}{3u^2}=\frac{\log 3}{9}.
+\]
+Thus the label at which the overlap is recorded tells us whether
+$3$ splits. The scalar calculation is that of
+\cite[Example~3.134, p.~268]{H}.
+\end{example}
+
+\subsection{A lower bound for the Weil form}
+
+The following consequence of \cite[pp.~269--271]{H} is the
+arithmetic input. The number of intervals will grow in the proof
+of positivity, so it is essential that the implicit constants
+remain fixed.
+
+\begin{prop}[Separated intervals]\label{arith}
+There is a fixed positive multiple $D_0$ of an interval indicator,
+with endpoint ratio less than $2$, labeled by $g_0=1$. Let $t_1<\cdots<t_N$ be any finite list of real numbers
+with $t_1$ sufficiently large and $t_{i+1}-t_i\ge3$. For each
+$i=1,\ldots,N$ choose a power of two $m_i$ and put
+\[
+ b_i=m_i e^{-t_i/2},\qquad
+       t_i^3\le m_i\le 2e^{t_i/2}.
+\]
+One can choose $0<\theta_i<e^{-5t_i}$ depending only on $(t_i,m_i)$
+so that, setting
+\[
+       D_i(u)=m_i\one_{(1-\theta_i,\,3/2+\theta_i)}(e^{-t_i}u),
+\]
+one has, for every assignment of the moving labels $g_i$,
+\begin{equation}\label{arithbound}
+ \sum_{0\le j<i} (P_{ji}/d-C_{ji})
+                  \ge -C\left(1+\sum_{i\ge1}t_i b_i^2\right).
+\end{equation}
+The constant $C$ and the starting threshold depend only on $K$, a fixed
+integral basis and the choice of $D_0$. They are independent of
+the length of the list and of all the moving labels.
+\end{prop}
+
+We first derive the bound used in the rest of the paper, then
+prove Proposition~\ref{arith} in Section~\ref{sub:uniformity}.
+
+\begin{cor}[Interval tests]\label{bands}
+For the functions
+\[
+       f(x,g)=e^{-x/2}\sum_{i\ge0} D_i(e^x)\one_{\{g=g_i\}}
+\]
+of Proposition~\ref{arith}, we have
+\begin{equation}\label{boundW}
+                   \W(f)\ge -C'\left(1+\sum_{i>0}t_i b_i^2\right).
+\end{equation}
+With a single moving interval one may replace $\theta_1$ by zero.
+\end{cor}
+
+\begin{proof}
+In~\eqref{ef} the cross terms of $m_+m_-$ are $P_{ji}/d^2$.
+Its diagonal terms are nonnegative. The unramified prime terms
+are $-C_{ji}/d$ with no diagonal terms since every endpoint ratio
+is less than $2$. By Cauchy--Schwarz and geometric summation,
+the ramified terms are $O_K(\norm{f}_2^2)$. The real parts of
+the completion multipliers are bounded below by continuity and
+Stirling's formula. Plancherel bounds their negative contribution
+by $O_K(\norm{f}_2^2)$ as well. Disjoint supports give
+$\norm{f}_2^2=d^{-1}\sum_i m_i\mu_i\ll 1+\sum_{i>0} b_i^2$,
+where $m_0$ denotes the fixed value of $D_0$ on its interval.
+Thus~\eqref{arithbound}, divided by $d$, gives~\eqref{boundW}.
+
+With one moving interval, shrink it \emph{in the arithmetic
+inequality}. This can only decrease $C_{01}$ and costs
+$O_{D_0}(m_1\theta_1)$ in $P_{01}$. The preceding argument then
+applies unchanged. For long lists we keep the enlarged intervals. A small
+change in $\mu_j$ from shrinking an early interval could be
+multiplied in $P_{ji}$ by an arbitrarily large $\ell_i$.
+\end{proof}
+
+\subsection{Uniformity in the number of intervals}\label{sub:uniformity}
+
+We prove Proposition~\ref{arith}. The display just before the
+average over branches in \cite[Section~3.6.11, p.~271]{H} reads
+in our notation
+\[
+  0\le X_0+\sum_{0\le j<i}(P_{ji}/d-C_{ji})
+         +O\Big(\sum_{i>0} t_i b_i^2+e^{-t_1/3}\Big).
+\]
+The branches are the labels $g_i$, and $X_0$ is an excess height
+for the fixed interval. We explain the choice that bounds $X_0$
+independently of the size of the auxiliary box. We also give the
+estimates leading to this display, to check uniformity before the
+average. We use only the arithmetic part of the comparison, which
+precedes the identification of the averaged sum with a sum over
+Dedekind zeros.
+
+\paragraph{The quantities in the comparison.}
+The overlap $(\log 3)/9$ in Example~\ref{ex:split} illustrates
+the local quantity we must recover. At an unramified prime $p$,
+projected differences of algebraic integers satisfy a divisibility
+condition at $u$ and $p^ku$ in the same component when the labels
+match under the $k$th power of Frobenius. Integrating the resulting
+valuation lengths gives precisely the measure
+$(\log p)\,du/(p^ku^2)$ in~\eqref{coll}.
+
+We observe the differences $x_0-x_i$ of tuples of algebraic
+integers in order of increasing $i$. Local divisibility gives
+an upper bound for the entropy left in $x_0$, and counting what
+the differences reveal gives a lower bound. At step $i$ we
+apply the local digit estimate once to the whole vector. The
+valuation lengths add over all earlier intervals meeting the
+orbit. Any shortfall in the entropy of the digits is subtracted
+only once at this prime, however many such intervals there are.
+
+We recall the construction in~\cite[Section~3.4.1]{H}.
+Fix an oriented horizontal axis with unit vector in the Euclidean
+base. The auxiliary coordinates lie in tripods, each consisting
+of three rays joined at zero. An \emph{apartment} is the product
+of the base with two rays in each of finitely many tripods,
+the other coordinates being zero~\cite[Definition~3.1]{H}.
+
+\begin{definition}[Configurations and sensors]\label{def:config-sensors}
+Let $\ell$ range over a finite nonempty alphabet $A$.
+A \emph{configuration} records functions of $\ell$ at finitely
+many points. Together the records must distinguish the letters.
+If $r_x$ is the tuple recorded at $x$, the associated tensor is
+\[
+                  \sum_{\ell\in A}\bigotimes_x e_{r_x(\ell)} .
+\]
+We call the factors indexed by $x$ the \emph{legs}.
+
+Suppose the record at a base point $o_q$ determines a function
+$z_q\colon A\to\mathcal O_K$. A \emph{sensor} with this reading
+has a unit direction $e_q$ in the base, endpoints $0<a_q<b_q$
+and size $s_q\ge0$. We retain the record at $o_q$. For $s_q>0$
+we tensor each summand with the matrix
+\[
+             \big([w^j](z_q(\ell)+w)^i\big)_{i,j\ge0},
+\]
+placing $i$ at $o_q+s_qe_q$ and $j$ at $o_q-s_qe_q$.
+For $s_q=0$ we omit the matrix
+\cite[Definitions~3.7--3.8]{H}.
+\end{definition}
+
+\begin{definition}[Pressure]\label{def:pressure}
+Fix embeddings $K\hookrightarrow\C_p$ inducing the places $v\mid p$. Use one geometric
+tensor functional $L$ globally. At $v\mid p$ use for $L$ a member
+of the family of scale $1/t$ in~\cite[Theorem~3.5]{H}. For each
+$v,t$ the family and the average on it (a positive linear
+functional of mass one) are fixed for all tensors.
+
+Fix finitely many sensors and take $N\ge1$ independent copies.
+For each sensor prescribe integral totals $I_q,J_q$ of $i,j$
+over the copies. Keep all lists of indices giving these totals,
+and denote the resulting block by $T_{N,I,J}$. For each integer
+$t\ge1$ the \emph{raw pressure} is
+\[
+ \sup_{N,I,J}\frac1N\left(
+ L(T_{N,I,J})-\sum_q\frac{s_q}t(a_q I_q+b_q J_q)\right).
+\]
+We take $0\le J_q\le I_q$, both zero for size zero. A zero block has $L(0)=-\infty$.
+As in~\cite[Definition~3.9]{H}, subtract the raw
+pressures of the isolated zero readings with the same sensors.
+For the earlier use of degree blocks, pressure and sensors see
+\cite[Sections~7.1, 7.5, 11.1--11.2 and~12.1]{ERH}.
+At $v,t$ first take each supremum for each $L$, then average the difference
+with the same functional for all tensors. One ultrafilter limit as $t\to\infty$
+gives the global pressure $C$ and the local pressures $C_v$.
+\end{definition}
+
+By the direct sum rule~\cite[Theorem~3.5(2)]{H}, each of these
+functionals takes the value $u\log M$ on the $M\times M$ identity
+matrix when its two legs are a distance $u$ apart.
+
+\Needspace{10\baselineskip}
+\begin{example}[A zero reading]\label{ex:pressure}
+An isolated sensor of size $s>0$ reading zero gives the identity
+matrix~\cite[Example~3.10]{H}, hence a zero block if $I>J$.
+For $I=J=D$ in two copies the diagonal has size $D+1$, one entry for each pair
+$(i,D-i)$. Its legs are $2s$ apart, so the score per copy is
+\[
+                  s\log(D+1)-\frac{s(a+b)}{2t}D .
+\]
+Without the degree penalty even this supremum would be infinite.
+
+In $N$ copies the diagonal has size $\binom{D+N-1}{N-1}$.
+Put $u=\exp(-(a+b)/(2t))$. The score is $2s/N$ times the
+logarithm of $\binom{D+N-1}{N-1}u^D$. Summing over $D$ before
+taking the logarithm gives $(1-u)^{-N}$, hence the upper bound
+$2s\log(1/(1-u))$. Taking $D/N\to u/(1-u)$ gives this limit
+by Stirling's formula. This is the raw pressure we subtract.
+\end{example}
+
+\begin{definition}[Entropy and excess height]\label{def:excess}
+A \emph{state} has a configuration, sensors and a finite ordered
+list of nonnegative scales. Positions vary linearly in these
+scales within fixed apartments. Each sensor has one of the
+scales as its size. Its direction, endpoints and determining
+leg are fixed, as are the alphabet and the recorded functions.
+
+To \emph{strip} the first remaining scale $s$, replace each
+global or local pressure $P=C,C_v$ by
+\[
+             \lim_{s\to\infty}\big(P(s,u,x)-C(s,0,0)\big).
+\]
+Here $u$ denotes later scales and $x$ any fixed displacement used
+to test a leg. Even locally we subtract the global term. After
+stripping all scales, at $x=0$ the two constants are $0$ and
+$-D_v$ respectively, with local deficit $D_v$
+\cite[Definitions~3.16--3.18]{H}.
+The \emph{entropy} of a symbol is the increment in stripped global
+pressure on copying it one fixed unit forward. For a tuple $x_i$ at
+a distinguished base leg, its \emph{port}, write $e_i,h_i$ for
+its entropy and height divided by tuple length. The height rule
+is given in Definition~\ref{def:budget}. For the profile
+$D_i$ its \emph{excess height} per entry is
+\[
+                         X_i=h_i-\mu_i e_i/d .
+\]
+\end{definition}
+\Needspace{6\baselineskip}
+\begin{definition}[Holding a symbol, ready port and packet]\label{def:packet}
+A point \emph{holds} a function of the label if the ordinary records there determine it for every choice of scales.
+A port is \emph{ready} if it anchors no sensor, its stripped global
+pressure varies linearly under horizontal displacement and a single point strictly
+behind it on the axis also holds its symbol. The first nonzero coefficient gives the displacement sign.
+The record at that point is a \emph{witness}. A \emph{packet} is a state with
+a ready port whose symbol is exactly a nonempty tuple of
+algebraic integers in a basis box
+\cite[Definitions~3.21 and~3.111--3.112]{H}.
+\end{definition}
+
+\begin{definition}[Branch tag]\label{def:tag}
+Fix $D_i=m_i\one_{J_i}$ of multiplicity $m_i\ge1$, $g_i\in G$ and an open
+interval $U$ with closure strictly inside the band $J_i$. At $v\mid p$ the functions
+held at the port map to a Banach algebra over $\C_p$ with unit
+ball $A^+$. The projection $e_U$ retains the part with horizontal
+frequency in $U$, that is, with momentum whose pairing with the unit
+vector lies in $U$. Projections compose by intersection and add on subdivision
+\cite[Section~3.4.9.1]{H}. Put
+$\mathcal W=W(\varprojlim_{\rm Frob} A^+/p)$ and
+$\mathcal W_K=\mathcal W\otimes_\Z\mathcal O_K$.
+Lift the fiber indicators of a held $\mathcal O_K$-valued function
+$x$ to Witt idempotents to obtain $W(x)\in\mathcal W_K$.
+The lifted projection, also denoted by
+$e_U$, satisfies $\theta_j e_U=e_{p^jU}\theta_j$ for every
+$j\in\Z$, where $\theta_j=\theta\varphi^j$ and $\varphi$ is
+Witt Frobenius. These evaluations are jointly injective on
+$\mathcal W$. Extend $e_U$ coefficientwise to $\mathcal W_K$.
+The \emph{tag} $(D_i,g_i)$ of~\cite[Definitions~3.66--3.67 and~3.125--3.126]{H} requires $e_U W(x)$ to lie in the
+$m_i$th power of the principal kernel of
+\[
+ \mathcal W_K\longrightarrow A^+,\qquad
+ X\otimes c\longmapsto\theta(X)\,\iota_v(g_i c)
+\]
+for every entry $x$, every such $U$ and every finite place
+$v$. Here $\iota_v:K\hookrightarrow\C_p$ is
+fixed and $\theta$ is Witt evaluation
+as in~\cite[Section~3.4.9.2]{H}. For principality, including
+at ramified places, see~\cite[Section~3.4.16]{H}.
+\end{definition}
+
+A zero Witt projection thus meets every order condition on that
+band. We shall use this for differences whose values we have
+already revealed.
+
+Aligned independent ports have additive entropy. Suppose the
+port carrying $X$ is ready. Copy a function $f(X)$ forward on a
+fresh scale. The copy is ready with entropy $e(f(X))$. The
+original port remains ready. With the copy fixed, its entropy
+is now $e(X)-e(f(X))$. In particular, revealing all of $X$
+leaves zero entropy at the original port. Tags persist when
+the continuing port determines the old symbols and moves weakly
+forward on the axis~\cite[Sections~3.4.26--3.4.27]{H}.
+
+\begin{definition}[Operations and feasible heights]\label{def:budget}
+In an \emph{operation} we interleave the scales of independent
+inputs in their respective orders and append fresh scales. We
+translate the inputs and add legs recording functions of their
+port symbols, keeping all old legs. The input ports and new legs
+must have positions linear in the fresh scales alone. We may add
+sensors on new base legs with fresh size scales. Each new base
+leg can serve as an output port.
+
+\Needspace{13\baselineskip}
+For each sensor fix $\beta>0$ when it is introduced. Let $w(z)$
+be the archimedean mean of $\log\max_{\ell\in A}|\sigma z(\ell)|$
+over the $d$ embeddings $\sigma$, with $w(0)=0$.
+When we strip its size scale, take the coefficient of that scale
+in the global subtraction. Let $\alpha$ be the right derivative
+of this coefficient at $\epsilon=0$ when $(a,b)$ moves to
+$(a-\epsilon,b+\epsilon)$. Keep all other endpoints fixed,
+even for sensors sharing the scale. Write $n_v=[K_v:\Q_p]/d$
+for $v\mid p$. The \emph{expense} of the operation is
+\[
+ \sum_{\text{new sensors}}\left(\alpha(w(z)+\beta)+\frac{e^{-\beta}}a\right)
+ -\sum_{v\ \mathrm{finite}} n_v
+     \left(D_v^{\mathrm{out}}-\sum_{\text{inputs}}D_v\right)
+\]
+by~\cite[Definition~3.19 and Section~3.4.18.1]{H}.
+Adding the input heights gives the \emph{budget}.
+A \emph{feasible height} is a nonnegative function of a state
+and a distinguished base leg that makes every budget nonnegative.
+\end{definition}
+
+We use two consequences. Choose a feasible height minimal in
+the pointwise order. Then the height of any one output is at
+most the budget~\cite[Sections~3.4.18.2 and~3.4.19]{H}.
+Minimizing with the terminal allowances below gives the same
+bound for any nonterminal output. For the lower bound, suppose the output symbol is
+exactly a tuple of algebraic integers, each entry with the same
+orders and branches on disjoint bands of total mass $\mu$.
+For every feasible height the output then has height
+at least $\mu/d$ times the entropy of the tuple
+\cite[Section~3.4.18.4]{H}.
+
+\paragraph{A common height.}
+Fix $K$, the embeddings and the axis. Choose the global and local data together.
+In \cite[Section~3.2.2.1, pp.~143--144]{H} the envelope bound applies to \emph{products}.
+The drops on nonzero integral tensors are nonnegative. Strict separation of finitely many
+expected weighted drops from their upper bounds would give nonnegative weights, integral after approximation and scaling.
+Maximizing locally on the product with these multiplicities contradicts separation by additivity of values and log norms.
+Compactness gives one law per place and scale for all tests. Condition over $p$ on $v$, of probability $n_v$ \cite[Section~3.3.8]{H}.
+Use one nonprincipal ultrafilter on the positive integers for
+the pressure and all successive limits. We may require it to
+contain the multiples of each positive integer, since every
+finite list has arbitrarily large common multiples
+\cite[Theorem~3.5, Definitions~3.9 and~3.22, p.~124 and
+Sections~3.6.7 and~3.6.17]{H}. Choose these data before the boxes.
+Each construction uses finitely many of the countably many tripods.
+In Proposition~\ref{arith} each $m_i$ is a power of two, so one of the seven
+tripods used for the triform computation suffices for the power lemma
+\cite[Section~3.6.7, item~4]{H}.
+
+For the construction of packets we need additional budget
+inequalities. For certain inputs we replace the input height
+by a charge depending on the entropies of special copies of
+their bits, called \emph{terminals}. Write $h^{\rm cert}$ for the height denoted by $h_0$ in
+\cite[Section~3.5.2]{H}. It satisfies the ordinary budget inequalities
+and those for every finite list of the specified terminal allowances.
+
+We specify the support used in the rounding argument for $h^{\rm cert}$
+\cite[Definition~3.87(1) and Section~3.4.25, p.~212]{H}.
+On each side we follow a triangular change of basis with
+a correction, both with diagonal one. Within the retained
+block of degrees allow every pair of multidegrees
+related by adding degrees or moving them to strictly larger
+endpoints on the same side. This relation is transitive. Thus
+an entry of the correction may be needed even where the original
+matrix vanishes. In order of increasing positive gain $\Delta$ in
+endpoint-weighted degree, round the composite entry to
+$2^{-j}\mathcal O_K$ with $2^j\le e^{s\Delta}<2^{j+1}$, where $s$
+is the sensor scale. The new correction enters with coefficient
+one and has size $O_K(e^{-s\Delta})$ by lattice rounding.
+The gains add along paths, so the same denominator bound holds
+for the inverse of the rounded composite by the finite geometric
+series. The local cost of at most $s\Delta/t$ is thus offset by the change
+in score in either direction. Here we allow all nonnegative
+totals after the change of basis.
+
+Take one height below $h^{\rm cert}$ minimal subject to all the inequalities
+\cite[Section~3.6.17]{H}. Once the packets have been constructed,
+drop the terminal allowances and take an ordinary minimal feasible
+height below this one~\cite[p.~267]{H}. Each budget uses finitely
+many inputs. A single member of a descending chain approximates
+all their infima within any given positive error. Letting the error
+tend to zero shows that the pointwise infimum is feasible.
+This step can only decrease the $h_i$ and hence the $X_i$.
+It leaves entropies and tags unchanged.
+
+\paragraph{Choice of intervals and boxes.}
+Fix an integral basis of $\mathcal O_K$ and apply
+\cite[Lemma~3.130, p.~264]{H}. Its parameter
+$a$ is $e^{t_i}/m_i$, and the bounding conditions on $m_i$
+are exactly those in Proposition~\ref{arith}. For large $t_i$ the enlarged interval
+before scaling has endpoints between $1/2$ and $6$ and logarithmic
+length less than $0.62$.
+The lemma gives one $\theta_i$ such that for \emph{every}
+positive integral side $e^{W_i}$ the basis box admits a packet
+on the identity branch with
+\begin{equation}\label{ent}
+             e_i\ge dW_i-\ell_i-e^{-t_i},\qquad
+             X_i\le C_K m_i t_i/a=C_K t_i b_i^2 .
+\end{equation}
+Apply this first with a fixed large $t_0$ and an admissible
+$m_0$, for instance the least power of two at least $t_0^3$.
+This fixes $D_0$, with $\mu_0>0$, and bounds
+$X_0$ from above independently of $W_0$. A basis box of side
+$e^{W_0}$ fits an archimedean box of log side
+$W_0+O_{K}(1)$. Thus $e_0\ge dW_0-O_{K,D_0}(1)$ also gives the
+entropy hypothesis of~\cite[p.~267]{H} in the archimedean box
+convention. Throughout, constants may depend on the chosen basis.
+
+For $t_1$ sufficiently far beyond $t_0$, the gaps of at least
+three make the intervals disjoint. Each has endpoint ratio
+less than $2$. Choose $\theta_i$ by the lemma for each moving pair
+$(t_i,m_i)$ before assigning any moving labels. Recode
+$x_i$ by $g_i^{-1}$, using the conjugate basis. Evaluation with
+the embedding $\iota_v\circ g_i$ then gives the old evaluation
+with $\iota_v$ at each place $v$. This transports the kernel
+and all its powers. The state is unchanged up to relabeling,
+so~\eqref{ent} still holds \cite[Sections~3.4.9.2, 3.6.11 and~3.6.17]{H}.
+
+For a fixed nonempty list, let $S_i$ consist of the unramified
+primes $p$ for which a positive power of $p$ dilates some earlier
+interval into overlap with interval $i$. Thus $p\ll_{D_0}e^{t_i}$.
+We shall use $k_i$ digits per coordinate at each such $p$, where
+\[
+       k_i=m_i\sum_{j<i}m_j,\qquad M_i=\prod_{p\in S_i}p^{k_i}.
+\]
+Take an integer $e^W\ge\max_{i>0}M_i$, with empty products equal
+to one. Choose packets with $W_0=W$ and
+$e^{W_i}=\lceil e^{W+2t_i}\rceil$ for $i>0$. For an empty list
+the assertion is immediate.
+
+\paragraph{Observing the differences.}
+The packets may have different tuple lengths $n_i$. Take a common
+multiple $n$ and use $n/n_i$ independent copies of packet $i$,
+all in the same pressure system with the same height.
+Lemma~3.130 of~\cite{H} gives ready ports for all these inputs.
+Interleave their scales preserving each internal order. Align the
+ports at zero, keep all their old records and promote the joint
+tuple by copying it forward on a new scale~\cite[Section~3.4.26]{H}.
+The old records still distinguish the letters of the product
+alphabet. The joint tuple need only determine the observations.
+The record at zero holds the symbol strictly behind the copy
+and witnesses its readiness~\cite[Section~3.4.26.1]{H}.
+Entropies add. We divide entropies, heights and local gains
+by $n$~\cite[Section~3.6.8]{H}.
+
+At the port carrying the joint copy, observe $x_0-x_i$ in
+increasing order of $i>0$. For each $p\in S_i$ in turn, reveal
+the first $k_i$ digits of each of the $nd$ integral coordinates
+of $x_0-x_i$ in the basis used for $x_i$, by depth and within
+each depth by coordinate. Then reveal the full difference.
+Finally reveal $x_0$ itself. These are functions on the finite
+joint alphabet. The primes, bases and digit counts were fixed
+before any symbols were read.
+
+Each reveal copies the specified function forward on a fresh
+scale. We continue at the same port, which still records the
+whole tuple. This continuation preserves earlier tags since
+the displacement is zero and the old symbols remain determined.
+
+To compute the entropy after copying $f(X)$, consider both
+legs. For the current symbol $X$,
+the response to displacements $u,v$ of the retained leg and
+the copy is
+\[
+             u e(X)+(v-u)e(f(X)).
+\]
+Common motion has slope $e(X)$ and motion of the copy alone
+has slope $e(f(X))$~\cite[Section~3.4.27]{H}. Taking $v=0$ gives
+the response $u(e(X)-e(f(X)))$ at the retained leg.
+The function just revealed has zero residual entropy,
+since a unit copy between the port and the new copy is free.
+The difference $x_0-x_i$, once revealed, is held strictly ahead.
+Hence its projection on each bounded positive band at the retained
+port vanishes. This holds for every ghost, since rescaling by
+$p^j$ preserves these bands as a class. The vanishing thus holds
+in the Witt ring and persists in subsequent reveals
+\cite[Sections~3.4.26--3.4.27]{H}. Write $x_{ij}$ for entry $j$
+of $x_i$. On the common alphabet the lifted indicators add on
+disjoint fibers. Thus on every strictly interior subinterval $U$
+of band $i$,
+\[
+         e_U W(x_{0j})-e_U W(x_{ij})=e_U W(x_{0j}-x_{ij})=0 .
+\]
+This transfers the prescribed kernel power to each entry of $x_0$,
+which retains all its earlier tags.
+
+Let $r_i$ be the sum of the entropies revealed at step $i$,
+including its digits, and $r_*$ the entropy of the last copy
+of $x_0$. The differences and $x_0$ determine every input tuple.
+Each now has zero residual entropy, so by subadditivity the
+retained tuple does too. Hence
+\begin{equation}\label{eq:split}
+             r_*+\sum_{i>0}r_i=\sum_{i\ge0} e_i .
+\end{equation}
+
+\paragraph{The height of the last copy.}
+Use all input scales first, preserving their internal orders,
+then append the fresh scales in order of construction. The
+record at zero witnesses both the retained port and every
+successive copy, since it determines all their symbols and
+lies strictly behind them. Each new position depends only on
+fresh scales and each new symbol is a function of the input tuples. Hence
+this is one operation on independent inputs
+\cite[Section~3.4.27]{H}. For its single output we take the
+\emph{new} last copy, which records exactly $x_0$ with all
+the tags. The retained port need not qualify as an output.
+
+Write $h_*$ for the height of this last copy and $\mu=\sum_i\mu_i$.
+For each $v\mid p$ let $\Delta_v$ be the increase in the local pressure
+deficit over the sum of the input deficits, per entry. By Definition~\ref{def:budget} and
+\cite[Sections~3.4.18.1--3.4.18.2 and~3.4.18.4]{H},
+\[
+   \frac{\mu}{d}r_*\le h_*
+     \le\sum_i h_i-\sum_p\sum_{v\mid p}\frac{[K_v:\Q_p]}d \Delta_v .
+\]
+The lower bound uses disjointness of the tags. The upper bound
+uses the single-output inequality. We have added no sensors
+and designated no terminals, so the entire expense is the
+negative of the weighted gain. Start with the sum $D_v^{(0)}$
+of the deficits of all input replicas. If $D_v^{(j)}$ is the
+deficit after the $j$th addition, including the merge and copies,
+then $n\Delta_v=\sum_j(D_v^{(j+1)}-D_v^{(j)})$.
+Each increment is nonnegative. We need only those from the digits.
+
+\paragraph{The gain at one prime.}
+At step $i$ write $d k_i\log p-\delta_{i,p}$ for the entropy
+revealed by the $p$-digits per entry. Since each digit has at
+most $p$ values, $\delta_{i,p}\ge0$. Put
+$\delta_i=\sum_{p\in S_i}\delta_{i,p}$. We apply the digit
+estimate of \cite[Sections~3.4.30--3.4.31]{H} once at $v\mid p$
+to the entire vector of $nd$ coordinates. The witness at the
+merge recedes behind the port, so every function of the signal
+has zero projection on $r<-\epsilon$ for every $\epsilon>0$
+\cite[Section~3.4.9.3]{H}. It remains a witness throughout.
+Previously revealed digits have zero projection on bounded
+positive bands at the retained port.
+
+Subdivide $1<r<p$ at the finitely many interval endpoints
+rescaled into this range by powers of $p$. Write $\tau_v$ for
+arithmetic Frobenius. Since $p$ is unramified, the passage from
+basis coordinates to components indexed by $\sigma\in G$ is
+invertible over the scalar Witt ring $R=A_{\inf}(\C_p)$.
+In component $\sigma$ the factors at $p^a r$ come from tags
+of label $\tau_v^a\sigma$ \cite[Sections~3.4.9.2 and~3.4.16]{H}. Thus a lower
+point $u=p^{l-k}r$ and an upper point $p^k u=p^l r$ match
+precisely when $g_i=\tau_v^k g_j$.
+
+For index $a$ the factor is $\xi_a=\varphi^{-a}(p-[p^\flat])$,
+where $\varphi$ is Witt Frobenius and $p^\flat$ denotes a
+compatible system of roots of $p$. In each component form the
+product of the lower factors with their multiplicities, and
+likewise the upper product. Distinct factors are regular modulo
+one another, so divisibility by their individual powers implies
+divisibility by their product. On each strictly interior subband
+the projected difference therefore lies in the extension of the
+ideal generated by the two products. Pull back the direct sum of
+these ideals over all components and entries to basis coordinates.
+This gives the required finitely generated submodule of $R^{nd}$.
+
+\begin{definition}[Valuation length]\label{def:valuation-length}
+On $V=R/(p)=\mathcal O_{\C_p}^{\flat}$ use the valuation
+$v(x)=v(x^\sharp)$ with $v(p)=\log p$ on $\C_p$. For ideals
+$J\subset I$ of $V$ the \emph{length} of $I/J\ne0$ is
+$\inf v(J)-\inf v(I)$. The zero module has length zero. For a finite
+filtration by such pieces add their lengths. The \emph{colength}
+of $M\subset E$ is the length of $E/M$~\cite[Definition~3.98 and Section~3.4.31]{H}.
+\end{definition}
+
+An empty product gives the unit ideal. Each interval meets the
+orbit at most once, so there is at most one upper index $l$.
+In its component let $N(r)$ count the matching lower factors
+with multiplicity. Filter the quotient by successive factors
+of the upper product and then of the lower one. Regularity
+allows cancellation at each step, leaving one quotient per pair
+\cite[Section~3.4.31]{H}. With $T=\varphi^{-l}[p^\flat]$,
+\[
+    (\xi_{l-k},\xi_l)=(p-T^{p^k},p-T)=(p,T),
+\]
+since $p-p^{p^k}$ is $p$ times a unit. Each piece is killed
+by $p$ and has valuation length $p^{-l}\log p$. Thus the
+colength per entry is $N(r)m_i p^{-l}\log p$, zero if the
+upper point is absent. Since $N(r)m_i\le k_i$, the power
+$p^{k_i}$ kills the whole quotient, including all $n$ entries.
+
+Modulo $p$ the upper product alone has valuation at most
+$\alpha_{i,p}r$ in each component, where
+\[
+             \alpha_{i,p}=2m_i e^{-t_i}\log p .
+\]
+Indeed, when the upper factor is present its valuation modulo
+$p$ is $m_i p^{-l}\log p$ and $p^l r>e^{t_i}/2$.
+Thus the module modulo $p$ contains every vector of valuation
+at least $\alpha_{i,p}r$, also in the original basis. Let $L_v(r)$
+be the colength per entry just computed. The $nd$ coordinates
+together have colength $nL_v(r)$ and entropy shortfall
+$nd k_i\log p-n(d k_i\log p-\delta_{i,p})=n\delta_{i,p}$.
+Thus the gain in $D_v$ from these digits is at least
+\[
+ \int_1^p nL_v(r)\,\frac{dr}{r^2}-\alpha_{i,p}n\delta_{i,p}
+\]
+by~\cite[Section~3.4.30]{H}. After division by $n$ this gives
+\[
+ \text{gain in $\Delta_v$ from the $p$-digits at step $i$}
+ \ \ge\ \int_1^p L_v(r)\,\frac{dr}{r^2}-\alpha_{i,p}\delta_{i,p}.
+\]
+Only the integral counts the lower intervals meeting the orbit.
+We subtract the shortfall only once.
+
+For a lower frequency $u=p^{l-k}r$ we have
+\[
+                    p^{-l}\frac{dr}{r^2}=\frac{du}{p^ku^2}.
+\]
+Each pair is counted once off the shell endpoints. Its contribution
+is the integral in~\eqref{coll} times $\log p$ for matching labels.
+The local-degree weights above $p$ sum to one
+and are equal since $K/\Q$ is Galois. Their average gives
+precisely $\EE_{p,k}$ in that formula. Every contributing prime
+satisfies $p\ll_{D_0}e^{t_i}$. Hence
+$\alpha_{i,p}\ll_{D_0}(1+t_i)e^{-t_i/2}$. By increasing the
+threshold for $t_1$ we obtain $\alpha_{i,p}\le\mu_0/d$
+uniformly in the list. The weighted gain at step $i$ is therefore
+at least $\sum_{j<i}C_{ji}-(\mu_0/d)\delta_i$. Substitution in
+the bounds for $h_*$ gives, as in \cite[p.~271]{H},
+\begin{equation}\label{height}
+         \frac{\mu}{d}r_*
+       \le \sum_{i\ge0}h_i-\sum_{j<i}C_{ji}
+                                +\frac{\mu_0}{d}\sum_{i>0}\delta_i .
+\end{equation}
+
+\paragraph{The entropy bound.}
+The same $\delta_i$ decreases the upper bound for $r_i$.
+The digits contribute $d\log M_i-\delta_i$ to $r_i$.
+For fixed digits the Chinese remainder theorem leaves at most
+\[
+               1+\frac{e^{W_i}+O_K(e^W)}{M_i}
+\]
+possibilities per coordinate, since $x_0$ has size $O_K(e^W)$
+in every conjugate basis. The digits have zero remaining entropy.
+An index in this fiber specifies the rest of the difference, so
+its additional entropy is bounded by the logarithm of the fiber
+size. Per tuple entry this is at most
+$d(W_i-\log M_i)+O_K(e^{-2t_i})$, since $W_i-W\ge2t_i$.
+Consequently $r_i\le dW_i-\delta_i+\eta_i$ with
+$0\le\eta_i\ll_K e^{-2t_i}$, uniformly in $n$ and the labels.
+
+\paragraph{Comparison.}
+By~\eqref{eq:split},
+\[
+        r_*\ge\sum_{i\ge0}e_i-\sum_{i>0}(dW_i-\delta_i+\eta_i).
+\]
+Insert this in~\eqref{height} and bring everything to the right.
+The coefficient of each $\delta_i$ is $(\mu_0-\mu)/d\le0$, so
+we can drop these terms. With $h_i=X_i+\mu_i e_i/d$, each $e_i$
+has coefficient $-(\mu-\mu_i)/d\le0$, so we can use its lower
+bound in~\eqref{ent}. The $\ell_i$ then enter through
+$\sum_i(\mu-\mu_i)\ell_i=\sum_{j<i}P_{ji}$. We obtain
+\begin{align*}
+ 0\le{}&\sum_{j<i}(P_{ji}/d-C_{ji})+\sum_{i\ge0}X_i
+                        +\sum_{i>0}\mu_i(W_i-W)\\
+       &+\frac1d\sum_{i\ge0}(\mu-\mu_i)e^{-t_i}
+                        +\frac\mu d\sum_{i>0}\eta_i .
+\end{align*}
+For $i>0$ we have $\mu_i\ll b_i e^{-t_i/2}$, $b_i\le2$ and
+$W_i-W\le 2t_i+1$. By the gaps,
+\[
+       \sum_{i>0}(1+t_i)\mu_i\ll(1+t_1)e^{-t_1/2}.
+\]
+In particular the fixed error $e^{-t_0}$ has coefficient
+$(\mu-\mu_0)/d\ll e^{-t_1/2}$. Summing the remaining exponential
+errors geometrically bounds the last three sums together by
+$O_{K,D_0}(e^{-t_1/3})$. Using~\eqref{ent} on the moving excesses
+recovers the display at the start of this subsection. The fixed
+bound for $X_0$ now proves~\eqref{arithbound}.
+The branch average in \cite[p.~271]{H} combines the trivial and
+regular characters. By stopping before that average we retain
+the dependence on $g_i g_j^{-1}$ needed to separate all the
+irreducible characters.\qed
+
+\section{Locating the divisor}\label{sec:location}
+
+A point with $\Re s>1/2$ contributes a growing exponential as
+we separate two intervals. The terms from different points might
+cancel. We shall bound a Laplace integral for the whole sum and
+then recover each order as a residue.
+
+\begin{prop}[Location of the divisor]\label{location}
+Every zero or pole of $\Lambda_\rho$ in the open strip lies on
+$\Re s=1/2$, for every $\rho\in\widehat G$.
+\end{prop}
+
+\begin{proof}
+\emph{A lower bound for each label.}
+Put $I=\one_{(1,3/2)}$. For a moving interval at $t$, choose
+$m$ so that $1\le b=m e^{-t/2}<2$, with $m$ a power of two.
+This choice is admissible for all sufficiently large $t$.
+With label $h$ and no enlargement, the contribution of this interval
+to $F_\rho(s)$ is
+\[
+             \frac b d e^{(s-1/2)t}M_I(1-s)\rho(h)^{-1}.
+\]
+In its pairing with itself in~\eqref{W}, the exponential is
+multiplied by $e^{(1/2-s)t}$. This diagonal term is therefore
+bounded as $t$ varies, since $1\le b<2$. The two cross terms with the fixed interval
+are equal after summation, by the substitution
+$(\rho,s)\mapsto(\bar\rho,1-s)$. Thus their sum, including the
+factor $1/2$ in~\eqref{W}, is $b V_h(t)/d^2$ with $V_h$ as
+below. Subtract the two bounded diagonal terms from~\eqref{boundW}
+and divide by $b/d^2$ to obtain
+\begin{align}
+ V_h(t)&=\sum_{\rho,s} n_\rho(s)\overline{\chi_\rho(h)}
+       M_{D_0}(s) M_I(1-s)e^{(s-1/2)t}\label{oneband}\\
+       &\ge -C(1+t),\qquad t\ge0.\notag
+\end{align}
+For each $s$ the sum of $n_\rho(s)\overline{\chi_\rho(h)}$
+over $\rho$ is $\overline{\Theta_s(h)}$ by Definition~\ref{def:heilbronn}.
+The sum in~\eqref{oneband} is real by conjugation. Its coefficients are absolutely
+summable by~\eqref{count} and the two interval transforms, each
+$O((1+|\Im s|)^{-1})$. This also justifies increasing $C$ on
+the initial compact interval.
+
+\emph{A bound on the average.}
+For $\Re z>1/2$, the Laplace transform of $V_h$ is obtained
+by replacing $e^{(s-1/2)t}$ in~\eqref{oneband} by
+$(z-s+1/2)^{-1}$. This series continues meromorphically to the
+plane by local normal convergence away from its possible poles.
+Following the positivity argument of~\cite[Lemma~7.1]{Liu},
+we average over labels. Set
+\[
+ U_h(t)=V_h(t)+C(1+t),\qquad U(t)=\int_G U_h(t)\,dh .
+\]
+Since each $U_h$ is nonnegative, $0\le U_h\le d\,U$. On the
+other hand the mean over $h$ retains only the trivial type in
+the series. The Laplace transform of $U$ therefore has no
+singularity on the positive real axis. Indeed, for $0<s<1$,
+\[
+            (1-2^{1-s})\zeta(s)=1-2^{-s}+3^{-s}-\cdots>0,
+\]
+and the transform of the added polynomial has poles only at zero.
+
+We give the Laplace-integral version of Landau's argument for
+Dirichlet series with nonnegative coefficients
+\cite[Vol.~II, \S243, Satz~63, pp.~880--881]{Landau}.
+If the transform of $U$ had abscissa of convergence $a>0$,
+analyticity near $a$ would give a real $c>a$ at which the Taylor
+radius exceeds $c-a$. The coefficient of $(c-z)^j$ is
+$\int_0^\infty t^j e^{-ct}U(t)\,dt/j!\ge0$, by convergence at $(a+c)/2$.
+Summing at a real point just to the left of $a$ and using monotone
+convergence contradicts the definition of $a$.
+Thus $\int_0^\infty e^{-ct}U(t)\,dt<\infty$ for all $c>0$.
+
+\emph{The residue for one type.}
+Since $|V_h|\le d\,U+C(1+t)$, we have absolute convergence of the Laplace
+integral of $V_h$ on the same half-plane. On compact subsets
+we may dominate the integrand by $e^{-ct}|V_h(t)|$ for some
+$c>0$. Hence the left side of
+\[
+ \int_G\chi_\rho(h)\int_0^\infty e^{-zt}V_h(t)\,dt\,dh
+       =\sum_s\frac{n_\rho(s)M_{D_0}(s)M_I(1-s)}{z-s+1/2}
+\]
+is holomorphic on $\Re z>0$. Character orthogonality gives the
+identity on $\Re z>1/2$, so it holds meromorphically throughout
+$\Re z>0$. The transform of an interval
+$(l,u)$ is $(l^{-s}-u^{-s})/s$, nonzero for $\Re s>0$.
+Thus neither Mellin factor on the right vanishes. For
+$\Re s>1/2$, taking the residue at $z=s-1/2$ now gives
+$n_\rho(s)=0$. Equation~\eqref{fe} gives the
+same conclusion for $\Re s<1/2$ in the strip. This locates all
+divisor points, including any poles.
+\end{proof}
+
+\paragraph{Deduction from the Dedekind case.}
+There is also a short route to Proposition~\ref{location}
+via~\cite[Theorem~1.1 and Corollary~1.2]{ERH}.
+Each Hecke factor of a Brauer expression occurs in the abelian
+factorization of a Dedekind zeta function. In the open strip all
+the factors of that zeta function are holomorphic, so the
+Dedekind Riemann hypothesis puts every zero of the Hecke factor
+in the strip on the critical line. A Brauer quotient preserves this restriction. Neither route to the location of the divisor settles the signs.
+If one knows Artin holomorphy as well, no Artin factor of $\zeta_K$ for any finite Galois extension $K/F$
+has a pole in the open strip. Every zero of a factor there is therefore a zero of $\zeta_K$ and lies on the critical line.
+
+\section{Isolating a signed multiplicity}\label{sec:sign}
+
+Put $n_{\rho,\gamma}=n_\rho(s_\gamma)$. By
+Proposition~\ref{location}, each term of the Weil form is now
+a signed multiple of a squared matrix norm. To determine one sign
+we would like to test one coordinate. We first specify the topology
+in which we shall approximate such a test.
+
+\begin{definition}[Norm and signed form on the divisor]\label{def:arrays}
+Consider arrays of matrices $X_{\rho,\gamma}\in\operatorname{End}(V_\rho)$
+indexed by the pairs with $n_{\rho,\gamma}\ne0$. On the Hilbert
+space of such arrays of finite norm we use the \emph{norm}
+$\norm{\cdot}$ and the \emph{signed form} $q$ given by
+\[
+ \norm{X}^2=\sum_{\rho,\gamma}|n_{\rho,\gamma}|
+                    \norm{X_{\rho,\gamma}}_{\HS}^2,\qquad
+ q(X)=\frac12\sum_{\rho,\gamma} n_{\rho,\gamma}
+                    \norm{X_{\rho,\gamma}}_{\HS}^2.
+\]
+\end{definition}
+
+Counting each point with its absolute multiplicity gives
+$|q(X)|\le\norm{X}^2/2$ and makes $q$ continuous by
+Cauchy--Schwarz. We have $\W(f)=q((F_\rho(s_\gamma))_{\rho,\gamma})$.
+Put $I=\one_{(1,3/2)}$ as in Section~\ref{sec:location}.
+Per unit amplitude the moving interval has transform
+\begin{equation}\label{orbit}
+ Z(t,g)_{\rho,\gamma}=
+             \frac1d e^{i\gamma t}M_I(1-s_\gamma)\rho(g)^{-1}.
+\end{equation}
+Truncation in $|\gamma|$ converges uniformly in norm by~\eqref{count}.
+We will first prove that $q$ is nonnegative on the closed convex
+cone generated by these vectors, and then construct a vector in
+the cone supported on a single pair and its conjugate.
+
+\subsection{Recurrence of translates}
+
+The lower bound~\eqref{boundW} on the form loses $O(tb^2)$
+at each moving interval. We use the recurrence argument of
+\cite[Definition~3.135 and pp.~272--273]{H} for a signed
+pairing on lists of Dedekind zeros. At a return to a desired
+translate, we can add amplitude $1/t$ for an error of order $1/t$.
+The sum of these amplitudes diverges. Liu also uses returns with bounded gaps to repeat
+a configuration of intervals~\cite[proof of Theorem~12.5]{Liu}.
+The following proposition identifies the condition on a general weight $W$ in place of $t$.
+
+\begin{prop}[Positivity by recurrence]\label{recurrence}
+Let $Z(t,g)$ be vectors in a real or complex Hilbert space, where
+$t\in\R$ and $g$ ranges over a finite set. For each $g$, suppose
+$Z(\cdot,g)$ is a uniform limit of vector-valued trigonometric
+polynomials. Let $q$ be a continuous real quadratic form on the space.
+Let $W(t)\ge1$ be nondecreasing on $[1,\infty)$ with
+\[
+                           \int_1^\infty\frac{dt}{W(t)}=\infty .
+\]
+Fix $t_*\ge1$ and amplitudes $1/W(t)\le b(t)\le 2/W(t)$
+for $t\ge t_*$.
+
+Suppose there are a vector $X_*$, constants
+$C,\Delta>0$ and a function $\epsilon(t)\to0$ with the following
+property. Given any finite list of times $t_i\ge t_*$ at pairwise
+distance at least $\Delta$, with any labels $g_i$, there are vectors
+$e_i$ with $\norm{e_i}\le\epsilon(t_i)$ such that
+\[
+ q\left(X_*+\sum_i b(t_i)\big(Z(t_i,g_i)+e_i\big)\right)
+                     \ge -C\left(1+\sum_i W(t_i)b(t_i)^2\right).
+\]
+Then $q$ is nonnegative on the closed
+convex cone generated by all $Z(t,g)$.
+\end{prop}
+
+\begin{proof}
+For fixed $u,g$ and $\delta>0$ the set of $t$ with
+$\norm{Z(t,g)-Z(u,g)}<\delta$ has bounded gaps. For the scalar
+case see Bohr~\cite[\S\S39, 41, 43--44, pp.~30--33]{Bohr}.
+Approximate $Z(\cdot,g)$ uniformly within $\delta/3$ by a vector
+trigonometric polynomial. Its frequency phases have compact closure
+in a finite product of circles. Cover the closure by balls centered
+at the phases of finitely many times $v_j$, small enough that for
+each $x$ some translation by $x-v_j$ changes the polynomial uniformly
+by less than $\delta/3$. Thus $u+x-v_j$ gives the desired return
+within bounded distance of $u+x$.
+
+Choose $L$ so every interval of length $L$ contains such a return. Starting
+arbitrarily far out, choose successive return times with
+$\Delta\le t_{i+1}-t_i\le\Delta+L$. Then
+\[
+ \int_{t_1}^\infty\frac{dt}{W(t)}
+ \le(\Delta+L)\sum_i\frac1{W(t_i)}
+ \le(\Delta+L)\sum_i b(t_i).
+\]
+We can thus accumulate any amount of amplitude while keeping
+the sum of $W(t)b(t)^2$ bounded by twice that amount, since
+$W(t)b(t)^2\le2b(t)$.
+
+Take a finite sum $Y=\sum_{j=1}^l c_j Z(u_j,g_j)$ with $c_j>0$
+and a scale $A>1$. Work far enough out that $\epsilon(t)<\delta$.
+For each $j$ in turn, use times approaching $Z(u_j,g_j)$ to within
+$\delta$ until the sum of their amplitudes first reaches $Ac_j$.
+The overshoot is at most $2$. Start the next group of times far
+enough beyond the last one to respect the separation. After division by $A$, the vector in
+the hypothesis is at
+distance at most
+\[
+  2\delta\sum_j(c_j+2/A)
+      + A^{-1}\left(\norm{X_*}+2\sum_j\norm{Z(u_j,g_j)}\right)
+\]
+from $Y$. The total cost $\sum_i W(t_i)b(t_i)^2$ is at most
+$2\sum_j(Ac_j+2)$, so the quadratic form of the normalized
+vector is at least $-O_Y((1+A)/A^2)$. Take $\delta=A^{-1}$ and let
+$A$ tend to infinity. This gives $q(Y)\ge0$, and continuity
+gives the assertion on the closed cone.
+\end{proof}
+
+\paragraph{Application to intervals.}
+To apply Proposition~\ref{recurrence} to~\eqref{orbit}, use
+$W(t)=t$ and take the smallest power of two $m\ge e^{t/2}/t$.
+Then $1/t\le b=m e^{-t/2}<2/t$ and $m\ge t^3$ for large $t$.
+These amplitudes are fixed before the list is chosen.
+
+In the transform of an actual moving interval divided by $b$, the
+only change to~\eqref{orbit} is the enlargement of $I$. Its Mellin
+transform converges pointwise to $M_I$ and is bounded uniformly
+by $O((1+|\gamma|)^{-1})$ at $1-s_\gamma$. Dominated convergence
+using~\eqref{count} gives an error tending to zero in norm, uniformly
+in the label and allowed enlargement. With $\Delta=3$ and $X_*$ the transform of
+the fixed interval, Corollary~\ref{bands} now gives precisely the
+hypothesis of Proposition~\ref{recurrence}.
+Consequently $q$ is nonnegative on every limit of nonnegative
+linear combinations of the translates~\eqref{orbit}.
+
+\subsection{A nonnegative character test}
+
+Fix a nontrivial type $\tau$ and an ordinate $v$ with $n_{\tau,v}\ne0$.
+Put $k=d_\tau$. The oscillation $e^{-ivt}\chi_\tau(g)$ selects
+the desired coordinate under time and group averaging. To stay
+in the cone, take its real part and add $k$. This gives the
+nonnegative weight of Alp\"oge and collaborators
+\cite[original ART~3, Definition~3.3.1]{Nelson}, with the
+normalization described below. For $T>0$ the closed cone
+contains the average
+\[
+ \frac1T\int_0^T\!\int_G
+    \big(k+\Re(e^{-ivt}\chi_\tau(g))\big)\, Z(t,g)\,dg\,dt
+\]
+as a limit of nonnegative sums, since $|\chi_\tau|\le k$. The
+constant $k$ survives group averaging only in the trivial type,
+and time averaging only at ordinate zero. That pair is absent
+by $\zeta(1/2)\ne0$.
+For the remaining terms,
+\[
+     \int_G\chi_\tau(g)\rho(g)^{-1}\,dg
+                       =\one_{\{\rho=\tau\}}\,\Id/k .
+\]
+The mean of $e^{it(\gamma-v)}$ tends to zero unless $\gamma=v$.
+The two terms in the real part therefore give the limit vector
+\[
+   \left(
+     \big(\one_{\{(\rho,\gamma)=(\tau,v)\}}+
+          \one_{\{(\rho,\gamma)=(\bar\tau,-v)\}}\big)
+     \frac{M_I(1-s_\gamma)}{2dk}\,\Id_{V_\rho}
+   \right)_{\rho,\gamma}.
+\]
+At $v=0$ the two coordinates are still distinct for a nonreal
+character. If $v=0$ and $\bar\tau=\tau$ the contributions add in
+the same coordinate. The weights are bounded by $2k$, so the uniform
+tail bound for~\eqref{orbit} gives convergence in norm. Hence the
+limit still belongs to the cone.
+
+Write $Y$ for this limit. The conjugate orders agree
+by~\eqref{fe}, and $\norm{\Id_{V_\tau}}_{\HS}^2=k$. Thus
+\[
+ q(Y)=\frac{n_{\tau,v}|M_I(1-s_v)|^2}{4d^2k}
+ \begin{cases}
+  2 & \text{if }(\tau,v)=(\bar\tau,-v),\\
+  1 & \text{otherwise}.
+ \end{cases}
+\]
+The Mellin transform of $I$ has no zero on the critical line.
+Since $q(Y)\ge0$ and $n_{\tau,v}\ne0$, we obtain $n_{\tau,v}>0$.
+The trivial type has no pole in the strip. This proves the
+assertion for irreducibles over $\Q$.
+
+\paragraph{Normalization of the character weight.}
+In the notation of~\cite[original ART~1, Problem~1.4.3 and
+ART~3, p.~1]{Nelson}, take the vector $\chi_\tau/k$. For time
+measured from a fixed $U$, write $t=U+x$ and absorb $e^{-ivU}$
+into the vector. To obtain our weight, remove the factor $h$,
+including its taper $u_0/(u_0+t)$, and multiply by $k$. Here
+recurrence has already given positivity on the entire cone,
+which allows uniform averaging in time.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Induce $V$ from $G_F$ to $G_\Q$. The kernel of $V$ has finite
+index in $G_\Q$, so the intersection of its conjugates cuts out
+a finite Galois extension through which the induction factors.
+Induction preserves the completed function by
+Section~\ref{sec:explicit}. Frobenius reciprocity gives
+multiplicity $a$ for the trivial type. Multiplying the
+completions of the irreducible constituents and using
+Lemma~\ref{lem:boundary} gives
+\[
+ \ord_0\Lambda_F(s,V)=\ord_1\Lambda_F(s,V)=-a .
+\]
+All other divisor points are zeros on the critical line.
+Multiplication by $[s(s-1)]^a$ proves the first assertion. If $a=0$,
+multiplication by the reciprocal completion factors, which are
+entire, proves entireness of the finite $L$-function as well.
+\end{proof}
+
+\subsection{Sharpness and the converse inequality}
+
+\begin{rem}[Necessity of the integral condition]\label{sharp}
+If $\int_1^\infty dt/W(t)<\infty$, every $\Delta$-separated
+list as in Proposition~\ref{recurrence} satisfies
+\[
+ \sum_i\frac1{W(t_i)}
+ \le 1+\frac1\Delta\int_1^\infty\frac{dt}{W(t)}.
+\]
+The first term is at most one. Since $1/W$ is nonincreasing, each later term is
+at most its average on the preceding interval of length $\Delta$. These intervals have disjoint interiors.
+Taking $Z=1$ in $\R$,
+$X_*=e_i=0$ and $q(x)=-x^2$ satisfies the lower bound by weighted
+Cauchy--Schwarz,
+\[
+     \Big(\sum_i b(t_i)\Big)^2\le
+       \Big(\sum_i 1/W(t_i)\Big)\sum_i W(t_i)b(t_i)^2.
+\]
+Yet $q(1)<0$.
+\end{rem}
+
+Theorem~\ref{main} gives the converse arithmetic bound through
+the positivity of $\W$. Now we may allow arbitrary signed
+amplitudes, and the error can be bounded independently of the
+positions of the intervals. We adapt the first-difference estimate
+for equal widths in~\cite[proofs of Corollary~9.1 and Theorem~12.6]{Liu},
+integrating the contribution of each interval at its own width.
+
+\begin{cor}[Signed intervals]\label{converse}
+Let $(t_i,t_i+w_i)$ be finitely many intervals with
+$0<w_i\le\log 2$, indexed by nondecreasing $t_i$ and labeled
+by $g_i\in G$. Require disjointness only among intervals with
+the same label. For arbitrary $b_i\in\R$ set
+\[
+ D_i(u)=b_i e^{t_i/2}\one_{(t_i,t_i+w_i)}(\log u).
+\]
+Define $P_{ji},C_{ji}$ by the formulas in~\eqref{coll}. Then
+\[
+ \sum_{j<i}(P_{ji}/d-C_{ji})
+                 \ge -C_K\sum_i b_i^2 w_i\log(e/w_i).
+\]
+\end{cor}
+
+\begin{proof}
+Let $f_i(x,g)=e^{-x/2}D_i(e^x)\one_{\{g=g_i\}}$ and
+$f=\sum_i f_i$. By Theorem~\ref{main}, $\W(f)\ge0$. In the
+explicit formula the diagonal pole terms are $O_K(\sum_i b_i^2w_i^2)$,
+and prime terms go only from earlier intervals to later ones.
+Indeed, for $j\le i$ the translate by $k\log p$ of interval $i$
+starts at or beyond $t_j+w_j$, even with equal starting points.
+As in Corollary~\ref{bands},
+the ramified terms are $O_K(\norm{f}_2^2)$, with
+$\norm{f}_2^2\ll\sum_i b_i^2w_i$.
+
+It remains to bound the completion term from above. Its multipliers
+are $O_K(\log(2+|y|))$ by Stirling's formula. Since
+\[
+            \log(2+|y|)\ll 1+\int_0^1 |e^{iyh}-1|^2\,\frac{dh}{h},
+\]
+Plancherel bounds the term by a constant times
+\[
+        \norm{f}_2^2+\int_0^1\norm{f(\cdot+h,\cdot)-f}_2^2\,\frac{dh}{h}.
+\]
+The scalar inequality follows by substituting $v=|y|h$ and using
+boundedness of $\int_1^Y(\cos v)\,dv/v$ for $Y\ge1$.
+At a fixed label there is at most one interval through $x$ and
+at most one through $x+h$. Hence at most two interval differences
+are nonzero at $(x,g)$.
+Thus the squared norm in the integrand is at most twice the
+sum of the corresponding squared norms for $f_i$. Each of
+these is $O(b_i^2\min(h,w_i))$, by the length of the symmetric
+difference and the bound $|b_i|/2$ for the derivative in the
+interior. Integration gives $\int_0^1\min(h,w_i)\,dh/h
+=w_i\log(e/w_i)$, as claimed. The remaining
+terms in the explicit formula sum to
+$d^{-1}\sum_{j<i}(P_{ji}/d-C_{ji})$, proving the bound.
+\end{proof}
+
+For the enlarged intervals of Proposition~\ref{arith}, the actual
+left endpoint in log coordinates is $t_i+\log(1-\theta_i)$ and
+the amplitude there is $b_i/\sqrt{1-\theta_i}$. Hence the error
+in~\eqref{arithbound} can now be reduced to
+$O_K(1+\sum_{i>0} b_i^2)$ for fixed $D_0$.
+
+\section{Positive interpolation with prescribed support}\label{sec:exact}
+
+Return to the bump of Section~\ref{sec:intro}. Take $G=\{1\}$,
+fix a zero $s_{\gamma_0}$ of the completed Riemann zeta function
+and choose the nonzero nonnegative bump $\varphi$ so close to
+the origin that $\cos(\gamma_0 x)>0$ on its support. Then
+$\Re F_{\one}(s_{\gamma_0};\varphi)>0$, so
+$\W(\varphi)>0$ by Theorem~\ref{main}. To make this sum vanish by
+adding a nonnegative function far to the right, we have to cancel
+the transform at \emph{every} nontrivial zeta zero. For a tail
+of any positive decay we use only the spectral sum, as justified
+before Corollary~\ref{artinjets}.
+
+We shall interpolate the transform of $-\varphi$, including
+its derivatives up to one less than each multiplicity.
+We allow any symmetric set of ordinates with the same local
+counting bound, with one qualification. At zero the jet may
+change by the same amount at every label in each order.
+Indeed the integral of $-\varphi$ is negative.
+The gap between the two supports can be arbitrarily large.
+
+\subsection{The interpolation problem}
+Let $J$ be a nonempty finite set of labels.
+
+\begin{definition}[Exponential decay]\label{def:decay}
+For $a>0$ a smooth function $f$ on $\R\times J$ has
+\emph{decay $a$} if, for every $j\ge0$,
+\[
+ \norm{f}_{a,j}=\max_{0\le l\le j}\sup_{x,h}
+                        e^{a|x|}\abs{\partial_x^l f(x,h)}<\infty .
+\]
+\end{definition}
+
+For such a function the transform
+\[
+                   \widehat f(z,h)=\int_\R e^{zx} f(x,h)\,dx
+\]
+is holomorphic on $|\Re z|<a$.
+
+\begin{definition}[Hermite data]\label{def:jets}
+Let $\Gamma\subset\R$ be discrete and symmetric. Give the node
+$i\gamma$ positive integral multiplicity $m_\gamma=m_{-\gamma}$,
+and suppose that for some $D>0$
+\begin{equation}\label{density}
+                 \sum_{\gamma\in\Gamma\cap[u,u+1]}m_\gamma
+                        \le D\log(2+|u|)\qquad (u\in\R).
+\end{equation}
+The \emph{jet} of $\widehat f$ at this node and label $h$ is
+\[
+           \big(\partial_z^l\widehat f(i\gamma,h)\big)_{0\le l<m_\gamma}.
+\]
+These jets for all nodes and all labels are the \emph{Hermite data}.
+\end{definition}
+
+We want to place the interpolant in a prescribed closed set.
+The construction needs longer intervals as the frequency grows.
+It also matters how far we have to go to find them, since
+translation affects the norms of Definition~\ref{def:decay}.
+
+\begin{definition}[Room at a point]\label{def:room}
+A closed set $E\subset\R$ has \emph{room at $T$} with constant
+$C\ge1$, where $T\in\R$, if
+\begin{equation}\label{space}
+ \text{for each }L\ge1,\quad [u-L/2,u+L/2]\subset E
+               \ \text{for some }u\text{ with }|u-T|\le CL .
+\end{equation}
+\end{definition}
+
+Either closed half-line with endpoint $T$ satisfies this with $C=1$. For an example
+with unbounded gaps, take $E=\bigcup_{m\ge0}[4^m,2\cdot4^m]$.
+Starting a length-$L$ interval at the smallest $4^m\ge L$ gives
+$T=0$ and $C=5$.
+
+\begin{thm}[Positive Hermite interpolation]\label{padding}
+Fix $0<a<B$, symmetric frequency data as in
+Definition~\ref{def:jets} and a closed set $E$ with room at $T$ as in~\eqref{space}.
+For every real smooth $f$ of decay $a$ on $\R\times J$
+there is a nonnegative smooth $P$ of decay $B$ supported on
+$E\times J$ such that for $\gamma\in\Gamma$, $0\le l<m_\gamma$
+and $h\in J$,
+\begin{equation}\label{jets}
+ \partial_z^l(\widehat P-\widehat f)(i\gamma,h)
+       = \begin{cases}
+           0 & \gamma\ne0,\\
+           c_l & \gamma=0,
+         \end{cases}
+\end{equation}
+where the $c_l$ are real and independent of $h$.
+
+There is an integer $k\ge0$ depending only on $a,B,C,D$ for
+which the same $P$ may be chosen to satisfy
+\begin{equation}\label{estimate}
+   \norm{P(T+\cdot,\cdot)}_{B,j}
+                    \le C_j e^{a|T|}\norm{f}_{a,j+k}
+                    \qquad (j\ge0).
+\end{equation}
+The constants $C_j$ depend only on $a,B,C,D$, $j$, and a positive lower bound $\delta$
+for $|\gamma|$ at the nonzero nodes. No lower bound on the gaps
+between nonzero nodes is required.
+\end{thm}
+
+If $0$ is a node we need the freedom in~\eqref{jets}. For example,
+the integral at a single label might be negative. Still, the
+difference between the two jets at any pair of labels is
+preserved even at zero. A positive lower bound $\delta$ as in the estimate
+exists by~\eqref{density}. We determine the order of growth of
+$\log C_0$ in the worst case below.
+
+\subsection{Application to the Artin zeros}
+
+For $J=G$ we extend the spectral sum~\eqref{W} to smooth real
+functions of any decay $a>0$. By Theorem~\ref{main} we need
+$F_\rho$ only on the critical line. There it decreases faster
+than any power of $|y|$ by integration by parts, so~\eqref{count}
+gives absolute convergence. This use of $\W$ requires only the
+spectral side of Proposition~\ref{explicit}.
+
+The possible change in the data at zero disappears when we
+pass to the Fourier matrices at the Artin zeros.
+
+\begin{cor}[Interpolation at the Artin zeros]\label{artinjets}
+Let $K/\Q$ be finite Galois with group $G$ and let the closed
+set $E$ satisfy~\eqref{space}. For $0<a<B$
+and real smooth $f$ of decay $a$ on $\R\times G$, there is a
+nonnegative smooth $P$ of decay $B$ supported on $E\times G$
+satisfying~\eqref{estimate}. At each zero $s_\gamma$ of each
+$\Lambda_\rho$, $\rho\in\widehat G$, the matrices $F_\rho$ of $P$
+and $f$ agree through derivative $n_{\rho,\gamma}-1$.
+In particular the spectral sums in Equation~\eqref{W} converge
+and are equal.
+\end{cor}
+
+\begin{proof}
+By Theorem~\ref{main} all the zeros are on the critical line.
+Take the union $\Gamma$ of their ordinates and set
+$m_\gamma=\max_\rho n_{\rho,\gamma}$. Conjugation in~\eqref{fe}
+gives $m_{-\gamma}=m_\gamma$, and~\eqref{count} gives~\eqref{density}.
+The maximum covers every order at this ordinate, however many
+representations share the zero. Apply Theorem~\ref{padding} with
+$J=G$. Differentiation under the integral gives
+\[
+ F_\rho^{(l)}(s_\gamma;f)
+      =\int_G \partial_z^l\widehat f(i\gamma,g)\rho(g)^{-1}\,dg .
+\]
+Thus at $\gamma=0$ the allowed change in this matrix is $c_l$
+times the projection onto the $G$-invariants. This projection
+vanishes for nontrivial $\rho$, and the trivial type has no zero
+there. Thus all the required jets agree, giving equality of
+the spectral sums.
+\end{proof}
+
+Taking $E$ to be either closed half-line proves
+Theorem~\ref{halfline}, since a compactly supported input has decay
+$a$ for any $0<a<B$.
+
+\begin{example}[Cancellation at the zeta zeros]\label{ex:bump}
+For the opening example, apply Corollary~\ref{artinjets} to
+$-\varphi$ on a half-line to the right of the bump, with any
+desired rate of decay. Then $\varphi+P$ is nonnegative and
+coincides with $\varphi$ on its original support. For each
+nontrivial zeta zero $1/2+i\gamma$, $\widehat{\varphi+P}$ vanishes
+at $i\gamma$ to at least the same multiplicity. Every summand
+in~\eqref{W} is now zero.
+
+If $\varphi\ne0$, matching these multiplicities forces $P$ to have unbounded support.
+Indeed, with compact support $\widehat{\varphi+P}$ would be entire
+of exponential type and positive at the origin. Jensen's formula
+on the disk of radius $2r$ would bound its number of zeros,
+counted with multiplicity, in $|z|\le r$ by $O(r)$. The Riemann--von
+Mangoldt formula~\cite[pp.~1--2 and~19]{vM} already gives
+$\gg r\log r$ at positive ordinates for large $r$ avoiding zeros.
+\end{example}
+
+\paragraph{Reconstruction from further samples.}
+Take any decay rate $B>1/2$ in Example~\ref{ex:bump}. Even though
+all the indicated jets vanish, the samples of the even part $h$
+of $\varphi+P$ at $(\log n)/2$, $n\ge1$, determine $h$.
+In Proposition~\ref{prop:samples} we give the formula of
+Bondarenko, Radchenko and Seip~\cite[Theorem~1.1, (1.2)]{BRS}
+for these data and prove ordinary convergence.
+
+\subsection{A positive function with prescribed Fourier zeros}
+
+In Section~\ref{sec:sign} we made the character weight nonnegative
+by adding a constant. To do the same for a signed interpolant, we
+need a function large enough to dominate it and invisible at the
+nonzero nodes. The following construction provides such a function
+with any chosen rate of decay.
+
+\begin{lemma}[Positive majorant]\label{lem:majorant}
+For $b>0$ there is a smooth function $q_b$ of decay $b$ with
+$q_b(x)\ge e^{-b|x|}$ whose transform vanishes to order at least
+$m_\gamma$ at every nonzero node $i\gamma$. It satisfies
+$\norm{q_b}_{b,j}\ll_{b,D,j}e^{H/\delta}$ with $H$ depending
+only on $b,D$.
+\end{lemma}
+
+\begin{proof}
+For one frequency $\gamma>0$, averaging translations by
+$\pi/(2\gamma)$ and $-\pi/(2\gamma)$ multiplies a transform by
+$\cosh(\pi z/(2\gamma))$. This gives a zero at each of $\pm i\gamma$
+and preserves nonnegativity. To do this for all frequencies and
+multiplicities, let
+\[
+ X=\sum_{\gamma\in\Gamma,\,\gamma>0}
+            \sum_{j=1}^{m_\gamma}\varepsilon_{\gamma,j}
+                                      \frac{\pi}{2\gamma}
+\]
+with independent equiprobable signs. By~\eqref{density} the sum of the
+variances satisfies
+\[
+       \sigma^2:=\sum_{\gamma>0}m_\gamma
+                    \left(\frac{\pi}{2\gamma}\right)^2
+             \ll D(1+\delta^{-2}),
+\]
+so the sum converges in mean square. Here $\delta$ is as in
+Theorem~\ref{padding} and only enters the bound for $\gamma\le1$.
+For $t>0$, independence and the bound
+$\log\cosh v\le\min(|v|,v^2/2)$ for real $v$ give
+\[
+           \EE e^{t|X|}\le \EE e^{tX}+\EE e^{-tX}
+                   \le 2\exp\big(O_{D,t}(1+\delta^{-1})\big).
+\]
+Indeed for partial sums use the linear bound for $\gamma\le1$
+and the quadratic bound for $\gamma>1$. Then apply Fatou's
+lemma along an almost surely convergent subsequence.
+Splitting off the signs at any $\gamma>0$ in the sum exhibits
+$\cosh(\pi z/(2\gamma))^{m_\gamma}$ as a factor of $\EE e^{zX}$
+with entire quotient.
+
+Put $\phi_b(x)=\exp(-b\sqrt{1+x^2})$ and take $q_b$ to be a
+positive multiple of $\EE\phi_b(x-X)$. Its transform on
+$|\Re z|<b$ is the same multiple of $\widehat\phi_b(z)\EE e^{zX}$.
+Since $|\phi_b^{(j)}(x-X)|\ll_{b,j}e^{-b|x|}e^{b|X|}$, $q_b$ has
+decay $b$. For the lower bound, Jensen's inequality and
+$\EE|X|\le\sigma$ give
+\[
+ \EE\phi_b(x-X)\ge e^{-b|x|}\EE e^{-b(1+|X|)}
+                     \ge e^{-b|x|}e^{-b(1+\sigma)} .
+\]
+Scale by $e^{b(1+\sigma)}$. The moment estimate with $t=b$ and
+the bound on $\sigma$ now give the stated derivative estimates.
+\end{proof}
+
+\subsection{Interpolation of clusters}\label{sub:cluster}
+
+A construction by separate interpolation at each node could
+introduce reciprocals of arbitrarily small gaps. Instead we put
+nearby nodes inside a single rectangle and interpolate them
+together. We shall be free to choose the center of decay of the
+resulting function in the $x$ variable. We use this freedom to
+put the center in $E$.
+
+Fix $b>B$ for now. Put $R=4(b+1)$ and form the product
+\begin{equation}\label{product}
+          U(z)=\prod_{\gamma\in\Gamma}
+            \left(\frac{z-i\gamma}{z-i\gamma+R}\right)^{m_\gamma},
+\end{equation}
+pairing opposite nonzero nodes. On compact subsets of $|\Re z|\le
+b+1$, the two factors before taking powers have product
+$(z^2+\gamma^2)/((z+R)^2+\gamma^2)$,
+which differs from $1$ by $O(|\gamma|^{-2})$. By~\eqref{density}
+the product converges locally uniformly and has precisely the
+stated zeros. Each factor has modulus at most one on this strip,
+so $|U|\le1$. Cauchy's estimate bounds $U'$ on $|\Re z|\le b$.
+
+\begin{lemma}[Choice of contours]\label{lem:contours}
+Write $r_n=2+|n|$ for $n\in\Z$. There are heights
+$h_n\in[n,n+1/2]$ such that, on the boundary $\mathcal C_n$ of
+\[
+           |\Re z|<a/2,\qquad h_n<\Im z<h_{n+1},
+\]
+we have $|U|^{-1}\ll r_n^M$ for all $n$. The integer $M\ge0$
+and the implicit constant depend only on $a,b,D$.
+\end{lemma}
+
+\begin{proof}
+At $z=\sigma+iy$ each copy of $\gamma$ contributes
+\[
+  \frac12\log\left(1+\frac{R^2+2R\sigma}{\sigma^2+(y-\gamma)^2}\right)
+\]
+to $\log(1/|U|)$. For nodes at distance greater than one from
+$[n,n+2]$, this is $O_b((1+|n-\gamma|^2)^{-1})$, giving a total
+$O(\log r_n)$ by~\eqref{density}. Each of the remaining
+$O(\log r_n)$ terms is bounded on the vertical sides. On a
+horizontal segment with $y\in[n,n+1/2]$, each is at most
+$O_b(1)+\log^+(1/|y-\gamma|)$ uniformly in $\sigma$.
+This last bound has bounded average over $y\in[n,n+1/2]$,
+independently of $\gamma$. Averaging the sum of the bounds first and then
+choosing $h_n$ gives one horizontal segment on which
+$\log(1/|U|)\ll\log r_n$. The adjacent rectangle uses the same
+segment, and $r_{n-1}\asymp r_n$. Thus $M$ and the constant in
+$|U|^{-1}\ll r_n^M$ can be chosen in terms of $a,b,D$ alone.
+\end{proof}
+
+\begin{definition}[Clusters of nodes]\label{def:cluster}
+Fix contours as in Lemma~\ref{lem:contours}. The $n$th
+\emph{cluster} consists of all nodes with $h_n<\gamma<h_{n+1}$,
+with their given multiplicities.
+\end{definition}
+
+Each node belongs to exactly one cluster, as the contours avoid
+the zeros of $U$. Put
+\[
+             M_n=\max_{h\in J,\,w\in\mathcal C_n}|\widehat f(w,h)|.
+\]
+Since $|\Re w|\le a/2$, integration by parts yields
+\begin{equation}\label{Mn}
+                  M_n\ll_{a,l} r_n^{-l}\norm{f}_{a,l}\qquad(l\ge0).
+\end{equation}
+
+\begin{lemma}[Interpolation on one contour]\label{lem:one}
+For each $n$ and $u_n\in\R$ there is a smooth complex function
+$v_n$ on $\R\times J$ whose transform has the jets of $\widehat f$
+on the $n$th cluster and zero jets elsewhere on the given nodes.
+For every $j\ge0$, uniformly in $u_n$,
+\begin{equation}\label{decay-v}
+ |\partial_x^j v_n(x,h)|\ll_j
+      e^{a|u_n|}r_n^{M+j} M_n e^{-b|x-u_n|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In Hermite's letter to Borchardt~\cite[pp.~70--71]{Hermite} the residue
+at the evaluation point is the negative of the given value. Adding Cauchy's
+formula to the remainder gives a divided difference of the nodal polynomial.
+For interpolation in groups of zeros see Berenstein and
+Taylor~\cite[p.~132, (44) and the following calculation]{BT}.
+Here we use the divided difference of $U$ on our strip and insert
+a Gaussian to give decay on vertical
+lines. To obtain decay about $u_n$, we interpolate
+$e^{-zu_n}\widehat f(z,h)$ at the nodes inside $\mathcal C_n$ by
+\[
+ V_n(z,h)=\frac1{2\pi i}\int_{\mathcal C_n}
+ e^{-wu_n}\widehat f(w,h)
+ \frac{U(w)-U(z)}{w-z}\,\frac{e^{(w-z)^2}}{U(w)}\,dw ,
+\]
+with positive orientation. At $w=z$ interpret the quotient
+$(U(w)-U(z))/(w-z)$ as $U'(z)$.
+ The divided difference makes $V_n$
+holomorphic on $|\Re z|<b+1$. To read off its derivatives near a
+node, split the numerator. The $U(z)$ term vanishes to at least
+the node's multiplicity. In the other term Cauchy's formula gives
+$e^{-zu_n}\widehat f(z,h)$ inside and zero outside, since the
+Gaussian equals $1$ at $w=z$. Thus $e^{zu_n}V_n$ reproduces
+the values and derivatives of $\widehat f$ required at nodes
+inside, and has zero data at every other node.
+
+On $|\Re z|\le b$, integrating $U'$ along the segment from $z$
+to $w$ bounds the divided difference uniformly. Thus
+\[
+ |V_n(z,h)|\ll e^{a|u_n|}r_n^M M_n e^{-(\Im z-n)^2/2}.
+\]
+Define
+\[
+ v_n(x,h)=\frac1{2\pi i}\int_{-i\infty}^{i\infty}
+                  e^{-z(x-u_n)}V_n(z,h)\,dz .
+\]
+For $x\ge u_n$ shift the line to $\Re z=b$, and for $x<u_n$ to
+$\Re z=-b$. The horizontal integrals vanish by Gaussian decay.
+Each $x$-derivative inserts a factor $-z$. Integrating against
+the Gaussian costs at most a constant times $r_n^j$ for $j$
+derivatives, proving~\eqref{decay-v}.
+Fourier inversion now identifies $\widehat v_n=e^{zu_n}V_n$
+on the imaginary axis, hence on $|\Re z|<b$ by analyticity.
+\end{proof}
+
+For the constant $C'$ in~\eqref{decay-v} at $j=0$, put
+\[
+ p_n(x,h)=\Re v_n(x,h)+C'e^{a|u_n|}r_n^M M_n q_b(x-u_n).
+\]
+By Lemma~\ref{lem:majorant}, $p_n$ is nonnegative and satisfies
+the bound~\eqref{decay-v} with an extra factor $O_j(e^{H/\delta})$.
+Using $M_n$ lets us add the same function at every label, with
+bounds independent of $|J|$. Taking the real part may mix data
+at nodes in different clusters. We shall check the jets after
+summing over $n$.
+
+\subsection{Imposing the support condition}
+
+To prove Theorem~\ref{padding} it suffices to work with $T=0$. Apply the centered case to $f(T+\cdot,\cdot)$
+and $E-T$, then translate back. The input norms increase by at
+most a factor $e^{a|T|}$. Translation back multiplies the transform
+differences by $e^{zT}$, preserving orders of vanishing and the
+label independence of the derivatives at zero.
+Indeed, the new $l$th derivative at the node $0$, when present, is
+$\sum_{r=0}^l\binom lr T^{l-r} c_r$.
+
+We will cut each $p_n$ off inside an interval in $E$ and use
+the sum of the discarded tails as our next input. A bound for
+the tails involving more derivatives than the input norm would
+cause an increasing loss at each iteration.
+
+\begin{lemma}[One step of the construction]\label{lem:tail}
+Suppose $T=0$. There is an integer $k$ depending only on $a,B,C,D$
+such that for any $A\ge1$ we can find smooth nonnegative
+functions $P_1,f_1$ with $P_1$ supported in $E\times J$ and
+$P_1+f_1$ satisfying~\eqref{jets} in place of $P$. We have
+\[
+ \norm{P_1}_{B,j}\ll_j e^{H/\delta+(a+B)CA}\norm{f}_{a,j+k},
+ \qquad
+ \norm{f_1}_{a,j}\ll_j e^{H/\delta-A}\norm{f}_{a,\max(0,j-1)} .
+\]
+The implicit constants depend only on $a,B,C,D,j$ and $H$
+depends only on $a,B,C,D$.
+\end{lemma}
+
+\begin{proof}
+\emph{Lengths of intervals.}
+We now choose the centers $u_n$ using Condition~\eqref{space}.
+For an interval of length $L_n\ge1$ in $E$ centered at $u_n$,
+with $|u_n|\le CL_n$,
+let $\psi_n$ be a smooth cutoff supported in the interval, equal
+to $1$ on its middle half and taking values in $[0,1]$. Use
+translates and dilations of a fixed cutoff so its derivatives
+are uniformly bounded. Figure~\ref{fig:cluster} shows where
+$1-\psi_n$ can be nonzero. There $|x-u_n|\ge L_n/4$, and the
+exponential factor in~\eqref{decay-v} satisfies
+\[
+ e^{a|x|}e^{a|u_n|}e^{-b|x-u_n|}
+               \le \exp\big((2aC-(b-a)/4)L_n\big).
+\]
+Fix $b=B+4+8aC$, so $(b-a)/4-2aC\ge1$. The right side
+is at most $e^{-L_n}$. With $M$ now fixed by the contour estimate, take
+\[
+                 L_n=A+(M+5)\log r_n,\qquad A\ge1 .
+\]
+Then $e^{-L_n}r_n^M=e^{-A}r_n^{-5}$, while translating to $u_n$
+costs at most a fixed power of $r_n$ for fixed $A$ in each of our weighted norms.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.82cm,>=stealth,font=\small]
+\fill[teal!7] (-1.7,-1.13) rectangle (1.7,1.3);
+\draw[->,gray] (0,-1.5)--(0,1.86) node[above,text=black] {$\Im z$};
+\draw[ink,thick] (-1.7,-1.13) rectangle (1.7,1.3);
+\draw[->,ink,thick] (1.7,-.72)--(1.7,0);
+\foreach \y in {-.72,.22,.40,.82} \fill[brick] (0,\y) circle (1.6pt);
+\node[left] at (-1.72,1.30) {$h_{n+1}$};
+\node[left] at (-1.72,-1.13) {$h_n$};
+\node[below] at (-1.7,-1.25) {$-a/2$};
+\node[below] at (1.7,-1.25) {$a/2$};
+\node[right,text=ink] at (1.78,.49) {$\mathcal C_n$};
+\node[right,text=brick] at (.05,-.72) {$i\gamma$};
+\fill[teal!12] (5.28,-.25) rectangle (7.28,.91);
+\draw[->,gray] (3.48,-.25)--(9.28,-.25) node[right,text=black] {$x$};
+\draw[ink,thick] (3.48,-.25) -- (4.28,-.25)
+ .. controls (4.89,-.25) and (4.67,.91) .. (5.28,.91)
+ -- (7.28,.91) .. controls (7.89,.91) and (7.67,-.25) .. (8.28,-.25)
+ -- (9.05,-.25);
+\draw[brick,thick,dashed] (3.48,.91) -- (4.28,.91)
+ .. controls (4.89,.91) and (4.67,-.25) .. (5.28,-.25)
+ -- (7.28,-.25) .. controls (7.89,-.25) and (7.67,.91) .. (8.28,.91)
+ -- (9.05,.91);
+\node[above,text=ink] at (6.28,.91) {$\psi_n$};
+\node[above,text=brick] at (8.68,.91) {$1-\psi_n$};
+\draw[<->,teal,thick] (6.28,.19)--(7.28,.19)
+  node[midway,above,font=\footnotesize] {$L_n/4$};
+\foreach \x/\p in {4.28/{u_n-L_n/2},6.28/{u_n},8.28/{u_n+L_n/2}}{
+  \draw[gray] (\x,-.25)--(\x,-.42) node[below,text=black] {$\p$};
+}
+\draw[teal,thick] (4.28,-1.02)--(4.28,-1.16)--(8.28,-1.16)--(8.28,-1.02);
+\node[below,text=teal] at (6.28,-1.16) {interval in $E$};
+\end{tikzpicture}
+\caption{The left rectangle encloses the nodes interpolated by $v_n$.
+On the right we center its decay at $u_n$ in an interval in $E$. The solid
+cutoff leaves $p_n$ unchanged on the shaded middle half. Where
+the dashed factor $1-\psi_n$ is nonzero, $|x-u_n|\ge L_n/4$.
+Both panels are schematic.}
+\label{fig:cluster}
+\end{figure}
+
+\emph{The retained sum.}
+Set
+\[
+      P_1=\sum_n\psi_n p_n,\qquad f_1=\sum_n(1-\psi_n)p_n .
+\]
+The three series $\sum_n v_n$, $\sum_n p_n$ and $P_1$ converge
+absolutely in each $\norm{\cdot}_{B,j}$. Indeed
+$e^{B|x|}e^{-b|x-u_n|}\le e^{B|u_n|}$, so the sum of the norms
+for each series is
+\[
+ \ll_j e^{H/\delta}\sum_n e^{(a+B)CL_n} r_n^{M+j}M_n
+ \ll_j e^{H/\delta+(a+B)CA}\norm{f}_{a,j+k},
+\]
+where
+\[
+                k=\left\lceil M+2+(a+B)C(M+5)\right\rceil .
+\]
+In the second bound, using~\eqref{Mn} with $l=j+k$ leaves a
+summable factor $r_n^{-2}$. Our choices of $b$ and $M$ show that
+$k$ depends only on $a,B,C,D$. Since $0\le\psi_n\le1$ and $E$
+is closed, $P_1$ is nonnegative and supported on $E\times J$.
+
+\emph{Jets of the sum.}
+At every label and every node the $l$th derivative of the
+transform of a function $g$ is bounded in modulus by
+\[
+                \norm{g}_{a,0}\int_\R |x|^l e^{-a|x|}\,dx .
+\]
+We can thus sum the jets term by term. By Lemma~\ref{lem:one},
+$v=\sum_n v_n$ reproduces all the Hermite data of $f$.
+The same holds for $\Re v$. Indeed,
+$\widehat{\bar v}(z,h)=\overline{\widehat v(\bar z,h)}$,
+both signs of every frequency are interpolated, and $f$ is real.
+Adding the translates of $q_b$ leaves all nonzero node data
+unchanged and changes the derivatives at zero equally at every
+label.
+It follows that $P_1+f_1=\sum_n p_n$ satisfies~\eqref{jets}
+in place of $P$.
+
+\emph{The discarded tails.}
+Every derivative of $(1-\psi_n)p_n$ is supported where
+$|x-u_n|\ge L_n/4$. Thus the same product rule with the stronger
+estimate there gives
+\begin{equation}\label{discard}
+ \norm{f_1}_{a,j}\ll_j e^{H/\delta}\sum_n e^{-L_n}r_n^{M+j}M_n
+          \ll_j e^{H/\delta-A}\norm{f}_{a,\max(0,j-1)} .
+\end{equation}
+Indeed, using~\eqref{Mn} with $l=\max(0,j-1)$ leaves
+$r_n^{-5+j-l}\le r_n^{-4}$. The constants are uniform in $A$
+and the choice of intervals. The factor $e^{H/\delta}$ in the
+bounds for both sums comes only from the majorant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{padding}]
+We work with $T=0$ as above. Fix $A=A_0+H/\delta$ with $A_0$
+large enough that~\eqref{discard} contracts the zeroth norm by
+a factor at most $1/2$. Starting with $f_0=f$, apply
+Lemma~\ref{lem:tail} to $f_{l-1}$ to obtain $P_l$ and $f_l$.
+Use the same intervals and parameters at every step.
+The geometric bound gives
+$\sum_{l\ge0}\norm{f_l}_{a,0}\le2\norm{f}_{a,0}$.
+For $j\ge1$, summing~\eqref{discard} and inducting on $j$ gives
+\[
+ \sum_{l\ge0}\norm{f_l}_{a,j}
+ \ll_j \norm{f}_{a,j}+\sum_{l\ge0}\norm{f_l}_{a,j-1}
+ \ll_j \norm{f}_{a,j}.
+\]
+Thus the input norms are summable, with constants independent
+of $\delta$. Only the retained functions cost $k$ derivatives.
+Summing their bounds gives
+\[
+ \sum_{l\ge1}\norm{P_l}_{B,j}
+       \ll_j e^{H/\delta+(a+B)CA}\norm{f}_{a,j+k}.
+\]
+In particular $P=\sum_{l\ge1}P_l$ is smooth, nonnegative, supported
+in $E\times J$ and satisfies~\eqref{estimate}.
+
+Finally,
+\[
+         P_1+\cdots+P_l+f_l-f
+                     =\sum_{r=1}^l(P_r+f_r-f_{r-1}).
+\]
+Each summand on the right has zero jets at the nonzero nodes
+and a jet independent of the label at zero if zero is a node.
+Both properties are closed in $\norm{\cdot}_{a,0}$. The left
+side tends to $P-f$ in this norm, which proves~\eqref{jets}.
+\end{proof}
+
+\begin{rem}[Dependence on the distance to zero]\label{rem:distance}
+With $A=A_0+H/\delta$ the estimate just proved gives
+\[
+ C_j\ll_{a,B,C,D,j}\exp\big((1+(a+B)C)H/\delta\big).
+\]
+
+Exponential growth is necessary even for two simple nodes
+$\pm i\delta$, one label, $E=\R$ and $T=0$. Take a fixed smooth
+bump $f$ of integral $-2$. For small $\delta$ any nonnegative
+interpolant satisfies
+$\int\cos(\delta x)P(x)\,dx=\Re\widehat f(i\delta)\le-1$.
+Negative contributions require $|x|\ge\pi/(2\delta)$, so
+\[
+  1\le\int_{|x|\ge\pi/(2\delta)}P(x)\,dx
+    \le (2/B)\norm{P}_{B,0}\exp(-B\pi/(2\delta)).
+\]
+The density bound holds with fixed $D$ in this family, so $k$
+and $\norm{f}_{a,k}$ are fixed. Thus in the worst case $\log C_0$
+must grow at least linearly in $1/\delta$. These bounds leave the
+optimal constant in the exponent undetermined.
+\end{rem}
+
+\subsection{Prescribing a value at a pole}
+
+Return to $G=\Gal(K/\Q)$ for a finite Galois extension $K/\Q$.
+The two masses $m_-=F_{\one}(0)$ and $m_+=F_{\one}(1)$ in the
+pole term of Proposition~\ref{explicit} are finite for tests
+of decay greater than $1/2$. On a right half-line the weight
+$e^{-x/2}$ lets us make $m_-$ arbitrarily small by moving the
+interpolation farther out. We can then increase this mass to
+any desired positive value without changing the data at the zeros.
+
+\begin{cor}[One prescribed mass]\label{mass}
+Let $f$ be real and smooth on $\R\times G$ with decay $a$
+for some $a>0$. Fix $c>0$, $T_0\in\R$ and a decay rate $B>0$.
+There is a nonnegative smooth $P$ of decay $B$ matching the
+matrices of $f$ through derivative $m-1$ at each zero of
+order $m$ as in Corollary~\ref{artinjets}. We may impose either
+one of the following two conditions.
+\[
+\begin{aligned}
+ \operatorname{supp}P&\subset [T_0,\infty)\times G, & m_-(P)&=c,\\
+ \operatorname{supp}P&\subset (-\infty,T_0]\times G, & m_+(P)&=c .
+\end{aligned}
+\]
+\end{cor}
+
+\begin{proof}
+By decreasing the input rate and increasing the output rate
+if necessary, we may assume $0<a<1/2<B$. Apply
+Corollary~\ref{artinjets} on $[T,\infty)$ with
+$T\ge T_0$. Equation~\eqref{estimate} gives, as $T\to+\infty$,
+\[
+ m_-(P)=e^{-T/2}\int_G\int_0^\infty e^{-x/2}P(T+x,g)\,dx\,dg
+       \ll_f e^{-T/2}e^{aT}\longrightarrow0.
+\]
+Fix $T$ with $m_-(P)<c$. As in Example~\ref{ex:bump}, take a
+nonzero nonnegative smooth bump in $(T,\infty)\times G$ and
+interpolate its negative on the same half-line with decay $B$.
+Their sum $H$ has zero jets through the required orders,
+and $m_-(H)>0$. Adding $(c-m_-(P))H/m_-(H)$ to $P$ gives the
+desired mass. For $m_+$, take $(-\infty,T]$ with $T\le T_0$.
+The bound is then $O_f(e^{T/2}e^{a|T|})$ as $T\to-\infty$,
+and the same construction increases the mass to $c$.
+\end{proof}
+
+\begin{example}[A test for one zero and its conjugate]\label{ex:single}
+Suppose $\Lambda_\tau$ has a zero of order $m$ at $s_v$.
+We construct a test of spectral sum $m$ supported in either
+prescribed half-line, with contributions only from $(\tau,v)$
+and $(\bar\tau,-v)$. These pairs have equal orders by~\eqref{fe}.
+
+Use the nodes and maximum multiplicities of
+Corollary~\ref{artinjets}. In~\eqref{product} take $b>1$ and put
+\[
+           A(z)=c'e^{(z-iv)^2}\frac{U(z)}{(z-iv)^{m_v}},
+           \qquad A(iv)=1 .
+\]
+The order of $U$ at $iv$ is exactly $m_v$, possibly larger
+than $m$. Thus the quotient has a removable singularity with
+nonzero value there, determining $c'$. Every other node retains
+its full multiplicity. The Gaussian gives rapid decay uniformly
+on $|\Re z|\le b$. Inversion on the imaginary axis and shifts
+to $\Re z=\pm b$ as in Lemma~\ref{lem:one} give a smooth $h$
+of decay $b$ with $\widehat h=A$ on $|\Re z|<b$.
+
+For $f(x,g)=2\sqrt{d_\tau}\,\Re(h(x)\chi_\tau(g))$,
+character orthogonality gives
+\[
+ F_\rho(1/2+z;f)=
+ \frac{\Id_{V_\rho}}{\sqrt{d_\tau}}\left(
+ \one_{\{\rho=\tau\}}A(z)+
+ \one_{\{\rho=\bar\tau\}}\overline{A(\bar z)}\right).
+\]
+Outside the selected pairs all jets vanish through the required
+orders, even for other types at the same ordinate. If the pairs
+are distinct, each matrix value has squared Hilbert--Schmidt
+norm one. This includes $v=0$ with $\tau\ne\bar\tau$.
+If $v=0$ and $\tau=\bar\tau$, the two terms add at one pair.
+Divide $f$ by $\sqrt2$ in this case, giving squared norm two
+there. Thus in~\eqref{W} the two contributions of $m/2$, or
+the single contribution of $m$, give $\W(f)=m$.
+
+Corollary~\ref{mass} gives a nonnegative $P$ on the chosen
+half-line, with its corresponding prescribed mass and
+$\W(P)=m$. At the selected zeros the derivatives through
+order $m-1$ agree with those of $f$ and need not vanish.
+\end{example}
+
+In \cite[Theorem~13.1 and Corollary~13.11]{II} we use
+synthetic Riemann--Roch to interpret this calculation. With the length of
+the unit normalized to one, the construction gives a twist $D$
+for which $H^1_{\mathrm{arith}}(D)$ has length $m$. For two other
+applications of interpolation see \cite[discussion preceding
+Lemma~22.1 and Lemma~32.3]{IV}.
+
+\Needspace{10\baselineskip}
+\paragraph{Reflection and probability densities.}
+For a real smooth $f$ of decay greater than $1/2$, writing
+$f(x,g)=e^{x/2}p(x,g)$ turns $m_-$ into ordinary integration. Put
+\[
+ \mu(p)=m_-(f)=\int p(x,g)\,dx\,dg,\qquad
+ \nu(p)=m_+(f)=\int e^x p(x,g)\,dx\,dg
+\]
+and let $\mathcal E(p)=\W(e^{x/2}p)$ denote the spectral sum.
+The reflection
+\[
+              p^\vee(x,g)=e^{-x}p(-x,g^{-1})
+\]
+sends $f(x,g)$
+to $f(-x,g^{-1})$. It exchanges $\mu$ and $\nu$ and sends
+$F_\rho(s)$ to $F_\rho(1-\bar s)^*$ in the common strip of
+convergence, by unitarity. On the critical line each matrix is
+therefore replaced by its adjoint, preserving $\mathcal E$.
+
+For any $c>0$ and any right half-line $I$, take $P$ from
+Corollary~\ref{mass} with decay greater than $1/2$. Then
+$q(x,g)=e^{-x/2}P(x,g)$ is nonnegative and supported in
+$I\times G$. The prescribed mass and the matching at the zeros give
+\[
+           \mu(q)=c,\qquad \mathcal E(q)=\mathcal E(p),
+                      \qquad \mathcal E(p-q)=0 .
+\]
+Applying this result to $p^\vee$ and reflecting the
+output back gives the left half-line statement with $\nu$ in
+place of $\mu$. In particular, $c=1$ on the right gives a
+probability density $q$ supported arbitrarily far to the right
+with $\mathcal E(p-q)=0$.
+
+\Needspace{14\baselineskip}
+\subsection{Ordinary convergence in the reconstruction formula}\label{sub:samples}
+
+\begin{prop}[Reconstruction from the samples]\label{prop:samples}
+In Example~\ref{ex:bump} take $B>1/2$ and let $h$ be the even
+part of $\varphi+P$. For the coefficients $h_n^-$ of the minus
+kernel in~\cite[(4.6)--(4.7)]{BRS} we have
+\begin{equation}\label{eq:samples}
+ f(y):=\widehat h(iy)=\sum_{n\ge1} n^{-1/4} h_n^-(1/2+iy)\,h((\log n)/2).
+\end{equation}
+The series converges in order of increasing $n$, locally uniformly
+for $|\Im y|<1/2$. In particular the samples of $h$ determine $h$.
+\end{prop}
+
+\begin{proof}
+Choose $0<\epsilon<B-1/2$. The function $f$ is even,
+analytic and uniformly rapidly decreasing in
+$|\Im y|<1/2+\epsilon$ by integration by parts. Reflection
+interchanges the jets at $i\gamma$ and $-i\gamma$ up to signs.
+Thus every zero term in the reconstruction formula of Bondarenko,
+Radchenko and Seip~\cite[Theorem~1.1, (1.2)]{BRS} vanishes.
+In their Fourier convention, at $\xi=(\log n)/(4\pi)$ we have
+\[
+ \int_\R f(y)e^{-2\pi i y\xi}\,dy=2\pi h((\log n)/2).
+\]
+In the normalization of~\cite[p.~437, after (4.15)]{BRS} this
+gives the summands of~\eqref{eq:samples}. Indeed $n^{-w/2}$ on
+$w=1/2+it$ contributes $n^{-1/4}$ and the measure is $dt/(2\pi)$.
+
+Put $s=1/2+iy$ and $b_n=h_n^-(s)$ in~\eqref{eq:samples}. For cancellation and partial
+summation see~\cite[proof of Lemma~4.2, (4.14)--(4.15) and proof of Proposition~6.5]{BRS}.
+Here the samples may decay only a little faster than $n^{-1/4}$.
+We shall prove, uniformly on compact subsets of $|\Im y|<1/2$,
+the estimate
+\[
+              \sum_{n\le X} b_n\ll_y \sqrt X\log^2(2X).
+\]
+This suffices since $x^{-1/4}h((\log x)/2)$ and its derivative
+are respectively $O(x^{-1/4-B/2})$ and $O(x^{-5/4-B/2})$.
+Partial summation bounds the tail by
+$O_{h,y}(X^{1/4-B/2}\log^2(2X))$, which tends to zero for every
+$B>1/2$. We give the argument from the modular kernel of
+Bondarenko, Radchenko and Seip~\cite[Sections~3--4]{BRS}.
+
+\paragraph{The two transformations.}
+Put $\sigma=s/2$ and $\phi(z)=(-iz)^{-\sigma}$ on the upper
+half-plane, using principal powers. We use the minus solution
+$G=F_{1/2}^-(\,\cdot\,,\sigma)$ of
+\cite[Theorem~3.1, Proposition~3.3 and (3.9)--(3.13)]{BRS}.
+Thus
+\begin{align*}
+ G(z+2)&=G(z)=\sum_{n\ge0}\alpha_n e^{\pi i n z},\\
+ G(z)+(-iz)^{-1/2}G(-1/z)&=(-iz)^{-\sigma}+(-iz)^{\sigma-1/2}.
+\end{align*}
+The two exponents have real parts between $-1/2$ and zero.
+We check the construction and the bound we need at the two
+ends of the fundamental region
+$|\Re z|\le1$, $|z|\ge1$.
+
+Use the theta function $\theta(z)=\sum_{j\in\Z}e^{\pi i j^2z}$,
+the modular lambda function $\lambda$, and the coordinates
+$J=16/(\lambda(1-\lambda))$, $J_-=1-2\lambda$ of
+\cite[Section~3.2 and (3.5)--(3.7)]{BRS}. In the interior put
+\[
+ G(z)=\frac12\int_{-1}^1
+ \theta(z)\theta(u)^3
+ \frac{J(z)J_-(z)}{J(z)-J(u)}\,\phi(u)\,du
+\]
+along the upper semicircle from left to right. Here $J$ is the
+coordinate on the quotient by translation by two and inversion.
+On each half of the arc it runs between $0$ and $64$.
+At infinity $J(z)$ has a simple pole in $e^{\pi iz}$ and
+$J_-(z)\to1$. Expansion under the integral gives the coefficients
+of~\cite[(3.12)]{BRS}, including the constant term.
+
+Translation pairs the vertical sides. For continuation across
+the arc we follow Bondarenko, Radchenko and Seip~\cite[proof of
+Proposition~3.3, p.~426]{BRS}, who adapt the argument of Radchenko
+and Viazovska~\cite[preprint, Proposition~2]{RV} from exponential
+inputs to holomorphic inputs of moderate growth.
+Push the arc slightly outwards near the crossing and its image under
+inversion, fixing the ends. For $z$ just outside the unit circle
+between the paths, only the pole $u=z$ is crossed, since $-1/z$
+lies inside the circle. The kernel before multiplication by
+$\phi/2$ has residue $1/(\pi i)$ by $J'=-\pi i\theta^4 JJ_-$.
+The original path followed by the reversed new path encloses
+$z$ positively. Thus the original integral is the deformed one
+plus $\phi(z)$.
+
+The deformed integral is holomorphic across both old subarcs
+near the chosen points. In particular, near $i$ both $z$ and
+$-1/z$ stay off the new path. At $z=i$ the integral vanishes
+since $J_-(i)=0$, so adding back $\phi(i)$ gives $G(i)=1$.
+Inversion preserves $J$, negates $J_-$ and multiplies $\theta$
+by $(-iz)^{1/2}$. Hence the deformed integral satisfies the
+homogeneous inversion law and adding $\phi$ gives the two powers
+above. The translates and inversions of the region tile the
+half-plane~\cite[pp.~421--422]{BRS}. The formulas agree across
+each side and the only relation is that inversion squared is
+the identity. This extends $G$ holomorphically throughout.
+
+\paragraph{The cusp at one.}
+We show directly that $G$ stays bounded in the region.
+The only remaining ends are at $\pm1$, equivalent by translation.
+Write $z=1-1/w$ near $1$. In the region $\Re w$ stays bounded,
+also after translation from the other end. In the cusp coordinate
+$q=e^{2\pi iw}$, $J(z)$ has a simple zero and
+$|\theta(z)|\asymp |w|^{1/2}|q|^{1/8}$ by
+\cite[(3.4)]{BRS}. Thus for $r=|J(z)|$ small,
+\[
+ |\theta(z)J(z)J_-(z)|\ll r^{5/8}\sqrt{\log(1/r)},
+ \qquad J_-^2=1-64/J .
+\]
+On either end of the path put $t=J(u)$. For $|t|$ small,
+\[
+ |\theta(u)^3\phi(u)\,du|
+       \ll_y |t|^{-5/8}(\log(1/|t|))^{-1/2}|dt|
+\]
+by the same expansion and the formula for $J'$. This also
+justifies convergence at the ends. For uniformity near the arc
+we use the contour deformation in~\cite[proof of Proposition~6.1,
+pp.~447--448]{BRS}. On each lift turn the short end segment in
+the $t$-plane onto the imaginary ray opposite to $\Im J(z)$ and
+join back at a fixed small radius $a$, taking $r<a/2$.
+For negative real $J(z)$ either ray works. Take boundary values by continuity.
+On both lifts the turn through a bounded angle keeps $\Re w$ bounded.
+It crosses no pole, and the arc at the tip costs nothing by integrability.
+On the joining arc $|J(z)-t|\ge a/2$. On the ray, with $x=|t|$,
+$|J(z)-t|^2\ge r^2+x^2\ge(r+x)^2/2$. Thus the integral
+without its prefactor is bounded up to a constant by
+\[
+ 1+\int_0^a \frac{x^{-5/8}}{(r+x)\sqrt{\log(1/x)}}\,dx
+ \ll \frac{r^{-5/8}}{\sqrt{\log(1/r)}} .
+\]
+Indeed up to $\sqrt r$ bound the logarithm below by
+$\tfrac12\log(1/r)$ and scale by $r$. Beyond $\sqrt r$, integrating $O(x^{-13/8})$ costs $O(r^{-5/16})$.
+Multiplying by the prefactor proves boundedness.
+
+\paragraph{Counting inversions with the Fourier weight.}
+We adapt the reduction of~\cite[Sections~6.2 and~6.5]{BRS}.
+For integral $X\ge2$ put $v=1/X$. Extracting coefficients at
+height $v$ and summing the geometric progression with ratio
+$e^{\pi(v-ix)}$ gives
+\[
+ \left|\sum_{0\le n\le X}\alpha_n\right|
+       \ll\int_{-1}^1 \frac{|G(x+iv)|}{|x|+v}\,dx .
+\]
+Starting at $z_0=x+iv$, while $|z_j|<1$ take
+$z_{j+1}=-1/z_j+2l$ with $l\in\Z$ chosen to keep the real part
+in $[-1,1]$. The heights $v_j$ strictly increase and have the
+form $v/|cz_0+d|^2$ with integral $c,d$. Only finitely many such
+pairs give heights at least $v$, and $v_j\le1/v$.
+In the inversion formula each power separately contributes
+$O_y(v_{j+1}^{1/4})$ after multiplication by $v_j^{1/4}$, since
+$|z_j|<1$ and $v_{j+1}=v_j/|z_j|^2$. The transformed term has
+absolute value $v_{j+1}^{1/4}|G(z_{j+1})|$. Only the final height
+can exceed one. Thus with $N(x)$ inversions the bound above gives
+\[
+             |G(x+iv)|\ll_y v^{-1/2}+v^{-1/4}N(x).
+\]
+
+At each point still requiring inversion write
+$z_j=(az_0+b)/(cz_0+d)$ with determinant one and $a>0$.
+Then $a>|c|$. Indeed, for a step leading to another inversion
+$l\ne0$, so the new first entry $|2la-c|$ exceeds $a$, the
+absolute value of the new lower entry. In particular no matrix
+is counted twice on one path. Put
+\[
+ m=a-c,\quad n=a+c,\quad p=-d-b,\quad q=d-b.
+\]
+These integers are odd since the matrix modulo two is the identity
+or the transposition. We have $qn-pm=2$, and $|z_j|<1$ describes
+the half disk of diameter $(p/n,q/m)$ in the $z_0$-plane.
+Its radius $1/(mn)$ exceeds $v$.
+
+Only $(-1,1)$ straddles zero, since then $qn+|p|m=2$.
+It costs $O(\log(2X))$ in the weighted integral of $N$.
+By reflection consider the positive diameters. Each contributes
+at most $2/(mp)$, its length times $n/p$. We need $p\le n$
+to meet our segment. For fixed $m,p$ each factorization of $mp+2$
+as $qn$ determines at most one matrix. Thus with $\tau$ the
+divisor function,
+\[
+ \int_{-1}^1\frac{N(x)}{|x|+v}\,dx
+ \ll\log(2X)+\sum_{m,p\le X}\frac{\tau(mp+2)}{mp}
+ \ll X^{1/4},
+\]
+using $\tau(k)\ll k^{1/8}$. This gives
+$\sum_{n\le X}\alpha_n\ll_y\sqrt X\log(2X)$.
+
+\paragraph{Identifying the sum.}
+Write $\zeta^*(w)=\pi^{-w/2}\Gamma(w/2)\zeta(w)$. By
+\cite[(4.6)--(4.7)]{BRS},
+\[
+ b_n=\frac{\zeta^*(s)}2\sum_{d^2\mid n}\mu(d)\alpha_{n/d^2},
+\]
+with $\mu$ the M\"obius function. Summing over $d\le\sqrt X$
+costs at most one further logarithm as claimed. Put
+$V(w)=\widehat h(w-1/2)$. If $\zeta^*(s)=0$, both $V(s)$ and
+every $b_n$ vanish. Otherwise define
+\[
+ K(w)=\frac{\zeta^*(s)}{2\zeta^*(w)} A(w/2),\qquad
+ A(u)=\int_0^\infty(G(it)-\alpha_0)t^u\,\frac{dt}{t}
+                       \quad(\Re u>1/2).
+\]
+Here $A(u)=A^-_{1/2}(u,\sigma)$ in the notation of
+\cite[(4.1)--(4.3)]{BRS}. With $k=1/2$, splitting at one
+and inverting gives
+\begin{align*}
+ A(u)={}&\frac1{u-\sigma}+\frac1{u-k+\sigma}
+          -\frac{\alpha_0}{u}-\frac{\alpha_0}{u-k}\\
+ &+\int_1^\infty(G(it)-\alpha_0)(t^u-t^{k-u})\,\frac{dt}{t}.
+\end{align*}
+Thus $K(1-w)=-K(w)$ by the functional equation of $\zeta^*$.
+The bound on the partial sums gives polynomial growth of the
+individual coefficients. Hence far to the right termwise
+integration gives $K(w)=\sum b_n n^{-w/2}$.
+On $\Re w=c$ with $1<c<\min(3/2,1/2+B)$
+partial summation bounds the tail by
+$O_{y,c}((1+|w|)X^{(1-c)/2}\log^2(2X))$, continuing the series
+to this line. Since $V$ decreases rapidly there, we may integrate
+the partial sums against $V(w)\,dw/(2\pi i)$ upwards and pass
+to the limit as in~\cite[(4.13)--(4.15)]{BRS}. With $L_n=(\log n)/2$,
+Fourier inversion of $e^{(c-1/2)x}h(x)$ gives
+\[
+  \frac1{2\pi i}\int_{\Re w=c} V(w)n^{-w/2}\,dw
+   =n^{-c/2}e^{(c-1/2)L_n}h(L_n)=n^{-1/4}h(L_n).
+\]
+
+Shift to $1-c$ after inserting $e^{\eta(w-1/2)^2}$, $\eta>0$.
+At zero and one the poles of $\zeta^*$ cancel the possible poles
+of $A(w/2)$. At nontrivial zeros the jets of $V$ cancel the
+denominator with full multiplicity. The residues of $VK$ at
+$s,1-s$ are both $V(s)$ by evenness, $\zeta^*(1-s)=\zeta^*(s)$
+and the factor two from $u=w/2$. At $s=1/2$ the principal parts
+add to give residue $2V(1/2)$.
+
+\Needspace{6\baselineskip}
+To justify the shift, we bound $V/\zeta$ polynomially on
+the horizontal segments at large heights $T$. Indeed, enclose
+$[1-c,c]$ in a fixed open rectangle with closure in
+$|\Re w-1/2|<B$ and translate by $iT$. Map it to a disk centered
+at the image of $c+iT$. Divide $V$ and $\zeta$ by the same
+finite Blaschke product for the interior zeta zeros. Their
+boundary bounds persist inside, respectively bounded and
+polynomial by the fixed-strip bound for $\zeta$. The second
+quotient $Q$ has no zeros and is bounded below in modulus at
+the center by the Euler product. Harnack's inequality for
+$C\log|T|-\log|Q|$ with $C$ large gives a polynomial bound for
+$1/Q$ along the segment, whose image stays in a fixed compact
+subdisk. The split integral for $A$ is bounded at these heights.
+Stirling's formula now leaves at most exponential growth before
+the Gaussian, so the horizontal integrals tend to zero.
+
+By reflection the upward integrals on the two sides are opposites.
+The right one is therefore $e^{\eta(s-1/2)^2}V(s)$. Letting
+$\eta$ decrease to zero there is justified by rapid decrease
+of $V$ and the series bound for $K$. This proves~\eqref{eq:samples}.
+Fourier inversion on the real line recovers $h$.
+\end{proof}
+
+\begin{thebibliography}{BSD}
+\small
+\item[]\hspace*{-\leftmargin}\textit{Companion papers}\nopagebreak
+
+\bibitem[S1]{II}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{\emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\fontsize{9}{11}\selectfont\texttt{OAI:Synthetic-arithmetic-cohomology-I-\allowbreak{}Construction-and-Riemann-Roch-December-25-2026}}},~2026.\par}
+
+\bibitem[S3]{IV}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf}{\emph{Synthetic arithmetic cohomology III. Periods, heights and regulators}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\fontsize{9}{11}\selectfont\texttt{OAI:Synthetic-arithmetic-cohomology-III-\allowbreak{}Periods-heights-and-\allowbreak{}regulators-December-25-2026}}},~2026.\par}
+
+\par\addvspace{.6\baselineskip}
+\item[]\hspace*{-\leftmargin}\textit{Other references}\nopagebreak
+
+\bibitem{AlpAnn} L. Alp\"oge,
+\href{https://x.com/__alpoge__/status/2130080183470411888}{Announcement of joint work on Artin holomorphy and other problems},
+December 7, 2026.
+\bibitem{AlpLean} L. Alp\"oge, Anonymous and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/README.md\#the-statements-and-their-proofs}{Artin holomorphy and the extended Riemann hypothesis},
+Project~14 in \emph{Alp\"oge--Anonymous--Claude Lean proofs},
+readable edition, ed. A.~V. Sutherland, 2026.
+\bibitem{Artin24} E. Artin, \href{https://doi.org/10.1007/BF02954618}{\"Uber eine neue Art von $L$-Reihen},
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{3} (1924), 89--108.
+\bibitem{Recip} E. Artin, \href{https://doi.org/10.1007/BF02952531}{Beweis des allgemeinen Reziprozit\"atsgesetzes},
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{5} (1927), 353--363.
+\bibitem{Artin31} E. Artin, \href{https://doi.org/10.1007/BF02941010}{Zur Theorie der $L$-Reihen mit allgemeinen Gruppencharakteren},
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{8} (1931), 292--306.
+\bibitem{BT} C. A. Berenstein and B. A. Taylor,
+\href{https://hdl.handle.net/2027.42/23512}{A new look at interpolation theory for entire functions of one variable},
+\emph{Adv. Math.} \textbf{33} (1979), 109--143.
+\bibitem{Bohr} H. Bohr, \emph{Almost Periodic Functions},
+text translated by Harvey Cohn, appendices translated by F. Steinhardt, Chelsea, New York, 1951.
+\bibitem{BRS} A. Bondarenko, D. Radchenko and K. Seip,
+\href{https://doi.org/10.1007/s00365-022-09599-w}{Fourier interpolation with zeros of zeta and $L$-functions},
+\emph{Constr. Approx.} \textbf{57} (2023), 405--461.
+\bibitem{Booker} A. R. Booker, Artin's conjecture, Turing's method, and the Riemann hypothesis,
+\emph{Experiment. Math.} \textbf{15} (2006), 385--407.
+Preprint \href{https://arxiv.org/abs/math/0507502v1}{arXiv:math/0507502v1}.
+\bibitem{Brauer} R. Brauer, \href{https://doi.org/10.2307/1969183}{On Artin's $L$-series with general group characters},
+\emph{Ann. of Math.} (2) \textbf{48} (1947), 502--514.
+\bibitem{BDST} K. Buzzard, M. Dickinson, N. I. Shepherd-Barron and R. Taylor,
+\href{https://virtualmath1.stanford.edu/~rltaylor/artin.pdf}{On icosahedral Artin representations},
+\emph{Duke Math. J.} \textbf{109} (2001), 283--318.
+\bibitem{ChenEquiv} W. Chen, \emph{Spectral height inequalities equivalent to Artin holomorphy and the generalized Riemann hypothesis},
+\href{https://hexagonmath.org/pdf/2612.03294v1}{Hexagon 2612.03294v1}, 2026.
+\bibitem{DS} P. Deligne and J.-P. Serre,
+\href{https://www.numdam.org/item/ASENS_1974_4_7_4_507_0/}{Formes modulaires de poids~$1$},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{7} (1974), 507--530.
+\bibitem{FM} R. Foote and V. Kumar Murty, \href{https://doi.org/10.1017/S0305004100001316}{Zeros and poles of Artin $L$-series},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{105} (1989), 5--11.
+\bibitem{Hecke} E. Hecke, \"Uber die $L$-Funktionen und den Dirichletschen Primzahlsatz f\"ur einen beliebigen Zahlk\"orper, \emph{Nachr. Ges. Wiss. G\"ottingen, Math.-Phys. Kl.} (1917), 299--318.
+Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen, Erste Mitteilung, \emph{Math. Z.} \textbf{1} (1918), 357--376, Zweite Mitteilung, \textbf{6} (1920), 11--51.
+\bibitem{Heilbronn} H. Heilbronn, \href{https://doi.org/10.4153/CJM-1973-090-3}{On real zeros of Dedekind $\zeta$-functions},
+\emph{Canad. J. Math.} \textbf{25} (1973), 870--873.
+\bibitem{Hermite} C. Hermite,
+\href{https://doi.org/10.1515/crelle-1878-18788405}{Sur la formule d'interpolation de Lagrange},
+\emph{J. Reine Angew. Math.} \textbf{84} (1878), 70--79.
+\bibitem{KW} C. Khare and J.-P. Wintenberger,
+\href{https://www.math.ucla.edu/~shekhar/papers/results.pdf}{Serre's modularity conjecture (I)},
+\emph{Invent. Math.} \textbf{178} (2009), 485--504.
+\bibitem{Landau} E. Landau, \emph{Handbuch der Lehre von der Verteilung der Primzahlen},
+Vol.~II, Teubner, Leipzig and Berlin, 1909.
+\bibitem{Langlands} R. P. Langlands, \emph{Base Change for $\mathrm{GL}(2)$},
+Annals of Mathematics Studies, vol.~96, Princeton University Press, 1980.
+\bibitem{Liu} Baiying Liu, \emph{Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications},
+\href{https://arxiv.org/abs/2612.28560v1}{arXiv:2612.28560v1}, 2026.
+\bibitem{vM} H. von Mangoldt,
+Zur Verteilung der Nullstellen der Riemannschen Funktion $\xi(t)$,
+\emph{Math. Ann.} \textbf{60} (1905), 1--19.
+\bibitem{Nelson} P. D. Nelson (compiler),
+\href{https://ultronozm.github.io/grh-workbook/artin-original-route/index.html}{Artin's holomorphy conjecture via exercises},
+in \emph{GRH and more via exercises},
+\href{https://github.com/ultronozm/grh-workbook/tree/main/artin-original-route}{original Artin exercises, December 18, 2026}.
+\bibitem{Neukirch} J. Neukirch, \emph{Algebraic Number Theory},
+Grundlehren Math. Wiss., vol.~322, Springer, Berlin, 1999.
+\bibitem{ERH}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\fontsize{9}{11}\selectfont\texttt{OAI:The-extended-Riemann-hypothesis-for-\allowbreak{}Dedekind-zeta-functions-December-11-2026}}},~2026.\par}
+\bibitem{H}
+{\raggedright OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{\emph{The Riemann hypothesis for elliptic curves over $\mathbb Q$ and their symmetric powers}},
+\mbox{OpenAI Math Release preprint}
+\href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{\textcolor[rgb]{0.02,0.38,0.38}{\fontsize{9}{11}\selectfont\texttt{OAI:The-Riemann-hypothesis-\allowbreak{}for-elliptic-curves-\allowbreak{}over-Q-and-their-symmetric-\allowbreak{}powers-December-19-2026}}},~2026.\par}
+\bibitem{PS} V. Pilloni and B. Stroh,
+\href{https://www.imo.universite-paris-saclay.fr/~vincent.pilloni/Artinfinal.pdf}{Surconvergence, ramification et modularit\'e},
+\emph{Ast\'erisque} \textbf{382} (2016), 195--266.
+\bibitem{RV} D. Radchenko and M. Viazovska,
+\href{https://doi.org/10.1007/s10240-018-0101-z}{Fourier interpolation on the real line},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{129} (2019), 51--81.
+Preprint \href{https://arxiv.org/abs/1701.00265v2}{arXiv:1701.00265v2}.
+\bibitem{Serre} J.-P. Serre, \emph{Linear Representations of Finite Groups},
+Graduate Texts in Mathematics, vol.~42, Springer, New York, 1977.
+\bibitem{Tate} J. Tate, Fourier analysis in number fields and Hecke's zeta-functions,
+in \emph{Algebraic Number Theory}, ed. J. W. S. Cassels and A. Fr\"ohlich, Academic Press, London, 1967, 305--347.
+\bibitem{TZ} J. Thorner and A. Zaman,
+\href{https://doi.org/10.2140/ant.2017.11.1135}{An explicit bound for the least prime ideal in the Chebotarev density theorem},
+\emph{Algebra \& Number Theory} \textbf{11} (2017), 1135--1197.
+\bibitem{Tunnell} J. Tunnell, \href{https://doi.org/10.1090/S0273-0979-1981-14936-3}{Artin's conjecture for representations of octahedral type},
+\emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{5} (1981), 173--175.
+\bibitem{Weil} A. Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers,
+\emph{Comm. S\'em. Math. Univ. Lund}, Tome suppl\'ementaire (1952), 252--265.
+\bibitem{Weil2} A. Weil, \href{https://www.mathnet.ru/rus/im2289}{Sur les formules explicites de la th\'eorie des nombres},
+\emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{36} (1972), 3--18.
+\bibitem{Stark} H. M. Stark, Some effective cases of the Brauer--Siegel theorem,
+\emph{Invent. Math.} \textbf{23} (1974), 135--152.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge Studies in Advanced Mathematics, vol.~97, Cambridge University Press, 2007.
+\end{thebibliography}
+\end{document}

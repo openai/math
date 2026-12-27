@@ -2,6 +2,25 @@
 
 For any withdrawn papers, their README files explain the gap and link to the retracted manuscript. For any updated papers, previously published editions remain accessible through the version notes in their README.
 
+## December 25, 2026
+
+**New Results Added**
+
+*The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields* ([family 387](CONTENTS.md#family-387)). For every abelian variety over a number field, we prove that the leading coefficient of its <i>L</i>-function at 1 is exactly the value predicted by Birch and Swinnerton-Dyer. The order of vanishing equals the Mordell–Weil rank.
+
+- [Artin holomorphy and positive interpolation](preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf)
+- [Synthetic arithmetic cohomology I. Construction and Riemann–Roch](preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf)
+- [Synthetic arithmetic cohomology II. Comparison to Galois cohomology](preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf)
+- [Synthetic arithmetic cohomology III. Periods, heights and regulators](preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf)
+- [The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over ℚ](preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf)
+- [Synthetic arithmetic cohomology IV. <i>L</i>-functions of abelian varieties](preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf)
+- [The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields](preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf)
+- [Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture](preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf)
+
+**Fixes**
+
+The finiteness paper has a [one-sentence correction](preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md#correction-december-25-2026) to the generator count in the proof of Proposition 18.3 (p. 479). The theorem statement is unchanged.
+
 ## December 19, 2026
 
 **New Results Added**

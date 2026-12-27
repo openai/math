@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.AbelianVarietyLFunctionNonvanishing",
+  "solution_module": "OAI.AlgebraicGeometry.AbelianVariety.LFunctionNonvanishing",
+  "theorem_names": [
+    "OAI.AlgebraicGeometry.AbelianVariety.exists_hasseWeilLFunction_and_nonvanishing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
