@@ -1,4 +1,8 @@
-import OAI.Analysis.PlaneSpectrum.PhaseCollision
+module
+
+public import OAI.Analysis.PlaneSpectrum.PhaseCollision
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,0 +1,455 @@
+\section{Sampling the carrier and comparing tiles}\label{sec:tiles}
+
+We sample the carrier of Section~\ref{sec:carrier} to obtain a locally
+finite plane map. Consider an interface between two colors running
+from one triple junction to another. We will show that any conflict
+other than one between opposite spokes forces the entire interface
+into a small patch using at most three colors. Thus if the third color
+changes from one end to the other, the interface transmits comparisons
+with only the opposite-spoke exception. These interfaces will supply
+the edges of the skeleton in Section~\ref{sec:skeleton}.
+
+Two tokens of one color may give different comparisons. We first draw
+interfaces that record changes in the whole row of comparisons, even
+when the color stays the same. When we erase these extra interfaces,
+we will still be able to follow the relevant comparisons through each
+change of row.
+
+\subsection{Patches and stamps}
+
+Fix $0<\delta<10^{-5}$. Choose coordinates on the carrier by a
+homeomorphism to the plane within $\delta$ of its projection $\pi$.
+We identify sites with their coordinates, so $|x-\pi(x)|<\delta$.
+We continue to distinguish a site from its physical projection.
+
+We prepare small patches in which to confine conflicts. We will also
+need comparisons with firm tokens to stay fixed throughout each patch
+in Section~\ref{sec:modes}. Cover the closed dust set $Z$ of
+Lemma~\ref{lem:carrier-dust} by pairwise disjoint open patches $P$,
+locally finite in the plane, with the following properties.
+\begin{enumerate}
+\item Both $P$ and $\pi(P)$ have diameter less than $\delta$.
+\item The union of the palettes over $P$ uses at most three colors,
+and no individual palette there repeats a color.
+\item For each color and each fixed firm post token of that color,
+all tokens of the color appearing in $P$ have the same comparison
+with the fixed token.
+\end{enumerate}
+These conditions hold locally at each point of $Z$. Nearby entries
+are original occurrences with no repeated color in a palette. In a
+bounded neighborhood only finitely many firm tokens could compare
+near, by the diameter bound on components and local finiteness of
+crowns. Comparison with each of them is clopen by
+Section~\ref{sub:surgery-tokens}. For each color present at the point,
+take a neighborhood of its unique token on which all these bits are
+fixed. By closed presence all nearby palettes lie in the union of
+these neighborhoods, taken within the respective colors. This also
+excludes any new color.
+
+To obtain the patches, exhaust $Z$ by compact relatively clopen sets
+containing the intersections of $Z$ with successively larger closed balls.
+Partition each successive difference into finitely many
+compact clopen pieces small enough for the local conditions.
+This family is locally finite. Around each piece choose a sufficiently
+small open neighborhood, of width less than a third of its distance
+from the remaining pieces when there are any. This gives the required
+patches. Inside each $P$ choose a closed subset $F_P$ containing its
+piece in its interior.
+
+Choose the symmetric clopen comparison $b$ by Lemma~\ref{lem:carrier-dust}
+with tolerance $\delta$, using the union of the interiors of the
+$F_P$ as the neighborhood of $Z$. Thus, except for opposite spokes,
+a conflict of a carrier palette edge with any post-edge of the same
+distinct-color pair requires the carrier site to lie in some $F_P$.
+For edges in two tricolor carrier palettes with the same three
+colors, the only possible conflicts are between opposite spokes.
+By the Synchronization Lemma~\ref{lem:sanctuary-sync}, $b$
+respects the firm comparisons, and near tokens have all their
+positions at mutual distances at most $1+\delta$.
+
+\begin{definition}\label{def:tiles-stamp}
+The \emph{stamp} of a post token $s$ consists of its color $i$ and its
+comparison row
+\[
+                  \bigl(b(s,t)\bigr)_{t\text{ a post token of color }i}.
+\]
+The \emph{light locus} consists of carrier sites whose palette contains
+a witness of some AA step.
+\end{definition}
+
+Symmetry makes $b$ a comparison on stamps. The diagonal bit is one,
+as we can compare an original occurrence with itself.
+Each stamp class is clopen.
+Indeed, restrict the first token to a compact neighborhood in its
+color. By bounded range and the properness properties of positions in
+Lemma~\ref{lem:surgery-topology}, all second tokens that could compare near
+lie in a fixed compact set. On this set, local constancy of $b$ on
+the product and a finite subcover give a neighborhood of the first
+token on which the entire row is unchanged. Outside the compact set
+the row is zero. In particular, only finitely many stamps occur on a
+compact set of sites. Each wheel center token is alone in its stamp
+class, since by Lemma~\ref{lem:surgery-reach} it compares near only with itself.
+
+A token witnesses an AA step of its color when it gives different
+bits against the two endpoints. Both endpoints are firm, so this test depends
+only on the stamp and gives the same answer for every choice of $b$.
+In particular the light locus is fixed on the carrier as $\delta$
+varies. It is closed.
+Indeed, a witness compares near with one endpoint, so only finitely
+many steps are relevant locally by bounded range and local finiteness
+of the pods. Now use closed presence and the clopen witness tests.
+The locus misses the closed wheel center disks. All tokens appearing
+on these disks occur at wheel vertices and hence are protected by
+Lemma~\ref{lem:surgery-protected}.
+
+\subsection{An ordinary map of stamps}
+
+In an \emph{ordinary map} the stamp is single and locally constant off
+an embedded interface network. Each open interface arc carries its two
+distinct incident stamps, and the only junctions are triple junctions
+carrying three distinct incident stamps. We allow circle components.
+Our networks are locally finite in the plane, meaning that compact
+sets meet only finitely many edges and vertices. Locally the arcs and
+stars are ordinary arcs and stars up to homeomorphism, so the usual
+plane map operations apply \cite[pp.~71--80]{Moise}.
+
+We give witness stamps priority on the light locus. By the AA Rule
+this will force each color region meeting the locus to have neighbors
+of at most two colors. No such region will supply a
+vertex of the skeleton.
+
+\begin{lemma}[Sampling]\label{lem:tiles-sampling}
+There exists a locally finite ordinary map of stamps with the following
+properties.
+\begin{enumerate}
+\item At every point $x$ all incident stamps occur together in the
+carrier palette at some common site $y$ with $|x-y|<\delta$ and with
+$y\in F_P\Rightarrow x\in P$ for every patch. We call any such site
+an \emph{authenticator} of $x$. We may impose the same closeness in
+any fixed compatible reference metric on the carrier.
+\item Near the wheel center disks the map reproduces the carrier stamps
+exactly, with $y=x$. Center stamps occur nowhere else.
+\item At a point of the light locus every sampled stamp witnesses an
+AA step.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Away from the wheel centers we will assign one stamp to the cell
+around each vertex of a triangulation. To allow a witness choice
+anywhere in a cell, we will fit the three whole cells meeting in
+each triangle into a neighborhood with a common authenticator.
+
+First preserve a thin closed neighborhood of each wheel center disk,
+inside the ordinary map charts of Section~\ref{sec:carrier} and away
+from the light locus. We can choose these neighborhoods disjoint and
+locally finite. The frontier of the union of the disks is a
+one-manifold. At its junctions take small disjoint closed chart
+neighborhoods, each cutting the outgoing interface once. Connect them
+by thin strips along the intervening frontier arcs. The outer
+boundaries of these collars cross interfaces cleanly at isolated
+points away from junctions.
+
+For each carrier site $y$ choose an open neighborhood $U_y$ on which
+all carrier stamps belong to the palette of stamps at $y$. This is
+possible by local finiteness of stamps and closed presence. Shrink $U_y$
+so that $y$ is an allowed authenticator throughout $U_y$, in particular
+taking $U_y\subset P$ when $y\in F_P$.
+
+On the remaining surface take a locally finite triangulation with
+boundary a subcomplex, using the surface triangulation theorem
+\cite[Theorem~A and Fact~2]{HatcherSurfaces}. Subdivide sufficiently
+finely that for each triangle the union of the closed stars of its
+vertices lies in some $U_y$. Require also that no triangle meeting the
+boundary meet the light locus, that no boundary vertex be a crossing
+and that each boundary edge contain at most one crossing.
+
+These are local fineness conditions. For example, take an open
+refinement $\mathcal U$ of the cover by the $U_y$ restricted to the
+remaining surface, in which no member meets both the boundary and the
+light locus, and each member meets at most one boundary crossing.
+Using balls relative to this surface, the function
+\[
+ r(x)=\sup\{s\in(0,1]: B(x,s)\subset U\text{ for some }U\in\mathcal U\}
+\]
+is positive and $1$-Lipschitz. Require each closed triangle to have
+diameter less than $r(x)/10$ at every point $x$ of the triangle.
+At any vertex $z$ of such a triangle we have $r(z)\le 1.1r(x)$.
+Thus the union of the three closed stars lies in $B(x,r(x)/2)$.
+Subdivide each original triangle finely enough on its compact closure.
+Match subdivisions on common edges by inserting the extra division
+points and coning each affected small triangle from an interior point.
+This cannot increase the diameters. The inequalities are strict and
+each boundary vertex has only finitely many incident triangles, so we
+may move these vertices slightly in disjoint boundary charts to avoid
+crossings.
+
+Divide each triangle into three closed regions by arcs from an interior
+point to division points on its three edges, one region at each vertex.
+Use common division points across edges and put the division point
+at the crossing on any boundary edge containing one. The regions at
+a given vertex form its closed dual cell. If the cell meets the light
+locus, choose a witness stamp at one point of that intersection.
+Otherwise choose a stamp from the carrier palette at the vertex.
+Give each point all stamps of its incident cells.
+
+At any point of a triangle the incident cells belong to vertices of
+that triangle. All these cells therefore lie in a single $U_y$.
+Thus one site authenticates all the choices, even if made at
+different light points. At a light point every incident cell made
+a witness choice, possibly elsewhere in the cell.
+
+Every triangle incident to a boundary vertex misses the light locus.
+Thus the boundary cells used the vertex palettes, which there are
+singletons. Our placement of division points gives exactly the
+preserved boundary data. Within a triangle the three regions give a
+triple junction if all stamps differ, an ordinary arc if two agree,
+and no interface if all agree. These local maps fit across edges and
+across the preserved boundaries. No center stamp was available on the
+remaining surface.
+\end{proof}
+
+In particular, at any point of the sampled map we can represent
+all incident stamps simultaneously by tokens of one carrier palette.
+Every pair of distinct stamps there thus gives a post-edge by
+Proposition~\ref{prop:carrier-properties}.
+
+\subsection{Color regions and comparisons}
+
+Erase interfaces between stamps of the same color. Where a junction
+used just two colors, the two remaining arms now form an ordinary arc.
+Each remaining junction has three colors. A \emph{tile} is the closure
+of a component off this color network. It has a single color but
+may carry several stamps. At each point it carries all sampled stamps
+of its color there. In particular a wheel center disk
+is a tile carrying just its center stamp. Distinct tiles of one color
+cannot meet, since each incident color has only one local sector.
+Call a tile \emph{heavy} if its neighbors along the boundary have
+at least three different colors.
+
+\begin{lemma}[Tile comparisons]\label{lem:tiles-heavy}
+A tile carrying a stamp that witnesses an AA step has a single stamp and
+meets none of the three companion colors of that step. Heavy tiles
+are therefore witness-free and disjoint from the light locus.
+Comparison against a fixed stamp of a heavy tile is constant on
+any tile of the same color. In particular, two heavy tiles of that
+color have a well-defined comparison.
+All stamps within any one tile compare near, and the tile has
+diameter at most $1+5\delta$.
+\end{lemma}
+
+\begin{proof}
+The stamps of a tile are connected by steps between co-occurring
+stamps. Indeed, cover a path in the open region by a finite chain
+of ordinary map charts centered on the path and contained in that
+region. In each chart all incident stamps occur together at its center,
+and consecutive charts share a stamp. Each boundary stamp of the tile
+color also occurs in an incident sector of the tile. Distinct
+co-occurring stamps of the same color come from an AA step by
+authentication and the palette rules of
+Proposition~\ref{prop:carrier-properties}.
+
+If a stamp witnesses an AA step, every representative does. By the
+AA Rule (Corollary~\ref{cor:surgery-aa}) no such representative
+can be an endpoint of any AA step.
+Thus the tile has only that stamp. At any contact with another color,
+authentication gives a post-edge to that color, so the AA Rule excludes
+all three companions. Among six colors only two other neighbor colors
+remain. This proves the heavy tile assertion by the sampling condition
+on the light locus.
+
+Against any witness-free stamp, a comparison cannot change across an
+AA step. This gives the stated constancy and, by symmetry, comparison
+between heavy tiles. A tile with several stamps is itself witness-free,
+so all comparisons within it equal the diagonal bit, which is near.
+For a single stamp the same conclusion is immediate.
+
+Finally, if $y$ authenticates $x$, then $|x-\pi(y)|<2\delta$. For
+two near stamps, the corresponding projections are positions of near
+tokens. Thus the distance between the sampled points is at most
+$2\delta+(1+\delta)+2\delta=1+5\delta$.
+\end{proof}
+
+Every tile now has finite complexity by local finiteness. Each uninterrupted
+interface keeps the same tile on either side and hence has
+the same diameter bound. In particular no interface escapes to infinity.
+Besides circles, we obtain \emph{bands}, the closed interfaces from
+junction to junction. The two ends are distinct, since a junction
+has just one arm for a given pair. A band is \emph{pure} if the
+triples of colors at its ends agree and \emph{through} otherwise.
+Both tiles incident to a through band are heavy. Each meets the other
+and also the two distinct third colors at the ends.
+
+Comparisons along a band require no assumption that the endpoints
+of the fixed post-edge are witness-free. At a change of stamp on
+one side, the color on the other side is a companion of the step.
+This rules out a witness to that particular step at the corresponding
+endpoint.
+
+\begin{lemma}[Constancy along a band]\label{lem:tiles-constant}
+Fix a post-edge of distinct colors $i,j$. Along any band of these
+colors each of the two comparison bits with the corresponding endpoint of the
+fixed edge is constant, including all choices of stamp at a change.
+\end{lemma}
+
+\begin{proof}
+At a change of the $i$ stamp, the two stamps of color $i$ occur
+together with the $j$ stamp. By authentication they come from an
+AA step with $j$ a companion, as in Figure~\ref{fig:tiles-band}.
+The $i$ endpoint of the fixed post-edge has an edge to color $j$,
+so the AA Rule prevents it from witnessing this step. Its bit is
+unchanged. The argument for $j$ is identical.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,line cap=round,line join=round]
+\foreach \a/\last/\bandname in {0/k/pure,6.6/\ell/through}{
+ \begin{scope}[shift={(\a,0)}]
+  \draw[ink] (0,1)--(1,0)--(0,-1) (5,1)--(4,0)--(5,-1);
+  \draw[teal,very thick] (1,0)--(4,0);
+  \draw[rust,densely dashed] (2.5,0)--(2.5,1.1);
+  \fill[ink] (1,0) circle (2pt) (4,0) circle (2pt);
+  \fill[rust] (2.5,0) circle (1.8pt);
+  \node at (.27,0) {$k$};
+  \node at (4.73,0) {$\last$};
+  \node at (1.65,.55) {$i_1$};
+  \node at (3.35,.55) {$i_2$};
+  \node at (2.5,-.54) {$j$};
+  \node at (2.5,-1.25) {\bandname};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Two schematic $ij$ bands. Erasing the dashed interface
+between stamps $i_1,i_2$ of color $i$ leaves a single band in each
+case. The red dot marks a stamp change with companion $j$ and
+ceases to be a junction in the color network. The third colors at the
+ends determine the type of the band, with $\ell\ne k$ on the right.}
+\label{fig:tiles-band}
+\end{figure}
+
+A band of colors $i,j$ has a \emph{conflict} with a post-edge of this
+pair if the two comparison bits in Lemma~\ref{lem:tiles-constant}
+differ. By that lemma it suffices to test one point of the band, using
+any one stamp of each of the two colors at that point.
+
+\begin{lemma}[Through immunity]\label{lem:tiles-immunity}
+A through band has no conflict with any post-edge of its color pair
+except for the prescribed conflicts between opposite spokes.
+More precisely, if a band without a center tile has a conflict,
+the entire band and all its authenticators lie in one patch $P$.
+\end{lemma}
+
+\begin{proof}
+A band on a wheel center tile is an actual spoke, so the Post Rule (Lemma~\ref{lem:surgery-post})
+applies. Otherwise fix an edge giving a conflict. By
+Lemma~\ref{lem:tiles-constant} the conflict holds along the entire
+band. Every authenticator supplies a carrier edge with the same
+conflict. The opposite-spoke exception is impossible, since a center
+stamp occurs only on the corresponding center disk. Thus each
+authenticator lies in some $F_P$ and its sampled point in $P$.
+The patches are disjoint and open, so connectedness puts the band
+in one patch, necessarily also containing every authenticator.
+Only three colors are available there. Both ends use all three,
+so the band is pure.
+\end{proof}
+
+\subsection{Bands at wheel centers}
+
+\begin{lemma}[Spokes]\label{lem:tiles-spokes}
+At each wheel center the tiles across its spokes are pairwise
+distinct. Every band incident to a junction on the center tile
+is through, including the spokes themselves.
+\end{lemma}
+
+\begin{proof}
+By the cyclic order of labels in Section~\ref{sub:carrier-corners}, the labels
+immediately before and after any spoke differ. Thus each spoke is
+through. Index the rows and columns of a matrix by the spokes of
+one fixed exterior label. Its entries compare the corresponding
+exterior tiles, which are heavy but not yet known to be distinct.
+The center compares near with itself, so the Post Rule gives a
+matrix of ones except for zeros precisely at opposite spokes.
+Each spoke has a unique opposite and the rows are distinct. Equal
+tiles would give equal rows. Tiles of different labels are already
+distinct.
+
+Consider the remaining band of colors $i,j$ at a center junction,
+and suppose its other end also has the center color $a$. Compare
+the $ai$ spoke at the first end with the authenticated $ai$ edge at
+the second. The $i$ comparison is near because both stamps lie on one
+tile. If the $a$ token differed from this center, Reach would give
+far, hence a conflict. The Post Rule would require the opposite
+spoke, which uses this very center. Thus the other end also uses
+the same center. The same two exterior tiles would then be
+consecutive twice in a cyclic list of at least three distinct
+neighbors. This is impossible.
+\end{proof}
+
+\subsection{Systems of pure bands}
+
+A \emph{system} is a connected component of the graph of all junctions
+with only the pure bands retained. We include the bands themselves in
+the system. All its junctions have the same triple of colors.
+A \emph{center system}, one containing a junction on a wheel center
+tile, consists of that junction alone by Lemma~\ref{lem:tiles-spokes}.
+
+\begin{lemma}[Pure bound]\label{lem:tiles-pure}
+In any system, all stamps of any one color compare near with one
+another. The set of physical projections of all authenticators of
+points of the system has diameter at most $1+\delta$. The system
+itself has diameter at most $1+5\delta$ and is finite.
+\end{lemma}
+
+\begin{proof}
+For a center system there is just one junction. Each color has
+one stamp there, and any two representatives of one stamp compare near
+because their rows agree and the diagonal bit is one.
+
+For a noncenter system we first prove nearness at junctions.
+Compare the matching stamps at two junctions.
+The three bits agree, since edges of the same pair in the two
+authenticated triples cannot conflict by the Dust Conflict Rule.
+Fix the first junction and move the second across a pure band.
+The bits for the pair on the band do not change by
+Lemma~\ref{lem:tiles-constant}, using the corresponding post-edge
+at the fixed junction. Since the system is connected, the
+common bit everywhere equals its value one at the fixed junction.
+
+Now take stamps of a common color $i$ at any two points of the system.
+Each stamp belongs to a tile meeting both other colors of the triple
+at a junction of the system. By Lemma~\ref{lem:tiles-heavy} neither
+stamp can witness a step with either color as companion. Keeping one
+stamp fixed, we may therefore move the other along its band to a
+junction without changing the comparison, even across a change of
+$i$ stamp. Move the first to a junction in the same way. This reduces
+the comparison to the case just proved.
+
+Any two points of the system share a color, since each carries at least
+two colors of the same triple. At any two authenticators, representatives
+of the stamps of this color have the respective projections as positions.
+The near bound gives distance at most $1+\delta$ between those
+projections. Adding the two errors of at most $2\delta$ gives the
+bound on the system, and local finiteness gives finiteness.
+\end{proof}
+
+In Section~\ref{sec:skeleton} we will compare a through band with
+two boundary tiles of a face. These tiles may occur at different
+junctions of its system. We need one bit that works at all the
+junctions.
+
+\begin{lemma}[Through band versus system]\label{lem:tiles-through-system}
+At any one point of a through band of colors $i,j$, choose one
+stamp of each of these two colors. In a noncenter system whose triple contains $i,j$,
+compare these stamps with the corresponding stamps at each junction.
+The two bits are equal and have the same value throughout the system.
+\end{lemma}
+
+\begin{proof}
+At each junction the bits agree by Lemma~\ref{lem:tiles-immunity}, since its
+authenticated edge cannot be an opposite spoke. When we pass from
+one junction to another along a pure band, at least one of $i,j$
+occurs on the band. Its tile stays the same, and comparison with
+the corresponding heavy tile on the through band is constant by
+Lemma~\ref{lem:tiles-heavy}. Hence the common bit stays fixed.
+\end{proof}

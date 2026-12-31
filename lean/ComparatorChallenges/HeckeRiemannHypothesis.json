@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.HeckeRiemannHypothesis",
+  "solution_module": "OAI.NumberTheory.Langlands.Challenges.HeckeRiemannHypothesis",
+  "theorem_names": [
+    "OAI.NumberTheory.Langlands.HeckeLFunctions.HeckeFront.heckeRiemannHypothesis"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.AntiDeSitterCosmicCensorship",
+  "solution_module": "OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.AntiDeSitterCosmicCensorship",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.ADS.Coordinates.nonResidual"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

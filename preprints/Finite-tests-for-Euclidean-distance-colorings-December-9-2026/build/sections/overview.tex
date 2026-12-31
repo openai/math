@@ -1,0 +1,127 @@
+\subsection{Why the finite tests suffice}
+
+Averaging translates as in the one-color case bounds measurable
+density by every finite test. The difficult direction is to build
+a measurable coloring from finite ones. We explain it first in the plane.
+Readers interested primarily in the geometry can take the rigidity theorem at the
+start of Section~\ref{sec:spectral} as given and proceed to
+Section~\ref{sec:projection}.
+
+\paragraph{Preserving pairs.}
+Average optimal partial colorings of suitable finite sets over
+changes of origin and orientation. A limit gives a stationary random
+labeling $\omega$ of $F^2$ invariant under rotations preserving
+$F^2$. One label denotes a vacancy. The probability that the origin
+is occupied is at least the infimum in Theorem~\ref{thm:main}. The labels can be highly discontinuous.
+
+Project the label indicators onto the subspace where translations
+act continuously. They extend to a jointly measurable random field
+of probability vectors $p_x$ on the real plane.
+The mean of $p_x$ is the original label law at zero.
+More remarkably, for each $0\ne z\in F^2$ and all $x,h\in\mathbb R^2$
+with $|h|=|z|$, Lemma~\ref{lem:projection} gives
+\[
+ \mathbb P\{\omega(0)=i,\ \omega(z)=j\}
+       =\mathbb E\big[p_x(i)\,p_{x+h}(j)\big].
+\]
+Independent draws at the endpoints given the field thus recover
+the original pair law.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\a/\b/\c/\d in {0/0.65/0/0.35/0,4/0/0.35/0/0.65,8/0.25/0.35/0.4/0}{
+ \begin{scope}[shift={(\x,0)}]
+ \foreach \i/\p/\col in {1/\a/navy,2/\b/rust,3/\c/teal,4/\d/gray}{
+ \fill[\col] ({.55*\i-.2},0) rectangle ({.55*\i+.2},{1.75*\p});
+ \node[below,font=\footnotesize] at ({.55*\i},0) {$\i$};}
+ \draw[ink] (.25,0)--(2.5,0);
+ \end{scope}}
+\node at (1.375,-.75){$p_x$};
+\node at (5.375,-.75){$p_y$};
+\node at (9.375,-.75){$p_w$};
+\draw[teal,thick] (2.52,.65)--node[above,font=\footnotesize]{$0$} (4.23,.65);
+\draw[rust,thick] (6.52,.65)--node[above,font=\footnotesize]{$p_y(2)p_w(2)$} (8.23,.65);
+\end{tikzpicture}
+\caption{The bars show probabilities of four colors at three sites.
+For independent draws given these probabilities, agreement on the
+left is impossible. On the right only color two contributes.}
+\label{fig:intro-projection}
+\end{figure}
+
+For a forbidden pair the product vanishes almost surely. By Fubini,
+almost every sample obeys these exclusions at almost every base
+point for each of a countable dense family of tested displacements.
+Choose the first color of positive probability whenever possible.
+This can only increase expected occupancy. The ergodic theorem
+for the stationary field gives almost sure convergence of centered
+averages to a limit with this expectation. Thus some such sample
+attains at least the infimum over finite tests.
+
+Keeping only density points gives Borel color classes with exact
+exclusions even at limits of the tested displacements. When the infimum
+is one, vacancy has probability zero at every
+fixed point. By Fubini almost every sample is then colored almost
+everywhere. We fill the remaining null set by compactness, following
+Davies~\cite[Lemma~B.1]{Davies}. Section~\ref{sec:targets}
+extends the argument to compact label spaces by maximizing a
+reward over the support of each distribution.
+
+For local constancy we minimize the closed supports of feasible
+probability fields, then minimize each color's mass separately with
+those supports fixed. Their interiors give regions of constant color
+with dense union, preserved by the density-point completion.
+In higher dimensions we project in successive coordinate planes.
+Continuity persists on axes fixed by all later rotations, and the
+exclusions survive on a dense set of directions. This proves
+Theorem~\ref{thm:main} in Part~\ref{part:2}.
+
+As the ratio of two scales tends to infinity, the limiting labels
+are palettes (Section~\ref{sec:scales}). At a forbidden large distance
+the palettes must be disjoint. A palette of size $j$ earns the
+optimal small-scale density for $j$ colors.
+
+To measure conflicts we need the actual pair probabilities.
+Independent sampling on small cells preserves them at the tested
+lengths (Section~\ref{sec:defect}). In higher dimensions minimax bounds
+the cost for every tuple of directions, so the bound survives projection
+(Section~\ref{sec:edgehigher}).
+
+\paragraph{Why the discarded part contributes zero.}
+The projection keeps the part of a label indicator's spectral
+measure on continuous characters of $F^2$. Rotation invariance
+forces the Fourier transform of the remaining measure to vanish
+at every nonzero displacement (Theorem~\ref{thm:rigidity}). Polarization
+handles different labels. Another consequence is continuity off zero of every radial
+positive definite function on $\mathbb R^d$, without a measurability
+hypothesis (Theorem~\ref{thm:kernels-radial}).
+
+In Part~\ref{part:1} we follow \cite{Transfer} in drawing two
+characters independently over a common factor built by compact
+extensions. Their difference law has nonnegative Fourier coefficients,
+each a squared conditional norm. A half-angle identity takes us
+beyond algebraic coordinates. Positivity at one positive radius
+gives a uniform positive lower bound at one of finitely many scaled
+Chebyshev polynomial values for each parameter. Enough rational
+translates share a degree to recover a linear function by interpolation.
+The resulting positive lower bound on an interval contradicts a
+vanishing line average.
+
+\paragraph{Uniformity and sparsity.}
+We also prove rigidity over the finite elements of a countable
+ordered field closed under positive square roots. Exact tests there
+distinguish infinitesimally close lengths. If no finite family
+certified a strict bound locally, we could build such a field from
+a sequence defeating ever more constructions. Projection to real
+space forces a finite certificate in the field. Its coordinates are
+expressions in the lifted lengths, so that construction succeeds
+arbitrarily late in the sequence. This argument and periodic grids
+give Theorem~\ref{thm:effective} in Part~\ref{part:3}.
+
+In Part~\ref{part:4} powers of a single rational rotation realize
+Cartesian powers of a test without unintended edges. Sampling vertices
+lets us remove short cycles and retain accurate colorable fractions
+in one component (Theorem~\ref{thm:sparse}). Sampling edges in
+proportion to their weights gives an unweighted graph. Giving every
+base edge positive weight lets the same graph approximate both
+optima and completes the proof of Theorem~\ref{thm:needle}.

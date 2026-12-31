@@ -1,0 +1,344 @@
+\section{Circulation on the skeleton and the sea of one label}\label{sec:sea}
+
+To construct holes when neither wheels nor double roots are available,
+we need a source of triples with a preferred orientation. We will find
+them by reading labels on faces of the skeleton of
+Section~\ref{sec:skeleton}. For a face with cyclic boundary labels
+$i_0,\ldots,i_{m-1}$, its \emph{circulation} is
+\[
+              \sum_{j=0}^{m-1} [i_j,i_{j+1}],\qquad i_m=i_0,
+\]
+in the free abelian group on oriented label pairs subject to
+$[i,k]=-[k,i]$. Read the whole boundary walk with the face on the
+left, including repeated incidences.
+Call the face \emph{wound} if the circulation is nonzero. A closed walk
+using only two labels has zero circulation. For three labels $i,j,k$,
+the net numbers of traversals from $i$ to $j$, from $j$ to $k$ and from
+$k$ to $i$ agree, since the walk is closed. Thus the circulation is an
+integer multiple of $[i,j]+[j,k]+[k,i]$.
+
+\begin{theorem}[Sea Theorem]\label{thm:sea-wound}
+For the skeleton in its plane coordinates, every open disk of radius
+$1000$ meets a wound face. In particular there are wound faces
+arbitrarily far out.
+\end{theorem}
+
+The bound is chosen for convenience. We prove the theorem locally,
+allowing wheel-$3$ configurations. By Proposition~\ref{prop:skeleton-map}
+a face incident to a wheel center is a triangle with three distinct
+labels and is already wound. Thus in
+every unwound face we can use the Edge--Face Rule
+(Lemma~\ref{lem:skeleton-edge-face}) without the exception for opposite
+spokes.
+
+Suppose that a disk of radius $1000$ meets no wound face. Translate
+its center to the origin and write $K_r$ for the concentric closed
+disk of radius $r$. Zero circulation lets us continue the interfaces
+between labels through each face without branching. The comparison
+rule will force these interfaces to close up in small circles, leaving
+one label on the region outside them.
+
+We will remove this label on $K_{900}$ while retaining a comparison
+rule that bounds the diameter of any path using at most two labels.
+With only five labels left, the complement of a triple has just two.
+The Hex Theorem will therefore force long crossings by the triple,
+and an integer cocycle will show that they cannot coexist.
+
+\subsection{Paired sides and bounded tracks}
+
+An unwound face admits a noncrossing pairing of sides such that
+paired sides read opposite ordered label pairs in the boundary walk.
+Indeed the walk uses at most three labels and consecutive labels
+differ. Without an immediate reversal, a nonempty closed walk on
+these labels must run consistently around a triangle and have nonzero
+circulation. Cancel an immediate reversal, pairing its two sides.
+The remaining walk still has zero circulation, so repeated cancellation
+gives the pairing.
+
+Work in the abstract disk of each face, keeping different occurrences
+of a side distinct. Join the midpoints of paired sides by disjoint
+chords. On either side of a chord the half-sides at its two ends
+lead to equally labeled corners, since the paired steps are reversals.
+Following the boundary of a cell therefore gives the same label at
+all its corners.
+In a wound face join every side midpoint to a single interior junction,
+giving each intervening sector the label of its corner. On gluing,
+the interfaces continue through the side midpoints, with the labels
+agreeing on each side. Even if a chord joins two occurrences of
+the same midpoint, exactly two arms meet there. This gives a locally
+finite network of \emph{tracks}, with one label on each complementary region. A
+\emph{run} continues through paired sides and stops at junctions if
+it encounters any.
+
+Recall that $B$ is the symmetric reflexive bit on equally labeled
+skeleton vertices, with $B(v,w)=1$ implying $|v-w|<2$. Along a run
+all the crossed edges have the same unordered label pair. An edge
+incident to an unwound face has no center endpoint,
+since every face incident to a center is wound. For two such edges of
+the same label pair, compare the matching endpoints by $B$. The two
+bits agree by the Edge--Face Rule. Moreover, replacing
+one edge by a paired edge across an unwound face leaves the comparison
+with any fixed edge of the pair unchanged. Indeed apply the rule
+with the fixed edge and that face, keeping one matching vertex in
+the face fixed while changing the other. In particular all crossed
+edges on a run in the unwound region compare with one another by bit
+one, by transport from an edge compared with itself.
+
+Every point of a track arc is within $6$ of either endpoint of a
+side crossed by that arc, by the face diameter bound. Thus the
+diameter of a run through unwound faces is at most
+\[
+                         6+2+6=14.
+\]
+A run meeting $K_{970}$ cannot reach radius $1000$. Indeed any face
+whose closure meets the open disk has interior meeting it and hence is
+unwound. The estimate thus holds on every finite portion before a
+putative first exit and, by continuity, up to that exit. This is
+impossible since $970+14<1000$. Such a run has no junctions and,
+by local finiteness, is a simple closed curve.
+
+Take the finitely many track circles meeting $K_{970}$. Fill each
+by adjoining its bounded complementary domain, and take the maximal
+fills under inclusion. These are pairwise disjoint closed Jordan
+disks of diameter at most $14$, since a fill lies in the convex hull
+of its boundary. Call them \emph{islands}. The points of $K_{970}$
+outside the islands all belong to one complementary region of the
+tracks, the \emph{sea}. Such points exist since a finite disjoint
+family of disks of diameter at most $14$ cannot cover $K_{970}$.
+To join two of these points, start with their segment and bypass
+the islands along thin outer collars. The collars can be chosen
+disjoint from one another and from all tracks by local finiteness.
+With endpoints kept outside the collars, replace the portion from
+the first to the last meeting with each outer contour by an arc of
+that contour. These detours may leave $K_{970}$, but they avoid the
+entire track network.
+
+\subsection{Removing the sea label}
+
+Let $a$ denote the label of the sea. Retain the islands that meet
+$K_{910}$. Each lies inside $K_{970}$, so its boundary has the sea
+on the outside. The two labels along a track circle are constant
+by the pairing. Assign the entire island the label on the inside
+of its boundary, thereby using only the five labels different from
+$a$. This assignment includes whatever smaller circles the island
+encloses.
+
+To cover the sea, use every whole face whose closure meets $K_{900}$.
+Such faces lie in $K_{906}$, so all islands encountered have been
+retained. A \emph{sea cell} is a cell of the abstract polygon whose
+interior lies in the sea. A cell inside an island is excluded even if
+it has label $a$. Every track bordering a sea cell here bounds a
+retained island. Indeed its circle meets $K_{970}$, and if its fill
+were nonmaximal among those chosen, the circle would be strictly
+inside an island disjoint from the sea.
+
+Cone each closed sea cell from an interior point. Give the closed
+sector on each track arc to the island bounded by that track, and
+the sector on each half-side of the polygon to the island whose track
+passes through the side midpoint. These assignments agree at the
+midpoint and on gluing opposite copies of a half-side whenever both
+faces are used. Figure~\ref{fig:sea-cone} shows the
+construction. Each retained island together with its assigned sectors
+is a \emph{new tile}. This finite family of closed tiles covers $K_{900}$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,font=\small]
+\foreach \offset in {0,6.3}{
+ \begin{scope}[xshift=\offset cm]
+  \foreach \i/\lab in {0/a,1/b,2/a,3/c,4/a,5/b}{
+    \coordinate (v\i) at ({90+60*\i}:2.15);
+    \node at ({90+60*\i}:2.46) {$\lab$};
+  }
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0}
+    \coordinate (m\i) at ($(v\i)!.5!(v\j)$);
+  \foreach \i/\j/\k/\col in {0/1/1/teal,2/3/3/rust,4/5/5/navy}{
+    \fill[\col!21] (m\i)--(v\j)--(m\k)--cycle;
+  }
+  \ifdim\offset pt>0pt
+    \foreach \va/\mb/\mc/\vd/\col in {0/0/1/2/teal,2/2/3/4/rust,4/4/5/0/navy}{
+      \fill[\col!10] (0,0)--(v\va)--(m\mb)--(m\mc)--(v\vd)--cycle;
+      \draw[\col,thin,densely dashed] (m\mb)--(0,0)--(m\mc);
+      \draw[ink,thin] (0,0)--(v\va);
+    }
+    \fill[ink] (0,0) circle (1.35pt);
+  \else
+    \node[ink] at (0,0) {sea $a$};
+  \fi
+  \draw[ink] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+  \foreach \i/\k/\col in {0/1/teal,2/3/rust,4/5/navy}{
+    \draw[\col,very thick] (m\i)--(m\k);
+    \fill[\col] (m\i) circle (1.5pt) (m\k) circle (1.5pt);
+  }
+ \end{scope}
+}
+\draw[ink,-{Stealth[length=2.3mm]}] (2.5,0)--(3.8,0);
+\end{tikzpicture}
+\caption{An unwound face in disk coordinates. The three $a$ corners
+belong to one sea cell. In the example the three pieces cut off by
+tracks belong to different islands, two of them labeled $b$. Coning
+the sea cell on the right gives sectors on either side of each dashed
+radius to the same island. The solid radii separate the new tiles.}
+\label{fig:sea-cone}
+\end{figure}
+
+A \emph{link} is an ordered pair of intersecting new tiles, allowing
+a tile to link to itself. A representative of a tile is any skeleton
+edge crossed by its island boundary. For a link we can choose
+representatives $p,q$ of its two tiles such that
+\begin{itemize}
+\item $p,q$ have a common endpoint of label $a$, or
+\item $p,q$ lie on a common unwound face.
+\end{itemize}
+Indeed a meeting in the interior of a face gives the second choice
+by the coning construction. Different tiles cannot meet in the
+interior of a skeleton side, since its half-side assignments agree,
+and at a track midpoint only its own island receives sectors. At a
+skeleton vertex where different tiles meet, the vertex is off the tracks
+and in the closure of the sea, hence in the sea itself. Use the incident
+sides of the sea cells, giving the first choice.
+
+For tiles $U,V$ of the same label let $\rho(U,V)$ be the comparison
+of any two representatives. Transport along the track circles gives
+independence of both choices. The bit is symmetric and reflexive,
+and has range $D_*=42$ in the sense that
+\begin{equation}\label{eq:sea-range}
+ \rho(U,V)=1\quad\Longrightarrow\quad
+ |u-v|\le D_*\quad\text{for every }u\in U,\ v\in V.
+\end{equation}
+In fact for any point in an island fill, the $a$-endpoint of any
+representative is within $14+6=20$. For a point of an added sector
+choose a representative in its face, giving distance at most $6$.
+The $a$-endpoints of the two chosen representatives are within $2$
+of each other when the bit is one.
+
+\begin{lemma}[Link Rule]\label{lem:sea-link}
+If $(U,V)$ and $(U',V')$ are links with the same ordered pair of
+labels, then $\rho(U,U')=\rho(V,V')$.
+\end{lemma}
+\begin{proof}
+Choose representatives $p,q$ and $p',q'$ as above and denote
+their $a$-endpoints by subscripts. Then
+\[
+ \rho(U,U')=B(p_a,p'_a)=B(q_a,p'_a)=B(q_a,q'_a)=\rho(V,V').
+\]
+For the first replacement either $p_a=q_a$ or we apply the
+Edge--Face Rule to $p'$ and the common face of $p,q$, using a fixed
+vertex of the other label of $p'$ on that face. The second replacement
+uses $q$ and the face of $p',q'$ in the same way.
+\end{proof}
+
+Comparing a same-label link to a constant link $(W,W)$ shows that
+its two tiles have identical comparison rows. Consequently the union
+of the tiles of any path of links using at most two labels has
+diameter at most $2D_*$. To see this in the two-label case, orient
+each mixed link in the same label order. Against any fixed mixed
+link the common comparison bit of Lemma~\ref{lem:sea-link} stays
+unchanged from one mixed link to the next. Indeed the intervening
+same-label steps preserve one of the two rows. Take each mixed link
+of the path in turn as the fixed link. The common bit is one at that
+link by reflexivity, hence one throughout the path. Thus any two
+tiles on the path of the same label compare by one, including those
+on initial and final stretches of one label. Every point in the
+union is within $D_*$ of a meeting point of the fixed link
+by~\eqref{eq:sea-range}. For a single label, row equality gives
+the stronger bound $D_*$ directly.
+
+\subsection{Three paths and a product cocycle}
+
+Fix any triple of the five available labels. We will construct
+three paths $P_1,P_2,P_3$ of linked tiles using only this triple.
+They have a common initial tile $o$, and the terminal tile of each
+is \emph{remote} from the other two paths, meaning that its comparison
+with every tile of its own label on either of the other paths is zero.
+The obstruction will be that the three paths yield odd integers,
+whereas comparing them two at a time forces each integer to be the
+negative of each of the others.
+
+Take three vertical rectangles with common vertical interval
+$[-600,600]$ and horizontal intervals
+\[
+ [-500,-400],\qquad [-50,50],\qquad [400,500].
+\]
+Cross all three by the horizontal rectangle
+$[-650,650]\times[-50,50]$. They lie in $K_{900}$.
+Use a common fine square grid respecting their boundaries, with
+the rising diagonal in every small square. Assign to each grid vertex
+in these rectangles a tile containing it. For sufficiently fine mesh
+the ends of each grid edge, including each diagonal, give a link.
+Indeed only finitely many compact tiles are involved, so disjoint
+tiles have a positive minimum separation whenever there are such pairs.
+
+Color the grid vertices by membership of their tile labels in the
+chosen triple. By the Hex Theorem~\cite[p.~822]{Gale}, each rectangle
+has a crossing in its long direction using the triple, or a crossing
+in its short direction using the complementary two labels. The
+rectangular version follows from the square array version by repeating
+the last row or column in the shorter dimension. A crossing projects
+to a crossing upon collapsing repetitions. The second possibility
+would give a path on at most two labels spanning width $100>2D_*$,
+which we have excluded.
+
+Each vertical crossing meets the horizontal crossing at a grid
+vertex. Indeed, in their common rectangle of intersection each path
+contains a crossing subpath in its own direction. Take the portion
+from the last visit to the entering side before the first visit to
+the opposite side. These subpaths intersect by planar separation,
+and they use the same plane triangulation.
+Start at any vertex of the horizontal crossing, walk along that
+crossing to a meeting with the chosen vertical crossing, and follow
+the latter to its top endpoint. Passing to the assigned tiles gives
+the three paths. Each top endpoint is more than $D_*$ from the horizontal
+rectangle and from both other vertical rectangles. The range
+bound~\eqref{eq:sea-range} gives the required remoteness.
+
+We now work on ordered pairs of tiles in the triple, taking one
+link step at a time in either coordinate. Put
+\[
+ \beta(U,V)=
+ \begin{cases}
+ \rho(U,V)&\text{if the labels agree},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Choose a cyclic order of the three labels. A step receives integer
+increment zero if $\beta$ is unchanged. When $\beta$ changes, the
+moving label changes as well, by equality of rows along same-label
+links. In the first coordinate give a forward label step increment
+$+1$ and a backward step $-1$. Reverse these signs in the second
+coordinate. In particular reversing a step negates its increment.
+
+\begin{lemma}\label{lem:sea-product}
+The increments sum to zero around every product square of two links.
+\end{lemma}
+\begin{proof}
+If one link preserves its label, its steps contribute zero and equal
+comparison rows make the two transverse increments cancel. If both
+links change labels and use the same pair, the Link Rule gives either
+four zero bits or two ones at opposite corners with zeros at the
+other two. In the latter case all four steps change the bit, so
+opposite sides cancel.
+
+Otherwise the two mixed pairs have exactly one label in common.
+Only the corner with this label in both coordinates can have bit
+one. If it does, the two steps leaving that corner have the same
+increment, since they depart toward different labels and the second
+coordinate reverses signs. Traversing the boundary takes one of
+these steps in reverse and the two other sides contribute zero.
+\end{proof}
+
+Let $h_i$ be the increment sum on $P_i$ in the first coordinate
+against $o$ in the second. The initial bit is one by reflexivity
+and the final bit zero by remoteness, so $h_i$ is odd. For $i\ne j$
+sum Lemma~\ref{lem:sea-product} over the rectangle of steps
+$P_i\times P_j$. Moving first along $P_i$ in the first coordinate
+and then along $P_j$ in the second gives the same total increment as
+moving in the reverse order. By remoteness the second leg of each route
+has bit zero throughout. The first legs contribute $h_i$ and $-h_j$,
+respectively, by symmetry of the bit and the sign change in the second
+coordinate. Hence
+\[
+                           h_i=-h_j .
+\]
+Three integers that are pairwise negatives must all vanish. Their
+oddness gives the contradiction proving Theorem~\ref{thm:sea-wound}.

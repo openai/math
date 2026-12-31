@@ -1,0 +1,486 @@
+\section{Monochromatic edges and the cost of leaving holes}\label{sec:defect}
+
+For a fixed number of colors, how small can we make the probability
+that the two ends of a randomly placed unit segment have the same color?
+Bourgeat, Heinrich, Melotti and Robert
+\cite[p.~2 and Theorems~1--2]{Bourgeat}
+bounded this probability below by a test on any finite unit-distance
+graph. They asked whether taking the supremum over such graphs gives
+the exact answer, and proved equality for two colors.
+We prove equality for every number of colors. The key to the reverse
+inequality is to sample from the field of Lemma~\ref{lem:projection}
+so as to preserve \emph{positive} pair probabilities as well as zeros.
+
+\subsection{The two costs}
+
+Fix $k\ge1$. Use either the full palette $M=\{1,\ldots,k\}$ or the
+enlarged palette $M=\{0,1,\ldots,k\}$, where $0$ denotes a hole.
+For a measurable labeling $c$ put
+\[
+ h_c(x)=\mathbf 1_{\{c(x)=0\}},\qquad
+ d_c(x,y)=\mathbf 1_{\{c(x)=c(y)\ne0\}}.
+\]
+Let $\lambda$ be any probability law on $(0,\infty)$, with support
+taken relative to this open half-line. Write $\nu$ for the law of $rv$
+with $r\sim\lambda$ and $v\sim\sigma$ independent. Given costs
+$t,u\ge0$, set
+\[
+ p_c(x)=\int d_c(x,x+z)\,d\nu(z),\qquad
+ e_c(x)=t h_c(x)+u p_c(x).
+\]
+Borel versions suffice throughout, since each endpoint avoids any
+fixed plane null set for almost every $(x,z)$ under $dx\,d\nu(z)$.
+Denote the infimum of the lower Banach average of $e_c$ by
+$\mathcal B_M(\lambda;t,u)$. We average the \emph{sum} on a single
+square. With the full palette and $u=1$ this is $B_k(\lambda)$.
+
+For a square $Q$ of side $R$, let
+\[
+ J_\lambda(Q)=\int_Q \nu\{z:x+z\notin Q\}\,dx
+\]
+be the mass of directed edges leaving $Q$. By symmetry the incoming
+mass is the same. At length $r$ only points within $r$ of the
+boundary can contribute. Thus by dominated convergence,
+\[
+ \frac{J_\lambda(Q)}{R^2}
+ \le \int\min\{1,4r/R\}\,d\lambda(r)\longrightarrow0
+ \qquad(R\to\infty)
+\]
+uniformly in the center. For lengths at most $b$ the bound is $4b/R$.
+
+\begin{proposition}[Periodic approximation]\label{prop:defect-periodic}
+For either palette and any law $\lambda$ on $(0,\infty)$,
+$\mathcal B_M(\lambda;t,u)$ equals the infimum of the period averages
+of $e_c$ over periodic labelings. One may restrict to square periods
+of integer side subdivided into finitely many congruent half-open
+square pixels with constant labels.
+\end{proposition}
+
+\begin{proof}
+A bounded periodic function has square averages converging uniformly
+in the center to its period average, by discarding the cells meeting
+the boundary. Conversely, repeat the restriction of a labeling $c$
+to a half-open square $Q$ of side $R$ to form $c_Q$. Inside $Q$
+the hole cost stays unchanged and only edges leaving $Q$ can change
+their contribution. Hence
+\begin{equation}\label{eq:defect-seam}
+ \mathcal B_M(\lambda;t,u)
+ \le \frac1{R^2}\int_Q e_{c_Q}
+ \le \frac1{R^2}\int_Q e_c+u\frac{J_\lambda(Q)}{R^2}.
+\end{equation}
+Take arbitrarily large squares approaching the lower Banach average.
+Before repeating them we may round their sides to integers at
+vanishing relative area cost, since $e_c$ is bounded.
+On the resulting period torus approximate the finite measurable
+partition in measure by a grid partition, for instance by taking
+a most frequent label on each cell of a dyadic subdivision and applying
+the differentiation theorem as the mesh tends to zero.
+Changing an area fraction $\eta$ of the labels changes the cost by
+at most $(t+2u)\eta$, since both endpoints are uniform on the torus.
+\end{proof}
+
+\subsection{Finite tests for mixtures of lengths}
+
+Take a finite list $s_1,\ldots,s_m>0$ and
+$\lambda=\sum_{j=1}^m w_j\delta_{s_j}$, where $w_j\ge0$ and
+$\sum_j w_j=1$. Lengths may repeat. A test on a finite nonempty point
+set $P$ consists of a probability distribution $\pi$ on $P$ and, for
+each index $j$, a probability distribution $\pi_j$ on ordered pairs
+in $P$ at distance $s_j$. Each distribution has total mass one,
+including at indices of weight zero. We can always add points to
+supply a pair of a missing length. The test value is
+\begin{equation}\label{eq:defect-test}
+ \min_{c:P\to M}\left(
+  t\sum_{x\in P}\pi(x)h_c(x)
+  +u\sum_{j=1}^m w_j\sum_{x,y\in P}\pi_j(x,y)d_c(x,y)
+ \right).
+\end{equation}
+Here $\pi_j$ is extended by zero to all other pairs. For the full
+palette the choice of $\pi$ is immaterial.
+
+\begin{theorem}[Finite tests for the two costs]\label{thm:defect-finite}
+The supremum of \eqref{eq:defect-test} over real plane tests equals
+$\mathcal B_M(\lambda;t,u)$. For any countable real field $F$ closed
+under positive square roots and containing the $s_j$, the same holds
+using only $P\subset F[i]$, with $\pi$ uniform on $P$ and each
+$\pi_j$ uniform on a nonempty symmetric set of ordered pairs.
+\end{theorem}
+
+For the easy inequality, apply a uniform random rotation and then
+translate independently by a uniform point of a period cell of any
+periodic plane labeling. Modulo the period lattice the image of any fixed vertex is
+uniform conditional on the rotation. For an edge of index $j$ its
+displacement is therefore independent of its initial position modulo
+the lattice and uniform on the circle of radius $s_j$. The expected
+test cost is the period average, so the minimum is at most that
+average. Apply Proposition~\ref{prop:defect-periodic}. This is the
+finite-graph averaging argument of
+\cite[Theorem~1]{Bourgeat}, also used in
+\cite[Corollary~1.5]{Transfer} for five colors.
+
+For the converse we prove a comparison that also works when distinct
+points have the same standard part. In the notation of
+Section~\ref{sec:spectral}, take $r_j\in O$ with $\rho(r_j)=s_j$.
+A test in $E$ uses distances exactly $r_j$ in the ordered field,
+keeping the real weights $w_j$.
+
+\begin{lemma}[Comparison for lifted lengths]\label{lem:ring-defect}
+For every invariant law $\mu$ on $M^E$,
+\begin{equation}\label{eq:defect-ring}
+ \mathcal B_M(\lambda;t,u)
+ \le t\,\mu\{\omega(0)=0\}
+ +u\sum_j w_j\,\mu\{\omega(0)=\omega(r_j)\ne0\}.
+\end{equation}
+On any sequence of F\o lner rectangles $X_n\times Y_n$ there are
+tests in $E$ on $X_n$, for all sufficiently large $n$, with the
+uniform weights of Theorem~\ref{thm:defect-finite}, whose values have
+lower limit at least $\mathcal B_M(\lambda;t,u)$.
+\end{lemma}
+
+\begin{proof}
+First draw the random probability field $p_x$ of
+Lemma~\ref{lem:projection}. Partition the plane into half-open squares
+of diameter less than $\min_j s_j$. Give the squares independent
+uniform variables on $[0,1)$, also independent of the field. At $x$
+use the variable of its square to sample from $p_x$, dividing $[0,1)$
+into consecutive intervals of the prescribed masses in label order.
+This gives a jointly Borel map and a Borel labeling for each sample.
+Points at any tested distance use distinct variables.
+Thus conditional on the field their labels
+are independent, and \eqref{eq:projection-pair} gives
+\[
+ \mathbb E\,d_c(x,x+s_jv)
+   =\mathbb E\sum_{i=1}^k p_x(\{i\})p_{x+s_jv}(\{i\})
+   =\mu\{\omega(0)=\omega(r_j)\ne0\}\qquad(v\in S^1).
+\]
+The expected hole indicator is $\mu\{\omega(0)=0\}$.
+Taking expectations in \eqref{eq:defect-seam}, using Tonelli and
+letting $R\to\infty$, gives \eqref{eq:defect-ring}.
+
+For index $j$ use the uniform distribution on
+\[
+  \{(x,x+v r_j): x\in X_n,\ v\in Y_n,\ x+v r_j\in X_n\}.
+\]
+This set is symmetric since $Y_n=-Y_n$. Its size is
+$(1-o(1))|X_n||Y_n|$ by Lemma~\ref{lem:rectangles} and injectivity
+of $v\mapsto v r_j$. Choose a minimizing labeling of $X_n$ with
+uniform vertex weights and extend arbitrarily to $E$.
+Under the empirical law \eqref{eq:projection-law} the hole probability
+at zero is exactly the test's hole fraction. The labels at $0,r_j$
+come from a uniform $(x,v)\in X_n\times Y_n$. Conditional on
+$x+v r_j\in X_n$, the pair $(x,x+v r_j)$ is uniform on the displayed
+set. Dropping this conditioning changes the
+agreement probability by $o(1)$ for each $j$.
+
+Pass along a subsequence realizing the lower limit of the test values,
+and then to a weak limit $\mu$ of the empirical laws.
+Lemma~\ref{lem:rectangles} gives invariance. The events on the right
+of \eqref{eq:defect-ring} are clopen cylinders, so that side equals
+the limiting test value. This proves the claim without projecting
+the finite point sets themselves.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:defect-finite}]
+Use $L=F$ and $r_j=s_j$ in Lemma~\ref{lem:ring-defect}. Each of its
+test values is at most the plane infimum by the easy inequality.
+Consequently the values converge to that infimum.
+\end{proof}
+
+\begin{corollary}[The unit needle]\label{cor:defect-unit}
+For every $k\ge1$,
+\[
+ B_k(\delta_1)=\sup_G b_k(G),
+\]
+where $G$ ranges over finite simple graphs with at least one edge
+drawn on distinct points of the plane with all edges of length one.
+Unit edges may be omitted. It suffices to use points with constructible
+coordinates. This supremum equals both the infimum of the periodic
+needle probabilities and the infimum of the limiting conditional
+square probabilities of \cite[Definitions~2--3]{Bourgeat}.
+\end{corollary}
+
+\begin{proof}
+With the full palette, $u=1$ and length one, the symmetric
+uniform tests of Theorem~\ref{thm:defect-finite} count each undirected
+edge twice, so their values are precisely the fractions $b_k(G)$.
+Take $F$ to be the smallest real field containing the rationals and
+closed under positive square roots. Even if one allows distinct vertices to have
+the same image, pulling back a coloring of the image gives the same
+upper bound by the weighted test with edge multiplicities.
+
+Proposition~\ref{prop:defect-periodic} gives the periodic assertion.
+For a starting point uniform in $Q_R$, conditioning on the endpoint
+also lying in $Q_R$ changes the probability by at most the exit
+probability, which is bounded by $4/R$ for $R>2$. By \eqref{eq:defect-seam} any
+limit of the conditional probabilities is at least $B_k(\delta_1)$.
+Every periodic coloring has such a limit equal to its
+period average. This answers the equality question of
+\cite[p.~2]{Bourgeat}.
+\end{proof}
+
+\subsection{Attainment uniformly over squares}
+
+Periodization bounds the cost from below on every square. For an
+upper bound on \emph{all} squares at once, we seek a labeling whose
+total cost can decrease by at most a prescribed amount under any
+change on a set of finite area.
+
+\begin{proposition}\label{prop:defect-attain}
+Fix either palette and any probability law $\lambda$ on $(0,\infty)$.
+For every $\varepsilon>0$ there is a Borel labeling $c$ such that
+every measurable labeling $c'$ agreeing with $c$ off a set of finite
+area satisfies
+\begin{equation}\label{eq:defect-local}
+ \int_{\mathbb R^2}(e_{c'}-e_c)\ge-\varepsilon .
+\end{equation}
+For every translate $Q$ of $Q_R$ with $R>0$ this labeling satisfies
+\begin{equation}\label{eq:defect-crossing}
+ -uJ_\lambda(Q)\le
+ \int_Q e_c-R^2\mathcal B_M(\lambda;t,u)
+ \le 2uJ_\lambda(Q)+\varepsilon.
+\end{equation}
+If the lengths are bounded away from zero, we may take
+$\varepsilon=0$. In particular for support in $[a,b]$ with
+$0<a\le b<\infty$ we can arrange that for every $R>2b$,
+\begin{equation}\label{eq:defect-attain}
+ -\frac{4ub}{R}\le
+ \frac{1}{R^2}\int_Q e_c-\mathcal B_M(\lambda;t,u)
+ \le \frac{8ub}{R}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Allow a measurable probability vector $f=(f_i)_{i\in M}$ at each
+point, setting $f_0=0$ when holes are excluded. Put
+\[
+ Sg(x)=\int g(x+z)\,d\nu(z),\qquad
+ e_f=t f_0+u\sum_{i=1}^k f_i S f_i .
+\]
+As in Section~\ref{sec:regular}, the simplex fields form a weak-star
+compact metrizable set in $L^\infty$. We use Borel representatives
+in the simplex everywhere. By Fubini, $S$ respects almost-everywhere
+equality.
+
+\paragraph{A minimizing field.}
+For another field $g$ and a bounded measurable set $H$, let $f'$ be
+$g$ on $H$ and $f$ elsewhere. Write
+\[
+ \Delta_H^\lambda(f,g)=\int_{\mathbb R^2}(e_{f'}-e_f).
+\]
+This difference is absolutely integrable. Only edges meeting $H$ can
+contribute to the edge term, and their measure under $dx\,d\nu(z)$
+is at most $2|H|$ by the two endpoint marginals.
+
+For fixed $H,g$ the change $\Delta_H^\lambda(f,g)$ is weak-star
+continuous in $f$, as is $\int_Q e_f$ for each fixed square $Q$.
+First take a single radius $r>0$. As shown in
+Section~\ref{sec:regular}, weak-star convergence of the fields gives
+strong local $L^2$ convergence of their circular averages at radius
+$r$. In the integral over $Q$ we can therefore pass to the limit
+first in the averaged factor and then by weak-star convergence in
+the other. Replacement on $H$ is weak-star continuous, by testing
+against $L^1$ functions multiplied by $\mathbf 1_{H^c}$. Since the
+cost change vanishes outside the $r$-neighborhood of $H$, we can
+integrate it on a fixed enclosing square. This gives both assertions
+at radius $r$. The absolute bounds $(t+2u)|H|$ for the change and
+$(t+u)|Q|$ for the square integral are independent of $r$, so bounded
+convergence against $\lambda$ proves the general case.
+
+Minimize the integral of $e_f$ on $Q_{4n}$ over whole-plane fields
+and take a weak-star subsequential limit $f$ of minimizers $f^{(n)}$.
+Fix $H,g$. For all large $n$ we have $H\subset Q_{2n}$. The change
+on $Q_{4n}$ is nonnegative by minimality. Outside $Q_{4n}$ only edges
+ending in $H$ can contribute, and their lengths exceed $n$. Counting
+by the second endpoint gives
+\[
+ \Delta_H^\lambda(f^{(n)},g)\ge -u|H|\lambda((n,\infty)).
+\]
+Continuity yields $\Delta_H^\lambda(f,g)\ge0$ for every bounded
+replacement.
+
+\paragraph{Choosing one label at each point.}
+We round $f$ one cell at a time. To keep the total error summable
+over the plane, enumerate the half-open unit grid squares as $T_n$,
+$n\ge1$, and subdivide each $T_n$ into finitely many square cells of
+diameter at most
+$\delta_n$, choosing $\delta_n>0$ so that
+\[
+      2u\lambda((0,\delta_n])\le\varepsilon 2^{-n}.
+\]
+This is possible even with $\varepsilon=0$ if the lengths are bounded
+away from zero.
+
+Write $p$ for the current field and
+$d$ for its change on one cell $A\subset T_n$, extended by zero
+elsewhere. By symmetry of $S$ the integrated cost change is
+\[
+ \int_A\left(t d_0+2u\sum_{i=1}^k d_i S p_i\right)
+       +u\int_A\sum_{i=1}^k d_i S d_i .
+\]
+At each point of $A$ choose the first label minimizing the linear
+part among point masses. This choice is Borel and the first integral
+is nonpositive, since the previous vector was a convex combination
+of point masses. The quadratic term sees only edges with both ends
+in $A$. The difference of two probability vectors has Euclidean norm
+at most $\sqrt2$, so this term is at most
+$2u|A|\lambda((0,\delta_n])$.
+
+The areas of the cells in each $T_n$ sum to one. Thus at every
+finite stage the integrated increase over $f$ is at most
+$\varepsilon$. After any further bounded replacement the result is
+still a bounded modification of $f$, so its integrated change from
+$f$ is nonnegative. Thus the replacement can save at most $\varepsilon$.
+The fields converge pointwise to a Borel labeling $c$. For each
+fixed replacement on $H$, the cost difference passes to the limit
+by dominated convergence on $H$ and on the finite-measure set of
+edges meeting $H$. This proves \eqref{eq:defect-local} for bounded
+$H$. For $H$ of finite area the same conclusion follows by truncating
+to $H\cap Q_m$, since the omitted change costs at most
+$(t+2u)|H\setminus Q_m|$ in absolute value.
+
+\paragraph{Comparison on a square.}
+Replace $c$ inside $Q$ by a translate $c'(\,\cdot+y)$ of a periodic
+competitor. Compare the resulting cost to that of the competitor
+inside $Q$ and to that of $c$ outside. Only edges crossing the
+boundary can contribute a difference, each by at most $u$.
+Thus \eqref{eq:defect-local} gives
+\[
+ \int_Q e_c\le \int_Q e_{c'}(x+y)\,dx+2uJ_\lambda(Q)+\varepsilon .
+\]
+Average $y$ over a period cell and take the infimum over periodic
+competitors. This proves the upper bound in \eqref{eq:defect-crossing}.
+The lower bound follows by periodization. For lengths at most $b$,
+the inner boundary strip gives $J_\lambda(Q)\le4bR$,
+proving \eqref{eq:defect-attain} when we may take $\varepsilon=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:defect-all}
+For every probability law $\lambda$ on $(0,\infty)$ and either
+palette there is a Borel labeling $c$ whose square averages converge
+to the periodic infimum of Proposition~\ref{prop:defect-periodic},
+\[
+ \frac{1}{R^2}\int_Q e_c\longrightarrow
+ \mathcal B_M(\lambda;t,u)\qquad(R\to\infty)
+\]
+uniformly over translates $Q$ of $Q_R$. For unit length and the full
+palette with $u=1$, the infimum for limiting conditional square
+probabilities in Corollary~\ref{cor:defect-unit} is a minimum.
+\end{corollary}
+
+\begin{proof}
+Divide \eqref{eq:defect-crossing} by $R^2$ and use $J_\lambda(Q)/R^2\to0$ uniformly. The conditioning
+in the unit case changes the average by at most $4/R$ for $R>2$.
+\end{proof}
+
+\paragraph{The periodic infimum need not be attained.}
+For every $k\ge2$ the following law has $B_k(\lambda)=1/k$,
+yet every periodic full $k$-coloring has strictly larger cost. Choose
+$j\ge1$ with probability $2^{-j}$ and add two independent uniform
+vectors of length $2^{-j}$. The sum is rotation invariant, has
+length at most one and is almost surely nonzero. Let $\lambda$ be
+its length law and $S_j$ circular averaging at radius $2^{-j}$.
+
+For a periodic full coloring put $g_i=\mathbf 1_{\{c=i\}}-1/k$.
+Since $\sum_i g_i=0$ pointwise, $S=\sum_j2^{-j}S_j^2$ and each
+$S_j$ is self-adjoint, the cost with $u=1$ on the period torus
+with normalized area is
+\[
+ \frac1k+\sum_{j\ge1}2^{-j}\sum_{i=1}^k\|S_jg_i\|_2^2 .
+\]
+By translation continuity $S_jg_i\to g_i$ in $L^2$, so the inner
+sum tends to $\sum_i\|g_i\|_2^2=1-1/k>0$. This proves strictness.
+Conversely, give the pixels of a square period of side three
+independent uniform colors. For pixel diameter $\delta<1$, endpoints
+at distance in $(\delta,1]$ occupy distinct pixels modulo the period,
+since different translates of one pixel are at least $3-\delta$
+apart. The expected cost is at most $1/k+\lambda((0,\delta])$.
+Letting $\delta\downarrow0$ and applying
+Proposition~\ref{prop:defect-periodic} proves the equality.
+
+\subsection{Stability of the largest colorable fraction}
+
+A small average defect allows only a small gain in occupied area over
+the optimum for exact avoidance. The support of the law matters here,
+even when every individual length has probability zero.
+
+\begin{proposition}\label{prop:defect-stable}
+Let $\lambda$ be any probability law on $(0,\infty)$ and let
+$D=\operatorname{supp}\lambda$.
+For any sequence of measurable labelings
+$c_n:\mathbb R^2\to\{0,1,\ldots,k\}$, allowing conflicts, and
+squares $Q^{(n)}$ of side tending to infinity, write
+$H_n,P_n$ for the averages of $h_{c_n},p_{c_n}$ on $Q^{(n)}$.
+Then
+\[
+ P_n\to0\quad\Longrightarrow\quad
+ \limsup_n(1-H_n)\le A_k(D).
+\]
+Moreover, for the enlarged palette $M=\{0,1,\ldots,k\}$,
+\[
+ \lim_{u\to\infty}\mathcal B_M(\lambda;1,u)=1-A_k(D),
+ \qquad B_k(\lambda)\le\frac{2}{k}\bigl(1-A_k(D)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\varepsilon>0$. By Theorem~\ref{thm:main} take a finite test
+$P$ with $a_k(P,D)<A_k(D)+\varepsilon/4$, since enlarging the dense
+list $D_0$ to $D$ can only decrease the finite optimum.
+On a sufficiently large fixed square $Q_R$, every measurable proper
+partial coloring for $D$ occupies a fraction at most $A_k(D)+\varepsilon/2$.
+Indeed, if $P\subset Q_{2r}$, integrate the number of colored
+vertices of $P+y$ over $y\in Q_{R+2r}$, extending the coloring by
+holes. The bound on the fraction is $a_k(P,D)(1+2r/R)^2$.
+
+Suppose along a subsequence that $1-H_n>A_k(D)+\varepsilon$ and
+$P_n\to0$. Move a copy of this fixed $Q_R$ by a uniform translation
+in $Q^{(n)}$. The expected occupied fraction and expected defect
+on the copy differ from $1-H_n$ and $P_n$ by $o(1)$, by the vanishing
+relative area of a boundary strip of fixed width. The chance that the
+occupied fraction exceeds $A_k(D)+3\varepsilon/4$ is bounded below
+away from zero since this fraction is at most one. We can therefore
+choose translates exceeding that threshold with defect tending to
+zero.
+
+Translate the whole-plane labelings back and take a subsequential
+weak-star limit of their indicator vectors, obtaining a simplex field
+$f$ as in the proof of Proposition~\ref{prop:defect-attain}. By the
+local continuity proved there for every length law, we obtain
+\[
+ \sum_{i=1}^k\int_{Q_R} f_i S f_i=0,
+ \qquad
+ \frac1{R^2}\int_{Q_R}(1-f_0)\ge A_k(D)+3\varepsilon/4 .
+\]
+Inside $Q_R$ give each point the least $i\ge1$ with $f_i>0$ when
+one exists, leaving the rest uncolored. The occupied indicator then
+dominates $1-f_0$. For each resulting color class $C$, the overlap $|C\cap(C-z)|$ vanishes for $\nu$-almost
+every $z$, by nonnegativity of the products. This overlap is continuous
+in $z$ by translation continuity in $L^1$, hence vanishes whenever
+$|z|\in D$. Two density-one points of $C$ at such a separation would
+give positive overlap at their difference. The sets of density-one
+points of distinct classes are disjoint. Replacing each class by
+its density-one points in $Q_R$ thus gives exact avoidance with
+unchanged area, contradicting the fixed-square bound.
+
+Proper partial colorings give $\mathcal B_M(\lambda;1,u)\le1-A_k(D)$.
+Conversely, for each positive integer $n$ take a labeling and a square
+of side at least $n$ with $H_n+nP_n$ within $1/n$ of this infimum
+for $u=n$. Then $P_n\to0$ and the first assertion gives
+$\liminf H_n\ge 1-A_k(D)$. Monotonicity in $u$ gives the claimed limit.
+
+For the last estimate, Theorem~\ref{thm:main} supplies a Borel proper
+partial coloring for $D$ with hole fraction $H_R\to1-A_k(D)$ on
+$Q_R$. Fix $\delta>0$. Fill its holes using independent uniform colors,
+one per cell of a grid of diameter less than $\delta$. For a pair at
+a distance in $D$ of at least $\delta$, agreement has probability
+$1/k$ if at least one endpoint is a hole, and zero otherwise.
+For the second endpoint, the probability of a hole is at most
+$H_R+J_\lambda(Q_R)/R^2$, by counting separately the edges that leave
+$Q_R$. Thus the expected full defect on $Q_R$ is at most
+\[
+ \lambda((0,\delta))+\frac1k\left(2H_R+\frac{J_\lambda(Q_R)}{R^2}\right).
+\]
+By \eqref{eq:defect-seam} every filling has average at least
+$B_k(\lambda)-J_\lambda(Q_R)/R^2$. Let $R$ tend to infinity and then
+let $\delta$ decrease to zero.
+\end{proof}

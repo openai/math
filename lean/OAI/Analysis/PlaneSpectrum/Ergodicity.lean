@@ -1,5 +1,9 @@
-import OAI.Analysis.PlaneSpectrum.RadialEnergy
-import OAI.Analysis.PlaneSpectrum.SpectralMeasure
+module
+
+public import OAI.Analysis.PlaneSpectrum.RadialEnergy
+public import OAI.Analysis.PlaneSpectrum.SpectralMeasure
+
+@[expose] public section
 
 namespace OAI
 

@@ -13,12 +13,12 @@ public section
 namespace OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Contract
 
 theorem eq_realSupport (R : Realization) :
-    R.realSupport = R.program.real := by
-  rfl
+    R.realSupport = R.program.real :=
+  programReal_def R
 
 theorem eq_relations (R : Realization) (m) [NeZero m] :
-    R.relations m = R.program.system m := by
-  rfl
+    R.relations m = R.program.system m :=
+  programSystem_def R m
 
 theorem eq_Λsupport (R : Realization) :
     R.Λsupport = R.program.rational := by

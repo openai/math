@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.GaloisReciprocity",
+  "solution_module": "OAI.NumberTheory.Langlands.Challenges.GaloisReciprocity",
+  "theorem_names": [
+    "OAI.NumberTheory.Langlands.Challenges.GaloisTheory.galoisReciprocity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

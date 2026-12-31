@@ -1,4 +1,8 @@
-import OAI.Geometry.PlaneColoring.Coloring
+module
+
+public import OAI.Geometry.PlaneColoring.Coloring
+
+@[expose] public section
 
 namespace OAI
 
@@ -511,7 +515,37 @@ lemma circleSum_quasiMeasurePreserving {r : ℝ} (hr : r ≠ 0) :
   refine ⟨(circleSum_continuous r).measurable,Measure.AbsolutelyContinuous.mk (fun A hA hz => ?_)⟩
   rw [Measure.map_apply (circleSum_continuous r).measurable hA]
   exact circleSum_preimage_null hr hz
+
+def angularSum (x : ℂ) (r : ℝ) (p : Angles × Angles) : ℂ :=
+  x + (r : ℂ) * direction p.1 + direction p.2
+
+lemma angularSum_measurable (x : ℂ) (r : ℝ) : Measurable (angularSum x r) := by
+  have hd := direction_continuous.measurable
+  exact (measurable_const.add (measurable_const.mul (hd.comp measurable_fst))).add
+    (hd.comp measurable_snd)
+
+lemma angularSum_chart (x : ℂ) (r : ℝ) (q : RealPlane) :
+    angularSum x r (angleChart q) = Complex.equivRealProdCLM.symm
+      (Complex.equivRealProdCLM x + circleSum r q) := by
+  apply Complex.equivRealProdCLM.injective
+  simpa only [angularSum, ContinuousLinearEquiv.apply_symm_apply] using circleSum_chart x r q
+
 end EuclideanFiveColor
+
+namespace Geometry.PlaneColoring
+
+open EuclideanFiveColor
+
+/-- For two successive steps of nonzero length, the angle pairs with endpoint
+in a given area-null set form a null set in the real angle plane. -/
+lemma angularSum_chart_quasiMeasurePreserving (x : ℂ) {r : ℝ} (hr : r ≠ 0) :
+    Measure.QuasiMeasurePreserving (angularSum x r ∘ angleChart) volume volume := by
+  simp only [Function.comp_def, angularSum_chart]
+  exact (Complex.volume_preserving_equiv_real_prod.symm).quasiMeasurePreserving.comp
+    ((measurePreserving_add_left volume (Complex.equivRealProdCLM x)).quasiMeasurePreserving.comp
+      (circleSum_quasiMeasurePreserving hr))
+
+end Geometry.PlaneColoring
 end
 
 end OAI

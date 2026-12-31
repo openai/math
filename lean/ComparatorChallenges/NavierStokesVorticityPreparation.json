@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.NavierStokesVorticityPreparation",
+  "solution_module": "OAI.MathematicalPhysics.NavierStokes.WholeSpace.VorticityPreparation",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NavierStokes.WholeSpace.prepare_vorticity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

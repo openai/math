@@ -1,0 +1,525 @@
+\section{Parity and the blocker graphs at multiplicities four and five}\label{sec:parity}
+
+By the Sixfold Theorem (Theorem~\ref{thm:six-sixfold}), every palette has size at most five.
+We now classify the \emph{pair-blocker graph} at each point where the multiplicity is four or five.
+Its vertices are the colors in the palette, and its edges are the two-element blockers.
+The classification will give the cyclic order used in Section~\ref{sec:crowns}.
+
+\begin{theorem}[Parity Theorem]\label{thm:parity-classification}
+In our recurrent regular cover with persistence, the following assertions hold at every point \(x\).
+\begin{enumerate}
+\item If \(m(x)=4\), the blockers form a nonempty matching of pairs.
+\item If \(m(x)=5\), the pair-blocker graph is a pentagon or a pentagon with one edge removed.
+In the latter case all five colors are solid at \(x\), and the missing edge does not belong to the interface graph \(E_x\).
+\end{enumerate}
+\end{theorem}
+
+We prove the theorem over the course of this section.
+The computations in \code{pre.py} use the Fan guarantee
+(Proposition~\ref{prop:fan-guarantee}) and the solver guarantee
+(Proposition~\ref{prop:logic-guarantee}). We use the result at four to
+constrain every mesh in the proof at five. If the second assertion fails
+at a fivefold point \(x\), the unique color absent at \(x\) must occur
+at least twice in every simultaneous reading around \(x\).
+We first rule out occurrences in opposite
+positions. The remaining positions of this color then have a common parity, which
+must change as the reading rotates. We will test the possible changes, including
+the case in which none is isolated.
+
+\subsection{Readings and exits}
+
+As in Section~\ref{sec:six}, measure angles in units of \(60^\circ\), and write
+\(d(\theta)\) for the unit vector at angle \(\theta\). We keep track of
+position zero, so our phases here lie on the circle \(\mathbb R/6\mathbb Z\)
+of ordered readings, with real lifts for comparing nearby phases.
+At a phase \(\theta\) we read the word
+\[
+   w(\theta)_j=M\bigl(x+d(\theta+j)\bigr),\qquad j=0,\ldots,5,
+\]
+provided all six readings are regular on \(S(x)\). Here each letter is the entire
+palette. The domain of the word is dense and open, the word is locally constant
+there, and \(w(\theta+1)=\rho w(\theta)\), where \((\rho w)_j=w_{j+1}\)
+with indices modulo six. The left and right clusters at a phase consist of the
+words occurring arbitrarily close on the indicated side.
+The palettes occurring at a given position in one cluster are exactly the
+accumulating regular palettes \(\code{B}\) of the corresponding rail.
+Indeed, a single regular reading persists on an open interval, on which we can
+choose a simultaneous reading. We can thus perturb a sequence of individual readings
+and pass to a subsequence with constant word.
+
+A condition on words holds \emph{firmly} on a side if it holds for all defined
+readings sufficiently close on that side, equivalently for every word of that cluster.
+We repeatedly use the infimum argument of Lemma~\ref{lem:six-flood} in
+the following form. If the condition holds at one reading
+and fails at a later one, there is a phase strictly between them where it holds
+firmly on the left and fails for some word of the right cluster.
+Take the infimum of the failing phases after the first reading. Local constancy
+at defined readings puts the infimum strictly between the two readings and gives
+failures approaching it from the right. Finiteness of the alphabet gives the
+required right sample. In particular, this \emph{exit rule} requires no discreteness of the
+changes of word.
+
+We will also compare blockers at nearby centers, both here and in
+Sections~\ref{sec:crowns} and~\ref{sec:knots}.
+
+\begin{lemma}[Persistence of pair blockers]\label{lem:parity-persistence}
+If \(ab\) is a pair blocker at \(y\), then it is a pair blocker at every
+sufficiently close \(z\) satisfying \(a,b\in M_z\).
+\end{lemma}
+\begin{proof}
+An open neighborhood of a regular reading of \(ab\) on \(S(y)\) uses
+only these two colors. Every sufficiently close center \(z\) has an open
+arc of \(S(z)\) in that neighborhood. Since \(a,b\) are present at \(z\),
+the Clean Arc Rule excludes both singletons on this arc. A regular reading
+there must therefore give \(ab\).
+\end{proof}
+
+\subsection{Multiplicity four}
+
+At multiplicity four, a blocker must leave two colors available, and the
+Live Graph Lemma of Section~\ref{sec:local} bounds each pair-blocker degree
+by one. It remains to prove existence. Suppose \(M_x=ABCD\) and there is
+no blocker. By the Clean Arc Rule the only letters are the singletons \(E,F\).
+Neighboring letters are disjoint by straddling, so each word alternates.
+Rotation by one interchanges the two words. Apply the exit rule between a
+reading and its translate by one. After exchanging \(E,F\) if necessary,
+the resulting data are
+\[
+\begin{array}{c@{\qquad}cccccc}
+ \text{left, firmly} &E&F&E&F&E&F\\
+ \text{right sample}&F&E&F&E&F&E .
+\end{array}
+\]
+Each letter of the first row belongs to its rail core \(\code{H}\).
+The function \code{four} imposes these core memberships, the second row as
+sample memberships, and the specified center palette with no pair blockers.
+It uses one phase and cap five, adjoining to the center and rim the vertices
+reached by two consecutive directions \(i,i+1\) modulo six. By Fan these data
+would give a model. The computation returns a negative answer, proving the
+first assertion of Theorem~\ref{thm:parity-classification}.
+
+\subsection{The words at a fivefold counterexample}
+
+For the rest of the proof suppose \(M_x=ABCDE\) and the second assertion of
+Theorem~\ref{thm:parity-classification} fails at \(x\). The pair-blocker graph has
+maximum degree at most two and contains no four-cycle. Indeed, its complement is the
+live-pair graph, which remains connected on deleting any vertex. A four-cycle
+of blockers would contradict this after deletion of the fifth color.
+A five-cycle would already give the first alternative of the assertion.
+Thus the graph consists of paths, possibly including isolated vertices,
+or contains a triangle with at most one disjoint edge. We may label the colors
+so that its edges lie in one of
+\begin{equation}\label{eq:parity-graphs}
+  \{AB,BC,CD,DE\},\qquad \{AB,BC,CA,DE\}.
+\end{equation}
+
+Each letter is the singleton \(F\) or a pair or triple blocker at \(x\).
+Two neighboring letters are disjoint. Two opposite letters other than \(F\) have
+union of size at most three. In fact the opposite beams perpendicular to their
+radii exclude both letters and must together use at least two of the five colors,
+since \(x\) is hard. These restrictions suffice for the two assertions checked by
+\code{check\_words}, which enumerates the words allowing either graph
+in \eqref{eq:parity-graphs} and all triples. We give a direct proof.
+
+\begin{lemma}\label{lem:parity-words}
+With the labeling in \eqref{eq:parity-graphs}, every word contains at least two
+copies of \(F\). If positions \(0,3\) are \(F\), then the positions containing \(D\)
+are exactly \(1,4\) or exactly \(2,5\).
+\end{lemma}
+
+\begin{proof}
+If there were at most one \(F\), we could take five consecutive non-\(F\) letters
+\(P_0,\ldots,P_4\). The sets \(P_1,P_3\) are incomparable.
+Indeed \(P_0\) meets \(P_3\) by the opposite bound but misses \(P_1\), and
+\(P_4\) meets \(P_1\) but misses \(P_3\).
+The union \(P_1\cup P_3\) has size at most three since it misses \(P_2\).
+Writing the colors temporarily in lower case, we therefore have
+\[
+ P_1=ab,\qquad P_3=bc,\qquad P_2=de.
+\]
+As \(P_0\) misses \(ab\) and its union with \(bc\) has size at most three,
+it is \(c\) paired with one of \(d,e\). Similarly \(P_4\) is \(a\) paired with
+one of \(d,e\). Equal choices give a four-cycle of pair blockers.
+Different choices give a five-cycle. Both are impossible.
+
+Now let positions \(0,3\) be \(F\). The other four letters, in order, are two
+adjacent pairs \((U,V)\) and \((U',V')\), with \(U,U'\) opposite.
+Each pair uses \(D\) exactly once. Indeed, its letters are disjoint, and if
+both omitted \(D\) they would have to be pairs to fit inside \(ABCE\).
+But every blocker edge omitting \(D\) lies on \(ABC\), where no two edges
+are disjoint. Suppose \(D\) switches positions between the two pairs,
+say \(D\in U\cap V'\). The opposite bound implies that \(U',V\) are edges on
+\(ABC\) and that
+\[
+ U\subseteq U'\cup\{D\},\qquad V'\subseteq V\cup\{D\}.
+\]
+Since \(U\) misses \(V\) and \(V'\) misses \(U'\), the two edges \(U',V\)
+must be distinct. Hence \(U,V'\) pair \(D\) with the respective single colors
+in \(U'\setminus V\) and \(V\setminus U'\). This gives \(D\) two neighbors
+in \(ABC\), impossible in either graph in \eqref{eq:parity-graphs}.
+\end{proof}
+
+For the tests at five, \code{mesh} imposes the counterexample assumption
+independently of the labeling in \eqref{eq:parity-graphs}. At every mesh vertex
+of multiplicity at least four it requires a blocker, by the result at four and
+the Clean Arc Rule at five. At the center it fixes \(M_x=ABCDE\), rules out
+every pentagon of pair blockers, and for every spanning blocker path requires
+that some color is not solid or that the endpoint pair is an interface edge.
+A spanning path can have no additional blocker edge except its closing edge,
+so these clauses hold in every counterexample.
+
+\subsection{Case X. Opposite occurrences of the missing color}
+
+Suppose some word contains opposite \(F\)'s. Use \eqref{eq:parity-graphs}.
+By Lemma~\ref{lem:parity-words}, we can rotate positions and choose the
+orientation to obtain the pattern
+\[
+  \mathcal C=(F,D,\cdot,F,D,\cdot).
+\]
+Here \(D\) denotes a letter containing \(D\), and a dot a letter containing
+neither \(D\) nor \(F\). The four positive requirements force all the exclusions
+by neighbor disjointness. Take a maximal open interval \((a,b)\) on which every
+defined word has pattern \(\mathcal C\). Such an interval exists by local
+constancy. It has length at most one, as \(\rho\mathcal C\) and \(\mathcal C\)
+are incompatible.
+
+Compare the phases \(b\) and \(a+1\), in this order. The pattern \(\mathcal C\)
+holds firmly on the left of \(b\), and \(\rho\mathcal C\) firmly on the right
+of \(a+1\). By maximality there is a right sample \(u\) at \(b\) violating
+\(\mathcal C\), and a left sample \(v\) at \(a+1\) violating \(\rho\mathcal C\).
+If \(b=a+1\), the two firm patterns already imply these violations.
+Figure~\ref{fig:parity-exit} shows the distinct-phase case.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+  \draw[->,ink] (-.3,0)--(12.2,0) node[right] {\(\theta\)};
+  \draw[line width=2pt,teal] (0,0)--(3.8,0);
+  \draw[line width=2pt,teal] (7.8,0)--(11.6,0);
+  \foreach \x/\lab in {0/a,3.8/b,7.8/{a+1},11.6/{b+1}}{
+    \draw[ink] (\x,-.11)--(\x,.11);
+    \node[below] at (\x,-.11) {\(\lab\)};
+  }
+  \node[teal,above] at (1.9,.09) {\(\mathcal C\) firmly};
+  \node[teal,above] at (9.7,.09) {\(\rho\mathcal C\) firmly};
+  \draw[->,rust,thick] (4.91,.38) -- (3.92,.09);
+  \draw[->,rust,thick] (6.69,.38) -- (7.68,.09);
+  \node[rust,above] at (4.91,.38) {\(u\)};
+  \node[rust,above] at (6.69,.38) {\(v\)};
+  \draw[ink,dashed] (5.8,.28)--(5.8,-.45);
+  \node[below,ink,align=center] at (5.8,-.45) {possible exit};
+  \draw[->,teal] (1.9,.69) to[bend left=16] node[above] {shift by \(1\)} (9.7,.69);
+\end{tikzpicture}
+\caption{The two samples in Case X approach the endpoints from inside the
+gap \((b,a+1)\). When \(u_3\ne v_3\), the dashed line marks a possible
+phase with \(u_3\) firm on the left in position \(3\) and a different
+letter sampled there on the right.
+No constancy is assumed in the gap.}
+\label{fig:parity-exit}
+\end{figure}
+
+The function \code{cross\_ends} imposes \eqref{eq:parity-graphs} and the
+two firm patterns, using the rail cores \(\code{H}\) for presence and the
+unions \(\code{Y}\) for absence. Its clause \code{fail} requires a missing
+positive bit in the corresponding sample. In the two rows
+\(\code{R}=(u,v)\) we may also require \(u_3=F\) to imply \(u_0=F\),
+since rotating all positions by three preserves both patterns and
+exchanges positions \(0,3\). Fix this normalization of the two rows.
+
+The one-phase test in \code{X} gives a negative answer, ruling out \(b=a+1\).
+For \(b<a+1\), the two phases are separated by strictly less than one.
+The program queries the two-phase formula repeatedly. For each suggested
+pair \((u,v)\) it checks \(u_3\ne v_3\) and queries a three-phase formula
+with exactly these two rows fixed. This inequality singles out a
+position where we can force a third observation. If a suggestion matches the two
+normalized rows of an actual observation, we can choose readings of \(u\)
+and then \(v\) inside the gap. Apply the exit rule
+to the condition that letter \(3\) equals \(u_3\).
+Insert the exit as the middle phase. As in Section~\ref{sub:six-wheel},
+position \(j\) at phase index \(i\) has direction index \(i+hj\).
+Thus with \(h=3\) the middle observation at position \(3\) has direction index
+\(1+3\cdot3=10\). Its left rail satisfies
+\[
+    u_3\subseteq \code{H}\subseteq\code{Y}\subseteq u_3,
+\]
+and the right sample differs from \(u_3\) in some color bit. The extra
+vertices reached by the direction pairs \((10,6),(10,14)\) are permitted by Fan.
+
+Every three-phase query returns a negative answer. Only then does the program
+exclude the exact suggested pair from the two-phase formula. A model given
+by our normalized observation would have to violate some exclusion, since
+the final two-phase answer is negative. The first such exclusion would
+match both entire rows. The preceding insertion would then give a model of
+the corresponding three-phase query, with the same normalization, a
+contradiction. This rules out Case X without assuming that any suggestion
+is itself a model.
+
+\subsection{Case U. Changes of parity}\label{sub:parity-flips}
+
+The routine \code{U} treats the remaining case. Every word now has
+two or three \(F\)'s, with no two adjacent or opposite.
+Their positions therefore have a single parity, which changes under \(\rho\).
+Call a phase a \emph{flip} if readings of both parities occur arbitrarily close.
+The closures of the two parity sets cover the phase circle and both are nonempty,
+so their intersection, the flip set, is nonempty by connectedness. It is closed
+and nowhere dense, since it misses the dense open set of defined readings.
+
+We need a flip, called the \emph{anchor}, with a left sample \(\lambda\)
+and a right sample \(\mu\) of opposite parities. We will choose them so that
+\(\lambda\) has at most as many \(F\)'s as \(\mu\). The additional information
+available at the anchor depends on whether a flip can be isolated.
+
+\paragraph{Isolated flip.}
+Choose an isolated flip as anchor. On either side close to it only one parity
+occurs, by connectedness of each small one-sided interval free of flips.
+These parities differ. Minimize the number of \(F\)'s separately in the two
+clusters and reverse the orientation if needed to order the counts as required.
+In particular, if either chosen sample has three \(F\)'s then all words on
+that side sufficiently close have the same three \(F\) positions.
+
+\paragraph{Perfect flip set.}
+Suppose there is no isolated flip. We will use two flips, each with a firm parity
+on the left. The second, called the \emph{mate}, will admit the samples
+\(\mu,\lambda\) in that order. We find a piece of the flip set where
+the rim data agree and the same words recur. There each of the two
+left samples can serve as the right sample of the other flip.
+
+Work in an open arc of length less than one meeting the flip set, and
+restrict the flip set there to a nonempty relatively open piece with the
+following properties, shrinking it successively.
+\begin{enumerate}
+\item Every phase in the piece is ordinary in the sense of
+Section~\ref{sub:six-ordinary}. The same finiteness argument applies here.
+For a fixed tangent or through-tangent set at \(x\), a direction in that set
+for which one open half determined by its line misses the set must bound a gap
+of length at least a semicircle. This excludes only finitely many phases over
+all colors and six positions. Also for each edge of \(E_x\) at most one
+\(y\in S(x)\) has that pair in \(R_y\), by the Probe Lemma
+(Lemma~\ref{lem:beams-probe}). We can avoid all these finitely many exceptions.
+\item The union of the two word clusters is a constant set \(W\).
+At each rim position \(j\), the palette and the interface graph of
+\(x+d(\theta+j)\) are constant as \(\theta\) runs over the piece.
+Indeed each individual occurrence is closed. For a word use the closure of its
+set of readings. For an interface edge, failure is witnessed by a neighborhood
+where the common locus is dust, which also witnesses failure at nearby points.
+For each of finitely many closed conditions, we can restrict to a nonempty
+relatively open subset where it is constant.
+\item The pair-blocker graph at each rim position is constant.
+Once the palettes are fixed, each edge occurrence is relatively open by
+Lemma~\ref{lem:parity-persistence}. We can again restrict for finitely many
+conditions.
+\end{enumerate}
+
+Flips having a prescribed firm parity on the left are dense in this piece,
+for either choice of parity. Indeed, in any small open interval meeting the
+piece and containing no flips outside it, take two distinct flips in order.
+Choose a reading of the prescribed parity near the first and a later reading
+of the other parity near the second. The first exit yields the required flip.
+At each such flip, firmness excludes all nearby flips on the left.
+By perfection, further flips in the piece must therefore approach
+from the right. Its right cluster is all of \(W\). To see
+this, take any word of \(W\) and realize it sufficiently close to each approaching
+flip to stay on the right of the original flip.
+
+Among all left clusters at flips in this piece having a firm left parity,
+choose a word \(\lambda\) minimizing the number of \(F\)'s, and take its flip
+as anchor. Choose a slightly later flip of opposite firm left parity as mate,
+at phase distance less than one. Take \(\mu\) minimizing the number of \(F\)'s
+in the mate's left cluster. Both right clusters equal \(W\), so the anchor
+admits the samples \((\lambda,\mu)\) and the mate admits
+\((\mu,\lambda)\). The minimizations give the required ordering of the
+counts. They also show that at either flip, if its left sample has three
+\(F\)'s, all three positions hold firmly on the left.
+
+\paragraph{Normalizing the samples.}
+We may now drop the labeling in \eqref{eq:parity-graphs}. In either case
+rotate all words so that \(\lambda\) has even parity, with \(F\) at positions
+\(2,4\), and \(\mu\) has odd parity. If \(\lambda_0=F\), call the left sample
+\emph{full}. In this case we may further rotate by an even number so that
+\(\lambda_1\) has maximum size among the three odd-position letters.
+Order the five colors of \(M_x\) by lexicographically nonincreasing columns
+of presence bits in \(\lambda\) followed by \(\mu\). This is \code{lex},
+which compares adjacent columns while their prefixes agree.
+
+The left sample is now among the words produced by \code{anchors}.
+In the full case these have the form \((F,P,F,Q,F,T)\), with \(|P|\)
+maximal among the three blocker sizes. In the other case they have the form
+\((P,Q,F,T,F,V)\), with
+\[
+ P\cap Q=P\cap V=\varnothing,\qquad |P\cup T|\le 3.
+\]
+These are the neighbor and opposite conditions at position zero. The generator
+allows all pairs and triples for the non-\(F\) letters subject to the stated
+conditions and the left column ordering. Deleting the \(F\) positions from
+the column comparison makes no difference, since they contribute only zeros.
+
+\subsection{The fixed observations in Case U}
+
+The two anchor rows \((\lambda,\mu)\), called \code{keyrows}, must pass
+two tests. The first test in \code{model} has just the anchor in the isolated
+case and both anchor and mate in the perfect case. The extra test takes
+only the two anchor rows from the first test. It keeps the anchor at
+phase index \(0\) and lets a second phase, of index \(1\), move from
+slot to slot. Thus each additional observation can have its own witness,
+including the mate in the perfect case. The fixed data must agree across
+all slots of this extra test.
+
+Besides the normalization just proved, both tests require that if \(\lambda\)
+is full then \(\mu\) has all three odd \(F\)'s. This follows from
+the ordering of the counts. We explain the other
+restrictions on the observations.
+
+\paragraph{Support by words.}
+For every phase and side, \code{mask} requires at least two \(F\)'s in the
+sample and forbids opposite \(F\)'s. To constrain all the accumulating
+palettes, group the words of that cluster by their \emph{mask}, the set
+of positions of \(F\). There are eight candidate masks, obtained from
+either parity class by omitting at most one position.
+For each mask, mark at each position all palettes occurring there in a word
+of that group. Every mark is in the corresponding family \(\code{B}\).
+A word witnessing a mark supplies a disjoint mark at each neighboring
+position and a mark at the opposite position whose union with the given one
+uses at most three colors of \(M_x\). The latter condition holds also when
+one letter is \(F\). Across the masks, the marks cover \(\code{B}\) at
+each position by the single-reading perturbation argument. This assignment
+suffices for every clause, even though the support tests by themselves
+need not reconstruct a word.
+
+\paragraph{A side with firm parity.}
+The function \code{left} applies to either side with known firm parity \(i\).
+It excludes \(F\) from the rail unions in the other parity and, when the
+chosen minimizing sample has three \(F\)'s, puts \(F\) in all three
+corresponding cores. We use it for both sides of an isolated flip and
+for the left sides of the anchor and mate in the perfect case.
+
+There is a further restriction at every rim point \(y\) of that phase.
+Use a secondary row centered at \(y\) with the same directions and sense
+as the primary row at \(x\). Let \(k\) have parity opposite to \(i\) and
+let \(P\) be any accumulating palette in secondary position \(k\).
+Take arbitrarily small angular offsets realizing \(P\), perturbing so
+that both rows are regular simultaneously. At least one of the primary
+positions \(k-1,k+1\) reads \(F\), since at most one position of parity
+\(i\) can omit it. At that same index the secondary palette avoids \(F\)
+by the disjointness of synchronous readings at neighboring centers
+(Section~\ref{sec:fan}). It also misses \(P\) by adjacency. Passing to a
+subsequence fixes both the index and the secondary palette \(Q\), giving
+the required disjunction
+\[
+  \text{some }m\in\{k-1,k+1\}\text{ has an accumulating secondary }
+  Q\text{ with }Q\cap(P\cup\{F\})=\varnothing .
+\]
+These are the constraints called \emph{storm} in \code{left}.
+
+\paragraph{The mate.}
+In \code{perfect}, the routine \code{rec} uses at each of the two flips
+the inclusion of the left cluster in the right. At each rim point \(y\),
+all colors of \(M_y\) recur at the corresponding positions of later flips
+approaching from the right. Each therefore has a tangent at \(y\) in the
+positive perpendicular direction, bin \(2i\) for direction index \(i\).
+The remaining conditions in \code{rec} are ordinariness. The pairs in
+\(R_y\) miss \(E_x\), and at \(x\) a tangent in bin \(2i\) implies
+tangents of that color in both open halves bounded by its line, with the
+same implication for through tangents. Between the two phases the program
+equates the samples in swapped order, the right-hand families \(\code{B}\)
+position by position, and the corresponding rim palettes, interface graphs
+and pair-blocker graphs. All these equalities follow from the choice of
+the piece and the samples.
+
+\subsection{Additional phases and the final refutations}
+
+We have described what a counterexample forces at the anchor and, when
+applicable, its mate. We can test the same anchor against several further
+observations, each at its own phase. Write \(\alpha\) for the anchor angle.
+In \code{model} with \code{extra}, the phase of index \(1\) can move anywhere in
+\((\alpha,\alpha+1)\). The two-phase mesh also includes the vertices reached
+by the direction pairs \((6,8)\) and \((6,4)\).
+The monadic formula uses a separate slot as needed
+for each triggered goal. In the perfect case a goal requires a slot for
+the mate. All restrictions specific to the mate are guarded by the local
+indicator for that goal, while \code{rec} at the anchor remains in force.
+
+The required global choices are compatible. First extend the prescribed
+anchor samples at \(x\) to synchronized samples on all rails with fixed
+center and fixed phase. The additional samples prescribed by the goals
+below concern only the moving phase. In each slot extend these prescriptions
+and the common fixed choices to all remaining rails, including those of
+fixed phase at moving centers, by Proposition~\ref{prop:fan-guarantee}.
+The sets of accumulating palettes at the anchor are intrinsic, and the
+auxiliary marks of \code{mask} may be local to each
+slot. In particular, the choices in the secondary-row argument are witnesses
+to accumulation and impose no new choices of fixed samples.
+
+\paragraph{Bridge goals.}
+Compare \(\mu_j\) with \(\lambda_{j+1}\), the letters approached from the
+right of \(\alpha\) and from the left of \(\alpha+1\), respectively, at
+position \(j\). For each color on which their membership bits differ,
+apply the exit rule inside this interval to the first bit value.
+At the moving phase the first value holds firmly on the left and the right
+sample has the other value. Firm presence means membership in the left
+core, and firm absence means exclusion from the left union. This supplies
+both types of bridge goal in \code{goals}.
+
+\paragraph{Zoom goals.}
+Fix one side of \(\alpha\). Write \(s=1\) and \(U=\lambda\) on the left,
+or \(s=0\) and \(U=\mu\) on the right. Test the condition
+\begin{equation}\label{eq:parity-zoom}
+  U_j\subseteq w(\theta)_j\quad\text{for each }j\equiv s\pmod 2.
+\end{equation}
+The goal is triggered if some tested color of \(U_j\) is missing from
+the corresponding rail core. In that event there are failures of
+\eqref{eq:parity-zoom} arbitrarily close on the chosen side, by perturbing
+individual readings. There are also successes arbitrarily close, since
+\(U\) is a sample word. Thus we can find a success followed by a failure
+in any sufficiently small one-sided interval ending or starting at
+\(\alpha\). Take a first exit \(\beta\) between them. The condition holds
+firmly on its left and a sample from its right violates it.
+
+To put either exit in the interval \((\alpha,\alpha+1)\), shift it
+by one step for a left exit and leave a right exit in place.
+The moving phase is then \(\beta+s\), and the
+letter at position \(j\) at the exit is now read at \(j-s\) modulo six.
+Thus the left cores at the shifted indices contain the tested letters
+and some right sample bit required by \eqref{eq:parity-zoom} is missing.
+These are the requirements of \code{half}.
+
+The indicator \code{half} also requires \code{near}. For every \(j\),
+all palettes accumulating on either side of the exit at position \(j\)
+belong to the family accumulating on the chosen side of the anchor there,
+provided \(\beta\) was chosen sufficiently close. Indeed each absent
+palette is excluded throughout some one-sided interval, and there are
+only finitely many palettes and positions. For the corresponding rim points
+\(y=x+d(\alpha+j)\), \(z=x+d(\beta+j)\), we also have
+\[
+ M_z\subseteq M_y,\qquad E_z\subseteq E_y,\qquad
+ ab\in G_y,\ \{a,b\}\subseteq M_z\ \Longrightarrow\ ab\in G_z.
+\]
+These follow from closedness of color and interface occurrences and
+Lemma~\ref{lem:parity-persistence}. They account for all the remaining
+clauses of \code{near}.
+
+Thus all triggered goals admit witnesses with the same global data.
+We can set the optional indicators only in their intended slots and add
+an arbitrary slot if needed for nonemptiness. Every anchor pair chosen
+and normalized as above therefore gives models of both the first test
+and the extra test with that pair fixed.
+
+\paragraph{Exhaustion.}
+For each choice of isolated or perfect and full or nonfull, \code{U}
+runs the first test with the left sample fixed successively to every word
+in \code{anchors}. For each suggested pair of rows it obtains a negative
+answer to the extra test with all bits of both anchor samples fixed.
+It then appends the single clause excluding exactly that pair from the
+first test. All the first-test searches end with negative answers.
+In particular the search with the chosen left sample fixed would have
+to exclude our normalized pair, possibly by a clause added during an
+earlier search. Such a clause would match both rows, contrary to the
+negative extra test on those rows. The run of \code{pre.py} in
+Section~\ref{sec:verification}
+reports
+\[
+   [2,\,0,\,3,\,8,\,0].
+\]
+These count the pairs sent to the second test in Case X, then in the perfect
+full, perfect nonfull, isolated nonfull and isolated full cases, respectively.
+The refutations and exhaustion exclude every case, proving
+Theorem~\ref{thm:parity-classification}.

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.NewtonianSemiclassicalEscape",
+  "solution_module": "OAI.MathematicalPhysics.NewtonianGravity.Five.NewtonianSemiclassicalEscape",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NewtonianQuantum.semiclassicalEscape"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

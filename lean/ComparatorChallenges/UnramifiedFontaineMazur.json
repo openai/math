@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.UnramifiedFontaineMazur",
+  "solution_module": "OAI.NumberTheory.Langlands.Challenges.UnramifiedFontaineMazur",
+  "theorem_names": [
+    "OAI.NumberTheory.Langlands.WeightMonodromy.finiteImageOfUnramifiedAtP"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

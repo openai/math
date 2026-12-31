@@ -1,0 +1,134 @@
+\section{The Band Theorem and exclusion of fivefold points}\label{sec:schedule}
+
+The computation in \code{schedule.rs} can concentrate a costly test
+on a small family of edges or squares because each reduction preserves
+the Band invariant. The schedule
+also splits Choirs according to whether an edge displays at least one
+Ray in a selected set. For these Choirs we will retain this extra
+existence condition throughout the remaining commands.
+
+\begin{theorem}[Band Theorem]\label{thm:schedule-band}
+After \code{open()} reads the Book, the Band returned by \code{solve()}
+satisfies the Band invariant of Definition~\ref{def:band-invariant}.
+For every admissible choice of the geometric data, including the free
+icon choices at all crowns and the corresponding preferred coordinates
+of Section~\ref{sec:worlds}, the simultaneous designations exist in
+this same computed Band.
+\end{theorem}
+
+The Free Hit Lemma (Lemma~\ref{lem:knots-hit}) will use the quantifier
+over free choices. Exchanging one free choice can change
+the designations, but the conclusions checked on this Band will
+still apply.
+
+\begin{proof}
+Fix any such choices. The function \code{start} obtains a valid Source
+from \code{tables} by Proposition~\ref{prop:book-source}. For each of
+the two crown types it constructs the Pages of
+Proposition~\ref{prop:worlds-invariant} and applies \code{develop}.
+By Proposition~\ref{prop:sheets-coverage} this gives Sheet coverage,
+and the two calls to \code{cascade} and the last \code{reflect}
+preserve coverage and Source validity. Lemmas~\ref{lem:band-make}
+and~\ref{lem:band-operations} now apply to \code{Band::new} followed
+by \code{receive}, \code{play} and \code{receive}.
+
+\paragraph{Commands.}
+The following table groups the commands by operation. The order of
+execution is given in \code{solve}.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Command & Operation \\
+\midrule
+\code{a}, \code{i} & \code{ac} on all Choirs, or all except those on spines 27 and 29 \\
+\code{k}, \code{K} & \code{tie} with limit zero \\
+\code{j} & \code{tie} with maximum limit on selected spines and zero elsewhere \\
+\code{d}, \code{D}, \code{t} & \code{trial} on selected spines for 2 or 4 rounds, or on all for 3 rounds \\
+\code{q} & \code{telescope} with no Shape selected, still trimming and voting \\
+\code{0}--\code{9} & \code{telescope} on \code{bright} squares at the indicated depth \\
+\code{O}, \code{A}, \code{B} & \code{telescope} on a selection of other squares at depths 0, 1, 4 respectively \\
+\code{G} & \code{flare} \\
+\code{f} & \code{fork} Choir 27, apply \code{tie} with maximum limit on the new copy and zero elsewhere, then \code{receive} \\
+\code{U}, \code{u} & \code{pickfork} (ending with \code{must}), or \code{must} alone \\
+\bottomrule
+\end{tabularx}
+\end{center}
+After each command except \code{K}, \code{j}, \code{f}, \code{U}
+and \code{u}, the program calls \code{must}, \code{play} and
+\code{receive} in that order.
+
+Preservation for \code{tie} and \code{ac} follows from
+Lemmas~\ref{lem:chordal-tie} and~\ref{lem:chordal-ac}, and for
+\code{trial}, \code{telescope} and \code{flare} from
+Propositions~\ref{prop:sweep-trial}, \ref{prop:scope-telescope}
+and~\ref{prop:air-flare}. Lemma~\ref{lem:band-operations} covers
+\code{play}, \code{receive} and the ordinary fork by first layer
+in \code{f}. The single \code{j} uses Choir indices as spine indices
+before any fork. After \code{f}, several Choirs may share a spine.
+The edge trials select by spine index and test every selected copy
+with a nonempty Stage list, hence every assigned copy on that spine.
+The routine \code{shapes} considers all matching Choirs.
+
+\paragraph{Splitting on a set of Rays.}
+The persistent map \code{want} in \code{solve} is separate from the
+Shape selection predicate of the same name in \code{telescope}.
+The map is initially empty, so \code{must} has no effect
+until the single command \code{U}, which calls \code{pickfork}.
+At entry the function forms a mask for each current Choir by marking
+the Ray indices of Maps in Shapes of selected squares. The proof
+works for any such masks. For each split Choir with a nonempty mask,
+let $M$ be the set of selected \emph{Ray values}. The program makes
+a copy of this Choir before restricting either instance. For each
+active edge $e$ assigned to the Choir, write $Y_e$ for the set of
+Rays over all angles in its fixed view. Transfer the designation
+of the entire edge $e$, with all its occurring Rays, to the copy exactly
+when
+\[
+                          Y_e\cap M\ne\varnothing .
+\]
+Thus in the original we may delete the selected Rays from every Link
+row in both layers and apply \code{tidy}. In the copy we may apply
+\code{tie} with the largest limit by Lemma~\ref{lem:chordal-tie}.
+The copy is appended at a fresh index $j$, and the program stores
+$\code{want}[j]=M$. Only Choirs present at entry are considered for
+this split.
+
+\paragraph{Retaining the information from the split.}
+For each index $j$ in \code{want} we now have the extra invariant
+\[
+   Y_e\cap \code{want}[j]\ne\varnothing
+   \qquad\text{for every edge $e$ assigned to Choir $j$.}
+\]
+Every designated Link for such an edge therefore has a row meeting
+that set. The operation
+\code{must} discards first-layer Links failing the test and applies
+\code{tidy}, preserving the invariant. The stored values include the
+gap code and both pipe indices, so they can be recognized by equality
+even after the Ray list has been shortened and reindexed. There are
+no further forks or changes to \code{want}. The spine views remain
+fixed, and all remaining reductions preserve the designated rows on
+every occurring Ray. Hence the same argument applies at every later
+call to \code{must}. This completes the induction over the commands.
+\end{proof}
+
+\begin{corollary}\label{cor:schedule-five}
+No point of the regular cover has multiplicity five. Every crown is of
+type $\mathrm D$.
+\end{corollary}
+
+\begin{proof}
+A point of multiplicity five would be a node of type $\mathrm P$ by
+Section~\ref{sec:crowns}. By Theorem~\ref{thm:schedule-band} its
+designated Voice would be live, since its domain would contain the
+pipe at every angle. The final assertion in \code{solve} checks that
+there is no live Voice of type $\mathrm P$. This assertion passed in
+the computation of Section~\ref{sec:verification}.
+\end{proof}
+
+In the order $\mathrm D,\mathrm P,\mathrm T,\mathrm S$ the final counts
+of live Voices were $(15,0,68,113)$, with $16\,026$ square records.
+These counts describe table entries. They give no bound by themselves
+on the number of crowns, since many crowns can share a Voice.
+In Section~\ref{sec:knots} we use the surviving pipe pairs and
+the corresponding Choirs to constrain the geometry of these crowns.

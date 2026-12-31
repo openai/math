@@ -1,0 +1,261 @@
+\section{Wheels and their label cycles}\label{sec:wheels}
+
+By the Ribbon Theorem (Theorem~\ref{thm:ribbon-main}), the signs on a
+chain are constant unless the chain has length six. We first treat a
+chain of constant sign. Its unit ties give one ordering of the knots,
+and its skips will give a second ordering, around the boundary of a
+convex body of constant width one. We will then show that in knot
+order the narrow pairs repeat with period three or five.
+
+\subsection{From a chain to a convex body}\label{sub:wheels-shape}
+
+Consecutive narrow pairs have just one color in common. At three
+successive knots the pairs form a star, so this common color is the
+same along the whole chain. Denote it by \(a\) and call it the
+\emph{center color}. Write the knots in order as \(p_i\), using
+indices in \(\mathbb Z\) and repeating cyclically in the finite case.
+Write \(\gamma_i\) for the skip from \(p_{i-1}\) to \(p_{i+1}\)
+centered at \(p_i\). Thus \(\gamma_i\) is a closed unit circular arc
+of angular length strictly between zero and one, in both narrow
+colors of \(p_i\). Recall that one angular unit is \(60^\circ\).
+
+\begin{proposition}[Shape of a wheel]\label{prop:wheels-shape}
+Every constant-sign chain is a positive odd cycle with distinct
+vertices. Its skips trace the boundary of a convex body \(K\) of
+constant width one. In fact
+\[
+ K=\bigcap_i \overline B(p_i,1),
+ \qquad S(p_i)\cap K=\gamma_i .
+\]
+Two vertices are at unit distance precisely when they are consecutive
+in knot order.
+\end{proposition}
+
+\begin{proof}
+Follow the skips, increasing the knot index by two at each step.
+The even walk visits the even indices, going from \(p_{2j}\) to
+\(p_{2j+2}\) along \(\gamma_{2j+1}\). The odd walk starts one index
+later. Their images \(E,O\) are connected subsets of \(H_a\), each
+of diameter at most one by the Straddle Rule
+(Lemma~\ref{lem:local-straddle}). Thus the knots are bounded. Local
+finiteness of crowns and the bound of two knots per crown force the
+chain to be a cycle. If its length \(n\) is even, each walk closes
+after \(n/2\) skips and the walks use disjoint sets of skips. If
+\(n\) is odd, each walk uses all \(n\) skips once and \(E=O\).
+
+The distance from \(p_0\) to \(p_3\) is strictly less than one for
+positive sign and strictly greater than one for negative sign, by
+Lemma~\ref{lem:ribbon-skips}. Since \(p_0\in E\) and \(p_3\in O\),
+the component comparison in Lemma~\ref{lem:local-straddle} makes
+\emph{all} distances between \(E\) and \(O\) at most one in the
+positive case and at least one in the negative case.
+
+Suppose the sign is negative. Then \(n\) must be even.
+Consider all unit vectors \(u=p-q\)
+from an odd knot \(q\) to a point \(p\) on the skip it centers.
+For any two of them,
+\[
+ 2(p-q)\cdot(p'-q')
+ =|p-q'|^2+|p'-q|^2-|p-p'|^2-|q-q'|^2\ge 0.
+\]
+Here the first two distances are at least one and the last two at
+most one. There is a vector \(h\) with \(h\cdot u>0\) for every
+such \(u\). Indeed the open hemispheres with poles \(u\) cover this
+compact set of directions, so we may sum the poles of a finite
+subcover. By the Chain Rules (Lemma~\ref{lem:knots-chain}), for
+negative signs the sense of traversal of \(\gamma_i\) alternates
+with \(i\). Hence the skips centered at odd knots are traversed in
+one common sense. Let \(J\) be the quarter-turn in this sense.
+At radius \(u\) the unit tangent is \(Ju\), and
+\((Jh)\cdot(Ju)=h\cdot u>0\). The projection onto \(Jh\)
+therefore increases strictly all along the even walk, contradicting
+its closure.
+
+The sign is therefore positive and \(E\cup O\) has diameter one.
+Its convex hull \(K\) has the same diameter and has nonempty interior,
+since one skip already contains three noncollinear points. Every skip lies on
+\(\partial K\), since its points are at distance one from its center
+and \(K\) is in the closed unit disk about that center. The skips of
+distinct knots have no common subarc. Even for two knots at the same
+crown their arcs are antipodal and disjoint. The boundary of \(K\)
+is a topological circle, so arcs on it with no common subarc can meet
+only end to end. At each junction of a closed skip walk the incoming
+and outgoing arcs occupy the two local sides of the junction on this
+circle. There is no third incidence. Thus the walk is open as well as
+closed in the boundary, and it goes around just once since it uses no
+arc twice. In particular it cannot revisit a vertex before closing.
+An even cycle would supply two such walks with disjoint sets of arcs.
+Thus the cycle is odd, with one simple boundary walk, and all the
+\(p_i\) are distinct.
+
+At an interior point of a skip the inward unit normal points to the
+centering knot. At \(p_i\) the two one-sided inward normals point to
+\(p_{i-1}\) and \(p_{i+1}\). The inward unit normals there fill the
+shorter interval between them, precisely the directions of
+\(\gamma_i\) seen from \(p_i\). Thus from each point of support
+the unit step along any inward
+normal ends in \(K\). The opposite supporting line must be at least
+one unit away, and the diameter bound makes the width exactly one.
+
+Every boundary point lies on at least one of the defining circles
+\(S(p_i)\). A ray from an interior point of \(K\) leaves at least one
+of the closed disks as soon as it leaves \(K\), proving the
+intersection formula. If \(w\in S(p_i)\cap K\), the disk about \(w\)
+contains \(K\) and is tight at \(p_i\), so \(w-p_i\) is an inward
+normal there. This proves the formula for \(\gamma_i\). Its only
+vertices are its two endpoints.
+\end{proof}
+
+We call this body together with its chain a \emph{wheel}. We use
+\emph{neighbor} for adjacency in knot order, so the neighbors of
+\(p_i\) are the endpoints of the arc it centers. In boundary order
+a step changes the knot index by two. The wheel is strictly convex,
+as a finite intersection of strictly convex disks with nonempty
+interior.
+
+\begin{lemma}[Boundary and Backside Tests]\label{lem:wheels-tests}
+If \(z\) is not a wheel vertex, \(S(z)\) meets \(\partial K\) in at
+most two points. For any \(z\) satisfying \(\operatorname{dist}(z,K)\le1\)
+and \(0<|z-p_i|<2\), the two intersections of \(S(z)\) and \(S(p_i)\)
+cannot both lie on the \emph{backside arc} at \(p_i\), the antipodal
+image of \(\gamma_i\) on \(S(p_i)\).
+\end{lemma}
+
+\begin{proof}
+For the first assertion, each closed vertex disk cuts out on \(S(z)\) an arc shorter than a
+semicircle, a singleton, or the empty set. Their intersection is
+again of this form, and only its endpoints can be tight for any disk.
+For the second claim, the unit vectors from \(p_i\) to the two
+intersections sum to \(z-p_i\). If both lie in the backside directions,
+their angle is less than one unit and their sum is an outward normal
+of length greater than one. The supporting line at \(p_i\) then
+separates \(z\) from \(K\) by more than one.
+\end{proof}
+
+\subsection{The labels in knot order}\label{sub:wheels-labels}
+
+The \emph{label} of \(p_i\) is its narrow color other than \(a\).
+The opposite arc \(\gamma_i\) inherits the label of its center
+\(p_i\), so the whole arc carries that color and \(a\). By the star
+rule the neighbors' labels are the two wide
+colors at \(p_i\). In particular the sequence of labels never
+backtracks.
+
+\begin{theorem}[Wheel Theorem]\label{thm:wheels-labels}
+In knot order the labels on a wheel are repetitions of a simple cycle
+on three or five distinct colors. We call this cycle the \emph{link}
+of the wheel and the two types \emph{wheel-3} and \emph{wheel-5}.
+\end{theorem}
+
+\begin{proof}
+Form the graph on the labels used, joining two when they occur
+consecutively in knot order. This connected graph on at most five
+vertices supports a closed nonbacktracking walk of odd length. If
+its maximum degree is at most two, it must be an odd cycle and the
+walk repeats it. It remains to exclude a label with three or more
+neighbors in this graph.
+
+Suppose \(e\) is such a label. At a wheel vertex \(x\) labeled
+\(e\) let the neighbors have
+labels \(b,c\). Choose a further neighbor \(d\) of \(e\) in the label
+graph, realized by consecutive knots \(p,q\) labeled \(e,d\). Thus
+\(M_x=\{a,e,b,c\}\) misses \(d\), and neither \(p\) nor \(q\) is
+\(x\) or a neighbor of \(x\). In particular
+\[
+ |x-p|<1,\qquad |x-q|<1.
+\]
+
+Write \(f\) for the sixth color. The Free Hit Lemma
+(Lemma~\ref{lem:knots-hit}) supplies \(z\in S(x)\) with legal triple
+\(bcf\) and \(M_x\cap M_z=\{b,c\}\). Hence \(a\) is absent at \(z\),
+so \(z\) is not a vertex of this wheel. If \(z\) is a crown it is
+the shaft of a crystal tie to \(x\).
+
+Our aim is to force three points of \(S(z)\) on \(\partial K\).
+One is \(x\) itself. We claim that \(S(z)\) also meets the wheel
+arcs centered at \(p\) and \(q\). By Proposition~\ref{prop:wheels-shape}
+these are arcs of a simple boundary walk. They are disjoint, since
+adjacent knots have no common knot neighbor on a cycle of length at
+least five, and neither arc contains \(x\). The claim will therefore
+contradict the Boundary Test (Lemma~\ref{lem:wheels-tests}).
+
+Fix \(t\in\{p,q\}\). Since \(0<|t-z|<2\), the circles \(S(t)\)
+and \(S(z)\) cross twice. The triple \(aed\) is legal at \(t\)
+and complementary to \(bcf\) at \(z\). We first show that each
+crossing \(u\) lies on a narrow arc centered at \(t\) or at \(z\).
+Otherwise the Pinwheel Lemma (Lemma~\ref{lem:knots-pinwheel}) puts
+one of \(t,z\) in the interior of a narrow arc centered at \(u\),
+with both arc colors from the corresponding triple. A crown such
+as \(t\) cannot lie in such an interior. An arc through \(z\)
+would cross \(S(x)\) transversely there, since
+\(0<|u-x|<2\) by \(|u-t|=1\) and \(|t-x|<1\). At least one of
+its two colors from \(bcf\) occurs at \(x\), contradicting the
+Straddle Rule.
+
+Suppose neither crossing lies on the wheel arc centered at \(t\).
+Each must then lie on its backside arc or on a narrow arc centered
+at \(z\). The Backside Test excludes two backside crossings, since
+\(\operatorname{dist}(z,K)\le |z-x|=1\). On \(S(z)\) the closed
+unit disk about \(t\) cuts out a cap of angular length less than
+three. Its endpoints are the two crossings, and \(x\) lies in its
+relative interior. We bound the lengths of the two pieces into
+which \(x\) divides this cap.
+
+For a crossing on a narrow arc centered at \(z\), the Crystal Lever
+(Lemma~\ref{lem:knots-crystal}) puts \(z-x\), the direction directly
+away from \(x\), in the unique narrow interval at \(z\). This
+interval has length less than one, so the crossing has angular
+distance greater than two from \(x\) on \(S(z)\). For a backside
+crossing \(u\), the radius \(u-t\) is an outward normal to \(K\)
+at \(t\). Since \(x\in K\) and \(x\ne t\), we have
+\(|u-x|^2\ge 1+|t-x|^2>1\). Its angular distance from \(x\) on
+\(S(z)\) therefore exceeds one. At least one piece of the cap has
+length greater than two and the other has length greater than one,
+a contradiction. This proves the claim for both \(p\) and \(q\).
+\end{proof}
+
+Figure~\ref{fig:wheels-orders} illustrates the distinction between the link
+length and the number of knots. The cycle length is odd, so the
+number of repetitions is odd as well.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=4.45, line cap=round, line join=round,
+                    every node/.style={font=\small}]
+\foreach \n/\stepangle/\halfangle/\linksize/\offset in
+  {5/144/18/5/0,9/160/10/3/1.6}{
+  \begin{scope}[shift={(\offset,0)}]
+    \pgfmathsetmacro{\rad}{0.5/cos(\halfangle)}
+    \pgfmathtruncatemacro{\last}{\n-1}
+    \foreach \i in {0,...,\last}{
+      \pgfmathsetmacro{\ang}{90+\stepangle*\i}
+      \coordinate (v\i) at (\ang:\rad);
+    }
+    \foreach \i in {0,...,\last}{
+      \pgfmathtruncatemacro{\j}{mod(\i+1,\n)}
+      \pgfmathsetmacro{\startang}{270+\stepangle*\i-\halfangle}
+      \draw[teal, line width=1.1pt] (v\j)
+         arc[start angle=\startang, delta angle=2*\halfangle, radius=1];
+      \draw[navy!42, thin, densely dashed] (v\i) -- (v\j);
+    }
+    \draw[rust, line width=1.6pt] (v1)
+         arc[start angle=270-\halfangle, delta angle=2*\halfangle, radius=1];
+    \draw[rust,semithick] (v1) -- (v0) -- (v\last);
+    \foreach \i in {0,...,\last}{
+      \pgfmathsetmacro{\ang}{90+\stepangle*\i}
+      \pgfmathtruncatemacro{\lab}{mod(\i,\linksize)}
+      \fill[ink] (v\i) circle[radius=.010];
+      \node at (\ang:{\rad+.078}) {\(\lab\)};
+    }
+    \node[font=\small\itshape] at (0,-.755)
+        {Wheel-\linksize\ with \n\ knots};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Regular Reuleaux polygons illustrating the two orderings.
+Numerals give color labels. In the left panel the neighbors of
+\(0\) are \(1,4\) in knot order and \(2,3\) in boundary order.
+In each panel the straight segments are unit ties. The two radii
+from the top vertex and the skip it centers are highlighted.}
+\label{fig:wheels-orders}
+\end{figure}

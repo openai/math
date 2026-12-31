@@ -13,10 +13,11 @@ In our view, these manuscripts are best understood as a form of raw research dat
 
 ## Navigating the collection
 
-The current catalogue contains 764 manuscripts organized into 382 families. A family groups related papers, which may include a principal result, companion arguments, consequences, or alternative proofs. Each family is classified by mathematical discipline.
+The current catalogue contains 821 manuscripts organized into 386 families. A family groups related papers, which may include a principal result, companion arguments, consequences, or alternative proofs. Each family is classified by mathematical discipline.
 
 - Start with the [overview](overview.pdf) for descriptions of the families.
 - Use the [manuscript map](CONTENTS.md) to find individual papers and their supporting materials.
+- For **The arithmetic tensor curve** (family 389), read the [guide](preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf) or browse the [table of papers](preprints/The-arithmetic-tensor-curve-December-30-2026/guide/README.md).
 - The [`preprints/`](preprints/) directory contains PDFs, source files, and manuscript-specific citation and build instructions.
 - The [Lean library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) describe the available formal proofs, their associated papers, and verification configurations. See the [Comparator instructions](lean/ComparatorChallenges/README.md) for additional checking instructions. The repository has ~42% top-line results formalized.
 - Updates to the repo are described in the [history](history.md).

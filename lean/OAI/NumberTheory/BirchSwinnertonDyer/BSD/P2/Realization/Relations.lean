@@ -18,6 +18,6 @@ open P3.Support
 /-- Relations on `Wmod m` supported on the given set of axes. -/
 public noncomputable def relations (R : Realization) (m : ℕ) [NeZero m]
     (S : Set ℝ) : PPSystem (R.Wmod m) := by
-  exact R.program.system m S
+  exact R.programSystem m S
 
 end OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization

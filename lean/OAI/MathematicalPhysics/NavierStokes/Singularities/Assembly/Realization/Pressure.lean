@@ -1,0 +1,254 @@
+module
+
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.IncompressibleFlow.Chamber
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Choreography
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.IncompressibleFlow.Existence
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.Harmonic.Frame
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.Harmonic
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.PotentialTheory.Impulse
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.PotentialTheory.Kernels
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.Layer
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Matching
+public import OAI.Analysis.IncompressibleFlow.Vorticity.ParabolicChord
+public import OAI.Analysis.IncompressibleFlow.Vorticity.ParabolicHol
+public import OAI.Analysis.IncompressibleFlow.Vorticity.TransportEstimates
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Phys.Proof
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Z.Assembly
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Z.Checkpoint
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Z.NonlocalEstimate
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Z.Cooling
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Z.FarVelocityAndGraphAdmission
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Z.GatherSpectrum
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Purify.ExecutiveProof
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Reg.Link
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LaunchDepth.CabinetStep
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LaunchDepth.ScreeningStep
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LayerGeneration.Step
+public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.Guard.Exposure
+public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.Guard.GeometricInputsToInteriorEstimates
+public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.Program.RegularCommand
+public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.BufferedCylinder.Layover
+public import OAI.MathematicalPhysics.NavierStokes.HarmonicTransfer.BufferedCylinder.SchedProof
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.NonlinearStack.OneCellEstimates
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.NonlinearStack.OscillatoryStockEstimates
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.NonlinearStack.Transmit
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Grid
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.CadenceSchedule
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Cage.SailStep
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Atlas.Hours
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.VorticityClearance.Optical.MovingRegularizedKernel
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Quiet.Proof
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Sloop.Piece
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.LayerMatching.HullPicardStep
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ClockAgreement.Production
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.MovingDomain.Emission
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.LayerMatching.Estate.Couple
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.LayerMatching.ChamberPackets
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.WaveMatch.WaveCasting
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PolarPhase.Award
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Geo.CollarProof
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Geo.RebootViaAnalyticTrials
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Geo.RibbonProof
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Geo.SpanEstimate
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.FinalInsertion.Buffer
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.FinalInsertion.KPhaseEstimates
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ShearAmplifier.Cell.AmplificationResponse
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ShearAmplifier.Cell.Link
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ShearAmplifier.Cell.Calibration
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ShearAmplifier.Meter
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Moments.Beacon
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Moments.Compact
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Moments.JointMomentsAndImpulseLift
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PressureLaw.StabilityOfCompiledLaw
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PressureLaw.ConfigureGateEstimates
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PressureLaw.KernelActionOnScenes
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PressureLaw.SpatialSynthesis
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PressureLaw.Spool.NodalStep
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PressureLaw.Spool.Playback
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PressureLaw.Spool.RoutingStep
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.WindingPlacement.Step
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.VerificationOfFullPathDepthClocks
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.LayerMatching.StudioProof
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.StressInverse.RideStep
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.NonlinearStack.Offer
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.LeadingFrame.Proof
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.LeadingFrame.Stamp.GaugeStep
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.KernelSynthesis.Proof
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.LaunchLabels.Broadcast
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.LaunchLabels.Collect
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Tension
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Vertical.Shannon.Split
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Vertical.VerticalWire
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ChamberPackets.BLaw
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ChamberPackets.Entry.Vent
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ChamberPackets.Entry.WarmProof
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ChamberPackets.RN.VariationCalls
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ChamberPackets.PlayStep
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.VV.Drive
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.VV.Panel
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.VV.Transit
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.ChamberPackets.KernelLaw
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.NonlinearStack.ProofOfChamberCriterion
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Window
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Seats
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PacketTravel.Passage
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.MemoryGeometry.Tuning
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AmbientField.LiftingToModelOperators
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AmbientField.TurningLocalExtensionsIntoVents
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Tests.WeightStep
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.SensingAperture.Step
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.BeaconRegistration.RankAndStability
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.BeaconRegistration.Generator
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Assemble
+
+
+namespace OAI.MathematicalPhysics.NavierStokes.Singularities
+
+@[expose] public noncomputable section
+
+realize_step Solo, Exact PressureFeedback.Tension.choose
+
+realize_step Solo, Exact StableCascade.MemoryGeometry.tune
+
+realize_step Solo, Exact PressureFeedback.Cadence.first
+
+realize_step Solo, Exact HarmonicTransfer.BufferedCylinder.datesOK
+realize_step Solo, Exact HarmonicTransfer.BufferedCylinder.book
+
+realize_step Solo, Exact HarmonicTransfer.Program.makeNominal
+
+realize_step Solo, Exact PressureFeedback.WindingPlacement.choose_slots
+realize_step Solo, Exact VorticityPreparation.LaunchDepth.stock
+
+realize_step Solo, Exact PressureFeedback.Cadence.second
+realize_step Solo, Exact PressureFeedback.Cadence.route
+
+realize_link PressureFeedback.Quiet.quietAPI
+realize_step Solo, Exact PressureFeedback.LaunchLabels.address
+realize_step Solo, Exact PressureFeedback.WindingPlacement.prepare
+
+realize_link VorticityPreparation.LayerGeneration.Purify.execAPI
+realize_link Analysis.IncompressibleFlow.Vorticity.Chamber.holTheory
+realize_link Analysis.IncompressibleFlow.Vorticity.Chamber.tameTheory
+realize_link VorticityPreparation.LayerGeneration.Phys.proof
+realize_link VorticityPreparation.LayerGeneration.Z.admissionTheory
+realize_link VorticityPreparation.LayerGeneration.Z.marchTheory
+realize_link VorticityPreparation.LayerGeneration.Z.gatherTheory
+realize_link VorticityPreparation.LayerGeneration.Z.coolTheory
+realize_link VorticityPreparation.LayerGeneration.Z.checkpointTheory
+realize_link VorticityPreparation.LayerGeneration.Z.eulerPlateTheory
+realize_link VorticityPreparation.LayerGeneration.Reg.proof
+realize_link VorticityPreparation.LayerGeneration.Z.comparisonTheory
+realize_link VorticityPreparation.LayerGeneration.Z.zenithTheory
+realize_step Solo, Exact StableCascade.LayerGeneration.deploy
+
+realize_step Solo, Exact VorticityPreparation.LaunchDepth.screen
+realize_step Solo, Exact VorticityPreparation.LayerGeneration.book
+
+realize_step Solo, Exact VorticityPreparation.LayerGeneration.attend
+
+realize_step Solo, Exact StableCascade.PacketTravel.Booking.shift
+realize_step Solo, Exact StableCascade.PacketTravel.passage_step
+
+realize_step Solo, Exact StableCascade.SensingAperture.program
+
+realize_link StableCascade.BeaconRegistration.gauge
+realize_step Solo, Exact StableCascade.BeaconRegistration.tune
+
+realize_step Solo, Exact PressureFeedback.Cadence.depthFirst
+
+realize_step Solo, Exact PressureFeedback.LaunchLabels.broadcast
+
+realize_step Solo, Exact PressureFeedback.FinalInsertion.pitch_master
+
+realize_step Solo, Exact HarmonicTransfer.BufferedCylinder.hasLayover
+
+realize_step Solo, Exact HarmonicTransfer.Guard.parkingStep
+
+realize_step Solo, Exact HarmonicTransfer.Guard.aimStep
+
+realize_link PressureFeedback.Geo.collar_theory
+
+realize_link PressureFeedback.MovingDomain.epochProof
+realize_link PressureFeedback.MovingDomain.awakeProof
+realize_link PressureFeedback.Moments.momentAPI
+realize_link PressureFeedback.Moments.compactAPI
+realize_step Solo, Exact PressureFeedback.StressInverse.stepDriver
+
+realize_link PressureFeedback.PolarPhase.kit
+realize_step Solo, Exact PressureFeedback.ClockAgreement.gates
+realize_link PressureFeedback.LayerMatching.Estate.cabin
+realize_link PressureFeedback.NonlinearStack.cellTheory
+realize_link PressureFeedback.NonlinearStack.solver_theory
+realize_link PressureFeedback.LayerMatching.serviceTheory
+realize_step Solo, Exact PressureFeedback.LayerMatching.issueStudios
+realize_step Solo, Exact PressureFeedback.WaveMatch.match_tracks
+realize_step Solo, Exact PressureFeedback.LayerMatching.warranty
+
+realize_link PressureFeedback.NonlinearStack.pantryAPI
+realize_link PressureFeedback.NonlinearStack.Isle.theory
+realize_link PressureFeedback.Geo.ribbon_theory
+realize_link PressureFeedback.Moments.beaconAPI
+realize_step Solo, Exact PressureFeedback.Cadence.depthSecond
+realize_link PressureFeedback.Geo.sector_theory
+realize_link PressureFeedback.NonlinearStack.Chamber.starts
+
+realize_link PressureFeedback.Geo.reboot_theory
+
+realize_link PressureFeedback.LeadingFrame.stepAPI
+realize_step Solo, Exact PressureFeedback.Atlas.dipOrder
+realize_step Solo, Exact PressureFeedback.LeadingFrame.Stamp.meter
+
+realize_link PressureFeedback.Geo.span_theory
+realize_step Solo, Exact PressureFeedback.VorticityClearance.Optical.optics
+realize_step Solo, Exact PressureFeedback.VorticityClearance.Optical.recorder
+
+realize_step Solo, Exact PressureFeedback.Sloop.provideAlmanac
+realize_link PressureFeedback.Vertical.Shannon.splitProof
+
+realize_step Solo, Exact PressureFeedback.VV.harness
+realize_step Solo, Exact PressureFeedback.VV.guide
+realize_link PressureFeedback.LayerMatching.Estate.plainTheory
+
+realize_link PressureFeedback.PressureLaw.projection
+realize_step Solo, Exact PressureFeedback.PressureLaw.Spool.makeLatches
+realize_step Solo, Exact PressureFeedback.PressureLaw.gateTheory
+realize_step Solo, Exact PressureFeedback.PressureLaw.Spool.makeRouter
+realize_step Solo, Exact PressureFeedback.PressureLaw.scatterTheory
+realize_step Solo, Exact PressureFeedback.PressureLaw.Spool.makeSpools
+realize_step Solo, Exact PressureFeedback.PressureLaw.step_compile
+
+realize_step Solo, Exact PressureFeedback.KernelSynthesis.make
+realize_link PressureFeedback.ShearAmplifier.Cell.batteryTheory
+realize_link PressureFeedback.ShearAmplifier.Cell.familyTheory
+realize_step Solo, Exact PressureFeedback.ShearAmplifier.listen
+
+realize_step Solo, Exact PressureFeedback.FinalInsertion.pitch_longitude
+
+realize_link PressureFeedback.ShearAmplifier.Cell.velocityTheory
+
+realize_step Solo, Exact PressureFeedback.Vertical.rr
+
+realize_step Solo, Exact StableCascade.AmbientField.issueLouver
+realize_step Solo, Exact StableCascade.AmbientField.issueVents
+
+realize_step Solo, Exact PressureFeedback.ChamberPackets.installClock
+realize_step Solo, Exact PressureFeedback.VV.finish
+
+realize_step Solo, Exact PressureFeedback.Cage.byClock
+realize_step Solo, Exact PressureFeedback.Cage.byDay
+
+realize_link PressureFeedback.ChamberPackets.kernelLawTheory
+realize_link PressureFeedback.ChamberPackets.returnLawTheory
+
+realize_link PressureFeedback.ChamberPackets.Entry.entryTheory
+realize_link Analysis.IncompressibleFlow.Vorticity.Chamber.families
+realize_link Analysis.IncompressibleFlow.Vorticity.Chamber.Paths.jetTheory
+realize_link PressureFeedback.ChamberPackets.RN.solverLawTheory
+
+realize_step Solo, Exact StableCascade.Tests.weightStep
+realize_link PressureFeedback.ChamberPackets.Entry.warmTheory
+
+end
+
+end OAI.MathematicalPhysics.NavierStokes.Singularities

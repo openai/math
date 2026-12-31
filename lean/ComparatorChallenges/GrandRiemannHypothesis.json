@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.GrandRiemannHypothesis",
+  "solution_module": "OAI.NumberTheory.Langlands.Challenges.GrandRiemannHypothesis",
+  "theorem_names": [
+    "OAI.NumberTheory.Langlands.Challenges.grandRiemannHypothesis"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

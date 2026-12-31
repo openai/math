@@ -1,4 +1,8 @@
-import OAI.Analysis.PlaneSpectrum.NumberFields
+module
+
+public import OAI.Analysis.PlaneSpectrum.NumberFields
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,0 +1,3780 @@
+\documentclass[11pt]{article}
+
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage[a4paper,textwidth=153mm,textheight=250mm,
+  centering,headheight=15pt,headsep=19pt,footskip=28pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing,backgrounds}
+\usepackage{titlesec,etoolbox}
+\usepackage{xurl,fancyhdr,needspace}
+\definecolor{ink}{HTML}{142F39}
+\definecolor{link}{HTML}{025D70}
+\definecolor{bronze}{HTML}{84502B}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  linktoc=all,pdfauthor={OpenAI},pdftitle={Geometric origin of iterated elliptic extensions},
+  pdfsubject={Geometric origin of iterated elliptic extensions}]{hyperref}
+\usepackage{bookmark}
+\bookmarksetup{depth=2,numbered,open,openlevel=1}
+\titleformat{\section}{\normalfont\Large\bfseries\color{ink}}{\thesection.}{.48em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .4ex}{1.3ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{2.65ex plus .6ex minus .3ex}{.9ex plus .2ex}
+\newcommand{\sectionroom}{%
+  \ifcsdef{headingpair\number\numexpr\value{section}+1\relax}
+    {\Needspace{10\baselineskip}}
+    {\Needspace{6\baselineskip}}}
+\pretocmd{\section}{\sectionroom}{}{}
+\newcommand{\headingroom}{%
+  \ifcsdef{keeptogether\thesection.\number\numexpr\value{subsection}+1\relax}
+    {\Needspace{9\baselineskip}}
+    {\Needspace{4.5\baselineskip}}}
+\pretocmd{\subsection}{\headingroom}{}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\normalfont\small\scshape\color{ink}Geometric origin of iterated elliptic extensions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1.4em}
+\emergencystretch=1.5em
+\linespread{1.025}
+\setcounter{tocdepth}{1}
+\makeatletter
+\patchcmd{\l@part}{2.25em}{.91em}{}{}
+\pretocmd{\l@part}{\Needspace{4\baselineskip}}{}{}
+\patchcmd{\l@section}{1.0em}{.18em}{}{}
+\patchcmd{\l@section}{\bfseries}{\mdseries}{}{}
+\patchcmd{\l@section}{1.5em}{2.18em}{}{}
+\makeatother
+\patchcmd{\thebibliography}{\section*{\refname}}%
+  {\Needspace{9\baselineskip}\phantomsection
+   \addcontentsline{toc}{section}{\refname}\section*{\refname}}{}{}
+\AtBeginEnvironment{thebibliography}{\small\raggedright}
+\apptocmd{\thebibliography}{\setlength{\itemsep}{2.6pt plus .4pt minus .3pt}}{}{}
+\setlist{itemsep=.20em,topsep=.4em,parsep=0pt}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\widowpenalty=5000
+\clubpenalty=5000
+\interfootnotelinepenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\reserveheading}[1]{%
+  \BeforeBeginEnvironment{#1}{\Needspace{4.5\baselineskip}}}
+\forcsvlist{\reserveheading}{theorem,lemma,corollary,proposition,definition,notation,example,remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\id}{id}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\articleid}[1]{{\footnotesize\nolinkurl{#1}}}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \begin{center}
+  \vspace*{2mm}
+  {\LARGE\bfseries\color{ink}\printedtitle\par}
+  \vspace{4mm}
+  {\large\@author\par}
+  \vspace{1.2mm}
+  {\small\@date\par}
+  \end{center}\vspace{2mm}}
+\makeatother
+
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\one}{\mathbf 1}
+\DeclareFontFamily{U}{wn}{}
+\DeclareFontShape{U}{wn}{m}{n}{<-> wncyr10}{}
+\DeclareSymbolFont{wncyr}{U}{wn}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{wncyr}{"58}
+\pdfglyphtounicode{tfm:wncyr10/X}{0428}
+\pdfgentounicode=1
+
+
+\newcommand{\Lef}{\mathbb L}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\AJ}{AJ}
+\DeclareMathOperator{\fib}{fib}
+\newcommand{\DM}{\mathrm{DM}}
+\newcommand{\DA}{\mathrm{DA}}
+
+\newcommand{\cPth}{\mathsf P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cQ}{\mathcal Q}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\WD}{WD}
+\newcommand{\dR}{\mathrm{dR}}
+
+
+\title{Geometric origin of iterated elliptic extensions}
+\newcommand{\printedtitle}{Geometric origin of iterated elliptic extensions}
+\author{OpenAI}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(L/\Q_\ell\) be finite and \(V\) a continuous
+finite-dimensional \(L\)-representation of the absolute Galois
+group of \(\Q\), unramified outside finitely many primes
+and de~Rham at \(\ell\). Suppose its simple constituents
+are Tate twists of the first homologies of elliptic curves
+over \(\Q\). We realize \(V\) by a subquotient over \(L\)
+of a rational system generated by cohomologies of algebraic
+pairs and Tate twists. We determine exactly
+when untwisted homology or cohomology suffices. For additional
+Tate twists of trivial or quadratic characters we give a
+sufficient condition on sums of products of points in Chow groups.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Every iterated extension of Tate twists of elliptic homology
+over \(\Q\) that is de~Rham at the coefficient prime and
+unramified outside a finite set has geometric origin. We
+realize the entire Galois representation. The curves can
+change from one constituent to the next, and the construction
+preserves the entries joining nonconsecutive grades.
+
+Write \(H_E=H_1(E)\) for the first homology of an elliptic
+curve \(E\) over \(\Q\). Its \(\ell\)-adic realization is the
+rational Tate module. The Tate line \(T=\one(1)\) has
+weight \(-2\). Counting the negatives of the Hodge indices
+as \emph{jumps}, we give \(H_E(d)\) weight \(-2d-1\)
+and jumps \(d,d+1\).
+
+Let \(\cM(\Q)\) be the tensor category of rational systems
+generated by relative cohomologies of algebraic pairs over
+\(\Q\) under sums, tensor products, duals, Tate twists and
+subquotients. A system keeps the Betti, filtered de~Rham and
+Galois realizations at all primes with their comparison
+maps~\cite[Section~2]{Degree}.
+Write \(\cM(\Q)_L\) for its Tannakian extension of scalars.
+
+\begin{theorem}[Iterated elliptic extensions]\label{intro:planes}
+Let \(L/\Q_\ell\) be finite and let \(V\) be a continuous
+finite-dimensional \(L\)-representation of
+\(\Gamma=\Gal(\Qbar/\Q)\), unramified outside finitely many
+primes and de~Rham at \(\ell\). Suppose each simple constituent
+is \(H_E(d)_\ell\otimes_{\Q_\ell}L\) for some \(E/\Q\) and
+\(d\in\Z\). Then \(V\) is the \(\ell\)-adic realization of an
+object of \(\cM(\Q)_L\).
+
+More precisely, \(V\) can be realized by a subquotient in
+\(\cM(\Q)_L\) of a finite sum of
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item untwisted relative homologies if and only if every \(d\ge0\),
+\item untwisted relative cohomologies if and only if every \(d+1\le0\).
+\end{enumerate}
+\end{theorem}
+
+There is no splitting condition at any place and no bound
+on length or multiplicities. Curves with complex multiplication
+are included. The order of the operations matters. We allow
+subquotients \emph{after} extension of scalars.
+
+For an irreducible geometric representation, Fontaine and
+Mazur~\cite[Conjecture~1]{hFontaineMazur} ask if it occurs
+in the cohomology of a variety as a subquotient, up to
+Tate twist. Berger~\cite[Theorem~0.7]{perBerger} deduced
+their potential semistability condition at \(\ell\) from
+the de~Rham condition, using the local monodromy theorem
+proved independently by Andr\'e, Kedlaya and Mebkhout.
+The mixed question, in Corwin's formulation
+\cite[\S2.1, note~viii]{hCorwinElliptic}, asks for a
+cohomological subquotient realizing the entire
+representation. Corwin records Mazur's distinction between
+this question and the original irreducible conjecture.
+
+\subsection{What two successive extensions leave undetermined}
+
+Consider a Galois representation filtered by three elliptic planes \(A,B,C\) in decreasing order of weight.
+Their jump intervals are
+\[
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+ A=H_{E_0}& B=H_{E_1}(1)& C=H_{E_2}(2)\\
+ {[0,1]}&[1,2]&[2,3].
+ \end{array}
+\]
+The two neighboring pairs touch. For each, a higher cycle
+of degree one on the product of the curves gives a motivic
+map realizing the desired first extension, after taking
+linear combinations over \(L\)~\cite[Corollary~7.2]{HigherCycles}.
+
+In the Galois category the product of the neighboring extensions in \(\Ext^2(A,C)\)
+vanishes because they occur in the given filtration.
+By Grothendieck's theory of blended extensions
+(\emph{extensions panachées})~\cite[Exp.~IX, Proposition~9.3.8
+and (9.3.10)]{hGrothSGA7}, the isomorphism classes of
+ways to join them, retaining both identifications, form a
+torsor under \(\Ext^1(A,C)\). In this example the outer
+intervals are disjoint. There are at least two independent
+classes in \(\Ext^1(A,C)\) (Proposition~\ref{coordinates:dimensions}).
+Even after forgetting the identifications we can detect
+a difference.
+
+For example, take a single curve \(E\) for all three planes.
+Start with \(H_E\) tensored with the symmetric square of the
+Kummer extension of \(2\). Both neighboring extensions are
+nonsplit. Add \(x c+y d\) between the outer planes, where
+\(c,d\) are two independent rational classes and \(x,y\in L\).
+The least rank of a system in \(\cM(\Q)\) from which the resulting
+six-dimensional representation can be obtained, even by
+taking subquotients of arbitrarily many copies over \(L\), is
+\[
+                 4+2\dim_\Q\langle 1,x,y\rangle_\Q .
+\]
+Thus the same two neighbors can require rank six, eight or
+ten (Proposition~\ref{rank:triple}).
+
+There are two tasks in making the geometric construction.
+We must fill the filtration over both neighbors and then
+match the prescribed extension between the outer planes.
+To compute the obstruction to filling, tensor by
+\(A^\vee\). The outer coefficient \(A^\vee\otimes C\) is
+\(H_{E_0}\otimes H_{E_2}(1)\), a positive twist.
+The intervening coefficient \(A^\vee\otimes B\) is
+\(H_{E_0}\otimes H_{E_1}\), with a jump at zero.
+This prevents us from applying the degree-two vanishing
+of~\cite{Density} directly to the composite.
+Theorem~\ref{change:plus} changes the category in which
+we take the fibre. In it, vanishing in degree two and comparison
+in degree one depend only on the outer coefficient. The
+change preserves the realization of every diagram already
+constructed. In Theorem~\ref{payoff:filtered} we obtain
+the prescribed filtered Galois representation with the
+given grade identifications. We make no assertion of
+uniqueness of a motivic lift.
+
+\subsection{A line between two elliptic curves}
+
+If we allow Tate twists of trivial or quadratic characters,
+three grades can have a jump in common (Figure~\ref{fig:touching}).
+The two adjacent extension spaces now come from points.
+Their composition must be treated before we invoke the
+comparison for separated ends.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  every node/.style={font=\small},
+  route/.style={->,line width=.95pt,draw=link}]
+\node (s) at (0,0) {\(H_E(d)\)};
+\node (t) at (4.28,0) {\(\chi(d+1)\)};
+\node (z) at (8.56,0) {\(H_{E'}(d+1)\)};
+\draw[route] (s.east) -- node[below] {\(P\)} (t.west);
+\draw[route] (t.east) -- node[below] {\(Q\)} (z.west);
+\draw[->,line width=.95pt,draw=bronze]
+  (s.north) to[out=44,in=136] node[above,black]
+  {direct extension} (z.north);
+\node[ink] at (0,-.85) {\([d,d+1]\)};
+\node[ink] at (4.28,-.85) {\(\{d+1\}\)};
+\node[ink] at (8.56,-.85) {\([d+1,d+2]\)};
+\end{tikzpicture}
+\caption{The three jump intervals meet at \(d+1\).
+The point steps use the twists \(E^\chi,E'^\chi\).
+After filling the two-step extension, a class on the top arrow
+can still change the result.}\label{fig:touching}
+\end{figure}
+
+For the character \(\chi\) in Figure~\ref{fig:touching}
+write \(E^\chi\) for the twist of \(E\) by \(\chi\).
+After cancelling the common twist, a pair of point arrows
+\(P,Q\) contributes the zero-cycle on \(E^\chi\times E'^\chi\)
+\[
+        [(P,Q)]-[(P,0)]-[(0,Q)]+[(0,0)] .
+\]
+For each simple type \(s\) let \(M_s\) be its multiplicity
+space. Write an extension block in weight difference one as
+\(\sum_a a\otimes X_a\) in point coordinates.
+Here \(a:s\to t\) runs through a rational basis of points,
+and \(X_a:M_s\to M_t\) gives its action on multiplicities.
+There is an oriented motivic lift
+\(u_a:\underline s\to\underline t[1]\)
+(Proposition~\ref{points:lifts}).
+An underline denotes a motive with realization in degree zero.
+
+\begin{theorem}[Intervening lines]\label{intro:lines}
+Allow the additional line constituents above in
+Theorem~\ref{intro:planes}. For each pair of planes \(s,z\)
+of weight difference two, suppose that
+\begin{equation}\label{intro:products}
+   \sum_{\Lambda}\;\sum_{a:s\to\Lambda,\ b:\Lambda\to z}
+            (u_b[1]\circ u_a)\otimes X_bX_a=0 .
+\end{equation}
+The sum is over middle lines of the intervening weight.
+Then \(V\) has the same geometric origin as in
+Theorem~\ref{intro:planes}. Untwisted homology suffices exactly
+when every jump is nonnegative, and untwisted cohomology
+exactly when every jump is nonpositive.
+\end{theorem}
+
+The sum in~\eqref{intro:products} takes values in
+\[
+  \Hom_{\cD(\Q)}(\underline s,\underline z[2])
+                    \otimes_\Q\Hom_L(M_s,M_z),
+\]
+where \(\cD(\Q)\) is the category of rational geometric motives.
+We transport each contribution to the same two ends before
+adding. Only a repeated non-CM isogeny class with at least
+two independent rational point directions on the relevant
+twist needs a test (Corollary~\ref{matrix:unrestricted}).
+Even then the sum can vanish by alternation. Through two
+copies of the line on a square, take the column
+\((P,Q)^{\mathsf t}\) and the row \((Q,P)\).
+They always pass the test. We give a sufficient condition
+and do not assert its necessity for geometric origin.
+
+
+\subsection{Mixed elliptic motives}
+
+Fontaine~\cite[\S12.4]{hFontaineValeurs}
+proposed a tensor equivalence with the entire category
+of geometric representations after extending scalars from
+a rational motivic category. He predicted cohomological
+dimension one for both categories~\cite[\S12.6]{hFontaineValeurs}.
+Following a suggestion of
+Scholl, Kim~\cite[Observation~2]{hKimAlbanese} used the
+prediction that extension classes are \(\Q_\ell\)-linear
+combinations of classes of geometric origin.
+
+For one elliptic curve \(E\) without complex multiplication,
+Patashnick~\cite[\S1]{hPatashnickElliptic} takes
+\(\Sym^a H^1(E)(-m)\), \(a,m\ge0\), as the simple pieces
+of an effective subcategory in his proposed category of mixed
+elliptic motives. Corwin~\cite[Definitions~4.3--4.4]{hCorwinElliptic}
+singles out \(\Sym^a H_E(d)\) with \(d\ge0\) for homology.
+Since \(H^1(E)\simeq H_E(-1)\), the two conditions for \(a=1\)
+are exactly \(d+1\le0\) and \(d\ge0\).
+Theorem~\ref{intro:planes} applies each condition to the
+whole extension and allows the curves to vary.
+
+Over an algebraically closed field, Goncharov
+\cite[proof of Theorem~7.1]{hGoncharovElliptic} gives a
+conjectural motivic description of Beilinson and Levin's
+elliptic polylogarithms at a nonzero point of \(E\).
+For positive orders his list of graded pieces begins with
+\(H_E,T,H_E(1)\).
+Patashnick~\cite[\S1, Theorem~1.0.3]{hPatashnickElliptic},
+building on his dissertation under Bloch, describes his
+cycles as analogues of Levin's classes in higher \(K\)-theory.
+After a twist by \(2\), his examples have the same three
+successive grades.
+For these grades over \(\Q\), Theorem~\ref{intro:lines}
+realizes the prescribed extensions subject to
+\eqref{intro:products}.
+
+
+
+\Needspace{13\baselineskip}
+\subsection{One rational system and the arithmetic tensor curve}
+
+The geometric realization in Theorem~\ref{payoff:filtered}
+uses the coefficient field of the given representation.
+To extend the filtration without changing the maps already
+chosen, we use one algebra for two categories of motives
+(Section~\ref{sec:change-algebra}). We form it by applying
+a right adjoint to the unit, following Ayoub~\cite{chAyoub}
+and Tubach~\cite{chTubach}. For the point coordinates,
+Proposition~\ref{coordinates:dimensions} uses finiteness of
+the Tate--Shafarevich group~\cite{TSh} in the Kummer sequence.
+
+Fix the prime, a finite list of simple types and a finite set of
+places where the weight filtration may fail to split as
+local Weil--Deligne pairs. Theorem~\ref{payoff:finite}
+gives \emph{one rational system} \(D\) for this range.
+After extending scalars, every diagram passing the point test,
+with any multiplicities, is a subquotient of a finite sum
+of copies of \(D\). The local restriction
+is on the inputs alone.
+
+To do this we use the free generators of the arithmetic
+category. Each representation gives a diagram on its
+multiplicity spaces (Theorem~\ref{coordinates:graph}).
+A chain of arrows and a single arrow with the same ends
+can act alike on every copy of one object. Proposition~\ref{paths:recovery}
+shows which matrix coefficients distinguish these paths
+under sums and subquotients. We proceed by increasing path
+length. A rational construction can introduce shorter terms
+with nonrational coordinates. Earlier steps have already
+supplied these terms, so we can subtract them in the span of
+the coefficients after extending scalars. For a rational system \(Y\)
+with its period maps already specified, the additional test
+is Zariski density of the Galois image on \(Y\oplus D\)
+in the image of the Betti tensor group
+(Theorem~\ref{payoff:simultaneous}).
+
+On the marked arithmetic tensor curve of
+\cite[Proposition~14.1]{Density}
+these diagrams describe logarithmic connections.
+The equivalence with Galois
+representations over complex coefficients preserves the
+unfiltered local operators at every finite place
+\cite[Theorem~83.1]{Mixed}.
+In Theorem~\ref{payoff:curve} we recognize the resulting
+objects on that curve.
+
+
+\Needspace{10\baselineskip}
+\pdfbookmark[0]{Contents}{toc}
+{\fontsize{10.5}{13}\selectfont\tableofcontents}
+\clearpage
+\part{Lifting the prescribed filtration}\label{part:d0}
+
+\section{A diagram of all extension classes}\label{sec:coordinates}
+
+Suppose the grades are \(H_{E_0},H_{E_1}(1),H_{E_2}(2)\).
+We seek coordinates in which we can prescribe a direct
+entry between the outer planes independently of the two
+successive extensions. We first do this in the Galois category.
+The problem of realizing the resulting diagram by algebraic
+pairs comes afterwards.
+
+Fix \(\ell\) and put \(k=\overline{\Q}_\ell\).
+For \(L\subset k\) finite over \(\Q_\ell\), write \(\cA_L\)
+for the category of continuous finite-dimensional
+\(L\)-representations of \(\Gamma=\Gal(\Qbar/\Q)\)
+unramified outside finitely many primes and de~Rham at \(\ell\).
+We also use its Tannakian scalar extensions to \(k\) and,
+along a chosen \(\iota:k\hookrightarrow\C\), to \(\C\).
+In each category the increasing weight filtration \(W\)
+is exact and has semisimple grades
+\cite[Proposition~14.1]{Density}.
+
+The simple constituents we prescribe are the elliptic planes \(H_E(a)\)
+and the lines \(\chi(a)\), with \(\chi\) trivial or quadratic
+and \(a\in\Z\). The line has weight \(-2a\) and jump \(a\).
+The plane has weight \(-2a-1\) and jumps \(a,a+1\).
+By Faltings's semisimplicity and endomorphism
+theorems~\cite[S\"atze~3--4]{hFaltings83},
+the planes are absolutely simple and at the same twist
+are isomorphic exactly when the curves are isogenous over
+\(\Q\). Indeed, even in the CM case the rational endomorphisms
+defined over \(\Q\) act faithfully on the one-dimensional
+tangent space at the origin. We have
+\(H_E\otimes\chi\simeq H_{E^\chi}\) for the quadratic twist. For the corresponding maps of rational systems
+and motives see \cite[Lemma~2.1]{HigherCycles}.
+
+Write \(E_{\rm all}(V)=\Ext^1(\one,V)\) in the chosen
+Galois category and \(E_f(V)\) for the subspace satisfying
+the Bloch--Kato finite condition at every finite prime.
+Over \(L\) the class must vanish on inertia at \(v\ne\ell\)
+and after tensoring with the crystalline period ring at \(v=\ell\)
+\cite[(3.7.1)--(3.7.2)]{hBlochKato}.
+For these global objects the equivalent test is splitting
+of the unfiltered local Weil--Deligne sequence. We use this
+test also over \(k\) and \(\C\).
+The residue at \(v\) takes values in
+\[
+        R_v(V)=H_g^1(\Q_v,V)/H_f^1(\Q_v,V)
+\]
+over \(L\), with the corresponding scalar extensions on
+semisimple coefficients.
+
+Over \(k\), for an extension \(X\) of \(\one\) by \(V\),
+choose a Weil-fixed lift \(z\) of \(1\) in the local pair
+\(D_v(X)\). Such a lift exists by semisimplicity of the
+actual Weil action. In a Tate frame the residue is
+\([N_v z]\), modulo monodromy of Weil-fixed vectors of
+\(D_v(V)\). For the Kummer extension of \(2\), in the
+normalized frame \(t\) of the Tate line at \(2\) we have
+\(N_2z=t\). By \cite[\S14,
+(14.1)--(14.2)]{Density},
+one can prescribe any finitely supported list of residues.
+Two unit extensions have the same residues exactly when
+their difference is finite.
+
+For more grades use Deligne's primitive splitting of
+the weight filtration on the local Weil representation,
+as described by Kato~\cite[\S\S1.5.5--1.5.7]{hKatoHeights}.
+In this splitting monodromy has the form
+\(N_v=N_0+y_v\), where \(N_0\) is the monodromy
+of the grades. The entries of \(y_v\) lower weight by
+at least two. Each is the unique primitive representative
+of a residue class, called a \emph{link} at \(v\)
+\cite[Proposition~14.2]{Density}.
+For either successive step of the opening example, over
+\(k\) the link is a map of Weil--Deligne pairs
+\[
+          D_v(H_{E_i})\longrightarrow D_v(H_{E_{i+1}})
+          \qquad(i=0,1).
+\]
+This description includes \(v=\ell\) and bad reduction
+\cite[Proposition~2.2 and
+Lemma~4.3]{HigherCycles}.
+We first turn the links into operators on the graded
+fibre, then choose generators for the remaining classes.
+
+
+\subsection{Canonical generators for the links}
+
+Let \(\omega(X)\) be the underlying vector space of \(\Gr^W X\).
+Its tensor group is \(U\rtimes H\), where \(H\) is the group on
+semisimple objects, acting on the grades, and \(U\) acts trivially
+on the associated graded. Write \(\mathfrak u=\Lie U\) and
+\(P=\mathfrak u/\overline{[\mathfrak u,\mathfrak u]}\).
+For weighted completion, Hain and Matsumoto
+\cite[Theorem~4.6]{hHainMatsumoto} recover the abelianization
+of the unipotent radical from continuous first cohomology
+with pure coefficients of negative weight.
+Here we use extensions in the Galois category fixed above.
+For semisimple \(V\) we have
+\[
+ E_{\rm all}(V)=\Hom_H^{\rm cont}(P,\omega(V))
+\]
+by the action of the radical from the unit to \(V\) in an extension
+\cite[Equation~(81.1) and proof of
+Proposition~81.1]{Mixed}.
+
+Likewise let \(L_v\) represent \(R_v\) on semisimple objects.
+Over \(k\) take
+\[
+ L_v=\prod_{[Y]}\bigl(R_v(Y)^\vee\otimes_k\omega(Y)\bigr),
+ \qquad L_{\rm link}=\prod_{v<\infty}L_v ,
+\]
+with one \(Y\) for each simple type in the full Galois
+category \(\cA_k\) and \(H\) acting on \(\omega(Y)\).
+The \(Y\)-component of \(\lambda\in L_v\) is a linear map
+\(\lambda_Y:R_v(Y)\to\omega(Y)\). A residue \(b\in R_v(Y)\)
+gives the \(H\)-map \(\lambda\mapsto\lambda_Y(b)\).
+By Schur's lemma \(L_{\rm link}\) represents \(\bigoplus_v R_v\),
+since a continuous linear map to a finite-dimensional discrete
+space uses only finitely many factors. Taking residues on
+extensions thus defines a map \(L_{\rm link}\to P\).
+
+Betts and Litt describe the generators for mixed Weil--Deligne
+representations at one place~\cite[Lemma~2.18 and Remark~2.19]{hBettsLitt}.
+Here the links at all places prescribe lifts in the global radical.
+
+\begin{corollary}[Lifting the link generators]\label{coordinates:operators}
+The map \(L_{\rm link}\to P\) has a canonical continuous
+\(H\)-equivariant linear lift to \(\mathfrak u\). Its action on
+each \(X\) represents the links of \(X\). It commutes with
+extension of coefficients from \(L\) to \(k\) and from \(k\) to \(\C\).
+\end{corollary}
+
+\begin{proof}
+Put \(G=\Gr^W X\). The links give an element of
+\(\bigoplus_v R_v(G^\vee\otimes G)\), hence a continuous
+\(H\)-map \(\lambda\mapsto D_\lambda(X)\) from \(L_{\rm link}\)
+to \(\End\omega(X)\). Composition with graded arrows and tensoring
+with identity maps carry the formulas of
+\cite[Proposition~14.2]{Density}
+to residue classes. Thus \(D_\lambda\) is natural in \(X\) and
+\[
+ D_\lambda(X\otimes X')=D_\lambda(X)\otimes1+1\otimes D_\lambda(X').
+\]
+So \(1+\epsilon D_\lambda\), with \(\epsilon^2=0\), is a tensor
+automorphism trivial on pure objects. This gives \(D_\lambda\in
+\mathfrak u\), continuously in \(\lambda\) since finite lists of
+objects test continuity. In an extension of the unit by a simple
+\(Y\) of negative weight, graded monodromy kills the unit vector.
+The link from the unit to \(Y\) is therefore the class of \(N_v\)
+applied to the split lift of \(1\), precisely the residue. Other
+weights give no extensions. This checks the projection to \(P\).
+
+Over \(L\) use the factor
+\(\Hom_\Delta(R_v(Y),\Delta)\otimes_\Delta\omega(Y)\)
+for each simple type \(Y\) of \(\cA_L\), with division
+algebra \(\Delta=\End(Y)\).
+The residue functors extend on semisimple objects by linearity
+and splitting idempotents. The links on each \(L\)-object are
+defined over \(L\) by~\cite[Lemma~14.3]{Density}.
+Extend each finite-dimensional quotient of a pro-object before
+taking the inverse limit. The actions just constructed agree
+on the original objects, which generate by subquotients after
+scalar extension~\cite[Proposition~14.1]{Density},
+\cite[Proposition~81.2]{Mixed}.
+
+Over \(\C\) fix the local tensor identification and Tate frame
+of~\cite[Equation~(82.1) and
+Proposition~82.2]{Mixed}.
+These choices specify one element \(\lambda\in L_v\) by taking
+each \(\lambda_Y\) to send a residue to its primitive
+representative in \(\omega(Y)\). Its lift acts by \(N_v-N_0\).
+\end{proof}
+
+
+
+\subsection{Generators for the finite classes}
+
+Deligne and Goncharov~\cite[Propositions~2.2--2.3 and
+\S2.4]{coordDG} describe mixed Tate motives over a ring
+of \(S\)-integers by graded vector spaces acted on by a
+free Lie algebra. Lifting homogeneous generators from the
+abelianization gives coordinates. For one non-CM elliptic
+curve and a finite condition outside a prescribed set of
+places, Corwin~\cite[\S8.4]{hCorwinElliptic} lifts the
+generators equivariantly and obtains a surjection from a
+free Lie algebra. He explains how a conjecture of Fontaine
+and Perrin-Riou would give injectivity.
+
+Here we have already fixed the lifts for the local monodromy. We choose the remaining
+generators compatibly with the action of \(H\) on the grades.
+
+\begin{proposition}\label{coordinates:free}
+On semisimple coefficients \(E_f\) is represented by a
+pro-\(H\)-module \(P_f\). There is an exact sequence
+\[
+ 0\longrightarrow L_{\mathrm{link}}=\prod_v L_v
+   \longrightarrow P\longrightarrow P_f\longrightarrow0 .
+\]
+Choose any continuous \(H\)-equivariant section of
+\(\mathfrak u\to P_f\). Its values and the link operators of
+Corollary~\ref{coordinates:operators} freely generate
+\(\mathfrak u\), completed over finite-dimensional quotients
+of the generators and in bracket length.
+\end{proposition}
+
+\begin{proof}
+On every simple type, restriction to
+\(L_{\rm link}\) of the action on unit extensions gives
+the full direct sum of residues. Hence \(L_{\rm link}\to P\)
+is injective with closed image. Indeed the continuous dual
+map is surjective, as one sees by testing against the
+finite-dimensional semisimple \(H\)-modules. The cokernel
+represents \(E_f\). Sections exist by duality with discrete
+locally finite \(H\)-modules, which are semisimple.
+The two maps to \(\mathfrak u\) taken together induce an
+isomorphism \(P_f\oplus L_{\rm link}\simeq P\)
+after abelianization.
+
+By \cite[Propositions~81.1
+and~81.2]{Mixed}, over \(k\) and \(\C\)
+every such lift of \(P\) freely generates \(\mathfrak u\).
+For descent to \(L\), recall that the graded tensor group
+and its reductive quotient extend from \(L\) to \(k\)
+by \cite[Proposition~14.1]{Density}.
+On pro-vector spaces extend the continuous dual and take
+the full dual. This preserves closed abelianization,
+by taking the kernel of the transpose of the bracket.
+For the completed free Lie algebra, the extended finite
+quotients of the generators are cofinal, since any finite
+list of linear forms over \(k\) involves only finitely many
+forms over \(L\). On a finite quotient every truncation in
+bracket length commutes with scalar extension. Thus the
+map induced by our two lifts becomes an isomorphism
+over \(k\), and faithful flatness on continuous duals
+gives the claim over \(L\).
+\end{proof}
+
+\subsection{Arrows and multiplicities}\label{sec:coordinates-graph}
+
+Choose one representative \(s\) of each of our simple
+isomorphism classes. These are the \emph{vertices}.
+Write \(w_s\) for the weight. For \(w_s>w_t\) set
+\[
+ A_{st}=\Ext^1(s,t)=E_{\rm all}(s^\vee\otimes t).
+\]
+The equality uses tensoring with \(s^\vee\) and pulling back
+along the identity of \(s\). Our choice of generators
+identifies \(A_{st}\) with
+\begin{equation}\label{coordinates:arrows}
+ E_f(s^\vee\otimes t)\ \oplus\
+ \bigoplus_v R_v(s^\vee\otimes t).
+\end{equation}
+Indeed a tuple of residues has a unique lift to a class
+whose action on the chosen copy of \(P_f\) vanishes.
+Subtracting this lift of its residues from a class gives
+its finite component.
+
+We use Gabriel's convention for quiver representations
+\cite[pp.~71--72]{coordGabriel}, with a vector space at
+each vertex and linear maps in the direction of the arrows.
+For mixed Tate motives over a ring of \(S\)-integers,
+Huber and Kalck~\cite[Proposition~7.4]{coordHuberKalck}
+describe each finite interval of twists by a quiver with
+\(\dim\Ext^1(s,t)\) arrows from \(s\) to \(t\).
+Here choose a basis of each summand in~\eqref{coordinates:arrows}. A basis element \(a:s\to t\)
+is an \emph{arrow}. Those of the first summand are finite
+arrows, and those of the summand at \(v\) are links at \(v\).
+For \(w_s\le w_t\) the extension space is zero by strictness
+of weights and semisimplicity of pure objects.
+
+\begin{theorem}[Extension diagram]\label{coordinates:graph}
+For \(K=L,k,\C\), the full subcategory of \(\cA_K\)
+with these constituents is equivalent, as a \(K\)-linear
+abelian category, to the category of the following diagrams.
+One can use a section and arrow bases chosen over
+\(\Q_\ell\) for all three fields.
+\begin{enumerate}
+\item Give spaces \(M_s\) of finite total dimension and linear
+maps \(X_a:M_s\to M_t\) for all arrows \(a:s\to t\).
+Only finitely many maps may be nonzero. There are no further
+relations.
+\item Maps of diagrams are maps on each \(M_s\) commuting
+with all the \(X_a\). A path \(ab\) acts by \(X_bX_a\).
+\end{enumerate}
+The grades of the resulting representation are
+\(\bigoplus_s s\otimes M_s\), grouped by weight. For two
+grades the extension block from \(s\) to \(t\) is
+\(\sum_{a:s\to t} a\otimes X_a\). For any finite set \(S\)
+of primes the weight filtration splits as Weil--Deligne pairs away
+from \(S\) exactly when all link matrices outside \(S\) vanish.
+\end{theorem}
+
+\begin{proof}
+Take \(M_s=\Hom(s,\Gr^W_{w_s}X)\). Evaluation identifies
+the grades because the vertices are absolutely simple.
+A generator action on the graded fibre has block from \(s\)
+to \(t\) in
+\[
+ \Hom_H^{\rm cont}(P_f\oplus L_{\rm link},\omega(s^\vee\otimes t))
+                      \otimes\Hom(M_s,M_t).
+\]
+By Proposition~\ref{coordinates:free} this is exactly the
+space in~\eqref{coordinates:arrows} tensored with the matrix
+space. We use the same block in the representation and in its
+two-grade extension, fixing the sign. The map necessarily
+factors through a finite-dimensional quotient on the generators.
+Conversely, the finite list of matrices defines an action of
+the generators through such a quotient. Products of length
+at least the number of occupied weights vanish, since every
+factor strictly lowers weight. The free Lie action therefore
+exponentiates to a unipotent action, which with the \(H\)-action
+gives the desired object. Commuting with \(H\) amounts to
+acting on the multiplicities. Commuting with the radical then
+amounts to commuting with each coefficient of each block.
+
+The blocks on \(L_v\) all vanish precisely when the
+local pairs split by weight, by
+\cite[Proposition~14.2]{Density}
+and \cite[Proposition~82.2]{Mixed}.
+The grades themselves can be ramified at \(v\).
+
+Start over \(\Q_\ell\) to make compatible choices.
+For fixed vertices each space of continuous \(H\)-maps
+to \(\omega(s^\vee\otimes t)\) extends by scalars.
+Indeed take the union over finite-dimensional quotients
+of the source and use base change for equivariant maps
+on each. Corollary~\ref{coordinates:operators} identifies
+the local actions after base change. Thus one can keep
+the arrows and allow matrices over \(K\).
+\end{proof}
+
+Our section of \(\mathfrak u\to P_f\) determines the
+complement to the finite classes in~\eqref{coordinates:arrows}.
+Even with that complement fixed, the section may change
+by an \(H\)-equivariant map into the closed commutator subalgebra.
+On three grades this can add products \(X_bX_a\) of two
+short entries to a long one. The operators on \(L_v\) stay fixed.
+For a weight difference of one there are no brackets and,
+by primitive splitting, no links. The block is then
+intrinsic. Changing bases leaves
+\(\sum a\otimes X_a\) unchanged if the matrices are changed
+by the inverse basis transformation.
+
+
+
+\subsection{Counting the finite arrows}\label{sec:coordinates-dimensions}
+
+In the three-plane example, each successive step has one
+finite arrow if the two curves are nonisogenous over \(\Q\)
+and none if they are isogenous. There are always two finite
+arrows from the first plane to the last. Even when all three
+curves coincide and all local links are zero, the entries for
+these two arrows can be prescribed independently.
+
+There are also no finite arrows from \(\one\) to \(T\).
+Recall \(N_2 z=t\) for the Kummer extension of \(2\).
+On its symmetric square we have
+\[
+ N_2(z^2)=2zt,\qquad N_2(zt)=t^2,\qquad N_2(t^2)=0 .
+\]
+The direct entry from \(z^2\) to \(t^2\) in \(N_2\) is zero,
+although \(N_2^2(z^2)=2t^2\). Tensoring with \(H_E\)
+adds its monodromy on each grade. Thus the two successive
+steps in Section~\ref{sec:rank} have links \(2\,\mathrm{id}\)
+and \(\mathrm{id}\) at \(2\).
+
+\begin{proposition}[Finite extension dimensions]\label{coordinates:dimensions}
+Let \(s,t\) be vertices of Theorem~\ref{coordinates:graph}
+over \(L\), with \(V=s^\vee\otimes t\) and \(d=w_s-w_t\).
+For \(d\le0\) we have \(E_{\rm all}(V)=0\). For \(d>0\)
+the following table counts finite arrows after removing a
+common Tate twist. Write \(c\) for complex conjugation,
+\(\eta=\chi\psi\) and \([P]\) for the indicator of \(P\).
+\[
+\begin{array}{@{}llcl@{}}
+\toprule
+ s & t & m & \dim_L E_f(V)\\
+\midrule
+ H_E & H_{E'}(m) & 1 & [E,E'\text{ nonisogenous over }\Q]\\
+ H_E & H_{E'}(m) & \ge2 & 2\\
+\addlinespace
+ \chi & H_E(m) & 0 & \rank E^\chi(\Q)\\
+ H_E & \chi(m) & 1 & \rank E^\chi(\Q)\\
+ \chi & H_E(m) & \ge1 & 1\\
+ H_E & \chi(m) & \ge2 & 1\\
+\addlinespace
+ \chi & \psi(m) & \ge1 &
+ [\eta(c)=(-1)^{m-1}]-[m=1,\ \eta=1]\\
+\bottomrule
+\end{array}
+\]
+For \(d=1\) the positive Kummer map gives
+\begin{equation}\label{coordinates:kummer}
+ E^\chi(\Q)\otimes_{\Z}L \ \xrightarrow{\ \sim\ }\
+ E_f(V)=E_{\rm all}(V)
+\end{equation}
+in both orientations. These identifications and dimensions
+persist under scalar extension in Theorem~\ref{coordinates:graph}.
+\end{proposition}
+
+\begin{proof}
+The common twist cancels in \(V\), which is pure of weight
+\(-d\). The vanishing for nonnegative weights
+\cite[Theorem~2.5]{Mixed}
+applies to \(V\) if \(d\le0\) and to \(V^\vee(1)\) if \(d\ge2\).
+In the latter case \(V^\Gamma=0\). The Greenberg--Wiles
+formula for the Bloch--Kato finite conditions
+\cite[Theorem~2.2]{hBellaicheBK},
+\cite[Proposition~2.4]{Mixed} now reads
+\begin{equation}\label{coordinates:count}
+ \dim_L E_f(V)=\dim_L\big(D_{\dR}(V)/\Fil^0\big)
+                -\dim_L V^{c=1}-\dim_L\Hom_\Gamma(t,s(1)).
+\end{equation}
+A jump of \(V\) is a target jump minus a source jump.
+The first term thus counts pairs with a strict increase.
+The second is half the rank when a plane occurs, since it
+has one eigenline of each sign for \(c\)
+\cite[Equation~(2.1)]{HigherCycles}.
+The last term counts Tate quotients of \(V\), possible only
+at \(d=2\).
+
+For the intervals \([0,1]\) and \([1,2]\), three of the
+four pairs increase. From \(3-2\) we subtract one precisely
+in the isogenous case. At \(m\ge2\) all four pairs increase.
+With exactly one plane and \(d\ge2\), both pairs increase
+and \(d\) is odd, giving \(2-1\). For two lines
+\(V=\eta(m)\) has one positive jump and \(c\) acts by
+\(\eta(c)(-1)^m\). Here \(V=T\) exactly when \(m=1\)
+and \(\eta=1\).
+
+For \(d=1\) put \(A=E^\chi\). Identify \(H_A\) with
+\(V=\chi^\vee\otimes H_E\) or \(H_E^\vee\otimes\chi(1)\)
+by quadratic twisting, using \(y\mapsto e_E(-,y)\) for the
+second orientation
+\cite[Equations~(2.2)
+and~(2.3)]{HigherCycles}.
+For \(V_\ell A\) the local geometric and finite conditions
+agree at every finite prime, including those of bad reduction
+\cite[Example~3.11]{hBlochKato}.
+The natural Kummer sequence
+\cite[Proposition~2.7]{Selmer} is
+\[
+ 0\longrightarrow A(\Q)\otimes_{\Z}\Q_\ell
+ \longrightarrow H^1_f(\Q,V_\ell A)
+ \longrightarrow V_\ell\Sha(A/\Q)\longrightarrow0 .
+\]
+Since \(\Sha(A/\Q)\) is finite~\cite[Theorem~1.1]{TSh}, the last term vanishes.
+For compatible \(\ell^n\)-division points \(P_n\) of \(P\)
+the first map is represented by \(g\mapsto(gP_n-P_n)_n\).
+An isogeny \(u:A\to A'\) carries this cocycle to the one
+for \(uP\), since we may use the division points \(uP_n\).
+When the plane is the source, we apply the Weil pairing
+to the cocycle in its second argument.
+
+Choosing a \(\Q_\ell\)-basis of \(L\) shows that continuous
+cochains and the kernels of both local tests extend by scalars.
+This proves~\eqref{coordinates:kummer} over \(L\). For \(k\)
+and \(\C\) extend the arrow spaces in~\eqref{coordinates:arrows}.
+\end{proof}
+
+
+
+
+
+\section{Two point steps and their product}\label{sec:points}
+
+Take two simple constituents whose weights differ by
+one. One is a line and the other is an elliptic plane. Removing a common twist, the two kinds of
+extension have the form
+\[
+         \one\longrightarrow H_E,\qquad
+         H_E\longrightarrow T.
+\]
+Both spaces are given by points in~\eqref{coordinates:kummer}.
+We now choose motivic arrows whose fibres realize these
+extensions with the indicated Kummer sign. The choice
+matters when we add composites through different lines.
+
+\subsection{Orientations}
+
+On \(M(E)\) let \(\pi_E=(1-M([-1]_E))/2\) and put
+\(M_1(E)=\operatorname{im}\pi_E\). Thus
+\(B=\underline H_E=M_1(E)[-1]\) realizes to \(H_E\) in degree zero. For a rational point \(P\)
+write
+\begin{equation}\label{points:column}
+  p_E(P)=\pi_E([0]-[P]):\one\longrightarrow B[1].
+\end{equation}
+The sign comes from using the connecting arrow of the
+extension. In relative homology the path will go from
+\(0\) to \(P\).
+
+Use the ordered motivic Weil pairing
+\cite[(2.3)]{HigherCycles}.
+The identification with \(B^\vee(1)\) sends \(y\) to \(e_E(-,y)\).
+Define
+\begin{equation}\label{points:row}
+ r_E(P): B\xrightarrow{1\otimes p_E(P)}B\otimes B[1]
+            \simeq (B\otimes B)[1]\xrightarrow{e_E[1]}T[1].
+\end{equation}
+For tensor products of shifted objects put the suspensions on
+the left, keeping them in the order of the factors.
+
+\begin{proposition}[Lifting the point arrows]\label{points:lifts}
+The fibre of \(p_E(P)\) realizes the positive Kummer extension
+of \(\one\) by \(H_E\). The fibre of \(r_E(P)\) realizes its
+image by tensoring with \(H_E\) and pushing out by \(e_E\).
+These are rational simultaneous extensions. Their images
+after twisting span all the spaces of weight difference
+one over the coefficient fields of Theorem~\ref{coordinates:graph}.
+
+For \(Q\in E'(\Q)\), right adjunction by \(e_E\) and
+duality for \(E\times E'\) give
+\begin{equation}\label{points:product}
+ p_{E'}(Q)(1)[1]\circ r_E(P)
+ \quad\longleftrightarrow\quad
+ (\pi_E\otimes\pi_{E'})_*
+          \bigl(([P]-[0])\boxtimes([Q]-[0])\bigr)
+\end{equation}
+in the doubly odd part of \(\CH_0(E\times E')_\Q\).
+\end{proposition}
+
+\begin{proof}
+For \(P\ne0\), let \(f=[0]-[P]\colon\one\to M(E)\).
+The relative motive \(M(E,\{0,P\})\) is the cofibre of
+\(M(\{0,P\})\to M(E)\)~\cite[(3.2)]{Degree}.
+This map restricts to \(f\) on the line of endpoint differences.
+Thus \(\fib f\) maps to the shifted relative motive and,
+by projection on \(E\), to \(\fib p_E(P)\). On degree-zero
+realizations both maps identify the extensions. Indeed
+both induce the identity on \(H_1(E)\), and the quotient
+line in relative homology is generated by the chosen
+endpoint difference.
+
+For the sign, the cone of the difference map \(f\) has
+differential \((y,x)\mapsto(dy+fx,-dx)\). In its shift by
+\([-1]\) take inclusion on the first coordinate and
+projection on the second. These maps give the triangle
+with last arrow \(f\). Rotating the cone triangle backwards
+twice puts a minus on both maps, removed by negating
+the middle term. A cycle above \(x=1\) has
+\(\partial y=[P]-[0]\). It is thus represented by a path
+from \(0\) to \(P\), with loops included positively.
+This is Deligne's realization of the \(1\)-motive
+\([\Z\to E]\), \(1\mapsto P\)
+\cite[(10.1.3.1)]{hDeligneHodgeIII}.
+In his finite-level realization~\cite[(10.1.5)]{hDeligneHodgeIII},
+a lift of \(1\) modulo \(\ell^j\) is given by a point \(P_j\)
+with \(\ell^jP_j=P\). Lifting the path along \([\ell^j]\)
+from zero gives compatible such endpoints. The cocycle at \(\ell\) is
+\(g\mapsto(gP_j-P_j)_j\), as in
+\cite[Equation~(12.1)]{Heights}.
+For \(P=0\) the arrow is zero and the extension splits.
+
+The fibre gives the extension in simultaneous systems by
+\cite[(3.7)]{Degree}.
+The degree-zero divisor is additive in \(P\) in the Chow
+group by the group law on \(\operatorname{Pic}^0 E\).
+Tensoring and evaluation give~\eqref{points:row} with
+extension cocycle \(g\mapsto e_E(-,\kappa_P(g))\) in
+\(\Hom(H_E,T)\), where \(\kappa_P\) denotes the column
+cocycle. If we first push the column out along
+\(y\mapsto e_E(-,y)\) and then take its Tate dual, the
+quotient identifies with \(H_E\) by biduality. The dual row
+gives the \emph{negative} of the evaluation class, by
+inverse transpose
+\cite[Equation~(40.4)]{Heights}.
+This distinction fixes which lift to use for a prescribed
+arrow.
+
+For the zeroth elliptic polylogarithm, Levin
+\cite[proof of Proposition~3.2]{pointsLevin}
+restricts the odd projector to \(P\), obtaining
+\(\tfrac12([P]-[-P])=[P]-[0]\) in the rational Chow group.
+Our connecting arrow is its negative. The ordered maps
+here are thus exactly those of
+\cite[Proposition~38.1]{HigherCycles},
+which gives~\eqref{points:product} with the two minus signs
+cancelling.
+\end{proof}
+
+\subsection{Different presentations of the same plane}
+
+For a quadratic or trivial line \(\chi\) put \(J=\chi(a)\).
+An incoming and outgoing pair of steps through \(J(1)\)
+can be written
+\[
+        H_E\otimes J,\qquad J(1),\qquad H_{E'}(1)\otimes J.
+\]
+Indeed the plane twists follow from the weights and the
+quadratic character is absorbed by the curves
+\cite[(2.2)]{HigherCycles}.
+Thus we can use~\eqref{points:product} after cancelling \(J\).
+A second intermediate line can give a different pair of
+curves in this description.
+
+Fix a motivic model for each vertex, including an
+identification of its realization. By
+\cite[Lemma~2.1]{HigherCycles},
+after absorbing the characters every isomorphism of the realized
+planes lifts uniquely by linear combinations of isogenies
+with the indicated coefficients. The same holds for the
+lines by Artin and Tate duality. The lifts preserve
+composition by uniqueness. In transporting a step use
+the inverse identification at the source and the
+identification at the target. For example, an isogeny
+\(f:E\to E_1\) sends the column of \(P\) to the column of
+\(fP\), and the row of \(P\) to the row of \(fP/\deg f\)
+in the rational point group. Indeed the row is precomposed
+with \(f^{-1}\). The pullback of \(\mathcal O([0_{E_1}])\)
+has degree \(\deg f\), so its polarization is \(\deg f\)
+times that of \(\mathcal O([0_E])\).
+For \(f=[n]\) with \(n\ne0\), the column point becomes
+\(nP\) and the row point \(P/n\).
+
+The two transports on
+the common middle line cancel. Thus composites through
+different lines can all be added in the same space of maps
+between the fixed outer models, before identifying that
+space with the projected Chow group for any one of the
+presentations.
+
+
+
+\section{The sum over intervening lines}
+\label{sec:matrix}
+
+Fix a finite list of plane and line types as in
+Theorem~\ref{intro:lines}. Use rational models and work with
+coefficients \(K\) as in Theorem~\ref{coordinates:graph}.
+For two vertices in a point step \(s\to t\), write
+\(A(s,t)\) for the rational space of point arrows from
+Section~\ref{sec:points}. Its scalar extension is the
+arrow space at this pair. We use all the points unless we
+specify subspaces. For planes \(s,z\) of weight difference two
+put
+\begin{align}
+ P(s,z)&=\bigoplus_\Lambda A(s,\Lambda)\otimes_\Q A(\Lambda,z),\\
+ c_{s,z}: P(s,z)&\longrightarrow
+                \Hom_{\cD(\Q)}(\underline s,\underline z[2]),
+      & a\otimes b&\longmapsto u_b[1]u_a ,\\
+ Z(s,z)&=\ker c_{s,z}.
+\end{align}
+Here the lines \(\Lambda\) have the intervening weight.
+Changing models at the ends transports the map \(c_{s,z}\)
+by isomorphisms. Changing models at the middle line cancels
+in the composite. We extend these rational vector spaces
+and maps by scalars, writing \(A_K,P_K,Z_K\) when needed.
+
+In these terms~\eqref{intro:products} says that
+\begin{equation}\label{matrix:kernel}
+ \sum_{\Lambda,a,b}(a\otimes b)\otimes X_b X_a
+           \ \in\ Z_K(s,z)\otimes_K\Hom_K(M_s,M_z).
+\end{equation}
+Each of the two point blocks is intrinsic, since there is no integer
+weight between its ends. A basis change on either arrow space
+changes its coefficient matrices by the inverse transformation.
+Thus~\eqref{matrix:kernel} is independent of the choices in
+the extension diagram. In particular it tests all middle
+copies in their original relative positions. Testing the two
+blocks separately by their ranks loses this information.
+
+\subsection{An exterior square}
+
+The following observation often removes the need to compute
+in a Chow group. For a common twist
+\(s=H_E\otimes J,\ z=H_{E'}(1)\otimes J\) use
+\(\Lambda=J(1)\). Take both rational point spaces over
+\(\Q\). A different intervening character may change both
+curves by the same quadratic twist.
+
+\begin{proposition}\label{matrix:wedge}
+The summand of \(c_{s,z}\) through \(\Lambda\) is zero if
+\(E,E'\) are nonisogenous over \(\Q\) or have
+complex multiplication.
+If they are isogenous over \(\Q\), identify their point spaces
+by a rational isogeny. The summand then factors through
+\[
+                  \bigwedge\nolimits^2_\Q E(\Q)_\Q,
+       \qquad E(\Q)_\Q=E(\Q)\otimes_\Z\Q .
+\]
+In particular it vanishes if \(E(\Q)\) has rank at most one.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{points:product}, the map sends a pair of
+points to the product of their degree-zero differences.
+Apply~\cite[Theorem~1.3]{HigherCycles}
+for the first assertion. For the second, pushforward
+along a rational isogeny to the square is injective
+on these products, and the product on the square is
+alternating~\cite[Section~38]{HigherCycles}.
+\end{proof}
+
+\begin{corollary}[When the test is automatic]\label{matrix:unrestricted}
+In Theorem~\ref{intro:lines} leave all the extension
+matrices unrestricted. For every triple of constituents
+\(H_E(d),\chi(d+1),H_{E'}(d+1)\) in which \(E,E'\)
+are isogenous over \(\Q\) and have no complex multiplication,
+suppose that \(\rank E^\chi(\Q)\le1\).
+Then the conclusions of that theorem hold.
+\end{corollary}
+
+\begin{proof}
+After cancelling the common twist the two curves are
+\(E^\chi,E'^\chi\). Isogeny over \(\Q\) is unchanged by
+twisting both curves by \(\chi\). Apply
+Proposition~\ref{matrix:wedge} to every summand.
+\end{proof}
+
+For isogenous elliptic curves of rank one, Gazaki and Love
+\cite[Proposition~4.7]{pGazakiLove} prove finiteness
+of the subgroup generated by products
+\(([P]-[0])\boxtimes([Q]-[0])\) for rational points. It vanishes with rational coefficients. The
+origin supplies the required rational Weierstrass point.
+
+\begin{corollary}[Selected points]\label{matrix:selected}
+For each rational isogeny class of the curves occurring after
+cancelling the common line twist, select a point subspace on
+a representative whose exterior square maps to zero in the
+projected Chow group of its square. Transport it to the
+other curves in the class. If both point blocks through
+each middle line take values in the selected spaces, then
+\eqref{intro:products} holds. One direction per class is
+always allowed.
+\end{corollary}
+
+\begin{proof}
+For distinct classes use the first assertion of
+Proposition~\ref{matrix:wedge}. For the same class each
+individual product vanishes by the selection. The space of
+rational homomorphisms between two isogenous curves over
+\(\Q\) has dimension one by Lemma~2.1 of~\cite{HigherCycles}.
+Rescaling an isogeny therefore leaves the selected subspace
+unchanged.
+\end{proof}
+
+One can instead allow a different selection for each test.
+For example, after identifying each repeated pair with a
+square, it suffices that the sum of the corresponding
+exterior products with coefficients \(X_b X_a\) vanish
+separately for each middle line. There is no requirement of
+injectivity from the exterior square to Chow. The original
+condition even permits cancellation across different lines
+after transport to the common target of \(c_{s,z}\).
+
+\begin{example}[Two copies of the same line]\label{matrix:copies}
+Use one copy of each outer plane, identify the two curves
+and take \(P,Q\in E(\Q)_\Q\). Through two copies of the
+same line use the entering column and exiting row
+\[
+             \begin{pmatrix}P\\Q\end{pmatrix},
+                  \qquad \begin{pmatrix}Q & P\end{pmatrix}.
+\]
+The path coefficient is \(P\otimes Q+Q\otimes P\), so its
+image in the exterior square is zero. This works even with
+two independent points. If they are independent, \emph{two}
+copies of the line are necessary to produce this particular
+coefficient with one input and one output. Indeed the tensor defines
+a map from the dual of the entering point space to the
+exiting space of rank two, while a single copy gives rank
+at most one. We need no assertion that either ordered
+product on its own is nonzero in Chow.
+\end{example}
+
+In Section~\ref{sec:payoff-finite} we will recover the
+two-step tensor itself, although its Chow image is zero.
+In~\eqref{matrix:kernel} each scalar matrix entry is a
+\(K\)-linear combination of rational tensors in
+\(Z(s,z)\). This is the reason for keeping the kernel.
+
+
+
+\section{Where to take the fibre of an extension class}
+\label{sec:change}
+
+In Section~\ref{sec:matrix} the outer jump intervals still
+touch, and the Chow condition kills the composite in the
+original category of motives. Now consider separated ends.
+
+Let \(M_1(E)\) be the summand of the motive of an elliptic
+curve over \(\Q\) on which inversion acts as \(-1\). Then
+\(\underline H_E=M_1(E)[-1]\) realizes to \(H_E\) in degree
+zero \cite[Lemma~2.1]{HigherCycles}.
+Consider two successive arrows
+\[
+ \underline H_{E_0}\longrightarrow
+ \underline H_{E_1}(1)[1]\longrightarrow
+ \underline H_{E_2}(2)[2].
+\]
+To combine the extensions we must nullhomotope the composite.
+Tensor by \(\underline H_{E_0}^\vee\simeq\underline H_{E_0}(-1)\)
+and precompose the first arrow with coevaluation. The
+composite is now adjoint to the original one,
+\[
+ \one\longrightarrow
+ (\underline H_{E_0}\otimes\underline H_{E_1})[1]\longrightarrow
+ (\underline H_{E_0}\otimes\underline H_{E_2})(1)[2].
+\]
+The coefficient at the far end is a positive twist.
+The middle coefficient realizes to a system of weight
+\(-2\) with a jump at zero.
+
+\subsection{Comparing maps between the two ends}
+
+Fix a number field \(F\) and an embedding into \(\C\). In
+the rational category \(\cM=\cM(F)\) of classical systems
+let \(\cM_e\) consist of subquotients of finite sums of
+relative homologies \(H_i(X,Y)\), for \(X\) separated of
+finite type over \(F\) and \(Y\) closed in \(X\). Put
+\(T=\one(1)\) and \(\cM_+=T\otimes\cM_e\).
+Allowing also a trivial top quotient gives the full subcategory
+\[
+   \cM_h=\{V\mid W_{-1}V\in\cM_+,\quad
+                    V/W_{-1}V\simeq\one^{\oplus r}
+                    \text{ for some }r\ge0\}.
+\]
+Positive twists have weights at most \(-2\) and strictly positive
+jumps \cite[Proposition~15.2]{Density}.
+Thus even \(\cM_h\) excludes the middle system above.
+
+By \cite[Corollary~16.7]{Density},
+\(\cM_h\subset\cM_e\) is abelian and closed under subquotients
+and tensor products. For \(V\in\cM_h\),
+\begin{equation}\label{change:restricted}
+ \Ext^1_{\cM_h}(\one,V)=\Ext^1_{\cM}(\one,V),\qquad
+ \Ext^2_{\cM_h}(\one,V)=0 .
+\end{equation}
+These assertions hold also over any coefficient field \(\Omega\)
+of characteristic zero. In the Tannakian scalar extension
+\(\cM_\Omega\), the subscript \(\Omega\) on any of the three
+subcategories allows all subquotients of scalar extensions
+of its objects.
+
+How can we use \eqref{change:restricted} when a composite
+passes outside \(\cM_h\)? We will represent maps out of
+the unit for the restricted realization by one algebra, then
+use that algebra as coefficients for \emph{all} geometric
+motives. Duality in the larger category will reduce the
+calculation to the internal Hom between the ends.
+
+Write \(\cD=\cD(F)\) for the stable \(\infty\)-category
+of rational geometric motives. Compose Tubach's realization
+in complexes of Nori motives \cite[Theorem~1.1]{chTubach}
+with their simultaneous realization as in
+\cite[Proposition~3.1]{Degree}.
+This gives the exact symmetric monoidal functor
+\[
+ R:\cD\longrightarrow D^b(\cM),\qquad h^i=H^i R .
+\]
+Composition with the Betti fibre gives a functor \(B\) to
+perfect rational complexes. Denote the Tate motive also by
+\(T\) and put
+\begin{equation}\label{change:domains}
+ \cD_e=\langle M(U)\mid U/F\text{ smooth}\rangle_{\rm thick},
+ \qquad \cD_+=T\otimes\cD_e,\qquad
+ \cD_h=\langle\one,\cD_+\rangle_{\rm thick}.
+\end{equation}
+Thick closure allows shifts, cones and direct summands.
+By products of smooth varieties and
+\(M(\mathbf P^1)=\one\oplus T[2]\), \(\cD_e\) is closed
+under tensor products and contains \(T\). Hence \(\cD_+\)
+is a tensor ideal in \(\cD_e\) and \(\cD_h\) is closed
+under tensor products.
+
+\begin{theorem}[Change of coefficients]\label{change:plus}
+There is a factorization by exact symmetric monoidal functors
+\[
+ \cD\xrightarrow{\;\Phi\;}\cD^*
+       \xrightarrow{\;R^*\;}D^b(\cM)
+ \qquad (R^*\Phi\simeq R),
+\]
+where \(\cD^*\) is rigid, stable and idempotent complete.
+For \(s=e,+,h\) put \(\cD^*_s=\langle\Phi\cD_s\rangle_{\rm thick}\).
+On \(\cD^*_s\) all \(h^i=H^i R^*\) take values in \(\cM_s\).
+
+Suppose \(X,Z\in\cD^*\) realize in degree zero, with realizations
+\(hX,hZ\), and \(X^\vee\otimes Z\in\cD_h^*\). Then
+\begin{equation}\label{change:maps}
+ \Hom_{\cD^*}(X,Z[1])\ \xrightarrow{\ \sim\ }\
+       \Ext^1_{\cM}(hX,hZ),\qquad
+ \Hom_{\cD^*}(X,Z[2])=0 .
+\end{equation}
+The isomorphism takes \(h^0\) of the fibre triangle, with \(hZ\)
+as subobject.
+
+The conclusions hold over any coefficient field \(\Omega\)
+of characteristic zero, with the thick closures taken there.
+For \(\Q_\ell\hookrightarrow\Omega\) and
+\(X^\vee\otimes Z\in(\cD_+^*)_\Omega\), the degree-one group
+also maps isomorphically to the group of all extensions in
+the geometric Galois category over \(F\) extended to \(\Omega\),
+including those with nonzero local residues.
+\end{theorem}
+
+For the opening diagram the outer internal Hom already belongs to
+\(\cD_+\) before applying \(\Phi\). The composite therefore
+vanishes in \(\cD^*\). We leave open whether it vanishes
+in \(\cD\) and whether the new fibres have Nori lifts.
+Section~\ref{sec:completion} uses the theorem to fill
+longer filtrations.
+
+\subsection{Restricting the derived realization}
+
+Our goal is a commutative diagram
+\begin{equation}\label{change:tower}
+\begin{array}{ccccc}
+ \cD_h &\xrightarrow{\Phi_h}&\cD_h^*&\xrightarrow{R_h^*}&D^b(\cM_h)\\
+ \big\downarrow &&\big\downarrow &&\big\downarrow\\
+ \cD &\xrightarrow{\Phi}&\cD^*&\xrightarrow{R^*}&D^b(\cM).
+\end{array}
+\end{equation}
+In \(\cD^*\) duality turns a map \(X\to Z[i]\)
+into a map from \(\one\) to \((X^\vee\otimes Z)[i]\).
+By hypothesis both objects of the latter pair belong to
+\(\cD_h^*\).
+Full faithfulness of the middle inclusion will let us
+compute their maps there. We will show that \(R_h^*\)
+preserves maps out of \(\one\) bijectively. Then
+\eqref{change:restricted} applies, without any assumption
+of full faithfulness for the right vertical arrow.
+
+First we must construct the composite along the top row,
+a realization \(R_h\) recovering \(R|_{\cD_h}\) under
+the right vertical arrow. Knowing that its cohomology objects
+lie in \(\cM_h\) would leave open which higher extensions
+between them represent the complex. We will lift the coactions
+on Betti cohomology to coactions on Betti complexes.
+
+The top row need not admit duality. For example \(T\)
+belongs to \(\cM_h\) but \(T^\vee\), of weight \(2\),
+does not. A bialgebra will suffice for the coactions.
+Let \(\mathscr B\) be the coordinate Hopf algebra of the Betti
+Tannaka group of \(\cM\), with coproduct reversed so that
+swapping factors makes the usual right coactions left coactions.
+Let \(\mathscr B_h\) be the span in \(\mathscr B\) of the
+matrix coefficients of all objects of \(\cM_h\).
+
+\begin{lemma}\label{change:coeff}
+The inclusion \(\mathscr B_h\subset\mathscr B\) is one of
+commutative bialgebras. Over \(\Omega\), corestriction of
+finite-dimensional left comodules along this inclusion
+identifies with \(\cM_{h,\Omega}\subset\cM_\Omega\).
+\end{lemma}
+
+\begin{proof}
+Use Deligne--Milne duality
+\cite[Theorem~2.11 and Remark~2.18]{hDeligneMilne} and
+Tannakian scalar extension. Coefficients of each object
+span a subcoalgebra. The unit and tensor products give
+the algebra structure. By
+\cite[Lemma~30.2]{Density},
+having coefficients in \(\mathscr B_h\otimes_\Q\Omega\) is
+precisely the subquotient condition defining \(\cM_{h,\Omega}\).
+\end{proof}
+
+
+\subsection{Complexes of systems as comodules}
+
+To extend Lemma~\ref{change:coeff} to complexes, we allow the
+coaction identities to hold by coherent homotopies. The key
+point is that maps between ordinary systems in this setting
+compute their Yoneda extensions. A cofree resolution may be
+infinite-dimensional, but each higher extension class can be
+killed in a finite-dimensional enlargement.
+
+Let \(C\) be a commutative bialgebra in degree zero over a field
+\(L\) of characteristic zero. Write \(\mathcal V_C\) for its
+abelian category of finite-dimensional left comodules. In the
+derived \(\infty\)-category \(\mathrm D(L)\) of complexes, the
+category of coherent left comodules is
+\[
+       \mathcal T_C=
+       \big(\operatorname{LMod}_C(\mathrm D(L)^{\rm op})\big)^{\rm op}.
+\]
+The coproduct of \(C\) is its multiplication in the opposite
+category. Write \(\mathcal R_C\subset\mathcal T_C\) for the full
+subcategory with perfect underlying complexes, that is, with
+finite-dimensional total cohomology over \(L\).
+
+\begin{proposition}[Derived comparison for comodules]\label{change:comodules}
+Termwise coaction induces an exact symmetric monoidal equivalence
+of stable \(\infty\)-categories
+\[
+              D^b(\mathcal V_C)\ \xrightarrow{\ \sim\ }\ \mathcal R_C,
+\]
+compatible with corestriction along bialgebra maps and field
+extension. For \(X,Y\in\mathcal R_C\) and any field extension
+\(L'/L\), the natural map
+\[
+    L'\otimes_L \operatorname{RHom}_{\mathcal R_C}(X,Y)
+       \longrightarrow
+       \operatorname{RHom}_{\mathcal R_{C_{L'}}}(X_{L'},Y_{L'})
+\]
+is an equivalence.
+\end{proposition}
+
+\begin{proof}
+Forgetting the coaction detects equivalences and computes colimits
+and finite limits, by exactness of tensor products and the duals
+of Lurie's module results \cite[Corollaries~4.2.3.3 and~4.2.3.5]{chHA}.
+Thus \(\mathcal T_C\) is stable and idempotent complete, as is
+\(\mathcal R_C\) by closure under finite limits, finite colimits and retracts.
+
+For the coaction on \(X\otimes Y\), tensor the two coactions,
+interchange the middle factors in \(C\otimes X\otimes C\otimes Y\),
+then multiply the two \(C\)-factors. For coherence, let the
+coalgebra vary. Pairs of a coalgebra and a comodule have the
+pointwise symmetric tensor product for the two-coloured module
+operad, by duality from
+\cite[Proposition~3.2.4.3 and Example~3.2.4.4]{chHA}.
+Corestriction is cocartesian transport over coalgebra maps.
+External tensor preserves cocartesian arrows since these are
+exactly the arrows inducing equivalences on underlying comodule
+complexes \cite[Corollary~4.2.3.2]{chHA}. Thus over each fibre
+of a map of finite pointed sets above a nonbasepoint we tensor the pairs,
+then transport along multiplication to \(C\), using its unit for
+an empty fibre. These operations compose coherently since \(C\)
+is a commutative algebra in coalgebras. They preserve perfectness.
+Termwise coaction followed by passage to \(\mathrm D(L)\) respects
+these operations, corestriction and field extension. It inverts
+quasi-isomorphisms and preserves cones, as one can check on the
+underlying complexes.
+
+\emph{Ordinary comodules.}
+Allow arbitrary dimensions and fix an ordinary comodule \(U\).
+Put \(T^n(V)=\Hom_{\mathcal T_C}(U,V[n])\). In degree zero
+coactions and maps are ordinary ones, since mapping spaces
+between vector spaces in degree zero are discrete. In particular
+\(T^n(V)=0\) for \(n<0\) and ordinary \(V\).
+Short exact sequences give long exact sequences for \(T^n\).
+By the cofree adjunction, dual to \cite[Corollary~4.2.4.8]{chHA},
+\(T^n(C\otimes P)\) for a vector space \(P\) is \(\Hom_L(U,P)\)
+in degree zero and vanishes otherwise.
+
+Starting with \(V_0=V\), form
+\[
+  0\longrightarrow V_i\xrightarrow{\rho_i} C\otimes V_i
+      \xrightarrow{q_i} V_{i+1}\longrightarrow0,
+\]
+where the counit splits the coaction \(\rho_i\) on vector spaces.
+Dimension shifting computes \(T^n(V)\) as the degree \(n\)
+cohomology of
+\begin{equation}\label{change:cofree}
+   \Hom_L(U,V_0)\longrightarrow\Hom_L(U,V_1)
+        \longrightarrow\Hom_L(U,V_2)\longrightarrow\cdots,
+   \qquad d_i f=q_i(1\otimes f)\rho_U .
+\end{equation}
+For finite-dimensional \(U\), this calculation commutes with
+filtered unions in \(V\) and with field extension in all inputs.
+Indeed both operations are exact and \(\Hom_L(U,-)=U^\vee\otimes_L-\)
+on vector spaces.
+
+Now take \(U,V\) finite-dimensional. Every ordinary comodule is a
+union of finite-dimensional subcomodules
+\cite[Proposition~2.3]{hDeligneMilne}. In fact, writing a
+vector's coaction as \(\sum c_i\otimes v_i\) with the \(c_i\)
+independent gives such a subcomodule spanned by the \(v_i\),
+by coassociativity and the counit. Each class in \(T^n(V)\),
+\(n>0\), dies in \(C\otimes V\), hence by~\eqref{change:cofree}
+already in a finite-dimensional subcomodule containing \(\rho_0(V)\).
+
+Beilinson, Bernstein and Deligne \cite[Proposition~3.1.16]{dgmBBD}
+use this ability to kill individual classes to test whether
+realization from the bounded derived category of a heart is
+an equivalence. We give the corresponding
+form of Grothendieck's effacement argument
+\cite[Proposition~2.2.1]{chTohoku}.
+The comparison \(\Ext^n_{\mathcal V_C}(U,V)\to T^n(V)\)
+respects boundaries and is bijective in degree zero. For
+surjectivity, kill a class by \(V\hookrightarrow W\) as above
+and lift its preimage in \(T^{n-1}(W/V)\) by induction.
+For injectivity, kill a Yoneda class mapping to zero by
+embedding \(V\) in the adjacent term \(W\) of a representing
+extension. Write the class as the boundary of one on \(W/V\).
+The latter maps to an element coming from \(T^{n-1}(W)\),
+so by induction it comes from \(\Ext^{n-1}_{\mathcal V_C}(U,W)\)
+and its boundary is zero.
+
+\emph{Bounded complexes.}
+Full faithfulness on ordinary objects and their shifts extends
+to finite iterated cones. Conversely, for a coherent comodule
+\(X\), truncate its underlying complex by \(\tau_{\le i}\).
+Tensoring with a vector space in degree zero commutes with
+this truncation, compatibly with composition by its universal
+property. Thus we can truncate the comodule variable throughout
+the coherent diagram, including the map to \(X\).
+For \(X\in\mathcal R_C\) the resulting tower is finite, with
+successive cofibres the shifted ordinary comodules \(H^i(X)[-i]\).
+This proves essential surjectivity. The field comparison holds
+on every cohomology group for ordinary objects
+by~\eqref{change:cofree}, hence on mapping complexes for all
+perfect objects by exactness and the same finite towers.
+\end{proof}
+
+
+
+\subsection{Lifting degree zero by affine filtrations}
+\label{sec:change-skeleton}
+
+We want to lift every degree-zero Betti class to a motive with
+no negative Betti cohomology. An affine filtration will give
+one map lifting all the classes at once. In \(\cD_h\) the
+filtration must also allow us to lift the maps attaching
+copies of the unit to a positively twisted motive.
+
+\begin{lemma}\label{change:skeleton}
+Let \(X\in\cD_s\) for \(s=e,+,h\).
+Then \(h^iX\in\cM_s\) for every \(i\). There is a map
+\(Y\to X\) in \(\cD_s\) such that
+\[
+           H^{<0}B(Y)=0,\qquad h^0Y\twoheadrightarrow h^0X .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{An affine presentation.}
+Write \(L(U)\) for Voevodsky's rational sheaf of finite
+correspondences to \(U\), defined also for singular \(U\)
+\cite[\S4.1]{realVoevTri}. We denote a complex of such sheaves
+and its image in motives by the same letter.
+
+Every \(X\in\cD_e\) is a retract of a bounded complex \(C\)
+with \(C^i=L(U_i)\) for smooth affine \(U_i\).
+Voevodsky's presentation and cancellation
+\cite[Definition~2.1.1 and Theorems~3.2.6, 4.3.1]{realVoevTri}
+give this with smooth \(U_i\). To obtain affine terms,
+restrict the complex to presheaves with transfers on smooth
+affines. Resolve it there by a bounded above complex of
+sums of representables, which are projective generators.
+By Yoneda the differentials and augmentation extend to
+all smooth schemes. The augmentation is a quasi-isomorphism
+after Nisnevich sheafification since it is one on smooth affines.
+
+Each representable maps into a finite subsum in the next degree.
+Following the differentials up to the top degree thus puts any
+finite list of summands in a finite subcomplex. Sheafification
+and motivic localization preserve the filtered colimit of these
+subcomplexes. By compactness the map from \(X\) into the colimit
+factors through one of them. Restrict the retraction to it and
+take disjoint unions in each degree to obtain \(C\).
+
+\emph{The filtration.}
+Choose closed reduced subsets \(S_jU_i\) of dimension at most
+\(j\), increasing from \(\varnothing\) for \(j<0\) to \(U_i\)
+for \(j\ge\dim U_i\), with smooth successive differences and
+relative homology concentrated in degree \(j\) for each pair
+\((S_jU_i,S_{j-1}U_i)\). In \(S_jU_i\) we may require the
+inclusion of finitely many closed subsets of dimension at
+most \(j\). Indeed, apply the Beilinson--Nori basic lemma
+\cite[pp.~471--472]{realNori} in descending order of dimension
+as in \cite[proof of Lemma~15.1]{Density},
+including all prescriptions for smaller indices at each cut.
+
+Harrer~\cite[Lemma~4.5.5]{realHarrer} constructs compatible
+filtrations for acyclic diagrams of finite correspondences.
+We proceed in increasing order of \(i\). The support of
+the differential over \(S_jU_i\) is finite over it. Its
+projection to \(U_{i+1}\) therefore has closure of dimension
+at most \(j\). Require \(S_jU_{i+1}\) to contain this closure.
+
+Put \((F^b C)^i=L(S_{i-b}U_i)\). Since the differential
+preserves the bound \(i-b=(i+1)-(b+1)\) on the support index,
+it maps \(F^b\) into \(F^{b+1}\). Thus the graded complexes
+have zero differential and in motives
+\begin{equation}\label{change:affine-grades}
+       \Gr_F^b C \simeq
+       \bigoplus_i M(S_{i-b}U_i,S_{i-b-1}U_i)[-i].
+\end{equation}
+Indeed \(L(D)\to L(Z)\) for each closed pair here is injective
+on sections. Its cofibre is effective and satisfies proper
+excision~\cite[Proposition~4.1.3 and Corollary~4.1.4]{realVoevTri}.
+The homological pair motive \(M(Z,D)\) satisfies the same
+excision by localization and proper base change before dualizing
+\cite[Equation~(3.2)]{Degree}.
+Keeping \(Z-D\) fixed, resolve to a smooth ambient variety with
+strict normal crossings boundary as in
+\cite[proof of Lemma~15.1]{Density}.
+By proper excision for successive unions, both constructions
+compute this boundary from the intersections of its components.
+They agree on the resulting smooth diagram
+\cite[\S3]{Degree}.
+
+The \(i\)-th summand realizes to relative homology in degree
+\(i-(i-b)=b\) alone
+\cite[Proposition~3.1]{Degree}.
+The filtration is finite, so \(F^b C\) realizes in degrees
+\(\ge b\) and \(C/F^b C\) in degrees \(<b\). The long exact
+sequences give
+\[
+           h^b(\Gr_F^b C)\ \hookleftarrow
+           h^b(F^b C)\ \twoheadrightarrow\ h^b C .
+\]
+Thus \(h^b C\) and its summand \(h^b X\) are subquotients
+of sums of relative homology systems and belong to \(\cM_e\).
+At \(b=0\) take \(F^0 C\to C\to X\). Since \(T\) realizes in
+degree zero, twisting by one proves the claim for \(s=+\).
+
+\emph{The unit summands.}
+By the higher Chow group formula
+\cite[Equation~(3.3)]{Degree},
+\(\Hom_{\cD}(P,\one[n])=0\) for \(P\in\cD_+\) and all \(n\).
+Indeed on \(M(U)(1)\) with \(U\) smooth the codimension is
+negative. In codimension zero on the point we get
+\(\Hom(\one,\one[n])=\Q\) for \(n=0\) and zero otherwise.
+Hence finite sums of shifted units form a thick category, and
+every \(X\in\cD_h\) fits into a triangle
+\begin{equation}\label{change:unit-triangle}
+           P\longrightarrow X\longrightarrow W
+                    \xrightarrow{\delta} P[1]
+\end{equation}
+with \(P\in\cD_+\) and \(W\) such a sum. Indeed the functor
+taking these triangles to their middle terms is fully faithful.
+Given \(X\to X'\), the map \(P\to X'\) lifts to \(P'\) with
+contractible space of choices since the mapping spectrum
+from \(P\) to \(W'\) vanishes. Taking cofibres completes
+the map of triangles. Shifts, cofibres and retracts are
+taken termwise, so the image is thick and contains the generators.
+
+Since \(h^iW\) has weight zero and \(h^{i+1}P\) has weights
+at most \(-2\) by
+\cite[Proposition~15.2(iii)]{Density},
+all connecting maps vanish. Thus \(h^iX\in\cM_h\).
+Let \(W_0\subset W\) be the sum of the unshifted units.
+To lift \(h^0X\) we will lift \(\delta|_{W_0}\) itself.
+
+Present \(P(-1)\) as a retract of an affine complex \(C\).
+Each component \(\one\to P[1]\) of \(\delta|_{W_0}\) yields
+a map to \(C\otimes M(\mathbf G_m)\) using the summand
+\(T[1]\) of \(M(\mathbf G_m)=\one\oplus T[1]\).
+
+Suslin and Voevodsky~\cite[pp.~82--83]{hSuslinVoevodskySing}
+form the singular complex of a presheaf by evaluating it on
+the algebraic simplices. For a bounded complex \(D^\bullet\)
+of Nisnevich sheaves with transfers, apply this construction
+termwise and place \(D^i(\Delta_F^n)\) in total degree \(i-n\).
+Degree-zero cohomology of the total complex computes maps
+from the unit to the associated effective motive.
+Indeed the singular construction computes motivic localization
+on each sheaf, hence on the bounded complex by successive
+cones, and Nisnevich sections on the field are exact
+\cite[Propositions~3.1.9, 3.2.3 and Theorem~3.2.6]{realVoevTri}.
+
+A cocycle for each map therefore has entries in
+\(L(U_i\times\mathbf G_m)(\Delta_F^i)\), \(i\ge0\).
+Their supports are finite over the \(i\)-simplex, so the
+closures of their projections to \(U_i\) have dimension
+at most \(i\). Include them all in \(S_iU_i\).
+By injectivity on sections the cocycles remain closed in
+the complex with terms \(L(S_iU_i\times\mathbf G_m)\).
+Exterior product applied termwise
+\cite[Proposition~4.1.7]{realVoevTri} identifies its motive with
+\(F^0 C\otimes M(\mathbf G_m)\). Compatibility
+with the restricted differentials follows by inclusion in
+the ambient products. Projecting to the reduced summand
+of the torus gives \(\delta':W_0\to P'[1]\) with
+\(P'=(F^0 C)(1)\). Composition with the shifted map
+\(P'\to C(1)\to P\) recovers \(\delta|_{W_0}\).
+
+Take \(Y=\fib(\delta')\) in \(\cD_h\) and map its triangle
+to~\eqref{change:unit-triangle}. Both \(P'\) and \(W_0\)
+realize in nonnegative degrees, hence so does \(Y\).
+In degree zero the triangles give short exact sequences
+by the weight argument. On the left \(h^0P'\to h^0P\)
+is onto by construction, and on the right \(h^0W_0\to h^0W\)
+is an isomorphism. Thus \(h^0Y\to h^0X\) is onto.
+\end{proof}
+
+For example, take \(P=M(\mathbf G_m)(1)=T\oplus T^{\otimes2}[1]\).
+The difference
+\([(1,1)]-[(1,2)]\) of point maps to \(M(\mathbf G_m^2)\)
+lies in the summand \(P[1]\) obtained by reducing the second
+factor at \(1\). It induces zero on every \(h^i\), yet projection
+to the second factor gives \([1]-[2]\). In its fibre the path
+from \(1\) to \(2\) lifts \(1\), giving the positive Kummer
+extension. It is nonsplit since \(\log 2\notin 2\pi i\Q\),
+as in the period calculation in \cite[\S5]{Degree}.
+Taking \(S_0\mathbf G_m=\{1\}\) in the first factor keeps
+both points. It gives \(P'=T\), concentrated in degree zero
+under realization, and lifts the attaching map through \(P'[1]\).
+
+
+
+\subsection{From graded coactions to a tensor functor}
+\label{sec:change-lift}
+
+We need to lift the \(\mathscr B_h\)-coaction on the Betti
+cohomology of \(\cD_h\) and, after corestriction to \(\mathscr B\),
+identify the lift with the given realization on \(\cD_h\).
+In both steps Lemma~\ref{change:skeleton} lets us test natural
+operations on degree-zero classes of objects with no negative
+Betti cohomology. We show why such tests determine even the
+coherences of a tensor functor.
+
+\begin{lemma}\label{change:lift}
+Let \(\mathcal S\) be a small rational stable symmetric monoidal
+\(\infty\)-category with tensor product exact in each variable.
+Let \(B:\mathcal S\to\mathrm D(\Q)\) be exact and symmetric monoidal
+with perfect values. Suppose each \(x\in H^0 B(X)\) lifts along
+some \(Y\to X\) with \(H^{<0}B(Y)=0\).
+Let \(C\) be a commutative \(\Q\)-bialgebra in degree zero.
+Give \(H^*B\) natural graded left \(C\)-coactions respecting
+shifts, the unit and the K\"unneth isomorphisms.
+
+Then \(B\) lifts to an exact symmetric monoidal functor into
+the category \(\mathcal R_C\) of coherent left
+\(C\)-comodules with perfect underlying
+complex. The space of such lifts inducing the given graded
+coactions is contractible when the identification with \(B\)
+as a symmetric monoidal functor is part of the lift.
+\end{lemma}
+
+\begin{proof}
+\emph{Natural operations.}
+Mapping spaces for individual complexes can have higher homotopy.
+For \(K=\Q\oplus\Q[1]\), for example, \(\pi_1\operatorname{Map}(K,K)=\Q\).
+We will compute mapping spaces between functors.
+
+Write \(\Omega^\infty K=\operatorname{Map}_{\mathrm D(\Q)}(\Q,K)\),
+so \(\pi_i\Omega^\infty K=H^{-i}K\) for \(i\ge0\).
+Let \(I\) consist of pairs \((X,x)\) with \(x\in\Omega^\infty B(X)\).
+An arrow includes a path from the image of the source point to
+the target point. Let \(J\subset I\) be the full subcategory
+where \(H^{<0}B(X)=0\).
+
+Every pair receives an arrow from \(J\) by lifting the class of
+its point and choosing a path in that component. Also \(I\) has
+finite limits since \(\Omega^\infty B\) preserves them. For any
+\(z\in I\), take the limit in \(I_{/z}\) of a finite diagram in
+\(J_{/z}\), then map to it from a pair in \(J\). This gives a cone
+even for the empty diagram. Thus \(J_{/z}\) is cofiltered and
+weakly contractible. Apply Joyal's extension
+\cite[Theorem~4.1.3.1]{chHTT} of Quillen's Theorem~A
+\cite[\S1]{chartQuillen} to the opposite categories. We can compute
+limits over \(I\) by restricting to \(J\).
+
+Put \(B_r(X_1,\ldots,X_r)=\bigotimes_i B(X_i)\), with \(B_0=\Q\).
+For \(G:\mathcal S^r\to\mathrm D(\Q)\) exact separately, evaluation
+on the tensors of the chosen points identifies the space of
+natural transformations as
+\begin{equation}\label{change:operations}
+ \operatorname{Map}(B_r,G)
+ \ \simeq\
+ \lim_{((X_i,x_i))\in J^r}\Omega^\infty G(X_1,\ldots,X_r).
+\end{equation}
+
+For \(r=1\), composition with \(\Omega^\infty\) is fully faithful
+on exact functors to spectra from a stable category
+\cite[Corollary~1.4.2.23]{chHA}. This applies to \(\mathrm D(\Q)\)
+since it identifies with the full subcategory of rational spectra.
+Indeed Lurie identifies it with \(H\Q\)-modules
+\cite[Theorem~7.1.2.13]{chHA}. Serre's finiteness of
+\(\pi_{n+i}(S^n)\) for odd \(n\) and \(i>0\)
+\cite[Chapter~V, Proposition~3]{chSerre}, applied in the stable
+range, identifies the rationalized sphere with \(H\Q\).
+Smashing with \(H\Q\) is therefore idempotent, giving fullness.
+By Yoneda density \cite[Lemma~5.1.5.3]{chHTT},
+\(\Omega^\infty B\) is the colimit over \(I^{\rm op}\) of
+\(\operatorname{Map}_{\mathcal S}(X,-)\), with structure maps
+given by \(x\). Mapping into \(\Omega^\infty G\) gives the desired
+limit, first over \(I\), then over \(J\).
+
+Applying this calculation to every shift of \(G\) identifies the
+complex of natural transformations with \(\lim_J G(X)\).
+For several variables take this complex in the last variable.
+It is exact in the others since limits commute with finite limits.
+Tensor--Hom adjunction and iteration give~\eqref{change:operations}.
+For \(r=0\) the formula is the definition of \(\Omega^\infty\).
+
+For \(G=W\otimes B_r\) with \(W\) a vector space in degree zero,
+each space in the limit is discrete, with points
+\(W\otimes\bigotimes_i H^0 B(X_i)\). The limit too is discrete,
+and an operation is determined by its values on these tensors.
+For \(r=1\) any natural linear map \(H^0B\to W\otimes H^0B\)
+gives a compatible family on \(J\). Its lift has the prescribed
+value everywhere, since each pair receives an arrow from \(J\).
+Shifting the input recovers all degrees. Discreteness and the
+equality test in every arity still hold with source
+\(V\otimes B_r\), by writing a vector space \(V\) in degree
+zero as a sum of copies of \(\Q\).
+
+\emph{Coactions and tensor compatibility.}
+By currying, a lift to coherent comodules is a coaction in the
+functor category with constant coalgebra and pointwise operations.
+In the diagrams for a coaction on \(B_r\), terms involving the
+comodule have exactly one such factor, so lie in the full
+subcategory on the \(V\otimes B_r\). The other terms are ordinary
+vector spaces acting by tensor product. Both categories have
+discrete mapping spaces. Thus a coaction is specified by its map
+and the counit and coassociativity identities, with contractible
+choice of coherences. Lift the given map for \(r=1\) and
+\(W=C\). Both identities follow by the equality test.
+The lifted functor is exact since forgetting the coaction
+computes finite limits and colimits, as in the proof of
+Proposition~\ref{change:comodules}.
+
+Symmetric monoidal categories are described by diagrams on finite
+pointed sets, and symmetric monoidal functors by natural
+transformations of these diagrams
+\cite[Example~2.4.2.4, Remark~2.4.2.6]{chHA}.
+Write \(\langle m\rangle=\{*,1,\ldots,m\}\). The diagram takes
+\(\langle m\rangle\) to the \(m\)-fold product category. For
+\(\alpha:\langle m\rangle\to\langle n\rangle\) let \(B_\alpha\)
+apply \(B\) to the inputs and tensor over each fibre above
+\(1,\ldots,n\). For instance, if \(m=3,\ n=2\) and
+\(\alpha(1)=\alpha(2)=1,\ \alpha(3)=*\), the outputs are
+\(B_2(X_1,X_2)\) and \(\Q\).
+
+By the end formula of Glasman \cite[Proposition~2.3]{chGlasman}
+and Gepner, Haugseng and Nikolaus \cite[Proposition~5.1]{chGHN},
+the space of symmetric monoidal lifts of \(B\) is the limit,
+indexed by \(\alpha\) in the twisted arrow category of finite
+pointed sets, of the fibres at \(B_\alpha\) of
+\[
+ \operatorname{Fun}(\mathcal S^m,\mathcal R_C^n)^{\simeq}
+ \longrightarrow
+ \operatorname{Fun}(\mathcal S^m,\mathrm D(\Q)^n)^{\simeq}.
+\]
+Here \({}^{\simeq}\) takes the maximal subgroupoid. Indeed taking
+the fibre commutes with the limit. The specified equivalence in
+each fibre transports the coactions to \(B_\alpha\) itself.
+
+Each output is \(B_r\) on the inputs over it. Unused variables
+leave the operation spaces unchanged since \(\mathcal S\) has
+a zero object and hence contractible classifying space. Thus
+each space of coactions in the limit is discrete. Tensor the
+lifted inputs using multiplication in \(C\), with its unit
+for an empty fibre of the pointed map. Under precomposition and
+postcomposition these choices agree on graded cohomology by
+hypothesis, so agree by~\eqref{change:operations}. This gives
+a point of the limit. Conversely the projections to single
+inputs determine the lift at every identity from the one-input
+lift. Postcomposition then determines it at every pointed map.
+This proves the asserted contractibility.
+\end{proof}
+
+
+
+\subsection{One algebra for both categories}\label{sec:change-algebra}
+
+We now prove Theorem~\ref{change:plus}. Apply
+Lemma~\ref{change:lift} on \(\cD_h\) with \(\mathscr B_h\),
+using Lemma~\ref{change:skeleton}. By
+Proposition~\ref{change:comodules} we obtain
+\(R_h:\cD_h\to D^b(\cM_h)\). Apply the uniqueness assertion
+on the same domain with \(\mathscr B\). The corestriction of
+\(R_h\) and the original \(R|_{\cD_h}\) over \(B\) induce
+the same coactions on cohomology and so agree as symmetric
+monoidal functors.
+
+We now have the composites along both rows of
+\eqref{change:tower}. It remains to construct the middle
+categories and compare their maps.
+
+Ayoub's factorization of Betti realization
+\cite[Construction~1.6.5]{chAyoub} and Tubach's factorization
+of Nori realization \cite[Notation~6.11]{chTubach} use the
+right adjoint on the unit to form an algebra. To compute
+maps \emph{out of} the unit we first take opposites.
+For \(s=h\) or with no subscript, put
+\[
+ \mathcal I_s=\Ind(\cD_s^{\rm op}),\qquad
+ \mathcal J_s=\Ind(D^b(\cM_s)^{\rm op}),\qquad
+ L_s=\Ind(R_s^{\rm op}):\mathcal I_s\to\mathcal J_s .
+\]
+These are presentable stable categories. Tensor products
+extend by filtered colimits separately, as do the functors
+between the categories. By exactness they preserve all
+colimits in each variable. Thus \(L_s\) is symmetric
+monoidal and admits a right adjoint
+\cite[Propositions~1.1.3.6, 4.8.1.10]{chHA},
+\cite[Proposition~5.3.5.10 and Corollary~5.5.2.9]{chHTT}.
+Form the commutative algebra and counit on the top row,
+\[
+          A=L_h^R\one\in\mathcal I_h,\qquad
+          \epsilon_h:L_h A\longrightarrow\one .
+\]
+The lax symmetric monoidal products on \(L_h^R\) are adjoint
+to tensors of counits \cite[Corollary~7.3.2.7]{chHA}, so
+\(\epsilon_h\) is an algebra map. Use the images of this
+same algebra and map on the bottom row.
+
+Writing \(c\) for compact objects, put
+\begin{equation}\label{change:modules}
+ \cD^*_s=
+ \big(\operatorname{Mod}_A(\mathcal I_s)^c\big)^{\rm op},
+ \qquad
+ (\Phi_s X)^{\rm op}=A\otimes X^{\rm op}.
+\end{equation}
+Opposite to \(R_s^*\) take
+\[
+          N\longmapsto \one\otimes_{L_s A} L_s N
+\]
+using \(\epsilon_s\). These constructions are exact and
+symmetric monoidal for the relative tensor product on
+modules \cite[Corollaries~4.2.3.5, 4.2.3.7 and
+Theorems~4.5.2.1, 4.5.3.1]{chHA}. They commute with passage
+between rows, since the functors preserve the bar construction
+of relative tensor products.
+
+On the free module the counit on the algebra factor gives
+\[
+ \one\otimes_{L_s A}
+       \big(L_s A\otimes (R_s X)^{\rm op}\big)
+         \xrightarrow{\ \sim\ } (R_s X)^{\rm op}.
+\]
+The inverse inserts the unit of \(L_s A\). An original arrow
+\(u:X\to Y\) gives \(1\otimes(R_s u)^{\rm op}\) on the
+free modules after applying \(L_s\), hence \((R_s u)^{\rm op}\)
+under this identification. The tensor unit law above is
+natural in the whole diagram. Taking opposites gives
+\(R_s^*\Phi_s\simeq R_s\) on the original filtered objects,
+their connecting maps and all specified identifications of
+their grades.
+
+The free modules on \(X^{\rm op}\) are compact since forgetting
+preserves filtered colimits. They detect zero by adjunction
+and hence generate the compacts thickly. Indeed, the
+Ind-completion of their thick closure embeds fully faithfully
+by compactness \cite[Proposition~5.3.5.11]{chHTT}. This
+embedding preserves colimits, and the cofibre of the counit
+of its adjunction is right orthogonal to the generators,
+hence zero. Every compact is then a retract of a stage in a
+filtered colimit. Thus the formulas on free modules give
+tensor products and functors on compacts as in
+\eqref{change:tower}. On the bottom row the free generators
+are dualizable by rigidity of \(\cD\), and dualizable objects
+form a thick subcategory. This proves rigidity of \(\cD^*\).
+
+The inclusion \(\mathcal I_h\to\mathcal I\) is fully faithful
+by the mapping formula in an Ind-category. By free module
+adjunction, maps between free modules in the top row are
+therefore unchanged in the bottom row. By thickness the
+middle arrow in \eqref{change:tower} is fully faithful with
+image \(\langle\Phi\cD_h\rangle_{\rm thick}\).
+
+Write \(\operatorname{map}\) for mapping spectra. For \(Y\in\cD_h\)
+we obtain
+\begin{align}
+ \operatorname{map}_{\cD_h^*}(\one,\Phi_hY)
+ &\simeq
+ \operatorname{map}_{\operatorname{Mod}_A(\mathcal I_h)}
+                 (A\otimes Y^{\rm op},A)\notag\\
+ &\simeq\operatorname{map}_{\mathcal I_h}(Y^{\rm op},L_h^R\one)
+ \simeq\operatorname{map}_{D^b(\cM_h)}(\one,R_hY).
+ \label{change:adjunction}
+\end{align}
+The last equivalence applies \(L_h\) and then \(\epsilon_h\), so
+the composite is induced by \(R_h^*\). By thickness, for every
+\(P\in\cD_h^*\) it identifies maps from \(\one\) to \(P\)
+in \(\cD^*\) with maps from \(\one\) to \(R_h^*P\) in
+\(D^b(\cM_h)\).
+
+\subsection{New summands and the fibre triangle}
+
+We extend \eqref{change:adjunction} before imposing any
+condition on cohomological degrees. A projector over the
+new field can isolate a single degree in a complex that
+had several.
+
+For each left or middle entry \(\mathcal E\) in
+\eqref{change:tower} take
+\[
+ \mathcal E_\Omega=
+ \operatorname{Mod}_{\Omega\otimes_\Q\one}
+                       (\Ind\mathcal E)^c .
+\]
+Finite sums of the unit have discrete mapping spaces of
+rational matrices, by the calculation on the point in
+Lemma~\ref{change:skeleton} and by \eqref{change:adjunction}.
+They give a tensor copy of finite-dimensional rational vector
+spaces whose Ind-extension supplies the scalar algebra
+\(\Omega\otimes_\Q\one\). The same compactness argument
+gives thick generation by free objects. Between these,
+adjunction and compactness tensor the graded groups of maps
+with \(\Omega\). Thus the middle inclusion stays fully faithful,
+the free objects on \(\Phi_s\cD_s\) generate the middle entries
+thickly, and the unrestricted entry stays rigid.
+
+On the right take \(D^b(\cM_{s,\Omega})\). Compose realization
+with scalar extension on systems and extend by filtered
+colimits. The image of the scalar algebra is augmented to
+the target unit by its \(\Omega\)-action. As in
+\eqref{change:modules}, apply the functor to modules and
+extend scalars along this augmentation. This takes free
+generators to their extended realizations and carries the
+natural equivalence \(R_s^*\Phi_s\simeq R_s\) to one on
+diagrams over \(\Omega\). By
+Proposition~\ref{change:comodules}, graded maps between those
+realizations also extend by tensoring with \(\Omega\).
+This proves \eqref{change:adjunction} on the free generators
+over \(\Omega\), hence on all of \((\cD_h^*)_\Omega\).
+
+In either field, suppressing scalar subscripts, all cohomology
+on \(\cD_h^*\) belongs to \(\cM_h\) by \eqref{change:tower}.
+On \(\Phi\cD_+\) it has strictly negative weights by
+Lemma~\ref{change:skeleton}. This weight bound passes to
+the thick closure by exactness of weights and the long
+cohomology sequence. In \(\cM_h\) the bound forces the
+trivial top quotient to be zero, so the cohomology belongs
+to \(\cM_+\). Since \(\cD_+^*=\Phi(T)\otimes\cD_e^*\),
+untwisting gives the assertion on \(\cD_e^*\).
+
+Finally, \(P=X^\vee\otimes Z\) realizes to
+\(hX^\vee\otimes hZ\) in degree zero. The exact inclusion of
+systems detects vanishing of cohomology, so \(R_h^*P\)
+has the same concentration. Duality in \(\cD^*\) and
+\eqref{change:adjunction} give
+\[
+ \Hom_{\cD^*}(X,Z[i])
+   \simeq \Ext^i_{\cM_h}(\one,hX^\vee\otimes hZ),
+       \qquad i=1,2 .
+\]
+By \eqref{change:restricted} the second group vanishes
+and the first agrees with the unrestricted extension group
+of the unit. Tensoring with \(hX\) and pushing out by
+evaluation identifies it with \(\Ext^1_{\cM}(hX,hZ)\).
+The inverse tensors with \(hX^\vee\) and pulls back by
+coevaluation. Since realization respects these maps, the
+isomorphism is the one induced by \(R^*\). Thus
+\(Z\to\fib(u)\to X\xrightarrow{u}Z[1]\) gives
+\[
+       0\longrightarrow hZ\longrightarrow h^0\fib(u)
+         \longrightarrow hX\longrightarrow0 .
+\]
+For \(P\in\cD_+^*\), the comparison with all geometric
+Galois extensions follows from
+\cite[Corollary~16.6]{Density}.
+This proves Theorem~\ref{change:plus}.
+\qed
+
+
+
+
+
+\section{Completing a filtered object}\label{sec:completion}
+
+Return to the three elliptic motives \(F_i=\underline H_{E_i}(i)\)
+for \(i=0,1,2\) over \(\Q\). Their jump intervals are
+\([0,1],[1,2],[2,3]\). At each common endpoint,
+\cite[Corollary~7.2]{HigherCycles}
+supplies degree-one maps in \(\cD\) whose fibres realize
+all the rational extensions. Their classes span the
+geometric extensions over \(\Q_\ell\). The maps use
+the pairing \(y\mapsto e_{E_i}(-,y)\) on the source
+\cite[Equation~(2.3)]{HigherCycles}.
+Fix two rational maps \(a:F_0\to F_1[1]\) and
+\(b:F_1\to F_2[1]\) so obtained. Use the same letters
+for their images under \(\Phi\) and put \(h=h^0\).
+
+Keep \(P=\fib(b)\) fixed. We want to lift \(a\) through
+\(P[1]\to F_1[1]\). The obstruction \(b[1]a\) vanishes
+in \(\cD^*\) by Equation~\eqref{change:maps}, since
+\(F_0^\vee\otimes F_2=\underline H_{E_0}\otimes\underline H_{E_2}(1)\).
+Write \(\iota:F_2\to P\) for the inclusion. Once we
+have a lift \(\widetilde a:F_0\to P[1]\), any
+\(c:F_0\to F_2[1]\) gives another,
+\[
+                   \widetilde a+\iota[1]c .
+\]
+Both project to \(a\). Even for \(a=b=0\) the possible
+totals include \(F_1\oplus\fib(c)\). We will choose \(c\)
+so that the new fibre realizes the prescribed extension
+of \(hF_0\) by \(hP\), keeping both adjacent extensions
+and their identifications.
+The same operation joins two longer intervals.
+
+\subsection{Two intervals with a common subquotient}
+
+Work first in an enhanced stable category \(\cB\). Write
+\(\Hom_{\cB}\) for maps up to homotopy. Given a list
+\(F_0,\ldots,F_n\), a filtration on the interval \([i,j]\) is
+a diagram
+\[
+  0=P_{j+1,j}\longrightarrow P_{jj}\longrightarrow
+       P_{j-1,j}\longrightarrow\cdots\longrightarrow P_{ij}
+\]
+with identifications \(P_{uj}/P_{u+1,j}\simeq F_u\).
+The slash denotes a cofibre. The interval has length \(j-i\)
+and \(j-i+1\) grades. Its restriction to \([a,b]\subseteq[i,j]\)
+has terms \(P_{ub}=P_{uj}/P_{b+1,j}\) for \(a\le u\le b\).
+In particular \(P_{ii}=F_i\). These are the subquotient
+diagrams of Waldhausen's \(S\)-construction
+\cite[\S1.3, pp.~328--329]{traceWaldhausen}, indexed here
+from the top quotient down. In the enhancement, the
+filtration determines its coherent diagram of subquotients
+by Lurie's equivalence~\cite[Lemma~1.2.2.4]{chHA}.
+Successive restrictions agree by
+composition of pushouts, which identifies \((B/A)/(C/A)\)
+with \(B/C\) for \(A\to C\to B\).
+
+\begin{definition}\label{completion:domain}
+A \emph{partial diagram} specifies filtrations on a
+collection of intervals containing the singletons and closed
+under taking subintervals. It includes coherent identifications
+of the restrictions with the specified filtrations there.
+To \emph{fill} an interval is to extend the diagram to it
+with these identifications.
+\end{definition}
+
+Thus one may give a filtration on each maximal interval and
+identify them, with the restriction compatibilities, on their
+intersections. All fibres, cofibres and diagrams here are
+taken in the enhancement. An exact functor carries such data
+to a partial diagram, including the identifications on overlaps.
+For filtered abelian categories, Eskandari
+\cite[Theorem~3.3.1(b,c)]{hEskandariBlended} describes the
+fibres of truncation by length as torsors and gives a
+degree-two vanishing condition for surjectivity. We need the
+following individual lifting problem before taking cohomology.
+
+\begin{lemma}\label{completion:interval}
+Suppose every proper subinterval of \([i,j]\) is given and
+\(i<j\). Put \(P=P_{i+1,j}\), \(P'=P_{i+1,j-1}\), taking
+\(P'=0\) for \(j=i+1\). Write the two given triangles as
+\begin{align*}
+   F_j\xrightarrow{\iota} P\xrightarrow{\rho}P'
+                      \xrightarrow{\beta}F_j[1],\\
+   P'\longrightarrow P_{i,j-1}\longrightarrow F_i
+                      \xrightarrow{\alpha}P'[1].
+\end{align*}
+Filling \([i,j]\) relative to the given diagram amounts to
+choosing a nullhomotopy of
+\begin{equation}\label{completion:obstruction}
+              \beta[1]\alpha:F_i\longrightarrow F_j[2].
+\end{equation}
+If there is a filling, its choices up to homotopy relative
+to the diagram form a torsor for \(\Hom_{\cB}(F_i,F_j[1])\).
+\end{lemma}
+
+\begin{proof}
+Every chain of proper subintervals under inclusion lies
+in \([i+1,j]\) or \([i,j-1]\), as one sees from its
+largest member. Thus these two intervals cover all the
+restriction compatibilities. On their intersection the
+given identification makes the quotient \(P/F_j\) the
+filtered object \(P'\). Lift
+\(\alpha\) to \(\widetilde\alpha:F_i\to P[1]\), specifying
+a homotopy \(\rho[1]\widetilde\alpha\simeq\alpha\).
+Since \(P[1]\simeq\fib(\beta[1])\), the space of these lifts
+is exactly the space of nullhomotopies in
+Equation~\eqref{completion:obstruction}.
+
+Adjoin \(P_{ij}=\fib(\widetilde\alpha)\) above the filtration of
+\(P\). The homotopy gives a map of triangles
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center),>=Stealth]
+ \node (p) at (0,1.05) {\(P\)};
+ \node (q) at (2.6,1.05) {\(P_{ij}\)};
+ \node (r) at (5.2,1.05) {\(F_i\)};
+ \node (s) at (7.7,1.05) {\(P[1]\)};
+ \node (pp) at (0,0) {\(P'\)};
+ \node (qq) at (2.6,0) {\(P_{i,j-1}\)};
+ \node (rr) at (5.2,0) {\(F_i\)};
+ \node (ss) at (7.7,0) {\(P'[1]\)};
+ \draw[->] (p)--(q); \draw[->] (q)--(r);
+ \draw[->] (r)--node[above]{\(\widetilde\alpha\)}(s);
+ \draw[->] (pp)--(qq); \draw[->] (qq)--(rr);
+ \draw[->] (rr)--node[above]{\(\alpha\)}(ss);
+ \draw[->] (p)--node[left]{\(\rho\)}(pp);
+ \draw[->] (q)--(qq);
+ \draw[double] (r)--(rr);
+ \draw[->] (s)--node[right]{\(\rho[1]\)}(ss);
+\end{tikzpicture}
+\]
+Taking vertical fibres identifies the middle fibre with \(F_j\)
+via \(\iota\). Thus quotienting the new filtration by \(F_j\)
+recovers the second interval with its given identification on
+the first. Conversely a filling gives this diagram by quotienting
+by \(F_j\), hence gives the lift with its homotopy. The two
+constructions are inverse by the universal properties of fibres
+and cofibres.
+
+The fibre of \(\rho[1]\) is \(F_j[1]\). Subtracting two lifts,
+including their homotopies over \(\alpha\), gives a map from
+\(F_i\) to this fibre. Conversely \(c:F_i\to F_j[1]\) acts by
+\begin{equation}\label{completion:add}
+       \widetilde\alpha\longmapsto
+                      \widetilde\alpha+\iota[1]c
+\end{equation}
+using the nullhomotopy of \(\rho\iota\) in the triangle.
+Passing to components gives the claimed torsor.
+\end{proof}
+
+The homotopy over \(\alpha\) can distinguish two fillings.
+For example, suppose \(d:F_i\to P'\) gives a nonzero
+class \(c=\beta d\). Then \(\iota[1]c\) is nullhomotopic.
+The two lifts in Equation~\eqref{completion:add} agree in
+\(\Hom_{\cB}(F_i,P[1])\), yet the relative fillings differ
+by \(c\).
+
+
+\subsection{Prescribing the realization}
+
+Let \(h^k\) be a cohomological realization of \(\cB\) in an
+abelian category \(\cN\) with an exact weight filtration.
+Write \(h=h^0\). Suppose \(h^kF_i=0\) for \(k\ne0\) and
+\(V_i=hF_i\) is pure of weight \(w_i\), where
+\(w_0>\cdots>w_n\). We group all constituents of the same
+weight, with all their multiplicities, in one \(V_i\).
+By the long exact sequences, each filled interval realizes
+in degree zero. Its tails realize to subobjects with the
+indicated successive quotients. Applying \(W_{w_u}\) to
+these short exact sequences gives
+\[
+                W_{w_u}hP_{ij}=hP_{uj}\qquad (i\le u\le j).
+\]
+In particular realization commutes with restriction to
+subintervals.
+
+Use the following sign for the realization of a connecting map
+\(c:F_i\to F_j[1]\).
+\begin{equation}\label{completion:read}
+ r_{ij}(c)=
+ \big[\,0\longrightarrow V_j\longrightarrow h\fib(c)
+                        \longrightarrow V_i\longrightarrow0\,\big]
+ \quad\text{in }\Ext^1_{\cN}(V_i,V_j).
+\end{equation}
+When Theorem~\ref{coordinates:graph} applies, choose its
+generators and arrow bases once. For simple types \(s,t\)
+of grades \(i,j\) the \emph{direct block}
+\(\sum_{a:s\to t}a\otimes X_a\) records the matrices of
+the individual generators between their multiplicity spaces.
+One can recover it on \(hP_{ij}\), since restriction to a
+weight subquotient restricts the matrices to its grades.
+Products of generators can also act from grade \(i\) to
+grade \(j\).
+
+\begin{lemma}[Translation at the outer grades]\label{completion:translation}
+Suppose a filling of \([i,j]\) has been found. The change
+by \(c\) in Equation~\eqref{completion:add} adds
+\((h\iota)_*r_{ij}(c)\) by Baer sum to the extension
+of \(V_i\) by \(hP\), where \(P=P_{i+1,j}\).
+In arrow coordinates it adds the blocks of \(r_{ij}(c)\)
+to the direct blocks from grade \(i\) to grade \(j\).
+Every other generator entry stays fixed.
+
+Suppose \(r_{ij}\) is onto. Then any filtered object of
+\(\cN\) on this interval agreeing with the realization on
+all proper subintervals can be obtained by such a change,
+preserving the given identifications there. This assertion
+requires no choice of generators.
+\end{lemma}
+
+\begin{proof}
+Take the direct sum of the triangles for
+\(\widetilde\alpha\) and \(c\). Pull back on the quotient by
+the diagonal \(F_i\to F_i\oplus F_i\) and push out on the
+subobject by \((1,\iota):P\oplus F_j\to P\). The connecting
+map is \(\widetilde\alpha+\iota[1]c\). These maps of triangles
+give maps of short exact sequences under \(h\), since all
+the ends realize in degree zero. A map of such sequences
+identical on the subobject gives a pullback on the right,
+and one identical on the quotient gives a pushout on the
+left. This proves the Baer formula, including the plus sign.
+On the three successive quotients \(V_i,hP',V_j\) this
+is Grothendieck's action on blended extensions
+\cite[Expos\'e~IX, (9.3.6)]{hGrothSGA7}.
+In particular \(r_{ij}\) is additive.
+
+In the diagram of multiplicities the diagonal copies the
+input at grade \(i\) into both extensions. Each generator
+then gives two columns out of that grade. The second lands
+only in grade \(j\), where \((1,h\iota)\) adds its entries
+to the first. The action on \(hP\) stays fixed.
+
+For the last assertion subtract the class of the realized
+extension from that of the prescribed one, identifying
+their lower tails \(hP\). This difference maps to zero
+upon quotienting by \(V_j\). The exact sequence
+\[
+ \Hom_{\cN}(V_i,hP')\longrightarrow
+ \Ext^1_{\cN}(V_i,V_j)\xrightarrow{(h\iota)_*}
+ \Ext^1_{\cN}(V_i,hP)\longrightarrow
+ \Ext^1_{\cN}(V_i,hP')
+\]
+shows that the difference comes from a unique outer
+extension, since the first group vanishes by strictness
+of weights. Lift it by \(r_{ij}\). After this change the
+extensions are isomorphic over \(V_i\) and \(hP\).
+On quotienting by \(V_j\) the isomorphism agrees with
+the given one there, since their difference would factor
+through a map \(V_i\to hP'\). This recovers the
+identifications on both maximal proper subintervals.
+\end{proof}
+
+\begin{theorem}[Extension of a partial diagram]\label{completion:slots}
+Suppose a partial diagram in \(\cB\) satisfies
+\[
+                 \Hom_{\cB}(F_i,F_j[2])=0
+             \qquad\text{for every missing interval }[i,j].
+\]
+It extends to a filtration on \([0,n]\).
+
+Suppose also that the degree and weight hypotheses of
+Lemma~\ref{completion:translation} hold and that \(r_{ij}\)
+is onto for every missing interval. Take \(Y\in\cN\) with
+exactly the indicated weight grades. Identify its subquotients
+on the given intervals with the realized diagram, compatibly
+on overlaps. We can extend the diagram so that \(hP_{0n}\)
+is isomorphic to \(Y\) by an isomorphism inducing all those
+identifications.
+\end{theorem}
+
+\begin{proof}
+Fill the missing intervals in order of increasing length
+\(j-i\). The two shorter intervals of
+Lemma~\ref{completion:interval} are then available and
+the obstruction is zero. If \(Y\) is prescribed, apply
+Lemma~\ref{completion:translation} to the difference
+between its subquotient on \([i,j]\) and the realized
+filling. Keep the resulting identification on \([i,j]\)
+for the next steps.
+
+No interval already given can properly contain \([i,j]\).
+For the initial diagram this follows by closure under
+subintervals, and for subsequent fillings by the order
+of construction. Thus every overlap with another interval
+lies in the given boundary of \([i,j]\), where the
+filtration and its identification are preserved.
+At length \(n\) we have the required total.
+\end{proof}
+
+Under the hypotheses for prescribing \(Y\), suppose
+Theorem~\ref{coordinates:graph} applies. Then arbitrary
+direct blocks of finite support on the missing intervals,
+together with the given blocks, define such a \(Y\).
+At each step subtract the blocks of the provisional
+filling from the desired ones. If the filling has link
+entries at unwanted places, this subtraction cancels
+them as well.
+
+We can also start the induction with an interval for which
+the degree-two group might be nonzero. To include it in
+the initial diagram we need the particular obstruction in
+Equation~\eqref{completion:obstruction} to vanish.
+
+
+\subsection{Three grades with multiplicities}
+\label{sec:completion-matrix}
+
+Take one copy of each elliptic plane in Figure~\ref{fig:touching}
+and several copies of the intervening line. The two connecting
+maps form a column \((u_j)_j\) and a row \((v_j)_j\).
+To join them we need
+\[
+                         \sum_j v_j[1]u_j=0 .
+\]
+The summands can cancel. Carlson and Hain
+\cite[(12.5)--(12.8)]{hCarlsonHain} compute such a sum for a
+good unipotent variation of mixed Hodge structure with grades
+\(\Q,\Q(1)^{\oplus N},\Q(2)\) on a smooth complex variety.
+From the existence of the variation they deduce Deligne's
+relation among the corresponding cup products. Here we use
+vanishing to construct a filtered object.
+
+Use the realization above, with \(\cB\) linear over a field
+\(K\) of characteristic zero. For \(i=0,1,2\) write
+\[
+             F_i=\bigoplus_{s\in I_i}\underline s\otimes M_s,
+               \qquad V_i=hF_i ,
+\]
+using finite sets \(I_i\) and finite-dimensional multiplicity
+spaces \(M_s\) over \(K\). As above the \(F_i\) realize in
+degree zero, with \(V_i\) pure of strictly decreasing
+weights. Write the two maps in blocks
+\[
+ \begin{aligned}
+ \alpha:F_0\longrightarrow F_1[1],&\qquad
+ \alpha_{\lambda s}=\sum_{a:s\to\lambda}u_a\otimes X_a,\\
+ \beta:F_1\longrightarrow F_2[1],&\qquad
+ \beta_{z\lambda}=\sum_{b:\lambda\to z}u_b\otimes X_b .
+ \end{aligned}
+\]
+Here \(u_a:\underline s\to\underline\lambda[1]\) and
+\(X_a:M_s\to M_\lambda\), and likewise for \(b\).
+Only finitely many terms occur.
+
+\begin{proposition}\label{completion:matrix}
+The intervals \(P_{01}=\fib(\alpha)\) and
+\(P_{12}=\fib(\beta)\) extend with their given identifications
+to a filtration on \([0,2]\) if and only if, for every
+\(s\in I_0\) and \(z\in I_2\),
+\begin{equation}\label{completion:contraction}
+  \sum_{\lambda\in I_1}
+  \sum_{\substack{a:s\to\lambda\\b:\lambda\to z}}
+   (u_b[1]\circ u_a)\otimes X_b X_a=0
+     \quad\text{in}\quad
+  \Hom_{\cB}(\underline s,\underline z[2])
+                    \otimes_K\Hom_K(M_s,M_z).
+\end{equation}
+If this holds and \(r_{02}\) in~\eqref{completion:read} is
+onto, we can realize any blended extension of the two
+realized intervals. When the coordinates of
+Theorem~\ref{coordinates:graph} apply, we can prescribe the entire
+direct block from \(V_0\) to \(V_2\), including zero.
+\end{proposition}
+
+\begin{proof}
+The displayed sum is the \((z,s)\) block of \(\beta[1]\alpha\).
+A middle basis change cancels in the product. In bases of
+the outer multiplicity spaces, the mapping space from
+\(F_0\) to \(F_2[2]\) is a product over pairs of outer copies.
+Choose a path to zero for each \emph{summed} entry. Their
+product is one nullhomotopy of \(\beta[1]\alpha\), transported
+under changes of outer bases by pre- and postcomposition.
+By Lemma~\ref{completion:interval} this gives the required
+filtration, and conversely every filling gives such a path.
+
+Write \(\widetilde\alpha:F_0\to P_{12}[1]\) for the lift
+and \(\iota:F_2\to P_{12}\) for the inclusion. By
+Lemma~\ref{completion:translation} the fibre of
+\(\widetilde\alpha+\iota[1]c\) adds \(r_{02}(c)\) in
+Grothendieck's torsor of blended extensions
+\cite[Expos\'e~IX, Proposition~9.3.8]{hGrothSGA7}.
+Choose \(c\) to lift the prescribed extension minus the
+one obtained from \(\widetilde\alpha\).
+\end{proof}
+
+For an exact symmetric monoidal structure and dualizable
+\(\underline s\), the adjoint of \(u_b[1]u_a\) is
+\begin{equation}\label{completion:adjoint}
+ \one\xrightarrow{\mathrm{coev}}
+ \underline s^\vee\otimes\underline s
+ \xrightarrow{1\otimes u_a}
+ \underline s^\vee\otimes\underline\lambda[1]
+ \xrightarrow{1\otimes u_b[1]}
+ \underline s^\vee\otimes\underline z[2].
+\end{equation}
+Tensor on the left by \(\underline s\) and evaluate the first
+two factors to recover the composite in this order.
+Equation~\eqref{points:product} identifies the resulting
+class for two point maps. All middle summands contribute to
+the same target once the two outer motives are fixed.
+
+
+
+\subsection{Separated jump intervals}
+
+For two grades of classical systems with jump intervals
+\([a_i,b_i]\) and \([a_j,b_j]\), suppose we have motives
+\(F_i,F_j\) in \(\cD\) with \(F_i^\vee(b_i)\) and
+\(F_j(-a_j)\) in \(\cD_e\). Then
+\begin{equation}\label{completion:gap}
+ F_i^\vee\otimes F_j
+   \simeq F_i^\vee(b_i)\otimes F_j(-a_j)
+                         \otimes T^{\,a_j-b_i}.
+\end{equation}
+For \(b_i<a_j\) the internal Hom therefore belongs to
+\(\cD_+\). At \(b_i=a_j\) the argument only gives
+membership in \(\cD_e\). This is why we first construct
+the intervals with a common endpoint, including their
+nullhomotopies, using the original motives.
+
+\begin{corollary}[Completion over the given coefficient field]
+\label{completion:scalar}
+Take ground field \(\Q\) and a coefficient field \(K\) of
+characteristic zero. In \(\cD^*_K\) take a partial diagram
+whose grades \(F_i\) realize in degree zero to objects \(V_i\)
+of \(\cM_K\) pure of weights \(w_0>\cdots>w_n\). Suppose
+\[
+          F_i^\vee\otimes F_j\in(\cD^*_+)_K
+             \qquad\text{for every missing interval }[i,j].
+\]
+The diagram extends over \(K\), with total \(P_{0n}\)
+realizing in degree zero to an object of \(\cM_K\).
+We can prescribe this object in \(\cM_K\) with any compatible
+system of identifications as in
+Theorem~\ref{completion:slots}. Given \(\Q_\ell\hookrightarrow K\),
+write \(\cA_K\) for the Tannakian scalar extension of
+\(\cA_{\Q_\ell}\). We can instead prescribe the Galois realization
+in \(\cA_K\) with such identifications.
+
+For any integer \(d\), if all \(F_i(d)\) belong to
+\((\cD^*_e)_K\), then \(hP_{0n}(d)\in\cM_{e,K}\).
+If all \(F_i^\vee(d)\) belong to \((\cD^*_e)_K\), then
+\((hP_{0n})^\vee(d)\in\cM_{e,K}\) for the same choice
+of \(P_{0n}\).
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{change:plus} over \(K\). For every
+missing interval, Equation~\eqref{change:maps} gives
+degree-two vanishing and identifies
+Equation~\eqref{completion:read} with the degree-one
+isomorphism in systems. For Galois realization compose
+\(h^k\) with the exact functor to \(\cA_K\). Positivity
+of the internal Hom gives the isomorphism there as well.
+Theorem~\ref{completion:slots} now applies.
+
+The filtration builds the total by triangles out of
+the grades. Twisting preserves the triangles, and
+duality reverses them. Thus each hypothesis on the
+twisted grades or their duals places the corresponding
+object in \((\cD^*_e)_K\). Apply \(R^*\), which preserves
+duality and twists, and take degree zero. This proves
+the assertions on effectivity without testing any
+new composites on the dual.
+\end{proof}
+
+For prescribed matrices over \(K\), first extend coefficients.
+At a common endpoint take the required linear combinations
+of the original motivic arrows in \(\cD_K\), form their
+fibres and, where Equation~\eqref{completion:contraction}
+holds, choose the nullhomotopies there. The exact functor
+\(\Phi_K\) carries that partial diagram into \(\cD^*_K\)
+with all its specified identifications on subintervals.
+
+For rational grades with \(F_i^\vee\otimes F_j\in\cD^*_+\),
+\cite[Theorem~16.1]{Density}
+applied to \(V_i^\vee\otimes V_j\) gives rational first
+extensions in \(\cM\) spanning all the geometric ones
+over \(\Q_\ell\), including those with nonzero residues.
+Their lifts by Equation~\eqref{change:maps}
+are in \(\cD^*\). When the partial diagram itself is
+rational and we leave the missing entries free,
+Corollary~\ref{completion:scalar} with \(K=\Q\)
+gives a rational completion.
+
+
+
+
+
+\section{A lift of the given extension}\label{sec:payoff}
+
+The terms of a weight filtration in this proof run from its
+quotient of highest weight down to its subobject of lowest
+weight. The motives of the grades are sums of copies of
+the indicated elliptic or Artin motives with Tate twists.
+At any jump \(j\) at most three grades can meet, in
+order a grade of planes ending at \(j\), one of lines at
+\(j\), and one of planes starting at \(j\)
+(Figure~\ref{fig:touching}).
+
+\begin{lemma}[All contacts]\label{payoff:contact}
+For two distinct occupied weights \(w_i>w_j\), let
+\([a_i,b_i]\) and \([a_j,b_j]\) be their jump intervals.
+Then \(b_i\le a_j\). Equality occurs only in the following
+cases.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A line and a plane, in either order, with \(w_i-w_j=1\).
+\item Two planes \(H_E(d),H_{E'}(d+1)\).
+\end{enumerate}
+In \textup{(i)} there is no intervening weight. In \textup{(ii)}
+there is room only for a sum of lines of jump \(d+1\).
+In all other cases the internal Hom from the source motive
+to the target belongs to \(\cD_+\).
+\end{lemma}
+
+\begin{proof}
+The interval at weight \(w\) has endpoints
+\(\lfloor-w/2\rfloor,\lceil-w/2\rceil\).
+At even weight there are only lines, at odd weight only
+planes. This gives the list and makes the intervals with
+contact, together with individual grades, closed under
+taking subintervals.
+
+For a grade motive \(F_i\), both \(F_i(-a_i)\) and
+\(F_i^\vee(b_i)\) are effective. For a plane use the odd
+summand of the curve and its pairing into \(T\). For the
+lines use degree-zero motives of finite schemes.
+Equation~\eqref{completion:gap} now gives the last assertion
+whenever \(b_i<a_j\).
+\end{proof}
+
+\begin{theorem}[A filtered realization]\label{payoff:filtered}
+Take \(K=L,\overline{\Q}_\ell\) or \(\C\) as in
+Theorem~\ref{coordinates:graph}.
+Under the constituent and matrix hypotheses of
+Theorem~\ref{intro:lines}, there is a filtered object of
+\(\cD^*_K\) whose grades are the images of the specified
+motives with their multiplicities, and whose realization
+is concentrated in degree zero. Its Galois realization is
+isomorphic to the given representation with its weight
+filtration and the specified identifications of the grades.
+\end{theorem}
+
+\begin{proof}
+Combine all summands of each weight, using their actual
+multiplicity spaces. At adjacent occupied weights whose
+intervals touch, the required first extensions lift to
+maps of the source motive to the target motive shifted
+by one. In case~\textup{(i)} of Lemma~\ref{payoff:contact}
+use Proposition~\ref{points:lifts} with the matrix of points.
+In case~\textup{(ii)} use Corollary~7.2 of~\cite{HigherCycles},
+extended linearly. Over larger fields this use of scalar
+extension is valid because first extensions between fixed
+simple types extend by scalars in
+Theorem~\ref{coordinates:graph}. Take fibres, retaining the
+grade identifications.
+
+It remains to consider the contacts in case~\textup{(ii)}
+with a middle grade. Its two neighbors are already attached
+by point maps. By~\eqref{intro:products} and
+Proposition~\ref{completion:matrix} the composite of the two
+connecting maps is zero in degree two of the original motive
+category with coefficients extended to \(K\). Choose one
+nullhomotopy of the sum through the middle grade. By
+Corollary~7.2 of~\cite{HigherCycles}, every extension between the
+outer grades is an available correction. We can therefore
+match the given three-grade interval over both of its
+neighbors, including its entire direct block.
+Two such triples have at most one grade in common. On a
+common grade both use the specified identification.
+
+We have lifted a collection of intervals closed under
+taking subintervals. Carry these diagrams from \(\cD_K\)
+to \(\cD_K^*\) by \(\Phi_K\). By Theorem~\ref{change:plus}
+the natural equivalence \(R_K^*\Phi_K\simeq R_K\) identifies
+their realizations, including all restrictions and specified
+grade maps. At every missing interval the internal Hom is
+a positive twist by Lemma~\ref{payoff:contact}.
+Corollary~\ref{completion:scalar} extends the diagram,
+adjusting each new lift over the two shorter intervals
+to realize the given one. The final isomorphism is an
+isomorphism of filtered Galois representations inducing
+the specified identifications on every grade. The argument
+does not require or prove uniqueness of a motivic lift.
+\end{proof}
+
+For instance, number the grades
+\(H_E,T,H_E(1),T^2,H_E(2)\) from \(0\) to \(4\).
+The two tests concern the intervals \([0,2]\) and \([2,4]\).
+They share only the grade \(H_E(1)\). The interval
+\([1,3]\) has internal Hom \(T\) between its ends.
+Fill it next, then \([0,3]\) and \([1,4]\), and finally
+\([0,4]\). At every step we match the entry between the
+ends of the interval being filled.
+
+\begin{proof}[Proof of Theorems~\ref{intro:planes} and~\ref{intro:lines}]
+The category \(\cD^*_K\) has realization in classical systems
+over \(K\) by Theorem~\ref{change:plus}. Taking degree zero
+in Theorem~\ref{payoff:filtered} proves the assertion of
+origin. If there are only planes, weight parity excludes
+case~\textup{(i)}, and there is no triple in
+case~\textup{(ii)}. Thus the matrix test is empty.
+
+When \(a_i\ge0\) for all \(i\), all the chosen grade motives
+are effective. The effectivity assertion of
+Corollary~\ref{completion:scalar} puts the total in the
+subcategory generated by untwisted relative homologies
+under sums and subquotients. If every \(b_i\le0\) the dual
+grades have this property, so the assertion of
+Corollary~\ref{completion:scalar} for the dual of the same
+total gives the cohomological bound.
+
+Conversely, the Hodge indices of relative cohomology
+are nonnegative, by the sequence of the pair and
+Deligne's bounds~\cite[Theorem~8.2.4(i) and
+Proposition~8.3.9]{hDeligneHodgeIII}. Duality gives nonpositive
+indices for homology. Strictness of the Hodge filtration
+\cite[Theorem~2.3.5(iii)]{hDeligneHodgeII} makes
+the associated graded of the de~Rham fibre an exact
+graded tensor functor. It stays exact on extension of
+scalars, so the bounds pass also to new subquotients.
+Galois realization is fully faithful
+with image closed under subquotients over \(\Q_\ell\)
+\cite[Corollary~2.2]{Density}.
+By Deligne and Milne's criterion
+\cite[Proposition~2.21(a)]{hDeligneMilne} the group map
+is faithfully flat. Flatness and surjectivity persist
+after scalar extension to \(K\), so realization there
+is still fully faithful with image closed under subquotients.
+Any system realizing the given representation consequently
+has the indicated simple constituents.
+The bounds therefore apply to each of their jumps.
+\end{proof}
+
+For a nonzero object of the theorem put \(a=\min a_i\) and
+\(b=\max b_i\). With no restriction on the sign of the twist,
+\(V(n)\) is homologically effective exactly for \(n\ge-a\),
+and \(V^\vee(n)\) exactly for \(n\ge b\). No wider interval
+is needed to carry the nonsplit parts of \(V\). In the
+six-dimensional example of Section~\ref{sec:intro}
+the least twists are \(0\) and \(3\) for every \(x,y\).
+The rank needed over \(\Q\) can still vary.
+
+
+\Needspace{16\baselineskip}
+\part{Rational systems and their subquotients}\label{part:d1}
+
+\section{Subquotients and coefficients of paths}\label{sec:paths}
+
+We now seek one rational source for a whole family. To
+understand what its copies can supply, consider three vertices. Let \(a:s\to t\),
+\(b:t\to z\) and \(c:s\to z\) be three arrows. On one copy of
+each vertex set \(X_a=X_b=X_c=1\). Both routes from \(s\) to \(z\)
+act nontrivially. Yet every subquotient of every sum of copies
+satisfies \(X_c=X_b X_a\). We cannot obtain the diagram with
+the same two successive extensions and \(X_c=0\). To separate
+these diagrams we must keep track of linear relations between
+the actions of \emph{all} paths with given ends. Compare
+the two paths of length two in the example of Jara,
+Merino and Navarro~\cite[Example~3.2]{jmnPath}.
+
+\subsection{A criterion by matrix coefficients}
+
+For the passage between quiver representations and
+comodules we follow the description by Chin, who credits
+joint work with Kleiner and Quinn
+\cite[\S5.3, Proposition~19]{pChin}, \cite{hCKQ}.
+Let \(K\) be a field. Use any quiver in
+which arrows strictly decrease an integer weight. We consider
+finite-dimensional representations with only finitely many
+nonzero arrow maps. The graph itself may have infinitely many
+arrows even between two vertices. Let \(p=a_1\cdots a_j\) mean
+that the arrows are traversed in the order written. On the
+multiplicities \(M_s\) put
+\[
+ X_p=X_{a_j}\cdots X_{a_1},\qquad X_{e_s}=1_{M_s},
+\]
+where \(e_s\) is the empty path at \(s\). For \(m\in M_s\) and
+\(\lambda\in M_z^\vee\) record a \emph{single} vector
+\begin{equation}\label{paths:coeff}
+ c_{\lambda,m}=\sum_{p:s\to z}\lambda(X_pm)\,p .
+\end{equation}
+The sum is finite. Strict weight decrease bounds the length
+by the number of occupied vertices, and the maps that occur
+use finitely many arrows. Denote the span of these vectors
+for all end pairs and all \(m,\lambda\) by \(C(M)\).
+In the three-vertex example the \(s,z\) component is the line
+\(K(ab+c)\).
+
+Chin~\cite[\S2.1]{pChin} traces the use of coefficient
+spaces of comodules to J.~A.~Green. For a single source,
+the criterion below is the field case of Nguyen Dai
+Duong and Phùng H\^o Hai~\cite[Lemma~1.1.7]{rankDH}.
+
+\begin{proposition}[Recovery by subquotients]\label{paths:recovery}
+Let \((D_i)\) be any family of representations of this quiver.
+Then \(M\) is a subquotient of a finite direct sum of copies of
+members of the family if and only if
+\[
+                         C(M)\subseteq\sum_i C(D_i).
+\]
+For representations of an affine group scheme over \(K\) the
+same criterion holds with the ordinary matrix coefficients
+in its coordinate algebra.
+\end{proposition}
+
+\begin{proof}
+Let \(C\) be the vector space with basis the
+paths. Make it a coalgebra by cutting a path at every vertex
+along it, including its ends,
+\[
+       \Delta p=\sum_{p=uv}u\otimes v,\qquad
+       \epsilon(p)=
+       \begin{cases}1 & p\ \text{empty},\\0 & \text{otherwise}.\end{cases}
+\]
+Two successive cuts enumerate the decompositions into three
+pieces in either order. The left coaction on
+\(M=\bigoplus_s M_s\) is
+\(\rho(m)=\sum_{p\text{ starting at }s}p\otimes X_p m\) for
+\(m\in M_s\). Indeed \(X_{uv}=X_v X_u\).
+Conversely the empty paths in a coaction give orthogonal
+projections, the single arrows give maps between their images,
+and coassociativity determines every longer coefficient.
+In particular the comodule and quiver subobjects agree.
+
+Now \eqref{paths:coeff} gives exactly the coefficients
+of this coaction, allowing inputs and output functionals
+supported at individual vertices. Apply the coefficient
+criterion of~\cite[Lemma~30.2]{Density}
+to the coalgebra with coproduct reversed, viewing the same
+objects as right comodules. For an affine group scheme
+apply that lemma to its coordinate coalgebra.
+\end{proof}
+
+\begin{corollary}[Descent of membership]\label{paths:descent}
+For a neutral Tannakian category over \(K\), take the full
+subcategory of subquotients of finite direct sums from a family
+\(\mathcal F\). An object of the original category belongs to
+this subcategory if and only if it does so after any one field
+extension, using the extended family and allowing new
+subquotients.
+\end{corollary}
+
+\begin{proof}
+Apply the descent assertion of the same lemma to the
+group of a fibre functor. For the original family, the
+span of its coefficients extends by tensoring. Inclusion
+of the coefficients of an object defined over \(K\)
+descends by faithful flatness.
+\end{proof}
+
+This applies both to all classical objects and to the family of
+untwisted relative homologies. In using it across two categories
+we must know that subquotients in the target are computed in
+the scalar extension of the source. For the Galois
+realization of classical systems this follows from
+\cite[Theorem~2.1 and
+Corollary~2.2]{Density},
+as in Section~\ref{sec:payoff}.
+
+\subsection{When maximal paths suffice}
+
+For a finite graph as above, suppose that the only imposed
+relations are the vanishing of specified paths. Call a path
+\emph{surviving} if it contains none of these as a subpath.
+Among those paths call one maximal if it admits no surviving
+one-arrow extension at either end. An isolated vertex can
+therefore contribute an empty maximal path. E.~L.~Green
+and Schroll~\cite[\S4, before Lemma~4.1]{hGreenSchroll}
+observe that the maximal paths are a basis of the socle
+of a monomial algebra as a bimodule.
+
+\begin{corollary}\label{paths:maximal}
+A family of diagrams satisfying these relations generates
+all such diagrams by finite sums and subquotients if and only
+if, for each pair \(s,z\), the tuples
+\[
+                      (X_p(D_i))_i,\qquad
+      p:s\to z \ \text{maximal surviving},
+\]
+are linearly independent.
+\end{corollary}
+
+\begin{proof}
+The surviving paths are a basis of the quotient path algebra,
+with multiplication given by composition when the result
+survives and by zero otherwise. Its action on the family must
+be faithful, since a relation on the family persists on every
+subquotient and the regular module has faithful action.
+This proves necessity.
+
+Any nonzero common annihilator ideal contains a nonzero
+combination of paths with common ends, by multiplication by
+vertex idempotents. Extend the combination at either end by
+arrows as long as the result is nonzero. The process stops by
+weight decrease and finiteness. For any one further extension
+the surviving terms are still distinct paths. Thus every path
+in the final combination is maximal, contrary to independence.
+The algebra therefore acts faithfully on the family. Finitely
+many evaluations of its elements on vectors in members of the
+family suffice for faithfulness, by finite dimensionality. These
+evaluations embed the regular module into a finite sum of
+members. Every finite-dimensional module is a quotient of
+a finite sum of regular modules.
+\end{proof}
+
+For the three vertices above, adjoin a diagram on \(s,z\)
+with \(X_c=1\). Across the two diagrams, the actions of
+the maximal paths \(ab\) and \(c\) now give the independent
+vectors \((1,0)\) and \((1,1)\). Together the diagrams
+supply every representation of this quiver by finite sums
+and subquotients.
+
+In particular, on a finite list of arrows between elliptic
+planes, with no intervening lines, this gives a test
+using maximal paths. Equation~\eqref{matrix:kernel}, on
+the other hand, can relate \emph{linear combinations}
+of paths. We next identify the coefficients allowed
+by all these relations simultaneously.
+
+
+
+\subsection{Point relations along a path}\label{sec:matrix-paths}
+
+For each path mark every pair of successive arrows of
+weight drop one with a line in the middle and planes at the
+two ends. Two marks can share an end plane but never an
+arrow. Group paths by keeping every unmarked arrow and
+replacing each marked pair by its two outer vertices
+\(s_i,z_i\), recording the position of the replacement.
+The spaces of those pairs are \(P_K(s_i,z_i)\). The
+grouping uses the original length, counting a marked pair
+as two arrows.
+
+\begin{lemma}[Coefficients satisfying the point relations]
+\label{matrix:coeff}
+If a diagram satisfies~\eqref{intro:products}, the part of
+each coefficient~\eqref{paths:coeff} in such a group belongs
+to
+\begin{equation}\label{matrix:all}
+                    \bigotimes_i Z_K(s_i,z_i)
+\end{equation}
+in the indicated positions, with the fixed unmarked arrows
+inserted between them. Conversely this property on just the
+length-two coefficients of the given diagram between the two
+outer weights gives~\eqref{intro:products}.
+\end{lemma}
+
+\begin{proof}
+Varying a middle line and its arrows in a marked position
+leaves the classification of the other positions unchanged.
+Fix the outside letters at a mark and let \(X_u,X_v\)
+be the actions before and after it. The sum obtained by
+applying \(c_{s_i,z_i}\) in that position is
+\[
+       \sum_{\Lambda,a,b} (u_b[1]u_a)\,
+                          \lambda(X_v X_b X_a X_u m)=0
+\]
+by~\eqref{intro:products}. Thus the grouped coefficient
+is in the kernel of each individual composition map
+tensored with the identity on the remaining positions.
+Split each \(P(s_i,z_i)\) into its kernel and a complement.
+In the tensor product the only summand surviving all these
+kernel conditions is~\eqref{matrix:all}.
+Taking \(u,v\) empty and varying \(m,\lambda\) proves the
+converse, since matrix entries separate linear maps.
+\end{proof}
+
+Return to the five weights in the example of
+Section~\ref{sec:payoff}, and allow several copies of the
+plane \(t\) common to the two tests. Write \(s,z\) for
+the end planes. Insert
+\(\operatorname{id}_{M_t}=\sum_i e_i e_i^\vee\)
+using a basis and its dual. For a fixed input \(m\)
+and output functional \(\lambda\) this gives the
+grouped coefficient as a sum \(\sum_i\xi_i\otimes\eta_i\).
+The matrix entry of~\eqref{matrix:kernel} at \(m,e_i^\vee\)
+is \(\xi_i\in Z_K(s,t)\). The entry for the second pair
+at \(e_i,\lambda\) is \(\eta_i\in Z_K(t,z)\).
+Thus the two relations hold even when the coefficient
+is not a single pure tensor.
+
+The space in~\eqref{matrix:all} is spanned over \(K\) by
+products of rational kernel vectors. For each such product
+we can choose the nullhomotopies over \(\Q\), before we
+take \(K\)-linear combinations of the resulting coefficients.
+
+
+
+\section{One rational system for a finite range}
+\label{sec:payoff-finite}
+
+For mixed Tate motives over \(\Z\), Brown
+\cite[Theorem~1.1 and its consequence on p.~950]{hBrownTate},
+\cite[\S3, p.~308]{hBrownPeriods}
+gives a common source up to Tate twist. It is the coordinate
+ring of a motivic path torsor on \(\mathbf P^1\setminus\{0,1,\infty\}\).
+Here we seek a finite-dimensional source for a specified
+range of elliptic extensions.
+
+The lift in Theorem~\ref{payoff:filtered} uses the field of
+the input. We next construct rational systems before choosing
+the multiplicities or the matrices. In particular a single
+system will suffice for every representation in the following
+range, even when the matrix entries are transcendental
+over \(\Q\).
+
+\begin{theorem}[Uniform generation at a prime]\label{payoff:finite}
+Fix a prime \(\ell\), a finite list of rational elliptic and
+line types with specified twists, and a finite set \(B\) of
+finite places. There is a rational classical system \(D\)
+with constituents on the list such that the following holds
+over every coefficient field \(K\) of
+Theorem~\ref{payoff:filtered}. Take diagrams on the list
+satisfying~\eqref{intro:products} whose local weight filtrations
+split as Weil--Deligne pairs outside \(B\).
+Each is a subquotient of a finite sum of copies of the
+realization of \(D_K\).
+The point blocks of \(D\) themselves satisfy~\eqref{intro:products}.
+If all jumps on the list are nonnegative \(D\) can be taken
+homologically effective. If all are nonpositive \(D^\vee\)
+can be taken homologically effective.
+\end{theorem}
+
+The fixed exceptional set bounds the space of input
+coefficients. We do not impose it on the auxiliary system
+\(D\). For example, return to the two routes of
+Section~\ref{sec:paths} on three elliptic planes.
+Let \(a,b\) be the arrow coordinates of two consecutive
+rational extensions. A rational filling gives
+a coefficient \(ab+\gamma\), where \(\gamma\) is a
+combination of direct arrows over \(\Q_\ell\), even
+including links outside \(B\). Coefficients of rational
+two-grade systems already span the space of such \(\gamma\).
+We recover \(ab\) by subtraction in the span of the
+coefficients, leaving the rational systems unchanged.
+
+\subsection{Prescribing the terms of greatest length}
+
+Choose the arithmetic generators and arrow bases over
+\(\Q_\ell\), using point bases defined over \(\Q\) in drop
+one. At any pair of vertices, the classes of rational arrows
+in the stable category span the whole first extension space
+over \(\Q_\ell\). At contact this follows from
+Proposition~\ref{points:lifts} and
+Corollary~7.2 of~\cite{HigherCycles}. At separated ends use
+Theorem~16.1 of~\cite{Density} on the internal Hom and lift its
+rational extension classes by~\eqref{change:maps}.
+The contact arrows come from \(\cD(\Q)\).
+At separated ends the proof supplies arrows in \(\cD^*\).
+
+Take a sequence of decreasing weights from the list. At
+each unmarked step take a rational arrow with its two
+vertex models, and at each marked pair a rational tensor
+\(\xi\in Z(s,z)\), using the grouping in
+Lemma~\ref{matrix:coeff}. Thus a mark replaces two point
+steps with all allowed middle lines, and we have left no
+unmarked pair of consecutive point steps through a line.
+A rational arrow can have several \(\Q_\ell\)-coordinates
+in the chosen basis. Its ends, and hence the marked
+positions, stay the same.
+
+For a marked pair write \(\xi=\sum_i a_i\otimes b_i\)
+with \(a_i,b_i\) through the same line \(\Lambda_i\) in
+each summand. At that middle weight put
+\(\bigoplus_i\underline\Lambda_i\), allowing repetitions.
+Use the column of lifts of the \(a_i\) and the row of
+lifts of the \(b_i\). At each other weight put one copy of
+the indicated motive. Now the three-grade obstruction is
+\(c_{s,z}(\xi)=0\) over \(\Q\). Take a rational filling
+by Proposition~\ref{completion:matrix}. A zero tensor can
+be omitted.
+
+This prescribes all consecutive steps and fills all
+nonconsecutive contacts, by Lemma~\ref{payoff:contact}.
+Apply the rational part of Corollary~\ref{completion:scalar}
+in \(\cD^*\) to the remaining intervals. The realized
+total \(D'\) is a rational classical system with the
+desired effectivity bounds. Its point blocks satisfy
+the matrix test. Indeed weight drop one can occur only
+on consecutive grades, and every two such steps with
+a line in the middle have already been treated together.
+
+If the length is \(j\), with each mark counting twice,
+the coefficient from the first to the last copy in
+\(D'_\ell\) has length-\(j\) part equal to the indicated
+product of arrows and tensors. A path of this length visits
+every weight. Summing over middle copies contributes exactly
+\(\sum_i a_i\otimes b_i\) at each mark. Different marks
+may meet at a plane, where the multiplicity is one and
+the two contributions multiply. Every unprescribed entry
+skips at least one weight and can enter only shorter paths.
+
+\subsection{Subtracting the shorter paths}
+
+\begin{proof}[Proof of Theorem~\ref{payoff:finite}]
+At first keep all finite places available over \(\Q_\ell\).
+For each length \(j\) take the direct sum over path groups
+of the spaces~\eqref{matrix:all}, inserting the remaining
+arrows in their positions. We show that this entire space
+lies in the span of coefficients of rational systems
+satisfying the point test, with the indicated vertices
+and effectivity bounds.
+
+For \(j=0\) use the pure vertices. For \(j>0\), the
+construction above spans the space at length \(j\).
+Indeed rational kernel vectors suffice at the marks,
+and the unmarked arrows are spanned by the realizations
+of rational lifts. The coefficients thereby obtained
+contain no longer paths. By Lemma~\ref{matrix:coeff}
+\emph{each shorter part} belongs to the corresponding
+space for its length, since the constructed systems
+satisfy the point test. Subtract these parts using the
+induction hypothesis.
+
+Now keep only the finite arrows and the links in \(B\).
+There are finitely many such arrows on the list by
+Theorem~\ref{coordinates:graph} and the local and finite
+extension dimensions. Only finitely many paths remain.
+Intersect their span with the sum of the spaces just
+treated, and apply the result to a basis of the
+intersection. Finitely many rational systems suffice.
+Take \(D\) to be their direct sum. The point test passes
+to this sum.
+
+Kernels of the rational composition maps and intersections
+of vector subspaces commute with scalar extension. So the
+same \(D\) works over \(K\). By Lemma~\ref{matrix:coeff}
+all coefficients of an input diagram lie in the indicated
+intersection after extending scalars. By
+Proposition~\ref{paths:recovery} the diagram is the
+claimed subquotient. As in the proof of
+Theorem~\ref{intro:planes} in Section~\ref{sec:payoff},
+subquotients of the realized \(D_K\) lift to subquotients
+of classical systems over \(K\).
+\end{proof}
+
+
+
+
+\section{The least rank of a rational source}
+\label{sec:rank}
+
+We return to the three elliptic grades of the introduction.
+We ask for the least rank of a rational source for one
+representation. We keep the two neighboring extensions
+fixed and vary the entry between the outer grades.
+The source need only recover the \emph{unmarked} middle
+term, without any prescribed identification of its grades.
+
+Write \(H=H_E\) for an elliptic curve over \(\Q\), and put
+\(s=H,\ t=H(1),\ z=H(2)\). Let \(U\) be the Kummer
+extension of \(\one\) by \(T\) given by \(2\). Take
+\[
+       M_0=H\otimes\Sym^2 U,\qquad N=\ker(M_0\to s),
+       \qquad i:z\lhook\joinrel\longrightarrow N .
+\]
+There is an explicit pair for the factor \(\Sym^2 U\).
+Dupont and Fresán~\cite[Theorem~2.13 and Remark~2.14]{hDupontFresan}
+give a motivic form of Beilinson's construction with paths.
+At parameter \(1/2\), dualizing gives
+\[
+ \Sym^2 U\simeq
+ H_2\bigl(\mathbf G_m^2,\{v=1\}\cup\{w=1\}\cup\{vw=2\}\bigr).
+\]
+
+The two neighboring extensions of \(M_0\) are nonsplit.
+Indeed, in the symmetric square a translation
+\(v\mapsto v+h\) of a lift of \(1\) gives \(v^2\mapsto
+v^2+2vh+h^2\). For \(u\in T\) the same translation
+sends \(vu\) to \(vu+hu\). Thus the two classes before
+tensoring are twice the class of \(U\) and the Tate
+twist of that class. It is nonzero by the valuation
+of \(2\). Tensoring with \(H\) preserves nonsplitting
+by the retraction \(\tr/2:\End H\to\one\).
+
+Since \(s^\vee\otimes z\simeq T\otimes H\otimes H\)
+is a positive twist, the comparison of
+\cite[Theorem~16.1]{Density}
+and the dimension in Proposition~\ref{coordinates:dimensions}
+give two independent rational classes
+\(c,d\in\Ext^1_{\cM(\Q)}(s,z)\) satisfying the finite condition.
+Let \(L/\Q_\ell\) be finite. For \(x,y\in L\) let \(M_{x,y}\)
+be the middle term of
+\begin{equation}\label{rank:translate}
+       [M_0] + i_*(xc+yd)\quad\text{in }
+                \Ext^1_{\cM(\Q)_L}(s_L,N_L).
+\end{equation}
+Here \([M_0]\) denotes the extension of \(s\) by \(N\),
+extended by scalars. The pushout modulo \(z\) is unchanged.
+
+\begin{proposition}\label{rank:triple}
+The least rank of a rational system \(D\in\cM(\Q)\) for which
+the Galois realization of \(M_{x,y}\) is a subquotient of a
+finite sum of copies of \(D_\ell\otimes L\) is
+\[
+             4+2r,\qquad r=\dim_\Q\langle1,x,y\rangle_\Q.
+\]
+At this rank a subobject of a single copy suffices.
+\end{proposition}
+
+\begin{proof}
+Use a rational basis \(1,\beta_1,\ldots,\beta_{r-1}\)
+of the span in the statement. Expand
+\[
+             xc+yd=h_0+\sum_{j=1}^{r-1}\beta_j h_j .
+\]
+The \(h_j\) for \(j\ge1\) are linearly independent rational
+classes. Indeed the two coordinate rows of \(x,y\) on this
+basis together with the row of \(1\) span \(\Q^r\).
+Let \(M'\) represent \([M_0]+i_*h_0\). Form the
+rational extension of \(s^r\) by \(N\) with columns
+\[
+                  [M'],\ i_*h_1,\ldots,i_*h_{r-1}.
+\]
+Over \(L\) pull back along the injection with column
+\((1,\beta_1,\ldots,\beta_{r-1})^{\mathsf t}\).
+This gives~\eqref{rank:translate} as a subobject of the
+desired rank-\((4+2r)\) source.
+
+The lower bound will count \(r-1\) independent direct
+extensions and a nonzero action of the square of the radical.
+Take any rational source \(D\) as in
+the statement. By one-prime density the subquotient
+presentation lifts to \(\cM(\Q)_L\)
+\cite[Corollary~2.2]{Density}.
+Use Betti matrix coefficients in the coordinate algebra
+of the rational tensor group of \(\cM(\Q)\). Write \(C=C(D)\)
+for the span of the coefficients of \(D\).
+All coefficients of \(M_{x,y}\) belong to \(C\otimes_\Q L\)
+by Proposition~\ref{paths:recovery}, regardless of the
+basis in which the subquotient was presented.
+
+Split the underlying rational vector spaces of \(M'\) and
+of the extensions \(P_j\) representing \(h_j\), compatibly
+with the identified grades. In these bases the action
+matrix on \(M_{x,y}\) agrees with that of \(M'\) except
+in the block from \(s\) to \(z\). There one adds the
+sum with weights \(\beta_j\) of the corresponding blocks
+of \(P_j\). This follows either by the column construction
+above or by taking the Baer sum in~\eqref{rank:translate}.
+Reduce these entries modulo \(C\). Independence of \(1\)
+and the \(\beta_j\) shows that every coefficient of \(M'\)
+and every off-diagonal coefficient of each \(P_j\) lies
+in \(C\). The diagonal coefficients were already present
+in \(M'\).
+
+Work now over the finite algebra \(A=C^\vee\). All these
+systems give \(A\)-modules, and \(D\) is faithful
+\cite[Lemma~2.13]{hDeligneMilne}. Denote
+the modules by the same letters. Write \(J\) for the radical
+of \(A\). Let \(a,b\) be the multiplicities of \(s,z\)
+in \(D\). Their blocks in \(A/J\) are full rational matrix
+algebras by absolute simplicity. Lift one rank-one idempotent
+from each block to \(e,f\), respectively. For the relation of first
+extensions to the ordinary quiver compare
+\cite[Chapter~II, \S3 and Chapter~III, Lemma~2.12]{rankAssem}.
+For left modules with these two split blocks the calculation
+of~\cite[proof of Theorem~30.1]{Density}
+gives
+\[
+      r-1\le \dim_\Q\Ext^1_A(s,z)
+           =\dim_\Q(fJe/fJ^2e),\qquad
+      \dim_\Q fAe\le ab .
+\]
+The first inequality follows from the independent \(P_j\).
+For the last, \(fAe\) acts faithfully from \(eD\) to \(fD\),
+of dimensions \(a,b\).
+
+The additional dimension comes from \(fJ^2e\). Indeed
+\(JM'\subset N\) maps onto \(t=N/z\) because \(M'/z\)
+is nonsplit. Since \(N\) is also nonsplit, this forces
+\(JM'=N\), and hence \(J^2M'=JN=z\).
+The submodule \(AeM'\) surjects onto the simple top
+and thus equals \(M'\) by Nakayama's lemma. Consequently
+\(fJ^2 e M'=f z\ne0\). We obtain \(ab\ge r\).
+For \(r=1,2,3\) this implies \(a+b\ge r+1\).
+The constituent \(t\) also occurs in \(D\). All three have
+rank two, which gives the asserted lower bound.
+\end{proof}
+
+In particular \(M_{x,y}\) has a rational model of its own
+rank exactly when \(x,y\in\Q\). Its two adjacent middle
+terms have rational models for every \(x,y\).
+The role of \(1\) in the span is visible if we replace
+\(U\) by \(\one\oplus T\) in the construction. Take
+\(y=0\) and \(x\notin\Q\). The middle plane now splits off.
+Rescaling the top identifies the remaining unmarked
+extension \(xc\) with \(c\), giving a rational model
+of rank six.
+
+
+
+\section{Rational systems and realization on the curve}
+\label{sec:payoff-descent}
+
+\subsection{Keeping the given system}
+
+Suppose a rational simultaneous system \(Y\) is given,
+including its period matrices. A condition that allows us
+to use one prime is \emph{joint density} on \(Y\) and
+classical comparison objects. Concretely, in a full
+neutral Tannakian category of systems containing these
+objects, the Galois closure on their direct sum at that
+prime must equal the simultaneous Betti group image after
+scalar extension. This concerns the direct sum even when
+density on each summand separately is known.
+
+\begin{theorem}[Rational simultaneous realization]
+\label{payoff:simultaneous}
+Suppose \(Y\) belongs to a full neutral Tannakian category
+of rational systems containing \(\cM(\Q)\), with Betti
+fibre functor and compatible exact geometric Galois
+realizations. At some prime \(\ell\), suppose the
+constituents and point matrices of \(Y_\ell\) satisfy
+Theorem~\ref{intro:planes} or~\ref{intro:lines}.
+Take any list containing these constituents and any
+finite \(B\) containing the link support. Let \(D\)
+be as in Theorem~\ref{payoff:finite} for these choices.
+Then \(Y\) belongs to \(\cM(\Q)\) if and only if joint
+density holds at \(\ell\) on \(Y\oplus D\).
+In that case the same necessary and sufficient jump
+bounds hold for \(Y\) over \(\Q\).
+
+For a sufficient test of joint density, assume in addition
+that the geometric Galois realizations induce the weight
+filtrations of the ambient category. Require the joint
+filtered section presentations in weight levels of
+\cite[Proposition~2.4]{Density}
+on one arithmetic for the unit and the tensor words in
+\(Y\oplus D,T\) and their duals. For each such system
+the rational identification of its horizontal form with
+its de~Rham space must give the prescribed filtrations
+and period maps at all places simultaneously.
+\end{theorem}
+
+\begin{proof}
+Let \(\Pi\) be the group of the Betti fibre on the
+given ambient category. On every classical system,
+including finite sums, the image of \(\Pi\) is contained
+in the image of the classical Betti group. Over \(\Q_\ell\)
+it contains the Galois image and thus its closure, which
+is the whole classical image
+\cite[Theorem~2.1]{Density}.
+Hence the two rational images agree. In particular an
+ambient subquotient of a classical system is classical.
+If \(Y\) is classical, applying this argument to \(Y\oplus D\)
+gives joint density.
+
+Conversely, present \(Y_\ell\) as a subquotient of a sum
+of copies of \(D_\ell\). Joint density makes the subspaces
+and the isomorphism to \(Y_\ell\) equivariant for
+\(\Pi_{\Q_\ell}\). By Corollary~\ref{paths:descent} we
+obtain a rational subquotient presentation by copies of
+\(D\), respecting all the original comparison maps.
+Thus \(Y\) is classical. We can now repeat the argument
+with the list restricted to the actual constituents of
+\(Y_\ell\), since joint density holds for the new source
+too. The jump bounds give effectivity of this source or
+of its dual. Necessity already follows at \(\ell\).
+For the sufficient condition on tensor words
+apply~\cite[Proposition~2.4]{Density}.
+\end{proof}
+
+For an example take the weight-zero line of
+\cite[example following Proposition~2.4]{Density}
+and tensor it with \(T\) to form \(Y\). In the indicated
+bases \(Y\) has all the Galois actions and finite comparisons
+of \(T\), with the Betti to de~Rham comparison at infinity multiplied by two.
+On either line the infinite cyclotomic image is Zariski
+dense in \(\mathbf G_m\). On their sum its closure is
+diagonal. Were the Betti tensor group image diagonal,
+the two lines would be isomorphic as systems. Already
+one finite comparison and the one at infinity rule this
+out. Separate density on each summand thus fails to
+detect the obstruction for the given \(Y\).
+
+\subsection{When the original variety suffices}
+
+In a rational system of the theorem consider a nonzero
+extension \(e\) of the unit by a strictly negative
+coefficient \(V\), with the whole middle term classical.
+Let \(U\subseteq V\) be the least subobject such that
+\(e\) splits modulo \(U\). Allow the variety to vary,
+and allow any map of systems from the cycle coefficient
+to \(V\). The least higher Chow degree is then
+\(-1\) minus the lowest weight of \(U\)
+\cite[Theorem~1.1]{Degree}.
+To use the same cycle in both directions there is an
+additional condition on an extension of Nori motives
+\cite[Theorem~20.2]{Degree}.
+The completion in \(\cD^*\) supplies a classical
+realization. A filling there need not have been produced
+in the original category of geometric motives.
+
+For two planes at a contact, duality gives a unit extension
+by \(H_E\otimes H_{E'}\). Every rational class of this kind
+has a two-way realization in higher Chow degree one on
+\(E\times E'\) itself, with fixed inclusion and projection
+(Theorem~1.1 of~\cite{HigherCycles}).
+
+\subsection{Logarithmic connections}
+
+Let \(\cC_\Q\) denote the category of logarithmic connections
+with complex coefficients algebraic at infinity on the arithmetic tensor curve,
+marked at infinity and at any finite set of finite orbits.
+In its graded fibre the connection of a diagram of closed
+forms \(a\) has matrix \(\alpha=a-h(a^2)\), with \(h\)
+the homotopy supported at infinity
+\cite[Theorem~11.2]{Log}.
+The correction gives flatness without changing any finite
+entry. It does not determine the closed entries between
+nonconsecutive grades. We can now give geometric origin
+to those entries along with all the others.
+
+Write \(\rho_\ell\) for the functor of Galois realization
+at \(\ell\), with scalar extension as indicated.
+
+\begin{theorem}\label{payoff:curve}
+For any prescribed admissible price take one marked
+arithmetic as in~\cite[Proposition~14.1]{Density}.
+Fix \(\ell\),
+\(\iota:\overline{\Q}_\ell\hookrightarrow\C\), and a mixed
+tensor equivalence \(\Psi_\Q\) as there. The composite
+\[
+  \cM(\Q)_\C \xrightarrow{\ \rho_\ell\ } \cA_\C
+                   \xrightarrow{\ \Psi_\Q\ }\cC_\Q
+\]
+is fully faithful with image closed under subquotients.
+Its image contains every logarithmic connection whose
+graded factors are the images of the elliptic types of
+Theorem~\ref{intro:planes}. With the additional line types
+it contains every such connection satisfying
+\eqref{intro:products} in the point coordinates transported
+by this composite. The same jump tests determine membership
+in the images of the two untwisted categories.
+\end{theorem}
+
+\begin{proof}
+The assertion for \(\rho_\ell\) follows by the scalar
+extension argument in Section~\ref{sec:payoff}.
+The second functor is an equivalence. For a given finite diagram take the
+inverse image under \(\Psi_\Q\). The conditions on the
+grades and the two adjacent point blocks are precisely those
+used in Theorem~\ref{payoff:filtered} with \(K=\C\).
+The proof of the bounds is unchanged.
+\end{proof}
+
+The point coordinates are the images of Kummer classes
+under the chosen comparison. Harmonic dimensions do
+not specify them. Even fixing every finite local pair
+leaves freedom at infinity~\cite[Section~85.3]{Mixed}.
+For the calibrated point map and its height pairing see
+\cite[Equation~(1.1)]{Heights}.
+
+In passing from the curve to algebraic pairs,
+Theorems~\ref{payoff:filtered} and~\ref{payoff:finite}
+retain even the arrows skipping arbitrarily many grades.
+Here the geometry of each simple piece was given.
+The Fontaine--Mazur problem asks us to find that geometry
+from the arithmetic hypotheses alone.
+
+
+\bookmarksetup{startatroot}
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{rankAssem}
+Ibrahim Assem, Daniel Simson, and Andrzej Skowro\'nski, \emph{Elements of the
+  representation theory of associative algebras. {Vol.~1}. {Techniques} of
+  representation theory}, London Mathematical Society Student Texts, vol.~65,
+  Cambridge University Press, Cambridge, 2006.
+
+\bibitem{chAyoub}
+Joseph Ayoub, \emph{Anabelian presentation of the motivic {Galois} group in
+  characteristic zero}, Forum Math. Sigma \textbf{14} (2026), e139, 251 pp.
+
+\bibitem{dgmBBD}
+A.~A. Beilinson, J.~Bernstein, and P.~Deligne, \emph{Faisceaux pervers},
+  Analyse et topologie sur les espaces singuliers, {I} ({Luminy}, 1981),
+  Ast\'erisque, vol. 100, Soci\'et\'e Math\'ematique de France, Paris, 1982,
+  \href{https://www.numdam.org/item/AST_1982__100__1_0/}{Text}, pp.~5--171.
+
+\bibitem{hBellaicheBK}
+Jo{\"e}l Bella{\"i}che, \emph{An introduction to the conjecture of {Bloch} and
+  {Kato}},
+  \href{https://math.stanford.edu/~conrad/BSDseminar/refs/BKintro.pdf}{Lecture
+  notes}, Honolulu, 2009.
+
+\bibitem{perBerger}
+Laurent Berger, \emph{Repr{\'e}sentations {$p$}-adiques et {\'e}quations
+  diff{\'e}rentielles}, Invent. Math. \textbf{148} (2002), 219--284,
+  \href{https://perso.ens-lyon.fr/laurent.berger/articles/article02.pdf}{Author's
+  text}.
+
+\bibitem{hBettsLitt}
+L.~Alexander Betts and Daniel Litt, \emph{Semisimplicity of the {Frobenius}
+  action on {$\pi_1$}}, {$p$}-adic {Hodge} Theory, Singular Varieties, and
+  Non-Abelian Aspects (Bhargav Bhatt and Martin Olsson, eds.), Simons Symposia,
+  Springer, Cham, 2023, Numbering from
+  \href{https://arxiv.org/abs/1912.02167v2}{arXiv:1912.02167v2}, pp.~17--64.
+
+\bibitem{hBlochKato}
+Spencer Bloch and Kazuya Kato, \emph{{$L$}-functions and {Tamagawa} numbers of
+  motives}, The Grothendieck Festschrift, Volume I, Progr. Math., vol.~86,
+  Birkh{\"a}user, Boston, 1990, pp.~333--400.
+
+\bibitem{hBrownTate}
+Francis Brown, \emph{Mixed {Tate} motives over {$\mathbb{Z}$}}, Ann. of Math.
+  (2) \textbf{175} (2012), no.~2, 949--976.
+
+\bibitem{hBrownPeriods}
+\bysame, \emph{Motivic periods and {$\mathbb{P}^1\setminus\{0,1,\infty\}$}},
+  Proceedings of the {International Congress of Mathematicians}, {Seoul} 2014
+  (Seoul), vol.~II, Kyung Moon Sa, 2014,
+  \href{https://arxiv.org/abs/1407.5165}{arXiv:1407.5165}, pp.~295--318.
+
+\bibitem{hCarlsonHain}
+James~A. Carlson and Richard~M. Hain, \emph{Extensions of variations of mixed
+  {Hodge} structure}, Th{\'e}orie de {Hodge}, {Luminy}, juin 1987,
+  Ast{\'e}risque, vol. 179--180, Soci{\'e}t{\'e} Math{\'e}matique de France,
+  1989, \href{https://www.numdam.org/item/AST_1989__179-180__39_0/}{Numdam},
+  pp.~39--65.
+
+\bibitem{pChin}
+William Chin, \emph{A brief introduction to coalgebra representation theory},
+  Hopf Algebras, Lecture Notes in Pure and Applied Mathematics, vol. 237,
+  Marcel Dekker, New York, 2004,
+  \href{https://condor.depaul.edu/~wchin/crt.pdf}{Author's version},
+  pp.~109--131.
+
+\bibitem{hCKQ}
+William Chin, Mark Kleiner, and Declan Quinn, \emph{Almost split sequences for
+  comodules}, J. Algebra \textbf{249} (2002), no.~1, 1--19.
+
+\bibitem{hCorwinElliptic}
+David Corwin, \emph{Explicit motivic mixed elliptic {Chabauty}--{Kim}}, 2021,
+  \href{https://arxiv.org/abs/2102.08371v1}{arXiv:2102.08371v1}.
+
+\bibitem{hDeligneHodgeII}
+Pierre Deligne, \emph{Th{\'e}orie de {Hodge}, {II}}, Publ. Math. Inst. Hautes
+  {\'E}tudes Sci. (1971), no.~40, 5--57,
+  \href{https://www.numdam.org/article/PMIHES_1971__40__5_0.pdf}{Numdam}.
+
+\bibitem{hDeligneHodgeIII}
+\bysame, \emph{Th{\'e}orie de {Hodge}, {III}}, Publ. Math. Inst. Hautes
+  {\'E}tudes Sci. (1974), no.~44, 5--77,
+  \href{https://www.numdam.org/article/PMIHES_1974__44__5_0.pdf}{Numdam}.
+
+\bibitem{coordDG}
+Pierre Deligne and Alexander~B. Goncharov, \emph{Groupes fondamentaux
+  motiviques de {Tate} mixte}, Ann. Sci. {\'E}cole Norm. Sup. (4) \textbf{38}
+  (2005), no.~1, 1--56,
+  \href{https://www.numdam.org/item/ASENS_2005_4_38_1_1_0/}{Numdam}.
+
+\bibitem{hDeligneMilne}
+Pierre Deligne and James~S. Milne, \emph{Tannakian categories}, Hodge Cycles,
+  Motives, and {Shimura} Varieties, Lecture Notes in Math., vol. 900, Springer,
+  Berlin, 1982, pp.~101--228.
+
+\bibitem{hDupontFresan}
+Cl{\'e}ment Dupont and Javier Fres{\'a}n, \emph{A construction of the
+  polylogarithm motive}, {\'E}pijour. G{\'e}om. Alg{\'e}brique \textbf{9}
+  (2025), Art. 3, \href{https://epiga.episciences.org/15277/pdf}{Journal text}.
+
+\bibitem{hEskandariBlended}
+Payman Eskandari, \emph{On blended extensions in filtered abelian categories
+  and motives with maximal unipotent radicals}, Doc. Math. \textbf{31} (2026),
+  no.~5, 1201--1257.
+
+\bibitem{hFaltings83}
+Gerd Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche {Variet\"aten} \"uber
+  {Zahlk\"orpern}}, Invent. Math. \textbf{73} (1983), no.~3, 349--366,
+  \href{https://doi.org/10.1007/BF01388572}{Erratum}, ibid. \textbf{75} (1984),
+  381.
+
+\bibitem{hFontaineValeurs}
+Jean-Marc Fontaine, \emph{Valeurs sp{\'e}ciales des fonctions {$L$} des
+  motifs}, S{\'e}minaire Bourbaki, 1991--1992, Ast{\'e}risque, vol. 206, Soc.
+  Math. France, Paris, 1992, Expos{\'e} 751, pp.~205--249.
+
+\bibitem{hFontaineMazur}
+Jean-Marc Fontaine and Barry Mazur, \emph{Geometric {Galois} representations},
+  Elliptic Curves, Modular Forms, and {Fermat's} Last Theorem, Ser. Number
+  Theory, vol.~I, Int. Press, Cambridge, MA, 1995, pp.~41--78.
+
+\bibitem{coordGabriel}
+Peter Gabriel, \emph{Unzerlegbare {Darstellungen} {I}}, Manuscripta Math.
+  \textbf{6} (1972), 71--103,
+  \href{https://doi.org/10.1007/BF01298413}{Springer}.
+
+\bibitem{pGazakiLove}
+Evangelia Gazaki and Jonathan Love, \emph{Torsion phenomena for zero-cycles on
+  a product of curves over a number field}, Research in Number Theory
+  \textbf{10} (2024), Article 35,
+  \href{https://arxiv.org/abs/2204.05876v2}{Author version}.
+
+\bibitem{chGHN}
+David Gepner, Rune Haugseng, and Thomas Nikolaus, \emph{Lax colimits and free
+  fibrations in {$\infty$}-categories}, Doc. Math. \textbf{22} (2017),
+  1225--1266.
+
+\bibitem{chGlasman}
+Saul Glasman, \emph{A spectrum-level {Hodge} filtration on topological
+  {Hochschild} homology}, Selecta Math. (N.S.) \textbf{22} (2016), no.~3,
+  1583--1612.
+
+\bibitem{hGoncharovElliptic}
+Alexander Goncharov, \emph{Mixed elliptic motives}, {Galois} representations in
+  arithmetic algebraic geometry, London Math. Soc. Lecture Note Ser., vol. 254,
+  Cambridge Univ. Press, Cambridge, 1998, pp.~147--222. Theorem numbering
+  follows the
+  \href{https://sasha-goncharov.github.io/preprint_1997_93.pdf}{author's 1997
+  version}.
+
+\bibitem{hGreenSchroll}
+Edward~L. Green and Sibylle Schroll, \emph{Almost gentle algebras and their
+  trivial extensions}, Proc. Edinb. Math. Soc. (2) \textbf{62} (2019), no.~2,
+  489--504, \href{https://arxiv.org/abs/1603.03587v2}{Authors' version}.
+
+\bibitem{chTohoku}
+Alexander Grothendieck, \emph{Sur quelques points d'alg{\`e}bre homologique},
+  T\^ohoku Math. J. (2) \textbf{9} (1957), no.~2, 119--183.
+
+\bibitem{hGrothSGA7}
+\bysame, \emph{Groupes de monodromie en g{\'e}om{\'e}trie alg{\'e}brique. {I}},
+  Lecture Notes in Math., vol. 288, Springer, Berlin, 1972, {SGA 7 I}, avec la
+  collaboration de M.~Raynaud et D.~S.~Rim.
+
+\bibitem{hHainMatsumoto}
+Richard Hain and Makoto Matsumoto, \emph{Weighted completion of {Galois} groups
+  and {Galois} actions on the fundamental group of {$\mathbb
+  P^1-\{0,1,\infty\}$}}, Compos. Math. \textbf{139} (2003), 119--167.
+
+\bibitem{realHarrer}
+Daniel Harrer, \emph{Comparison of the categories of motives defined by
+  {Voevodsky} and {Nori}}, Ph.D. thesis, Albert-Ludwigs-Universit\"at Freiburg,
+  2016, \href{https://arxiv.org/abs/1609.05516}{arXiv:1609.05516}.
+
+\bibitem{coordHuberKalck}
+Annette Huber and Martin Kalck, \emph{Dimension formulas for period spaces via
+  motives and species},
+  \href{https://arxiv.org/abs/2405.21053v2}{arXiv:2405.21053v2}, 2025.
+
+\bibitem{jmnPath}
+Pascual Jara, Luis~M. Merino, and Gabriel Navarro, \emph{On path coalgebras of
+  quivers with relations}, Colloq. Math. \textbf{102} (2005), no.~1, 49--65.
+
+\bibitem{hKatoHeights}
+Kazuya Kato, \emph{Height functions for motives}, Selecta Math. (N.S.)
+  \textbf{24} (2018), no.~1, 403--472,
+  \href{https://arxiv.org/abs/1701.07082v2}{arXiv:1701.07082v2}.
+
+\bibitem{hKimAlbanese}
+Minhyong Kim, \emph{The unipotent {Albanese} map and {Selmer} varieties for
+  curves}, Publ. Res. Inst. Math. Sci. \textbf{45} (2009), no.~1, 89--133,
+  \href{https://www.kurims.kyoto-u.ac.jp/~prims/pdf/45-1/45-1-4.pdf}{Journal
+  text}.
+
+\bibitem{pointsLevin}
+Andrey~M. Levin, \emph{Elliptic polylogarithms in {$K$}-theory}, J. Math. Sci.
+  \textbf{81} (1996), no.~3, 2657--2666, Numbering from
+  \href{https://archive.mpim-bonn.mpg.de/id/eprint/4136/1/preprint_1994_38.pdf}{MPI/94-38}.
+
+\bibitem{chHTT}
+Jacob Lurie, \emph{Higher {Topos Theory}}, Annals of Mathematics Studies, vol.
+  170, Princeton University Press, Princeton, NJ, 2009,
+  \href{https://www.math.ias.edu/~lurie/papers/HTT.pdf}{Author's April 2017
+  revision}.
+
+\bibitem{chHA}
+\bysame, \emph{Higher {Algebra}}, 2017,
+  \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{September 18 version}.
+
+\bibitem{rankDH}
+{Nguyen Dai Duong} and {Ph\`ung H\^o Hai}, \emph{Tannakian duality over
+  {Dedekind} rings and applications}, Math. Z. \textbf{288} (2018), 1103--1142,
+  Numbering as in \href{https://arxiv.org/abs/1311.1134v3}{arXiv:1311.1134v3}.
+
+\bibitem{realNori}
+Madhav~V. Nori, \emph{Constructible sheaves}, Algebra, arithmetic and geometry,
+  Parts I, II (Mumbai, 2000), Tata Inst. Fund. Res. Stud. Math., vol.~16, Tata
+  Inst. Fund. Res., Bombay, 2002,
+  \href{https://arxiv.org/abs/1808.02417}{arXiv:1808.02417}, pp.~471--491.
+
+\bibitem{TSh}
+{OpenAI}, \emph{{Finiteness of Tate--Shafarevich groups of abelian varieties
+  over number fields}}, Preprint, December 19, 2026,
+  \articleid{Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}.
+
+\bibitem{Density}
+{OpenAI}, \emph{Galois density at one prime and extensions by positive twists}, The arithmetic tensor curve, Paper~XVI.B, December 30, 2026.
+
+\bibitem{Heights}
+{OpenAI}, \emph{{Selmer heights as cup products on the arithmetic tensor curve}},
+  Preprint, December 30, 2026,
+  \articleid{Heights-and-harmonic-forms-on-the-arithmetic-tensor-curve-December-30-2026}.
+
+\bibitem{HigherCycles}
+{OpenAI}, \emph{{Surjectivity of the higher regulator on products of elliptic curves over the rationals}}, Preprint,
+  December 30, 2026,
+  \articleid{Higher-cycles-on-products-of-elliptic-curves-December-30-2026}.
+
+\bibitem{Log}
+{OpenAI}, \emph{{Higgs bundles, logarithmic connections, and orders of vanishing}},
+  Preprint, December 30, 2026,
+  \articleid{Logarithmic-connections-on-the-arithmetic-tensor-curve-December-30-2026}.
+
+\bibitem{Mixed}
+{OpenAI}, \emph{Mixed reciprocity and the Bloch--Kato conjecture},
+  The arithmetic tensor curve, Paper~XIII, December 30, 2026.
+
+\bibitem{Selmer}
+{OpenAI}, \emph{{Selmer groups and the multiplicity of a central zero}},
+  Preprint, December 30, 2026,
+  \articleid{Selmer-groups-and-the-multiplicity-of-a-central-zero-December-30-2026}.
+
+\bibitem{Degree}
+{OpenAI}, \emph{{The least higher Chow degree of an extension}}, Preprint,
+  December 30, 2026,
+  \articleid{The-least-higher-Chow-degree-of-an-extension-December-30-2026}.
+
+\bibitem{hPatashnickElliptic}
+Owen Patashnick, \emph{A candidate for the abelian category of mixed elliptic
+  motives}, J. K-Theory \textbf{12} (2013), no.~3, 569--600,
+  \href{https://arxiv.org/abs/1010.4685v2}{Author's version}.
+
+\bibitem{chartQuillen}
+Daniel Quillen, \emph{Higher algebraic {$K$}-theory: {I}}, Higher
+  {$K$}-Theories, Lecture Notes in Mathematics, vol. 341, Springer, Berlin,
+  1973, pp.~85--147.
+
+\bibitem{chSerre}
+Jean-Pierre Serre, \emph{Homologie singuli\`ere des espaces fibr\'es.
+  {Applications}}, Ann. of Math. (2) \textbf{54} (1951), 425--505.
+
+\bibitem{hSuslinVoevodskySing}
+Andrei Suslin and Vladimir Voevodsky, \emph{Singular homology of abstract
+  algebraic varieties}, Invent. Math. \textbf{123} (1996), 61--94,
+  \url{https://www.math.ias.edu/vladimir/sites/math.ias.edu.vladimir/files/singular_homology_published.pdf}.
+
+\bibitem{chTubach}
+Swann Tubach, \emph{On the {Nori} and {Hodge} realisations of {Voevodsky}
+  motives}, Compos. Math. \textbf{161} (2025), no.~9, 2155--2201.
+
+\bibitem{realVoevTri}
+Vladimir Voevodsky, \emph{Triangulated categories of motives over a field},
+  Cycles, Transfers, and Motivic Homology Theories, Ann. of Math. Stud., vol.
+  143, Princeton Univ. Press, 2000, pp.~188--238.
+
+\bibitem{traceWaldhausen}
+Friedhelm Waldhausen, \emph{Algebraic {$K$}-theory of spaces}, Algebraic and
+  Geometric Topology, Lecture Notes in Mathematics, vol. 1126, Springer, 1985,
+  pp.~318--419.
+
+\end{thebibliography}
+
+\end{document}

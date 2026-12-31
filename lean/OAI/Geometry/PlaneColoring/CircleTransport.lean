@@ -129,30 +129,14 @@ end
 noncomputable section
 open MeasureTheory Filter Topology Set
 namespace EuclideanFiveColor
-def angularSum (x : ℂ) (r : ℝ) (p : Angles × Angles) :=
-  x+(r : ℂ)*direction p.1+direction p.2
-lemma angularSum_measurable (x : ℂ) (r : ℝ) : Measurable (angularSum x r) :=
-  (measurable_const.add (measurable_const.mul (direction_continuous.measurable.comp measurable_fst))).add
-    (direction_continuous.measurable.comp measurable_snd)
-lemma angularSum_chart (x : ℂ) (r : ℝ) (q : RealPlane) :
-    angularSum x r (angleChart q) = Complex.equivRealProdCLM.symm
-      (Complex.equivRealProdCLM x+circleSum r q) := by
-  apply Complex.equivRealProdCLM.injective
-  simpa only [angularSum,ContinuousLinearEquiv.apply_symm_apply] using circleSum_chart x r q
 lemma angularSum_quasiMeasurePreserving (x : ℂ) {r : ℝ} (hr : r ≠ 0) :
     Measure.QuasiMeasurePreserving (angularSum x r) (angularMeasure.prod angularMeasure) volume := by
-  have hreal : Measure.QuasiMeasurePreserving
-      (fun q => Complex.equivRealProdCLM.symm (Complex.equivRealProdCLM x+circleSum r q)) volume volume :=
-    (Complex.volume_preserving_equiv_real_prod.symm).quasiMeasurePreserving.comp
-      ((measurePreserving_add_left volume (Complex.equivRealProdCLM x)).quasiMeasurePreserving.comp
-        (circleSum_quasiMeasurePreserving hr))
   refine ⟨angularSum_measurable x r,Measure.AbsolutelyContinuous.mk (fun A hA hz => ?_)⟩
   rw [Measure.map_apply (angularSum_measurable x r) hA]
   have hpre : angleChartMeasure (angleChart ⁻¹' (angularSum x r ⁻¹' A))=0 := by
     apply le_antisymm _ bot_le
-    apply (angleChartMeas_le _).trans
-    have hz' := hreal.preimage_null hz
-    simpa [preimage_preimage,Function.comp_def,angularSum_chart] using le_of_eq hz'
+    have h := Geometry.PlaneColoring.angularSum_chart_quasiMeasurePreserving x hr
+    exact (angleChartMeas_le _).trans_eq (h.preimage_null hz)
   have hz' : (ENNReal.ofReal (2*Real.pi))^2 *
       (angularMeasure.prod angularMeasure) (angularSum x r ⁻¹' A)=0 := by
     rw [← smul_eq_mul,← Measure.smul_apply,← angleChart_measure,

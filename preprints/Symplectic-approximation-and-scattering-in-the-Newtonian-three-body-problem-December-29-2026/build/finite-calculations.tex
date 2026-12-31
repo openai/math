@@ -1,0 +1,2848 @@
+% Compile this supplement separately from main.tex. In a fresh directory
+% containing this file, run mkdir -p checks/fold and then run
+% pdflatex -no-shell-escape -halt-on-error finite-calculations.tex
+% LaTeX writes the program sources listed below without executing them.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=486pt,textheight=654pt,
+ headheight=14pt,headsep=19pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,mathpazo,textcomp}
+\usepackage{listings,xcolor,microtype,fancyhdr}
+\usepackage{hyperref,bookmark}
+\definecolor{DeepBlue}{HTML}{184258}
+\definecolor{MutedTeal}{HTML}{076868}
+\definecolor{Ochre}{HTML}{91471F}
+\hypersetup{colorlinks,linkcolor=DeepBlue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{DeepBlue}\nouppercase\leftmark}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\lstset{
+  basicstyle=\ttfamily\fontsize{9.1}{11.15}\selectfont,
+  keywordstyle=\color{DeepBlue}\bfseries,commentstyle=\color{MutedTeal},
+  stringstyle=\color{Ochre},columns=fullflexible,keepspaces=true,
+  upquote=true,showstringspaces=false,xleftmargin=26pt,
+  numbers=left,numberstyle=\scriptsize\color{DeepBlue},numbersep=8pt,
+  aboveskip=13pt,belowskip=0pt,
+  literate={−}{{$-$}}1 {Δ}{{$\Delta$}}1 {≤}{{$\leq$}}1 {τ}{{$\tau$}}1}
+\newcommand{\Program}[4]{%
+  \clearpage
+  \pdfbookmark[1]{#3}{#1}%
+  \markboth{\texttt{\detokenize{checks/#1}}}{}%
+  \noindent{\Large\bfseries\color{DeepBlue}#3}\par\medskip
+  \noindent #4\par
+  \lstinputlisting[language=#2]{checks/#1}%
+}
+\newcommand{\Jump}[2]{\hyperlink{#1.1}{\textbf{#2}}}
+
+% TeX normally strips spaces from the ends of input lines. Inside these
+% filecontents blocks, @ represents one such space. No program uses @.
+\begingroup
+\catcode64=13
+\def@{\space}
+\begin{filecontents*}[nosearch]{checks/mass_coverage.cpp}
+#if defined(NDEBUG) || defined(__FAST_MATH__)
+#error Build with assertions and without fast math.
+#endif
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <iostream>
+
+using namespace std;
+using L=long long;
+using W=__int128;
+const L S=L(1)<<42;
+
+L checked(W x){ if(!(x>-(L(1)<<60) && x<(L(1)<<60))) throw 0; return x; }
+struct I{
+ L l,r;
+ I(L a,L b):l(checked(a)),r(checked(b)){assert(l<=r);}
+ I(int x):l(checked(W(S)*x)),r(l){}
+};
+I operator+(I x,I y){return {x.l+y.l,x.r+y.r};}
+I operator-(I x,I y){return {x.l-y.r,x.r-y.l};}
+I operator*(I x,I y){
+ W a=W(x.l)*y.l,b=W(x.l)*y.r,c=W(x.r)*y.l,d=W(x.r)*y.r;
+ W m=min(min(a,b),min(c,d)),M=max(max(a,b),max(c,d));
+ return {checked(m/S-(m%S<0)),checked(M/S+(M%S>0))};
+}
+I operator/(I x,I y){
+ if(y.l<=0) throw 0;
+ I inv{checked(W(S)*S/y.r),checked((W(S)*S+y.l-1)/y.l)};
+ return x*inv;
+}
+I sq(I x){I t=x*x;t.l=max(0LL,t.l);return t;}
+L rt(W x){
+ double d=sqrt(double(x));
+ assert(d>=0 && d<=(L(1)<<60));
+ L k=L(d);@
+ while(W(k+1)*(k+1)<=x)++k;
+ while(W(k)*k>x)--k;
+ return k;
+}
+I root(I x){
+ assert(x.r>=0);
+ return {rt(W(max(x.l,0LL))*S),rt(W(x.r)*S)+1};
+}
+I pt(L x){return {x,x};}
+
+
+// Euler gap BC/AB
+I ratios(I a,I b,I c){
+ L x[2];
+ for(int side=0;side<=1;++side){
+    L l=S/8,u=8*S;
+    for(int k=0;k<38;++k){
+       L m=(l+u)/2; I t=pt(m);
+       I t2=sq(t),t3=t*t2,d=sq(1+t);
+       I f=b*(1-t3) + c*(1+t*(1-t2/d)) - a*(t3+t2*(1-I(1)/d));
+       if(side==0?f.l>0:f.r>=0) l=m;
+       else u=m;
+    }
+    x[side]=side?u:l;
+ }
+ return {x[0],x[1]};
+}
+I tangent(I a,I b,I c,I y){
+ // tan(theta_A)
+ return y*root(b*c*(a+b+c)/a)/(b+c*(1+y));
+}
+
+struct Wall{
+ I T,t2,n,w,d,e,f,p;
+ // fields T,T^2, n=T/Tother, weight w for bc,
+ // d=weight_ab*n^2, e=weight_ac*p^2, f unused
+};
+Wall wall(I a,I b,I c,I y){
+ I T=tangent(a,b,c,y);
+ I n=T/tangent(c,b,a,I(1)/y);
+ I p=(n-y)/(1+y);
+ I w1=b*c/y,w2=a*b,w3=a*c/(1+y),w=w1+w2+w3;
+ return {T,sq(T),n,w1/w,w2/w*sq(n),w3/w*sq(p),I(0),p};
+}
+
+
+long long steps=0,calls=0;
+I run(Wall a,I v,int K){
+   I h=pt(S/K); // K dyadic
+   ++calls;
+   for(int i=-K;i<K;++i){
+      ++steps;
+      I t=I{L(i)*h.l,L(i+1)*h.r};
+      I t2=sq(t),q=1-t2, q2=sq(q), s2=1+a.t2*q2, s=root(s2);
+      I B=q2*( t2*a.t2/(s+1) + s*(a.w+t2*(a.d/(1+a.n*q)+a.e/(1+a.p*q))) );
+      I A=h*a.T/s2;
+      auto inc=[&](I z){return A*root(B+t2*(1-sq(z)));};
+      I n=inc(I{-S,S});
+      n=inc(I{v.l,min(S,v.r+n.r)});
+      v=v+n;
+      v.r=min(S,v.r);
+      assert(v.l<=v.r);
+   }
+   return v;
+}
+
+bool test(I a,I b,I c,int k){
+ try{
+    I y=ratios(a,b,c);
+    Wall A=wall(a,b,c,y),B=wall(c,b,a,I(1)/y);
+    I vA=run(A,-1,k),vAB=run(B,vA,k);
+    if((vA+vAB).l>0)return true;
+    I vB=run(B,-1,k),vBA=run(A,vB,k);
+    return (vB+vBA).r<0 && (vBA+vAB).l>0;
+ }catch(int){
+    return false;
+ }
+}
+
+
+long long passed[31]={};
+const int unit=2;
+// Binary subdivision halves area at each step. Include omitted cells here.
+L covered=0;
+void prove(bool first,I x,I y,int depth){
+ // x=b or a, y=c
+ if(first&&x.l > S+S/32 && x.r < S+S/8 && y.r < S+S/32){
+    covered+=L(1)<<(30-depth);
+    return;
+ }
+ L len=max(x.r-x.l,y.r-y.l);
+ int k=16;
+ while(len<S/unit/k && k<8192)k*=2;
+ if(test(first?I(1):x, first?x:I(1), y,k)){
+    covered+=L(1)<<(30-depth);
+    ++passed[depth];
+    return;
+ }
+ if(depth==30){
+     cout<<calls<<" "<<steps<<"\n";@
+     cout<<x.l/double(S)<<" "<<y.l/double(S)<<endl;
+     assert(false);
+ }
+ if(x.r-x.l>=y.r-y.l){
+   L m=(x.r+x.l)/2;
+   prove(first,I{x.l,m},y,depth+1);
+   prove(first,I{m,x.r},y,depth+1);
+ } else {
+   L m=(y.r+y.l)/2;
+   prove(first,x,I{y.l,m},depth+1);
+   prove(first,x,I{m,y.r},depth+1);
+ }
+}
+
+int main(int argc, char**){
+ if(argc!=1)return 2;
+ prove(false,{S,S+S/8},{S,S+S/32},0);
+ assert(covered==(L(1)<<30));
+ covered=0;
+ cout<<"calls "<<calls<<" steps "<<steps<<endl;
+ prove(true,{S,5*S},{S,5*S},0);
+ assert(covered==(L(1)<<30));
+ covered=0;
+ cout<<"calls "<<calls<<" steps "<<steps<<" passed:";
+ for(int i=0;i<=30;++i)cout<<" "<<passed[i];
+ cout<<"\n";
+}
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/V.cpp}
+#include "arithmetic.h"
+#include <cstring>
+#include <climits>
+#include <limits>
+#include <cstdio>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+
+static_assert(std::numeric_limits<double>::is_iec559 &&
+              std::numeric_limits<double>::digits==53 && INT_MAX>=2147483647);
+bool plus;
+using std::max; using std::min;
+struct stop{};
+inline void need(bool b){ if (!b) throw stop(); }
+
+struct I{
+ double l,r;
+ static bool ok(double x){return x==0||(fabs(x)>=0x1p-400 && fabs(x)<=0x1p400);}
+ I(double l,double r):l(l),r(r){need(ok(l)&&ok(r)&&l<=r);}
+ I(double x=0):I(x,x){}
+};
+inline I outward(double l,double r) {
+ return {l-fabs(l)*0x1p-46,r+fabs(r)*0x1p-46};
+}
+inline I operator-(I x){ return {-x.r,-x.l}; }
+inline I operator+(I x,I y){ return outward(x.l+y.l,x.r+y.r); }
+inline I operator-(I x,I y){ return x+-y; }
+inline I operator*(I x,I y){
+ double a=x.l*y.l,b=x.r*y.r,c=x.l*y.r,d=x.r*y.l;
+ return outward(min(min(a,b),min(c,d)),max(max(a,b),max(c,d)));
+}
+inline I recip(I x){
+ need(x.l>0);
+ return outward(1/x.r,1/x.l);
+}
+inline I operator/(I x,I y){ return x*recip(y); }
+inline I sq(I x) {
+ double a=max(0.,max(x.l,-x.r)),b=max(-x.l,x.r);
+ return outward(a*a,b*b);
+}
+inline I cb(I x){ return x*sq(x); }
+inline I root(I x) {
+ need(x.l>=0);
+ return outward(std::sqrt(x.l),std::sqrt(x.r));
+}
+inline I croot(I x) {
+ need(x.l>=0);
+ I y=outward(std::cbrt(x.l),std::cbrt(x.r));
+ // Enlarge before verifying by cubing.
+ y=outward(y.l,y.r);
+ need(cb(y.l).r<=x.l && cb(y.r).l>=x.r);
+ return y;
+}
+inline double sup(I x){return max(fabs(x.l),fabs(x.r));}
+
+struct Pair{ I x,y; };
+inline Pair operator+(Pair a,Pair b) { return {a.x+b.x,a.y+b.y}; }
+inline Pair operator*(I x,Pair y){return {x*y.x,x*y.y};}
+
+// if within, return false; else widen
+inline bool widen(I &x,I y){
+ if(x.l<y.l && y.r<x.r)return false;
+ double p=max(x.l-y.l,y.r-x.r);
+ x.l=min(x.l,y.l)-p*.125-0x1p-40;
+ x.r=max(x.r,y.r)+p*.125+0x1p-40;
+ return true;
+}
+
+template<class F> inline Pair step(Pair z,F &&f,I a,I b){
+ Pair tube=z;
+ // also include z strictly
+ widen(tube.x,z.x); widen(tube.y,z.y);
+ for(int i=0;i<60;i++){
+  need(I::ok(tube.x.l)&&I::ok(tube.x.r)&&I::ok(tube.y.l)&&I::ok(tube.y.r));
+  need(tube.x.l<z.x.l&&z.x.r<tube.x.r&&tube.y.l<z.y.l&&z.y.r<tube.y.r);
+  Pair end=a*z+b*f(tube);
+  if(!(widen(tube.x,end.x) | widen(tube.y,end.y))) return end;
+  need(max(sup(tube.x),sup(tube.y))<1000);
+ }
+ throw stop();
+}
+
+struct Check {
+ I a,b,delta,d,h,h0,Q,c0,qstar,fstar,fp,Vstar;
+ int n;
+
+ // q(t)=f^2
+ I q(I t) {
+  return a + b*sq(1-t) + h*sq(t);
+ }
+ // Discard excluded boxes or those passing the easy exit test.
+ bool init(I a_,I d_) {
+  a=a_; b=1-a;
+  d=d_;
+  delta=sq(sq(d));
+  if(delta.l>.5 || a.r*6<.99999999)return true;
+  I w=1-delta;
+  I num=cb(w)*(1+a*delta*(1+delta))-b*cb(delta);
+  I den=1+w*(1+w); // c= num/(den*delta^3)
+  if((5*a*den*cb(delta)).l>=num.r ||
+     (b*den*cb(delta)).l>num.r)return true;
+  h0=a*b*den/num;
+  h=cb(delta)*h0;
+  Q=root(a*b+h);
+  qstar=q(delta);
+  fstar=root(qstar);
+  fp=(h*delta-b*w)/fstar;
+  Vstar=fstar*(a+b/w+h0*sq(delta));
+  c0=root(Vstar);
+
+  auto angle=[](I x){ // use lower endpoint
+   x= max(0.,min(x.l,1.));
+   if(x.l<.01)return x;
+   I ans=x,y=x;
+   for(int i=0;i<20;i++){
+    y=y*sq(x)*sq(2*i+1)/(I(2*i+2)*(2*i+3));
+    ans=ans+y;
+   }
+   return ans;
+  };
+  I ta=angle(Q*w/fstar/root(a+h));
+  I tb=angle(Q*delta/fstar);
+  if((4*ta+tb).l>3.14159266) return true;
+  need((5*ta+2*tb).l>3.14159266);
+  return false;
+ }
+
+ struct EData { I C,L,s2; };
+ EData earlydata(I x,I start) {
+  I s2=sq(x+start),t=s2*delta;
+  I q0=q(t),f=root(q0);
+  // residual
+  I k=sq(Q)/(qstar*(f+fstar+(t-delta)*fp));
+  I r1=(fstar+fp*(1-delta))/sq(1-delta);
+  I r2=fstar-delta*fp;
+  return {sq(x+2*start)*(s2*(a*k+b*(r1+k)/(1-t))+
+                          h0*(r2+k*sq(delta))),Q/q0,s2};
+ }
+
+ Pair early(double start,double sEnd,I &vB) {
+  // analytic initial
+  EData ed=earlydata(0,start);
+  I b0=ed.L*c0/2;
+  I W=b0+root(sq(b0)+ed.C);
+  I m=ed.L*W/2,ell=ed.L/W;
+  Pair y{m,ell*m/c0/(1-1.5*ell*c0)};
+  // start +/-1, step 1/n (n pow of 2)
+  for(int i=0;i<n*(sEnd-start);i++){
+   I x(double(i)/n,double(i+1)/n);
+   EData e=earlydata(x,start);
+   I r=sq(x*delta);
+   auto rhs=[&](Pair p)->Pair{
+    I v=c0-r*p.x;
+    I w=root(e.C+e.s2*(c0+v)*p.x);
+    return {e.L*w/2, e.s2*e.L*(p.x/c0+1.5*v*p.y)/w};
+   };
+   y=step(y,rhs,sq(I(i)/(i+1)),(2*i+1)/sq(i+1));
+   if(start==-1 && i+1==2*n) vB=-c0+4*sq(delta)*y.x;
+  }
+  return y;
+ }
+
+ static I boundedratio(I x,I y){
+  if(y.l<=0)return I(0,1);
+  I z=x/y;
+  return I(max(z.l,0.),min(z.r,1.));
+ }
+ // outer chart
+ struct O {
+  I e,y,Y3,Y5,u,s,g,v0,t0,K,G,R,L,L0,M,W0,P;
+  // implement J,S
+  Pair field(Pair z){
+   I ea=sq(e)*R*z.x; // Deltav=y5 ea
+   I F=y*P-s*(2*v0+Y5*ea)*R*z.x;
+   I W=root(sq(W0)+Y5*F);
+   I Z=F/(W+W0),Y4=sq(sq(y));
+   I S=2*s*L/W;
+   I J=(2*s/W)*(Y4*M-L0*Z/W0);
+
+   I F1=P-s*Y4*(ea-v0*Z/W0)*R*z.x;
+   I da=(L0*F1/(W+W0)+Y3*W*M)/R;
+   I db=y*(G*J-1.5*S*R*z.x*t0)/K-1.5*Y4*(S*ea+J*v0)*z.y;
+   return {da,db};
+  }
+ };
+
+ O outer(I e,I y){
+  I u=1-e,s=sq(u),t=e*(2-e),ab=a*b,
+    f0=a+b*sq(s),g=root(f0),
+    f2=f0+h*sq(t),f=root(f2),
+    h3=g*root(g),k=.75+sq(u+.5),
+    v0=-(a+b*u)/root(g),t0=-(a+b*u*s)/(1.5*h3),
+    K=k/h3,G=ab*k/f0,R=croot(K),B=root(ab),
+    L=Q/f2,L0=B/f0,
+    M=cb(e)*h0/f2*(recip(Q+B)-L0*sq(t)),
+    W0=B*k/root(g),
+    P=h0*(delta*sq(t)*(a*s+b)/(f+g)+f*s*boundedratio(cb(y),2-e));
+  return {e,y,cb(y),sq(y)*cb(y),u,s,g,v0,t0,K,G,R,L,L0,M,W0,P};
+ }
+
+ Pair trans(O j,Pair y,I x){
+  I c=(sq(Q)/(fstar+(1-b*delta))*(a+b/(1-delta))+
+       a*b/(1-delta)+fstar*h0)/(1+c0); // (c0-1)/delta^2
+  I V=a*b*(1+sq(1+j.u)/(j.g+a+b*j.s))/
+                   (j.g+root(j.g)*(a+b*j.u));
+  I T=(j.G-V)/(-1.5*j.v0);
+  return {(sq(j.Y3)*(sq(x)*y.x-c)-V)/(j.Y5*j.R),
+          (sq(j.Y3)*(sq(x)*y.y+c/(1.5*c0))-T)/(j.Y3*j.K)};
+ }
+
+ // Pair here v, (T-2v/3)/delta
+ Pair mid(O j, Pair z) {
+  I dv=j.e*sq(j.y)*j.R*z.x; // Deltav/delta
+  return {j.v0+delta*dv,
+    b*(j.u-(a+b*j.u)*(1+j.s)/(j.g+1))/(1.5*j.g*root(j.g))
+         +j.e*j.K*z.y-dv/1.5};
+ }
+ Pair last(Pair z) {
+  // B loop: t=delta s^2
+  for(int i=-n;i<n;i++){
+   I s2=sq(I(double(i)/n,double(i+1)/n)),
+    t=s2*delta,f=root(q(t)),
+    L=Q/q(t),p=f*(a+b/(1-t)),D=f*h0*sq(delta);
+   auto rhs=[&](Pair r)->Pair{
+    I w=p-sq(r.x),z2=w*s2+D,Z=root(z2),
+      v=r.x;
+    // S0=s2/Z
+    I S;
+    if(Z.l<=0){
+     need(w.l>0); S=I(0,root(s2/w).r);
+    }else{
+     S=s2/Z;
+     if(w.l>0) S.r=min(S.r,root(s2/w).r);
+    }
+    return {delta*L*Z,2*L*(S*((1-sq(v))-1.5*delta*v*r.y)-Z/3)};
+   };
+   z=step(z,rhs,1,1./n);
+  }
+  return z;
+ }
+
+ void validate(){
+  I D=1.5625,t0=D*delta,u=root(1-t0),y0=croot((1+u)/D),
+     end=1+root(1-delta),vB;
+  need(d.r<y0.l && d.r<end.l);
+  O j=outer(t0/(1+u),y0);
+  Pair p=early(1,1.25,vB),z=early(-1,1.25,vB);
+  p=trans(j,p,.25);
+  z=trans(j,z,2.25);
+
+  for(int i=0;i<n;i++){
+   // tighter interpolation helper below
+   I y=lerp(d,y0,I(double(n-i-1)/n,double(n-i)/n));
+   O o=outer(d*cb(boundedratio(d,y)),y);
+   I b0=3*(y0-d)/n;
+   auto f=[&](Pair r){return o.field(r);};
+   p=step(p,f,1,b0);
+   z=step(z,f,1,b0);
+  }
+
+  for(int i=0;i<n;i++){
+   I e=lerp(d,end,I(double(i)/n,double(i+1)/n));
+   I t=boundedratio(d,e),h1=croot(t);
+   O o=outer(e,d*h1);
+   I b0=t*h1*(end-d)/n;
+   auto f=[&](Pair r){return o.field(r);};
+   p=step(p,f,1,b0);
+   z=step(z,f,1,b0);
+  }
+
+  j=outer(end,d*croot(d/end));
+  if(n==2048){
+   I C=croot(j.e)*j.R*(p.x+z.x);
+   printf("coeff: %+.9g %+.9g\n", C.l,C.r);
+   need(C.l>-9./16 && C.r<-3./8);
+   return;
+  }
+  p=mid(j,p); // A
+  z=mid(j,z); // BA
+  Pair pp=last(p); // AB
+  I s=pp.x+z.x;
+  auto away=[](I x){return x.r<0||x.l>0;};
+  if(n==1024){
+   printf("%+.9g %+.9g\n",s.l,s.r);
+   need(d.l==.625 ? s.r<0 : s.l>0);
+  }
+  need(away(vB+z.x) || away(p.x+pp.x));
+  need(away(s)||(pp.y+z.y).l>0);
+  if(plus)
+   need(away(s)||((pp.y+z.y).l>.25 && (pp.y+z.y).r<1 &&
+                   a.l>63./128 && delta.r<.25));
+ }
+
+ static I lerp(I x,I y,I t){
+  I p=I(1.-t.l)*I(x.l)+I(t.l)*I(y.l);
+  I q=I(1.-t.r)*I(x.r)+I(t.r)*I(y.r);
+  return {max(x.l,p.l),min(y.r,q.r)};
+ }
+
+ bool run(I a0,I d0,int n0){
+  n=n0;
+  try{
+   if(!init(a0,d0))validate();
+   return true;
+  }catch(stop&){return false;}
+ }
+};
+int counts[14]={};
+void tree(I a,I d,int depth){
+ Check c;
+ if(c.run(a,d,plus?256:64)){ counts[depth]++;return; }
+ if(depth==13) abort();
+ double x=(a.l+a.r)*.5, y=(d.l+d.r)*.5;
+ for(I b:{I(a.l,x),I(x,a.r)})
+  for(I e:{I(d.l,y),I(y,d.r)}) tree(b,e,depth+1);
+}
+
+int main(int argc, char**argv){
+ check_environment();
+ if(argc>2 || (argc==2 && std::strcmp(argv[1],"plus")!=0))return 2;
+ plus=argc>1;
+ tree({0,.5},{0,1},0);
+ if(plus){
+  for(double t:{.25,.625,.75}){
+   Check c; c.n=1024;
+   need(!c.init(511./1024,t));
+   c.validate();
+  }
+  Check c; c.n=2048;
+  need(!c.init(I(63./128,.5),I(0,1./1024)));
+  c.validate();
+ }
+ // Accumulate the dyadic area identity scaled by 4^13.
+ long long area=0;
+ for(int k:counts)area=4*area+k;
+ need(area==(1LL<<26));
+ check_environment();
+ for(int k:counts) printf("%d\n",k);
+}
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/fold/main.cpp}
+#include "../arithmetic.h"
+#include <string>
+
+#include "gen.h"
+#include "test.h"
+// mass cover driver
+bool region(Cell box,int level=0){
+ Plan q{};
+ q.cell=box;
+ lengths(q);
+ q.asym=box.y<.375;
+ try{
+    Sample r;
+    make(q,r);
+    rigorous::certify(box,q,r);
+ }catch(const runtime_error&){
+    fprintf(stderr,"bisect %.8g %.8g (level %d)\n",box.m,box.y,level);
+    if(level>=2)return false;
+    for(int i:{-1,1})for(int j:{-1,1}){
+       double m=box.M*.5,y=box.Y*.5;
+       if(!region({box.m+i*m,m,box.y+j*y,y},level+1))return false;
+    }
+ }
+ return true;
+}
+// With no argument check all 16 rows. An integer selects exactly one row.
+int main(int argc,char**argv){
+ check_environment();
+ int row = -1;
+ if(argc == 2){
+    for(int j=0;j<16;j++)if(std::to_string(j)==argv[1])row=j;
+ }
+ if(argc>2 || (argc==2 && row<0)){
+    fprintf(stderr,"Expected no arguments or one row from 0 to 15.\n");
+    return 2;
+ }
+ int ok=0,failed=0;
+ double z=1./32.;
+ for(int j=0;j<16;j++){
+     if(row>=0 && row!=j)continue;
+     for(int i=0;i<8;i++){
+        if(region({(2*i+1)*z,z,(2*j+1)*z,z}))ok++;
+        else failed++;
+     }
+ }
+ check_environment();
+ if(row>=0)printf("row %d, ",row);
+ printf("%d blocks covered, %d failed\n",ok,failed);
+ return failed!=0 || ok!=(row<0?128:8);
+}
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/fold/shared.h}
+#pragma once
+// shared equations
+#include <array>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+#include <cassert>
+#include <stdexcept>
+#include <cstdint>
+using namespace std;
+
+// analytic arithmetic interface +,-,*(U*U) and U*double inheriting rigorous@
+// build from exact double constants, inv and sqrt
+inline void check(bool b);
+inline double inv(double x){check(x!=0.);return 1/x;}
+template<class U> U sq(const U&x){return x*x;}
+template<class U> struct Model{
+ U a,b,c[2],k[2],p,om;
+};
+template<class U>
+Model<U> model(U m,U y_){
+ // y_= r*(10-6*m)/7
+ U n=1.-m, r=y_*7.*inv(10.-m*6.), w=r+1., o=m*r+1.;
+ U iw=inv(w);
+ U Z=(1.+m*r*(1.+2.*r)*sq(iw) - n*sq(r)*r)
+             *inv(1.+ (2.+r)*sq(iw)), iZ=inv(Z);
+ U b=(1.+r*r*r*iZ)*inv(o);
+ U D=m*n*sq(r)*iZ+n+m*iw;
+ U t=o*inv(b)*inv(D);
+ U bB=t*iZ, A=1.+n*r*b, C=1.-m*r*b;
+ U kA=m*sq(A)*t, kC=n*sq(C*iw)*iw*t;
+ U nu=bB+kA+kC;
+ return {m*n*sq(r)*b*inv(o),bB,{ -1.*m*r*A,n*r*C*iw },
+      {kA,kC},(1.+sqrt(9.+16.*nu))*.5,sqrt(8.*nu-9.)*.5};
+}
+
+template<class U> using state=array<U,7>;
+template<class U, class T>
+U eval(const Model<T>&s,const state<U>&y_,state<U>* F=nullptr){
+ const auto& [u,v,P,Q,B,J,G]=y_;
+ const auto& [a,b,c,k,p,om]=s;
+ U u2=sq(u),v2=sq(v),l=u2+v2,x=u2-v2-1.,y=2.*(u*v),p2=sq(P)+sq(Q);
+ U w=sq(x)+sq(y),d=1.+a*w,z=sqrt(d);
+ U pot=b*(x-1.),fg=U(b),ff=U(0.);
+ for(int i=0;i<2;i++){
+     U X=2.*x+c[i]*w;
+     U t=sqrt(sq(1.+c[i]*x)+sq(c[i]*y));
+     U h=inv(t),r=inv(1.+t);
+     U K=k[i]*h;
+     pot=pot+K*r*(x*X*(1.+r)-w);
+     if(F){
+        K=K*sq(h);
+        ff=ff-K;
+        fg=fg+K*(t+r)*X; // (1+t+t*t)/(t+1)
+     }
+ }
+ U V=z*pot+w*inv(z+1.)+G;
+ U f0=.25*sq(d);
+ U kinetic=p2*f0;
+ if(F){
+     U f=(l*(1.+a*pot)+U(a*b))*inv(z)+l*z*ff - a*(p2*d);
+     U X=f*x+l*z*fg;
+     U Y=f*y,W=(-.5)*B*l,A=2.*J*l;
+     *F={f0*P,f0*Q,
+          (V+X)*u+Y*v+W*P+A*Q, (V-X)*v+Y*u+W*Q-A*P,
+          .5*(a*kinetic+l*sq(J)),W*J,B*(U(0.)-kinetic)};
+ }
+ return kinetic-l*V-b*z;
+}
+
+constexpr state<double> revers{1.,-1.,-1.,1.,-1.,1.,1.};
+template<class U> state<U> flip(const state<U>&x){
+ state<U> y;for(int i=0;i<7;i++)y[i]=x[i]*revers[i];return y;
+}
+template<class U,class T>
+U lon(const Model<T>&s,const state<U>&z){return z[2]+U(s.p*2.)*(z[0]-1.);}
+// bc with last slots for 2 longitude conditions
+template<class U,class T>
+state<U> seam(const Model<T>&s,const state<U>&z,U u,U h){
+ return {z[0]-u,z[1],z[2]-h*z[5],
+    eval(s,z),sq(z[4])+sq(z[5])-1.+s.a*z[6],U(0.),U(0.)};
+}
+
+constexpr int Tdim=16,Ddim=10,Sdim=7,Dgrid=Ddim*Ddim;
+struct Cell{
+ double m,M,y,Y;
+};
+struct Plan{
+ Cell cell;
+ bool asym;
+ vector<double> lens;
+ int i_tail;
+ double tm=0,ty=0; // linear corrections of scale on late segments
+ double c[6]; // quad predicted root
+ double U=.26,du=.003, dh=.006;
+ template<class V> V val(const V&x,const V&y){
+   return c[0]+x*(c[1]+c[2]*x+c[3]*y)+y*(c[4]+c[5]*y);
+ }
+};
+using Taylor=array<double,2*Sdim>;
+// exact trajectory by poly interpolation over time and masses of each Taylor coeff.
+struct Shot{
+ state<Taylor> Z;
+ array<vector<state<Taylor>>,2> nodes;@
+};
+using Sample=array<Shot,Dgrid>;
+inline void check(bool b){if(!b)throw runtime_error("fail");}
+
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/fold/gen.h}
+// generator (non-rigorous)
+#include "shared.h"
+// forward derivative
+template<class T,int N>
+struct Jet{
+ T v;
+ T d[N];
+ Jet():v(T(0.)),d{}{}
+ Jet(double x):v(T(x)){
+    for(T&t:d)t=T(0.);
+ }
+ friend Jet operator+(const Jet&a,const Jet&b){
+    Jet c;c.v=a.v+b.v;for(int i=0;i<N;i++)c.d[i]=a.d[i]+b.d[i];return c;
+ }
+ friend Jet operator-(const Jet&a,const Jet&b){
+    Jet c;c.v=a.v-b.v;for(int i=0;i<N;i++)c.d[i]=a.d[i]-b.d[i];return c;
+ }
+ friend Jet operator*(const Jet&a,const Jet&b){
+    Jet c;c.v=a.v*b.v;for(int i=0;i<N;i++)c.d[i]=a.v*b.d[i]+a.d[i]*b.v;return c;
+ }
+ friend Jet operator*(const Jet&a,double b){
+    Jet c;c.v=a.v*T(b);for(int i=0;i<N;i++)c.d[i]=a.d[i]*T(b);return c;
+ }
+ friend Jet operator*(double b,const Jet&a){return a*b;}
+ friend Jet inv(const Jet&a){
+    Jet c;c.v=inv(a.v);T k=T(-1.)*sq(c.v);
+    for(int i=0;i<N;i++)c.d[i]=a.d[i]*k;
+    return c;
+ }
+ friend Jet sqrt(const Jet&a){
+    Jet c;c.v=sqrt(a.v);T k=T(.5)*inv(c.v);
+    for(int i=0;i<N;i++)c.d[i]=a.d[i]*k;
+    return c;
+ }
+};
+
+struct alignas(64) D8{
+ double d[8];
+ D8():d{}{}
+ D8(double x){for(auto&y:d)y=x;}
+ friend D8 operator+(const D8&a,const D8&b){
+    D8 c;for(int i=0;i<8;i++)c.d[i]=a.d[i]+b.d[i];return c;
+ }
+ friend D8 operator-(const D8&a,const D8&b){
+    D8 c;for(int i=0;i<8;i++)c.d[i]=a.d[i]-b.d[i];return c;
+ }
+ friend D8 operator*(const D8&a,const D8&b){
+    D8 c;for(int i=0;i<8;i++)c.d[i]=a.d[i]*b.d[i];return c;
+ }
+ friend D8 inv(const D8&a){
+    D8 c;for(int i=0;i<8;i++)c.d[i]=inv(a.d[i]);return c;
+ }
+ friend D8 sqrt(const D8&a){
+    D8 c;for(int i=0;i<8;i++)c.d[i]=sqrt(a.d[i]);return c;
+ }
+};
+using HJ=Jet<D8,1>;
+template<class U> state<U> operator+(state<U>a,const state<U>&b);
+using Y=state<double>;
+using M7=state<Y>;
+template<class U> state<U>& operator+=(state<U>&a,const state<U>&b){
+    for(int i=0;i<7;i++)a[i]=a[i]+b[i];
+    return a;
+}
+template<class U> state<U> operator+(state<U>a,const state<U>&b){return a+=b;}
+template<class U> state<U> operator-(const state<U>&a,const state<U>&b){
+    state<U>c;for(int i=0;i<7;i++)c[i]=a[i]-b[i];return c;
+}
+template<class U> state<U> operator*(const state<U>&a,double t){
+    state<U>c;for(int i=0;i<7;i++)c[i]=a[i]*t;return c;
+}
+
+template<class U> U dot(const Y&a,const state<U>&b){
+    U x{};
+    #pragma GCC unroll 7
+    for(int i=0;i<7;i++)x=x+b[i]*a[i];
+    return x;
+}
+template<class U> state<U> operator*(const M7&A,const state<U>&b){
+    state<U> c;for(int i=0;i<7;i++)c[i]=dot(A[i],b);return c;
+}
+inline const M7 I7=[](){M7 a{}; for(int i=0;i<7;i++)a[i][i]=1;return a;}();
+M7 inverse(M7 a){
+ M7 b=I7;
+ for(int i=0;i<7;i++){
+    int m=i;for(int k=i+1;k<7;k++)if(fabs(a[k][i])>fabs(a[m][i]))m=k;
+    if(i!=m){swap(a[i],a[m]);swap(b[i],b[m]);}
+    double d=inv(a[i][i]);a[i]=a[i]*d;b[i]=b[i]*d;
+    for(int k=0;k<7;k++)if(k!=i){
+        d=-a[k][i];a[k]+=a[i]*d;b[k]+=b[i]*d;
+    }
+ }
+ return b;
+}
+using AJ=Jet<double,7>;
+template<class F> M7 jac(const Y&a,const F&f){
+ state<AJ> b;for(int i=0;i<7;i++){b[i]=a[i];b[i].d[i]=1;}
+ b=f(b);
+ M7 m;for(int i=0;i<7;i++)
+  for(int k=0;k<7;k++)m[i][k]=b[i].d[k];
+ return m;
+}
+
+template<class U> struct Path{
+ state<U> Z;
+ array<vector<state<U>>,2> nodes; // includes terminal, excludes Z@
+};
+struct Flo{
+   M7 f,h; // y_i = f y_{i-1} + h z_i
+};
+Y lonaxis(const Model<double>&s){
+ return {s.p*2.,0.,1.,0.,0.,0.,0.};
+}
+struct Adj{
+  Y r{}; double d=0.; // normalized adjoint, norm ratio
+};
+struct Prop{
+ array<vector<Flo>,2> flows;
+ M7 S;
+ array<vector<Adj>,2> rows;
+ // linear operator z from y: seam rows S first5, terminal longitude::rows seam 5,6.@
+ void adjoint(array<Y,2>endrows){
+    for(int ii:{0,1}){
+      auto& F=flows[ii];int n=F.size();
+      auto& a=rows[ii];a.resize(n+1);
+      a[n].r=endrows[ii];
+      double t=sqrt(dot(a[n].r,a[n].r));check(t!=0.);a[n].d=1/t;
+      a[n].r=a[n].r*(1/t);
+      for(int i=n;i--;){
+         Y p=dot(a[i+1].r,F[i].f);
+         a[i].d=inv(sqrt(dot(p,p)));
+         a[i].r=p*a[i].d;
+      }
+      S[ii+5]= ii?flip(a[0].r):a[0].r;
+    }
+    S=inverse(S);
+ }
+
+ template<class U> void solve(Path<U>&z) const{
+    array<vector<U>,2>w;
+    for(int ii:{0,1}){
+      auto& F=flows[ii];int n=F.size();
+      auto& a=rows[ii];
+      auto&v=w[ii];v.resize(n+1);
+      auto&b=z.nodes[ii];
+      v[n]=z.Z[ii+5]*a[n].d;
+      for(int i=n;i--;){
+         b[i]=F[i].h*b[i];
+         v[i]=(v[i+1]-dot(a[i+1].r,b[i]))*a[i].d;
+      }
+      z.Z[ii+5]=v[0];
+    }
+    z.Z=S*z.Z;
+    for(int ii:{0,1}){
+      auto& F=flows[ii];int n=F.size();
+      auto& a=rows[ii];
+      auto&b=z.nodes[ii];
+      auto x=ii?flip(z.Z):z.Z;
+      for(int i=0;i<n;i++){
+         b[i]+=F[i].f*x;
+         auto er=w[ii][i+1]-dot(a[i+1].r,b[i]);
+         for(int k=0;k<7;k++)b[i][k]=b[i][k]+er*a[i+1].r[k];
+         x=b[i];
+      }
+    }
+ }
+};
+// Cheb nodes increasing. t=−cos. use signs. approximate double only
+constexpr double PI=3.14159265358979323846;
+double nd(int j,int n){return -cos(PI*j/n);}
+double cn(int k,int j,int n){return cos(PI*k*(n-j)/n);}
+double ch(int k,int j,int n){return ((k==0||k==n)?1.:2.)
+      *((j==0||j==n)?.5:1.)/n * cn(k,j,n);}
+
+double ai(int k,int j,int n){
+   if(k==0)return cn(1,j,n);
+   if(k==1)return cn(2,j,n)/4.;
+   return cn(k+1,j,n)/(2.*(k+1))-cn(k-1,j,n)/(2.*(k-1));
+}
+template<int N> struct Tbl{
+   static constexpr int n=N;
+   double dt[n],dif[n][n+1];
+   Tbl(){
+      for(int j=0;j<n;j++){
+         dt[j]=(nd(j+1,n)-nd(j,n))/2.;
+         for(int q=0;q<=n;q++){
+            double z=0;
+            for(int k=0;k<=n;k++){
+              z+=.5*(ai(k,j+1,n)-ai(k,j,n))*ch(k,q,n);
+            }
+            dif[j][q]=z;
+         }
+      }
+   }
+};
+template<int N> inline Tbl<N> tbl;
+// segment scale actual dt = Δ. same grid both halves.@
+struct Shoot{
+ Model<double>s;double h;
+ vector<double>lens;
+ template<int n> Prop prep(const Path<double>&p){
+    Prop M;
+    M.S=jac(p.Z,[&](auto a){return seam(s,a,AJ(0.),AJ(h));});
+    for(int b:{0,1}){
+        auto&z=p.nodes[b];
+        auto jac_f=[&](Y a){return jac(a,[&](auto z){
+          state<AJ>b;eval(s,z,&b);return b;});};
+        auto m=jac_f(b?flip(p.Z):p.Z);
+        auto&y=M.flows[b];y.reserve(z.size());
+        int i=0;
+
+        for(double dt:lens)for(int j=0;j<n;j++){
+            double d=.5*dt*tbl<n>.dt[j];
+            auto l=jac_f(z[i++]),e=inverse(I7-l*d);
+            auto f=e*(I7+m*d);
+            y.push_back({f,e});
+            m=l;
+        }
+    }
+    M.adjoint({lonaxis(s),lonaxis(s)});
+    return M;
+ }
+ template<int n,class U> void residual(Path<U>&r,const Path<U>&p,U u,U h0){
+    r.Z=seam(s,p.Z,u,h0);
+    for(int b:{0,1}){
+        auto&z=p.nodes[b];auto&y=r.nodes[b];
+        y.resize(z.size());
+        auto prev=b?flip(p.Z):p.Z;
+        r.Z[b+5]=lon(s,z.back());
+        int i=0;
+        state<U>f[n+1];
+        eval(s,prev,&f[0]);
+        for(double d:lens){
+          for(int j=0;j<n;j++)eval(s,z[i+j],&f[j+1]);
+          for(int j=0;j<n;j++){
+             state<U>intg=f[0]*tbl<n>.dif[j][0];
+             for(int k=1;k<=n;k++)intg+=f[k]*tbl<n>.dif[j][k];
+             y[i]=(z[i]-prev)-intg*d;
+             prev=z[i++];
+          }
+          f[0]=f[n];
+        }
+    }
+ }
+};
+template<class U> void sub(Path<U>&p,const Path<U>&r){
+    p.Z=p.Z-r.Z;
+    for(int b:{0,1})
+      for(int i=0;i<int(r.nodes[b].size());i++)p.nodes[b][i]=p.nodes[b][i]-r.nodes[b][i];
+}
+
+constexpr int cg=4;
+double norm(const Path<double>&p){
+ double m=dot(p.Z,p.Z);
+ for(auto&r:p.nodes)for(auto&x:r){
+   double z=dot(x,x);if(!(z<1e100))return 1e100;
+   m=m<z?z:m;
+ }
+ return sqrt(m);
+}
+template<int n> bool solve(Shoot&s,Path<double>&p,double u,double h){
+ s.h=h;
+ Path<double>r;
+ for(int j=0;j<15;j++){
+    s.residual<n>(r,p,u,h);s.prep<n>(p).solve(r);
+    double z=norm(r);
+    if(!(z<5.))return false;
+    sub(p,r);
+    if(z<1.e-12)return true;
+ }
+ return norm(r)<1.e-8;
+}
+template<int n> double area(Shoot&s,Path<double>&p,array<Y,2>*cols=nullptr){
+ // approximate derivatives of seam
+ using V=Jet<double,2>;
+ Path<V>q,r;
+ V u=p.Z[0],h=s.h;
+ u.d[0]=1;h.d[1]=1;
+ for(int k=0;k<7;k++)q.Z[k]=p.Z[k];
+ for(int b:{0,1})for(auto&z:p.nodes[b]){
+     state<V>x;for(int k=0;k<7;k++)x[k]=z[k];
+     q.nodes[b].push_back(x);
+ }
+ auto M=s.prep<n>(p);
+ for(int i=0;i<7;i++){
+    s.residual<n>(r,q,u,h);
+    M.solve(r);sub(q,r);
+ }
+
+ auto&z=q.Z;
+ auto*g=z[6].d;auto*b=z[4].d;
+ if(cols)for(int k=0;k<7;k++){
+    (*cols)[0][k]=z[k].d[0];(*cols)[1][k]=z[k].d[1];
+ }
+ check(sq(z[5].v)*z[5].v!=0.);return 1.+(g[0]*b[1]-g[1]*b[0])/(sq(z[5].v)*z[5].v);
+}
+bool sym(Shoot&s,Path<double>&p){
+ Y z{1.,0.,0.,0.,0.,1.,0.};
+ for(auto&r:p.nodes){
+    r.clear();
+    double t=0.;
+    for(auto d:s.lens)for(int j=0;j<cg;j++){
+        t+=d*tbl<cg>.dt[j];
+        Y a=z;a[3]=.03*cos(s.s.om*t)*exp(-.25*t);a[4]=tanh(.5*t);a[5]=1./cosh(.5*t);
+        r.push_back(a);
+    }
+ }
+ p.Z=z;p.Z[3]=.03;
+ return solve<cg>(s,p,.96,0.);
+}
+vector<double> coarse(){
+ vector<double> v(20,.15625);
+ v.resize(56,.5);
+ return v;
+}
+
+// Plan
+Path<double> start(Plan&q){
+ auto [m,M,y,Y]=q.cell;
+ Shoot s{model(m,y),0.,coarse()};
+ auto mi=model(m+M,y),me=model(m-M,y);
+ auto yi=model(m,y+Y),ye=model(m,y-Y);
+ check(s.s.om!=0.);q.tm=-.5*(mi.om-me.om)/s.s.om;
+ q.ty=-.5*(yi.om-ye.om)/s.s.om;
+ double U=q.U;
+ Path<double>p;
+ check(sym(s,p));
+ double root=0.,slope=0.;
+ if(q.asym){
+    for(double t=.9;t>U;t-=.06)check(solve<cg>(s,p,t,0.));
+    check(solve<cg>(s,p,U,0.));
+ }
+ double dir=q.asym?.08:-.04;
+ auto run=[&](double t){
+    check(solve<cg>(s,p,q.asym?U:t,q.asym?t:0.));
+    return area<cg>(s,p);
+ };
+ double t=q.asym?0.:.96,b=-1.;
+ do{
+    double a=b;
+    t+=dir;
+    check(q.asym?t<1.:t>.04);
+    bool early=!q.asym&&t>.5;
+    if(early)check(solve<cg>(s,p,t,0.));
+    else b=run(t);
+    slope=(b-a)/dir;
+ }while(b<0.);
+ auto refine=[&](double t,double b,int n){
+    for(int j=0;j<n&&fabs(b)>1e-8;j++){
+       check(slope!=0.);double h=-b/slope;
+       t+=h;
+       auto a=run(t);
+       check(h!=0.);slope=(a-b)/h;b=a;
+    }
+    return t;
+ };
+ root=refine(t,b,6);
+
+ auto p0=p;
+ auto other=[&](Model<double>d,double r0){
+    p=p0;s.s=d;
+    return refine(r0,run(r0),5)-root;
+ };
+ auto a=other(mi,root),u=other(me,root-a);
+ q.c[0]=root; q.c[1]=(a-u)*.5;q.c[2]=(a+u)*.5;
+ auto r=other(yi,root),v=other(ye,root-r);
+ q.c[4]=(r-v)*.5;q.c[5]=(r+v)*.5;
+ // mixed
+ auto c=other(model(m+M,y+Y),root+a+r)-a-r;
+ auto d=other(model(m-M,y-Y),root+u+v)-u-v;
+ q.c[3]=(c+d)*.5;
+ return p0;
+}
+Path<double> starter(Plan&q){
+ auto p=start(q);
+ // linear interpolate initial guess
+ Path<double>v;v.Z=p.Z;
+ auto lens=coarse();
+ vector<double>tn;
+ double T=0.;
+ for(double d:lens)for(int i=0;i<cg;i++)tn.push_back(T+=d*tbl<cg>.dt[i]);
+ for(int b:{0,1}){
+    double t=0.,l=0.;size_t i=0;
+    Y prev=b?flip(p.Z):p.Z;
+    for(double d:q.lens)for(int k=0;k<Tdim-1;k++){
+       t+=d*tbl<Tdim-1>.dt[k];
+       while(i<tn.size()&&t>=tn[i]){
+          l=tn[i];prev=p.nodes[b][i];i++;
+       }
+
+       auto a=i==tn.size()?Y{1,0,0,0,1,0,0} :
+            prev+(p.nodes[b][i]-prev)*((t-l)/(tn[i]-l));
+       v.nodes[b].push_back(a);
+    }
+ }
+ auto [m,M,y,Y_]=q.cell;
+ Shoot s{model(m,y),0.,q.lens};
+ check(solve<Tdim-1>(s,v,q.asym?q.U:q.c[0],q.asym?q.c[0]:0.));
+ return v;
+}
+// solve central at each mass from initialized p, jet solve
+static constexpr double Rad=1.5;
+static const array<array<double,8>,Sdim> convert=[](){
+ array<array<double,8>,Sdim>c{};
+ for(int i=0;i<8;i++){
+    // Lagrange
+    c[0][i]=1.;
+    for(int j=0;j<8;j++)if(i!=j){
+       double a=Rad*nd(j,7),b=Rad*nd(i,7)-a;
+       for(int k=Sdim;k--;)c[k][i]=((k?c[k-1][i]:0.)-a*c[k][i])/b;
+    }
+ }
+ return c;
+}();
+void to_t(const state<HJ>&a,state<Taylor>&t){
+ for(int k=0;k<7;k++){
+     auto&y=t[k];
+     double offset=a[k].v.d[3];
+     for(int j=0;j<Sdim;j++){
+        double u=0.,v=0.;
+        for(int i=0;i<8;i++){
+           u+=convert[j][i]*(a[k].v.d[i]-offset);
+           v+=convert[j][i]*a[k].d[0].d[i];
+        }
+        y[2*j]=j?u:u+offset;y[2*j+1]=v;
+     }
+ }
+}
+
+void make(Plan&q,Sample& out){
+ auto p=starter(q);
+ auto [m,M,y,W]=q.cell;
+ Shoot s;
+ Prop mat;
+ Path<HJ>v,r;
+ for(int j=0;j<Ddim;j++)for(int i=0;i<Ddim;i++){
+    auto&z=out[j*Ddim+i];
+    double x0=nd(i,Ddim-1),y0=nd(j,Ddim-1);
+    s.s=model(m+x0*M,y+y0*W);
+    s.lens=q.lens;
+    for(size_t k=q.i_tail;k<s.lens.size();k++)
+       s.lens[k]*=1.+q.tm*x0+q.ty*y0;
+    auto u=q.asym?q.U:q.val(x0,y0);
+    auto h=q.asym?q.val(x0,y0):0.;
+    s.h=h;
+    auto c=p;
+    // first couple base solve for reasonable linear preconditioner
+    for(int k=0;k<2;k++){
+       Path<double>r;s.residual<Tdim-1>(r,c,u,h);
+       s.prep<Tdim-1>(c).solve(r);sub(c,r);
+    }
+    mat=s.prep<Tdim-1>(c);
+    auto pack=[](Y a){state<HJ>b;for(int k=0;k<7;k++)b[k]=a[k];return b;};
+    v.Z=pack(c.Z);
+    for(int b:{0,1}){
+       v.nodes[b].resize(c.nodes[b].size());
+       transform(c.nodes[b].begin(),c.nodes[b].end(),v.nodes[b].begin(),pack);
+    }
+    HJ U=u,H=h;
+
+    for(int k=0;k<8;k++){
+       double t=Rad*nd(k,7);
+       if(q.asym){
+          U.d[0].d[k]=q.du;
+          H.v.d[k]+=t*q.dh;
+       }else{
+          H.d[0].d[k]=q.dh;
+          U.v.d[k]+=t*q.du;
+       }
+    }
+    for(int k=0;k<10;k++){
+       s.residual<Tdim-1>(r,v,U,H);mat.solve(r);sub(v,r);
+    }
+    to_t(v.Z,z.Z);
+    for(int b:{0,1}){
+       z.nodes[b].resize(v.nodes[b].size());
+       for(size_t i=0;i<v.nodes[b].size();i++)
+          to_t(v.nodes[b][i],z.nodes[b][i]);
+    }
+ }
+}
+// segment strategy
+void lengths(Plan&q){
+ q.lens.clear();
+ // seam to t1
+ q.lens.insert(q.lens.end(),5,.2);
+ // t1 to2.5
+ q.lens.insert(q.lens.end(),12,.125);
+ q.lens.insert(q.lens.end(),10,.25); // to5
+ q.i_tail=q.lens.size();
+ q.lens.insert(q.lens.end(),20,.4); // to13
+ q.lens.insert(q.lens.end(),61,.625);
+}
+
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/fold/val.h}
+#pragma once
+#include "shared.h"
+namespace rigorous{
+// All arithmetic assumes IEEE gradual underflow binary64 nearest,
+// long double binary80 nearest, no FMA or excess precision.
+constexpr double eps=0x1p-53;
+double up(double a){return a*1.00000001+1.e-80;}
+constexpr long double pi=3.141592653589793238462643383279502884L;
+long double ctrig(int k,int n){
+   k=k%(2*n); if(k<0)k+=2*n;
+   if(k>n)k=2*n-k;
+   if(2*k==n)return 0.L;
+   int s=1;
+   if(2*k>n){s=-1;k=n-k;}
+   long double t=(pi*k)/(long double)n;
+   t=-t*t;
+   long double a=1;
+   for(int i=36;i>0;i-=2)a=1.L+t*a/(i*(i-1));
+   return s*a;
+}
+template<int N> struct Const{
+ double b[N][N],g[N][N],x[N];
+ Const(){
+   int n=N-1;
+   long double l[N][N]{};
+   for(int k=0;k<N;k++)for(int i=0;i<N;i++){
+      l[k][i]=ctrig(k*(n-i),n)*((k==0||k==n)?1:2)
+            *((i==0||i==n)?.5L:1.L)/n;
+      b[k][i]=(double)l[k][i];
+   }
+   for(int j=0;j<N;j++)x[j]=(double)ctrig(n-j,n);
+   auto ai=[&](int k,int j){
+
+      if(k==0)return ctrig(n-j,n);
+      if(k==1)return ctrig(2*(n-j),n)/4;
+      return ctrig((k+1)*(n-j),n)/(2*(k+1))-ctrig((k-1)*(n-j),n)/(2*(k-1));
+   };
+   for(int j=0;j<N;j++)for(int i=0;i<N;i++){
+      long double w=0.L;
+      for(int k=0;k<N;k++){
+         w+=(ai(k,j)-ai(k,0))*l[k][i];
+      }
+      g[j][i]=double(.5L*w);
+   }
+ }
+};
+template<int N> inline const Const<N> kk;
+// tensor transforms; n>=2
+template<int N,int LO>
+void tr0(const double (&b)[N][N],const double*src,double*__restrict dst,int slots){
+ for(int i=0;i<slots;i++){
+   for(int k=0;k<N;k++){
+     for(int j=0;j<LO;j++){
+        double w=0.;
+        #pragma GCC unroll 20
+        for(int l=0;l<N;l++)w+=b[k][l]*src[l*LO+j];
+        dst[(i*N+k)*LO+j]=w;
+     }
+   }
+   src+=N*LO;
+ }
+}
+template<int L>
+double topabs(const double*r){ // rigorous max and finite
+ double pm[8]{};
+ int fail=0;
+ for(int i=0;i<L;i++){
+    auto t=fabs(r[i]);fail|=!(t<=1.e15);
+    pm[i%8]=t<pm[i%8]?pm[i%8]:t;
+ }
+ check(!fail);
+ return *max_element(pm,pm+8);
+}
+
+template<int N>
+void trinner(const double (&b)[N][N],const double*src,double*__restrict dst,int slots){
+ tr0<N,1>(b,src,dst,slots);
+}
+template<int T,int D> void timeTr(const double (&b)[T][T],const double*src,double*dst){
+ trinner<T>(b,src,dst,D*D);
+}
+// values order t fastest, x, y. Taylor coefficients stored planes-major flat
+template<int T,int D> double cos_tr(const double*r,double*v,double*groupErr=nullptr,
+                                                       double*allBound=nullptr){
+ constexpr int L=T*D*D;
+ // centered
+ const double t=r[T/2+(D/2+D/2*D)*T];
+ topabs<L>(r);
+ double u[L],a[L],mv[8]{};
+ for(int i=0;i<L;i++){
+    a[i]=r[i]-t;
+    mv[i%8]=max(fabs(a[i]),mv[i%8]);
+ }
+ double m=*max_element(mv,mv+8);
+ if(allBound)*allBound=up(m+fabs(t));
+ if constexpr(T>1)timeTr<T,D>(kk<T>.b,a,u);
+ else copy(a,a+L,u);
+ tr0<D,T>(kk<D>.b,u,a,D);
+ tr0<D,T*D>(kk<D>.b,a,v,1);
+ v[0]+=t;
+ double fixed=5.*eps*(m+fabs(t)); // centering add-back
+ if(groupErr)*groupErr=up(fixed+40000.*eps*m);
+ return up(fixed+40000.*eps*m);
+}
+
+// array margins
+template<int T,int D,int S> struct Marg{
+   static constexpr int L=T*D*D;
+   double t[T]{},x[D]{},y[D]{},s[S]{};
+   double c=0.,var=0.,absn=0.;@
+   void read(const double*r){
+      *this=Marg();
+      double a[L],gSum=0.,eSum=0.;
+      for(int n=0;n<2*S;n++){
+         double g,e=cos_tr<T,D>(r+n*L,a,&g);
+         gSum+=g;eSum+=e;
+         double d=0.;
+         for(int k=0;k<D;k++)for(int j=0;j<D;j++){
+            double h=0.;
+            const double* src=a+T*(j+k*D);
+            for(int i=0;i<T;i++){double w=fabs(src[i]);t[i]+=w;h+=w;}
+            x[j]+=h;y[k]+=h;
+            if((k|j|n)==0){
+               c=src[0];
+               s[0]+=fabs(c);
+               for(int i=1;i<T;i++)d+=fabs(src[i]);
+            }else d+=h;
+         }
+         var+=d;
+         s[n/2]+=d+e;
+      }
+      var=up(var+eSum);
+      absn=up(var+fabs(c));
+      for(auto&v:t)v=up(v+gSum);
+      for(auto&v:x)v=up(v+gSum);
+      for(auto&v:y)v=up(v+gSum);
+      for(auto&v:s)v=up(v);
+   }
+};
+template<int N> double high(const double (&x)[N],const double (&y)[N]){
+ double w=0.;
+ for(int i=1;i<N;i++)for(int j=N-i;j<N;j++)w+=x[i]*y[j];
+ return w;
+}
+
+template<int t,int d,int s> struct P{
+   using Margt=Marg<t,d,s>;
+   static constexpr int L=t*d*d,A=2*s*L;
+   Margt m;
+   double er=0.;
+   vector<double> data;
+   const double* ptr()const{return data.data();}
+   double* rptr(){return data.data();}
+   double tot()const{return up(er+m.absn);}
+   double lower()const{
+      // bound constant distance from zero (positive)
+      double x=m.c,var=up(m.var+er);
+      check(x>1.e-20&&var<x*.9999);
+      return (x-var)*.999999;
+   }
+   void fill(double e=0.){
+       check(data.size()==A&&e>=0.&&e<1.e15);
+       er=e;m.read(ptr());
+   }
+   P()=default;@
+   explicit P(double x){
+       data.resize(A);
+       std::fill(rptr(),rptr()+L,x);fill();
+   }
+   // linear ops
+   template<int sign> static P pm(const P&a,const P&b){
+       P c;c.data.resize(A);
+       for(int i=0;i<A;i++)c.data[i]=a.data[i]+sign*b.data[i];
+       c.fill(up(a.er+b.er+128.*eps*(a.m.absn+b.m.absn)));
+       return c;
+   }
+   friend P operator+(const P&a,const P&b){return pm<1>(a,b);}
+   friend P operator-(const P&a,const P&b){return pm<-1>(a,b);}
+   friend P operator*(const P&a,double b){
+       P c;c.data.resize(A);for(int i=0;i<A;i++)c.data[i]=a.data[i]*b;
+       c.fill(up(fabs(b)*(a.er+128.*eps*a.m.absn)));return c;
+   }
+
+   friend P operator*(double b,const P&a){return a*b;}
+   friend P operator+(P a,double b){
+       for(int i=0;i<L;i++)a.data[i]+=b;
+       a.fill(up(a.er+128.*eps*(fabs(b)+a.m.absn)));return a;
+   }
+   friend P operator+(double b,const P&a){return a+b;}
+   friend P operator-(const P&a,double b){return a+(-b);}
+   friend P operator-(double b,const P&a){return a*(-1.)+b;}
+   static double mulEr(const Margt&x,const Margt&y){
+       // aliasing plus rounding, pure part dominates typically so group round degree
+       double w=high(x.t,y.t)+high(x.x,y.x)+high(x.y,y.y)+high(x.s,y.s);
+       for(int i=0;i<s;i++)for(int j=0;j<s-i;j++)
+          w+=128.*eps*(2*(i+j)+4)*x.s[i]*y.s[j];
+       return up(w);
+   }
+   static void mul(const double*a,const double*b,double*__restrict out,bool add=false){
+       if(!add)std::fill(out,out+A,0.);
+       for(int k=0;k<s;k++)for(int i=0;i<=k;i++){
+          auto x=a+2*i*L,y=b+2*(k-i)*L;double*r=out+2*k*L;
+          for(int j=0;j<L;j++){
+             r[j]+=x[j]*y[j];
+             r[j+L]+=x[j]*y[j+L]+x[j+L]*y[j];
+          }
+       }
+   }
+   friend P operator*(const P&a,const P&b){
+       P c;c.data.resize(A);
+       mul(a.ptr(),b.ptr(),c.rptr());
+       c.fill(up(mulEr(a.m,b.m)+a.er*b.tot()+b.er*a.m.absn));return c;
+   }
+
+   // nonlinear positive powers via approximate inversion and residual
+   friend P inv(const P&b){
+       b.lower();
+       P c;c.data.resize(A);
+       for(int j=0;j<L;j++){
+          auto x=b.ptr()+j;auto r0=c.rptr()+j;
+          double y[2*s];
+          y[0]=1./x[0];y[1]=-x[L]*sq(y[0]);
+          for(int k=2;k<2*s;k++){
+             double w=0.;
+             for(int i=1;i<=k;i++)
+                if((k&1)||!(i&1))w+=x[i*L]*y[k-i];
+             y[k]=-y[0]*w;
+          }
+          for(int k=0;k<2*s;k++)r0[k*L]=y[k];
+       }
+       c.fill();
+       P r=c*b-1.;
+       c.er=up(r.tot()/b.lower());check(c.er<1.e15);
+       return c;
+   }
+   friend P sqrt(const P&b){
+       P c;c.data.resize(A);
+       for(int j=0;j<L;j++){
+          const double*x=b.ptr()+j;auto r=c.rptr()+j;
+          double y[2*s];
+          check(x[0]>1e-20);y[0]=std::sqrt(x[0]);const double h=.5/y[0];
+          y[1]=h*x[L];
+          for(int k=2;k<2*s;k++){
+             double w=x[k*L];
+             for(int i=1;i<k;i++)if((k&1)||!(i&1))w-=y[i]*y[k-i];
+             y[k]=h*w;
+          }
+          for(int k=0;k<2*s;k++)r[k*L]=y[k];
+       }
+       c.fill();
+
+       P r=c*c-b;double z=c.lower();
+       check(r.tot()<=.01*sq(z));
+       // then sqrt via nearby c, error ≤r/(1.99 z)
+       c.er=up(.51*r.tot()/z);check(c.er<1.e15);
+       return c;
+   }
+   static P mass(int isy){
+       P c;c.data.resize(A);
+       for(int j=0;j<L;j++)
+          c.data[j]=kk<d>.x[isy?(j/(t*d)):(j/t)%d];
+       c.fill(1.e-14);
+       return c;
+   }
+   static P dial(int ish){
+       P c;c.data.resize(A);for(int j=0;j<L;j++)c.data[j+(ish?1:2)*L]=1.;
+       c.fill();return c;
+   }
+};
+// Time integration on one segment
+
+template<int t,int d,int s>
+P<t,d,s> intg(const P<t,d,s>&x){
+    using TT=P<t,d,s>;
+    TT y;y.data.resize(TT::A);
+    trinner<t>(kk<t>.g,x.ptr(),y.rptr(),TT::A/t);
+    // error: aliased discarded last, alias amplitude 2*.25/t
+    y.fill(up(.5/t*x.m.t[t-1]+x.er+eps*70000.*x.m.absn));
+    return y;
+}
+template<int t,int d,int s>
+P<t,d,s> minusdiff(const P<t,d,s>&x){
+    using TT=P<t,d,s>;
+    TT y;y.data.resize(TT::A);
+    for(int i=0;i<TT::A;i++)y.data[i]=x.data[i-i%t]-x.data[i];
+    y.fill(up(2.*x.er+eps*256.*x.m.absn));
+    return y;
+}
+template<int t,int d,int s>
+P<t,d,s> during(const P<1,d,s>&x){
+    using TT=P<t,d,s>;
+    TT y;y.data.resize(TT::A);
+    for(int i=0;i<TT::A;i++)y.data[i]=x.data[i/t];
+    y.fill(x.er);return y;
+}
+template<class V,class W,class F>
+Model<V> m_map(const Model<W>&m,F f){
+   return {f(m.a),f(m.b),{f(m.c[0]),f(m.c[1])},{f(m.k[0]),f(m.k[1])},
+                     f(m.p),f(m.om)};
+}
+using Y=state<double>;
+using Pb=P<1,Ddim,Sdim>;
+using Pr=P<Tdim,Ddim,Sdim>;
+struct Data{
+   Model<Pb> m;
+   Pb u,h,late;
+   state<Pb>Z;
+   Y seamres{};
+};
+
+Data seamres(Plan&q,const Sample&r){
+    Data x;auto a=Pb::mass(0),b=Pb::mass(1);
+    auto s=q.cell;
+    x.m=model(s.m+a*s.M,s.y+b*s.Y);
+    x.u=(q.asym?Pb(q.U):q.val(a,b))+q.du*Pb::dial(q.asym);
+    x.h=(q.asym?q.val(a,b):Pb(0.))+q.dh*Pb::dial(!q.asym);
+    x.late=1.+q.tm*a+q.ty*b;
+    x.late.lower();
+    for(int j=0;j<7;j++){
+       x.Z[j].data.resize(Pb::A);
+       for(int l=0;l<2*Sdim;l++)for(int i=0;i<Dgrid;i++)
+            x.Z[j].data[l*Dgrid+i]=r[i].Z[j][l];
+       x.Z[j].fill();
+    }
+    auto s0=seam(x.m,x.Z,x.u,x.h);
+    for(int j=0;j<7;j++)x.seamres[j]=s0[j].tot();
+    return x;
+}
+// integrand = (segment length in τ) * rhs
+state<Pr> pts(const Sample&r,int b,int seg){
+    state<Pr>x;
+    for(int j=0;j<7;j++)x[j].data.resize(Pr::A);
+    for(int i=0;i<Dgrid;i++){
+       auto&v=r[i].nodes[b];
+       for(int k=0;k<Tdim;k++){
+          int id=seg*(Tdim-1)+k;
+          for(int j=0;j<7;j++)for(int l=0;l<2*Sdim;l++){
+             x[j].data[(l*Dgrid+i)*Tdim+k]=
+               id==0?r[i].Z[j][l]*(b?revers[j]:1.):v[id-1][j][l];
+          }
+       }
+
+    }
+    for(auto&z:x)z.fill();
+    return x;
+}
+Y res(const state<Pr>&x,const Model<Pr>&m,const Pr&len){
+    state<Pr>f;eval(m,x,&f);
+    Y y;
+    for(int j=0;j<7;j++)y[j]=(minusdiff(x[j])+intg(f[j]*len)).tot();
+    return y;
+}
+} // namespace
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/fold/lin.h}
+#pragma once
+#include "val.h"
+namespace rigorous{
+template<class U> using Mat=state<state<U>>;
+// sparse AD
+template<class V> struct DJ{
+ V z;
+ state<V>a;
+ int mask=0;
+ DJ(){}
+ DJ(const V&x):z(x){}
+ DJ(double x):z(V(x)){}
+ static DJ lin(DJ r,const DJ&b,bool neg){
+    r.z=neg?r.z-b.z:r.z+b.z;
+    for(int i=0;i<7;i++)if(b.mask>>i&1){
+       if(r.mask>>i&1)
+          r.a[i]=neg?r.a[i]-b.a[i]:r.a[i]+b.a[i];
+       else{
+          r.a[i]=neg?-1.*b.a[i]:b.a[i];
+          r.mask|=1<<i;
+       }
+    }
+    return r;
+ }
+ friend DJ operator+(DJ a,const DJ&b){return lin(move(a),b,false);}
+ friend DJ operator-(DJ a,const DJ&b){return lin(move(a),b,true);}
+ friend DJ operator*(const DJ&a,const DJ&b){
+    DJ r;r.z=a.z*b.z;
+    r.mask=a.mask|b.mask;
+    for(int i=0;i<7;i++){
+       if(a.mask>>i&1){
+         r.a[i]=a.a[i]*b.z;
+         if(b.mask>>i&1)
+           r.a[i]=r.a[i]+a.z*b.a[i];
+       }else if(b.mask>>i&1)r.a[i]=a.z*b.a[i];
+    }
+    return r;
+ }
+ friend DJ inv(DJ a){
+    V x=inv(a.z);a.z=x;
+    x=-1.*sq(x);
+    for(int i=0;i<7;i++)if(a.mask>>i&1)a.a[i]=a.a[i]*x;
+    return a;
+ }
+
+ friend DJ sqrt(DJ a){
+    a.z=sqrt(a.z);
+    auto x=.5*inv(a.z);
+    for(int i=0;i<7;i++)if(a.mask>>i&1)a.a[i]=a.a[i]*x;
+    return a;
+ }
+};
+template<class V,class F>
+Mat<V> derive(const state<V>&x,F f){
+ state<DJ<V>>a;for(int i=0;i<7;i++){a[i]=x[i];a[i].a[i]=V(1.);a[i].mask=1<<i;}
+ auto b=f(a);
+ Mat<V>y;
+ for(int i=0;i<7;i++)for(int j=0;j<7;j++)
+     y[i][j]=b[i].mask>>j&1?move(b[i].a[j]):V(0.);
+ return y;
+}
+constexpr int Tj=8,Dj=6,Sj=4;
+using Pl=P<Tj,Dj,Sj>;
+using Pv=P<1,Dj,Sj>;
+// reduce by t,u truncation & mass truncation, evaluate to collocation values
+template<int n> struct Small{
+ double C[n][n];
+ Small(){
+    for(int i=0;i<n;i++)for(int k=0;k<n;k++)
+       C[i][k]=double(ctrig((n-i-1)*k,n-1));
+ }
+};
+template<int N> inline Small<N> sm;
+template<int T,int t,int D,int S> P<T,Dj,Sj> reduce(const P<t,D,S>&x){
+ static_assert(D>=Dj&&t>=T&&S>=Sj);
+ P<T,Dj,Sj>r;
+ r.data.resize(r.A);
+ double err=0.;
+
+ for(int k=0;k<2*S;k++){
+    double c[t*D*D];
+    err+=cos_tr<t,D>(x.ptr()+k*x.L,c);
+    double z[T*Dj*Dj];
+    for(int i=0;i<D;i++)for(int j=0;j<D;j++)for(int l=0;l<t;l++){
+      auto w=c[(i*D+j)*t+l];
+      if(i>=Dj||j>=Dj||l>=T||k>=2*Sj)
+           err+=fabs(w);
+      else z[(i*Dj+j)*T+l]=w;
+    }
+    if(k<2*Sj){
+       double m=0.;for(auto a:z)m+=fabs(a);
+       err+=m*(10000.*eps);
+       double *b=r.rptr()+k*r.L,w[T*Dj*Dj];
+       if constexpr(T>1)trinner<T>(sm<T>.C,z,b,Dj*Dj);
+       else copy(z,z+r.L,b);
+       tr0<Dj,T>(sm<Dj>.C,b,w,Dj);
+       tr0<Dj,T*Dj>(sm<Dj>.C,w,b,1);
+    }
+ }
+ r.fill(up(err+x.er));
+ return r;
+}
+using NN=Mat<double>;
+// all arguments nonnegative
+NN product(const NN&a,const NN&b){
+ NN r{};
+ for(int i=0;i<7;i++)for(int j=0;j<7;j++){
+    for(int k=0;k<7;k++)r[i][j]+=a[i][k]*b[k][j];
+    r[i][j]=up(r[i][j]);check(r[i][j]>=0.&&r[i][j]<1.e20);
+ }
+ return r;
+}
+
+NN epos(NN a){
+ for(auto&y:a){
+    double m=0.;
+    for(auto&x:y){
+       x=up(x/16384.);
+       m+=x;
+    }
+    check(m<.049);
+ }
+ NN sum{},term{};
+ for(int i=0;i<7;i++)term[i][i]=sum[i][i]=1.;
+ for(int l=1;l<=9;l++){
+    term=product(term,a);
+    for(int i=0;i<7;i++)for(int j=0;j<7;j++){
+       term[i][j]=up(term[i][j]/l);
+       sum[i][j]+=term[i][j];
+    }
+ }
+ for(auto&y:sum)for(auto&x:y)x=up(x+1e-18);
+ for(int l=0;l<14;l++)sum=product(sum,sum);
+ return sum;
+}
+struct Fundamental{
+ Mat<Pv>end;
+ NN E; // exp sup
+ NN U; // |fundamental|
+ Y force; // linear y res after epos
+};
+void suggestF(const Mat<Pl>&A,Mat<Pl>&W);
+Fundamental fund(const Mat<Pl>&A){
+    Mat<Pl>W; suggestF(A,W); // approximate fundamental over segment
+    for(auto&w:W)for(auto&x:w)x.fill();
+    // integral residual of W
+    NN X,y{};
+    for(int i=0;i<7;i++)for(int j=0;j<7;j++){
+       y[i][j]=A[i][j].tot();
+
+       Pl sum;sum.data.resize(Pl::A);
+       double er=0.;
+       for(int k=0;k<7;k++){
+          auto&a=A[i][k];auto&b=W[k][j];
+          Pl::mul(a.ptr(),b.ptr(),sum.rptr(),true);
+          er+=Pl::mulEr(a.m,b.m)+a.er*b.tot()+b.er*a.m.absn
+              +20000.*eps*a.m.absn*b.m.absn;
+       }
+       sum.fill(up(er));
+       X[i][j]=(intg(sum)+double(i==j)-W[i][j]).tot();
+    }
+    Fundamental r{};
+    r.E=epos(y);
+    auto rad=product(r.E,X);
+    for(int i=0;i<7;i++)for(int j=0;j<7;j++){
+       r.U[i][j]=up(W[i][j].tot()+rad[i][j]);
+       auto&v=r.end[i][j];
+       v.data.resize(Pv::A);
+       for(int k=0;k<Pv::A;k++)v.data[k]=W[i][j].data[k*Tj+Tj-1];
+       v.fill(rad[i][j]);@
+    }
+    return r;
+}
+// Blueprint only
+void suggestF(const Mat<Pl>&A,Mat<Pl>&W){
+    // 12 Picard iterations
+    for(auto&y:W)for(auto&x:y)x.data.resize(Pl::A);
+    Mat<vector<double>> x;
+    vector<double> tmp(Pl::A);
+
+    for(int l=0;l<12;l++){
+       for(int i=0;i<7;i++)for(int j=0;j<7;j++){
+          std::fill(tmp.begin(),tmp.end(),0.);
+          for(int k=0;k<7;k++)
+             if(A[i][k].m.absn>1.e-15)
+                Pl::mul(A[i][k].ptr(),W[k][j].ptr(),tmp.data(),true);
+          x[i][j].resize(Pl::A);
+          trinner<Tj>(kk<Tj>.g,tmp.data(),x[i][j].data(),Pl::A/Tj);
+          if(i==j)for(int k=0;k<Pl::L;k++)x[i][j][k]+=1.;
+       }
+       for(int i=0;i<7;i++)for(int j=0;j<7;j++)
+          x[i][j].swap(W[i][j].data);
+    }
+}
+Mat<Pl> rhsjac(const Model<Pl>&m,const state<Pl>&p,const Pl&dt){
+    Mat<Pl>a=derive(p,[&](auto&z){
+      state<DJ<Pl>>y;eval(m,z,&y);
+      return y;
+    });
+    for(auto&r:a)for(auto&x:r)x=x*dt;
+    return a;
+}
+
+} // namespace
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/fold/kernel.h}
+#pragma once
+// include after gen.h for generator
+#include "lin.h"
+namespace rigorous{
+constexpr int P2=14,P3=30; // 1+4+9+16
+int ix(int m,int y,int s,int h){
+    int n=m+y+s+h;
+    int w=0;
+    for(int i=1;i<=n;i++)w+=i*i;
+    // h=0 first
+    if(h)w+=(n+1)*(n+2)/2;
+    for(int i=0;i<m;i++)w+=n+1-h-i;
+    return w+y;
+}
+struct Conv{
+ vector<pair<int,int>> t[P3];
+ int n[P3]{};
+ Conv(){
+   int idx[P3];
+   for(int h:{0,1})for(int i=0;i<=3-h;i++)for(int j=0;j<=3-h-i;j++)
+      for(int k=0;k<=3-h-i-j;k++){
+         int m=ix(i,j,k,h);n[m]=h+i+j+k;
+         idx[m]=i+10*j+100*k+1000*h;
+      }
+   for(int m=0;m<P3;m++)for(int i=0;i<P3;i++)for(int j=0;j<P2;j++)
+      if(idx[m]==idx[i]+idx[j])t[m].emplace_back(i,j);
+ }
+};
+inline Conv cv;
+using Batch=array<D8,P2>;
+using C3=array<double,P3>;
+struct Ent{
+   int id;
+   C3 w{};
+   double er=0.;
+};
+using Row=vector<Ent>;
+using Full=vector<Row>;
+
+constexpr double Tp[4][4]={{1},{0,1},{-1,0,2},{0,-3,0,4}};
+template<int d,int s> Ent reduce_ord(int j,double sign,const P<1,d,s>&r){
+   Ent a{j};
+   double er=0.;
+   for(int v=0;v<s;v++)for(int h:{0,1}){
+       double c[d*d];
+       er+=cos_tr<1,d>(r.ptr()+(2*v+h)*d*d,c);
+       for(int m=0;m<d;m++)for(int y=0;y<d;y++){
+          double z=c[d*y+m]*sign;
+          if(m+y+v+h>3){
+             er+=fabs(z);continue;
+          }
+          // conversion
+          er+=50000.*eps*fabs(z);
+          for(int w=0;w<=m;w++)for(int x=0;x<=y;x++)
+             a.w[ix(w,x,v,h)]+=z*Tp[m][w]*Tp[y][x];
+       }
+   }
+   a.er=up(er+r.er);
+   return a;
+}
+int at(int n,int b,int seg){ // scalar index at left endpoint (index seg)
+    return seg?(b*n+seg)*7:0;
+}
+struct Bound{
+ vector<vector<double>> AbsB;
+ vector<vector<double>> ABerr;
+};
+Full buildA(const Data&s,const array<vector<Fundamental>,2>&fs){
+    int n=fs[0].size();
+    Full A(7+14*n);
+    auto jac=derive(s.Z,[&](auto&p){
+       return seam(s.m,p,DJ<Pb>(s.u),DJ<Pb>(s.h));
+    });
+    for(int i=0;i<5;i++)for(int k=0;k<7;k++)
+       A[i].push_back(reduce_ord(k,1.,jac[i][k]));
+
+    for(int b:{0,1}){
+       int t=at(n,b,n);
+       A[5+b].push_back(reduce_ord(t,1.,2.*s.m.p));
+       A[5+b].push_back(Ent{t+2,{1.}});
+       for(int j=0;j<n;j++){
+          auto&z=fs[b][j];
+          for(int i=0;i<7;i++){
+             int m=at(n,b,j+1)+i;
+             A[m].push_back(Ent{m,{1.}});
+             for(int k=0;k<7;k++)
+                A[m].push_back(reduce_ord(at(n,b,j)+k,
+                           j>0||b==0 ? -1.:-revers[k],z.end[i][k]));
+          }
+       }
+    }
+    return A;
+}
+// Nonrig generator
+Prop approx(const Full&A){
+    int n=A.size()/14;
+    Prop p;
+    for(int i=0;i<5;i++)
+       for(int k=0;k<7;k++)p.S[i][k]=A[i][k].w[0];
+    array<Y,2> y{};
+    for(int b:{0,1}){
+       for(auto&v:A[5+b])y[b][v.id%7]=v.w[0];
+       for(int j=0;j<n;j++){
+          Flo f;
+          f.h=I7;
+          for(int i=0;i<7;i++){
+             auto&r=A[at(n,b,j+1)+i];
+             for(int k=0;k<7;k++)
+                f.f[i][k]= -r[k+1].w[0]*(b==1&&j==0? revers[k]:1.);
+          }
+          p.flows[b].push_back(f);
+       }
+    }
+    p.adjoint(y);return p;
+}
+
+D8 unit(int i,int l){D8 w;if((unsigned)(i-l)<8u)w.d[i-l]=1.;return w;}
+vector<Batch> produce(const Prop&p,const Full&A,int off){
+   vector<Batch>B(A.size());
+   Path<D8>x;
+   for(auto&v:x.nodes)v.resize(p.flows[0].size());
+   vector<D8*>b;
+   for(auto&v:x.Z)b.push_back(&v);
+   for(auto&y:x.nodes)for(auto&z:y)for(auto&v:z)b.push_back(&v);
+   for(int k=0;k<P2;k++){
+      for(size_t i=0;i<A.size();i++){
+         D8 w=k?D8(0.):unit(i,off);
+         if(k)for(auto&v:A[i])for(auto[u,t]:cv.t[k])if(u>0)w=w-v.w[u]*B[v.id][t];
+         *b[i]=w;
+      }
+      p.solve(x);
+      for(size_t i=0;i<A.size();i++)B[i][k]=*b[i];
+   }
+   return B;
+}
+// End nonrig
+D8 abs8(const D8&x){D8 y;for(int i=0;i<8;i++)y.d[i]=fabs(x.d[i]);return y;}
+D8 compress(const Row&r,const Batch*B,int i,int off){
+    array<D8,P3> w{};
+    w[0]=D8(0.)-unit(i,off);
+    D8 tail=1.e-80;
+
+    for(auto&v:r){
+       auto&b=B[v.id];
+       double an[4]{};
+       D8 bn[3];
+       for(int j=0;j<P3;j++)an[cv.n[j]]+=fabs(v.w[j]);
+       for(int j=0;j<P2;j++)bn[cv.n[j]]=bn[cv.n[j]]+abs8(b[j]);
+       double e=v.er+1.e-10*(an[0]+an[1]+an[2]+an[3]);
+       tail=tail+(e*bn[0]+(an[3]+e)*bn[1]+(an[3]+an[2]+e)*bn[2]);
+       for(int k=0;k<P3;k++){
+          D8 c=w[k];
+          for(auto [p,q]:cv.t[k])c=c+v.w[p]*b[q];
+          w[k]=c;
+       }
+    }
+    tail=tail+1.e-11*unit(i,off);
+    for(auto&v:w)tail=tail+abs8(v);
+    return tail;
+}
+Bound kernel(const Full&A){
+   Bound r;
+   int n=A.size();r.AbsB.resize(n,vector<double>(n));r.ABerr=r.AbsB;
+   for(auto&v:A)for(auto&e:v){
+      check(e.er<1.e3);
+      for(auto x:e.w)check(fabs(x)<1.e10);
+   }
+   auto p=approx(A);
+   for(int j=0;j<n;j+=8){
+      auto v=produce(p,A,j);
+      int q=min(n-j,8);
+      for(int i=0;i<n;i++){
+         D8 t{};
+         for(auto&x:v[i])t=t+abs8(x);
+
+         for(int k=0;k<8;k++){
+            check(t.d[k]<1.e10);
+            if(k<q)r.AbsB[i][j+k]=up(t.d[k]);
+         }
+      }
+      for(int i=0;i<n;i++){
+         D8 u=compress(A[i],v.data(),i,j);
+         for(int k=0;k<q;k++)r.ABerr[i][j+k]=up(u.d[k]);
+      }
+   }
+   return r;
+}
+} // namespace
+
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/fold/test.h}
+#pragma once
+#include "kernel.h"
+namespace rigorous{
+// Majorize change and nonlinear part in DAG
+struct Node{
+ char op;
+ int i,j;
+ double a,lower, lin=0., n=0.;@
+};
+struct Tape{
+ vector<Node> n;
+ state<int> out{};
+ Y bound(Y x){
+    for(size_t k=0;k<n.size();k++){
+       auto&v=n[k];
+       if(v.op=='I'){
+          v.lin=x[v.i];
+          continue;
+       }
+       if(v.op=='C') continue;
+       auto& a=n[v.i]; auto& b=n[v.j];
+       double l=0.,z=0.;
+       if(v.op=='+'){
+          l=a.lin+b.lin;z=a.n+b.n;
+       }else if(v.op=='*'){
+          l=a.lin*b.a+b.lin*a.a;
+          z=a.n*b.a+b.n*a.a+(a.lin+a.n)*(b.lin+b.n);
+       }else{
+          // inv or sqrt. lower: input if inv, output if sqrt.
+          double h=v.lower;
+          check(h>1.e-8&&h<1.e4);
+          double r=a.lin+a.n;
+          if(v.op=='/'){
+             check(r<=.1*h);
+             l=a.lin/(h*h);
+             z=(a.n+1.12*r*r/h)/(h*h);
+          }else{
+             check(r<=.1*h*h);
+             l=.5*a.lin/h;
+             z=(.5*a.n+.15*r*r/(h*h))/h;
+          }
+       }
+       check(l<=1.e6&&z<=1.e6);
+       v.lin=up(l);v.n=up(z);
+    }
+    for(int k=0;k<7;k++)x[k]=n[out[k]].n;
+    return x;
+ }
+};
+
+inline Tape record;
+template<class V> struct TR{
+ V v;int i=-1;
+ TR(){}
+ TR(V x,char op='C',int a=0,int b=0,double t=0.):v(move(x)){
+    double w=v.tot();
+    check(w<=1.e6);
+    if(op=='s')t=v.lower();
+    i=record.n.size();
+    record.n.push_back({op,a,b,w,t});
+ }
+ TR(double x):TR(V(x)){}
+ friend TR operator+(const TR&a,const TR&b){return {a.v+b.v,'+',a.i,b.i};}
+ friend TR operator-(const TR&a,const TR&b){return {a.v-b.v,'+',a.i,b.i};}
+ friend TR operator*(const TR&a,const TR&b){return {a.v*b.v,'*',a.i,b.i};}
+ friend TR sqrt(const TR&a){return {sqrt(a.v),'s',a.i};}
+ friend TR inv(const TR&a){return {inv(a.v),'/',a.i,0,a.v.lower()};}
+};
+template<class V,class F>Tape trace(const Model<V>&m,const state<V>&x,F f){
+ record.n.clear(); using T=TR<V>;
+ auto s=m_map<T>(m,[](V z){return T(z);});
+ state<T>p;
+ for(int j=0;j<7;j++)p[j]=T(x[j],'I',j);
+ auto b=f(s,p);
+ for(int j=0;j<7;j++)record.out[j]=b[j].i;
+ return move(record);
+}
+
+struct Rads{
+ vector<double> n;
+ vector<vector<Y>> x;
+ explicit Rads(int t):n(7+14*t),x(2,vector<Y>(t)){}
+};
+Y applynode(const NN&a,const Y&y){
+ Y z{};
+ for(int j=0;j<7;j++){
+    for(int k=0;k<7;k++)z[j]+=a[j][k]*y[k];
+    z[j]=up(z[j]);check(z[j]<=.1);
+ }
+ return z;
+}
+vector<double> matvec(const vector<vector<double>>&a,const vector<double>&x){
+ vector<double>y(x.size());
+ for(size_t i=0;i<x.size();i++){
+    auto*r=a[i].data();
+    for(size_t j=0;j<x.size();j++)y[i]+=r[j]*x[j];
+    y[i]=up(y[i]);check(y[i]<.05);
+ }
+ return y;
+}
+Y run(Plan&q,const Sample&r,const Data&s){
+    auto mm=m_map<Pr>(s.m,[](const Pb&w){return during<Tdim>(w);});
+    auto m=m_map<Pl>(s.m,[](const Pb&w){
+       return during<Tj>(reduce<1>(w));
+    });
+    auto l=during<Tj>(reduce<1>(s.late));
+    auto ll=during<Tdim>(s.late);
+    int n=q.lens.size();
+    array<vector<Fundamental>,2>f;
+    vector<vector<Tape>>ts(2);
+    Y rho=s.seamres,checktail[2];
+    Tape tseam=trace(s.m,s.Z,[&](auto&m,auto&p){
+       return seam(m,p,TR<Pb>(s.u),TR<Pb>(s.h));});
+
+    for(int b:{0,1})for(int i=0;i<n;i++){
+       Pr Len=i<q.i_tail?Pr(q.lens[i]):ll*q.lens[i];
+       Pl len=i<q.i_tail?Pl(q.lens[i]):l*q.lens[i];
+       auto z=pts(r,b,i);state<Pl>u;
+       for(int j=0;j<7;j++)u[j]=reduce<Tj>(z[j]);
+       ts[b].push_back(trace(m,u,[&](auto&s,auto&p){
+          using T=TR<Pl>;
+          state<T>y;eval(s,p,&y);
+          T dt(len);
+          for(auto&x:y)x=x*dt;
+          return y;
+       }));
+       f[b].push_back(fund(rhsjac(m,u,len)));
+       auto&g=f[b].back();
+       g.force=res(z,mm,Len);
+       if(i==n-1){
+          state<Pb>term;
+          for(int j=0;j<7;j++){
+             auto&x=term[j];x.data.resize(Pb::A);
+             for(int k=0;k<Pb::A;k++)x.data[k]=z[j].data[k*Tdim+Tdim-1];
+             x.fill();
+             checktail[b][j]=(x-((j==0||j==4)?1.:0.)).tot();
+          }
+          rho[5+b]=up(lon(s.m,term).tot()+1.e-5);
+       }
+    }
+    Bound a=kernel(buildA(s,f));
+    Rads old(n);
+    Y seam_bound{};
+
+    // increased monotone iteration
+    for(int k=0;k<80;k++){
+       Rads m(n);
+       auto nodes=matvec(a.AbsB,old.n);
+       m.n=matvec(a.ABerr,old.n);
+       for(int j=0;j<7;j++)seam_bound[j]=nodes[j];
+       auto e=tseam.bound(seam_bound);
+       for(int j=0;j<7;j++)m.n[j]=up(m.n[j]+rho[j]+(j<5?e[j]:0.));
+       for(int b:{0,1})for(int i=0;i<n;i++){
+          auto&g=f[b][i];
+          auto err=ts[b][i].bound(old.x[b][i]);
+          Y z;
+          for(int j=0;j<7;j++){
+             z[j]=nodes[at(n,b,i)+j];
+             err[j]=up(err[j]+g.force[j]);
+          }
+          auto h=applynode(g.E,err);
+          auto y=applynode(g.U,z);
+          for(int j=0;j<7;j++){
+             m.x[b][i][j]=up(h[j]+y[j]);
+             auto&u=m.n[at(n,b,i+1)+j];
+             u=up(u+h[j]);
+          }
+       }
+       double d=0.;
+       auto one=[&](double y,double&x){
+           check(isfinite(y) && isfinite(x) && x>=0. && y>=0.);
+           d=max(d,y/(x+1.e-90));
+       };
+       for(size_t j=0;j<m.n.size();j++)one(m.n[j],old.n[j]);
+       for(int b:{0,1})for(int i=0;i<n;i++)
+          for(int j=0;j<7;j++)one(m.x[b][i][j],old.x[b][i][j]);
+
+       if(d<.999){
+          Y limit{2.e-5,4.e-5,1.4e-4,1.4e-4,.01,8.e-5,1.e3};
+          for(int b:{0,1})for(int j=0;j<7;j++){
+             auto q=nodes[at(n,b,n)+j]+checktail[b][j];
+             check(q<.999*limit[j]);
+          }
+          return seam_bound;
+       }
+       for(auto&v:m.n)v=v*1.05+1.e-66;
+       for(auto&b:m.x)for(auto&y:b)for(auto&v:y)v=v*1.05+1.e-66;
+       swap(m,old);
+    }
+    check(false);return seam_bound;
+}
+}
+
+namespace rigorous{
+// restrict to s=centered half-size (writing s=z/2); extract coefficient of h=0 or1;
+// differentiate before scaling by 1/2. as function of z
+Pb sc(const Pb&a,int h,int k){
+ Pb r;r.data.resize(Pb::A);
+ double l=1.;
+ for(int n=k;n<Sdim;n++){
+    double z=l*(k<1?1.:k==1?n:n*(n-1));
+    l*=.5;
+    for(int i=0;i<Dgrid;i++)
+       r.data[2*(n-k)*Dgrid+i]=z*a.data[(2*n+h)*Dgrid+i];
+ }
+ r.fill(up((k<2?1.:3.)*a.er+512.*eps*a.m.absn));
+ return r;
+}
+// endpoints of half interval
+Pb at_half(const Pb&a,int j){
+ Pb r;r.data.resize(Pb::A);
+ for(int n=0;n<Sdim;n++)for(int i=0;i<Dgrid;i++)
+    r.data[i]+=(n&1?j:1)*a.data[2*n*Dgrid+i];
+ r.fill(up(a.er+1024.*eps*a.m.absn));return r;
+}
+
+void dArea(const Plan&q,const Data&s,const Y&w){
+ auto z=s.Z;
+ for(int j=0;j<7;j++)z[j].er=w[j];
+ z[0].lower();z[3].lower();z[5].lower();
+ const auto&B=z[4];const auto&G=z[6];const auto&J=z[5];
+ Pb B0=sc(B,0,1),B1=sc(B,1,0);
+ Pb G0=sc(G,0,1),G1=sc(G,1,0),j=sc(J,0,0);
+ // (G0 B1 - B0 G1) + sign * J^3 * du*dh
+ double v=q.asym?-1.:1.;
+ Pb F=G0*B1-B0*G1
+     +v*sq(j)*j*q.du*q.dh;
+
+ Pb Fs=sc(G,0,2)*B1+G0*sc(B,1,1)
+       -sc(B,0,2)*G1-B0*sc(G,1,1)
+       +(3.*v)*sq(j)*sc(J,0,1)*q.du*q.dh;
+ double sign=Fs.m.c<0.? -1.:1.;
+ auto a=at_half(F,-1),b=at_half(F,1);
+#ifdef DIAG
+ fprintf(stderr,"G er%.2g | a%+.2g var%.2g er%.3g b%+.2g var%.2g Fs%+.2g var%.2g er%.3g\n",
+    w[6],a.m.c,a.m.var,a.er,b.m.c,b.m.var,Fs.m.c,Fs.m.var,Fs.er);
+#endif
+ (Fs*sign).lower(); (a*(-sign)).lower(); (b*sign).lower();
+}
+void certify(Cell orig,Plan&q,const Sample&r){
+ // cell and template validity
+ auto a=q.cell;
+ check(a.m==orig.m&&a.M==orig.M&&a.y==orig.y&&a.Y==orig.Y);
+ for(auto x:q.c)check(fabs(x)<100.);
+ check(fabs(q.tm)<100.&&fabs(q.ty)<100.&&fabs(q.U)<100.);
+ check(q.du>1.e-5&&q.du<.1&&q.dh>1.e-5&&q.dh<.1);
+ check(q.lens.size()<=200&&q.i_tail>=0&&
+                                      size_t(q.i_tail)<q.lens.size());
+ for(auto x:q.lens)check(x>=.001&&x<=10.);
+ for(auto&x:r)for(auto&y:x.nodes)
+    check(y.size()==(Tdim-1)*q.lens.size());
+ Data s=seamres(q,r);
+
+ check(s.m.a.tot()<.99);
+ check(s.m.c[0].tot()<1.49&&s.m.c[1].tot()<1.49);
+ auto nu=s.m.b+s.m.k[0]+s.m.k[1];
+ check(nu.lower()>1.41&&nu.tot()<5.99);
+ auto f=run(q,r,s);dArea(q,s,f);
+}
+}
+
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/ufold.py}
+"""Focus fold test. Run as python3 ufold.py (with assertions enabled)."""
+
+from fractions import Fraction as Q
+from math import isqrt
+import sys
+
+
+# Round to the nearer integer, taking the lower one at ties
+def rd(n, d):
+    if d < 0:
+        n, d = -n, -d
+    return (n + (d - 1) // 2) // d
+
+
+def units(x, K):
+    return rd(x.numerator * K, x.denominator)
+
+
+def fix(x):
+    return Q(units(x, 10**26), 10**26)
+
+
+def solve(A, B):
+    K = 10**32
+    n = len(A)
+    M = [[units(x, K) for x in a + b] for a, b in zip(A, B)]
+    for k in range(n):
+        r = max(range(k, n), key=lambda i: abs(M[i][k]))
+        M[k], M[r] = M[r], M[k]
+        pivot = M[k][k]
+        assert pivot
+        M[k] = [rd(x * K, pivot) for x in M[k]]
+        nonzero = [(j, x) for j, x in enumerate(M[k]) if x]
+        for i in range(n):
+            z = M[i]
+            m = -z[k]
+            if k != i and m:
+                for j, x in nonzero:
+                    z[j] += rd(m * x, K)
+    return [[Q(x, K) for x in row[n:]] for row in M]
+
+
+def transpose(A):
+    return [list(x) for x in zip(*A)]
+
+
+def at(u, i):
+    return u[i] if 0 <= i < len(u) else 0
+
+
+def T(u, i, j=1):
+    return at(u, i - j) + at(u, i + j)
+
+
+def H(u, b, i):
+    x, y, z = (at(u, j) for j in (i - 1, i, i + 1))
+    return (
+        y
+        + b * (x + z)
+        + Q(1, 8) * T(u, i, 2)
+        - y * y
+        + Q(1, 6) * (2 * y * (x + z) + x * x + z * z)
+    )
+
+
+def A(u, b, i, background=True):
+    x, y, z = (at(u, j) for j in (i - 1, i, i + 1))
+    k = int(background)
+    return (
+        Q(k, 8),
+        k * b + Q(1, 3) * (y + x),
+        k - 2 * y + Q(1, 3) * (x + z),
+        k * b + Q(1, 3) * (y + z),
+        Q(k, 8),
+    )
+
+
+def Ae(u, e, b, i):
+    return sum(c * at(e, i - 2 + j) for j, c in enumerate(A(u, b, i)))
+
+
+def band(u, b, i, n, background=True):
+    s = A(u, b, i, background)
+    return [s[j - i + 2] if abs(j - i) < 3 else 0 for j in range(n)]
+
+
+def J(u, e, b):
+    n = len(u)
+    first = [band(u, b, i, n) + [0] * n + [T(u, i)] for i in range(n)]
+    second = [band(e, b, i, n, False) + band(u, b, i, n) + [T(e, i)] for i in range(n)]
+    return first + second + [[int(j == n + n // 2) for j in range(2 * n + 1)]]
+
+
+def eq(u, e, b, pad=0):
+    n = len(u)
+    return (
+        [H(u, b, i) for i in range(-pad, n + pad)]
+        + [Ae(u, e, b, i) for i in range(-pad, n + pad)]
+        + [e[n // 2] - 1]
+    )
+
+
+def square(v):
+    return sum(x * x for x in v)
+
+
+def sym(u):
+    return [(a + b) * Q(1, 2) for a, b in zip(u, u[::-1])]
+
+
+b0 = Q("-.54766673311259")
+
+
+def fold():
+    u = [Q(at([828, 1027, 256, -28, -65, -41], abs(i)), 1000) for i in range(-64, 65)]
+    e = [Q(at([1000, 139, -194, -120, -47, -12], abs(i)), 1000) for i in range(-64, 65)]
+    b = Q("-.548")
+    n = len(u)
+    for _ in range(5):
+        dv = solve(J(u, e, b), transpose([eq(u, e, b)]))
+        w = [fix(a - d[0]) for a, d in zip(u + e + [b], dv)]
+        u, e, b = sym(w[:n]), sym(w[n : 2 * n]), w[-1]
+    assert square(u + e + [b]) < 9 and abs(b - b0) < Q("1e-13")
+    assert Q(".8") < u[64] < Q(".9")
+    assert max(
+        abs(x) for v in [u, e] for i, x in enumerate(v) if abs(i - 64) >= 18
+    ) < Q("1e-5")
+    norm2 = square(eq(u, e, b, 2))
+    assert norm2 < Q("1e-40")
+    a1, a2 = [sum(x * T(u, i, j) for i, x in enumerate(e)) for j in [1, 2]]
+    assert Q("1.92801") < a1 < Q("1.92999")
+    assert Q(".23401") < a2 < Q(".23499")
+    print(
+        "b, residual norm, inner products T1,T2 (decimal displays only)",
+        float(b),
+        float(norm2) ** 0.5,
+        float(a1),
+        float(a2),
+    )
+    K = J(u, e, b)
+    L = [k + i for k in [64, n + 64] for i in range(-18, 19)] + [2 * n]
+    C = [[int(i == j) for j in range(2 * n + 1)] for i in L]
+    R = transpose(solve(transpose(K), transpose(C)))
+    R = [[fix(x) for x in row] for row in R]
+    sparse = [[(i, x) for i, x in enumerate(col) if x] for col in transpose(K)]
+    z1 = sum(square(row) for row in R)
+    z2 = sum(
+        square(
+            sum(x * row[i] for i, x in col) - int(k == j)
+            for j, col in enumerate(sparse)
+        )
+        for k, row in zip(L, R)
+    )
+    z3 = sum(
+        square(row[k + i] for k in [64, n + 64] for i in [-64, -63, 63, 64])
+        for row in R
+    )
+    assert z1 < 40**2 and z2 < Q("1e-20") and z3 < Q("1e-20")
+    print(
+        "norms R, RJ-C, outer columns (decimal displays only)",
+        *(float(z) ** 0.5 for z in (z1, z2, z3)),
+    )
+
+
+class I:
+    def __init__(self, a, b=None):
+        self.lo, self.hi = Q(a), Q(a if b is None else b)
+        assert self.lo <= self.hi
+
+    def __add__(self, arg):
+        other = iv(arg)
+        return I(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return I(-self.hi, -self.lo)
+
+    def __sub__(self, arg):
+        return self + (-iv(arg))
+
+    def __rsub__(self, arg):
+        return (-self) + arg
+
+    def __mul__(self, arg):
+        other = iv(arg)
+        z = [x * y for x in (self.lo, self.hi) for y in (other.lo, other.hi)]
+        return I(min(z), max(z))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, arg):
+        other = iv(arg)
+        assert other.lo * other.hi > 0
+        return self * I(1 / other.hi, 1 / other.lo)
+
+    def sqrt(self):
+        assert self.lo >= 0
+        h = 10**24
+
+        def s(x):
+            return isqrt(x.numerator * h * h // x.denominator)
+
+        return I(Q(s(self.lo), h), Q(s(self.hi) + 1, h))
+
+    def inside(self, lo, hi):
+        return Q(lo) < self.lo and self.hi < Q(hi)
+
+    def __str__(self):
+        return str((float(self.lo), float(self.hi)))
+
+
+def iv(x):
+    return x if isinstance(x, I) else I(x)
+
+
+def around(x, t):
+    return I(x - Q(t), x + Q(t))
+
+
+def angle():
+    b = around(b0, "3e-13")
+    bp = I(".234", ".235") / (64 * I("1.928", "1.930"))
+    x = -4 * b
+    y = (6 - x * x).sqrt()
+    dx = -(b + 8 * bp) / 2
+    dy = (1 - 2 * x * dx) / (2 * y)
+    p = x * x - y * y - 4
+    q = 2 * x * y
+    modulus = (p * p + q * q).sqrt()
+    h = ((modulus + p) / 2).sqrt()
+    k = ((modulus - p) / 2).sqrt()
+    lr = (x + h) / 2 - I("1.84")
+    li = (y + k) / 2 - I("1.36")
+    assert (lr * lr + li * li).hi < Q(".02") ** 2
+    der = (dy * h - dx * k) / modulus
+    assert der.inside("-.13", "-.09")
+    assert der.inside("-.112713", "-.112674")
+    print("argument derivative (decimal display only)", der)
+
+
+def past():
+    n = 64
+    u = [0] * n + [0, -Q(1, 20)]
+    for _ in range(5):
+        a = [band(u, b0, i, n) for i in range(n)]
+        d = solve(a, [[H(u, b0, i)] for i in range(n)])
+        u[:n] = [fix(x - z[0]) for x, z in zip(u, d)]
+    a = [band(u, b0, i, n) for i in range(n)]
+    r = [[Q(1, 8) * int(i == n - 1)] for i in range(n)]
+    du = [fix(z[0]) for z in solve(a, r)] + [0, -1]
+    assert square(H(u, b0, i) for i in range(-2, n)) < Q("1e-38")
+    assert square(Ae(u, du, b0, i) for i in range(-2, n)) < Q("1e-38")
+    assert square(u[:n]) < Q(".02") ** 2 and max(map(abs, u[:n])) < Q(".010")
+    assert square(du[:n]) < 1
+    b = around(b0, "3e-13")
+    w = [around(x, "4e-11") for x in u[-4:-2]] + list(map(I, u[-2:]))
+    v = [around(x, "2e-7") for x in du[-4:-2]] + list(map(I, du[-2:]))
+    for _ in range(7):
+        i = len(w) - 2
+        w.append(-8 * H(w, b, i))
+        v.append(-8 * Ae(w, v, b, i))
+    assert w[-1].inside(-1700000, -1500000)
+    assert v[-1].inside(-800000000, -500000000)
+    assert w[-1].inside(-1642227, -1642225)
+    assert v[-1].inside(-693396232, -693391779)
+    assert all(x.inside(-1300, 1300) for x in w[-4:-1])
+    assert all(x.inside(-400000, 400000) for x in v[-4:-1])
+    print("seventh position and derivative (decimal displays only)", w[-1], v[-1])
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 1:
+        raise SystemExit("ufold.py takes no arguments")
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
+    fold()
+    angle()
+    past()
+    print("Fold checks passed.")
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/arithmetic.h}
+#pragma once
+#include <cfenv>
+#include <cfloat>
+#include <limits>
+#include <cstdio>
+#include <cstdlib>
+#include <xmmintrin.h>
+#if !defined(__x86_64__) || defined(__FAST_MATH__) || defined(NDEBUG) || __FINITE_MATH_ONLY__
+#error Use the x86-64 build flags in run.py.
+#endif
+static_assert(FLT_EVAL_METHOD == 0 && FLT_RADIX == 2);
+static_assert(std::numeric_limits<double>::is_iec559 &&
+              DBL_MANT_DIG == 53 && DBL_MIN_EXP == -1021 && DBL_MAX_EXP == 1024);
+static_assert(LDBL_MANT_DIG == 64 && LDBL_MAX_EXP == 16384);
+// Check SSE rounding and gradual underflow, and x87 rounding and precision.
+inline void check_environment() {
+    unsigned short cw;
+    asm volatile ("fnstcw %0" : "=m"(cw));
+    if (std::fegetround() != FE_TONEAREST ||
+        (_mm_getcsr() & 0xe040u) != 0u || (cw & 0x0f00u) != 0x0300u) {
+        std::fprintf(stderr,"Unsupported floating-point environment.\n");
+        std::exit(2);
+    }
+}
+\end{filecontents*}
+\begin{filecontents*}[nosearch]{checks/run.py}
+"""Reproduce the four finite calculations accompanying the paper."""
+
+import argparse
+import concurrent.futures as futures
+import platform
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CHECKS = ("mass", "V", "ufold", "fold")
+FLAGS = ["-std=c++17", "-fno-fast-math", "-ffp-contract=off"]
+MASS_LEAVES = (
+    [0] * 8
+    + [
+        186,
+        168,
+        444,
+        374,
+        689,
+        488,
+        698,
+        508,
+        2157,
+        274,
+        1491,
+        241,
+        1451,
+        253,
+        1337,
+        181,
+        790,
+        57,
+        67,
+    ]
+    + [0] * 4
+)
+DELAY_LEAVES = {
+    64: [0, 0, 4, 14, 69, 126, 399, 585, 345, 76, 0, 0, 0, 0],
+    256: [0, 0, 4, 14, 69, 129, 417, 435, 450, 136, 0, 0, 0, 0],
+}
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def build(src, exe, flags):
+    cmd = ["g++", *FLAGS, *flags, src]
+    print("Building", " ".join(cmd), flush=True)
+    subprocess.run([*cmd, "-o", str(exe)], cwd=ROOT, check=True)
+
+
+def run(*args):
+    result = subprocess.run(args, cwd=ROOT, text=True, capture_output=True)
+    if result.returncode:
+        print(result.stdout, result.stderr, sep="", file=sys.stderr)
+        result.check_returncode()
+    return result.stdout.splitlines(), result.stderr.splitlines()
+
+
+def mass(exe):
+    build("mass_coverage.cpp", exe, ["-O3"])
+    lines, err = run(exe)
+    require(
+        not err
+        and lines
+        == [
+            "calls 2796 steps 616320",
+            "calls 79912 steps 13476544 passed: " + " ".join(map(str, MASS_LEAVES)),
+        ],
+        "Unexpected mass cover output",
+    )
+    print(*lines, sep="\n")
+
+
+def V(exe):
+    build("V.cpp", exe, ["-O2"])
+    for n, extra in [(64, ()), (256, ("plus",))]:
+        lines, err = run(exe, *extra)
+        k = 0 if n == 64 else 4
+        require(not err and len(lines) == k + 14, "Incomplete delay output")
+        leaves = list(map(int, lines[k:]))
+        require(leaves == DELAY_LEAVES[n], "Unexpected delay subdivision")
+        print(f"n = {n}, {sum(leaves)} leaves by depth", *leaves)
+        if k:
+            print("Point tests and coefficient (decimal displays only)")
+            print(*lines[:k], sep="\n")
+
+
+def ufold():
+    lines, err = run(sys.executable, "-I", "ufold.py")
+    require(
+        not err and len(lines) == 5 and lines[-1] == "Fold checks passed.",
+        "Incomplete recurrence test",
+    )
+    print(*lines, sep="\n")
+
+
+def fold(exe, jobs, verbose):
+    build(
+        "fold/main.cpp",
+        exe,
+        [
+            "-O3",
+            "-fno-math-errno",
+            "-march=native",
+            "-mprefer-vector-width=512",
+            "-DDIAG",
+        ],
+    )
+    print(f"Checking all 16 rows with {jobs} workers", flush=True)
+    splits = 0
+    with futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        runs = [pool.submit(run, exe, str(j)) for j in range(16)]
+        for j, completed in enumerate(runs):
+            lines, err = completed.result()
+            require(
+                lines == [f"row {j}, 8 blocks covered, 0 failed"], f"Incomplete row {j}"
+            )
+            # One density test per accepted cell. A subdivided cell may
+            # also have reached the density test before a failed sign check.
+            s = sum(line.startswith("bisect ") for line in err)
+            g = sum(line.startswith("G er") for line in err)
+            require(
+                s + g == len(err) and 8 + 3 * s <= g <= 8 + 4 * s,
+                f"Unexpected validation diagnostics for row {j}",
+            )
+            if verbose:
+                print(*err, sep="\n", file=sys.stderr)
+            splits += s
+            print(lines[0], flush=True)
+    print(
+        f"128 blocks covered, 0 failed ({splits} subdivisions, "
+        f"{128 + 3 * splits} leaves)"
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "checks",
+        nargs="*",
+        metavar="CHECK",
+        help="any of mass, V, ufold, fold (default all four)",
+    )
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        default=4,
+        help="parallel fold workers from 1 to 16 (default 4)",
+    )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="show individual fold diagnostics on standard error",
+    )
+    args = parser.parse_args()
+    selected = args.checks or CHECKS
+    if not __debug__:
+        parser.error("enable Python assertions")
+    if not 1 <= args.jobs <= 16:
+        parser.error("--jobs must lie between 1 and 16")
+    if len(selected) != len(set(selected)) or set(selected) - set(CHECKS):
+        parser.error("choose distinct checks from mass, V, ufold, fold")
+    print(platform.system(), platform.machine(), "Python", platform.python_version())
+    if set(selected) - {"ufold"}:
+        print(subprocess.check_output(["g++", "--version"], text=True).splitlines()[0])
+    with tempfile.TemporaryDirectory() as d:
+        for name in selected:
+            exe = str(Path(d).resolve() / name)
+            if name == "fold":
+                fold(exe, args.jobs, args.verbose)
+            elif name == "ufold":
+                ufold()
+            elif name == "mass":
+                mass(exe)
+            elif name == "V":
+                V(exe)
+            print("PASS", name, flush=True)
+    print(
+        "All four checks passed." if len(selected) == 4 else "Selected checks passed."
+    )
+
+
+if __name__ == "__main__":
+    main()
+\end{filecontents*}
+\endgroup
+
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Finite calculations}{intro}
+\begin{center}
+{\LARGE\bfseries\color{DeepBlue}Finite calculations\par}
+\medskip
+{\large Supplement to \emph{Symplectic approximation and scattering\\
+in the Newtonian three-body problem}\par}
+\medskip
+OpenAI
+\end{center}
+
+\noindent The four calculations below test finite inequalities. The paper
+derives the equations, bounds the errors and proves the implications for
+the infinite orbits. The program listings are numbered by line within
+each source file.
+
+\subsection*{\color{DeepBlue}The four calculations}
+
+\noindent\Jump{mass_coverage.cpp}{Exit at a binary wall.}
+The passage inequalities hold on two bounded mass rectangles, with an
+open exception in the larger one. This exception is disjoint from the
+ordered mass region.
+
+\medskip\noindent\Jump{V.cpp}{Time delay.}
+At exceptional masses the delay satisfies
+$1/4<\Delta/(\delta r_m^{3/2})<1$. Further tests bound the masses,
+certify three signs and enclose a coefficient at large mass ratio.
+
+\medskip\noindent\Jump{fold/main.cpp}{Euler scattering.}
+On each mass block the boundary value problem passes an inclusion
+test. Its area density has opposite signs at the endpoints of an
+interval and a derivative of fixed strict sign throughout.
+
+\medskip\noindent\Jump{ufold.py}{Homoclinic fold.}
+Rational inequalities bound the recurrence residual, central inverse
+rows, two inner products, the derivative of the multiplier argument
+and a seven-step continuation with its derivative.
+
+\subsection*{\color{DeepBlue}Recovery and execution}
+In a fresh directory containing this source, run
+\begin{verbatim}
+mkdir -p checks/fold
+pdflatex -no-shell-escape -halt-on-error finite-calculations.tex
+python3 checks/run.py
+\end{verbatim}
+LaTeX writes the source files it typesets and leaves existing files
+untouched. Only the last command executes the calculations. The
+\Jump{run.py}{runner} requires Python 3.8 or later, GNU C++17 and
+their standard libraries on Linux x86-64. Keep assertions enabled
+and use the supplied compiler flags. The
+\Jump{arithmetic.h}{arithmetic checks} specify the required
+floating-point environment. Decimal displays are for inspection only.
+
+The scattering test uses four workers by default and takes about
+half an hour of CPU time on an Intel Xeon Platinum 8573C.
+Use \verb|--jobs 1| for a serial run. Success requires exit
+status zero and the final line \texttt{All four checks passed.}
+
+\Program{mass_coverage.cpp}{C++}{Exit inequalities on bounded mass rectangles}
+{Endpoints are integer multiples of $2^{-42}$. Products and reciprocal
+bounds use outward integer rounding. Integer comparisons correct each
+approximate square root. The two covers used a total of 79,912
+passage calls and 13,476,544 mesh steps.}
+
+\Program{V.cpp}{C++}{Delay on exceptional Euler passages}
+{Both meshes cover the full parameter rectangle. The computations end
+with 1,618 and 1,654 terminal boxes, respectively. The finer mesh gives
+the quantitative delay and mass bounds. The three point tests give
+$+,-,+$, and the last rectangle gives $-9/16<\mathcal C<-3/8$.}
+
+\Program{fold/main.cpp}{C++}{The scattering fold over the mass rectangle}
+{Each of the 16 rows contains eight initial blocks. When subdivision
+is needed, every child must pass. All 128 initial blocks passed without
+subdivision on the reference system.}
+
+\Program{fold/shared.h}{C++}{The regularized field and boundary equations}
+{The field, the reversal of the second half of the orbit and the section
+equations are shared by the shooting and validation routines.}
+
+\Program{fold/gen.h}{C++}{Shooting and interpolation}
+{This routine proposes approximate trajectories and panel data.
+The validation bounds their residuals independently.}
+
+\Program{fold/val.h}{C++}{Polynomial approximation and error bounds}
+{The coefficient bounds include the contributions of discarded degrees,
+interpolation and rounding. They control the section and panel residuals.}
+
+\Program{fold/lin.h}{C++}{Linear response on each panel}
+{An integral residual and a matrix exponential bound enclose the
+fundamental matrix and its value at the right endpoint.}
+
+\Program{fold/kernel.h}{C++}{The nodal linear system}
+{For a candidate inverse $\mathcal B$ of the nodal matrix $\mathcal L$,
+the calculation bounds the entries of $\mathcal B$ and
+$\mathcal L\mathcal B-\mathrm{Id}$ throughout the mass block.}
+
+\Program{fold/test.h}{C++}{Inclusion and area density}
+{The test verifies strict inclusion, containment in the domains of the
+terminal graphs and the sign conditions for a simple zero.}
+
+\Program{ufold.py}{Python}{A homoclinic fold in the polynomial recurrence}
+{Rounded elimination supplies candidate data. Ties go to the lower
+integer. Exact rational comparisons verify the inequalities, and integer
+square roots give rational enclosures.}
+
+\Program{arithmetic.h}{C++}{Floating-point assumptions}
+{The delay and scattering proofs require correctly rounded binary64
+operations and square roots, rounding to nearest, gradual underflow
+and separate multiplication and addition. The scattering tables also
+use x87 extended precision with a 64-bit significand. This header
+checks formats and arithmetic settings. Correct implementation of the
+operations by the compiler and processor is assumed.}
+
+\Program{run.py}{Python}{Building and running the calculations}
+{The runner compiles the C++ sources in a temporary directory.
+It checks the subdivision histograms and requires a successful result
+on each scattering row. The reference system used GCC 13.3.0 and
+Python 3.12.13.}
+\end{document}

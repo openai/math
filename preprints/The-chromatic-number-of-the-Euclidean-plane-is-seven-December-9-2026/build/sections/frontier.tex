@@ -1,0 +1,209 @@
+\section{The limiting frontier and the contradiction without a wheel-5}\label{sec:frontier}
+
+We now use the Trace Rule to finish the case with no wheel-5.
+The nested observers about the first hole in
+Proposition~\ref{prop:pants-iteration} converge to a frontier whose
+finite sites are active for both halves. Near these sites, entries on
+the carrier will be original occurrences in the physical plane.
+For each of two colors the Trace Rule will force the same nontrivial
+piece of the projected frontier onto a unit circle. The circles
+must coincide. At their common center we will find a live pair of
+colors that forms the entire reading on a subarc of the circle,
+contradicting liveness.
+
+\subsection{The frontier of the nested disks}\label{sub:frontier-limit}
+
+Keep the observers $\Gamma_n$ about $D_1$ in successive stages $n$.
+Write $U_n$ for their alternating halves, $\Omega_n$ for their zones
+and $b_n$ for their comparisons, with tolerances at most
+$\tau_n\to0$. Each $\Gamma_n$ meets a fixed compact path from $p_1$
+to $p_2$. Only finitely many obstacles of either side meet this path.
+If an observer meets an obstacle of its side, it is contained in it by
+connectedness. Its zone is then the obstacle restricted to $X$, so
+the avoidance property prevents reuse of that obstacle on that side.
+Consequently $\Gamma_n\subset A_{U_n}$ for all sufficiently large $n$.
+
+Write $V_n$ for the bounded open Jordan disk enclosed by $\Gamma_n$.
+In the one-point compactification of the carrier plane put
+\[
+       V=\bigcup_n V_n,\qquad K=\partial V .
+\]
+Then $\Gamma_n$ converges to $K$ in the Hausdorff metric of the sphere.
+Indeed $\overline V_n\subset V_{n+1}$, so all subsequential limits of
+points on $\Gamma_n$ belong to $\overline V$ and none belong to $V$.
+Conversely, a connected neighborhood of a point of $K$ meets some
+$V_m$ and contains a point outside $V$. It must therefore meet every
+$\Gamma_n$ with $n\ge m$. Compactness gives the asserted convergence.
+In particular $K$ is a continuum.
+
+We will need a diameter estimate for every projected observer.
+Since $\Gamma_n$ encloses the disk of radius $r_1$ about $p_1$,
+the coordinate error gives
+\begin{equation}\label{eq:frontier-diameter}
+   \operatorname{diam}\pi(\Gamma_n)
+    \ \ge\ \operatorname{diam}\Gamma_n-2\varepsilon
+    \ \ge\ 2r_1-2\varepsilon>0 .
+\end{equation}
+The proper projection $\pi$ extends continuously over infinity, and
+$\pi(K)$ is a nontrivial continuum. Indeed $K$ has a finite point by
+the fixed path, so the claim holds if $K$ contains infinity. Otherwise
+the observers eventually lie in a common bounded set and convergence
+is also Euclidean. Then \eqref{eq:frontier-diameter} gives the same
+positive lower bound on the diameter of $\pi(K)$.
+
+\begin{lemma}\label{lem:frontier-original}
+Every finite site of $K$ is active for both halves and belongs to none
+of the zones $\Omega_n$. Its palette is live at its projection, and
+throughout some neighborhood all entries are original occurrences at
+their projections. Furthermore, for each compact set $B$ in the physical
+plane, all entries along $\Gamma_n\cap\pi^{-1}(B)$ are original
+occurrences for all sufficiently large $n$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in K$ be finite. It belongs to $X$ by closedness. Each of the
+two alternating subsequences tends to $K$, and the active parts of
+the sides are closed, so $x$ belongs to both active parts. Fix $m$.
+Later observers in $S_{U_m}$ miss $\Omega_m$ by
+Proposition~\ref{prop:pants-iteration}. Since the zone is relatively
+open in $S_{U_m}\cap X$, taking limits along that subsequence gives
+$x\notin\Omega_m$.
+
+Suppose that $x$ were tidy, so that some neighborhood used only
+finitely many tokens. Along one of the two subsequences choose
+$x_n\in\Gamma_n$ tending to $x$ and at each such site choose an
+active entry for the fixed half. A single token occurs for infinitely
+many of these choices, and by closed presence is also active at $x$.
+For a sufficiently late repetition,
+\[
+       d(g_2(x_n),g_2(x))<\eta,\qquad
+       x_n\in\Omega_n,\quad x\notin\Omega_n .
+\]
+Using the identical token at $x_n$ and $x$ in the Trace Rule of
+Lemma~\ref{lem:pants-influence} would give a comparison distinguishing
+that token from itself. Thus $x$ is not tidy.
+
+By Proposition~\ref{prop:carrier-properties}(4), the palette at $x$
+is live at $\pi(x)$ and all entries near $x$ are original occurrences
+at their projections. Finally, $\pi^{-1}(B)$ is compact. Any sequence of failures over $B$
+along arbitrarily late observers would have a subsequential limit in
+$K$ there, contrary to the neighborhood assertion.
+\end{proof}
+
+\subsection{Two comparisons force one circle}\label{sub:frontier-circle}
+
+We shall apply the Trace Rule to entries of a single color on
+a subsequence of the observers and on $K$. To obtain a common set of points
+on the two resulting circles, we need these entries to occur on
+continua of uniformly positive diameter.
+
+Choose a finite $x\in K$ with $|M(\pi(x))|\le3$. Indeed every nonempty
+relatively open part of a nontrivial continuum contains a nontrivial
+subcontinuum, as recalled in Section~\ref{sub:local-dust}. Apply this
+in the finite part of $\pi(K)$ and use Fourfold Dust
+(Lemma~\ref{lem:local-fourfold}). By Lemma~\ref{lem:frontier-original}
+the physical palette at $p=\pi(x)$ contains colors from both halves.
+There is therefore a half $U$ and a color $i$ with
+\[
+                M(p)\cap U=\{i\}.
+\]
+Choose a closed disk $B$ about $p$ of positive radius so small that
+no other color of $U$ occurs in $B$ and its diameter is less than
+$2r_1-2\varepsilon$. This uses upper semicontinuity of the physical
+palette.
+
+Restrict to sufficiently late $n$ with $U_n=U$ and choose
+$x_n\in\Gamma_n$ tending to $x$. Every point of $\pi(\Gamma_n)$ in
+$B$ has color $i$, since the observer is active for $U$ and all its
+entries over $B$ are original occurrences. Follow the projected loop
+from $\pi(x_n)$ to its first meeting with $\partial B$, which exists
+by \eqref{eq:frontier-diameter}. This gives a compact connected set
+$L_n\subset B\cap H_i$. The nonempty compact connected subsets of $B$
+form a compact space in the Hausdorff metric~\cite{Nadler}. Pass to a
+subsequence converging to a continuum $L$. Then
+\[
+        p\in L\subset B\cap H_i\cap\pi(K),\qquad
+        L\cap\partial B\ne\varnothing .
+\]
+Here the inclusion in $\pi(K)$ follows from compactness of
+$\pi^{-1}(B)$ and convergence to $K$. In particular $L$ is a
+nontrivial continuum.
+
+Each $L_n$ is contained in a single connected component of $H_i$,
+and the same holds for $L$. Let $t_n$ and $t$ denote the resulting
+tokens. Since the active entries of color $i$ at $x_n$ and $x$ have
+original occurrences at $\pi(x_n)\in L_n$ and $p\in L$, these entries
+are exactly $t_n$ and $t$. Applying the continuous component quotient
+of Section~\ref{sub:surgery-tokens} to $\pi(x_n)\to p$ gives
+$t_n\to t$. Consequently, for all
+large $n$,
+\begin{equation}\label{eq:frontier-firm}
+      b_n(t_n,f)=b_n(t,f)
+      \qquad\text{for every firm post token $f$ of color $i$.}
+\end{equation}
+Indeed each $b_n$ agrees with the fixed clopen comparisons against firm
+tokens. Only finitely many of these tokens can give a near bit for $t$
+or any $t_n$. Each such token has an original occurrence at a crown
+within distance one of a point of $B$, and crowns are locally finite
+by Lemma~\ref{lem:crowns-finiteness}. Thus \eqref{eq:frontier-firm}
+uses only finitely many fixed clopen tests, even as the tolerances
+decrease.
+
+For all sufficiently large $n$ the other angles at $x_n,x$ are
+less than $\eta$ apart, and $\Omega_n$ contains $x_n$ but misses $x$. The Trace Rule
+now gives, for each $j\in U\setminus\{i\}$, a site $y_{n,j}$ on
+$\Gamma_n$ with active entries of colors $i,j$ such that its entry
+$s_{n,j}$ of color $i$ satisfies
+\[
+        b_n(s_{n,j},t_n)\ne b_n(s_{n,j},t).
+\]
+One of the two bits is near. Thus $q_{n,j}=\pi(y_{n,j})$ stays within
+$1+\delta$ of $B$ by the bound on post positions. By properness we
+may pass to a common subsequence on which
+\[
+        y_{n,j}\longrightarrow y_j\in K,\qquad
+        q_{n,j}\longrightarrow q_j=\pi(y_j)
+\]
+for both choices of $j$. The tokens occurring over this compact
+region range over a compact set by Lemma~\ref{lem:surgery-topology}.
+Passing to limits of the chosen tokens, we obtain entries of colors
+$i,j$ at $y_j$ by closed presence.
+
+We claim that the same continuum $L$ lies on both unit circles
+$S(q_j)$. Fix either $j$. The occurrences of $s_{n,j}$ at $q_{n,j}$
+are original for all sufficiently large $n$, by
+Lemma~\ref{lem:frontier-original}. Fix $z\in L$ and choose
+$z_n\in L_n$ with $z_n\to z$. These are original occurrences of $t$
+and $t_n$, respectively. We do not need to fix which of the two bits is near.
+One is near and the other far, so the Synchronization Lemma
+(Lemma~\ref{lem:sanctuary-sync}) gives
+\[
+\begin{aligned}
+   \min\{|q_{n,j}-z_n|,|q_{n,j}-z|\}&\le 1+\tau_n,\\
+   \max\{|q_{n,j}-z_n|,|q_{n,j}-z|\}&\ge 1-\tau_n .
+\end{aligned}
+\]
+Both distances tend to $|q_j-z|$, so this distance equals one.
+
+Distinct unit circles have at most two common points. Since $L$ is a
+nontrivial continuum, the two projected centers $q_j$ coincide, say at
+$q$. The sites $y_j$ themselves need not coincide. Together they show
+that $M(q)$ contains all of $U$. Each of them also has an active
+entry from $U^c$. As the physical multiplicity is at most four by
+Theorem~\ref{thm:six-sixfold} and Corollary~\ref{cor:schedule-five},
+there is exactly one color $v$ of $U^c$ at $q$. Either limit site
+has a live palette at $q$ containing $i,v$, so the pair $\{i,v\}$ is
+live there.
+
+As a nontrivial connected subset of $S(q)$, the set $L$ contains
+a nondegenerate arc. Every point of this arc has color $i$ and also a color of $U^c$.
+Indeed each point has a preimage in $K$, where an active entry of
+$U^c$ gives an original occurrence by Lemma~\ref{lem:frontier-original}.
+Regular points are dense on the circle
+(Section~\ref{sub:local-regular}), so we can take a regular subarc.
+Its reading has at least two colors, and hence lies inside $M(q)$
+by the Clean Arc Rule (Lemma~\ref{lem:local-clean}).
+The disk $B$ excludes $U\setminus\{i\}$, and $v$ is the only color of
+$M(q)$ outside $U$. The reading is therefore exactly $\{i,v\}$.
+This contradicts liveness at $q$ by Definition~\ref{def:local-live},
+and rules out the case with no wheel-5.

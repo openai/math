@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[textwidth=455pt,textheight=654pt,headheight=15pt,
+            headsep=18pt,footskip=28pt,centering]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{enumitem,booktabs,array,tabularx,graphicx}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{163A59}
+\definecolor{teal}{HTML}{00736C}
+\definecolor{rust}{HTML}{AD4227}
+\definecolor{mist}{HTML}{E3EFEE}
+\definecolor{ink}{HTML}{1C2733}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes,arrows.meta,positioning,
+  decorations.pathreplacing,patterns,intersections,through,backgrounds,fit}
+\usepackage[font=small,labelfont={bf,color=navy}]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+  pdfauthor={OpenAI},pdftitle={The chromatic number of the Euclidean plane is seven},
+  bookmarksnumbered=true,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{invariant}[theorem]{Invariant}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}
+  {\thesection}{.75em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{navy}}
+  {\thesubsection}{.75em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{navy}}
+  {\thesubsubsection}{.75em}{}
+\newcommand{\beginpart}[2]{%
+  \clearpage
+  \part{#2}\label{part:#1}%
+  \markright{Part~\thepart\quad #2}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[LE,RO]{\small\bfseries\color{navy}\thepage}
+\fancyhead[RE]{\small\itshape\color{ink}The chromatic number of the plane}
+\fancyhead[LO]{\small\itshape\color{ink}\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0pt}
+
+\usepackage{multicol,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.47em}{}{}
+\patchcmd{\l@section}{1.5em}{2.2em}{}{}
+\patchcmd{\l@section}{\leavevmode \bfseries}{\leavevmode \normalfont}{}{}
+\patchcmd{\l@part}{2.25em}{1.25em}{}{}
+\makeatother
+\widowpenalty=5000
+\clubpenalty=5000
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.7}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt plus .3pt}

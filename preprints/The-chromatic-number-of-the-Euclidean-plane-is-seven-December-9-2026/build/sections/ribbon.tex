@@ -1,0 +1,645 @@
+\section{The signs along a chain}\label{sec:ribbon}
+
+Each knot has two neighbors, one at each end of its narrow arc.
+The signs on the corresponding N ties determine how the narrow pairs
+of colors change as we follow the chain. We will show that a change
+of sign is possible only on a short cycle.
+
+\begin{theorem}[Ribbon Theorem]\label{thm:ribbon-main}
+On every chain other than a cycle of length six, all N ties along the
+chain have the same sign.
+\end{theorem}
+
+The proof studies a ribbon of ordered pairs of knots around the diagonal
+in the product of the chain with itself. We first derive geometric
+restrictions on short strings of knots and on the relative positions
+of two such strings. If the signs change on a sufficiently long chain,
+the restrictions force an alternating marking of its knots. We then
+widen the ribbon by induction on the separation along the chain.
+For suitably separated knots of opposite markings, their distance
+compared with one, together with the contact signs in case of equality,
+will detect which knot comes first. This leads to contradictory
+comparisons on a cycle and to a violation of local finiteness on an
+infinite chain.
+
+\subsection{Skips and distance comparisons}\label{sub:ribbon-skips}
+
+We use the same symbol for a knot and its position when taking
+distances. The two knots of a double crown remain distinct throughout.
+A neighbor of a knot always means a neighbor along its chain.
+Thus an N tie between the positions of two knots gives an adjacency
+only if it uses the chosen arc at both ends. We
+measure angles in units of \(60^\circ\) and write
+\(e_a=(\cos(\pi a/3),\sin(\pi a/3))\) in oriented coordinates.
+
+Consider three successive knots. By the Chain Rules
+(Lemma~\ref{lem:knots-chain}), up to naming the colors there are two
+possibilities for their narrow pairs.
+\begin{itemize}
+\item Equal signs give a \emph{star} \(AC,AB,AD\), with \(A,B,C,D\)
+distinct and \(C,D\) the wide colors at the middle knot.
+\item Opposite signs give a \emph{hairpin} \(AC,AB,BC\), with \(C\)
+wide at the middle knot.
+\end{itemize}
+In either case the two outer knots are joined by the narrow arc
+centered at the middle knot. We call this arc a \emph{skip}. It lies
+in both narrow colors of its center.
+
+\begin{lemma}[Distances along a chain]\label{lem:ribbon-skips}
+Two steps along a chain give distance strictly between zero and one.
+Three steps give positive distance, less than one for a positive
+middle tie and greater than one for a negative middle tie.
+Four steps give distance at most one. In particular every cycle
+has length at least five.
+\end{lemma}
+
+\begin{proof}
+The two-step distance is the chord of a skip of angular length
+strictly between zero and one by Lemma~\ref{lem:knots-arcs}.
+For three steps, take the middle step to be \(e_0\) and the other
+two to be \(-e_a,-e_b\), respectively. The distance is
+\begin{equation}\label{eq:ribbon-three}
+    |e_a+e_b-e_0|,\qquad 0<|a|,|b|<1.
+\end{equation}
+Indeed \(|a|,|b|\) are the lengths of the narrow arcs at the two
+inner knots. A positive middle tie joins an arc start to an arc end,
+so \(a,b\) have opposite signs. A negative tie joins two starts or
+two ends, so their signs agree. The horizontal component of
+\(e_a+e_b-e_0\) is positive, and
+\[
+  |e_a+e_b-e_0|^2-1
+  =2(e_a-e_0)\cdot(e_b-e_0)
+  =8\sin\frac{\pi a}{6}\sin\frac{\pi b}{6}
+      \cos\frac{\pi(a-b)}{6}
+\]
+has the sign of \(ab\).
+
+Four steps are covered by two skips meeting at the middle knot.
+The narrow pairs at their centers share a color in both the star and
+the hairpin. The skips therefore lie in a single component of that
+color, of diameter at most one by Lemma~\ref{lem:local-straddle}.
+A three-cycle or four-cycle would give distance one in two or three
+steps, respectively.
+\end{proof}
+
+For a color shared by two knots, its \emph{near bit} is true if their
+distance is less than one and false if it is greater. At distance one
+we use the sign of the contact in that color, taking near to be true.
+This is well defined by Theorem~\ref{thm:crowns-sectors}. All distances between
+the two components in that color lie weakly on the same side of one,
+and a sign at a tie witnesses a strict distance on that side.
+
+Here is the resulting \emph{skip comparison}. Let \(u,v\) be the ends
+of the skip centered at \(x\), and let \(y\) be a knot whose position
+differs from \(x\). The comparisons of \(u\) and \(v\) with \(y\)
+have a common near bit on all colors in \(P_x\cap M_y\), provided
+that intersection is nonempty.
+Indeed some point of the skip has distance different from one to
+\(y\), since \(S(x)\) and \(S(y)\) are distinct circles. This same
+strict distance determines every indicated bit.
+
+\subsection{Distances between neighbors of complementary triples}
+
+We need two additional restrictions before passing to the finite
+tests. The first translates the Pinwheel Lemma into inequalities
+between positions. At a double crown, we call the arc of the other
+knot the \emph{backside arc} of the given knot.
+
+\begin{lemma}[Pinwheel distance]\label{lem:ribbon-pinwheel}
+Suppose knots \(x,y\) have complementary legal triples and
+\(|x-y|\le 1\). If either knot is double, require both its neighbors
+to be at distance at most one from the other knot. Then every neighbor
+of \(x\) is at distance greater than one from every neighbor of \(y\).
+\end{lemma}
+
+\begin{proof}
+The centers are distinct since their palettes together contain six
+colors. By Lemma~\ref{lem:knots-pinwheel} each crossing of \(S(x)\)
+and \(S(y)\) lies on a narrow arc of one of the two crowns. At a
+double, the endpoints of the selected arc lie in the closed cap
+cut out by the other unit disk. The cap is shorter than a semicircle,
+so it contains the whole selected arc. Its antipodal arc misses the
+cap and cannot account for either crossing.
+
+Take \(y-x\) horizontal to the right. The crossings are separated by
+at least two angular units on each circle, so they cannot lie on the
+same narrow arc. Choosing the orientation, we may write the crossing
+on the arc at \(x\) as \(x+e_\beta\) and the other as \(y-e_\beta\),
+where
+\[
+      \cos(\pi\beta/3)=|x-y|/2,\qquad 1\le\beta<3/2.
+\]
+The neighbors in question have the form \(x+e_u,y-e_v\), with
+\(u,v\) interior to \(I=[\beta-1,\beta+1]\), since each arc has
+length less than one.
+
+We minimize the distance over \(I\times I\). For fixed \(v\), put
+\(h=y-x-e_v\). The squared distance is
+\[
+        |y-e_v-(x+e_u)|^2=|h|^2+1-2h\cdot e_u .
+\]
+If \(h\ne0\), an interior maximum of \(h\cdot e_u\) would require
+\(e_u\) to point along \(h\), since the opposite direction gives a
+minimum. But \(h\) lies in the lower closed half-plane, whereas
+\(e_u\) lies strictly in the upper half-plane for \(u\) interior to
+\(I\). Initially \(0<v<3\), so \(h\ne0\) and moving \(u\) to a
+suitable endpoint strictly decreases the distance. We can then
+move \(v\) to an endpoint by the same argument without increasing
+the distance. At opposite endpoints
+\(e_u+e_v=e_\beta\), giving distance one. At equal endpoints the
+distance is at least \(2-|x-y|\ge1\). The original distance was
+therefore strictly greater than one.
+\end{proof}
+
+\subsection{A restriction at a change of sign}\label{sub:ribbon-hairpin}
+
+Say that \(u\) \emph{mixes} \(q\) if \(P_q\) has one color in \(R_u\)
+and one in \(J_u\). The second restriction concerns the two skips
+on either side of a hairpin. If both mixing conditions below held,
+each skip would leave very little freedom for readings on the circle
+at the opposite end of the string.
+
+\begin{lemma}[Hairpin Lemma]\label{lem:ribbon-hairpin}
+Let \(u,p,x,q,v\) be five successive knots, with a hairpin at \(x\).
+Then \(u\) cannot mix \(q\) while \(v\) mixes \(p\).
+\end{lemma}
+
+\begin{proof}
+Suppose both mixing conditions hold. Reverse the string if necessary
+to give ties \(px,xq\) signs \(+,-\), respectively. Write
+\[
+      P_p=AC,\qquad P_x=AB,\qquad P_q=BC.
+\]
+A hairpin at \(p\) would give \(P_u=BC\), whereas mixing requires
+\(P_u\cap P_q=\varnothing\). Likewise \(P_v\cap P_p=\varnothing\).
+We thus have stars at \(p,q\) and the signs along the string are
+\(+,+,-,-\). The N tie rule and mixing now give
+\[
+ \begin{array}{lll}
+ P_u=AD\ \text{for some }D, & C\in R_u, & B\in J_u,\\
+ B\in P_v,                 & C\in R_v, & A\in J_v .
+ \end{array}
+\]
+In particular the positions of \(u,v\) differ, and \(|u-v|\le1\)
+by Lemma~\ref{lem:ribbon-skips}. The negative tie at \(v\) precludes
+a double there.
+
+We compare the regions cut out on \(S(u)\) and \(S(v)\) by the
+unit disks about the other knots. The mixing conditions will bound
+the lengths of certain arcs that lie inside just one of two disks.
+These bounds first force a double at \(u\), then force \(D\) to
+occur at \(v\). A tie from \(v\) to a tip of the other arc at \(u\)
+will then put \(q\) too close to two antipodal points.
+
+Put \(a=\ell_p,\ b=\ell_x,\ c=\ell_q\). Choose coordinates in which
+\(p=x+e_0\) and \(q=x+e_b\). The tie \(xp\) is a start at \(x\),
+hence an end at \(p\). The tie \(xq\) is an end at both \(x\) and \(q\).
+Applying the Chain Rules once more gives
+\[
+     p-u=e_{-a}\quad\text{at the arc end at }u,\qquad
+     q-v=e_{b-c}\quad\text{at the arc start at }v.
+\]
+
+\paragraph{Comparing caps.}
+For \(0<|z-z'|\le1\), the open \emph{cap} for \(z'\) on \(S(z)\)
+consists of angles \(\theta\) with \(|z+e_\theta-z'|<1\).
+Its angular length belongs to \([2,3)\). Its start and end angles
+\(\alpha,\gamma\), in that order around the shorter interval, satisfy
+\(e_\alpha+e_\gamma=z'-z\). This follows by resolving the two vectors
+along the line of centers. Interchanging the centers adds three to
+both angles, modulo six.
+
+On \(S(v)\) compare the caps for \(x\) and \(u\). In an open interval
+inside one cap and strictly outside the other, the distances to the
+two ends of the skip centered at \(p\) straddle one. Hence both colors
+of \(P_p\) are absent throughout this interval. Call such an interval
+a \emph{stripe}. If it misses the narrow arcs at \(v\), the Clean Arc
+Rule (Lemma~\ref{lem:local-clean}) and Lemma~\ref{lem:knots-arcs} leave
+only \(R_v\) and the singletons in \(J_v\) as possible regular readings.
+Since \(C\in R_v\) and \(A\in J_v\), excluding \(P_p=AC\) color
+by color leaves only the singleton in \(J_v\setminus\{A\}\).
+That color covers the stripe, first on the dense set of regular
+readings and then by closedness everywhere. Its component has diameter at most
+one, so the stripe has angular length at most one. On \(S(u)\) the
+same bound holds for the caps for \(x,v\), using the skip centered at
+\(q\) and the other mixing condition.
+
+On \(S(v)\) the cap for \(x\) starts at \(3+b\) and ends at \(b-c\),
+since \(x-v=e_{3+b}+e_{b-c}\). Its start is more than one angular
+unit from the whole narrow arc at \(v\). Indeed the forward gap to
+that arc is \(3-c\) and the backward gap is \(3+c-\ell_v\).
+Consequently the cap for \(u\) must start within one unit of \(3+b\).
+To see this, take open intervals of length \(1+\epsilon\) immediately
+before and after \(3+b\), with \(\epsilon>0\) small. The first must
+contain a point outside both closed caps and the second a point
+inside both open caps. Otherwise one of the intervals would be a
+stripe longer than one, since a cap endpoint in the interior of an
+interval separates its two sides. Moving in increasing angle from
+the first point to the second, we enter the cap for \(u\) and hence
+pass its start. Letting \(\epsilon\) decrease
+to zero gives the assertion. Write this start as \(3+t\), where
+\begin{equation}\label{eq:ribbon-cap-start}
+                  b-1\le t\le b+1 .
+\end{equation}
+
+On \(S(u)\) the cap for \(x\) starts at \(3\) and ends at \(-a\),
+whereas the cap for \(v\) starts at \(t\) by antipodality. If \(u\)
+were single, its narrow arc ending at \(-a\) would again be more
+than one unit from the start \(3\), in both directions. The same
+stripe bound would bring the two starts within one unit of one
+another. This is impossible since \(-1<t<2\).
+
+\paragraph{Locating the crossing at a double.}
+Thus \(u\) is double. Write the cap for \(v\) on \(S(u)\) as
+\((t,3+s)\), with \(t-1\le s<t\) by its length. We claim that
+\begin{equation}\label{eq:ribbon-cap-end}
+                      0<s<2-a .
+\end{equation}
+If \(s\le0\), the cap ends at or before \(3\) and its next translate
+starts at \(6+t>5\). Then \((3,4+\epsilon)\) is a stripe for small
+\(\epsilon>0\). It misses both narrow arcs, since one ends at \(3-a\)
+and the other ends at \(6-a\) and has length less than one. This
+contradicts the stripe bound.
+
+If \(s\ge2-a\), use \(v-u=e_t-e_s\) and the positions of \(p,q\)
+to obtain
+\[
+              e_{b-c}= e_b-e_0+e_{-a}+e_s-e_t .
+\]
+By \eqref{eq:ribbon-cap-start},
+\([s,t]\subseteq[2-a,b+1]\), and every angle in the latter interval
+is strictly between \(b-c\) and \(b-c+3\). Projection of the unit
+vector onto \(e_{b-c}\) decreases with angle there. Replacing \(s,t\)
+by \(2-a,b+1\), respectively, can therefore only increase the
+right-hand projection, which already equals one. Yet the resulting
+vector is
+\[
+  e_b-e_0+e_{-a}+e_{2-a}-e_{b+1}
+       = e_{b-1}+e_{1-a}-e_0 .
+\]
+It has norm less than one by the calculation in
+Lemma~\ref{lem:ribbon-skips}, since \(b-1<0<1-a\).
+This proves \eqref{eq:ribbon-cap-end}.
+
+For clarity, call the arc ending at \(p\) the front arc of \(u\).
+Write \(w,w'\) for the starts of the backside and front arcs,
+respectively, taking at each start the knot that uses this tie.
+These positions are antipodal on \(S(u)\).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=2.0cm,y=1cm,font=\small,line cap=round]
+  \def\enda{2.34}
+  \def\bounda{4.34}
+  \draw[ink!60,->] (-0.06,0)--(6.18,0);
+  \foreach \t/\lab in {0/0,\enda/{3-a},3/3,\bounda/{5-a},5.34/{6-a},6/6}{
+    \draw[ink] (\t,0.055)--(\t,-0.055) node[below] {\(\lab\)};
+  }
+  \foreach \t in {\enda,3,\bounda,5.34}{
+    \draw[ink!42,densely dashed] (\t,0.09)--(\t,1.86);
+  }
+  \foreach \A/\B/\name/\first in {1.63/2.34/backside/w,4.63/5.34/front/{w'}}{
+    \draw[navy,line width=2.4pt] (\A,0.45)--(\B,0.45);
+    \node[navy,above] at ({(\A+\B)/2},0.48) {\name};
+    \fill[navy] (\A,0.45) circle (2.3pt) node[left] {\(\first\)};
+  }
+  \fill[navy] (5.34,0.45) circle (2.3pt) node[right] {\(p\)};
+  \draw[teal,very thick] (3,1.14)--(5.34,1.14);
+  \node[left=3pt,teal,fill=white] at (3,1.14) {Cap for \(x\)};
+  \draw[rust,very thick] (3,1.83)--(\bounda,1.83);
+  \node[left=3pt,rust,fill=white] at (3,1.83) {Range of \(3+s\)};
+  \foreach \t/\h/\col in {3/1.14/teal,5.34/1.14/teal,3/1.83/rust,\bounda/1.83/rust}{
+    \draw[\col,thick,fill=white] (\t,\h) circle (2.1pt);
+  }
+\end{tikzpicture}
+\caption{Angles on \(S(u)\) in the double case of the Hairpin Lemma.
+The narrow arcs have length \(\ell_u<1\) and their starts \(w,w'\)
+are antipodal. By \eqref{eq:ribbon-cap-end} the end of the cap for
+\(v\) lies strictly between the two arcs, since the front arc starts
+at \(6-a-\ell_u>5-a\).}
+\label{fig:ribbon-caps}
+\end{figure}
+
+Now the crossing \(u+e_{3+s}=v+e_{3+t}\) belongs to no narrow arc
+of either center. At \(u\) its angle lies between \(3\) and \(5-a\),
+strictly between the two arcs as in Figure~\ref{fig:ribbon-caps}.
+At \(v\) it lies within one unit of
+\(3+b\) by \eqref{eq:ribbon-cap-start}, while the entire narrow arc
+is farther than one unit from that angle.
+
+It follows that \(D\in M_v\). Indeed otherwise \(P_u=J_v=AD\).
+We could then complete \(P_u\) by \(C\) and \(P_v\) by the other
+color of \(R_v\), giving complementary legal triples in contradiction
+to Lemma~\ref{lem:knots-pinwheel}.
+
+\paragraph{A forced tie.}
+The knot \(w\) is a neighbor of the other knot at the crown of \(u\).
+Since the front arc ends at \(p\) with \(P_p=AC\), the Chain Rules
+give \(P_w=DC\). The backside end, at angle \(3-a\),
+lies in the cap for \(v\), as \(t<2<3-a<3+s\). This arc carries \(D\)
+and \(D\in M_v\), so straddling gives \(|w-v|\le1\). On the other
+hand the backside arc lies strictly outside the closed cap for \(x\).
+Hence \(|w-x|>1\). The skip centered at \(q\) joins \(x\) to \(v\)
+and carries \(C\), also present at \(w\), so \(|w-v|\ge1\).
+
+This tie shares \(P_w\), leaving only an N tie or a crystal tie with
+shaft \(w\) by Lemma~\ref{lem:knots-ties}. The Crystal Lever
+(Lemma~\ref{lem:knots-crystal}) excludes the latter because \(u\)
+is the position of an N neighbor of \(w\) and \(|u-v|\le1\).
+In the N case \(w,q\) have different narrow pairs, \(DC,BC\),
+and so occupy distinct positions. Since \(v\) is single, these are
+the positions of its two neighbors, giving \(|q-w|<1\), even if
+the tie uses the other knot at the position of \(w\).
+At \(u\), the front arc has endpoints \(p,w'\). Thus the four steps
+\(q,x,p,u,w'\) give \(|q-w'|\le1\), contradicting
+\(|w-w'|=2\).
+\end{proof}
+
+\subsection{The finite model for a ribbon}\label{sub:ribbon-model}
+
+We can now test configurations of knots using only their signatures,
+the signs and types of ties, and comparisons of distances with one.
+We need only show that every actual configuration gives an assignment
+satisfying the model. Distinct knots can occupy the same position,
+and a unit distance need not correspond to a step along the chain.
+
+For each test we have an ordered list of distinct knots inducing either
+a path, a cycle, or two disjoint paths. For two paths the list breaks
+just before the zero-based index \code{cut}. Inducedness means that
+all adjacencies of knots in the list are exactly the specified ones,
+even when the two paths come from the same chain.
+
+\begin{lemma}[Ribbon model]\label{lem:ribbon-model}
+For any such list of knots of the sizes used below, the observations
+on the knots, after a permutation of the colors, extend to a satisfying
+assignment of the constructor \code{Ribbon} in \code{ribbon.py}.
+The auxiliary bit \code{gray} at each knot is free at this stage.
+\end{lemma}
+
+\begin{proof}
+We describe the assignment and verify its constraints. The program
+uses \code{Logic} from Section~\ref{sec:logic}. Here \code{one}
+asserts that exactly one literal is true, \code{ban} forbids a
+conjunction, \code{diff} gives exclusive or and \code{meet} detects
+a nonempty intersection.
+
+\paragraph{Knots and normalization.}
+The vectors \code{p}, \code{r}, \code{j} encode the signature
+\(P_x,R_x,J_x\). They partition the six colors and each has size at
+least two, hence exactly two. The complement \code{m} of \code{j}
+is the palette, and \code{double} records a double crown. The routine
+\code{runs} lists consecutive strings, wrapping around a cycle and
+respecting any cut. In particular \code{nb} lists just the neighbors
+present in the chosen graph.
+
+The pair \(x,y\) selected for normalization starts at the middle
+index of the list, or of the first path when there is a cut, rounding
+down half the relevant size. In every test this is an adjacent pair.
+The N tie permits the choices
+\[
+           P_x=AB,\qquad R_x=CD,\qquad P_y=AC,\qquad F\in J_y.
+\]
+Indeed \(P_y\) uses one narrow and one wide color at \(x\), and at
+least three colors are shared, so at least one outside color at \(x\)
+is absent at \(y\).
+
+\paragraph{Unordered pairs.}
+The same cell represents both orders of a pair \(x,y\). Use
+\code{lt}, \code{eq}, \code{gt} for the three distance comparisons
+with one and \code{same} for coincidence of positions. Coincident
+knots are the two knots of one double crown, so their signatures
+agree. We set \code{same} to false at distinct positions even if
+the signatures agree.
+On shared colors assign \code{near} the near bits defined above.
+The mutually exclusive cases in the cell are as follows.
+\begin{itemize}
+\item Use \code{n} for an N tie and \code{w} for a W tie. In either
+case \code{s} denotes positive sign. For N, \(P_x\) meets both
+\(P_y\) and \(R_y\). The color in the first intersection has near bit
+\code{s} and the color in the second has the opposite bit. For W the
+same statements hold with \(P,R\) interchanged. These rules in both
+orders follow from Lemma~\ref{lem:knots-ties}. In W, \(P_x\) also
+meets \(J_y\), and neither end is double. In N, a double at either
+end forces positive sign.
+\item Set \code{shaft[x]} for a crystal tie with shaft \(x\), and
+likewise for \(y\). We have \(P_x=R_y,\ P_y=J_x\) when \(x\) is the
+shaft, and \(x\) is single by Lemma~\ref{lem:knots-crystal}.
+\item Use \code{even} for a non-unit distance or a quiet tie.
+The shared near bits are unanimous. Assign this same value to all
+remaining entries of \code{near} in this case. For a quiet tie neither
+diagonal at either end is wholly shared, as imposed by the tests
+against the opposite outside pair.
+\end{itemize}
+In every case except \code{even} the nonshared near bits may be
+chosen freely. For \code{even} or W, set \code{plus} to the
+\emph{majority near bit}, the value taken by more than half of the
+shared colors. For \code{even} all shared colors agree. In W the
+majority is the opposite of \code{s}, since exactly three colors are
+shared and two have the opposite bit. In the other cases
+\code{plus} is free.
+
+Set \code{back[x]} when the N tie uses the backside arc at \(x\),
+and similarly at \(y\). An adjacency uses neither backside. An N tie
+between nonadjacent knots must use at least one backside, since using
+the selected arcs at both ends would define an adjacency.
+
+\paragraph{Strings and crossed pairs.}
+For a string \(u,x,v\), the bit \code{hair} detects a change of sign.
+For \(c\in P_x\), membership of \(c\) in \(P_u,P_v\) differs exactly
+in the hairpin case. For \(c\in R_x\) it differs exactly in the star
+case. These are the two exclusive-or tests in \code{runs(3)}.
+For each other knot \(y\) whose position differs from \(x\), use the
+common skip comparison for the literal \code{l} whenever any comparison
+is required. If \(P_x\cap M_y\) is empty or \(x,y\) coincide in
+position, the literal is unconstrained.
+Lemma~\ref{lem:ribbon-skips} supplies all the distance
+clauses on strings of three, four and five knots. The last clause
+on five knots is Lemma~\ref{lem:ribbon-hairpin}.
+The six off-diagonal intersections in \code{cross} detect crossed
+signatures. Lemma~\ref{lem:knots-crossed} gives distance at least two,
+so a third point at distance less than one from one end has distance
+greater than one from the other.
+
+\paragraph{Ordered nonadjacent pairs.}
+It remains to check the last loop of the constructor, for a pair
+\(x,y\) in the indicated order.
+\begin{itemize}
+\item For W, use \code{dir} to indicate that both neighbors of \(x\)
+are at distance less than one from \(y\). The alternative is that both
+distances exceed one, by the Wide Lever (Lemma~\ref{lem:knots-wide}).
+When both neighbors are listed, \code{exit} tests whether they
+supply distinct colors of \(J_x\), one each. If so and both N signs
+at \(x\) agree, the same lever gives the greater distances and the
+opposite W sign.
+\item If \(x,y\) coincide in position, the neighbors of \(x\) use
+the backside at \(y\). If the tie to \(y\) uses the
+backside at \(x\), the direction of \(y\) is separated from either
+endpoint of the selected arc by at least \(3-\ell_x>2\) angular
+units. Thus the neighbors of \(x\) have distance greater than one
+from \(y\).
+\item For a crystal tie with shaft \(x\), Lemma~\ref{lem:knots-crystal}
+gives the required strict lower bounds for the distances from neighbors
+of \(x\) to \(y\) and to neighbors of \(y\).
+\item In \code{pin}, disjointness of \(P_y\) and \(M_x\) gives
+\(P_y=J_x\). When \(R_x\cap R_y\ne\varnothing\), complete \(P_y\)
+by a common wide color and \(P_x\) by the other color of \(R_x\).
+These are complementary legal triples. The test \code{visible}
+at a double requires both neighbors to be listed and both to be
+within distance one of the other center. Thus whenever \code{pin}
+holds, the distance test \(|x-y|\le1\) and both visibility tests
+allow Lemma~\ref{lem:ribbon-pinwheel} to be applied.
+\end{itemize}
+In these comparisons \code{gt} correctly returns false if handed
+the very same knot twice. This completes the verification.
+\end{proof}
+
+\subsection{Propagation along the chain}\label{sub:ribbon-propagation}
+
+The last computation of the proof consists of the following ordinary
+SAT tests in \code{ribbon.py}. Each call of \code{no} changes only
+the search priorities before asking the solver with no assumptions.
+The successful assertions and Proposition~\ref{prop:logic-guarantee}
+give unsatisfiability in all 29 tests.
+\[
+\begin{array}{lll}
+\toprule
+\text{Test}&\text{Parameters}&\text{Induced graph}\\
+\midrule
+\code{short}(n)&5\le n\le20,\ n\ne6&\text{cycle of length }n\\
+\code{local}()&&\text{path on }16\text{ knots}\\
+\code{step}(d)&5\le d\le16&\text{path on }d+9\text{ knots}\\
+\code{outer}()&&\text{two paths on }13\text{ knots each}\\
+\bottomrule
+\end{array}
+\]
+We explain the additional clauses of the tests as we use them.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ribbon-main}]
+Suppose the signs on a chain are nonconstant and the chain is not
+a six-cycle. On a finite cycle we can start with a positive tie
+followed by a negative one. These are exactly the signs prescribed
+by \code{short}, so Lemma~\ref{lem:ribbon-model} and the first row
+exclude all cycle lengths through twenty.
+
+\paragraph{An alternating marking.}
+We can now take any window of sixteen successive knots as an induced
+path. The test \code{local} requires at least one of the sign strings
+\[
+   \mathtt{-++-},\qquad \mathtt{-++++},\qquad
+   \mathtt{++++-},\qquad \mathtt{+++---}
+\]
+or one of their sign reversals, at prescribed central indices in the
+window. Sliding the window puts any occurrence at its prescribed
+index, so all these strings are forbidden. Every maximal run of one
+sign has length one or three. Indeed a run of two gives the first
+forbidden string up to sign reversal, and a run of four or more
+gives the second or third at a transition. This also rules out a
+constant infinite tail. The fourth string excludes consecutive runs
+of three.
+
+Flip the middle sign in each run of three. The resulting baseline
+alternates, and the flipped positions are at least four apart.
+In particular a finite cycle now has even length \(n\ge22\).
+Fix a forward direction and mark a knot gray if its outgoing baseline
+sign is positive, white otherwise. The clauses of \code{pattern} hold
+on every forward path in our list. Adjacent markings differ, and the
+bit \code{flip} comparing the marking with the actual outgoing sign
+cannot hold twice at separations one, two or three. These are precisely
+the comparisons made on strings of three through five knots.
+
+\paragraph{Recovering order from comparisons.}
+For a pair with neither an N tie nor a crystal tie the majority
+near bit is defined and is the same in both orders. We will show
+that for opposite markings this bit detects the forward order
+over a range of separations. On a cycle the range must reach
+far enough to include both orders of some oppositely marked pair.
+
+Call an ordered pair \((x,y)\) \emph{good} if it has neither an N tie
+nor a crystal tie, and its majority near bit is true except when \(x\)
+is gray and \(y\) is white, in which case it is false. This is
+\code{good(x,y)}. To widen the ribbon of good pairs, we claim
+that every pair with forward separation \(d\) is good when
+\[
+            d\ge5,\qquad d\le n/2+1\quad\text{in a cycle}.
+\]
+We argue by induction on \(d\). For \(5\le d\le16\), extend the
+string from \(x\) to \(y\) by four knots at each end. In a cycle
+this is an induced path since \(d+9\le n/2+10<n\). The test
+\code{step} assumes goodness for every forward pair in this window
+at separation at least five and less than \(d\). These assumptions
+hold by induction, with none required for \(d=5\). The final clause
+asserts failure of goodness at indices \(4,4+d\). Unsatisfiability
+therefore proves the claim at this separation.
+
+For \(d\ge17\), use two windows \(x_{-6},\ldots,x_6\) and
+\(y_{-6},\ldots,y_6\), indexed in the forward direction with
+\(x_0=x,\ y_0=y\). The forward gap from \(x_6\) to \(y_{-6}\)
+is \(d-12\ge5\). In a cycle the reverse separation of the centers
+is \(n-d\ge d-2\), leaving a gap of at least three on that side.
+Thus the two windows together induce exactly the two paths used by
+\code{outer}. Both paths are read forward, and no test on the
+spacing of flips crosses the cut.
+
+Within either window \code{outer} assumes goodness for forward
+separations from five to twelve. Across windows, the difference
+of list indices for \(x_i,y_j\) is \(13+j-i\), and the test assumes
+goodness precisely when this difference is less than thirteen.
+As Figure~\ref{fig:ribbon-outer} shows, these pairs satisfy
+\[
+                 5\le d-12\le d+j-i<d .
+\]
+Thus all assumptions hold by induction. The remaining clause denies
+goodness for \(x_0,y_0\), and the last negative test proves the claim.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.31cm,y=0.31cm,font=\small]
+\begin{scope}[shift={(0,0)}]
+  \foreach \i in {-6,...,6}{
+    \foreach \j in {-6,...,6}{
+      \ifnum\j<\i
+        \fill[teal!27] (\i-0.5,\j-0.5) rectangle (\i+0.5,\j+0.5);
+      \fi
+    }
+  }
+  \foreach \k in {-6,...,5}{
+    \draw[ink!30,very thin] (\k+0.5,-6.5)--(\k+0.5,6.5);
+    \draw[ink!30,very thin] (-6.5,\k+0.5)--(6.5,\k+0.5);
+  }
+  \draw[ink] (-6.5,-6.5) rectangle (6.5,6.5);
+  \foreach \k in {-6,0,6}{
+    \node[below] at (\k,-6.6) {\(\k\)};
+    \node[left] at (-6.6,\k) {\(\k\)};
+  }
+  \node[below] at (0,-8.3) {Index \(i\) in the first window};
+  \node[rotate=90] at (-9.4,0) {Index \(j\) in the second window};
+  \fill[rust] (0,0) circle[radius=3pt];
+  \draw[ink!65,densely dashed] (-6.5,-6.5)--(-0.5,-0.5)
+                               (0.5,0.5)--(6.5,6.5);
+\end{scope}
+\fill[teal!27] (9,3) rectangle (10,4);
+\node[right] at (10.5,3.5) {Induction applies, \(j<i\)};
+\fill[rust] (9.5,0.5) circle[radius=3pt];
+\node[right] at (10.5,0.5) {Target pair \((x_0,y_0)\)};
+\draw[ink!65,densely dashed] (9,-2.5)--(10,-2.5);
+\node[right] at (10.5,-2.5) {Separation \(d\), \(j=i\)};
+\end{tikzpicture}
+\caption{The pairs across the two windows in \code{outer}. For the
+target \((x_0,y_0)\) at the center, the shaded cells supply the
+induction hypotheses. Moving one column to the right subtracts one
+from the forward separation
+\(d+j-i\), and moving one row up adds one. No goodness assumption
+is made on or above the diagonal.}
+\label{fig:ribbon-outer}
+\end{figure}
+
+\paragraph{The contradiction.}
+On a cycle choose an odd \(d\) within one of \(n/2\). Both \(d\)
+and \(n-d\) are in the proved range. The two knots have opposite
+markings, so goodness in the two orders requires opposite values
+of the same majority bit. On a bi-infinite chain, fix a white knot.
+All knots at least five steps ahead have majority near bit true
+with it, hence lie in its closed unit disk. This contradicts local
+finiteness of the crowns (Lemma~\ref{lem:crowns-finiteness}), since a crown
+supports at most two knots.
+\end{proof}

@@ -1,0 +1,149 @@
+\section{The seven-color tiling}\label{sec:tiling}
+
+Isbell's hexagonal tiling gives the upper bound in
+Theorem~\ref{thm:main}. We give the construction in the lattice
+notation of~\cite{Transfer}, keeping track of a closed interval
+of distances that it avoids. For the interval problem posed by
+Exoo~\cite{Exoo}, Voronov proved that every positive-length interval
+about one requires at least seven colors. Together with the tiling this
+gives equality for $[1,b]$ whenever $1<b\le\sqrt7/2$
+\cite[Figure~1 and Corollary~1.1]{Voronov}.
+We spell out how to assign the boundaries of the hexagons so that
+both endpoints are excluded.
+
+\begin{proposition}\label{prop:tiling}
+For every $a>0$ there is a Borel seven-coloring of the Euclidean plane
+in which no two points of the same color are at a distance in
+$[a,a\sqrt7/2]$.
+\end{proposition}
+
+\begin{proof}
+By scaling it suffices to take $a=1$. Identify the plane with
+$\mathbb C$ and set
+\[
+  \omega=e^{2\pi i/3},\qquad s=\sqrt3/2,\qquad
+  \Lambda=s\mathbb Z[\omega],\qquad L=(2-\omega)\Lambda .
+\]
+Color a point by the coset in $\Lambda/L$ of its nearest lattice
+point in $\Lambda$. Break ties by lexicographic order of the real
+and imaginary coordinates. This is a Borel rule, and the index is $|2-\omega|^2=7$.
+
+The closed Voronoi cell $H$ of zero is a regular hexagon of
+inradius $s/2$ and circumradius $1/2$. The points assigned to zero
+form a set $H_*\subset H$, and translation gives the same rule at
+every lattice point. No two antipodal boundary points $u,-u$ of $H$
+both belong to $H_*$. Indeed, a tie at $u$ between zero and $w\ne0$
+gives a tie at $-u$ between zero and $-w$, and one of $w,-w$ precedes
+zero. Equality in the diameter bound of one would require two antipodal
+vertices. Hence distances within one assigned cell are strictly less
+than one.
+
+For two distinct cells of the same color the center displacement
+is a nonzero vector $v\in L$. The distance between points with
+offsets $u,u'$ from their respective centers is $|v-(u-u')|$.
+Thus the two closed hexagons are separated by the distance from $v$
+to $H-H=2H$ (Figure~\ref{fig:tiling-gap}).
+Writing $v=s(2-\omega)(m+n\omega)$ with $m,n\in\mathbb Z$ gives
+$|v|^2=7s^2(m^2-mn+n^2)$. The form in parentheses is congruent to
+$(m+n)^2$ modulo three. Thus the shortest displacements have length
+$\sqrt7\,s$ and all others have length at least $\sqrt{21}\,s$. In the latter case the separation is at least
+$\sqrt{21}\,s-1>\sqrt7/2$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.86cm,y=1.86cm,line join=round,
+  every node/.style={font=\small,text=ink,inner sep=2pt}]
+  \coordinate (O) at (0,0);
+  \coordinate (V) at ({5*sqrt(3)/4},-.75);
+  \coordinate (A) at ({sqrt(3)/4},-.25);
+  \coordinate (B) at ({sqrt(3)},-.5);
+  \begin{scope}
+    \clip (-.85,-1.53) rectangle (3.015,.78);
+    \foreach \j in {-2,...,1}{
+      \foreach \i in {-2,...,5}{
+        \begin{scope}[shift={({sqrt(3)/2*(\i+\j/2)},{.75*\j})}]
+          \draw[draw=navy!35,line width=.4pt,fill=mist!40]
+            (30:.5) \foreach \t in {90,150,210,270,330}{--(\t:.5)} --cycle;
+        \end{scope}
+      }
+    }
+    \foreach \c in {O,V}{
+      \begin{scope}[shift={(\c)}]
+        \draw[draw=teal,line width=.95pt,fill=teal!17]
+          (30:.5) \foreach \t in {90,150,210,270,330}{--(\t:.5)} --cycle;
+      \end{scope}
+    }
+    \draw[navy,densely dashed] (O)--(A) (B)--(V);
+    \draw[rust,line width=1.25pt] (A)--(B);
+    \foreach \c in {A,B}{\fill[rust] (\c) circle[radius=1.45pt];}
+    \fill[navy] (O) circle[radius=1.6pt] node[above=1pt] {$0$};
+    \fill[navy] (V) circle[radius=1.6pt] node[above=1pt] {$v$};
+  \end{scope}
+  \begin{scope}[shift={(4.65,-.375)}]
+    \coordinate (Q) at ({sqrt(3)/2},-.5);
+    \coordinate (W) at ({5*sqrt(3)/4},-.75);
+    \draw[draw=teal,line width=.95pt,fill=teal!12]
+      (30:1) \foreach \t in {90,150,210,270,330}{--(\t:1)} --cycle;
+    \draw[navy!65,densely dashed]
+      ($(Q)+(-.13,{-.39*sqrt(3)})$)--($(Q)+(.305,{.915*sqrt(3)})$);
+    \draw[navy,densely dashed] (0,0)--(Q);
+    \draw[rust,line width=1.25pt] (Q)--(W)
+      node[midway,above,sloped,text=rust] {$\sqrt7/2$};
+    \node at (-.24,.45) {$2H$};
+    \fill[navy] (0,0) circle[radius=1.6pt] node[below left] {$0$};
+    \fill[rust] (Q) circle[radius=1.6pt] node[below right,yshift=-3pt] {$p$};
+    \fill[navy] (W) circle[radius=1.6pt] node[above right=1pt] {$v$};
+  \end{scope}
+\end{tikzpicture}
+\caption{At left, two nearest closed hexagons of the same color.
+The segment joining $p/2$ and $v-p/2$ translates to the segment from
+$p$ to $v$ at right. The dashed supporting line of $2H$ is perpendicular
+to $v-p$. For the cells after tie breaking, the length $\sqrt7/2$
+is an unattained infimum.}
+\label{fig:tiling-gap}
+\end{figure}
+
+The six shortest displacements are rotations of $s(2-\omega)$
+through multiples of $60^\circ$. Rotating the closed hexagons,
+we may therefore take
+\[
+ v=(5\sqrt3/4,-3/4),\qquad p=(\sqrt3/2,-1/2).
+\]
+The vertex $p$ of $2H$ is closest to $v$. Indeed,
+$v-p=(3\sqrt3/4,-1/4)$ has negative scalar product with both
+edge vectors out of $p$, namely $(0,1)$ and $(-\sqrt3/2,-1/2)$.
+The entire hexagon therefore lies in the half-plane
+$(v-p)\cdot(z-p)\le0$. Hence the separation is $|v-p|=\sqrt7/2$.
+Equality would require two offsets in $H_*$ whose difference is
+$p$ in these coordinates. Since $p/2$ is an extreme point of $H$,
+the offsets would have to be $p/2$ and $-p/2$. The tie rule excludes
+such a pair in every orientation.
+\end{proof}
+
+By scaling Theorem~\ref{thm:main}, a single forbidden distance already
+requires seven colors. The interval avoided by the tiling also gives
+an exact result on products. Kanel-Belov, Voronov and Cherkashin~\cite{KVC}
+used planar colorings to give seven-color upper bounds for thin
+Euclidean layers.
+
+\begin{corollary}\label{cor:tiling-products}
+Let $0<a\le b$, let $F$ be a nonempty subset of $[a,b]$, and let
+$(Y,d_Y)$ be a nonempty metric space of diameter $h$. Equip
+$\mathbb R^2\times Y$ with the distance
+\[
+ d\bigl((x,y),(x',y')\bigr)
+   =\sqrt{|x-x'|^2+d_Y(y,y')^2}.
+\]
+If $h^2+4b^2/7\le a^2$, the graph joining pairs at distances in $F$
+has chromatic number seven. In particular, this holds for every
+nonempty subset of $[a,a\sqrt7/2]$ in the plane, and for unit distance
+in the closed Euclidean slab $\mathbb R^2\times[0,\sqrt{3/7}]$.
+\end{corollary}
+
+\begin{proof}
+Fix a point of $Y$ and a distance in $F$. On the corresponding
+horizontal plane, Theorem~\ref{thm:main} after rescaling gives the
+lower bound. Every edge projects to a pair at planar distance in
+$[\sqrt{a^2-h^2},b]\subseteq[2b/\sqrt7,b]$. Pull back the coloring
+of Proposition~\ref{prop:tiling} for this last interval.
+\end{proof}

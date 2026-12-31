@@ -1,4 +1,8 @@
-import OAI.MeasureTheory.CompactFactors.RelativeProducts
+module
+
+public import OAI.MeasureTheory.CompactFactors.RelativeProducts
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,0 +1,377 @@
+\section{Sheets for the angular data of a crown}\label{sec:sheets}
+
+A Page lists possible states for a given crown profile. Which states
+can follow one another? A beat constrains the six pipes and also moves
+each landmark it crosses back by one gap, before any renumbering.
+We use both conditions to put transitions on the Page. The Column
+Lemma will then let us test each transition against every kind of
+landmark in the profile. A second test asks what can be seen from the other end of
+an active edge. The code is in \code{sheets.rs}.
+
+\subsection{The Sheet invariant}
+
+Fix a crown of type \(t\in\{\mathrm D,\mathrm P\}\), with its preferred
+coordinates and the clock ending at the normal \(N_0\) of
+Section~\ref{sec:harp}. A \emph{Label} at an angle consists of the
+pipe there and the slot of the angle. A \emph{Staff} is a directed arc
+between Worlds carrying six Labels in slot order. Loops are allowed.
+A \emph{Sheet} equips a Page with a directed graph of Staffs
+and a Relation on the Label indices. In the terminology of
+Section~\ref{sec:rhythm}, the indices are the symbols and the
+Staffs are the arcs of a parallel Pulse.
+
+Call each distinct atom in the profile's landmark totals a
+\emph{mark}. Thus a landmark is an occurrence of a mark. The structure
+\code{Marks} lists the marks once each in
+\code{atom}, with a bit in \code{twice} for each that occurs
+twice. Recall that each non-free lane has at most two landmarks, and
+a pipe displays any given atom at most once. Thus at a crown of this
+profile each mark occurs at exactly one angle, or at exactly two
+distinct angles if its \code{twice} bit is set.
+
+\begin{definition}[Sheet invariant]\label{def:sheets-carry}
+A \code{Sheet} \emph{carries} the crown if it has the following
+properties.
+\begin{enumerate}
+\item Its Page has the preferred profile of the crown, and \code{m}
+is the structure of marks for that profile.
+\item Its list \code{c} of distinct Labels contains every occurring
+Label. Its Relation \code{r} supports the signal of Label indices.
+\item At each phase we have a designated Staff in \code{pulse} from
+the World immediately before that phase to the World immediately after
+it, each with its unique index on the Page. The Staff carries the six
+actual Label indices in slot order, has \code{vital} set, and has
+\code{end} set exactly at the end phase.
+\end{enumerate}
+\end{definition}
+
+These designations give a parallel performance. Indeed, extend any
+prescribed finite set of phases to a sufficiently fine trajectory
+for this crown containing all its normal and landmark phases. By the matching of Worlds
+in Section~\ref{sec:worlds}, the designated Staffs then give a cyclic
+walk.
+
+\subsection{Building Staffs and the initial Relation}
+
+\begin{lemma}\label{lem:sheets-init}
+Given the \code{Lyre} and Pages of Proposition~\ref{prop:worlds-invariant}
+and a valid pair table \(B_t\), the construction \code{Sheet::new}
+on the Page of the preferred profile gives a Sheet carrying the crown.
+\end{lemma}
+
+\begin{proof}
+Consider a phase and the actual Worlds on its two sides. Both are on
+the Page by Proposition~\ref{prop:worlds-invariant}. The corresponding
+Cuts are joined by the actual beat in the Harp by
+Proposition~\ref{prop:harp-invariant}. We show that \code{staffs}
+includes the transition between these Worlds with the pipes of this
+beat.
+
+\paragraph{Admissible pipes.}
+The lookup \code{bit} assigns a separate bit to each mark, zero to
+atoms in free lanes, and the high bit \code{BAN} to every other atom.
+The procedure checks that the mark bits lie below bit 31, reserved for
+\code{BAN}. Taking the union over the atoms displayed by a pipe \(p\)
+gives its mask \code{pipe}\([p]\). An occurring pipe cannot have
+\code{BAN} set. In addition, \code{domain} requires the profile's
+landmark count in each icon lane \(j\) to be at most
+\(\code{max}[p][j]\) from the proof of Lemma~\ref{lem:harp-charge}.
+This holds for every occurring pipe, since the count is the number of
+hits for a non-free icon and is zero for a free icon.
+
+\paragraph{Moving the landmarks.}
+For each World, \code{World.slots} computes two sets at each
+location \(i\), namely the set \(S_i\) of marks present and the set
+\(D_i\) of marks present twice there. It records a double occurrence
+when a bit was already present at that location. Use these sets for
+the World before the beat. Let \(C_i\) be the set of marks displayed
+by the beat pipe in slot \(i\). The code assigns \code{BAN} to
+pipes outside the domain, but our six pipes belong to the domain.
+Just before the beat, a landmark at the crossing angle in slot \(i\)
+has preceding slot \(i\). Hence \(C_i\subseteq S_i\), as required
+by the subset test.
+
+With indices taken modulo six, the presence sets just after the beat,
+before renumbering slots, are
+\begin{equation}\label{eq:sheets-move}
+    (S_i\mathbin{\triangle} C_i)\ \cup\ D_i\ \cup\ C_{i+1}.
+\end{equation}
+Indeed, a crossing removes one occurrence at \(i\). The symmetric
+difference removes its bit, and \(D_i\) restores the bit if a second
+occurrence was there. For instance, if two landmarks of the same
+mark were in gap \(i\) and one crosses, the mark remains in gap
+\(i\) and now appears also in gap \(i-1\).
+Simultaneously each crossing at \(i+1\) moves
+a landmark to \(i\), since the slot immediately preceding that
+landmark has changed. This explains the last term even if the same
+mark crosses in two slots. If the low bit of \code{crossed} is set,
+we have crossed \(N_0\). This is precisely the end phase, when the
+code rotates the resulting array one place forward.
+
+The arrays \code{head} and \code{next} link all Worlds with each
+given Cut. Among the Worlds with the destination Cut, \code{staffs}
+therefore finds the actual one by comparing its presence sets with the
+computed ones. For an actual World the presence sets and the profile
+even determine all location multiplicities. A mark with total two
+is either doubled at its sole location or present once at each of
+two locations. Every arc receives \code{vital}
+and the end flag just determined.
+
+\paragraph{Labels and their pairs.}
+With \(n\) pipe indices, the code first writes \(i\,n+p\) for pipe \(p\)
+in slot \(i\), using the checked conversion \code{short}. Shrinking
+this alphabet gives precisely the list of distinct Labels used by the
+arcs and rewrites the arcs with the corresponding indices. This supplies
+the required Staffs at all phases.
+
+Finally take any two angles with pipes \(p,q\) and coded gap \(d\),
+computed from their Labels and phase comparison by
+\eqref{eq:rhythm-gap}. We have \(q\in B_t[p][d]\). If \(d\ne0\), the
+angles are distinct, so every mark shared by their pipes belongs to
+\code{twice}. At \(d=0\) the code omits this last condition, as
+required for an angle paired with itself. Hence the initial Relation
+contains every required bit.
+\end{proof}
+
+\subsection{Using the cyclic walks}
+
+For each set bit of the Relation, \code{pairs} emits the ordered triple
+of first pipe, coded gap, and second pipe, again using \eqref{eq:rhythm-gap}.
+Consequently it emits every actual triple \((p,d,q)\). Conversely,
+\code{limit} deletes bits whose triples fail a supplied predicate.
+It preserves carrying whenever the predicate holds for all triples
+at this crown in preferred coordinates.
+
+A Staff used at a crown must be compatible at equality with its own
+six Labels. It must also fit into walks witnessing every mark in
+the profile and enough diagonals as left letters. These witnesses
+can come from different walks. We apply the necessary reachability
+tests of Section~\ref{sec:rhythm} to both requirements.
+
+\begin{lemma}\label{lem:sheets-press}
+The operation \code{press} preserves carrying, with the same
+designated Staffs up to reindexing.
+\end{lemma}
+
+\begin{proof}
+The tests on the successive batches of Relation columns preserve
+support by Lemma~\ref{lem:rhythm-column}. Fix a designated Staff at a
+phase \(P\). For each of its six Label indices use that index as the
+column and \(P\) as the anchor. The test reports the Staff's
+\code{EQ} bit in this column. Thus none of the checks of the six
+indices clears the Staff's \code{keep} flag.
+
+Now take any occurring Label as column, anchoring at any one of its
+occurrences. The same Staff at \(P\) has an output bit for the
+comparison of \(P\) with this anchor. The code takes the union of the three
+comparison sets. For each mark and each diagonal it checks whether
+this union meets the set of columns displaying the mark or having the
+diagonal as left letter, respectively. Thus \code{saw}
+records, for this Staff, every mark displayed by a pipe anywhere
+at the crown and every diagonal occurring there as a left letter.
+
+For type \(\mathrm D\) the two diagonals are both blockers, and for
+type \(\mathrm P\) at least four of the five are blockers
+(Section~\ref{sub:crowns-cycle}). Each blocker appears on an open
+regular arc, so occurs as a left letter. The pairs of sector colors at
+indices \(i,i+2\) enumerate the diagonals once for \(i=0,1\) at
+\(\mathrm D\) and \(i=0,\ldots,4\) at \(\mathrm P\). These are precisely
+the tests using \code{color\_at}. For an actual profile the number of
+marks is at most the number of landmarks, at most \(2\cdot4+4\) at
+\(\mathrm D\) and \(2\cdot10+5\) at \(\mathrm P\) by the icon and wall
+bounds. Including the diagonal bits thus uses at most \(14\) and \(30\)
+bits, respectively. The code checks for every Sheet it presses that
+all these bits fit below bit 31. All mark bits and the required two or
+four diagonal bits are therefore present, so the Staff survives.
+
+The final \code{meet} preserves support. The call to \code{clean}
+shrinks the symbols and states of the Pulse, restricting the Label list
+and Relation by the same old symbol indices and the Page by the same
+old state indices (Section~\ref{sub:rhythm-relations}). Every occurring
+Label and every required World thus occur on designated arcs.
+\end{proof}
+
+\subsection{Comparisons across an active edge}\label{sub:sheets-shadow}
+
+We can test a pair of Labels more closely when one of its pipes is
+active. Suppose that \(u\) is our crown and its pipe \(p\) at angle
+\(X\) leads to a node \(v\). Use the coordinates of \(v\) specified by
+\(p\), so that the frame \(G_p\) stored in the pipe maps them positively
+to our coordinates. At a second angle \(Y\) let the pipe at \(u\) be
+\(q\) and the gap from \(X\) to \(Y\) be \(d\). We claim that
+\[
+   \code{Shadow}[p][q][d]
+\]
+contains the pipe at \(v\) in direction \(Y\). This allows us to use
+the same pipe at \(v\) in tests against \emph{all} the marks at \(u\),
+as illustrated in Figure~\ref{fig:sheets-shadow}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[>=Stealth,thick]
+  \coordinate (U) at (0,0);
+  \coordinate (V) at (2.6,0);
+  \coordinate (YU) at (64:2.6);
+  \coordinate (YV) at ($(YU)+(V)$);
+  \coordinate (ZU) at (-55:2.6);
+  \coordinate (ZV) at ($(ZU)+(V)$);
+  \draw[ink!55,dashed] (YU)--(YV) (ZU)--(ZV);
+  \draw[->,navy] (U)--node[above] {\(X,\ p\)} (V);
+  \draw[->,teal] (U)--node[left=3pt] {\(Y,\ q\)} (YU);
+  \draw[->,teal] (V)--node[right=3pt] {\(Y,\ w\)} (YV);
+  \draw[->,rust] (U)--node[left=3pt] {\(Z\)} (ZU);
+  \draw[->,rust] (V)--node[right=3pt] {\(Z\)} (ZV);
+  \fill[ink] (U) circle (1.7pt) node[left=4pt] {\(u\)};
+  \fill[ink] (V) circle (1.7pt) node[right=4pt] {\(v\)};
+\end{tikzpicture}
+\caption{Two squares sharing the active edge \(uv\). A single choice
+of \(w\) at \(v\) in direction \(Y\) must work for every mark at
+\(u\). For each mark requiring a witness away from \(Y\), we can
+vary \(Z\) but must find a pipe at \(v\) compatible with this same
+\(w\) at the gap from \(Y\) to \(Z\).}
+\label{fig:sheets-shadow}
+\end{figure}
+
+To verify the claim, take a valid Source as in
+Definition~\ref{def:book-source}. Its selection covers the square in
+directions \(X,Y\). The loop in \code{Shadow::new} visits every
+reached corner of type \(t\) and tries both axes as the active one.
+In a representative of this square let \(i\) be the corner for \(u\)
+and \(j\) the axis for \(X\). The corner for \(v\) is obtained by
+toggling bit \(j\) of \(i\). The other outgoing axis there still gives
+direction \(Y\). This also holds for degenerate squares with the
+corners recorded separately.
+
+Write \(C_u,C_v\) for the two corner frames into square coordinates.
+The loop tries every stabilizer element \(g\) at \(u\), hence in
+particular the map from its corner coordinates to our preferred ones.
+It transforms the two pipes to \(p,q\), negating the local gap first
+if \(j=1\) and then applying the sign of \(g\) to obtain \(d\).
+The map from the corner coordinates at \(v\) to those specified by
+\(p\) is
+\[
+                 h=G_p^{-1}g C_u^{-1}C_v .
+\]
+Both coordinate systems at \(v\) use its standard signature, so this
+is a stabilizer element there. The code inserts the image under \(h\)
+of the other outgoing pipe at \(v\), as claimed.
+
+The test \code{shade} uses this table for a pair of Labels \(x,y\)
+at \(X,Y\), with the pipe at \(X\) active. We must find one candidate
+\(w\) at \(v\) in direction \(Y\) compatible with a witness for
+\emph{each} mark of the profile at \(u\). The witness direction
+\(Z\) may depend on the mark. At level zero we test only pairs for
+which the pipe of \(y\) displays a mark. At level one we test every
+pair with the pipe of \(x\) active.
+
+\begin{lemma}\label{lem:sheets-shade}
+For a valid Source and its Shadow table, \code{shade} preserves
+carrying at either level.
+\end{lemma}
+
+\begin{proof}
+Denote the pipe and slot of a Label \(z\) by \(p_z,i_z\). Fix a Label
+\(x\) with active pipe \(p=p_x\). For each mark \(j\) the code forms
+a group of pairs \((z,\ell)\) such that \(p_z\) displays \(j\) and the
+current Relation has \(R(z,x,\ell)=1\). With \(x\) fixed, the lookup
+\code{f} is
+\[
+ f(z,\ell)=\code{Shadow}[p][p_z]
+         [\operatorname{gap}(i_x,i_z,2-\ell)] .
+\]
+The comparison is reversed because the Relation compares \(z\) with
+\(x\), whereas the Shadow gap starts at \(x\).
+
+If \(Y,Z\) have phase comparisons \(k,\ell\) with a common angle
+\(X\), the order relative to the phase of \(X\) restricts their mutual
+comparison. The possible comparisons of \(Y\) with \(Z\) used by
+\code{span} are
+\[
+  \operatorname{span}(k,\ell)=
+  \begin{cases}
+     \{0\} & k<\ell,\\
+     \{2\} & k>\ell,\\
+     \{1\} & k=\ell=1,\\
+     \{0,1,2\} & k=\ell\ne1 .
+  \end{cases}
+\]
+
+When testing \(R(y,x,k)\), the code seeks a single \(w\in f(y,k)\)
+that works for every mark \(j\). A mark of multiplicity one displayed
+by \(p_y\) needs no further test. For each other mark we need an entry
+\((z,\ell)\) of its group and a comparison \(r\) permitted by
+\(\operatorname{span}(k,\ell)\) such that, with \(t'\) the neighbor type,
+\[
+ R(y,z,r)=1,\qquad
+ e=\operatorname{gap}(i_y,i_z,r)\ne0,\qquad
+ B_{t'}[w][e]\cap f(z,\ell)\ne\varnothing .
+\]
+Thus the choice of \(z,\ell,r\) may depend on the mark.
+
+Consider a first deletion that would destroy support. The test deletes
+\((y,x,k)\) and \((x,y,2-k)\) together, so by ordering the actual angles
+accordingly we have an occurrence of \((y,x,k)\) at \(Y,X\). Use
+\(u,v\) as above. The pipe \(w\) at \(v\) in direction \(Y\) belongs
+to \(f(y,k)\). We show that this one choice of \(w\) passes the test
+for every mark \(j\).
+
+If \(j\) occurs only once and is displayed at \(Y\), the test for \(j\)
+is satisfied directly. Otherwise it has a witness at an angle
+\(Z\ne Y\). With \(z\) its Label and \(\ell=\kappa(Z,X)\), the pair \((z,\ell)\)
+was in the group for \(j\) when the group was formed, since support
+held then. The true comparison \(r=\kappa(Y,Z)\) belongs to
+\(\operatorname{span}(k,\ell)\). By support \(R(y,z,r)=1\)
+is still available, and \(e=\operatorname{gap}(i_y,i_z,r)\ne0\)
+since the angles are distinct. The two lookups use the same frame at
+\(v\), fixed by \(p\), and this frame preserves orientation.
+Thus for the fixed choice of \(w\) the actual pipe at \(v\) in direction \(Z\)
+belongs to
+\[
+                   B_{t'}[w][e]\ \cap\ f(z,\ell).
+\]
+This proves the required intersection for \(j\). The proposed deletion
+therefore cannot occur. Skipping the test for unmarked \(p_y\)
+at level zero preserves the same conclusion.
+\end{proof}
+
+\subsection{Coverage and feedback to the Source}
+
+For a given crown type, \emph{Sheet coverage} means that every actual
+crown of that type has a carrying Sheet in the list for that type.
+
+\begin{proposition}[Sheet coverage]\label{prop:sheets-coverage}
+Starting from a valid Source, \code{develop} applied to the Pages
+of Proposition~\ref{prop:worlds-invariant} gives Sheet coverage for
+the specified type. Given coverage for both crown types and a valid
+Source, \code{reflect} gives a valid Source, and \code{cascade}
+preserves both Source validity and Sheet coverage.
+\end{proposition}
+
+\begin{proof}
+The procedure \code{prepare} applies \code{limit} with the Source
+pair table and interleaves calls to \code{press} and \code{shade}.
+Each step preserves carrying by the pair table invariant and
+Lemmas~\ref{lem:sheets-press} and~\ref{lem:sheets-shade}.
+A carrying Sheet has a designated Staff at every phase, so its
+arc list is nonempty and \code{live} holds. The parallel map
+\code{develop} initializes and prepares a Sheet from every Page,
+keeping all live Sheets. Lemma~\ref{lem:sheets-init} thus gives
+coverage.
+
+For each crown type, \code{reflect} takes the union of the triples
+from \code{pairs} over all its Sheets. This covers all ordered pairs
+in preferred coordinates. Applying all elements of the signature
+stabilizer to both pipes and the gap restores coverage in every
+standardization. Thus the replacement pair tables are valid. The
+other two types retain their old tables. We may now apply
+\code{trim} and \code{paths} by Proposition~\ref{prop:book-source}.
+Finally \code{cascade} uses this updated Source to rebuild the Shadow
+tables, prepares the existing Sheets again, and retains the live ones.
+The same preservation argument applies.
+\end{proof}
+
+The union in \code{reflect} forgets which profile supported each
+pipe pair. We still have a carrying Sheet for each crown. In
+Section~\ref{sec:band} we shall use one such Sheet for \emph{all}
+active edges incident to that crown and couple the signals at the
+two ends of each edge.

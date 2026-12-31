@@ -1,0 +1,566 @@
+\section{Surgery on color components}\label{sec:surgery}
+
+Suppose colors \(i,j\) occur together at \(x\) and again at \(y\).
+If the two \(i\)-components contain points less than one apart,
+must the same hold for the two \(j\)-components? For the legal pairs
+of Section~\ref{sec:knots}, when \(x\) is a crown, we can
+describe all exceptions. Each involves the narrow diagonal of a
+crown and an arc centered there. At pods we shall change the
+incidences to eliminate these exceptions for edges between distinct
+colors. The new edge joins two components of one color at a single
+root and components of different colors at a double root. At wheels
+we keep the exceptions in explicitly paired transitions.
+
+There are two tasks. We first decide which components to join, then
+which component to use throughout each shape. The second choice must
+preserve the distance bound for components that compare near.
+
+\subsection{Tokens and the near bit}\label{sub:surgery-tokens}
+
+The angular payments of Section~\ref{sub:pipes-tokens} will play
+no further role. From now on a \emph{token} consists of a color \(i\) and a connected component of
+\(H_i\). Its \emph{original occurrences} are all points of that
+component.
+
+We shall need locally constant comparisons even when components
+accumulate. Give the tokens of each color the component quotient
+topology, and take the disjoint union over colors.
+
+The token space is locally compact, metrizable and zero-dimensional.
+In each color the quotient map from \(H_i\) to its tokens is proper.
+Indeed, the components have diameter at most one by the Straddle Rule
+(Lemma~\ref{lem:local-straddle}). In the one-point compactification of \(H_i\),
+infinity is still a singleton component. Otherwise, in the component
+containing infinity and a finite point \(p\), the Boundary Bumping
+Theorem~\cite[Theorem~5.6]{Nadler} would give a continuum from \(p\) to the
+boundary of an arbitrarily large closed ball about \(p\). In a compact Hausdorff space, components
+coincide with quasicomponents. Thus the component quotient of the
+compactification is the image under the map recording membership in
+all clopen sets. There are only countably many such sets, since each
+is a finite union of basic open sets from a countable base.
+The image is compact, metrizable and zero-dimensional. Removing
+the class of infinity gives the assertions. In particular, the
+preimage of any compact set of finite classes in the compactification
+is compact and misses infinity.
+
+Call a token \emph{firm} if it occurs at a crown. For tokens \(s,t\)
+of the same color, at least one of them firm, define the \emph{near
+bit} \(\nu(s,t)\) to be \(1\) if some pair of original occurrences
+has distance less than one and \(0\) if some pair has distance greater
+than one. In the first case we say the tokens are \emph{near}, in the
+second \emph{far}. The Straddle Rule excludes having both signs.
+
+In fact, fix a firm \(s\) occurring at a crown \(x\). For every
+occurrence \(y\) of \(t\) some occurrence of \(s\) has distance
+different from one to \(y\). We may take \(x\) itself
+unless \(|x-y|=1\), in which case we use the signed contact at \(x\)
+from Theorem~\ref{thm:crowns-sectors}. This proves that the bit is defined.
+The strict comparison persists in a neighborhood of \(y\) within
+the color, so \(t\mapsto\nu(s,t)\) has clopen level sets by the
+quotient topology.
+
+\subsection{Conflicts between legal pairs}
+
+A \emph{pre-edge} is a legal pair at a point, viewed as an edge
+between the two tokens there, with the point retained as its location.
+Recall from Section~\ref{sec:knots} that the legal pairs are the live
+pairs together with the narrow pair at each crown. Call this last
+edge a \emph{jump}. An \emph{arc edge} is the pair carried by a narrow
+arc, taken at any point of that arc, including either endpoint.
+The arc makes this pair live even at its endpoints, by the Dust Rule
+(Lemma~\ref{lem:local-dust}). Its two tokens are constant along
+the arc and are firm.
+
+For edges \(e=(s_i,s_j)\) and \(f=(t_i,t_j)\) of the same pair of
+distinct colors \(i,j\), we compare \(\nu(s_i,t_i)\) with
+\(\nu(s_j,t_j)\) whenever both are defined. A \emph{conflict} means
+that they disagree. Equivalently, the conflict indicator is
+\[
+  \kappa(e,f)=\nu(s_i,t_i)+\nu(s_j,t_j)\qquad\text{in }\mathbb F_2 .
+\]
+
+\begin{lemma}[Conflict Rule]\label{lem:surgery-conflict}
+Let two pre-edges have the same color pair. Suppose that one is at
+a crown or is an arc edge. The comparison is defined, and there is
+a conflict exactly when one edge is a jump and the other lies on a
+narrow arc centered at that jump and carries its pair. Each arc edge
+can conflict with just one jump.
+\end{lemma}
+
+\begin{proof}
+First suppose one edge is at a crown \(x\), and write \(y\) for the
+other location. Both tokens at \(x\) are firm. A conflict requires
+\(|x-y|=1\), since a strict inequality would settle both comparisons
+the same way. If neither edge is a jump, the colors are consecutive
+at \(x\). Opposite signs would pin their seam to \(S(y)\), giving
+a nontrivial arc in both colors by Corollary~\ref{cor:crowns-pinning}.
+The Clean Arc Rule (Lemma~\ref{lem:local-clean}) and the exclusion
+of triple blockers (Theorem~\ref{thm:crowns-pairs}) would give a
+blocker pair at \(y\), contrary to liveness of the pair there.
+
+If one edge is a jump, take its location as \(x\). At unit
+distance the Arc Rule (Lemma~\ref{lem:knots-arc-rule}) puts the
+other edge on a narrow arc centered at the jump. The two colors have
+opposite signs along this arc, including its endpoints, proving the
+converse as well.
+
+If neither location is a crown,
+one edge is an arc edge. Move it to an endpoint of its arc, which
+is a crown. Its tokens are unchanged, so both comparisons remain
+the same and the case of two live edges applies.
+
+Finally, if a jump conflicts with an
+arc edge, the entire arc must be at distance one from that jump,
+since the tokens are constant along it. A nontrivial circular arc
+determines its center uniquely.
+\end{proof}
+
+\subsection{Deleting center occurrences and adding transitions}
+\label{sub:surgery-post}
+
+We use the outer shapes of Lemma~\ref{lem:pods-meetings}. Henceforth
+a \emph{pod} means a kept pod unless otherwise specified. Write
+\(P^*\) for the partner of a pod \(P\) on its six-cycle. This
+partner may be nested in a wheel. If the root of \(P\) is double,
+write \(Q\) for the other pod at that same root. Both \(P\) and
+\(Q\) are then kept.
+
+An \emph{exterior occurrence} is an original occurrence outside all
+kept shape interiors, with the center color of each shape erased
+along its boundary. This is a closed condition on original
+occurrences. Indeed, for each shape the intersection of its closed
+region with its center color is clopen in that color by
+Lemma~\ref{lem:pods-confinement}, and the shapes are locally finite. The
+center token, which occurs all along the boundary, is therefore confined to the shape and has
+no exterior occurrences. The same confinement holds for the center
+of a nested pod, which lies strictly inside a wheel.
+
+The \emph{post tokens} are the tokens having exterior occurrences
+and the wheel center tokens. We first include two kinds of
+\emph{post-edges}.
+\begin{itemize}
+\item An \emph{exterior edge} is a pre-edge with both occurrences
+exterior at its location.
+\item The \emph{spokes} of each wheel are its arc edges and its
+jumps, all incident to the center token.
+\end{itemize}
+The noncenter color of a boundary arc of any kept shape is exterior
+throughout the arc. At a tangency the two noncenter colors agree.
+At a double root the two erased centers are the narrow colors and
+the exterior arc colors are wide.
+
+We next specify the transitions replacing the deleted pod centers.
+Use the notation of Table~\ref{tab:pods-signs} and
+Figure~\ref{fig:pods-partners} with root \(x\),
+center color \(B\), narrow pair \(AB\) and wide pair \(CD\).
+The pod \(P\) gives an \emph{exchange} between two tokens of the
+\emph{fill color} \(A\). Write \(R\) for the \(A\)-token at the
+root and \(E\) for the \(A\)-token at both ears, joined by the
+\(AB\) arc. Each \emph{companion color} \(B,C,D\) supplies a common
+neighbor \(u\) of \(R,E\) by pre-edges. The sides of \(P\) ensure
+that the same token \(u\) occurs at both indicated locations.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Companion token }u & \text{Pre-edge }Ru & \text{Pre-edge }Eu\\
+\midrule
+B\text{ along }\partial P & AB\text{ jump at }x & AB\text{ arc edge of }P\\
+C\text{ along the }BC\text{ side} & AC\text{ live at }x & AC\text{ jump at }p_4\\
+D\text{ along the }BD\text{ side} & AD\text{ live at }x & AD\text{ jump at }p_2\\
+\bottomrule
+\end{array}
+\]
+
+\begin{itemize}
+\item At a single root both \(R,E\) are exterior at the indicated
+occurrences. Add the \emph{AA step} joining them.
+\item At a double root there are exchanges in \(A\) and \(B\).
+Each root token is the center of the other pod and is erased.
+Add the \emph{virtual edge} joining the two ear tokens, denoted
+by \(E_A,E_B\) according to color.
+\end{itemize}
+These additions complete the post-edges. We retain the realization
+of each edge, for instance the location of an exterior edge or the
+pod that supplies an AA step. This records which local construction
+produced the edge. Whenever the comparison of two edges is defined,
+it depends only on their endpoint tokens.
+
+In both cases the new edge is a diagonal of a quadrilateral whose
+other corners are the wide tokens at \(x\). Its four sides are
+exterior edges at the root or ears. Figure~\ref{fig:surgery-diagonals}
+shows the two diagonals and the paths they replace.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  corner/.style={circle,draw=navy,fill=white,inner sep=1.5pt,
+                 minimum size=6.5mm},
+  erased/.style={circle,draw=rust,fill=white,text=rust,inner sep=1.5pt,
+                 minimum size=6mm},
+  old/.style={draw=rust,dashed,line width=.8pt},
+  added/.style={draw=teal,line width=1.5pt}]
+\foreach \shiftx/\leftname/\rightname in {0/R/E,7.4/{E_A}/{E_B}}{
+  \begin{scope}[xshift=\shiftx cm]
+    \draw[navy] (-2.55,0) -- (0,1.9) -- (2.55,0) -- (0,-1.55) -- cycle;
+    \draw[added] (-2.55,0) -- (2.55,0);
+    \ifdim\shiftx pt=0pt
+      \draw[old] (-2.55,0) -- (0,.76) -- (2.55,0);
+      \node[erased] at (0,.76) {\(B\)};
+      \node[teal] at (0,-.38) {AA step};
+      \node at (0,-2.25) {Single root};
+    \else
+      \draw[old] (-2.55,0) -- (-.76,.76) -- (.76,.76) -- (2.55,0);
+      \node[erased] at (-.76,.76) {\(B\)};
+      \node[erased] at (.76,.76) {\(A\)};
+      \node[teal] at (0,-.38) {Virtual edge};
+      \node at (0,-2.25) {Double root};
+    \fi
+    \node[corner] at (-2.55,0) {\(\leftname\)};
+    \node[corner] at (2.55,0) {\(\rightname\)};
+    \node[corner] at (0,1.9) {\(C\)};
+    \node[corner] at (0,-1.55) {\(D\)};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Pod surgery in the graph of tokens. The solid perimeter
+edges survive. The dashed paths through the erased center tokens
+have colors \(A,B,A\) on the left and \(A,B,A,B\) on the right.
+The latter path lets us compute conflicts of the virtual edge by
+parity. The diagram records incidence only.}
+\label{fig:surgery-diagonals}
+\end{figure}
+
+\subsection{Comparisons after surgery}
+
+Call a post-edge \emph{special} if it is a spoke, one of the new
+diagonals, or an exterior edge at a crown. Its endpoints are firm.
+A wheel jump and the arc spoke centered at that jump are
+\emph{opposite spokes}.
+
+\begin{lemma}[Post Rule]\label{lem:surgery-post}
+For two post-edges of the same pair of distinct colors, at least
+one special, the comparison is defined. The edges conflict if and
+only if they are opposite spokes of one wheel.
+\end{lemma}
+
+\begin{proof}
+First suppose neither edge is virtual. By the Conflict Rule we need
+only inspect the arcs centered at retained jumps. Wheel jumps give
+exactly the pairs of opposite spokes. The other retained jumps are
+at pod ears. The arc centered at such an ear lies on the partner
+pod. If the partner is nested the arc disappears altogether, and
+otherwise its center color is erased.
+
+For a virtual edge use the three pre-edges in the right panel of
+Figure~\ref{fig:surgery-diagonals}. From \(E_A\) take the \(AB\)
+arc edge to the \(B\)-center, the root jump to the \(A\)-center,
+then the other \(AB\) arc edge to \(E_B\). We may take the arc
+edges at ears, so all these tokens are firm. If both edges are
+virtual, use both paths. For an ordinary edge take the single edge
+as its path. Write \(\gamma_e,\gamma_f\) for the paths representing \(e,f\).
+Every path edge has colors \(A,B\), so we can compare any edge of
+one path with any edge of the other. We have
+\[
+  \kappa(e,f)=
+  \sum_{a\in\gamma_e}\sum_{b\in\gamma_f}\kappa(a,b)
+  \qquad\text{in }\mathbb F_2 ,
+\]
+with sums over edge occurrences. Indeed each comparison of two
+same-color vertices occurs as many times as the product of their
+degrees on the respective paths. Internal vertices have degree two,
+so only the two endpoint comparisons remain.
+
+Let \(P,Q\) be the pods at the root of a three-edge path. Its root
+jump conflicts precisely with the \(AB\) arc edges on \(P^*,Q^*\).
+The arc edge on \(P\) conflicts only with the root jump on \(P^*\),
+and likewise for \(Q\). None of these edges on the partners is
+exterior or a spoke, since the partner's center is erased even when
+the partner is nested. This excludes a nonzero summand against an
+exterior edge or a spoke. For two virtual edges, each partnership between pods
+at the two roots contributes twice, once for the jump at each root
+against the arc at the other. These are all contributions, so
+their sum vanishes.
+\end{proof}
+
+\subsection{Witnesses of exchanges}
+
+The Post Rule concerns distinct colors. For an AA step we need to
+know which tokens can detect the change from \(R\) to \(E\).
+More generally, for any exchange in \(A\), call an \(A\)-token \(w\)
+a \emph{witness} if \(\nu(w,R)\ne\nu(w,E)\). We allow original
+tokens here, including erased ones.
+
+\begin{lemma}[Exchange Lemma]\label{lem:surgery-exchange}
+Fix a pod \(P\) of center color \(B\) at \(x\), with exchange in
+\(A\) and companions \(B,C,D\). For a witness \(w\), every pre-edge
+from \(w\) to a companion color has one of the following forms.
+\begin{enumerate}
+\item On \(P^*\), the witness is the center token.
+The edge is an arc edge or the root jump there.
+\item The root \(x\) is double. Write \(Q\) for the other pod at \(x\).
+On \(Q^*\), the witness is the ear token of color \(A\).
+The edge is one of its ear jumps or its \(AB\) arc edge.
+\end{enumerate}
+The partners in this statement may be nested.
+\end{lemma}
+
+\begin{proof}
+For the companion color in question take the common neighbor \(u\)
+of \(R,E\) specified above, using pre-edges at crowns. If the
+witness edge is \(wv\), then
+\[
+ \kappa(wv,Ru)+\kappa(wv,Eu)
+   =\nu(w,R)+\nu(w,E)=1\qquad\text{in }\mathbb F_2 .
+\]
+The two comparisons with \(u\) cancel. Exactly one of the two
+pre-edges therefore conflicts with \(wv\).
+
+For \(B\) the edge \(Ru\) is the root jump. Its centered arcs
+are the \(AB\) arc of \(P^*\) and, at a double root, the \(AB\) arc
+of \(Q^*\). The edge \(Eu\) is the \(AB\) arc edge of \(P\), which
+conflicts only with the root jump of \(P^*\).
+
+For \(C\) the edge \(Eu\) is the ear jump at \(p_4\), which can
+conflict only with the corresponding \(AC\) arc on \(P^*\). The edge \(Ru\) is live at \(x\). For a conflict it
+would have to be an arc edge. The only arcs through \(x\) are
+incident sides of shapes there, since no crown lies in the
+interior of a narrow arc. Thus \(Ru\) can be an \(AC\) arc edge
+only on \(Q\) at a double root. Its conflicting jump is an ear
+jump of \(Q^*\). The argument for \(D\) uses ear
+\(p_2\) in place of \(p_4\).
+\end{proof}
+
+In particular \(R\ne E\). Indeed the partner's root jump conflicts
+with the \(AB\) arc edge from \(E\) to the center token of \(P\),
+but not with the jump from \(R\) to that same token. Thus the
+partner's center token witnesses the exchange.
+
+\begin{corollary}[AA Rule]\label{cor:surgery-aa}
+A post token witnessing an AA step has no post-edge to any of its
+companion colors. It cannot even have pre-edges to three distinct
+other colors. In particular it cannot be an endpoint of any AA step.
+\end{corollary}
+
+\begin{proof}
+The first case of the Exchange Lemma requires a confined center
+token, which is erased even if the partner is nested. The second
+case requires a double root, whereas an AA step has a single root.
+Hence no pre-edge to a companion is possible. This also excludes
+a virtual edge to a companion, since each endpoint has a pre-edge
+to the other color along the three-edge path. Of the five colors
+other than \(A\), only two remain. Each endpoint of any AA step
+has pre-edges to its three companions.
+\end{proof}
+
+\begin{lemma}[Protected tokens]\label{lem:surgery-protected}
+A post token cannot witness any exchange if it occurs at a wheel
+vertex, is a wide token at a pod root, or is a surviving root token
+\(R\).
+\end{lemma}
+
+\begin{proof}
+It suffices to exhibit pre-edges to three distinct other colors
+that cannot have the second form in the Exchange Lemma. Only two
+colors lie outside the exchange color and its three companions,
+so one of the edges goes to a companion. The first form is already
+excluded for post tokens.
+
+At a wheel vertex each narrow color has all three neighbors there.
+For a wide color use the two ends of its incident wheel arc. It
+has edges to the center and to both vertex labels, which are
+distinct by the absence of backtracking in knot order. No wheel vertex is a pod
+ear or lies on a pod's ear-to-ear arc.
+
+For a wide token at a pod root, say \(C\), use its edges to \(A,B\)
+there. No root is an ear or lies on an ear-to-ear arc. The \(BC\)
+side takes the same token to ear \(p_4\), where it has an edge to
+the wildcard color. This edge is neither a jump nor an arc edge,
+since the incident arcs carry \(BC\) and \(AB\). Finally a
+surviving \(R\) has all three required edges at its root.
+\end{proof}
+
+\subsection{Positions and distance control}\label{sub:surgery-positions}
+
+We shall now fill each deleted region with one post token.
+A post token has all its exterior occurrences as \emph{positions}.
+A wheel center token also has the entire closed wheel as positions.
+For a pod we choose one of \(R,E\), called the \emph{low} option,
+and give it the entire closed pod as positions. Call the other
+option \emph{high}. A position added in this way need not be an
+original occurrence. To control distances to the whole pod, we
+want every post token near the low option to be near the high
+option as well. It will then compare near at all three vertices.
+
+Use the even indexing for the pod as in Section~\ref{sec:pods}.
+The two strict XOR patterns for a point compare its distances to
+the root and to both ears with one. In the first pattern the point
+is farther than one from the root and closer than one to both ears.
+The second reverses both inequalities. In type I take \(E\) low.
+In type II take \(R\) low if both strict patterns occur in the
+plane, and \(E\) low otherwise. This always selects a post token,
+since at a double root both pods have type I.
+
+\begin{lemma}[Monotonicity]\label{lem:surgery-monotonicity}
+If a witness is near the low option, all its original occurrences
+belong to the closed partner pod. In particular, for a post token
+of the fill color, being near the low option implies being near
+both options.
+\end{lemma}
+
+\begin{proof}
+Approximate any occurrence of the witness by interior points of
+its color. The two comparisons persist since the bits against
+the firm tokens \(R,E\) have clopen level sets. The approximating
+points cannot be at unit distance from any of the three vertices. They therefore realize
+the strict XOR pattern with the low option near.
+
+In type I this is the first pattern. Its region is connected by
+Lemma~\ref{lem:pods-chambers}, so it is the partner interior.
+In type II the partner interior realizes the second pattern.
+If both patterns occur, that second region is connected, and we
+chose \(R\) low. Otherwise we chose \(E\) low and the required
+first pattern is absent. Taking limits gives the claimed
+confinement. On the partner boundary the witness color is the
+center color, so there are no exterior occurrences, also when
+the partner is nested. Nor could a whole wheel boundary lie
+in the partner pod. The witness thus cannot be post.
+\end{proof}
+
+To transfer distance estimates from vertices to positions we use
+the following two elementary bounds. The quantitative version of
+the second bound will also allow a small error in the vertex
+distances.
+
+\begin{lemma}[Spindle tests]\label{lem:surgery-spindle}
+Let \(K\) be a closed pod or wheel and \(d<1\) the maximum chord
+length of its boundary arcs.
+\begin{enumerate}
+\item If \(z\) is within distance one of every vertex, it is
+within distance one of every point of \(K\).
+\item If \(z\notin\operatorname{int}K\) and its distances to all
+vertices are at least \(r\ge d/2\), then
+\[
+  \operatorname{dist}(z,K)
+  \ \ge\ \sqrt{r^2-d^2/4}+\sqrt{1-d^2/4}-1 .
+\]
+In particular for \(r=1\) the distance is at least \(\sqrt3-1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The boundary arcs are minor unit arcs of angular length less than
+\(60^\circ\). The part of a unit circle in the closed unit disk
+about \(z\) is empty, a point, a minor arc or the whole circle.
+Thus if both endpoints are in the disk, the entire minor arc is
+in it. The disk is convex, so it contains the entire region
+bounded by the arcs.
+
+For the second assertion let \(u,v\) be endpoints of a boundary
+arc. For \(0\le t\le1\),
+\[
+ |(1-t)u+tv-z|^2
+ =(1-t)|u-z|^2+t|v-z|^2-t(1-t)|u-v|^2
+ \ge r^2-d^2/4 .
+\]
+Passing from the chord to its arc costs at most the sagitta
+\(1-\sqrt{1-d^2/4}\) in distance. A nearest point of \(K\)
+lies on its boundary, proving the bound.
+\end{proof}
+
+\begin{lemma}[Reach]\label{lem:surgery-reach}
+If a post token is near a firm post token of its color, every
+position of one is within distance one of every position of the
+other. Among post tokens of its color a wheel center is near only
+itself.
+\end{lemma}
+
+\begin{proof}
+By the disk description of a wheel (Proposition~\ref{prop:wheels-shape}),
+every occurrence of its center color outside the wheel is farther
+than one from some vertex, as in the proof of Wheel Isolation
+(Lemma~\ref{lem:pods-isolation}). Any other post token of that color
+has such an outside occurrence, either an exterior occurrence or
+a point of another wheel boundary. The wheel center token itself
+has no exterior occurrence, so it cannot fill a pod. Its positions
+have diameter one.
+
+For the remaining tokens the bound holds within a single fill
+by the diameter bound on shapes. It holds for exterior occurrences
+by straddling. If one token fills a pod, the other token is near
+both options by Monotonicity. Its exterior occurrences are thus
+within one of all three vertices, so the first spindle test applies.
+
+It remains to compare the fills of two distinct pods \(P_1,P_2\)
+of the same fill color. Each vertex carries one of its pod's two
+options. To apply the spindle test twice we seek all four near
+comparisons between the options of the two pods. Write \(l_1,l_2\)
+for the low options and \(h_1,h_2\) for the high options. From \(\nu(l_1,l_2)=1\),
+Monotonicity gives
+\[
+  \nu(l_1,h_2)=\nu(h_1,l_2)=1.
+\]
+Only the comparison between the high options remains. If
+\(\nu(h_1,h_2)=0\), each high option would witness the
+other exchange while near that exchange's low option. Neither
+high could then be post. Thus both roots are double. At the root
+of \(P_i\), let \(Q_i\) be the other pod, whose center token is
+\(h_i\). Write \(P_i^*\) for the partner of \(P_i\). By Monotonicity,
+\[
+ \partial Q_1\subseteq P_2^*,\qquad \partial Q_2\subseteq P_1^* .
+\]
+A closed Jordan disk containing the boundary of another contains
+the whole disk. Since pods cannot nest, \(Q_1=P_2^*\) and \(Q_2=P_1^*\).
+
+The two fill pods cannot share a root, since at a double root their
+fill colors would differ. We would therefore have two partnerships
+with the same two roots. By
+Lemma~\ref{lem:pods-foot}, the segment from one root toward the
+other, up to the common foot and excluding endpoints, would be
+interior to both pods at the first root. Their interiors are
+disjoint. Thus all four option comparisons are near. Every
+vertex of either pod is within one of every vertex of the other,
+and applying the first spindle test twice proves the result.
+\end{proof}
+
+\subsection{Topology after surgery}
+
+\begin{lemma}[Post topology]\label{lem:surgery-topology}
+The post tokens form a closed subspace of the token space. The
+relation between post tokens and their positions is closed and
+has both projections proper. The positions of each post token
+have diameter at most one. Post adjacency is also closed with
+both projections proper.
+\end{lemma}
+
+\begin{proof}
+The exterior occurrences form a closed set in each color and
+their image in the component quotient is closed by properness.
+The wheel center tokens form a locally finite set, since a compact
+set of tokens has a compact set of original occurrences and the
+shapes are locally finite. This gives closedness of the post space.
+The graph of exterior occurrences is closed. The extra positions
+are added in a locally finite family of closed shapes, so the
+position relation remains closed. The diameter bound follows from
+Reach for the firm tokens by comparison with themselves. All
+other tokens have only original positions.
+
+Over a compact set of tokens the original occurrences lie in a
+compact set. Each added position is within one of an original
+occurrence, since the fill token occurs at a vertex of the shape.
+Conversely a compact physical window meets only
+finitely many added shapes and the original tokens occurring in
+the window form a compact set. Together with closedness this
+proves properness in both directions.
+
+Finally the live pairs form a closed relation on physical points,
+and jumps occur at a locally finite set of crowns. Thus the
+exterior edges over any compact window form a compact family.
+A compact set of incident tokens bounds the window needed for
+these edges by properness of the original occurrence map.
+For spokes and the added diagonals an original occurrence of
+each endpoint lies on the corresponding shape or on one of
+the two shapes at a double root. Hence only finitely many
+such shapes are needed over a compact set of incident tokens.
+Their edge families are compact. This proves the assertions for
+adjacency.
+\end{proof}

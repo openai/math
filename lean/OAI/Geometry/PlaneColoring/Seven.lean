@@ -1,9 +1,14 @@
+module
+
+public import OAI.Geometry.PlaneColoring.Basic
 import OAI.Geometry.PlaneColoring.Assembly
 import OAI.Geometry.PlaneColoring.Lattice
 import OAI.Geometry.PlaneColoring.Metric
 import OAI.Geometry.PlaneColoring.Covering
 import OAI.Geometry.PlaneColoring.MeasurableAssembly
 import OAI.Geometry.PlaneColoring.MeasurableProper
+
+@[expose] public section
 
 namespace OAI
 

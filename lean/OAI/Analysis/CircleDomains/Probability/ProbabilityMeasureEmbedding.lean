@@ -1,4 +1,8 @@
-import OAI.Analysis.CircleDomains.Sobolev.WeakProbabilityMeasurability
+module
+
+public import OAI.Analysis.CircleDomains.Sobolev.WeakProbabilityMeasurability
+
+@[expose] public section
 
 namespace OAI
 

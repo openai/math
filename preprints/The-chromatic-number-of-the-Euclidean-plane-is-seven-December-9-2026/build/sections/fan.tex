@@ -1,0 +1,490 @@
+\section{The Fan encoding of local geometry}\label{sec:fan}
+
+Consider two points a unit apart. As we approach them, the distance
+between the approaching points can fall on either side of one, depending
+on which point we approach faster. If one approach lies in a connected
+set of a single color, such a change of sign can exclude that color
+on the other approach by the Straddle Rule. To detect these changes we
+record both the limiting direction of an approach and its side relative
+to each neighboring unit circle. The resulting partition of approaches
+at a vertex is its \emph{fan}.
+
+We call the system of constraints in \code{fan.py} \emph{Fan}. We
+will show that every configuration in our cover gives a model of these
+constraints. Thus a refutation by Proposition~\ref{prop:logic-guarantee}
+will exclude the corresponding geometry. Sections~\ref{sec:six},
+\ref{sec:parity} and~\ref{sec:squares} use this implication. Here we
+use only the hypotheses of Sections~\ref{sec:local} and~\ref{sec:beams}
+and any bounds on multiplicity and blocker size imposed in the call.
+
+\subsection{The mesh and its samples}\label{sub:fan-mesh}
+
+Fix an origin and an orientation. For an integer $h\geq 1$, set $n=6h$ and choose unit vectors $d_0,\ldots,d_{n-1}$ in strictly positive cyclic order, with $d_{i+h}$ obtained from $d_i$ by a positive rotation through $60^\circ$. We take direction indices modulo $n$, using representatives $0,\ldots,n-1$ in the code. A \emph{phase} is a residue class modulo $h$, so each phase gives a regular hexagon of directions. Write $\bar i=i+n/2$ for \code{opp(i)}. For $s\in\{-1,1\}$, \code{turn(i,s)} is the index of $s d_i$.
+
+A position of the mesh is a formal vector of $2h$ integers, representing a displacement
+\[
+  \sum_{j=0}^{h-1} (a_j d_j+b_jd_{j+h})
+\]
+from the origin. The operation \code{step} adds one of the $d_i$ in these coordinates. For $i=j+ph$ with $0\le j<h$, the increments of $(a_j,b_j)$ in order of $p=0,\ldots,5$ are
+\[
+ (1,0),\ (0,1),\ (-1,1),\ (-1,0),\ (0,-1),\ (1,-1).
+\]
+A word of steps from the origin specifies a position by \code{key}. Different positions may represent the same point. Neighbors in the mesh always refer to formal steps.
+
+The routine \code{build} takes finite lists of words. It makes vertices at the specified positions and also at all neighbors of those designated by \code{stars}. For each vertex $v$, each direction $i$ and each sense $t\in\{-1,1\}$, let
+\[
+  \mathcal{A}(v,i,t)=\{v+\operatorname{Rot}_{t\varepsilon}d_i:0<\varepsilon\ll 1\},
+\]
+where $\operatorname{Rot}_{\theta}$ denotes rotation through angle
+$\theta$. This one-sided germ of $S(v)$ is a \emph{rail}, represented by
+an \code{Arc}. At its center $v$ it is an outgoing rail
+(\code{v.out[i,t]}) on which we read palettes. At its endpoint
+$w=v+d_i$ it is an arriving rail along which we approach $w$.
+The endpoint itself is excluded and need not be a vertex.
+
+A \emph{sample} assigns one palette to each rail. The readings must
+be simultaneous within each phase and sense. More precisely, fix
+$j$ modulo $h$ and $t\in\{-1,1\}$. For arbitrarily small $\varepsilon>0$,
+the points
+\[
+  v+\operatorname{Rot}_{t\varepsilon}d_i
+     \qquad (v\text{ a vertex},\ i\equiv j\pmod h)
+\]
+must all be regular on their respective circles and have the assigned
+palettes. Different phases or senses can use different offsets.
+
+To obtain a sample, intersect the finitely many dense open sets of
+regular offsets and take a sequence tending to zero on which the tuple
+of palettes is constant. This also extends any partial sample satisfying
+the same simultaneous recurrence condition. Indeed, at each realizing
+offset the prescribed readings persist on an open interval, in which
+we can arrange regularity for the other rails as well.
+
+\begin{proposition}[Fan guarantee]\label{prop:fan-guarantee}
+Fix the cover of Section~\ref{sec:local}. Let $\code{cap}\in\{4,5,6\}$ bound its multiplicities, and use the option \code{no3} only if there are no triple blockers. For every mesh and simultaneous sample as above, the formula built by \code{Fan} has a satisfying assignment with the prescribed samples and the actual palettes, contacts, interface graphs, blocker families, tangents and through tangents by direction bin, and regular rail observations of the cover.
+
+In the monadic setting of Section~\ref{sec:logic}, take the same formal mesh in each of a nonempty set of slots. Keep the origin and orientation fixed, and allow the directions to vary only in the designated phases \code{moving}. Call a vertex fixed if both its formal coefficients vanish in every moving phase. If the samples agree across slots on all rails with fixed center and fixed phase, the assignments can be made simultaneously in one model.
+\end{proposition}
+
+For the application in Section~\ref{sec:parity}, first extend the
+simultaneous prescriptions on rails with fixed center and fixed phase
+to all such rails. If the additional prescriptions in each slot concern
+only moving phases and satisfy simultaneous recurrence there, the two
+sets of prescriptions use independent offsets. We can then extend the
+sample over all remaining rails separately in each slot.
+
+We prove Proposition~\ref{prop:fan-guarantee} in stages. We start
+with data intrinsic to vertices and readings on their circles. We next
+prove that the fan accounts for every tangent, through tangent and
+interface edge at a vertex. This will let us compare opposite directions,
+the two sides of a rail and the two ends of a unit step.
+
+\subsection{Vertex and rail observations}\label{sub:fan-data}
+
+A set of colors can be represented by a bit mask, with singleton masks in \code{C}, or by a vector of membership variables. The function \code{on} selects the entries indexed by a mask, \code{match} gives the literals asserting equality with a mask, and \code{union} takes coordinatewise disjunctions.
+
+At a vertex $v$ we use $M_v$, hardness, contacts, $E_v$ and $G_v$ as in Section~\ref{sec:local}. We set \code{m[j]} to indicate $|M_v|\ge j$ and \code{big} to mark colors of degree at least two in $E_v$. We assign \code{thru}, \code{solid}, \code{tame}, $R_v$ and $O_v$ their meanings from Section~\ref{sec:beams}. The candidate regular palettes in \code{pal} are singletons and the sets in \code{multi}, namely pairs and, unless $\code{cap}=4$ or \code{no3} is set, triples.
+
+\paragraph{The clauses of \code{Vertex}.}
+The Clean Arc Rule (Lemma~\ref{lem:local-clean}) gives the singleton and blocker alternatives for $G_v$. A blocker $P$ forces hardness and at least $|P|+2$ colors at $v$, justifying in particular the omission of triples at cap four. Multiplicity at least five forces a blocker. Connectivity of $E_v$ gives an incident edge for every color when $|M_v|\ge 2$. A color in a blocker has nonparallel contacts, so Corollary~\ref{cor:local-degree} gives the degree bound recorded by \code{big}.
+
+For $m=|M_v|\ge 4$, the complement of the pair blockers on $M_v$
+is the graph of live pairs. By the Live Graph
+Lemma~\ref{lem:local-live-graph} it is connected and remains connected
+after any one vertex is deleted. Thus its minimum degree is at least
+two, so the graph of pair blockers has maximum degree at most $m-3$.
+The blocker graph also excludes every complete bipartite graph on at
+least $m-1$ colors. Its two parts would be disconnected in the live graph,
+either at once or after deletion of the one remaining color.
+
+The code tests these bounds under the condition $m\le N$, for
+$4\le N\le\code{cap}$. The degree bound $N-3$ holds even for $m<4$,
+when there are no blockers. For $N=5,6$ the forbidden $K_{2,N-3}$
+would use $N-1\ge m-1$ colors, all necessarily in $M_v$. At $m=6$ the
+Annulus Lemma~\ref{lem:beams-annulus} gives the same exclusions for
+$R_v$ with $N=6$.
+
+The remaining clauses use the two-step exclusions of Section~\ref{sec:beams} and the binary beam implications of Lemma~\ref{lem:beams-transfer}. Complementary triples cannot both be blockers. If all colors of $M_v$ outside a blocker lie in a given pair disjoint from the blocker, both members of the pair must occur by Corollary~\ref{cor:local-low}. They form an edge of $R_v$ by the opposite beams perpendicular to a radius displaying the blocker. A pair blocker is in $O_v$ and outside $E_v$. For distinct colors $a,b$, the implications used are
+\begin{align*}
+ ab\in R_v\setminus E_v &\ \Longrightarrow\ a,b\text{ are solid},\\
+ ab\in R_v,\ a\text{ tame} &\ \Longrightarrow\ b\text{ is solid},\\
+ ab\in O_v,\ a\text{ solid} &\ \Longrightarrow\ b\text{ is tame},\\
+ ab\in G_v,\ a\text{ through} &\ \Longrightarrow\ b\text{ is tame}.
+\end{align*}
+For \code{r} take the positive-length transitive closure of the relation $a\,O_v\,b\,R_v\,c$ from $a$ to $c$. Each diagonal entry gives a closed alternating walk of positive even length. The Alternating Lemma~\ref{lem:beams-alternating} makes its starting color solid and tame.
+
+\paragraph{The clauses of \code{Arc}.}
+For each rail $a$ centered at $v$, write $A_a$ for its sample and $B_a$ for the family of regular palettes recurring arbitrarily near its end. Assign the three remaining observations by
+\[
+ Y_a=\bigcup_{P\in B_a} P,\qquad
+ H_a=\bigcap_{P\in B_a} P,\qquad
+ E_a=\bigcup_{P\in B_a}\binom{P}{2}.
+\]
+Thus $A_a\in B_a\subseteq G_v$ and $H_a\subseteq A_a\subseteq Y_a$.
+For each candidate $P$, applying \code{match} to $A_a$ with the
+complementary mask gives one disagreement literal per color. Their
+disjunction says $A_a\ne P$. The clause adds $P\in B_a$ to this
+disjunction, so the chosen sample must belong to $B_a$.
+
+Every color in the \emph{core} $H_a$ covers a whole sufficiently short
+rail. Indeed, by finiteness every regular palette sufficiently near
+the end belongs to $B_a$. Regular points are dense and the colors are
+closed. The union $Y_a$ need only record colors of regular readings.
+
+For $P$ in \code{multi}, assign \code{a.ok[P]} to mean that some member
+of $B_a$ is disjoint from $P$. Its clause requires only the implication
+from this flag to the existence of such a palette.
+
+The helper \code{row} lists the six outgoing rails of a given phase and sense at one vertex in increasing index order. For a list of rails, \code{fix} specifies all the sample masks by literals, and \code{word} reads a proposed list of masks from a solver response. As in Section~\ref{sec:logic}, such a proposal carries no guarantee of consistency.
+
+\paragraph{Comparisons between vertices.}
+We first check the comparisons in \code{cross} and \code{laws} for neighbors that are themselves vertices. The remaining rule, \code{arc\_law}, will require information on the two sides of a rail.
+\begin{itemize}
+\item \emph{Crossing.} Fix a neighbor $w$ of $v$ and form the unions of $M_z$ and of $E_z$ over neighbors $z$ other than $w$ and its antipode about $v$. Each entry of either union has a witness $z$ to which the Crossing Lemma~\ref{lem:beams-crossing} applies. If $P\in E_w$, no singleton from the first union can cover $M_v$ together with $P$. If a disjoint pair $Q$ from the second union satisfies $M_v\subseteq P\cup Q$, then $P$ belongs to $G_v$ and recurs on at least one rail from $v$ to $w$. We use this last conjunction for \code{event}.
+\item \emph{Transversals and contacts.} If $P$ is a blocker or an interface edge at $v$ or a neighbor, some member of $G_v$ misses $P$, by the Transversal Lemma~\ref{lem:beams-transversal}. A color shared with a neighbor has a contact. Two nonparallel such contacts at multiplicity at least three force \code{big} by Corollary~\ref{cor:local-degree}.
+\item \emph{Probes and dust.} A pair in $R_w$ present at $v$ belongs to $O_v$. For $P\in E_v$ there is at most one neighbor $w$ with $P\in R_w$, by the Probe Lemma~\ref{lem:beams-probe}. In that case arcs in both colors occur on $S(w)$ arbitrarily near $v$, so $P\in E_a$ on some rail $a$ from $w$ to $v$. Conversely, if $P\in E_a$ on such a rail and $P\in O_v$, then $P\in R_w$. Indeed, the witness to $O_v$ must have its circle containing the nearby common arcs, which determines the center uniquely. A triple blocker at $v$ cannot recur on an arriving rail, since the Dust Rule precludes nearby arcs in all three colors.
+\item \emph{Simultaneous samples.} At one center the samples in directions $i,i+h$ with the same sense are disjoint by straddling at angular separation $60^\circ$. At neighboring centers the samples with the same $i,t$ are disjoint as well. Use a common realizing offset for which the rotated radius is nonparallel to the unit translation between centers. The reading points differ by that translation. A short regular subarc about one reading therefore straddles unit distance from the other.
+\end{itemize}
+
+\subsection{Approaches to a vertex}\label{sub:fan-atoms}
+
+The vertex and rail observations do not yet distinguish approaches on different sides of a circle. To do this, use polar coordinates at the receiving vertex $v$. Divide the limiting directions into $2n$ \emph{bins} with indices modulo $2n$. Bin $2i$ consists of the positive perpendicular $d_i^\perp$ to $d_i$, and bin $2i+1$ is the open angular gap from $d_i^\perp$ to $d_{i+1}^\perp$.
+
+The \emph{atoms} of a bin are its arriving rails and the open \emph{cells} between and alongside them in angular order. A bin without rails has a single cell. More precisely, a rail with outgoing indices $i,t$ has limiting direction $t d_i^\perp$ at its end, in bin $2i$ if $t=1$ and $2i+n$ if $t=-1$. At distance $r$ from its end its polar angle differs from that limiting angle by
+\begin{equation}\label{eq:fan-deflection}
+ t\alpha(r),\qquad \alpha(r)=\arcsin(r/2).
+\end{equation}
+Indeed the chord of length $r$ turns from the tangent by half its central angle. In a given bin there is at most one arriving rail of each sense, since reversing the prescribed step determines the center. In positive angular order the rail of negative sense comes first, as in Figure~\ref{fig:fan-bin}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,>=Stealth]
+  \begin{scope}
+    \fill[mist] (0,0) arc[start angle=180,end angle=120,radius=2.45]
+      -- (0,2.122) -- (-1.225,2.122)
+      arc[start angle=60,end angle=0,radius=2.45] -- cycle;
+    \draw[ink!60] (-2.45,0) -- (2.45,0);
+    \draw[ink!70,densely dashed,->] (0,0) -- (0,2.58) node[above] {$d_i^\perp$};
+    \draw[teal,very thick] (0,0) arc[start angle=180,end angle=120,radius=2.45]
+        node[above right] {$t=-1$};
+    \draw[rust,very thick] (0,0) arc[start angle=0,end angle=60,radius=2.45]
+        node[above left] {$t=+1$};
+    \draw[ink,->] (41:1.62) arc[start angle=41,end angle=139,radius=1.62];
+    \draw[ink!65] (0,0) -- (41:1.62) node[midway,below right] {$r$};
+    \fill[teal] ({90-asin(1.62/4.9)}:1.62) circle (1.8pt);
+    \fill[rust] ({90+asin(1.62/4.9)}:1.62) circle (1.8pt);
+    \fill[ink] (0,0) circle (1.6pt) node[below] {$v$};
+    \fill[teal] (2.45,0) circle (1.6pt) node[below] {$v+d_i$};
+    \fill[rust] (-2.45,0) circle (1.6pt) node[below] {$v-d_i$};
+  \end{scope}
+  \begin{scope}[shift={(6.50,0)}]
+    \node[ink] at (0,2.60) {Angle from $d_i^\perp$ at radius $r$};
+    \fill[mist] (-1.47,1.12) rectangle (1.47,1.86);
+    \draw[ink,->] (-3.48,1.48) -- (3.48,1.48);
+    \draw[teal,thick] (-1.47,1.12) -- (-1.47,1.86) node[above] {$-\alpha(r)$};
+    \draw[rust,thick] (1.47,1.12) -- (1.47,1.86) node[above] {$+\alpha(r)$};
+    \fill[teal] (-1.47,1.48) circle (1.8pt);
+    \fill[rust] (1.47,1.48) circle (1.8pt);
+    \foreach \pos/\word/\signs in {-2.85/cell/{(-,+)},-1.47/rail/{(0,+)},0/cell/{(+,+)},1.47/rail/{(+,0)},2.85/cell/{(+,-)}} {
+       \node at (\pos,0.81) {\word};
+       \node at (\pos,0.25) {$\signs$};
+    }
+  \end{scope}
+\end{tikzpicture}
+\caption{The five atoms with limiting direction $d_i^\perp$ when both rails arrive. In the
+direction of the curved arrow we meet first the rail
+$\mathcal A(v+d_i,\bar i,-1)$ and then $\mathcal A(v-d_i,i,+1)$.
+The right panel reads in this order from left to right. Each pair
+gives the distance signs relative to $v+d_i$ and $v-d_i$, respectively.
+The shaded cell lies outside both circles. The rail angles converge to
+the same direction as $r\to0$.}
+\label{fig:fan-bin}
+\end{figure}
+
+To approach in a cell, a sequence of points distinct from $v$ must
+tend to $v$ with limiting direction in the indicated bin. At each
+point's radius, its angle must eventually occupy the specified position
+among the rails of that bin. We compare these angles in a small interval
+about the limiting direction. To approach on a rail, the sequence must
+eventually lie on it. Every sequence tending to $v$ off $v$ has a
+subsequence approaching in an atom. First pass to a limiting direction
+and then to a fixed position relative to the finitely many rails with
+that direction.
+
+For an atom $a$, \code{a.sign(i)}, when defined, is the eventual sign of the distance to $v+d_i$ minus one. In fact for a point $v+ru$ with $|u|=1$ the sign is that of
+\begin{equation}\label{eq:fan-distance}
+ |ru-d_i|^2-1=r^2-2r\langle u,d_i\rangle .
+\end{equation}
+Thus bins strictly between $2i$ and $2i+n$ in positive order have sign $+$, and those strictly in the other half have sign $-$. In either endpoint bin, a rail centered at $v+d_i$ has sign zero. The only other possible rail has sign $+$ by external tangency. For a cell in an endpoint bin we set the sign only if there is a rail there centered at $v+d_i$. If its sense is $t$, the cells preceding it have sign $t$ and those following it have sign $-t$, by \eqref{eq:fan-deflection} and \eqref{eq:fan-distance}. In particular all signs relative to a neighboring vertex are defined, and every cell then has a strict sign. At a mesh position that is only a rail endpoint we retain just the arriving rails, for which the same sign formulas apply.
+
+\subsection{Cell data and completeness}\label{sub:fan-complete}
+
+A cell at $v$ is represented by a \code{Patch}. We also use patches
+called \emph{beam tests}, each prescribing a single limiting direction
+in an odd bin. The following table defines the data of a patch $a$ by
+sequences approaching $v$ in it. For comparison we include the criteria
+for a rail $a$ arriving at $v$. With an atom or a test as subscript,
+$H_a$ is a set of colors. We continue to write $H_c$ for the closed
+subset of the plane of color $c$.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Datum & Cell or beam test & Arriving rail \\
+\midrule
+$c\in Y_a$ & Some sequence lies in $H_c$. &
+Some palette in $B_a$ contains $c$.\\[3pt]
+$c\in H_a$ & Some sequence lies in the component of $H_c$ through $v$. &
+Every palette in $B_a$ contains $c$.\\[3pt]
+$P\in E_a$ & Some sequence consists of points $x$ with $P\in E_x$. &
+Some palette in $B_a$ contains the pair $P$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In each row the rail criterion also gives a witnessing sequence.
+Every core color extends along the rail to its endpoint, and a pair
+in a regular reading gives a common arc and hence an interface edge
+there. Thus for both types of data $H_a\subseteq Y_a\subseteq M_v$,
+the colors in $H_a$ are through, and $E_a\subseteq E_v$ consists
+of pairs in $Y_a$. Here we use closedness of the condition $P\in E_x$,
+which follows from its definition by nontrivial continua in every
+neighborhood.
+
+\begin{lemma}\label{lem:fan-patch}
+For a cell or beam test $a$, the graph on $Y_a$ with edges $E_a$ is nonempty and connected. If $Y_a=\{c\}$, then $c\in H_a$. In a beam test such a color is solid at $v$.
+\end{lemma}
+
+\begin{proof}
+First suppose we have a single limiting direction, as in an even bin or a beam test. Take a small open angular interval about it whose closure avoids every other limiting rail direction, and restrict to $0<r<\rho$. For a cell retain only the prescribed part between or alongside the cutting rails. Once the interval is chosen we can take $\rho$ small enough that all rails of that direction remain inside the interval and all others stay outside. The retained region is connected and open, since the angular bounds are continuous in $r$ and strictly ordered.
+
+Once the region is sufficiently narrow and short, the colors and
+interface edges occurring in it are exactly $Y_a$ and $E_a$. Indeed,
+every datum in these sets has witnesses in every such region. For each
+other color or edge, some choice of aperture and height excludes it.
+Otherwise we could let both parameters tend to zero and obtain a
+witnessing sequence for that datum. There are only finitely many data,
+and shrinking the region preserves each exclusion.
+
+Dust nonseparation in Section~\ref{sub:local-dust} now gives
+connectivity. Indeed a nontrivial continuum in two colors gives an
+interface edge at every point of the continuum. If only $c$ occurs,
+the region together with $v$ is connected in that color, giving a
+through tangent. For a beam test the region contains an entire open
+beam, giving noncollinear through tangents.
+
+In an odd bin take the union over its exact directions. For each color its set of such directions is relatively closed, by a diagonal choice of witnesses. If the union graph were disconnected, the directions using each component would form disjoint nonempty relatively closed sets covering the bin. Disjointness follows from connectivity at every exact direction. This contradicts connectedness of the open angular interval. The singleton conclusion follows at any one of its directions.
+\end{proof}
+
+This proves the \code{Patch} clauses, in which \code{multi} may be set to indicate $|Y_a|\ge2$. In particular every color in a multicolor patch has an incident edge.
+
+\paragraph{The two banks of a rail.}
+For a rail $a$ arriving at a vertex $v$, call its adjacent cells its \emph{banks} $b_+,b_-$, indexed by distance sign relative to the rail's center. For every fixed point sufficiently near the end on the open rail, all sufficiently close points on side $s$ use only colors in $Y_{b_s}$. Indeed, choose the regions of Lemma~\ref{lem:fan-patch}
+for both adjacent cells. After shortening the rail, at each of its
+points these regions contain a neighborhood on their respective sides. Since each color is the closure of its interior, the palette at the rail point lies in $Y_{b_+}\cup Y_{b_-}$. This works even for irregular points and gives the bound on $Y_a$ in \code{make\_cells}.
+
+Suppose a pair $P=\{c,d\}$ is a blocker at $v$, both colors belong to $Y_a$, and no member of $B_a$ misses $P$. A sufficiently short open rail is covered by these two closed colors, by density of regular readings. Both occur there, so they intersect by connectedness. Sufficiently close to $v$ the pair cannot be live where both occur, by closedness of liveness (Definition~\ref{def:local-live}). At an intersection point the multiplicity must therefore be at least four, by Corollary~\ref{cor:local-low}. The bank union then has size at least four, as required by the clause involving \code{four} and \code{ok}.
+
+\begin{lemma}[Completeness of the fan]\label{lem:fan-complete}
+At each vertex $v$ and in each bin $k$ the sets
+\[
+ Y_v(k)=\bigcup_{\text{cells }a\text{ in }k}Y_a,\qquad
+ H_v(k)=\bigcup_{\text{atoms }a\text{ in }k}H_a
+\]
+are exactly the colors with tangents and through tangents, respectively, in that bin. Moreover $E_v$ is the union of the $E_a$ over all atoms at $v$. Auxiliary beam tests are excluded from these unions.
+\end{lemma}
+
+\begin{proof}
+We already have witnesses for all the data in the unions. We show
+why the three unions suffice, even though the rail data come only
+from regular readings.
+
+\emph{Tangents.} Approximate any witnessing sequence by interior points of the same color off the finitely many arriving rails. The perturbations can be taken negligible compared with distance to $v$, preserving the limiting direction. A subsequence then approaches in a cell.
+
+\emph{Through tangents.} Such perturbations can leave the component.
+We must account for a through tangent witnessed along a rail even
+when that color has yet to be shown to cover a whole tail. Suppose a sequence in the component $K$ through $v$ approaches on a rail $a$, and neither bank records the color in its $H$ data. Then each point of a sufficiently short open rail has a neighborhood in which $K$ is confined to the rail. Otherwise, taking points of $K$ off the rail successively closer to rail points tending to $v$ gives an approach in one of the banks. Here we take the displacements small enough to stay between the adjacent rails on that side and to preserve the limiting direction.
+
+It follows that $K$ contains a tail of the rail. Otherwise choose a point of the short rail outside $K$, then a point of the sequence closer to $v$, then a point outside $K$ still closer to $v$. The closed subarc between the two missing points would cut out a nonempty relatively closed subset of $K$, also relatively open by the local confinement and the missing endpoints. This subset omits $v$, contrary to connectedness. Thus the color is in the core $H_a$.
+
+\emph{Interface edges.} Let $P\in E_v$ and take nontrivial continua in both colors of $P$ arbitrarily close to $v$. If $P$ is absent from the cell data, all sufficiently close such continua lie in the arriving rails together with $v$. Indeed points off those sets would give a subsequence in a cell with $P$ an interface edge at each term. Each continuum has a nonempty relatively open piece in a single rail away from $v$, after shortening the rails to avoid other intersections. Such a piece contains a nontrivial continuum by Section~\ref{sec:local}, hence contains a subarc. Some rail thus has common subarcs arbitrarily near its end. Taking regular readings on them gives $P\in E_a$ for that rail.
+\end{proof}
+
+The bin unions therefore recover $M_v$ and the through colors when we take all bins. This verifies the remaining clauses of \code{make\_cells}. Thus a through tangent witnessed only by irregular points still contributes to the bin data.
+
+\subsection{Semicircles and opposite beam tests}\label{sub:fan-beams}
+
+For either sequence $D(k)=Y_v(k)$ or $D(k)=H_v(k)$ define
+\[
+ I_D(k)=\bigcup_{q=1}^{n-1}D(k+q),\qquad
+ F_D(i,t)=I_D(2i)\cup
+ \begin{cases}
+ D(2i) & t=-1,\\
+ D(2i+n) & t=1.
+ \end{cases}
+\]
+These are \code{inner} and \code{half} in \code{semicircles}. The recursive function \code{u} takes a cyclic union by start and length. The two inner sequences are stored together with their bin sequences in \code{v.ins}.
+
+If a color has all the relevant directions in a closed semicircle, it is absent from $I_D(k)$ for some $k$. Indeed take $k$ containing the initial direction of the complementary
+open semicircle. The antipodal direction belongs to $k+n$. Even when
+$k$ is an open bin, every bin strictly between these two bins lies
+entirely in that open semicircle. This applies to tangents of a tame color and to through tangents of a color with a contact. A color with through tangents both in bin $k$ and in its inner range is solid, since these tangents are noncollinear.
+
+The ranges defining $F_D(i,t)$ and $F_D(\bar i,t)$ partition the bins. The two sets of colors may overlap, since a color
+can have directions in both ranges. If a color of $M_v$ misses one such range for tangents, it is tame. We call these the \emph{fuzzy halves} (\code{v.fuzzy}). For each fixed direction $u$ in the range for $i,t$ we have
+\begin{equation}\label{eq:fan-fuzzy}
+ \langle u,\operatorname{Rot}_{t\varepsilon}d_i\rangle<0
+ \qquad\text{for all sufficiently small }\varepsilon>0 .
+\end{equation}
+Indeed the inner bins already have strictly negative projection at zero offset. The added endpoint is precisely the perpendicular with negative projection after rotation. This assertion is pointwise in $u$, which suffices because we will choose only finitely many witnesses at a time.
+
+\paragraph{Choosing the tests in \code{beams}.}
+Fix $i$, $j=\bar i$ and $t$. Choose the two opposite directions
+\[
+ \operatorname{Rot}_{t\varepsilon}d_i^\perp,\qquad
+ \operatorname{Rot}_{t\varepsilon}d_j^\perp
+\]
+in bins $2i+t$ and $2j+t$, respectively. For arbitrarily small $\varepsilon>0$ the samples on $\mathcal{A}(v,i,t)$ and $\mathcal{A}(v,j,t)$ are realized simultaneously, and each such offset can be varied in an open interval while keeping those regular readings. By perpendicular beam exclusion at both readings, both test color sets $Z_1,Z_2$ avoid both samples. Here $Z_1,Z_2$ are the $Y$ data of the two exact-direction beam tests.
+
+We can impose three more conditions at once.
+\begin{enumerate}
+\item Each test's $Y,H,E$ data lie in those of the cell of its odd bin and also in those of the extreme cell of the original even bin on the side of the shift. The former inclusion is immediate. For the latter, if a datum occurs at arbitrarily small offsets, take such offsets tending to zero. For each offset choose a witness with angular error less than half the offset and at radius less than the offset and so small that the deflection in \eqref{eq:fan-deflection} is less than half the offset. These witnesses approach in the extreme cell on the indicated side. Finiteness of the data now gives the inclusion for all sufficiently small offsets.
+\item Neither test has an edge in $O_v$. For each $P\in O_v$ choose one $x\in S(v)$ with $P\in R_x$, allowing $x$ off the mesh. By the Probe Lemma, interface edges $P$ approaching $v$ must eventually be on $S(x)$. Their limiting directions are tangential to that circle. Avoid these finitely many directions in both tests.
+\item No tame color occurs in both $Z_1$ and $Z_2$. For each tame color choose a closed semicircle containing its tangents and avoid the endpoints in the tests. Only those endpoints could give antipodal directions in that semicircle.
+\end{enumerate}
+
+It follows that
+\[
+ U=Z_1\cup Z_2
+ \subseteq
+ \code{left}=M_v\setminus\bigl(A_{\mathcal{A}(v,i,t)}\cup A_{\mathcal{A}(v,j,t)}\bigr).
+\]
+By the exact-direction argument of Lemma~\ref{lem:fan-patch}, sufficiently narrow and short opposite beams use just the colors of $U$, each occurring arbitrarily close to $v$ in their union. Thus $|U|=2$ implies $U\in R_v$. At a hard point $|U|\ge2$, so $\code{left}$ also has size at least two and if it lies in a pair, that pair is $U$ and belongs to $R_v$.
+
+\subsection{The arc law}\label{sub:fan-arc}
+
+The center of a rail supplies the projection tests in \eqref{eq:fan-fuzzy}. When the endpoint is a vertex, its fan supplies the bank colors. We now combine these tests to verify \code{arc\_law}.
+
+Fix $a=\mathcal{A}(v,i,t)$ and a side $s\in\{-1,1\}$ of $S(v)$, with $+$ outside. Put $j=\code{turn}(i,-s)$, so $d_j=-s d_i$. Let $T_s=F_Y(j,t)$ and $D_s=F_H(j,t)$, using the sequences at $v$. These are the colors with a tangent or through tangent, respectively, whose projection on $\operatorname{Rot}_{t\varepsilon}d_i$ has sign $s$ for all sufficiently small $\varepsilon>0$. Indeed, \eqref{eq:fan-fuzzy} applies to each fixed direction, and the opposite fuzzy half gives the other sign. Let $L_s$ be $Y$ of the bank on side $s$ if present, and the full set of six colors otherwise. The set \code{free} on this side is
+\[
+  W_s=L_s\setminus D_s .
+\]
+
+The arc law gives, for each $P\in B_a$ and $s=\pm1$,
+\[
+  P\cap W_s\ne\varnothing,\qquad
+  (P\setminus\{c\})\cap W_s\ne\varnothing\quad(c\in T_s),
+  \qquad Y_a\subseteq W_+\cup W_- .
+\]
+The code uses the middle assertion for nonsingleton $P$ and $c\in P\cap T_s$.
+
+For both signs choose one tangent in the specified half for each color
+in $T_s$, choosing a through tangent for each color in $D_s$. Fix
+$P\in B_a$. Take a regular point $p$ of palette $P$ on $a$ so near
+the end that all the chosen tangents have their prescribed projection
+signs on $p-v$. This is possible by \eqref{eq:fan-fuzzy} and finiteness.
+We can also take $p$ close enough for the bank bounds on both sides.
+
+\emph{Exclusion throughout one side.}
+For each color in $D_s$, some point of its component through $v$ has
+distance from $p$ of sign $-s$ relative to one. Indeed, apply
+\eqref{eq:fan-distance} with $p-v$ in place of $d_i$ along a sequence
+witnessing the through tangent. The limiting projection is nonzero,
+so the linear term determines the sign. This strict sign persists as
+$p$ varies slightly. On side $s$ the distance to $v$ itself has the
+opposite sign. Straddling therefore excludes the color throughout that
+side sufficiently near $p$. The bank bound restricts the colors there
+to $L_s$, so all belong to $W_s$.
+
+\emph{Exclusion at points on that side.}
+For $c\in T_s$, take $c$-interior points $x$ approaching $v$ along the
+chosen tangent, using closure of interiors. The point
+\[
+ x+(p-v)=p+(x-v)
+\]
+belongs to the stroke centered at $x$, so it lacks $c$. It lies on
+side $s$ for $x$ sufficiently far along the sequence, since the linear
+term $2\langle p-v,x-v\rangle$ in its squared distance from $v$ minus
+one has sign $s$ and dominates $|x-v|^2$.
+
+All palettes near $p$ are contained in $P$. Thus $P\cap W_s$ is
+nonempty on each side, and the stroke construction gives a member
+different from any specified $c\in T_s$. Finally, every color at $p$
+has interior points tending to $p$ off the circle, on one side along a
+subsequence. Thus $P\subseteq W_+\cup W_-$ for each $P\in B_a$, proving
+the assertion about $Y_a$.
+
+\subsection{Twisting approaches and side constraints}\label{sub:fan-twist}
+
+It remains to check \code{edge} for a step from $v$ to $w=v+d_i$ between positions in \code{arrive}. These positions include every vertex and every rail endpoint. At either end that is not a vertex we use only the arriving rails as atoms. Say atoms $a$ at $v$ and $b$ at $w$ \emph{twist} if for any two sequences $x_m,y_\ell$ approaching in them, the two iterated limits of
+\[
+ \operatorname{sgn}(|x_m-y_\ell|-1)
+\]
+exist and are opposite strict signs. In other words, fixing a sufficiently late term on one side and then choosing a sufficiently late term on the other gives a sign that reverses when we interchange the order of choice.
+
+The calls to \code{twist} compare two lists of atoms, with every pair across the lists twisting. There are two cases.
+\begin{enumerate}
+\item If the strict signs relative to the other endpoint are opposite, continuity with the first term fixed gives the assertion.
+\item Let $b=\mathcal{A}(v,i,t)$ be the rail arriving at $w$ from $v$. Take at $v$ an atom of bin $2i$ with sign $t$ relative to $i$. Fixing its term first gives sign $t$. Fixing a rail point first gives sign $-t$, since $d_i^\perp$ has projection of sign $t$ on the radius to this point, and \eqref{eq:fan-distance} applies with
+that radius in place of $d_i$. In bin $2i+n$ one uses any atom with sign $-t$, and both signs reverse. The code also uses this argument with the endpoints interchanged.
+\end{enumerate}
+
+\begin{lemma}[Twist rule]\label{lem:fan-twist}
+If $a,b$ twist, then $H_a\cap Y_b=H_b\cap Y_a=\varnothing$. If both are rails, each member of $B_a$ has a disjoint member of $B_b$, and conversely.
+\end{lemma}
+
+\begin{proof}
+Suppose a color belongs to $H_a\cap Y_b$. Take a sequence $x_m$
+in its through component approaching in $a$ and a sequence $y_\ell$
+of points of the same color approaching in $b$. Choose $m$ sufficiently
+large, then $\ell$ sufficiently large, then $m'$ sufficiently large.
+The opposite iterated signs give
+\[
+   |x_m-y_\ell|<1<|x_{m'}-y_\ell|
+   \qquad\text{or}\qquad
+   |x_m-y_\ell|>1>|x_{m'}-y_\ell| .
+\]
+This contradicts the Straddle Rule of Lemma~\ref{lem:local-straddle}
+for the component containing $x_m$ and $x_{m'}$. Interchanging $a,b$
+proves the other exclusion.
+
+For rails, prescribe $P\in B_a$. Shorten both rails arbitrarily, in particular so that $b$ avoids the center of $a$, even if that center is its excluded endpoint. Using regular readings of $P$ on $a$, choose successive terms on $b,a,b$ as above. The middle reading lies in a small nontrivial closed subarc $J$ of constant palette $P$ on which the two strict signs to the chosen points of $b$ persist.
+
+Along the intervening segment of $b$, some point must have distances to $J$ straddling one. Otherwise the closed conditions that all distances to $J$ are at least one or that all are at most one would cover this segment, and both occur. An intersection point would be at distance one from every point of $J$, hence would be the excluded circle center. Straddling is open, so a regular reading on $b$ also straddles, and its palette misses $P$. Arbitrary shortening and finiteness give a disjoint member of $B_b$. Interchange the rails for the converse.
+\end{proof}
+
+The first assertion passes to unions across the two lists. The second gives the \code{bond} clauses via the flags \code{ok} for nonsingleton palettes.
+
+\paragraph{Side constraints.}
+When both endpoints are vertices, \code{side\_hints} uses at $v$ the three unions
+\[
+  Y_s^*=\bigcup_{a:\,\code{sign}(i)=s}Y_a,\qquad
+  K_s=\bigcup_{a:\,\code{sign}(i)=s}H_a,\qquad
+  C_s=\bigcup_{a:\,\code{sign}(i)=s}E_a
+  \qquad(s=\pm1),
+\]
+where the sign is taken on $a$. If a color in $M_v$ misses $Y_s^*$, it has no tangent in the corresponding open semicircle and is tame. Also $Y_+^*\cup Y_-^*=M_v$, since all cells have strict signs. The union $K_+\cup K_-$ contains every solid color, since the excluded atoms have directions on a single line. Both assertions use Lemma~\ref{lem:fan-complete}. Assign \code{ce} to be $C_s$. Its edges have witnesses off $S(w)$ approaching $v$, so the Probe Lemma gives $C_s\cap R_w=\varnothing$.
+
+The last exclusion in \code{side\_hints} says that if $P\in C_s$
+and $z$ is a test at $w$ of sign $-s$ relative to $v$, then
+$Y_z\not\subseteq P$. The tests here include the thin cell between
+two rails of one bin as well as the beam tests. In either case a
+continuous path of that sign approaches $w$ using only colors in
+$Y_z$. Take a ray for a beam test and the angle midway between the
+rails at each radius for a thin cell. Shorten the path as in
+Lemma~\ref{lem:fan-patch}.
+
+Fix a point $y$ of this path. Since $P\in C_s$, we can take $x$
+arbitrarily close to $v$ with $P\in E_x$ and $|x-w|-1$ of sign $s$.
+Take $x$ close enough that $|x-y|-1$ has sign $-s$, by continuity.
+With $x$ now fixed, the distance from $x$ to path points sufficiently
+close to $w$ has sign $s$ relative to one. By the intermediate value
+theorem $S(x)$ meets the path before its excluded endpoint. If
+$Y_z\subseteq P$, this gives a palette contained in $P$ on $S(x)$,
+contradicting liveness of the interface edge $P$
+(Lemma~\ref{lem:local-interface}).
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:fan-guarantee}]
+The preceding assignments verify all clauses in a single slot. In monadic mode, the primitive variables declared before the creation of outgoing rails in \code{Vertex} are global at fixed vertices. Their assigned values, including the alternating reachability relation, are intrinsic to the point in the cover. The other global primitive observations are $A_a,B_a$ for rails with fixed center and phase. Their values agree by the sample hypothesis and the fixed geometry of these rails. All patch variables and the auxiliary choices in \code{ok}, \code{event} and \code{ce} may be local. Definitions involving only global inputs have global values, as required by Section~\ref{sec:logic}. Thus the tests and witnessing offsets can be chosen separately in each slot, and the assignments together form a model.
+\end{proof}

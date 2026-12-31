@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.LanglandsFunctoriality",
+  "solution_module": "OAI.NumberTheory.Langlands.Challenges.LanglandsFunctoriality",
+  "theorem_names": [
+    "OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

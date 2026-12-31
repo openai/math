@@ -108,10 +108,6 @@ lemma sixAngle_half (j : Fin 6) : sixAngle (j+3)=sixAngle j+(Real.pi : Angles) :
   rw [show j+3=(j+1+1)+1 from (by decide : ∀j : Fin 6,j+3=(j+1+1)+1) j,sixAngle_step,sixAngle_step,sixAngle_step,← sixty_three]
   simp only [succ_nsmul,zero_nsmul,zero_add]
   abel
-lemma direction_add_pi (t : Angles) : direction (t+(Real.pi : Angles))= -direction t := by
-  obtain ⟨a,rfl⟩ := QuotientAddGroup.mk_surjective t
-  rw [← AddCircle.coe_add,direction_real,direction_real,Circle.exp_add]
-  simp
 end EuclideanFiveColor
 end
 
@@ -304,12 +300,6 @@ noncomputable section
 open Set Filter Topology MeasureTheory
 namespace EuclideanFiveColor
 variable {k : ℕ} (c : ℂ → Fin k)
-/-- The manuscript's essential spatial color support. -/
-def spatialSupport (i : Fin k) : Set ℂ := (volume.restrict {z | c z=i}).support
-lemma mem_spatialSupport_ae (hc : Measurable c) (i : Fin k) :
-    ∀ᵐz : ℂ∂volume,c z=i → z∈spatialSupport c i :=
-  (ae_restrict_iff' (measurableSet_eq_fun hc measurable_const)).mp
-    (volume.restrict {z | c z=i}).support_mem_ae
 lemma support_exclusion_ae (hc : Measurable c) {i : Fin k} {W : Set ℂ}
     (h : Disjoint (spatialSupport c i) W) : ∀ᵐz : ℂ∂volume,z∈W → c z≠i := by
   filter_upwards [mem_spatialSupport_ae c hc i] with z hz hzW hzcol

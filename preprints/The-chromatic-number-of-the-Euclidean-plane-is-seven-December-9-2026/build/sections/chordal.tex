@@ -1,0 +1,215 @@
+\section{Consistency tests on a single active edge}\label{sec:chordal}
+
+Fix a Band satisfying Definition~\ref{def:band-invariant}. At an active
+edge, the two endpoints see the same family of Rays, one for each
+angle. We use this fact twice in \code{chordal.rs}. First we test
+whether two Links, one at each end, can describe the same edge. Then,
+within a Link, we test whether each Ray can coexist with witnesses for
+all required marks and gap codes. Each test can constrain
+the rows even when the Choir stays split.
+
+\subsection{Joining the two sides}\label{sub:chordal-tie}
+
+Write $R(L)$ for the set of Ray indices in the row of a Link $L$.
+For a Ray of index $x$, write $d_x$ for its gap from the pivot on
+side~$0$ and $q_{x,r}$ for its pipe on side~$r$. If a Link has Port
+$(i,g)$ on side~$r$, we say that $x$ exhibits a mark of Voice $i$ there
+if the corresponding bit of \code{dot} is set at the pipe
+$g q_{x,r}$ in preferred coordinates.
+
+Suppose a Choir is split. The operation \code{tie} considers every pair
+$(L_0,L_1)$ of Links, one from each layer. Put
+\[
+   R_{01}=R(L_0)\cap R(L_1).
+\]
+For each side $r$ and each mark at the Voice of $L_r$, we require some
+$x\in R_{01}$ exhibiting that mark. We also require
+$\{d_x:x\in R_{01}\}=\{0,\ldots,11\}$. The witnesses may differ from
+one requirement to another. Finally, on a reversible spine we impose
+the order $i_0\le i_1$ on the two Voice indices from
+Definition~\ref{def:band-invariant}.
+
+For each $L_r$, \code{needs} forms a list of subsets of $R(L_r)$,
+one per mark and, on side~$0$ only, one per gap code. It keeps the
+nonzero words of each mask with their word indices. Thus \code{fills}
+tests exactly that the opposite row intersects each subset, even when
+some subset is empty. Testing both lists implements the conditions
+on $R_{01}$.
+
+\begin{lemma}[Joining Links]\label{lem:chordal-tie}
+For any limit on the number of pairs to store, \code{tie} preserves
+the Band invariant. With a limit at least the number of passing pairs,
+it produces a joined Choir from a split one.
+\end{lemma}
+\begin{proof}
+For any actual edge assigned to this Choir, the designated pair
+passes. All occurring Rays belong to both rows. Every mark occurs at
+an angle, and all twelve gap codes occur as the angle varies. The
+designated spine view already satisfies the order condition.
+
+If the count is within the limit, the new layer has a Link for each
+passing pair, with its two Ports and row $R_{01}$. Use the Link of the
+designated pair. Otherwise the two layers remain separate and each row
+is replaced by
+\[
+ R(L)\ \cap\!
+ \bigcup_{\substack{L'\text{ on the opposite side}\\
+                     L,L'\text{ pass together}}} R(L').
+\]
+The code accumulates these unions for both sides even after it stops
+storing pairs. The designated partner contributes every occurring Ray.
+Thus in either case \code{tidy} can be applied by
+Lemma~\ref{lem:band-operations}. An already joined Choir is left unchanged.
+\end{proof}
+
+\subsection{Support for a Ray within a Link}\label{sub:chordal-ac}
+
+We next apply the idea of arc consistency, testing a candidate by
+requiring compatible choices elsewhere
+\cite[Section~6]{Mackworth}. Here the candidate is a Ray in a Link
+row. The tests also give information in the reverse direction, since
+each comparison occurring on an actual edge must have support in
+every layer of its Choir.
+
+Fix a layer and write $H(x,y,k)$ for the Stage Relation, with $k$
+the comparison of the two phases in the spine clock. Let
+$\delta(x,y,k)$ denote the coded gap given by \code{diff}, so that,
+for slot numbers $s_x,s_y$,
+\[
+   \delta(x,y,k)=(2s_y-2s_x+1-k)\bmod 12
+\]
+by \eqref{eq:rhythm-gap}. A \emph{warrant} from $x$ consists of $y,k$
+with $H(x,y,k)$ set and $\delta(x,y,k)\ne 0$. We allow $y=x$.
+Two distinct angles in the same slot can have the same Ray and
+different phases.
+
+For each participating side $r$ the warrant carries a query, called
+an \emph{ask} in the code. If the Link's Port on that side is $(i,g)$,
+the query asks for the Dyads bit of Voice~$i$ at
+\[
+   \bigl(g q_{x,r},\,g\cdot\delta(x,y,k),\,g q_{y,r}\bigr).
+\]
+Here $g$ acts on gap codes by its orientation sign. We say that the
+Link supports the warrant if both Ray indices are in its row and,
+for each query, the two transformed pipes are in the Voice's domain
+and the requested bit is set.
+
+\paragraph{What one occurrence requires.}
+Suppose $x$ occurs at angle $\alpha$ on an actual edge assigned to
+this Choir. Every other angle $\beta$ gives a warrant from $x$
+supported by the designated Link. Indeed, distinct angles have
+nonzero coded gap, even when their phases agree. The Stage Relation
+supplies the comparison, and each participating Voice contains the
+two pipes with the indicated gap. Both side coordinates have the
+same orientation before applying the Ports.
+
+We can therefore impose the following two tests on a candidate $x$
+in a Link row. Each requirement can use its own supported warrant.
+\begin{itemize}
+\item \emph{Gap codes.}
+For each code other than $d_x$ require a warrant with $d_y$ equal
+to that code. If neither Ray is at the end phase, require also
+$k=\mathrm{EQ}$. To see why this works, take for each even code the
+corresponding end-phase angle $\beta$. For an odd code take $\beta$
+in the corresponding slot at the phase of $\alpha$ if $\alpha$ is
+interior, and at any interior phase otherwise. These choices all
+give $\beta\ne\alpha$ since the codes differ.
+\item \emph{Marks.}
+For each mark on each participating side require a warrant whose
+partner $y$ exhibits the mark, unless $x$ already exhibits it and
+its \code{twice} bit is clear. Indeed, if $\alpha$ misses the mark then some
+other angle displays it. If $\alpha$ displays a doubled mark then
+a second angle displays it too. Even when $\alpha$ misses a doubled
+mark, one witness suffices for this test.
+\end{itemize}
+A warrant also gives information in the opposite direction. If no
+Link in this layer supports it, its comparison with nonzero gap can
+be deleted from the Stage Relation.
+
+\paragraph{Testing many Links at once.}
+The structure \code{Score} lists warrants in \code{w} by starting
+index $x$. Each ask receives an index keyed by the side, the two
+ordered pipes in side coordinates and the gap. Index zero is reserved
+for a vacuous query on a side outside the layer. In \code{packet}
+the Links of a batch occupy the columns of a bit matrix. Let $C_x$
+be the column set for $x$ in the transposed rows \code{cols}, and
+$Z_a$ the set of affirmative answers to query $a$ in \code{z}.
+The support set for a warrant with query indices $a_0,a_1$ is
+\begin{equation}\label{eq:chordal-support}
+    C_x\cap C_y\cap Z_{a_0}\cap Z_{a_1}.
+\end{equation}
+To fill $Z$, on each participating side the code partitions columns
+by Port. For a group with Port $(i,g)$ it enumerates the allowed
+in-domain Dyads of Voice~$i$ and sends their pipes back by $g^{-1}$
+to find the queries. The inverse acts on gaps by the same sign as
+$g$. For an allowed triple with no registered query the code also
+writes to index zero. This has no effect since $Z_0$ already contains every column.
+In particular every support
+required by an actual edge is present in~\eqref{eq:chordal-support}
+as long as its row bits remain.
+
+For the mark tests we use a \emph{goal} $(r,A)$, where $A$ is the
+set of pipes in side coordinates exhibiting a particular mark through
+a particular Port on side~$r$. Thus $A$ is obtained by applying
+$g^{-1}$ to the pipes carrying the mark. For each goal $j$ let
+$W_j$ (\code{want}) consist of the columns requiring it and $T_j$
+(\code{twice}) of the columns requiring it twice. The list
+\code{hits} for $x$ contains the goals $(r,A)$ with $q_{x,r}\in A$.
+The code uses a separate dictionary of sets $A$ on each side, with
+indices allocated consecutively across both sides. When it first
+inserts a set, it registers the goal at every pipe in that set.
+It unions the column groups for all marks giving the same goal,
+separately recording the groups for doubled marks. Thus $T_j\subseteq
+W_j$, and membership in $T_j$ implies that some mark giving this goal
+requires two distinct angles in that column.
+
+\begin{lemma}[Ray support]\label{lem:chordal-ac}
+The operation \code{ac} on any selection of Choirs preserves the
+Band invariant.
+\end{lemma}
+\begin{proof}
+Fix an actual edge assigned to a selected Choir and its designated
+column in a layer. As the code filters the $C_x$ in place, assume
+inductively that every occurring Ray still has this column. Suppose
+$x$ occurs at angle $\alpha$. For every other angle $\beta$, the
+set~\eqref{eq:chordal-support} for the resulting warrant contains
+our column. We check that the bit operations implement the two
+tests above.
+
+\emph{Gap codes.}
+The code gives every column credit in \code{slots} for $d_x$.
+For each warrant it adds its support set to the bucket indexed by
+$d_y$ if either Ray is at the end phase or $k$ is equality. Otherwise
+it adds the set to the extra bucket~$12$, which is ignored in the
+test. Thus the witnesses for the first test put our column in all
+twelve required buckets.
+
+\emph{Marks.}
+For a goal $j$ the set \code{saw} starts as the complement of
+$W_j$, replaced by the complement of $T_j$ if $x$ hits $j$.
+Since $T_j\subseteq W_j$, this gives credit to every column with
+no requirement and to every column in which $x$ alone suffices.
+For each warrant the code adds its support set to every goal hit by
+its partner $y$. If our column still needs a witness for $j$, the
+second test supplies one, even if several marks share the goal.
+
+Intersecting $C_x$ with all these sets therefore retains our column.
+This proves the induction for the in-place updates of the $C_x$,
+which are then copied back to the Link rows.
+
+\emph{Votes for comparisons.}
+Before the intersection for $x$, each warrant with nonempty support
+receives a vote. Votes accumulate across batches. In particular, the
+designated column supplies a vote for every comparison arising from
+distinct angles on our edge. The operation \code{apply} deletes only
+unvoted warrants from the Relation. A comparison of an angle with
+itself has gap zero and never entered the warrant list. The reverse
+comparison also survives in each case, so \code{meet} preserves
+support.
+
+After each layer the code applies \code{tidy} and uses the resulting
+Ray indices to build the next score. After all layers it presses the
+Stage and tidies again. These operations preserve the invariant by
+Lemmas~\ref{lem:band-press} and~\ref{lem:band-operations}. Different
+Choirs read the same Voices and modify only their own tables.
+\end{proof}

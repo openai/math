@@ -1,4 +1,9 @@
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib
+
+@[expose] public section
 
 namespace OAI
 

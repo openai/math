@@ -1,0 +1,410 @@
+\section{Sparse distance graphs in a fixed cube}\label{sec:geometry}
+
+The sparse graph in Lemma~\ref{lem:sparse-approx} is an induced
+subgraph of a Cartesian power. We must draw the power without
+introducing any extra pairs at the prescribed distances. We will
+use successive powers of one rational rotation. This will control
+both the number of edge directions and the denominators in the
+coordinates. The drawing may occupy a large region, but cutting it
+along a grid will allow us to keep a single connected component
+inside a fixed cube.
+
+Throughout this section $n\ge2$ is the ambient dimension and $d$
+is the number of factors in a Cartesian power. We suppress $n$ in
+the densities and chromatic numbers, as in Section~\ref{sec:effective}.
+
+\subsection{One rational rotation for all powers}
+
+Horvat and Pisanski~\cite{HorvatPisanski} proved that Cartesian products
+preserve the unit distance property. For powers, Tomon gives a short
+argument using a sum of independently rotated copies of the point
+set~\cite[Lemma~5.1]{Tomon}. To choose one rotation for every power
+we will turn an accidental distance into a polynomial equation.
+Even as the degree grows, the first and last positions in which the
+tuples differ will keep the constant term in a fixed finite list.
+
+\begin{lemma}\label{lem:geometry-rotation}
+Let $X\subset\mathbb R^n$ and $D\subset(0,\infty)$ be finite and
+nonempty. There is a rotation $Q\in SO(n)$ with rational entries
+such that, for every $d\ge1$, the map
+\[
+  \Phi_d\colon X^d\longrightarrow\mathbb R^n,\qquad
+  (x_0,\dots,x_{d-1})\longmapsto\sum_{j=0}^{d-1}Q^jx_j
+\]
+is injective. Two tuples that differ in more than one position
+have image distance outside $D$. For a change in exactly one position
+the image distance is the distance in that position.
+\end{lemma}
+
+\begin{proof}
+\textbf{The plane.}
+Identify $\mathbb R^2$ with $\mathbb C$. Let $V$ be the vector
+space over $\mathbb Q(i)$ spanned by the finite list
+\[
+ \delta\overline{\delta'}\quad(\delta,\delta'\in X-X),
+ \qquad s^2\quad(s\in D).
+\]
+Choose a basis and divide its vectors by a positive integer clearing
+the denominators of all the listed coordinates. In the new basis
+these coordinates are Gaussian integers. Choose a positive even integer
+$a$ larger than all their moduli, and let $Q$ be multiplication by
+\[
+                        q=\frac{a+i}{a-i}.
+\]
+
+For distinct tuples $x,y$ put $\delta_j=x_j-y_j$ and write
+$z=\sum_j q^j\delta_j$ for the difference of their images.
+Let $\ell$ and $h$ be the first and last indices with $\delta_j\ne0$.
+If $\ell=h$ the assertion follows from $|q|=1$. Suppose $\ell<h$
+and $|z|=s$ for some $s\in D\cup\{0\}$, where $s=0$ tests a collision.
+Since $\bar q=q^{-1}$, multiplying $|z|^2-s^2=0$ by $q^{h-\ell}$ gives
+\begin{equation}\label{eq:geometry-polynomial}
+ \sum_{j,k=\ell}^{h} q^{(j-\ell)+(h-k)}\delta_j\overline{\delta_k}
+       -s^2 q^{h-\ell}=0 .
+\end{equation}
+Only the pair $(\ell,h)$ contributes to the constant term.
+Take a basis coordinate on which $\delta_\ell\overline{\delta_h}$
+is nonzero. Since $q\in\mathbb Q(i)$, taking this coordinate commutes
+with multiplication by every power of $q$. We obtain $P(q)=0$ for a
+polynomial $P\in\mathbb Z[i][t]$ with $0<|P(0)|<a$.
+
+Clearing the denominator of $q$ shows that $a+i$ divides
+$(a-i)^{\deg P}P(0)$. The numbers $a+i$ and $a-i$ are coprime in
+$\mathbb Z[i]$, since a common divisor divides $2i$ and has odd norm.
+Hence $a+i$ divides $P(0)$, impossible since $|a+i|>a$.
+
+\smallskip\noindent
+\textbf{Higher dimensions.}
+We need a plane of rotation on which every nonzero difference in
+$X-X$ has nonzero projection. Choose a rational unit vector $u\ne e_1$
+perpendicular to none of these differences. This is possible by
+density of rational unit vectors, from stereographic projection.
+The reflection $U$ in the hyperplane perpendicular to $u-e_1$
+interchanges $u$ and $e_1$ and has rational entries. Even the first
+coordinate now separates the points of $UX$.
+
+Write each difference in $UX-UX$ as $(\delta,w)\in
+\mathbb C\times\mathbb R^{n-2}$. Form the list defining $V$ using
+these $\delta$ and include also all dot products $w\cdot w'$ before
+choosing $a$ and $q$. Rotate in the first two coordinates by $q$
+and fix the others. For differences $(\delta_j,w_j)$ in the $d$
+positions, the only extra term on the left
+of~\eqref{eq:geometry-polynomial} is
+\[
+    q^{h-\ell}\Big|\sum_j w_j\Big|^2
+       =q^{h-\ell}\sum_{j,k} w_j\cdot w_k .
+\]
+When $h>\ell$ this changes only the middle coefficient. The constant
+term $\delta_\ell\overline{\delta_h}$ remains nonzero by our choice
+of plane, so the divisibility argument still applies. In the original
+coordinates the required rotation is
+$Q=U^{-1}\operatorname{diag}(R_q,I_{n-2})U$, where $R_q$ denotes
+multiplication by $q$ in the plane.
+\end{proof}
+
+In particular, for every $S\subseteq D$ the map $\Phi_d$ identifies
+$G(X,S)^{\square d}$ with $G(\Phi_d(X^d),S)$. Every oriented edge
+vector has the form $Q^j v$ for an oriented edge vector $v$ of the
+original graph and $0\le j<d$.
+
+\begin{lemma}\label{lem:geometry-height}
+Translate the image in Lemma~\ref{lem:geometry-rotation} by the
+negative of one of its points. The coordinates belong to the
+$\mathbb Q$-span of the scalar coordinates of $X$. In any fixed
+rational basis of this space the coefficients have numerators and
+denominators of $O(d)$ bits.
+
+If the coordinates of $X$ and the elements of $D$ are algebraic,
+then for any distance $r$ between image points and any
+$s\in D\cup\{0\}$,
+\[
+                  r\ne s\quad\Longrightarrow\quad
+                  |r-s|\ge \exp(-C d)
+\]
+for a constant $C$ depending only on $X,D,Q$.
+\end{lemma}
+
+\begin{proof}
+Each translated point is a sum of $d$ rotated differences. If $b$
+clears the denominators of $Q$, the entries of $Q^j$ have denominators
+dividing $b^j$ and absolute values at most one. In a fixed basis the
+difference coordinates have a fixed common denominator. Thus the
+sum has denominator dividing a fixed multiple of $b^d$ and coefficients
+of size $O(d)$ before clearing denominators. Clearing this common
+denominator gives numerators of size $O(db^d)$.
+
+In the algebraic case work in the real number field generated by the
+data, choosing a basis of the coordinate span and extending it to a
+rational basis of the field. We need only the squared distance $r^2$
+to lie in this field. By the fixed multiplication table,
+$u=r^2-s^2$ has coefficients of $O(d)$ bits. If $u\ne0$, the matrix
+of multiplication by $u$ is invertible. Its inverse has entries of
+$O(d)$ bits by the determinant formula in fixed dimension.
+Applying it to $1$ gives $|1/u|\le\exp(O(d))$.
+Since $0<r+s=O(d)$, the identity $|r-s|=|u|/(r+s)$ proves the claim.
+\end{proof}
+
+\subsection{Simultaneous approximation in one component}
+
+Recall that $\rho_T$ is the largest fraction of vertices of a finite
+graph inducing a subgraph that maps to $T$. Write $A_T(S)$ for the
+corresponding supremum of upper Banach densities over measurable
+domains admitting a measurable homomorphism to $T$ at the distances
+in $S$, using cubes in $\mathbb R^n$.
+
+\begin{theorem}\label{thm:geometry-targets}
+Let $n\ge2$, let $D\subset(0,\infty)$ be finite and nonempty, let
+$\mathcal T$ be a nonempty finite family of nonempty finite undirected
+graphs with loops allowed, and let $\epsilon>0$. There are positive
+constants $B,L,C$ such that for every integer $g\ge3$ some nonempty
+finite $P\subset[-L,L]^n$ has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $G(P,D)$ is connected, has girth at least $g$ and maximum
+degree at most $B$, and $|P|\le\exp(Cg)$.
+\item For every nonempty $S\subseteq D$ and every $T\in\mathcal T$,
+\[
+    A_T(S)\le \rho_T(G(P,S))\le A_T(S)+\epsilon .
+\]
+\item All oriented edge vectors of $G(P,D)$ belong to
+$\{Q^jv:j\in\mathbb Z,\ 0\le j\le Cg,\ v\in V_0\}$ for a fixed rational rotation
+$Q$ and a fixed finite list $V_0$ of vectors.
+\item The coordinates lie in one fixed finite tower of real
+quadratic extensions of $\mathbb Q(D)$. They belong to a fixed
+finite-dimensional rational subspace in which the coefficients
+in a fixed basis have numerators and denominators of at most $Cg$
+bits. If $D$ consists of algebraic numbers, every distance $r$
+between points of $P$ satisfies
+\[
+    |r-s|\ge\exp(-Cg)\qquad
+    \bigl(s\in D\cup\{0\},\ r\ne s\bigr).
+\]
+\end{enumerate}
+All choices described as fixed are independent of $g$.
+\end{theorem}
+
+\begin{proof}
+We will spend the deletion allowance of Lemma~\ref{lem:sparse-approx}
+on points near grid boundaries. Keeping just one component afterwards
+may discard almost all the remaining points. For this step we rely
+on the fact that each component approximates every optimum from
+the same side.
+
+\paragraph{One finite test.}
+Let $m$ be the number of pairs $(S,T)$ in (ii) and choose
+$0<\eta<1$ with $2m\eta\le\epsilon$. Take $F$ to be the closure
+of $\mathbb Q(D)$ under field operations and positive square roots
+in $\mathbb R$. It is countable. For all $m$ pairs apply
+Theorem~\ref{thm:dimensions} along one additive F\o lner sequence
+in $F^n$. Use unit reward on $V(T)$ and require adjacency in $T$
+at precisely the tested lengths $S$, as in Corollary~\ref{cor:targets}.
+One sufficiently late set $X$ then satisfies
+\[
+       \rho_T(G(X,S))\le A_T(S)+\eta
+                  \qquad\text{for every }(S,T).
+\]
+
+Apply Lemma~\ref{lem:sparse-approx} with $H=G(X,D)$ and the pairs
+$(G(X,S),T)$. Draw the resulting induced graph $J$ using
+$\Phi_d$ from Lemma~\ref{lem:geometry-rotation}, with $d=O(g)$.
+For each $S$ the graph joining all pairs of drawn points at distances
+in $S$ is exactly the restriction of $G(X,S)^{\square d}$ to $V(J)$.
+Consequently for any subset $W$ retaining at least a $1-\eta/8$
+fraction of these points we have, simultaneously,
+\begin{equation}\label{eq:geometry-all}
+       \rho_T(G(W,S))\le A_T(S)+2\eta .
+\end{equation}
+Every such $G(W,D)$ inherits the girth and degree bounds of $J$.
+
+\paragraph{Cutting the drawing.}
+Put $R=\max D$. In a cubical grid of side $L\ge16nR/\eta$, delete
+the points within distance $R$ of a grid hyperplane. Shift the grid
+uniformly modulo its periods, keeping the points fixed in $F^n$.
+Each point is deleted with probability at most $2nR/L\le\eta/8$.
+Some shift therefore leaves a set $W$ as in~\eqref{eq:geometry-all}.
+No edge of $G(W,D)$ joins distinct cells.
+
+\paragraph{Choosing a component.}
+Let $U$ run over the vertex sets of the connected components of
+$G(W,D)$. For each $(S,T)$ the errors
+\[
+       e_{S,T}(U)=\rho_T(G(U,S))-A_T(S)
+\]
+are nonnegative by Theorem~\ref{thm:dimensions}, since $U\subset F^n$.
+No $S$-edge joins distinct components, since $S\subseteq D$. For each
+pair $(S,T)$ we can therefore maximize the size of the domain
+separately on each $U$. Thus
+\[
+ \sum_U\frac{|U|}{|W|}\sum_{S,T}e_{S,T}(U)
+   =\sum_{S,T}\bigl(\rho_T(G(W,S))-A_T(S)\bigr)
+   \le 2m\eta .
+\]
+Some component has sum at most $\epsilon$, hence every error
+at most $\epsilon$. It lies in one grid cell. Translating one
+of its vertices to the origin gives $P\subset[-L,L]^n$.
+
+The set $X$ is fixed independently of $g$. We have $|P|\le |X|^d$
+and can take $V_0$ to be the oriented edge vectors of $H$. The
+coordinates of $X$ require only finitely many successive square
+root adjunctions to $\mathbb Q(D)$, and the rational rotation and
+translation by a vertex preserve the resulting field. Since $d=O(g)$,
+Lemma~\ref{lem:geometry-height} gives the remaining estimates after
+increasing $C$ if needed.
+\end{proof}
+
+\subsection{Chromatic, fractional and circular consequences}
+
+\begin{corollary}\label{cor:geometry-chromatic}
+In Theorem~\ref{thm:geometry-targets} one can further require the
+following properties simultaneously for each nonempty $S\subseteq D$.
+Write $k=\chi(S)$. Then $G(P,S)$ has chromatic number $k$ even
+after deletion of fewer than $c|P|$ vertices, and every
+$(k-1)$-coloring has at least $c|P|$ monochromatic edges. Here
+$c>0$ depends only on $n,D$. Also
+\begin{align*}
+       A_j(S) &\le a_j(P,S)\le A_j(S)+\epsilon\quad(1\le j<k),\\
+  1/A_1(S)-\epsilon &\le \chi_f(G(P,S))\le 1/A_1(S),\\
+  \chi_c(S)-\epsilon &\le \chi_c(G(P,S))\le\chi_c(S).
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+All the chromatic numbers are finite. Indeed, tile by half-open
+cubes of diameter less than $\min D$ and color by the $n$ grid
+indices modulo an integer large enough that different cubes of
+the same color are separated by more than $\max D$. In particular
+$A_1(S)>0$. By Theorem~\ref{thm:main},
+\[
+      c=\tfrac12\min_{\varnothing\ne S\subseteq D}
+             \bigl(1-A_{\chi(S)-1}(S)\bigr)>0 .
+\]
+We will test ordinary and circular colorings just below their
+respective thresholds. For ordinary colorings add the loopless
+complete graphs $K_1,\ldots,K_{\chi(D)-1}$ to the given target family.
+For circular colorings choose positive integers $p,b$ separately
+for each $S$ so that
+\[
+              \chi_c(S)-\epsilon<p/b<\chi_c(S).
+\]
+Include the target $T_S$ on $\mathbb Z/p\mathbb Z$ joining labels
+at cyclic distance at least $b$. A homomorphism to $T_S$ is
+equivalent to a circular coloring of circumference $p/b$.
+In one direction divide the labels by $b$. In the other multiply
+the circular coordinates by $b$ and take integer parts of the
+representatives in $[0,p)$. Indeed, for the endpoints of an edge
+in increasing order we have
+\[
+ b\le y-x\le p-b
+ \quad\Longrightarrow\quad
+ b\le\lfloor y\rfloor-\lfloor x\rfloor\le p-b .
+\]
+Thus $G(\mathbb R^n,S)$ has no homomorphism to $T_S$, so
+$A_{T_S}(S)<1$ by Theorem~\ref{thm:dimensions}.
+
+Since we have only finitely many strictly positive gaps, we can
+apply Theorem~\ref{thm:geometry-targets} to this enlarged family
+with a single tolerance $\tau>0$ satisfying, for every $S$,
+\[
+ \tau\le\min\{c,\epsilon A_1(S)^2\},\qquad
+ \tau<1-A_{T_S}(S).
+\]
+Since $\tau\le\epsilon$, the original approximation requirements
+and those for $a_j(P,S)$ hold. For $k=\chi(S)$ we have
+$a_{k-1}(P,S)\le1-c$. Hence fewer than $c|P|$ deletions leave
+chromatic number at least $k$, and restriction of a coloring
+of $\mathbb R^n$ gives the reverse bound. Deleting one endpoint of
+each monochromatic edge of a $(k-1)$-coloring yields a proper
+partial coloring, proving the edge estimate.
+
+In an $h$-fold coloring of $G(P,S)$ with $M$ labels each label
+covers an independent set, so $h|P|\le M|P|a_1(P,S)$. Taking the
+infimum of $M/h$ and using $\tau\le\epsilon A_1(S)^2$ gives
+\[
+ \frac{1}{A_1(S)}-\epsilon
+ \le\frac{1}{A_1(S)+\tau}
+ \le\frac{1}{a_1(P,S)}
+ \le\chi_f(G(P,S))
+ \le\frac{1}{A_1(S)} ,
+\]
+where for the last inequality we restrict fold colorings of
+$\mathbb R^n$ and use Corollary~\ref{cor:effective-fractional}.
+
+Finally $\rho_{T_S}(G(P,S))<1$, so $G(P,S)$ admits no circular
+coloring of circumference $p/b$. A coloring on any smaller circle
+would scale up to one on this circle, proving the lower bound for
+$\chi_c(G(P,S))$. Restriction gives the upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse}]
+Take $n=2$ and $D=\{1\}$. The plane has chromatic number seven
+by~\cite[Theorem~1.1]{Seven}, so Corollary~\ref{cor:geometry-chromatic}
+gives the desired chromatic and density assertions.
+In Theorem~\ref{thm:geometry-targets}, (iii) gives $O(g)$ unoriented
+directions. The tower in (iv) now starts at $\mathbb Q$, and the
+coefficient bounds hold in any fixed rational basis of the resulting
+number field. Taking $s=0$ and $s=1$ in (iv) gives the separation
+and the gap from unit distance, respectively.
+\end{proof}
+
+In particular, for each fixed girth requirement, the supremum of
+the fractional chromatic numbers of finite connected unit distance
+graphs satisfying it is the fractional chromatic number of the
+plane. We may restrict the supremum to seven-chromatic graphs
+with constructible coordinates.
+
+\subsection{Lower bounds on size and precision}
+
+Fix $n\ge2$ and a finite nonempty $D\subset(0,\infty)$.
+The growth rates above are forced even without the approximation
+requirements. Suppose that $P\subset\mathbb R^n$ is finite and that
+$G(P,D)$ has chromatic number at least seven and girth at least
+$g\ge3$. The sets in Corollary~\ref{cor:geometry-chromatic} satisfy
+these assumptions. Indeed, for every nonempty $S\subseteq D$ the
+ambient graph $G(\mathbb R^n,S)$ contains a rescaled copy of the
+planar unit distance graph, so $\chi(S)\ge7$ by~\cite[Theorem~1.1]{Seven}.
+The corollary transfers this bound to $G(P,S)$.
+
+\paragraph{Counting endpoints.}
+Pass to an induced subgraph of $G(P,D)$ minimal under vertex deletion with
+chromatic number at least seven. Its minimum degree is at least
+six, since a six-coloring extends over a vertex of smaller degree.
+From a fixed vertex take all walks of length
+$r=\lfloor(g-1)/2\rfloor$ without immediate reversals. They are
+simple paths with distinct endpoints, since a repetition or a
+collision would give a cycle of length at most $2r<g$. There are
+at least $5^r$ endpoints.
+
+If the edges use $t$ unoriented directions, each step has at most
+$2t|D|$ possible vectors, and
+the multiplicities of these vectors determine the endpoint. Hence
+\[
+  |P|\ge 5^r,\qquad
+  5^r\le\binom{r+2t|D|-1}{r}\le 2^{r+2t|D|}.
+\]
+In particular $t\ge(\log_2 5-1)r/(2|D|)$. In any fixed
+finite-dimensional rational coordinate space, coefficients of at
+most $b$ bits allow only $2^{O(b)}$ points, so $b=\Omega(g)$ as well.
+
+\paragraph{From close pairs to small gaps.}
+If the points lie in a fixed cube of side $R$, packing gives distinct
+vertices $x,y$ of the minimal subgraph with
+$|x-y|\le C_n R\,5^{-r/n}$ for a constant $C_n$ depending only on $n$.
+Thus $|x-y|\le\exp(-c_n g)$ for some $c_n>0$ and all large $g$.
+This also forces a comparably small gap from a prescribed distance.
+For $g\ge5$ the two vertices have at most one common neighbor in
+$G(P,D)$, since two would give a four-cycle. Among the six or more
+neighbors of $x$ in the minimal subgraph choose $z\ne y$ that is
+not adjacent to $y$ in $G(P,D)$. Then
+\[
+     0<\operatorname{dist}(|y-z|,D)
+       \le \bigl||y-z|-|x-z|\bigr|\le |x-y| .
+\]
+
+For the sets in Corollary~\ref{cor:geometry-chromatic} this works
+for \emph{each} $s\in D$. Choose the minimal subgraph inside
+$G(P,\{s\})$, which also has chromatic number at least seven.
+Count endpoints and choose the close pair within this subgraph.
+Use the common-neighbor bound in the \emph{full} graph $G(P,D)$
+to ensure $|y-z|\notin D$. Now $|x-z|=s$, so some distance outside
+$D$ is exponentially close to this particular $s$. Thus both the
+separation and the distance gaps in the algebraic construction
+are optimal on the exponential scale.

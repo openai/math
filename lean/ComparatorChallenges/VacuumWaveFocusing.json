@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.VacuumWaveFocusing",
+  "solution_module": "OAI.MathematicalPhysics.VacuumCollapse.LightFocusing.VacuumWaveFocusing",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.VacuumCollapse.LightFocusing.Beam.Observation.vacuumWaveFocusing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

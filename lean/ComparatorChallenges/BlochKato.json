@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.BlochKato",
+  "solution_module": "OAI.NumberTheory.Langlands.Challenges.BlochKato",
+  "theorem_names": [
+    "OAI.NumberTheory.Langlands.Challenges.GaloisTheory.blochKato"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

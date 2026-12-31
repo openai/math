@@ -1,0 +1,507 @@
+\section{Trajectories and bounded occurrences at a crown}\label{sec:harp}
+
+The pair tables of Section~\ref{sec:book} compare two angles at a
+node. At a crown we can follow six equally spaced angles as they turn
+together. In one turn of the phase circle each angle sweeps out a
+sextant, so together they cover the whole circle. For any finite set
+of phases we shall obtain a closed walk in a finite graph sampling the
+six angles at those phases and possibly others.
+
+Local agreement along a walk gives little control over how often a
+particular contact occurs on the whole circle. We shall select events
+whose occurrences we can bound, in part by counting tokens spent at
+a neighboring node. We can then require the walk to visit \emph{all}
+these occurrences and record their multiplicities in a finite
+\emph{profile} of the crown. This will let us test a proposed step of
+the walk against events even in distant sextants.
+
+Throughout this section fix a valid Source as in Definition~\ref{def:book-source}.
+We work at any crown in any coordinates giving its standard signature.
+The implementation is in \code{harpnotes.rs}. Here and through
+Section~\ref{sec:sheets}, assertions about the output of a construction
+are conditional on successful completion, as in
+Appendix~\ref{sec:verification}. Coverage of the input tables is the
+mathematical hypothesis used to prove coverage of the output.
+
+\subsection{Clocks and trajectories}\label{sub:harp-clocks}
+
+Recall that angles are taken modulo~$6$ and phases modulo~$1$, in units
+of $60^\circ$. A \emph{clock} with end angle $E$ writes each angle
+uniquely in the form
+\[
+             E+t+i,\qquad -1<t\leq 0,\qquad i\in\{0,\ldots,5\}.
+\]
+The slot number is $i$. The clock orders phases by $t$, so that the
+phase of $E$ comes last. For two angles in slots $i,j$ let $k$ be
+$0,1,2$ (\code{PRE}, \code{EQ}, \code{POST}) according as the first
+phase is earlier than, equal to, or later than the second. Their coded
+gap, from the first to the second, is
+\begin{equation}\label{eq:harp-gap}
+                     (2j-2i+1-k)\bmod 12.
+\end{equation}
+Indeed the displacement differs from $j-i$ by a number in $(0,1)$,
+by zero, or by a number in $(-1,0)$, respectively.
+
+For a finite list of nodes, a \emph{trajectory} is a finite cyclic list
+of distinct phases in order, going once around the phase circle, with
+the following matching property at every node. Follow each of the six
+angles forward from one phase to the next by the intervening phase
+increment. The right letter at its departure agrees with the left letter
+at its arrival. For a clock whose end phase is included, the slot
+number stays the same except on leaving the end phase, when it increases
+by one modulo~$6$ (Figure~\ref{fig:harp-clock}). Thus in one trip around
+the phase circle each of the six angles advances to the next one.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.79cm,y=1.06cm,font=\small,>=Stealth]
+  \node[anchor=east,text=navy] at (-.58,2.8) {angle};
+  \draw[navy,->] (-.38,2.57)--(5.52,2.57);
+  \foreach \i/\nextslot in {0/1,1/2,2/3,3/4,4/5,5/0}{
+    \draw[navy] (\i,2.51)--(\i,2.63);
+    \ifnum\i=0
+      \node[text=navy] at (\i,2.90) {$E$};
+    \else
+      \node[text=navy] at (\i,2.90) {$E+\i$};
+    \fi
+    \draw[ink!30,densely dotted] (\i,2.51)--(\i,-.24);
+    \draw[teal,thick,->] (\i-.22,1.81)--(\i-.05,1.22);
+    \draw[rust,thick,->] (\i+.04,.81)--(\i+.21,.22);
+    \node[circle,draw=teal,fill=white,text=teal,inner sep=1.4pt]
+       at (\i-.26,2) {$\i$};
+    \node[circle,fill=navy,text=white,inner sep=1.7pt]
+       at (\i,1) {$\i$};
+    \node[circle,draw=rust,fill=white,text=rust,inner sep=1.4pt]
+       at (\i+.26,0) {$\nextslot$};
+  }
+  \node[anchor=east,text=teal] at (-.58,2) {$t=-\varepsilon$};
+  \node[anchor=east,text=navy] at (-.58,1) {$t=0$};
+  \node[anchor=east,text=rust] at (-.58,0) {$t=-1+\varepsilon$};
+\end{tikzpicture}
+\caption{Following the six angles across the end phase. The numbers in
+the circles are slots. Read each path downward. The angle $E+i$ advances
+to $E+i+\varepsilon=E+(-1+\varepsilon)+(i+1)$, so the slot changes
+on departure from the middle row.}
+\label{fig:harp-clock}
+\end{figure}
+
+By Lemma~\ref{lem:pipes-interpolation} we can include any prescribed
+finite set of phases, interpolating between successive ones. In
+particular we can make the largest phase increment arbitrarily small
+by prescribing a fine mesh. Reversing orientation reverses the list
+and interchanges the two letters at each angle. Thus we may use one
+trajectory with several clocks and with different choices of
+coordinates at the nodes. The samples stay fixed as we vary the
+finite request and the trajectory that meets it. A trajectory for a
+crown always means one for a list containing that crown.
+
+\subsection{Cuts and beats}\label{sub:harp-cuts}
+
+Let $n$ be the number of sectors, four at D and five at P. Index their
+colors $c_0,\ldots,c_{n-1}$ in standard sector order (\code{color\_at}),
+with indices modulo~$n$. Write $B_j$ for the boundary angle from
+sector $j$ to sector $j+1$ and put
+\[
+                        N_j=B_j-\tfrac32 .
+\]
+We call $N_j$ the normal of this boundary. A near contact of either
+adjacent color requires the direction to the neighbor to lie in the
+closed semicircle $[N_j,N_j+3]$, by Theorem~\ref{thm:crowns-sectors}.
+For a far contact the opposite direction must lie there. In fact for
+a color with sector $[A,B]$ the two endpoint conditions give the
+near interval
+\[
+                       [B-\tfrac32,A+\tfrac32]
+\]
+and its translate by~$3$ for far. Since $0<B-A<3$, these two intervals
+are separated by a positive distance. Taking the minimum over the
+colors, we obtain a uniform positive lower bound at this crown for the
+separation of oppositely signed contacts of the same color.
+
+Use the clock with $E=N_0$. A \emph{cut} is a phase at which all six
+readings are regular and no normal occurs. These phases form a dense
+open set. By the Clean Arc Rule (Lemma~\ref{lem:local-clean}) and
+Theorem~\ref{thm:crowns-pairs}, every one of the six neighbors at
+a cut has multiplicity at most two. Hence all six pipes are quiet
+and both letters at each slot are its regular reading. The
+record of a cut, called a \emph{Cut}, will be a vertex
+of our graph. It is a pair $(z,x)$ consisting of
+\begin{itemize}
+\item the \emph{pose} $z$, where $z[j]$ is the slot immediately
+preceding $N_j$ in angular order, and
+\item the six quiet pipes $x[i]$ in slot order.
+\end{itemize}
+In particular $z[0]=0$. The normals need not be in distinct gaps
+between slots.
+
+At \emph{every} phase, including a cut, form a \emph{beat}, the arc of
+the graph at this phase. We label it with the six pipes in slot order
+(\code{tune}) and the bits $b[j]$ (\code{crossed}) indicating which
+normals $N_j$ occur at this phase.
+
+To specify its endpoints, take cuts approaching the beat from the
+left with all six \emph{prescribed} left letters of the beat, and
+similarly on the right with the right letters. Synchronization in
+Section~\ref{sec:pipes} supplies simultaneous regular readings arbitrarily
+close on the specified side. These persist on open intervals, so we
+can avoid the finitely many normal phases. The resulting records are
+what we mean by the Cuts just before and just after the beat. We will
+show that the normal positions and prescribed pipe data determine
+both records. We make no assertion
+that all nearby cuts on one side give the same record.
+
+The pose just before the beat uses the slot numbering at the beat.
+Each normal crossed by a moving
+slot has that slot as its predecessor just before the crossing and the
+previous slot as its predecessor just afterwards, in the old numbering.
+The whole numbering advances by $b[0]$. Thus the pose changes by
+\begin{equation}\label{eq:harp-advance}
+                  z'[j]=z[j]-b[j]+b[0]\pmod 6 .
+\end{equation}
+
+We can also recover the quiet pipes at these cuts directly from the
+beat. For a beat pipe $p$ with left letter $L$, the left pointer in
+\code{Effect} gives the quiet pipe with both letters $L$ and near set
+$L\cap\code{near}(p)$. In fact the colors of $L$ shared with the crown
+give contacts at the realizing cuts, hence also at the beat by
+closedness. Their signs agree for sufficiently close cuts by the
+separation bound above. The right pointer works in the same way. In
+the table $Q$ of Section~\ref{sec:squares} quiet pipes have no tokens
+and both heat bits off, so the letters and near set determine the index
+uniquely. These observations prove that the two Cuts are well-defined.
+For a pipe at a cut both pointers are to the pipe itself, and the beat
+there is a loop at the recorded Cut.
+
+\begin{proposition}[Harp Invariant]\label{prop:harp-invariant}
+For either crown type, the graph \code{Harp} constructed from a valid
+Source contains the Cut of every cut phase at every such crown, in
+every standardization, and contains its beat at every phase as an arc
+between the specified Cuts. At each such crown the beats along any
+sufficiently fine trajectory for that crown containing all its
+normal phases form a closed walk in this graph.
+\end{proposition}
+
+\begin{proof}
+We verify the enumeration in \code{Harp::new} and then the matching
+of successive arcs.
+
+\paragraph{Possible poses.}
+Choose lifts beginning
+with $N_0$ and append $N_n=N_0+6$. The differences $N_{j+1}-N_j$
+are strictly between $0$ and $3$. Just before a beat with phase
+representative $t$, we have
+\[
+  u_j=\lfloor N_j-N_0-t\rfloor,\qquad z[j]=u_j\bmod 6 .
+\]
+This formula includes a normal exactly at the beat, since the cut
+is taken on the left. The differences $u_{j+1}-u_j$ are in
+$\{0,1,2,3\}$ and sum to $u_n-u_0=6$. These are precisely the differences
+of the pose entries taken modulo~$6$ with least nonnegative residues,
+so \code{good} accepts the pose. If two successive normals are crossed
+at the same phase, their separation is an integer, hence $1$ or $2$.
+Their preceding slots therefore differ modulo~$3$. This proves the
+additional test in \code{advance}, which then uses
+\eqref{eq:harp-advance} and checks the new pose by \code{good}.
+
+\paragraph{Choosing the six pipes.}
+For an active pipe, \code{sh} intersects the crown palette with the
+neighbor palette. For a quiet pipe it intersects the crown palette
+with the union of the letters. Among the resulting colors, \code{geom}
+uses \code{near} to identify the near contacts and treats the rest as far. At a beat
+the slots in $[N_j,N_j+3]$ are precisely
+\[
+                  z[j]+1-b[j],\ \ldots,\ z[j]+3\pmod 6 .
+\]
+In particular both endpoints are included when $b[j]=1$. For a cut
+the same rule applies with all bits zero. For each adjacent pair of
+colors the test uses this range for a near contact and applies it to
+the opposite slot for a far contact.
+
+The routine \code{sext} chooses one pipe from each of six masks in
+order. At slot $i$ it intersects the mask with the allowed successors
+of the pipes already chosen at slots $j<i$, using gap $2(i-j)$.
+Source validity guarantees these pairs, and also the separate test of
+each pipe against itself at gap zero. To enumerate Cuts the code tries
+all poses with $z[0]=0$ that pass \code{good}. The masks require the
+two pointers to be the pipe itself and apply the geometry test at the
+cut. Hence all actual Cuts occur in \code{node} with indices in
+\code{index}.
+
+For beats the code tries every crossing mask that passes
+\code{advance}. It applies the geometry test at the beat and to both
+quiet pointers in the respective adjacent poses, using slot $i+b[0]$
+modulo~$6$ on the right. After \code{sext}, it looks up the two Cuts,
+rotating the right array forward by $b[0]$. Both lookups succeed for
+an actual beat, placing it in \code{out} at its source.
+
+\paragraph{Matching the endpoints.}
+Between consecutive beats of the trajectory there is no
+intervening normal phase. Thus their intermediate poses agree. The
+letters agree by interpolation, and for a sufficiently small maximum
+increment the signs agree by the positive separation bound. The quiet
+pipe indices therefore agree as well, including across the end of the
+clock with the indicated rotation. This gives the closed walk.
+\end{proof}
+
+\subsection{Charging occurrences to tokens}\label{sub:harp-charge}
+
+The graph so far checks each transition locally. We next give bounds
+on certain occurrences over the \emph{whole} circle, regardless of how
+many phases a trajectory uses.
+
+For an active pipe $p$ let $\code{wall}(p)$ consist of the boundaries
+$j$ for which both $c_j,c_{j+1}$ contact the neighbor and their signs
+are opposite. In the code the neighbor must have both colors and
+exactly one must be near. The set is empty for a quiet pipe.
+For each boundary there is \emph{at most one angle} at which it occurs
+in a wall, by Seam Pinning (Corollary~\ref{cor:crowns-pinning}).
+Two distinct unit circles cannot both contain a seam of the two colors
+through the crown.
+
+For a second kind of bound fix an active edge from our crown $u$ to a
+node $v$. At each angle at $u$ look in the \emph{same direction} at $v$.
+Suppose that whenever a particular event occurs at $u$, the pipe in
+that direction at $v$ spends at least one of two given tokens. Then
+the event occurs at most twice, since $v$ can spend each token only
+once. The node $v$ stays fixed while the direction varies. Our events
+come in complementary pairs, so an occurrence of one will supply
+just such a fixed edge for counting occurrences of the other.
+
+An \emph{icon} is a triple consisting of a diagonal in the cyclic
+sector order and an outside color, or the complement of such a triple
+in the six colors. In the indexing of \code{triple}, complementary
+icons have consecutive indices $2j,2j+1$. At D the list, starting at
+index zero, is
+\[
+                      ACE,\quad BDF,\quad ACF,\quad BDE .
+\]
+At P the even-indexed triples are $\{F,c_j,c_{j+2}\}$ for
+$0\leq j<5$. In both lists every icon occurs once.
+
+We say a pipe $p$ \emph{hits} icon $k$ if it satisfies \code{pay}
+for this icon. The predicate selects active pipes with empty wall for
+which the neighbor palette contains the triple $X$ of the icon. The
+following additional conditions complete the definition.
+\begin{itemize}
+\item At a neighbor of type T there is no further condition. At a
+neighbor of type S its blocker must not be contained in $X$.
+\item If the neighbor is a crown and our type is P, some heat bit
+here must be set and at least one of our two letters must contain a
+color outside $X$.
+\item If the neighbor is a crown and our type is D, the spine number
+must be $30$, or it must be $29$ with both heat bits here off.
+\end{itemize}
+At a neighbor of type T or S the condition on $X$ is precisely that
+it be live there, as in the Queen test of Section~\ref{sec:book}.
+At crown neighbors we have selected particular occurrences to count.
+For example, the numbers $29,30$ refer to the following representatives
+in the zero-based order of \code{spines}. Both ends have type D, with
+sector orders $ABCD$ and $AECF$, so they share the diagonal $AC$.
+The near set is $A$, and the letters change from $E$ to $F$ at the
+first end and from $B$ to $D$ at the second. What distinguishes
+the records is the behavior at the two offsets $-1,+1$ from the
+edge direction at each end. By the first heat rule of
+Section~\ref{sub:pipes-tokens}, the bits record whether regular
+readings of the other diagonal accumulate at these offsets, $BD$ at
+the first end and $EF$ at the second. In that offset order they are
+\[
+\begin{array}{c@{\qquad}cc}
+ \text{Spine}& ABCD & AECF\\ \hline
+ 29 & (0,0)&(1,1)\\
+ 30 & (0,1)&(0,1) .
+\end{array}
+\]
+Thus the test at D admits both ends of spine $30$ and singles out the
+end with no heat on spine $29$, subject always to the wall and palette
+conditions. The crucial property of the selection is the following
+bound, verified using the Rays of Section~\ref{sub:book-rays}.
+
+\begin{lemma}[Charge Lemma]\label{lem:harp-charge}
+At any crown, if two complementary icons both have hits, then each
+of them is hit at no more than two distinct angles.
+\end{lemma}
+
+\begin{proof}
+We first justify the conditional upper bounds in
+\code{Charge.max[p][k]}. The condition is that pipe $p$ occurs at
+the crown. The bound is on the total number of angles hitting $k$ at
+this crown. The initial value $10$ denotes infinity.
+
+Consider any assignment to this cell in \code{Charge::init}. It uses
+a spine, one side $r$ of the appropriate type, and an element $g$ of
+the signature stabilizer taking that side's pivot to $p$. Fix one
+occurrence of $p$ on an edge $uv$ from our crown $u$. By the
+linked-pipe description in
+Section~\ref{sec:book}, we can view the corresponding active edge as
+this spine with our node on side $r$ and with $g$ taking side
+coordinates to ours. Keep this view fixed.
+
+For every Ray in the list for the spine, the routine tests whether
+its pipe on side $r$, transformed by $g$, hits $k$. When it does,
+we put the set of tokens \emph{spent} by $v$ at that Ray into a family
+$\mathcal F$, always using the same coordinates at $v$. By Lemma~\ref{lem:book-rays}, for every actual angle
+hitting $k$ the corresponding token set occurs in $\mathcal F$.
+
+A set of $m$ tokens meeting all members of $\mathcal F$ gives a bound
+of $m$ on the number of hit angles. Indeed, assign to each such angle
+one of these tokens spent in that direction at $v$. Distinct angles
+remain distinct at that node, so by Lemma~\ref{lem:pipes-tokens} this
+assignment is injective. This also explains why repeated copies of
+the same Ray need not be listed.
+
+\paragraph{The finite check.}
+Whenever \code{cover} returns a value below $10$, a set of at most
+that size meeting every member exists. For the empty family the routine returns
+zero. Otherwise it tries each token of the first member, removes all
+members met by it and recurses on the shorter list. It takes the
+minimum of one plus the recursive value over these choices, returning
+$10$ if there is no choice. Induction proves the assertion. Capping
+the result at $10$ is valid with our convention. Thus each assignment
+to the table cell gives a valid upper bound, even if a later assignment
+overwrites it.
+
+The final assertion in \code{Charge::init} checks, for every $p$
+and every icon hit by $p$, that the entry for $p$ and the complementary
+icon is at most two. This check succeeds for both crown types when
+\code{start} in \code{schedule.rs} uses the Source of
+Proposition~\ref{prop:book-source} (Appendix~\ref{sec:verification}).
+Applying the checked bound first at a hit of one icon and then at a
+hit of the other proves the lemma.
+\end{proof}
+
+\subsection{Profiles and their locations}\label{sub:harp-profiles}
+
+For each complementary pair we can now make one of six choices.
+If one icon has no hits we may declare the other \emph{free}, allowing
+it any number of hits and requiring zero for the first. There are two
+such choices, both available if neither icon has a hit. If both have
+hits we declare neither free and record their two counts, which by
+Lemma~\ref{lem:harp-charge} belong to $\{1,2\}^2$. A \emph{free choice}
+at a crown specifies the free icons for all pairs in this manner.
+
+It matters that we keep \emph{every} valid choice. Suppose, for
+example, that at a crown of type D the free triples are $ACE$ and
+$ACF$. They have the diagonal $AC$ in common. If $ACE$ has no hit,
+then neither does $BDF$, its complement, and we may replace $ACE$ by
+$BDF$ in our free choice. Now $BDF$ and $ACF$ share only $F$. Similarly,
+replacing an unhit $ACF$ by $BDE$ would leave only $E$ in common
+with $ACE$. No change of coordinates can restore the size of the intersection.
+In the Free Hit Lemma (Lemma~\ref{lem:knots-hit}) the final tables
+will require two common colors for every valid choice. This will
+force hits of both free triples, although the definition imposes no
+positive lower bound on either count.
+
+To record the bounded occurrences, use a separate \emph{lane} for
+each icon, indexed by its number. The subsequent lanes are for walls.
+At P there is one for each boundary $j$, numbered $10+j$. At D there
+are two, grouped by the parity of the boundary, with lane number
+$4+((j+1)\bmod 2)$ for boundary $j$.
+
+Each hit or wall bit of a pipe contributes one \emph{atom} to the
+corresponding lane. An atom consists of the lane and a further label
+specified by \code{emblem}, using the pipe data to distinguish
+occurrences within the lane. For instance, the label of a hit
+includes the near colors in the triple, and that of a wall bit
+includes the two letters of the pipe. We need only that the labels
+are fixed by this rule and transform as checked below. Identical atoms on one
+pipe are merged. The structure \code{Ink} assigns identifiers to
+the resulting atoms and lists those of each pipe in \code{mark}.
+
+\begin{definition}\label{def:harp-profile}
+Fix a free choice at a crown. A \emph{landmark} is an occurrence at
+an angle of an atom in a lane other than a free icon lane. The
+\emph{profile} is the mask of free icons together with the multiset
+of atoms of all landmarks. Relative to a cut we can also attach to
+each landmark a \emph{location}, the slot immediately preceding its
+angle at that cut.
+\end{definition}
+
+All landmarks are on active pipes, so none has the phase of a cut.
+The location is therefore unambiguous. There are at most two landmarks
+per lane, by the Charge Lemma for icons and by uniqueness for each
+boundary in a wall. Two landmarks of the same atom must have distinct
+angles since duplicates on a single pipe were merged. Thus we can
+require a trajectory to include every landmark phase.
+
+For example, suppose an atom in a non-free lane occurs twice.
+At a given cut the two angles may lie in the same open sextant or
+in different sextants. The profile counts the atom twice in either
+case. Recording the locations as well will let us follow the two
+occurrences as the slots pass them (Section~\ref{sec:sheets}).
+
+\paragraph{Encoding the multiset.}
+The array \code{Places} stores the multiset with locations. Each lane
+has two bytes, in nonincreasing order. A blank is zero and an occupied
+byte is $8a+i$, where $a$ is the one-based code of the atom within
+the lane and $i$ its location. The check $a<32$ and the range
+$0\leq i\leq5$ ensure the byte suffices. The operation \code{erase}
+sets the low three bits to zero, preserving order and giving the
+multiset for the profile.
+
+The operation \code{plus} takes the multiset sum whenever the combined
+counts fit. Indeed, for bytes $(x,s)$ and $(y,t)$ in one lane, the
+larger output byte is $\max(x,y)$. The smaller is the bitwise OR of
+$\min(x,y),s,t$. At most one of these is nonzero if there are at most
+two entries altogether, so this gives exactly the remaining entry
+or a blank.
+
+\subsection{Changes of standardization}\label{sub:harp-turn}
+
+To enumerate profiles in Section~\ref{sec:worlds} we will be able to
+choose coordinates suited to a given cut and then change coordinates
+to compare profiles. Under reflection
+the gap from slot $i$ to slot $i+1$ maps to a gap starting at the
+image of $i+1$. This affects how we transport locations.
+
+\begin{lemma}[Turning]\label{lem:harp-turn}
+For every element $g$ of the signature stabilizer, \code{Turn} gives
+the Cut, free choice, profile and multiset of landmarks with locations
+in the transformed coordinates. In particular it transports hits
+exactly under the induced permutation of icons.
+\end{lemma}
+
+\begin{proof}
+The color action takes boundary $j$ to the boundary starting with
+$g(c_j)$ if orientation is preserved, and with $g(c_{j+1})$ if it
+is reversed. This is \code{seam(j)}. In the latter case the new normal
+is opposite to the reflected image of the old normal, since we subtract
+$90^\circ$ from the boundary angle in each orientation. This extra
+half-turn preserves the phase, so a cut remains a cut.
+
+For some offset $o$ modulo~$6$, the slot and location maps at the cut
+are respectively
+\[
+\begin{array}{c|cc}
+ &\text{slot }i &\text{location }i\\ \hline
+ \text{orientation preserved} &o+i&o+i\\
+ \text{orientation reversed} &o-i&o-i-1 .
+\end{array}
+\]
+Indeed a reflected gap between slots $i$ and $i+1$ starts at the image
+of slot $i+1$. For the new pose apply the location map to $z[j]$,
+adding $3$ modulo~$6$ in the reversing case to account for the
+opposite normal, and put the result at \code{seam(j)}. This determines
+$o$ uniquely by requiring the new entry at zero to be zero. Applying
+$g$ to the pipes and placing them by the slot map gives the transformed
+Cut. The array \code{Turn.slot} stores the \emph{location} map for
+each original Cut.
+
+The permutation of colors preserves the list of icons as a set
+and commutes with taking complements. It therefore permutes the
+icon lanes, and \code{seam} permutes the wall lanes. At D the induced
+map on boundary parities commutes with switching the two parities,
+so the opposite-parity numbering gives the same permutation on lane
+offsets.
+
+Finally, each atom occurs on a table pipe by construction. The code
+assigns it an image from the transformed pipe in the prescribed lane.
+After all assignments, it checks for \emph{every} table pipe that
+the multiset of images of its atoms equals the multiset on the
+transformed pipe. Consequently even repeated assignments of an image
+cause no ambiguity for the transport we require. An icon is hit
+exactly when its lane has an atom on the pipe, so free choices
+transport with the icon lanes. All landmarks contributed by one pipe
+occurrence have the same location. The multiset check at each pipe
+therefore proves both the profile transformation and, using the
+location map, the transformation of \code{Places} at each cut.
+\end{proof}

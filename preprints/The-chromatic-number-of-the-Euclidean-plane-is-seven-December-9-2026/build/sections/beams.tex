@@ -1,0 +1,520 @@
+\section{Opposite beams and the geometry of interfaces}\label{sec:beams}
+
+A blocker on the unit circle about \(x\) excludes all its colors from
+two opposite beams at \(x\). Suppose these beams together use just
+two colors. We will see that any interface between those colors
+near \(S(x)\) must follow the circle itself. At a point of multiplicity
+six this constrains which pairs can occupy opposite beams, since the
+other interfaces must still connect the colors on either side of
+the circle. These restrictions enter the local model of
+Section~\ref{sec:fan} and the exclusion of multiplicity six in
+Section~\ref{sec:six}.
+
+\subsection{Tangent directions and binary beams}
+
+For \(a\in M_x\), a \emph{tangent} of \(a\) at \(x\) is a limit of
+\((z-x)/|z-x|\) as \(z\in H_a\setminus\{x\}\) tends to \(x\).
+These directions form a nonempty closed subset of the unit circle,
+since \(H_a\) is the closure of its interior. We call \(a\) \emph{tame}
+at \(x\) if they lie in a closed semicircle.
+
+The points \(z\) here may come from many different components.
+Restricting \(z\) to the component of \(H_a\) through \(x\) gives the
+closed set of \emph{through tangents}. We call \(a\) \emph{through} at
+\(x\) if it has a through tangent, equivalently if this component is
+nontrivial. We call it \emph{solid} there if it has two noncollinear
+through tangents. If \(a\) has a contact with \(y\) at \(x\), then its
+through tangents at \(x\) lie in a closed semicircle. Indeed, the
+distances from the component to \(y\) all lie weakly on one side of
+\(1\) by Lemma~\ref{lem:local-straddle}. Taking first-order terms
+gives the same weak sign for the projections of all through tangents
+on \(x-y\).
+
+\begin{lemma}[One-sided taming]\label{lem:beams-taming}
+Let \(y\in S(x)\) and \(a\in M_x\cap M_y\). If a through tangent of
+\(a\) at \(y\) is transverse to \(S(x)\), then \(a\) is tame at \(x\).
+\end{lemma}
+
+\begin{proof}
+There is a point \(p\) in the component of \(H_a\) through \(y\)
+such that \(|p-x|-1\) has a strict sign. For every \(z\in H_a\)
+sufficiently near \(x\), the quantity \(|p-z|-1\) retains that sign.
+By straddling, \(|y-z|-1\) has the same weak sign. This places all
+tangents of \(a\) at \(x\) in a closed semicircle.
+\end{proof}
+
+Confinement to two colors on opposite beams does not by itself
+exhibit an interface. One beam could be entirely in one color and
+the opposite beam entirely in the other. We record this information
+in two graphs on \(M_x\), according to where the beams occur.
+For distinct \(a,b\in M_x\) write
+\begin{itemize}
+\item \(ab\in R_x\) if some opposite beams at \(x\) use only \(a,b\),
+with both colors occurring arbitrarily near \(x\) in their union,
+\item \(ab\in O_x\) if \(ab\in R_y\) for some \(y\in S(x)\).
+\end{itemize}
+At a hard point, opposite beams
+using only \(a,b\) already give \(ab\in R_x\), since they still need two
+colors after any shortening. Thus if a blocker leaves precisely \(a,b\)
+in the palette at \(x\), the beams perpendicular to a radius displaying
+it give \(ab\in R_x\).
+
+\begin{lemma}[Binary beam implications]\label{lem:beams-transfer}
+At any \(x\), the following implications hold.
+\begin{enumerate}
+\item If \(ab\in R_x\) and \(a\) is tame, then \(b\) is solid.
+If \(ab\in R_x\setminus E_x\), both colors are solid.
+\item If \(ab\in O_x\) and \(a\) is solid, then \(b\) is tame.
+\item Every pair blocker \(ab\in G_x\) belongs to \(O_x\). In this case,
+if \(a\) is through, then \(b\) is tame.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first implication choose a closed angular subinterval of
+positive length inside one of the beams and outside the semicircle
+containing the tangents of \(a\). At sufficiently small radii this
+subinterval uses only \(b\), by compactness. Together with \(x\) it
+gives a connected subset of \(H_b\) with noncollinear tangents.
+If \(ab\notin E_x\), shorten the two beams until the common locus
+is dust there. Each beam then uses only one color by dust
+nonseparation, and the colors must differ.
+
+For the second implication take \(y\in S(x)\) with \(ab\in R_y\).
+Solidity at \(x\) supplies a through tangent of \(a\) transverse to
+\(S(y)\). By Lemma~\ref{lem:beams-taming}, \(a\) is tame at \(y\).
+The first implication makes \(b\) solid at \(y\), so applying
+Lemma~\ref{lem:beams-taming} in the other direction gives tameness of
+\(b\) at \(x\).
+
+For a pair blocker, every point \(y\) of an open arc of regular
+palette \(ab\) on \(S(x)\) is hard and of multiplicity two by
+Section~\ref{sec:local}. Thus \(ab\in R_y\) throughout the arc.
+Given even one through tangent of \(a\) at \(x\), we can choose \(y\)
+on the arc so that this tangent is transverse to \(S(y)\). The same
+argument applies.
+\end{proof}
+
+The next result locates interfaces of a pair in \(R_x\). It will also
+allow us to recover \(x\) from an interface and the pair.
+
+\begin{lemma}[Probe Lemma]\label{lem:beams-probe}
+If \(ab\in R_x\), there is an open neighborhood \(U\) of \(S(x)\)
+in which \(H_a\cap H_b\) is dust off \(S(x)\). If also
+\(v\in S(x)\) and \(ab\in E_v\), there are nontrivial arcs of
+\(S(x)\) in both colors arbitrarily close to \(v\). In particular,
+for \(ab\in E_v\) there is at most one \(x\in S(v)\) with \(ab\in R_x\).
+\end{lemma}
+
+\begin{proof}
+For each \(y\in S(x)\), choose a line through \(x\) running into
+the two beams and transverse to \(S(y)\) at \(x\). For \(z\) sufficiently
+near \(y\), the circle \(S(z)\) still meets the line near \(x\). If
+\(z\notin S(x)\), the intersection is distinct from \(x\) and lies
+in one of the beams. Thus if \(a,b\) occur at \(z\), the pair is
+not live there. Lemma~\ref{lem:local-dust} and locality of dust
+give the first assertion.
+
+A nontrivial continuum in \(H_a\cap H_b\) contained in \(U\) must
+lie entirely on \(S(x)\). Otherwise its relatively open part off the
+circle would contain a nontrivial continuum. When \(ab\in E_v\), we can
+choose such continua arbitrarily close to \(v\), giving the stated arcs.
+For two candidate centers, witnesses sufficiently close to \(v\) would
+have to lie on both circles. Two distinct circles cannot share an arc.
+\end{proof}
+
+\subsection{Alternating walks}
+
+The implications of Lemma~\ref{lem:beams-transfer} carry solidity
+along a step in \(O_x\) followed by a step in \(R_x\). On a closed
+walk this still leaves open the possibility that none of the colors
+is solid. We will use unit steps to transport an interior point from
+one color to the next and back to a line through the starting vertex.
+Varying the intermediate lines gives an interval of possible return
+displacements. This turns scattered interior points accumulating at
+the vertex into a whole segment ending there.
+
+\begin{lemma}[Alternating Lemma]\label{lem:beams-alternating}
+On every closed walk of positive even length alternating between
+\(O_x\) and \(R_x\), all the colors visited are solid and tame at \(x\).
+\end{lemma}
+
+\begin{proof}
+Consider arrows between pairs of a point and a color, defined by
+\[
+ (v,a)\longrightarrow(w,b)
+ \quad\Longleftrightarrow\quad
+ w\in S(v),\quad a\in M_v,\quad ab\in R_w.
+\]
+We will prove that on any closed directed walk of positive length,
+each visited \((v,a)\) has \(a\) solid at \(v\). To see why this
+suffices, observe that each pair of steps \(a\,O_x\,b\,R_x\,c\) lifts to
+\[
+ (x,a)\longrightarrow(w,b)\longrightarrow(x,c)
+\]
+for a witness \(w\) to \(ab\in O_x\). Indeed \(ab\in R_w\) gives
+the first arrow and puts \(b\) in \(M_w\), as required for the
+second arrow. Starting at any desired color
+and traversing the alternating walk in the direction that starts
+with an \(O_x\)-edge gives solidity of that color. Tameness then
+follows across the \(O_x\)-edges by Lemma~\ref{lem:beams-transfer}.
+
+\emph{Transport along a step.}
+Write the directed walk as \((v_i,a_i)\), starting and ending at
+\((v_0,a_0)\), with steps \(d_i=v_{i+1}-v_i\). At each occurrence
+choose a line through \(v_i\) with unit direction \(u_i\) running into
+the two beams for the incoming arrow. Require it to be perpendicular
+to neither incident step. These are open choices. Use the same line
+and direction at the start and finish.
+
+For a displacement \(t u_i\) at the source, a displacement \(s u_{i+1}\)
+at the target keeps distance one precisely when
+\[
+ 2d_i\cdot(su_{i+1}-tu_i)+|su_{i+1}-tu_i|^2=0.
+\]
+The implicit function theorem gives a smooth map near zero with
+\(s(0)=0\) and
+\[
+ s'(0)=\frac{d_i\cdot u_i}{d_i\cdot u_{i+1}}\ne0.
+\]
+Small nonzero inputs give nonzero outputs. If the source point
+is interior to \(a_i\), the target point cannot have color \(a_i\).
+Its beam allows only \(a_i,a_{i+1}\), so it is interior to
+\(a_{i+1}\).
+
+There are \(a_0\)-interior points on the starting line arbitrarily
+close to \(v_0\). Approximate the predecessor of \(v_0\) by interior
+points of its designated color off \(S(v_0)\). They need not lie on
+the predecessor line. Their unit circles meet the starting line
+transversely near \(v_0\), away from \(v_0\) itself, and the same
+exclusion gives the assertion.
+
+\emph{Variation of the return map.}
+Traverse the walk twice, initially repeating the line choices.
+The return map \(F\) on the starting line now has positive derivative
+at zero, and the doubled walk has at least four steps. Vary all the
+intermediate lines independently in small closed angular intervals,
+even at repeated visits to the same point. Since the composition
+is finite, we can take the intervals and the initial displacement
+small enough that all intermediate nonzero displacements stay in
+their prescribed beams. The maps remain smooth on common small
+domains, with uniform Taylor estimates and \(F'(0)>0\).
+
+If two successive steps are nonparallel, there is an intermediate
+occurrence of such a bend in the doubled walk. Varying \(u_i\) there
+changes \(F'(0)\), since the only factor depending on \(u_i\) in
+the product of derivatives is
+\[
+ \frac{d_i\cdot u_i}{d_{i-1}\cdot u_i}.
+\]
+If all steps are parallel to one line, take that line as horizontal.
+The chosen lines are then nonvertical, so we can use signed horizontal
+displacements \(t,s\) as coordinates. A step of horizontal
+sign \(\epsilon\in\{-1,1\}\) from slope \(\alpha\) to slope \(\beta\)
+satisfies
+\[
+ 2\epsilon(s-t)+(s-t)^2+(\beta s-\alpha t)^2=0,
+ \qquad
+ s=t-\frac{\epsilon}{2}(\beta-\alpha)^2t^2+O(t^3).
+\]
+The quadratic coefficients add under composition, giving
+\(F(t)=t+A t^2+O(t^3)\). The mixed term
+between two consecutive intermediate slopes occurs in just their
+shared step, so \(A\) varies nontrivially.
+
+\emph{Filling a ray.}
+Take a ray of the starting line on which the specified interior
+accumulates at \(v_0\). The return maps preserve the ray near zero.
+In the case of a bend put \(z=-\log|t|\), and in the collinear case
+put \(z=1/|t|\). Thus \(z\to+\infty\) at the vertex. The limiting
+increment \(z(F(t))-z(t)\) is respectively \(-\log F'(0)\) or
+\(-\operatorname{sgn}(t)A\).
+In each case two parameter choices give different limits. Choose a
+closed interval \([r,s]\) of positive length strictly between these
+limits and entirely on one side of zero. By continuity along a path
+between the choices, every increment in \([r,s]\) is attainable from
+each sufficiently large \(z\).
+
+These moves preserve membership in the specified interior. The
+intervals \([nr,ns]\), \(n\ge1\), cover a tail in the direction of
+their common sign, since consecutive intervals eventually overlap.
+For positive increments we start once at a sufficiently large
+interior coordinate and reach every sufficiently large target. For
+negative increments, given any target above the threshold, start
+at an interior coordinate sufficiently far above it. In either case
+a total increment in \([nr,ns]\) can be realized in \(n\) equal steps,
+all intermediate coordinates staying above the threshold.
+
+Consequently a whole initial segment of the ray, excluding its
+vertex, is interior to \(a_0\). Adjoining \(v_0\) gives a through
+tangent. Since the starting line could be chosen in an open interval
+of directions, we obtain noncollinear through tangents, as required.
+\end{proof}
+
+\subsection{Exclusions at distance at most two}
+
+For noncollinear unit vectors \(p,q\), the point \(x+p+q\) misses
+every color of a regular reading at \(x+p\) on \(S(x)\). Indeed,
+its unit circle crosses the arc of that reading transversely.
+The same exclusion applies to a regular reading at \(x+q\).
+In particular \(G_x\) cannot contain
+complementary triples, since we could choose noncollinear radii
+displaying them.
+
+\begin{lemma}[Transversal Lemma]\label{lem:beams-transversal}
+If a set of colors \(P\) meets every member of \(G_x\), then
+\(\bigcap_{a\in P}H_a\) contains no nontrivial continuum in the
+closed ball of radius two about \(x\).
+\end{lemma}
+
+\begin{proof}
+For \(0<|z-x|<2\) write \(z=x+p+q\) with \(p,q\) unit vectors.
+We can choose them continuously by rotating \((z-x)/|z-x|\)
+through the angles \(\pm\arccos(|z-x|/2)\). If \(z\) belongs to
+all the indicated colors, both readings at \(x+p,x+q\) must be
+irregular by the preceding exclusion. The irregular directions form
+a nowhere dense set on the circle. Thus on any connected subset of
+this common locus in the punctured open ball both \(p\) and \(q\)
+are constant, and so is \(z\).
+
+A nontrivial continuum in the common locus in the closed ball
+cannot meet the punctured open ball. Otherwise its relatively open
+part there would contain a nontrivial continuum by
+Section~\ref{sub:local-dust}. The remaining set consists of the
+center and the boundary circle, separated by positive distance.
+The continuum must therefore lie on the circle and contain a
+nontrivial arc of points \(x+2u\) with \(|u|=1\). On the dense
+set of directions of this arc where \(x+u\) is regular on \(S(x)\),
+the two points \(x+u,x+2u\) have a common color. The contact condition
+is closed, so these outward contacts hold throughout the arc,
+contradicting Lemma~\ref{lem:local-no-burst}.
+\end{proof}
+
+In particular, if \(P\) is an edge of \(E_v\) or a blocker in
+\(G_v\), then for every \(x\in\{v\}\cup S(v)\) some member of \(G_x\)
+is disjoint from \(P\). In the first case we have nontrivial
+continua in the common locus arbitrarily near \(v\). In the second
+case we have a whole arc on \(S(v)\). Either gives a witness in
+the ball of Lemma~\ref{lem:beams-transversal}.
+
+\subsection{Bands and crossings}
+
+An interface near \(y\) gives a continuum of centers near \(y\).
+Straddling then excludes both interface colors in an open region
+near \(S(y)\) meeting every ray from \(y\) with at most one exception.
+We describe this region precisely to see when two such exclusions
+can coexist.
+
+For a nontrivial continuum \(K\) in the open unit disk about \(y\),
+define its
+\emph{band} by
+\[
+ \Delta(K)=\{z:\min_{k\in K}|z-k|<1<\max_{k\in K}|z-k|\}.
+\]
+For \(k\in K\), the circle \(S(k)\) meets each ray \(y+tu\),
+\(t\ge0\), \(|u|=1\), at the unique positive radius
+\[
+ t_k(u)=u\cdot(k-y)+
+ \sqrt{1-|k-y|^2+\bigl(u\cdot(k-y)\bigr)^2}.
+\]
+Let \(l(u)\) and \(h(u)\) be the minimum and maximum of these radii
+over \(K\). Both are continuous by compactness. Since \(y\) is inside
+every disk, the band on this ray is exactly the open interval
+\(l(u)<t<h(u)\). Its \emph{median} is the curve of radius \((l(u)+h(u))/2\).
+As \(K\) shrinks to \(y\), both extreme radii tend uniformly to \(1\).
+
+A zero-width section gives a point at unit distance from every
+\(k\in K\), called a \emph{pinch}. There is at most one such point,
+since otherwise \(K\) would lie on two distinct unit circles.
+Figure~\ref{fig:beams-pinch} illustrates the case of a pinch. The
+directions of positive width form a connected set, so the band is
+connected by its radial intervals and their midpoints. Its closure
+contains the median and every \(S(k)\), including any pinch by
+continuity of the extremes.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=2.75, line join=round, line cap=round,
+                     every node/.style={font=\small}]
+  \coordinate (x) at (1,0);
+  \coordinate (y) at (0,0);
+  \coordinate (lo) at (120:0.7016061172);
+  \coordinate (hi) at (120:1.2235694471);
+  \coordinate (mid) at ($(lo)!.5!(hi)$);
+  \path[draw=teal,fill=teal!15,even odd rule,line width=.75pt]
+    (x) arc[start angle=-18,end angle=162,radius=1]
+        arc[start angle=162,end angle=198,radius=2]
+        arc[start angle=198,end angle=378,radius=1] -- cycle
+    (x) arc[start angle=-18,end angle=-162,radius=1]
+        arc[start angle=162,end angle=18,radius=1] -- cycle;
+  \draw[navy,densely dashed] (y) circle[radius=1];
+  \draw[very thick,rust] ($(x)+(162:1)$)
+    arc[start angle=162,end angle=198,radius=1];
+  \draw[ink,thin] (y) -- (120:1.405);
+  \draw[ink,line width=1.1pt] (lo) -- (hi);
+  \fill[ink] (y) circle[radius=.022] node[below left] {\(y\)};
+  \fill[ink] (x) circle[radius=.022] node[right] {\(x\)};
+  \fill[ink] (lo) circle[radius=.017] node[left=2pt] {\(l(u)\)};
+  \fill[ink] (hi) circle[radius=.017] node[left=2pt] {\(h(u)\)};
+  \fill[ink] (mid) circle[radius=.021];
+  \node[anchor=west,rust] at (.075,.18) {\(K\)};
+  \node[teal] at (.06,-1.15) {\(\Delta(K)\)};
+  \node[navy,anchor=east] at (-.37,-.64) {\(S(y)\)};
+  \node[anchor=west] at (120:1.405) {\(u\)};
+\end{tikzpicture}
+\caption{A band with a pinch at \(x\). Here \(K\) is an arc of
+\(S(x)\) through \(y\), so every unit circle centered on \(K\) passes
+through \(x\). The marked radial section of the shaded band has its
+midpoint on the median. The dashed circle is one of the circles
+\(S(k)\), since \(y\in K\). By straddling, every color covering
+\(K\) is absent throughout the shaded open band.}
+\label{fig:beams-pinch}
+\end{figure}
+
+\begin{lemma}[Crossing Lemma]\label{lem:beams-crossing}
+Let \(y,z\in S(x)\) be distinct and nonantipodal. Suppose \(P\in E_y\)
+and \(Q\) is either an edge of \(E_z\) or a singleton \(\{c\}\)
+with \(c\in M_z\).
+If \(M_x\subseteq P\cup Q\), then \(M_x=P\cup Q\) has size four.
+Moreover \(P,Q\) are blockers at \(x\) occurring as regular palettes
+on \(S(x)\) arbitrarily near \(y,z\), respectively.
+\end{lemma}
+
+\begin{proof}
+Choose nontrivial continua \(K_i\) tending to \(y\) in all the colors
+of \(P\), and \(D_j\) tending to \(z\) in all the colors of \(Q\).
+For a singleton take closed disks in the color interior, using
+regular closedness. Choose an open ball \(U\) about \(x\) using only
+colors of \(M_x\), with closure missing \(y,z\) and the other
+intersection of \(S(y)\) and \(S(z)\).
+The bands \(\Delta(K_i)\) and \(\Delta(D_j)\)
+cannot overlap in \(U\), since straddling there would exclude all
+colors of \(P\cup Q\).
+
+Nevertheless, for all sufficiently large \(i,j\) their medians
+intersect in \(U\). Indeed, take a short closed arc of \(S(z)\) in
+\(U\) crossing \(S(y)\) transversely at \(x\). Its endpoints have
+radii about \(y\) strictly below and strictly above \(1\). On the same
+interval of directions about \(z\), the median for \(D_j\) is
+uniformly close to this arc. At its endpoints the radii about \(y\)
+are still strictly below and strictly above the corresponding median
+radii for \(K_i\). Continuity gives the intersection.
+
+Every intersection in \(U\) is a pinch of both bands. Indeed, each
+median lies in the closure of its own band, so cannot enter the other
+open band in \(U\), and only at a pinch does a median leave its own
+open band. Fixing \(i\) and varying \(j\), and then fixing \(j\) and
+varying \(i\), shows by uniqueness that all sufficiently late bands
+have the very same pinch. By convergence it belongs to both limiting
+circles and hence equals \(x\).
+
+It follows that all sufficiently late continua lie on \(S(x)\),
+ruling out the singleton case. Their arcs give regular readings
+containing \(P\) and \(Q\), respectively. These are blockers by
+Lemma~\ref{lem:local-clean}. Since a blocker requires two further
+colors at the center, \(4\le m(x)\le |P\cup Q|\le4\).
+Thus the readings have size two and equal \(P,Q\) as claimed.
+\end{proof}
+
+\subsection{Connectivity at a sixfold point}
+
+Suppose now that \(m(x)=6\). By the Live Graph Lemma the complement
+of the pair blockers on \(M_x\) remains connected after deleting
+any one color. We will prove the same conclusion for the
+complement \(L\) of \(R_x\) on the six colors. We also need a
+restriction on \(L\) after deleting both colors of an interface
+edge. Two observations reduce these questions to finding paths
+near \(S(x)\) that avoid the deleted colors.
+
+First, by the Probe Lemma there is a common open neighborhood \(U\)
+of \(S(x)\) in which all pairs of \(R_x\) have dust intersection off
+the circle. In any connected open subset of \(U\setminus S(x)\),
+the colors used induce a connected subgraph of \(L\). Indeed,
+the connected graph on those colors given by dust nonseparation in
+Section~\ref{sec:local} is a subgraph of \(L\).
+
+Second, any path uniformly close enough to a parametrized
+\(140^\circ\) arc of \(S(x)\) uses at least three colors. For each
+point of the arc one endpoint is at angular separation at least
+\(70^\circ\), hence at distance strictly greater than one with a
+uniform margin. On the nearby path, continuity therefore gives a
+unit partner for every point. If the path used only two colors,
+a point with both would violate liveness at multiplicity two.
+Singleton palettes everywhere on a connected path would give one
+constant color, also impossible.
+
+Thus a connected open region in \(U\setminus S(x)\) containing
+such a path gives a connected subgraph of \(L\) on at least three
+colors. To exclude one color from the region we use a stroke.
+To exclude two together we use the band of a continuum they share.
+
+\begin{lemma}[Annulus Lemma]\label{lem:beams-annulus}
+At a sixfold point \(x\), the graph \(L\) is connected and has no
+cut vertex.
+\end{lemma}
+
+\begin{proof}
+If deleting \(d\) leaves a disconnected graph, some component on the
+five remaining vertices has size at most two. Choose \(c\) in it.
+The common locus of the other five colors besides \(c\) is dust
+by Lemma~\ref{lem:local-fourfold}. The Stroke Rule
+(Lemma~\ref{lem:local-stroke}) gives \(d\)-interior points \(p\)
+arbitrarily close to \(x\) hit by strokes of \(c\). Equivalently,
+the \(d\)-stroke \(S(p)\) meets the interior of \(c\).
+
+Since \(p\ne x\), deleting \(S(x)\) from \(S(p)\) leaves two open
+arcs, each of angular length tending to \(180^\circ\) as \(p\to x\).
+For \(p\) close enough each contains a path of the kind just
+considered. Each arc lies in a connected open region off \(S(x)\)
+in the chosen neighborhood avoiding \(d\), by stroke avoidance.
+Hence its region uses at least three colors, all in one component
+of \(L-d\). Neither arc can meet the interior of \(c\), a contradiction
+since the stroke meets that open set and only two points were removed.
+Thus every vertex deletion leaves a connected graph, which gives
+both assertions.
+\end{proof}
+
+\begin{lemma}[Band Lemma]\label{lem:beams-band}
+At a sixfold point \(x\), for every \(ab\in E_x\), the graph
+\(L-\{a,b\}\) has a component of size at least three. If \(c\) is
+isolated in this graph and \(ac\) is a blocker at \(x\), then \(c\)
+is tame at \(x\).
+\end{lemma}
+
+\begin{proof}
+Choose a nontrivial continuum \(K\) in \(H_a\cap H_b\) sufficiently
+near \(x\). Its band lies in the chosen neighborhood of \(S(x)\)
+and excludes both \(a\) and \(b\). We first find a long path in the
+band off \(S(x)\).
+
+Take \(k\in K\setminus\{x\}\). The circle \(S(k)\) lies in the
+closure of the band. The directions from \(x\) to the two
+intersections with \(S(x)\) make angles \(\pm\arccos(|k-x|/2)\)
+with \(k-x\). Thus both open arcs off \(S(x)\) span nearly
+\(180^\circ\) about \(x\), and at least one avoids the possible
+pinch direction. On that arc take a compact subarc parametrized
+by \(140^\circ\) of directions about \(x\). Interpolate
+the radii a small positive fraction of the way toward the median.
+Every section used has positive width, so the resulting path lies
+in the open band and by compactness stays off \(S(x)\) for a small
+enough fraction. It is uniformly close to the corresponding arc of
+\(S(x)\). The open component of \(\Delta(K)\setminus S(x)\)
+containing it thus gives at least three colors in one component of
+\(L-\{a,b\}\).
+
+Now suppose \(c\) is isolated and \(ac\in G_x\). A neighborhood
+of a regular reading of \(ac\) on \(S(x)\) uses only \(a,c\).
+For \(K\) sufficiently near \(x\), the band meets this neighborhood,
+since its radii converge uniformly to \(1\) and at most one direction
+is pinched. There it must use \(c\). It also uses other colors by
+the first part, so connectedness gives a point \(v\) of the open
+band having \(c\) and another color. Such a point must lie on
+\(S(x)\). Otherwise a small open ball in the band off that circle
+would give a connected subgraph of \(L-\{a,b\}\) containing the
+isolated color \(c\) and a second color. In a small ball about \(v\)
+contained in the band, the two
+open sides of the circle are connected. At least one meets the
+interior of \(c\), since \(v\in H_c\). By isolation that side uses
+only \(c\). This gives a through tangent of \(c\) at \(v\) transverse
+to \(S(x)\), and Lemma~\ref{lem:beams-taming} gives tameness at \(x\).
+\end{proof}

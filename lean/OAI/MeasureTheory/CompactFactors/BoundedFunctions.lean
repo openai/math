@@ -1,4 +1,8 @@
-import OAI.MeasureTheory.CompactFactors.Kernels
+module
+
+public import OAI.MeasureTheory.CompactFactors.Kernels
+
+@[expose] public section
 
 namespace OAI
 

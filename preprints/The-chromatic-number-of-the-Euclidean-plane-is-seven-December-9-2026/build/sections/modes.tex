@@ -1,0 +1,435 @@
+\section{Response modes and the construction of two holes}\label{sec:modes}
+
+Assume now that there are no wheels and no double roots. We have
+lost the testing triangles of Section~\ref{sec:pockets}. In their
+place we use the wound faces of the skeleton, which occur arbitrarily
+far out by the Sea Theorem (Theorem~\ref{thm:sea-wound}).
+
+From each such face we will obtain three nearby points in the physical
+plane and a triple $T$ of colors. Every dangerous position for $T$
+will have distance greater than $0.72$ from at least two of these
+points. Thus the region covered by at least two of the three open
+disks of radius $0.72$ will avoid danger even in its closure. To make
+it a hole we will also need an angle on the closed exterior that
+separates points of opposite angle by a uniform margin beyond one.
+
+\subsection{Charge and cancellation of conflicts}\label{sub:modes-charge}
+
+Use the sampled map of Section~\ref{sec:tiles}, with its comparison $b$
+and $0<\delta<10^{-5}$. Fix a cyclic order on each triple of colors.
+The \emph{charge} $\epsilon_z$ of a junction $z$ is $+1$ if its colors,
+read counterclockwise, have the chosen cyclic order, and $-1$ otherwise.
+For a finite set $A$ of junctions write $q(A)=\sum_{z\in A}\epsilon_z$.
+The ends of a pure band have opposite charges. Indeed the same two tiles
+border the band all along it, and the outgoing directions along the band
+at its ends induce opposite orders on these two sides. The third color
+is the same at both ends.
+
+Let $F$ be a wound face. Sum the positively oriented boundaries of all
+triangles of the dual map $M$ whose interiors lie in $F$, including
+those in regions filled in when taking the second trunk in
+Section~\ref{sec:skeleton}. This sum is
+finite by boundedness and local finiteness. After reading labels, it gives
+the circulation around $F$, since internal sides cancel and the boundary
+walk counts each incidence. The triangles correspond to whole systems of
+junctions. Indeed the dual edge across a pure band was deleted before
+taking the second trunk, so passage across it stays in $F$. The orientation
+of a triangle reads the labels in the cyclic order at its junction.
+Hence each system contributes its total charge times the oriented
+boundary of its label triple. Since the circulation is nonzero, at least
+one system $\mathcal S$ has $q(\mathcal S)\ne0$. Fix such a system and
+write $T$ for its triple.
+
+At a junction $z\in\mathcal S$, let $\sigma_i(z)$ be its stamp of color
+$i\in T$. For a post token $t$ of color $i$ we can test the bit
+$b(t,\sigma_i(z))$, using any representative of the stamp. We would like this
+test to give the same result at both ends of each post-edge within $T$,
+using the matching stamp at each end. A conflict can prevent this even
+for an edge joining distinct colors.
+
+To restore agreement across distinct-color edges we will combine
+tests at nearby junctions with signs, so that conflicts cancel.
+Across an AA step the resulting tests may still change. We will
+select three tests in such a way that, for tokens outside pockets,
+the two endpoints of any AA step give zero on at least two of the
+\emph{same} tests. This will control the distance from all three
+vertices of a pod at once.
+
+Join two junctions across their band whenever the band has a conflict
+with some post-edge of its color pair. By Through Immunity
+(Lemma~\ref{lem:tiles-immunity}), every such band is pure, and it lies
+with its authenticators in one of the disjoint patches around the dust.
+Call the resulting components in $\mathcal S$ \emph{clusters}. Fix one
+authenticator at each junction. Bands meeting at a junction must use the
+same patch if both have conflicts. Thus a nonsingleton cluster and its
+chosen authenticators lie in a single patch. In particular, for each $i$,
+the comparison of $\sigma_i(z)$ against any fixed firm post token of color $i$
+is constant on each cluster.
+
+A \emph{probe} is a cluster $P$ of nonzero charge. The \emph{response}
+of a post token $t$ of color $i\in T$ is the function on probes given by
+\begin{equation}\label{eq:modes-response}
+ f_t(P)=\frac{1}{q(P)}\sum_{z\in P}\epsilon_z\,b(t,\sigma_i(z)).
+\end{equation}
+We do not assume that this signed average is a bit. When all the
+comparisons agree, the response is exactly their common value.
+
+\begin{lemma}\label{lem:modes-cancel}
+If a post-edge joins tokens $t,t'$ of distinct colors $i,j\in T$, then
+$f_t=f_{t'}$.
+\end{lemma}
+
+\begin{proof}
+In $q(P)(f_t(P)-f_{t'}(P))$, each nonzero summand comes from a
+conflict with the $ij$ band at its junction. Both comparison bits are
+constant along this band by Lemma~\ref{lem:tiles-constant}. Its other
+end lies in $P$ and has opposite charge. Since there is a unique $ij$
+band at each junction, this pairs off all the nonzero summands.
+\end{proof}
+
+\subsection{Selecting probes for the AA steps}\label{sub:modes-profiles}
+
+We now account for the possible change of response across an AA step.
+For each $i\in T$ let $E_i$ be the set of endpoints of all AA steps of
+color $i$. Define the $i$-\emph{profile} of a junction by
+\[
+ \rho_i(z)=\bigl(b(e,\sigma_i(z))\bigr)_{e\in E_i}.
+\]
+The endpoints are firm, so this profile is constant on each cluster.
+We use $\rho_i(P)$ for the common value on a probe. The profile also
+agrees at the ends of any band in the system involving $i$. Indeed,
+by the AA Rule (Corollary~\ref{cor:surgery-aa}), no $e\in E_i$ can witness
+an AA step. Comparison against $e$ is therefore unchanged along the AA
+steps connecting the stamps within the tile of color $i$ on the band.
+
+We want to compare information carried by different profiles. For
+this purpose join two probes if their profiles agree in at least two
+colors. Then for \emph{any} pair of colors at least one of its profiles
+agrees along each edge. The sum of the probe charges is $q(\mathcal S)\ne0$.
+Fix a connected component $\mathcal P$ of this graph with nonzero sum
+of charges. From now on restrict all responses to $\mathcal P$.
+
+\begin{lemma}\label{lem:modes-select}
+For each pair of distinct colors $i,j\in T$ the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A function on $\mathcal P$ that factors through $\rho_i$ and
+also factors through $\rho_j$ is constant.
+\item There is a probe $P_{ij}\in\mathcal P$ at which neither
+$\rho_i$ nor $\rho_j$ distinguishes the endpoints of any AA step of
+its own color.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Along each graph edge at least one of $\rho_i,\rho_j$ agrees at the two
+ends, proving (i) by connectivity.
+
+For (ii), group the probes of $\mathcal P$ by their joint profile
+$(\rho_i,\rho_j)$. Some group has nonzero sum of charges. The sum is
+unchanged if we take \emph{all junctions} of $\mathcal S$ with this
+joint profile. Indeed a cluster of charge zero contributes zero, and any
+other probe of this profile would already belong to $\mathcal P$ by
+adjacency. Pure $ij$ bands pair off opposite charges within this joint
+profile. Thus some junction with this profile has a through $ij$ band.
+Each tile along it meets the other and the two different third colors
+at the ends. Both tiles are therefore heavy and neither can contain a
+witness to an AA step (Lemma~\ref{lem:tiles-heavy}). The joint profile therefore
+has the required equalities. We may take any probe of the group, even
+if the junction with the through band lies in a cluster of charge zero.
+\end{proof}
+
+Choose one such $P_{ij}=P_{ji}$ for each of the three unordered pairs.
+We allow repetitions and count the selections by their pair indices.
+For an AA step in color $i$, the two endpoint responses read two
+coordinates of $\rho_i$, so they agree at the two selections involving
+$i$. Knowing merely that one response has two zeros would not tell
+us that these are the two selections where it vanishes. We therefore record how the response depends on the
+profiles.
+
+For $T=\{i,j,k\}$, a response is \emph{in mode $i$} if it factors
+through $\rho_i$ and vanishes at both $P_{ij}$ and $P_{ik}$. The zero
+response belongs to all three modes.
+
+\begin{lemma}\label{lem:modes-zeros}
+If a $T$-token belongs to no pocket for $T$, its response is zero
+at two or more of the three selections. For an AA
+step with such an endpoint the two responses have at least two common
+zeros among the selections.
+\end{lemma}
+
+\begin{proof}
+First, having a response in some mode is preserved across every post-edge
+within $T$. Lemma~\ref{lem:modes-cancel} handles distinct colors. On an
+AA step $t,t'$ of color $i$, both responses are coordinates of $\rho_i$
+by \eqref{eq:modes-response}. Their difference is in mode $i$ by
+Lemma~\ref{lem:modes-select}(ii). If $f_t$ is in a mode other than $i$,
+it is constant by Lemma~\ref{lem:modes-select}(i), hence zero. Thus if
+$f_t$ is in any mode, it belongs to mode $i$, and so does $f_{t'}$.
+This also proves the assertion about common zeros once we know the
+endpoint has a mode.
+
+Consider all post tokens of colors in $T$ whose responses lie in no mode.
+They form a clopen set, since the responses use only finitely many
+clopen comparisons. There is no post-edge within $T$ from this set to
+its complement. Moreover, each token in the set compares near to some
+junction stamp, since otherwise its response is zero. Every position of
+that token is within $1+\delta$ of the projection of the corresponding
+authenticator, by the bound on post positions in
+Lemma~\ref{lem:sanctuary-sync}. These projections have diameter at most
+$1+\delta$ by Lemma~\ref{lem:tiles-pure}. Thus all positions of the set
+have diameter at most $3+3\delta$. The set is compact by
+Lemma~\ref{lem:surgery-topology}, so if nonempty it is a pocket
+by Definition~\ref{def:pockets-pocket}. Every token outside all pockets
+therefore has a mode, giving the two required zeros.
+\end{proof}
+
+\subsection{Three sample points}\label{sub:modes-samples}
+
+For each pair $ij$ take the physical projection of the chosen
+authenticator at one junction of $P_{ij}$. Enumerate these samples
+as $s_1,s_2,s_3$, counting repetitions. They have diameter at most
+$1+\delta$ by Lemma~\ref{lem:tiles-pure}. The chosen authenticator at
+every junction of a selected probe projects within $\delta$ of its
+sample. This is automatic for a singleton and follows from the patch
+diameter bound otherwise.
+
+Here each authenticating tricolor palette consists of original
+occurrences at its projection, outside pod interiors. Indeed this holds
+on the exterior, and in a corner disk the only tricolor triangle in the
+absence of wheels and doubles is the one at an ear with all three
+tokens exterior (Section~\ref{sub:carrier-corners}). Consequently, if $f_t$
+vanishes on a selected probe, every exterior occurrence of $t$ is at
+distance at least $1-2\delta$ from the corresponding sample. Some bit in
+\eqref{eq:modes-response} must be far, since all ones would give response
+one. At a junction giving this far bit, use the token representing
+the matching stamp at the chosen authenticator. It has an original
+occurrence at the projection, so the far bound of
+Lemma~\ref{lem:sanctuary-sync} gives distance at least $1-\delta$
+from this projection. Moving to the sample costs at most $\delta$.
+
+\begin{lemma}\label{lem:modes-distance}
+Every dangerous position for $T$ is at distance greater than $0.72$
+from at least two of $s_1,s_2,s_3$.
+\end{lemma}
+
+\begin{proof}
+Take a token outside all pockets giving the position.
+Lemma~\ref{lem:modes-zeros} and the preceding estimate settle its
+exterior occurrences. If it fills a pod, it is one endpoint of the
+AA step at that pod. The two common zeros give two samples at distance
+at least $1-2\delta$ from \emph{all three} pod vertices, using the
+root occurrence of one endpoint and the two ear occurrences of the
+other. Each sample lies outside the pod interior. Using $r=1-2\delta$
+and the chord bound $d<1$ in Lemma~\ref{lem:surgery-spindle} gives a
+distance from the entire pod of at least
+\[
+ \sqrt{(1-2\delta)^2-1/4}-(1-\sqrt{3}/2)>0.72.
+\]
+\end{proof}
+
+\subsection{An angle for the majority of three disks}\label{sub:modes-angle}
+
+By Lemma~\ref{lem:modes-distance}, the region covered by at least two
+of the open disks of radius $0.72$ about the samples avoids danger even
+in its closure. We need a degree-one angle on the closed exterior that
+separates points of opposite angle by more than one. Ordinary radial
+direction from the centroid can fail. For example, for a unit equilateral
+triangle with horizontal base, the two boundary points on the horizontal
+line through the centroid are only $2\sqrt{0.72^2-1/3}<1$ apart.
+Instead, for each direction we will place a line so that a long open
+segment of it lies in the hole. Opposite directions will use the same
+segment and point away from its two ends. The key is to arrange that
+each exterior point lies on exactly one of the resulting outward rays.
+
+\begin{lemma}[Majority disk]\label{lem:modes-majority}
+Let $s_1,s_2,s_3$ be three points of the plane of diameter at most $D$,
+with repetitions allowed. For $R>D/\sqrt{2}$ set
+\[
+ H=\{p:\#\{a\in\{1,2,3\}: |p-s_a|<R\}\ge 2\}.
+\]
+Then $H$ is an open Jordan disk. There is a continuous degree-one angle
+$g:\mathbb R^2\setminus H\to S^1$, asymptotic to radial direction at
+infinity, such that
+\begin{equation}\label{eq:modes-width}
+ g(p)=-g(q)\quad\Longrightarrow\quad |p-q|\ge\sqrt{4R^2-D^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The centroid lies inside all three disks, since its distance from
+each sample is at most $2D/3<R$. With a free choice of center,
+Jung's Theorem~\cite{Jung} gives the sharper enclosing radius $D/\sqrt3$.
+About the centroid, the median of the three positive continuous radial
+functions of the disks is the radial
+function of $H$. This proves the Jordan assertion.
+
+For a unit vector $u$, write $u^\perp$ for its positive quarter turn.
+Define the longitudinal median and the transverse midrange by
+\[
+ m(u)=\operatorname{med}_{a}(s_a\cdot u),\qquad
+ h(u)=\tfrac12\bigl(\min_a s_a\cdot u^\perp+\max_a s_a\cdot u^\perp\bigr).
+\]
+Use the oriented line $c(u)+\mathbb R u$, where
+$c(u)=m(u)u+h(u)u^\perp$. Its center is continuous in $u$ and
+$c(-u)=c(u)$. Put $\lambda=\sqrt{R^2-D^2/4}>D/2$.
+We claim that
+\begin{equation}\label{eq:modes-segment}
+ c(u)+(-\lambda,\lambda)u\ \subset H.
+\end{equation}
+Each sample lies within $D/2$ of the line in transverse coordinate.
+Its disk thus contains the open interval on the line of half-length
+$\lambda$ about its longitudinal projection. In longitudinal order, the
+first and last intervals overlap since $2\lambda>D$. Their union covers
+the middle interval, proving \eqref{eq:modes-segment}. See
+Figure~\ref{fig:modes-majority}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=2.55cm,y=2.55cm,font=\small,>=Stealth]
+  \coordinate (A) at (-.5,0);
+  \coordinate (B) at (.5,0);
+  \coordinate (C) at (0,.866025);
+  \foreach \a/\b in {A/B,A/C,B/C}{
+    \begin{scope}
+      \clip (\a) circle[radius=1.989cm];
+      \fill[teal!23] (\b) circle[radius=1.989cm];
+    \end{scope}
+  }
+  \foreach \a in {A,B,C}
+     \draw[navy!60,thin] (\a) circle[radius=1.989cm];
+  \draw[ink!45,dashed] (-1.27,0)--(1.27,0)
+    (-1.27,.866025)--(1.27,.866025);
+  \draw[ink!55,densely dotted] (A)--(-.5,.433013)
+    (B)--(.5,.433013) (C)--(0,.433013);
+  \draw[navy,->] (-1.35,.433013)--(1.36,.433013)
+    node[right] {$u$};
+  \draw[rust,very thick] (-.598665,.433013)--(.598665,.433013);
+  \foreach \a in {-.598665,.598665}
+    \draw[rust,fill=white] (\a,.433013) circle[radius=1.6pt];
+  \foreach \a in {A,B,C}
+    \fill[navy] (\a) circle[radius=1.6pt];
+  \node[below left=1pt] at (A) {$s_1$};
+  \node[below right=1pt] at (B) {$s_2$};
+  \node[above=1pt] at (C) {$s_3$};
+  \fill[ink] (0,.433013) circle[radius=1.6pt]
+    node[below=1pt] {$c(u)$};
+  \begin{scope}[shift={(3.13,0)}]
+    \draw[ink!40,densely dashed] (-.598665,1.21)--(-.598665,-.29)
+      (.598665,1.21)--(.598665,-.29);
+    \foreach \x/\y/\i in {-.5/1.12/1,0/.71/3,.5/.30/2}{
+      \draw[teal,thick] (\x-.598665,\y)--(\x+.598665,\y);
+      \foreach \d in {-.598665,.598665}
+        \draw[teal,fill=white] (\x+\d,\y) circle[radius=1.6pt];
+      \fill[navy] (\x,\y) circle[radius=1.45pt]
+        node[above=1pt,fill=white,inner sep=1.5pt] {$s_{\i}\cdot u$};
+    }
+    \draw[navy,->] (-1.22,-.19)--(1.23,-.19);
+    \draw[rust,very thick] (-.598665,-.19)--(.598665,-.19);
+    \foreach \a in {-.598665,.598665}
+      \draw[rust,fill=white] (\a,-.19) circle[radius=1.6pt];
+    \node[below=3pt] at (-.598665,-.19) {$m(u)-\lambda$};
+    \node[below=3pt] at (.598665,-.19) {$m(u)+\lambda$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The shaded region is the majority of three disks. Here $D=1$ and $R=0.78$.
+The line in direction $u$ lies halfway between the two dashed levels of the
+samples. On the right, each interval of half-length $\lambda$ lies
+in its corresponding disk along this line. The outer two intervals
+together cover the middle one, so every point of the highlighted open
+segment lies in at least two disks.}
+\label{fig:modes-majority}
+\end{figure}
+
+Fix $p\notin H$. We show that there is exactly one direction $u$ for
+which $p=c(u)+a u$ with $a>0$. Consider the roots of
+\[
+ F_p(u)=p\cdot u^\perp-h(u)=0.
+\]
+At a root, $a=p\cdot u-m(u)$ has $|a|\ge\lambda$ by
+\eqref{eq:modes-segment}. Parametrize $u$ by its angle in radians.
+On either side of the root, choose the two indices $r,t$ that give the
+extreme transverse coordinates there. They may be taken distinct, even
+in case of ties. The corresponding one-sided derivative is
+\[
+ -p\cdot u+\tfrac12(s_r+s_t)\cdot u.
+\]
+The mean of any two of the three longitudinal coordinates lies within
+$D/2$ of their median. Since $\lambda>D/2$, the root is a strict
+downward crossing if $a>0$ and a strict upward crossing if $a<0$.
+
+Identify the plane with $\mathbb C$. The map
+\[
+ u\longmapsto \frac{p-c(u)}{|p-c(u)|}\,\overline u
+\]
+has degree $-1$. Indeed the loop $c(u)$ lies in the contractible disk
+$H$, so its winding number about $p$ is zero. The preimages of $1$ are
+exactly the roots with $a>0$, and the imaginary part of this map is
+$F_p(u)/|p-c(u)|$. Thus every preimage of $1$ is isolated and contributes
+$-1$ to the degree. There is exactly one. Define $g(p)$ to be this
+direction. Uniqueness and compactness of $S^1$ give continuity by
+passing to limits, since $a\ge\lambda$. Boundedness of $c(u)$ gives
+$g(p)-p/|p|\to0$ at infinity, hence degree one. Finally, opposite values
+use the same center $c(u)$ and opposite rays, with distances from
+$c(u)$ at least $\lambda$ on each ray. This proves \eqref{eq:modes-width}.
+\end{proof}
+
+\begin{remark}[Sharpness]\label{rem:modes-sharp}
+The bound in \eqref{eq:modes-width} is optimal for arbitrary triples
+of diameter $D$. Write $\lambda=\sqrt{R^2-D^2/4}$ as above.
+Take an equilateral triple with base endpoints
+$(\pm D/2,0)$, using three copies of the origin if $D=0$. Every
+vertical section of $\overline H$ has diameter at most $2\lambda$. Indeed, two points in the same intersection of
+two closed disks are within $\lambda$ of the midpoint of those centers
+by averaging their squared distance bounds. Otherwise assign one point
+to the left base disk and the other to the right. This is possible
+since each belongs to a base disk, and if both belonged only to the
+same one of the two base disks they would share its intersection with
+the apex disk. At their common horizontal coordinate $x$ their distance is
+at most
+\[
+ \sqrt{R^2-(x-D/2)^2}+\sqrt{R^2-(x+D/2)^2}
+ \le 2\sqrt{R^2-D^2/4}
+\]
+by concavity.
+
+For any continuous degree-one angle $g$, the loop
+$p\mapsto e^{x(p)}g(p)$ on $\partial H$, with $x(p)$ the horizontal
+coordinate, intersects its own negative. Indeed, the negative loop has
+the same minimum and maximum radii as the original loop. If they were
+disjoint, we could join the origin to the negative loop along a radius
+of minimum length, follow the negative loop to a point of maximum radius
+and continue radially to infinity. This whole path would avoid the
+original loop, although its winding number about points on the path
+would change from one to zero. An intersection supplies two points of equal horizontal
+coordinate and opposite angle, proving the upper bound.
+\end{remark}
+
+\subsection{The two holes}\label{sub:modes-conclusion}
+
+Take $R=0.72$ and $D=1+\delta$ in Lemma~\ref{lem:modes-majority}.
+Then $R>D/\sqrt{2}$ and $\sqrt{4R^2-D^2}>1.02$. The majority disk
+has diameter at most $D+2R<10$, and its closure avoids danger by
+Lemma~\ref{lem:modes-distance}. This gives a hole for $T$ in the sense
+of Definition~\ref{def:pockets-hole}.
+
+\begin{theorem}[Two-hole Theorem]\label{thm:modes-two-holes}
+Assume there is no wheel-$5$. There is a triple $T$ for which two holes
+can be chosen arbitrarily far apart, with angles asymptotic to radial
+direction at infinity. If there are wheels, we may take round disks
+of radius $0.7$ with radial angles about their centers.
+\end{theorem}
+
+\begin{proof}
+Propositions~\ref{prop:pockets-wheels} and~\ref{prop:pockets-double}
+give the cases of wheels and of doubles in the absence of wheels,
+respectively. In the remaining case, each wound face gives a hole as
+above.
+
+In fact, when there are no wheels and no doubles, every open disk of
+radius $1007$ contains the closure of a hole for some triple. The
+concentric disk of radius $1000$ meets a wound face by
+Theorem~\ref{thm:sea-wound}. The face has diameter at most $6$,
+the samples lie within $2\delta$ of junctions in that face, and
+$6+2\delta+0.72<7$. Since only finitely many triples occur, some
+fixed triple gives holes arbitrarily far out.
+\end{proof}

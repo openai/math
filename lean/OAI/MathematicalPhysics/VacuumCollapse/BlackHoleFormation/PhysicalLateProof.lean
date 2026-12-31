@@ -1,0 +1,6 @@
+module
+
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Deck.LateDeck
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Deck.LateSky
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Finale
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Splice

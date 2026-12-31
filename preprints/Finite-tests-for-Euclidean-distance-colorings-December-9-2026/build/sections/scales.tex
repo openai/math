@@ -1,0 +1,577 @@
+\section{Forbidden distances at separated scales}\label{sec:scales}
+
+Bukh proved that the maximum density of a measurable set avoiding
+several fixed finite lists of distances tends to the product of the
+individual maxima as their scales separate
+\cite[Theorem~1]{Bukh}. For several colors, we assign each point at
+the larger scale a palette of colors available locally. Its reward
+is the optimal density at the smaller scale using just those colors.
+This composition law iterates for any fixed number of scales. For
+one color we then give a product estimate uniform in the number of
+scales and apply it to algebraically independent distances and to
+distances omitted by individual color classes.
+
+Fix $d\ge2$ and put $m(D)=A_{1,d}(D)$, $m_d=m(\{1\})$ and
+$A_{0,d}(D)=0$. By Theorem~\ref{thm:dimensions}, $m(D)$ is also the
+infimum of the independence ratios of finite distance graphs on
+point sets in $\mathbb R^d$. Indeed, averaging translates gives the
+upper bound on $m(D)$ for every such graph. Conversely, the
+theorem supplies finite tests for a dense sublist of $D$, and using
+all of $D$ can only decrease their independence ratios.
+In particular $\chi_d(D)\ge 1/m(D)$, with zero density precluding
+every finite coloring.
+
+\subsection{Composition of two scales}
+
+Gal\'an's two-scale argument \cite[Theorem~9]{GalanFD} uses the
+number of colors needed in small disks to constrain the colors at
+large distances. For partial colorings we keep the entire sequence
+of optimal densities as the number of colors varies.
+
+Fix a nonempty bounded $E\subset(0,\infty)$. Assign a palette
+$S(x)\subseteq\{1,\dots,k\}$ measurably to each point of $\mathbb R^d$.
+Require that $S(x)$ and $S(y)$ be disjoint when $|x-y|\in E$.
+For a vector $v=(v(0),\ldots,v(k))$ of nonnegative rewards with
+$v(0)=0$, let $W_k(E;v)$ be the maximum upper Banach average of
+$v(|S(x)|)$. This is the finite-label problem of
+Theorem~\ref{thm:dimensions}, with the empty palette as vacancy.
+As for $m(D)$, we can take the infimum of the optimal average
+rewards on all finite nonempty point sets with every exclusion in
+$E$. Indeed, translation gives the upper bound by each such test,
+and including all the exclusions can only lower the finite optima
+from Theorem~\ref{thm:dimensions}.
+
+For a nonempty bounded set $D\subset(0,\infty)$ we will use
+$v(i)=A_{i,d}(D)$. For example, with two colors a point assigned
+both earns $A_{2,d}(D)$ but forces a vacancy at every distance in
+$E$. Assigning just one color earns $m(D)$ and leaves the other
+color available at those distances.
+
+We allow the smaller distances to vary because in the iteration
+they will themselves be a union of moving scales. We need a common
+upper bound on these distances, and they may approach zero.
+
+\begin{theorem}[Two scales]\label{thm:scales-two}
+For every $k\ge1$ and $D,E$ as above,
+\[
+       \lim_{t\to\infty} A_{k,d}(D\cup tE)
+       =W_k(E;v),\qquad v(i)=A_{i,d}(D).
+\]
+More generally, suppose the nonempty sets $D_n\subset(0,H)$ have a
+common finite upper bound $H$ and $A_{i,d}(D_n)\to v(i)$ for
+$0\le i\le k$. If $t_n\to\infty$ through positive values, then
+\[
+       \lim_{n\to\infty} A_{k,d}(D_n\cup t_n E)=W_k(E;v).
+\]
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the second assertion, since we can take
+$D_n=D$ and any sequence $t_n\to\infty$. Rescale the forbidden
+list to $t_n^{-1}D_n\cup E$, which preserves all the densities.
+
+\emph{Periodic approximation.}
+We use the same construction for colorings and palettes.
+When all forbidden lengths are below $B$, we can repeat the contents
+of a cube of side $L$ with period $L+B$ in each coordinate, leaving
+the intervening space vacant. Taking $L$ arbitrarily large shows that
+periodic averages approximate the optimal upper Banach average.
+In one period we may also shrink each nonvacant class to a compact
+subset with arbitrarily small loss, by inner regularity.
+
+\emph{Filling a palette assignment.}
+For the lower bound assume $W_k(E;v)>0$. Fix a periodic assignment
+as above with compact pieces for the nonempty palettes and positive
+average reward arbitrarily close to $W_k(E;v)$. Discard any pieces
+of volume zero. The remaining pieces in one period are disjoint
+compact sets, and pieces in different periods are separated by the
+vacant gap. Thus for all sufficiently large $n$ their minimum
+separation exceeds $H/t_n$.
+
+For each piece with palette $J$ in one period, take a periodic
+partial coloring with these colors avoiding $t_n^{-1}D_n$ and with
+density within $1/n$ of $A_{|J|,d}(D_n)$. Averaging the translation
+of this coloring over its period gives the same expected occupied
+fraction of the piece. Choose a translate achieving at least that
+fraction, separately for each piece, then repeat these choices
+throughout space with the period of the palette assignment.
+Small forbidden distances cannot connect different
+pieces, and the palettes already enforce the exclusions at distances
+in $E$. Since there are only finitely many palette sizes, the
+resulting occupied fraction is at least the chosen average reward
+minus $o(1)$. This proves the lower bound.
+
+\emph{Local bounds on the color densities.}
+For the upper bound pass to a subsequence realizing the upper
+limit $a$. We will obtain limiting densities in a fixed window,
+bound the sum over each subset of colors, and show that the
+colors of positive density form admissible palettes.
+
+Fix $L>0$. For each $n$ take a partial coloring within $1/n$ of
+the optimum for the rescaled list. Choose a cube of side at least
+$nL$ with occupied fraction within $1/n$ of the upper Banach density
+of this coloring. Pack translates of $Q_L$ on a grid inside the cube,
+losing only a boundary strip of vanishing relative volume.
+Some translate thus has occupied fraction at least $a-o(1)$.
+Restrict to this translate, move it to $Q_L$, and extend the color
+indicators $f_{i,n}$ by zero. Pass to simultaneous weak $L^2$ limits
+$f_i$, which are nonnegative, supported in $Q_L$ and satisfy
+$\int_{Q_L}\sum_i f_i\ge aL^d$.
+
+In any axis-parallel cube $C$ of side $h$, keep only the colors of a nonempty
+palette $J$. Repeating this restriction with period $h+H/t_n$
+avoids $t_n^{-1}D_n$. Hence
+\[
+  \int_C\sum_{i\in J} f_{i,n}
+       \le (h+H/t_n)^d A_{|J|,d}(D_n).
+\]
+Testing weak convergence against $\mathbf 1_C$ bounds the limiting
+integral by $|C|v(|J|)$. Differentiation gives
+\[
+              \sum_{i\in J} f_i(x)\le v(|J|)
+        \qquad\text{for all $J$ at almost every $x$}.
+\]
+
+\emph{Recovering admissible palettes.}
+We show that the density points of $\{f_i>0\}$ avoid $E$.
+Fix $r\in E$ and let $T_r$ denote spherical averaging at radius
+$r$. As in Section~\ref{sec:dimensions}, the convolution kernel
+of $T_r^2$ is integrable. The operator
+$\mathbf 1_{Q_L}T_r^2\mathbf 1_{Q_L}$ is compact. Indeed, in $L^1$
+we can approximate the kernel by bounded kernels, giving
+Hilbert--Schmidt operators on the window that converge in operator
+norm by Young's inequality. Since $g_n=f_{i,n}-f_i$ is supported
+in the window and tends weakly to zero,
+\[
+ \|T_r g_n\|_{L^2(\mathbb R^d)}^2
+   =\langle g_n,\mathbf 1_{Q_L}T_r^2\mathbf 1_{Q_L}g_n\rangle
+   \longrightarrow 0 .
+\]
+The exclusions at $r$ give $\langle f_{i,n},T_r f_{i,n}\rangle=0$
+for every $n$. Borel versions suffice here, since changing a null
+set preserves the correlation at each fixed displacement. Passing
+to the limit gives $\langle f_i,T_r f_i\rangle=0$. The correlation
+$\langle f_i,f_i(\cdot+z)\rangle$ is continuous and nonnegative,
+so its zero average on $|z|=r$ forces it to vanish on that whole
+sphere. Two density points of $\{f_i>0\}$ at that distance would
+give a positive correlation, since the translated sets would
+overlap in positive volume. The argument uses the same weakly
+converging subsequence and the same density points for every
+$r\in E$. We can therefore let $S(x)$ consist of all $i$ for
+which $x$ is a density point of $\{f_i>0\}$, using the empty
+palette outside $Q_L$.
+
+Almost everywhere $S(x)=\{i:f_i(x)>0\}$, so
+$\sum_i f_i(x)\le v(|S(x)|)$. Integrating and periodizing this
+assignment with any fixed $B>\sup E$ gives
+$aL^d\le W_k(E;v)(L+B)^d$. Let $L\to\infty$.
+\end{proof}
+
+\begin{corollary}[A fixed number of scales]\label{cor:scales-many}
+Fix $r,k\ge1$ and nonempty bounded $D_1,\ldots,D_r\subset(0,\infty)$.
+For $1\le i\le k$ define
+\[
+ v_1(i)=A_{i,d}(D_1),\qquad
+ v_{j+1}(i)=W_i(D_{j+1};v_j),
+\]
+where $v_j(0)=0$ and $W_i$ uses only entries $0,\ldots,i$.
+For positive scales $s_1,\ldots,s_r$,
+\[
+ A_{k,d}\left(\bigcup_{j=1}^r s_jD_j\right)\longrightarrow v_r(k)
+ \qquad\text{as all }s_{j+1}/s_j\to\infty .
+\]
+\end{corollary}
+
+\begin{proof}
+The case $r=1$ is dilation invariance. For $r\ge2$ take any
+sequence of scale vectors $(s_{1,n},\ldots,s_{r,n})$ with all
+successive ratios tending to infinity. Divide by $s_{r-1,n}$.
+The smaller distances now form the set
+\[
+ D'_n=\bigcup_{j<r}\frac{s_{j,n}}{s_{r-1,n}}D_j .
+\]
+Eventually every coefficient is at most one, so we may use any
+$H>\max_{j<r}\sup D_j$ as a common upper bound. The earlier ratios
+are unchanged. By induction $A_{i,d}(D'_n)\to v_{r-1}(i)$ for
+every $0\le i\le k$. The varying-set assertion of
+Theorem~\ref{thm:scales-two} now applies with $E=D_r$ and
+$t_n=s_{r,n}/s_{r-1,n}$. This proves the joint limit.
+\end{proof}
+
+\subsection{The threshold for full palettes}
+
+Return to fixed $D,E$ and write $W=W_k(E;v)$ for $v(i)=A_{i,d}(D)$.
+For $k=1$ the formula gives $m(D)m(E)$. At the other extreme, let
+$c=\chi_d(D)<\infty$. Write $\chi_d^{[c]}(E)$ for the least number
+of labels allowing a $c$-element palette everywhere, disjoint across
+distances in $E$, without a measurability restriction. By
+Theorem~\ref{thm:dimensions}, $v(|J|)=1$ precisely for $|J|\ge c$.
+We claim
+\[
+             W=1 \quad\Longleftrightarrow\quad
+             k\ge\chi_d^{[c]}(E).
+\]
+For $k<c$ both sides fail. Otherwise, if $W=1$, every finite test
+has optimum one, so every palette in a maximizing assignment
+contains at least $c$ labels. Trim each to $c$ elements. Applying
+Theorem~\ref{thm:dimensions} with unit reward on the $c$-element
+palettes gives a full $c$-fold coloring. Conversely, an unrestricted
+$c$-fold coloring using at most $k$ labels gives reward one on every
+finite test, so $W=1$.
+
+Consequently, for all sufficiently large $t$,
+\begin{equation}\label{eq:scales-fold}
+     \chi_d(D\cup tE)\ge \chi_d^{[c]}(E)\ge c/m(E)
+\end{equation}
+when the middle term is finite. For the first inequality use the
+two-scale limit with one fewer label than that term, so the limit
+is strictly below one. For the second, on any finite nonempty $P$
+each label occurs on an independent set. Counting incidences gives
+$c|P|\le \chi_d^{[c]}(E)|P|a_1(P,E)$. Take the infimum over $P$.
+If no finite fold coloring exists, $\chi_d(E)$ is
+infinite, since duplicating each color $c$ times would give a fold
+coloring. Then $\chi_d(D\cup tE)$ is infinite for every $t>0$.
+For finite algebraic lists and large algebraic dilations
+in the plane this recovers the fold bound of \cite[Theorem~9]{GalanFD}.
+A limit of occupied fractions equal to one does not by itself imply
+that full colorings exist at any finite scale.
+
+For example, using $\chi_2(\{1\})=7$ \cite[Theorem~1.1]{Seven}
+and $m_2\le0.2470$ \cite[Theorem~1]{ACMVZ}, we obtain
+\[
+                  \chi_2(\{1,t\})\ge29
+                 \qquad\text{for all sufficiently large real $t$}.
+\]
+The density convention in the cited bound gives the same optimum
+by periodization.
+
+\emph{Iterated thresholds.}
+In Corollary~\ref{cor:scales-many}, suppose all $\chi_d(D_j)$ are
+finite. Set $c_1=\chi_d(D_1)$ and
+$c_{j+1}=\chi_d^{[c_j]}(D_{j+1})$, which is finite by duplication.
+Among the entries $0\le i\le k$, we have $v_j(i)=1$ exactly
+when $i\ge c_j$. Indeed, given this assertion at step $j$, the
+same finite-test argument with $c_j$-element palettes proves it
+at step $j+1$. Taking $k=c_r-1$
+shows that for all sufficiently large successive ratios,
+\[
+ \chi_d\left(\bigcup_{j=1}^r s_jD_j\right)
+ \ \ge\ c_r\ \ge\ \chi_d(D_1)\prod_{j=2}^r \frac{1}{m(D_j)} .
+\]
+
+\subsection{One separation ratio for any number of scales}
+
+For one color, allowing an error $\epsilon$ in each factor lets us
+use a single separation ratio for arbitrarily many scales, even as
+the compact sets of distances vary. Howe, Huffman, Kohlmeyer and
+Kruer proved the following estimate in the plane
+\cite[Theorem~7.1]{HHKK}. We give the argument in all dimensions
+using their method of combining Fourier inequalities.
+The finite tests in Theorem~\ref{thm:dimensions} let us use
+unweighted graphs for every compact set of lengths. We allow these
+lengths to move even when a graph has no corresponding deformation.
+
+\begin{theorem}[Uniform separation]\label{thm:scales-uniform}
+For $M\ge1$ and $0<\epsilon<1/2$ there is $Q>M$, depending only on
+$d,M,\epsilon$, with the following property. For every $r\ge1$,
+nonempty compact $K_j\subset[1,M]$ and positive $t_j$ with
+$t_{j+1}/t_j\ge Q$, put $P_r=\prod_{j=1}^r (m(K_j)+\epsilon)$.
+Then
+\[
+ \prod_{j=1}^r m(K_j)
+ \ \le\ m\left(\bigcup_{j=1}^r t_j K_j\right)
+ \ \le\ \frac{1-\epsilon/4}{P_r^{-1}-\epsilon/4}
+ \ <\ P_r .
+\]
+\end{theorem}
+
+\begin{proof}
+The lower bound needs no separation. Intersect independently
+translated periodic avoiding sets for the individual lists, choosing
+each shift uniformly in its period cell. The expected density
+in any cube is the product of their densities by independence.
+Periodize a good intersection in a large cube and let the losses
+tend to zero.
+
+For the upper bound we encode the density as the mass at frequency
+zero of a probability measure. We will combine one inequality per
+scale to bound this mass. The combined test function will be large
+at zero and uniformly positive everywhere else.
+
+Let $\sigma_{d-1}$ be uniform probability on
+$S^{d-1}$ and $\Omega(s)=\int\cos(su_1)\,d\sigma_{d-1}(u)$.
+We use $|\Omega(s)|=O_d(s^{-1/2})$ for $s\ge1$. Indeed $u_1$ has
+density proportional to $(1-v^2)^{(d-3)/2}$ on $(-1,1)$.
+For $s\ge2$ the two end intervals of length $1/s$ have mass
+$O_d(s^{-1/2})$, and on the remaining interval the supremum and
+total variation of the density are $O_d(\sqrt{s})$. Integrate by parts.
+
+For a periodic avoiding set of positive density $\delta$ let $f$
+be its indicator on the period torus with normalized volume.
+Put mass $|\widehat f(\xi)|^2/\delta$ at $|\xi|$ for each Fourier
+frequency, using characters $e^{i\xi\cdot x}$. This gives a probability
+measure $\nu$ with mass $\delta$ at zero. Parseval and rotational
+averaging give
+\[
+             \int\Omega(\ell s)\,d\nu(s)=0
+              \qquad\text{for each forbidden length $\ell$}.
+\]
+
+\paragraph{An inequality for one list.}
+Put $b(K)=(m(K)+\epsilon)^{-1}>1$, since a single edge gives
+$m(K)\le1/2$. For every $K$ we will construct a function $h_K$
+such that if the set avoids $tK$, then
+\begin{equation}\label{eq:scales-certificate}
+ \int h_K(ts)\,d\nu(s)\le0,\qquad h_K(0)=1,\qquad
+ (b(K)-1)h_K(s)\ge-1+\eta .
+\end{equation}
+Here $\eta=\epsilon/2$. The functions will be equicontinuous at zero,
+and $|h_K(s)|\le C s^{-1/2}$ for $s>0$ with a common $C$.
+
+Fix a list $K$ and take a finite test $p_1,\dots,p_n$ with independence
+ratio $a<m(K)+\epsilon/2$. Let $G$ join the pairs at distances in $K$.
+For nonnegative $x_i$ we have
+\[
+ \left(\frac1n\sum_i x_i\right)^2
+ \le \frac an\left(\sum_i x_i^2+
+                      2\sum_{ij\in E(G)}x_ix_j\right).
+\]
+Indeed, keeping the sum of two adjacent positive entries fixed,
+the expression in parentheses is affine in either one. Move to an
+endpoint without increasing it and repeat until the support is
+independent. Cauchy--Schwarz then suffices. This is the unweighted
+Motzkin--Straus inequality in the form used in \cite[Lemma~11.1]{HHKK}.
+
+Write $\ell_{ij}=|p_i-p_j|$ and set
+\[
+ P(s)=n^{-2}\sum_{i,j}\Omega(s\ell_{ij}),\qquad
+ Z(s)=\frac{2a}{n}\sum_{ij\in E(G)}\Omega(s\ell_{ij}).
+\]
+Then $P\ge0$ by averaging the squared modulus of the mean of
+$e^{isu\cdot p_i}$. Smooth $f$ by convolution with a Gaussian of
+variance $\lambda^2t^2$ in each coordinate. Use the smoothed values
+at $x+tRp_i$ in the graph inequality and average over the period
+torus in $x$ and over a uniform rotation $R$.
+
+By Parseval, the product at offsets $i,j$ contributes at frequency
+$\xi$ the squared Fourier modulus times the phase
+$e^{it\xi\cdot R(p_i-p_j)}$. The rotation average replaces this phase
+by $\Omega(t|\xi|\ell_{ij})$. The smoothing multiplies the original
+squared modulus by $\phi(t|\xi|)$, where $\phi(s)=e^{-\lambda^2s^2}$.
+After division by $\delta$, the left side therefore integrates
+$\phi P$ and the right side integrates $\phi(a+Z)$, both at $ts$
+against $\nu$. Thus
+\[
+          \int [\phi(P-a-Z)](ts)\,d\nu(s)\le0 .
+\]
+This part of the argument applies to every periodic measurable set
+of positive density.
+
+For a nearby compact list $K'$ in the Hausdorff metric replace each
+edge length in $Z$ by a nearest element of $K'$, giving $Z'$.
+If the set avoids $tK'$ then $\int Z'(ts)\,d\nu(s)=0$. Thus take
+\[
+          h_{K'}=\frac{\phi(P-a-Z)+Z'}{1-a}.
+\]
+This is the smoothing argument of \cite[Section~11]{HHKK}.
+Only the vanishing moments in $Z'$ use the perturbed lengths.
+Both $P$ and $Z$ in the smoothed term still refer to the original
+graph. At zero the numerator is $1-a$. Writing it as
+$\phi P-a\phi+(1-\phi)Z+(Z'-Z)$ gives the lower bound
+\[
+          -a-\|(1-\phi)Z\|_\infty-\|Z'-Z\|_\infty .
+\]
+The first error tends to zero as $\lambda\downarrow0$ since $Z$
+vanishes at infinity. The second tends to zero as $K'\to K$ by
+uniform decay for lengths in $[1,M]$ and continuity on bounded
+intervals. Also $m(K')\ge m(K)-o(1)$, since a periodic approximation
+by compact pieces for $K$ avoids all nearby lists, as in
+\cite[Lemma~9.2]{HHKK}. Indeed only finitely many period translates
+can contribute distances at most $M$,
+and their compact distance sets miss $K$.
+
+We have $b(K')\le b(K)+o(1)$ and
+\[
+ 1-\frac{(b(K)-1)a}{1-a}
+ =\frac{m(K)+\epsilon-a}{(m(K)+\epsilon)(1-a)}
+ >\epsilon/2=\eta .
+\]
+Choose $\lambda>0$ small and then a neighborhood of $K$ so that
+throughout this neighborhood
+\[
+ \frac{b(K')-1}{1-a}
+ \left(a+\|(1-\phi)Z\|_\infty+\|Z'-Z\|_\infty\right)\le 1-\eta .
+\]
+This proves Equation~\eqref{eq:scales-certificate} locally.
+The formulas give equicontinuity at zero and the asserted decay in
+this neighborhood. The nonempty compact subsets of $[1,M]$ form a
+compact metric space in Hausdorff distance. Taking a finite subcover
+gives the required uniform constants, choosing any covering
+neighborhood at each list.
+
+\paragraph{Combining the inequalities.}
+Write $b_j=b(K_j)$, $B_j=\prod_{i\le j}b_i$ and $B_0=1$. Following
+\cite[Section~10]{HHKK}, use
+\[
+       H(s)=1+\sum_{j=1}^r B_{j-1}(b_j-1)h_{K_j}(t_js).
+\]
+The coefficients telescope since
+$B_{j-1}(b_j-1)=B_j-B_{j-1}$. Thus $H(0)=B_r=P_r^{-1}$.
+Choose $u>0$
+so that all $h_K$ are at least $1-\eta/4$ on $[0,u]$.
+If $j$ is the first index with $t_js>u$, the terms before $j$,
+including the constant, sum to at least $(1-\eta/4)B_{j-1}$
+by telescoping. Term $j$ is at least $(-1+\eta)B_{j-1}$.
+For each later term we have $t_{j+l}s>Q^l u$ and
+$b_i\le b_*:=1/\epsilon$. The decay bound therefore makes the
+sum of the absolute values of all later terms at most
+\[
+       B_{j-1}\frac{C}{\sqrt u}
+               \sum_{l\ge1} b_*^{l+1} Q^{-l/2}.
+\]
+Choose $Q>M$ so large that this is at most $\eta B_{j-1}/4$.
+If there is no such $j$, all summands are nonnegative.
+Thus $H\ge\eta/2$ everywhere. For a set avoiding the union,
+\[
+       1\ge\int H\,d\nu\ge B_r\delta+(\eta/2)(1-\delta).
+\]
+Hence $\delta\le(1-\eta/2)/(B_r-\eta/2)<1/B_r$. The gap from $1/B_r$
+is independent of the periodic set, so periodic approximation proves
+the theorem.
+\end{proof}
+
+\subsection{Algebraically independent distances}
+
+For unrestricted colorings, Davies~\cite[Theorem~1.2]{Davies} obtained
+exponential growth at separated distances with rational squares in
+dimensions at least four. Gal\'an~\cite[Corollaries~6 and~7]{GalanFD}
+obtained exponential growth for integer distances in the plane, and
+Howe et al.~\cite[Corollary~14.1]{HHKK} used a single sufficiently
+large integer ratio for all list lengths. Bukh conjectured that
+algebraic independence over $\mathbb Q$ would keep the chromatic
+number bounded in each fixed dimension
+\cite[preprint, p.~21, before Theorem~22]{Bukh}.
+
+\begin{corollary}\label{cor:scales-independent}
+For $d\ge2$ and $1<b<1/m_d$ a single ratio $Q$ suffices for
+$\chi_d(\{t_1,\dots,t_r\})>b^r$ whenever $t_{j+1}/t_j\ge Q$.
+In particular Bukh's conjecture fails in every such dimension.
+For each $r\ge1$,
+\[
+ \inf_{\substack{|D|=r\\D\text{ algebraically independent}}}
+         \ \inf_{\substack{\varnothing\ne P\subset\mathbb R^d\\|P|<\infty}}
+                a_1(P,D)=m_d^r .
+\]
+For an arbitrary nonempty algebraically independent $D$,
+$\chi_d(D)$ is finite if $D$ is bounded and bounded away from zero,
+and is $\aleph_0$ otherwise.
+\end{corollary}
+
+\begin{proof}
+We have $m_d>0$ by repeating a small ball with period three.
+Apply Theorem~\ref{thm:scales-uniform} to singleton lists with
+$m_d+\epsilon<1/b$. For any $r$ lengths with the required ratios,
+their joint independence density is less than $b^{-r}$, so their
+chromatic number exceeds $b^r$. We can choose each length above
+the required threshold and outside the countable algebraic closure of
+the field generated by the preceding lengths over $\mathbb Q$.
+For fixed $r$ this gives
+\[
+ m_d^r\le
+ \inf_{\substack{|D|=r\\D\text{ algebraically independent}}}m(D)
+ \le (m_d+\epsilon)^r .
+\]
+The lower bound by independent translates holds without any
+separation. Let $\epsilon\downarrow0$, allowing $Q$ and the lists
+to vary. The finite-test formula for $m(D)$ gives the stated
+infimum. In particular the finite tests themselves attain arbitrarily
+large chromatic numbers for algebraically independent lists, since their
+chromatic numbers are at least the reciprocal independence ratios.
+
+If $D$ is unbounded or accumulates at zero, it contains arbitrarily
+long lists with the prescribed ratios, by choosing upwards or
+downwards respectively. Thus $m(D)=0$ and no finite coloring exists,
+regardless of algebraic independence. Komj\'ath and Schmerl
+\cite[Theorems~1 and~2]{KS} give the countable upper bound for
+algebraically independent $D$. In the remaining case color a grid
+of half-open cubes of diameter less than $\inf D$ by their indices
+modulo a large integer, so distinct cubes of one color are farther
+apart than $\sup D$.
+\end{proof}
+
+For every nonempty algebraically independent $D$ the clique number
+is exactly $d+1$. Indeed, in
+Bukh's determinant argument \cite[Theorem~22]{Bukh} one can use
+the Gram matrix of the differences from one vertex of a putative
+$(d+2)$-clique. Its determinant vanishes and is a rational polynomial
+in the distinct lengths, by polarization. It would therefore vanish
+identically. Setting every length to one gives instead the positive
+definite matrix $(I+\mathbf 1\mathbf 1^{\mathsf T})/2$. A regular
+simplex realizes the matching lower bound.
+
+For example, choose a length in each open subinterval of $[1,M]$
+with rational endpoints, preserving algebraic independence at each
+step, where $M>1$.
+The resulting countable list $D$ has clique number $d+1$. Its
+closure is $[1,M]$, so Theorem~\ref{thm:dimensions} gives the same
+$A_{k,d}$ for the two lists for every $k$. Both chromatic numbers
+are finite by the grid construction, hence equal by the threshold
+$A_{k,d}=1$. They tend to infinity with $M$ by
+Corollary~\ref{cor:scales-independent}.
+
+\paragraph{Unbounded lists in the composition law.}
+We saw that $m(D)=0$ for every unbounded $D$, independently of any
+algebraic condition. Thus Corollary~\ref{cor:scales-many} extends
+to arbitrary nonempty $D_j\subset(0,\infty)$, using the same
+definition of $W_i(E;v)$ for unbounded $E$. If $D_j$ is unbounded,
+each color in the union problem has upper Banach density zero for
+every choice of scales. The recursion also gives zero. For $j=1$
+this follows directly by subadditivity over the colors. For $j>1$
+each label at step $j$ occurs only on a $D_j$-avoiding set, so the
+points with a nonempty palette have density zero. In both cases
+$v_j$ and all subsequent reward vectors vanish.
+
+\subsection{Distances omitted by a single color class}
+
+In the plane every measurable set of positive upper Banach density
+realizes all sufficiently large distances
+\cite[Theorem~A]{FKW}. For analytic proofs see \cite{Bourgain,FM}.
+The uniform estimate also controls the distances omitted by a
+\emph{single} class of an arbitrary coloring.
+
+\begin{corollary}\label{cor:scales-omitted}
+Take $b,Q$ as in Corollary~\ref{cor:scales-independent}, with $Q$
+given by Theorem~\ref{thm:scales-uniform} for $M=1$ and
+$m_d+\epsilon<1/b$. In every $k$-coloring of $\mathbb R^d$ one
+class realizes all positive distances except possibly those in
+at most $\lfloor\log_b k\rfloor$ intervals of the form $(u/Q,Qu)$.
+In particular that class realizes every sufficiently small positive
+distance and every sufficiently large distance.
+\end{corollary}
+
+\begin{proof}
+Let $D_i$ be the positive distances omitted by class $i$. Apply
+Theorem~\ref{thm:dimensions} with a separate exclusion of $(i,i)$
+at each length in $D_i$, and unit reward. The given coloring makes
+every finite test fully colorable, so we obtain a measurable coloring
+respecting all the exclusions. If $r_i$ is the supremum of the
+sizes of finite lists in $D_i$ with successive ratios at least $Q$,
+then
+\[
+ 1\le\sum_{i=1}^k m(D_i)\le\sum_{i=1}^k b^{-r_i},
+\]
+where $m(\varnothing)=1$, $r_i=0$ for an empty set and
+$b^{-\infty}=0$. Indeed, the first inequality follows by subadditivity
+of upper Banach density for the new color classes. For the second,
+each nonempty list of size $r$ gives $m(D_i)<b^{-r}$ by
+Theorem~\ref{thm:scales-uniform}.
+
+Choose $i$ with $m(D_i)\ge1/k$. If $D_i$ is empty the result is
+immediate. Otherwise $r_i$ is finite and $r_i<\log_b k$. Take a list
+of maximum length. The open intervals $(u/Q,Qu)$ about its
+members $u$ cover $D_i$.
+Indeed, a distance outside all these intervals could be inserted
+in the list, since ratios equal to $Q$ are allowed. As $D_i$ was
+defined from the original coloring, this proves the conclusion
+for its class $i$.
+\end{proof}

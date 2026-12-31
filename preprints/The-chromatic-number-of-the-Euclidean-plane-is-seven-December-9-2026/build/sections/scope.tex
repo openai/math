@@ -1,0 +1,279 @@
+\section{A common sweep at the four corners of a square}\label{sec:scope}
+
+Fix a Band satisfying Definition~\ref{def:band-invariant}.
+Consider one Bar of a square with a designated assignment as in
+Lemma~\ref{lem:shapes-assignment}. The other axis of the square
+specifies a Ray \(x\) on the Bar, with a posting \((x,L)\) in each
+participating layer. As we sweep a common direction around the four
+corners, the same edge displays a varying Ray \(y\). We use the
+assignment to test which \(y\)'s can occur together with \(x\).
+
+The key is that a report for a designated Chord must allow
+\emph{every} Ray on its edge. A direct vote leaves all Rays possible.
+We need not know which \(x\) occurs. Each mark at an endpoint must
+have some witness \(x\), so we can take the union over these
+alternatives and then intersect over the marks. We prove that this
+restriction in \code{scope.rs} preserves the Band invariant.
+
+As in the Sweep Lemma,
+our assertions about the operations in this section and
+Section~\ref{sec:air} concern calls that complete successfully,
+including when we allow arbitrary selection predicates or trial depths.
+
+\subsection{The signal of a square}\label{sub:scope-shots}
+
+We use the common sweep only on Shapes that are cycles of four Bars
+with all Choirs joined. Equivalently, \code{cycle} holds and the edge
+count \code{k} of the Poly is four, since each split Choir would add
+an edge. Fix an actual square represented by such a Shape, with a
+designated assignment. Use the orientation of the square and the clock
+ending at its first axis at corner~0. Make the phases of the two axes
+the singleton layers of the Sweep, counting a common phase just once.
+
+Let \(D\) be the gap code from the first axis to the second at
+corner~0. Then \code{Square.layers} gives \(n=2\) for even \(D\)
+and \(n=4\) for odd \(D\). Write a Zone as (layer, slot) and write
+\(i=i_0+2i_1\) with \(i_0,i_1\in\{0,1\}\) for a corner. Its outgoing
+axis Zones, in order, are
+\[
+  Z_{i,0}=(n-1,3i_0),\qquad
+  Z_{i,1}=\bigl(1,(\lceil D/2\rceil+3i_1)\bmod 6\bigr).
+\]
+Indeed, the second axis at the root is in slot
+\(\lceil D/2\rceil\bmod 6\) by the clock convention of
+Section~\ref{sub:harp-clocks}. Its phase is either the end or the unique
+interior singleton. Reversing either axis adds three slots and leaves
+the phase unchanged. This proves the formulas in \code{Square.axis},
+including for degenerate squares. Figure~\ref{fig:scope-clock} shows
+the case of two distinct axis phases.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (75:3);
+  \coordinate (D) at ($(C)+(3,0)$);
+  \draw[ink,thick,->] (A)--node[below] {first axis} (B);
+  \draw[ink,thick] (C)--(D);
+  \draw[teal,thick,->] (A)--node[above,sloped] {second axis} (C);
+  \draw[teal,thick,->] (B)--(D);
+  \foreach \p/\i/\pos in {A/0/below left,B/1/below right,C/2/left,D/3/below right}{
+    \draw[rust,very thick,->] (\p)--++(30:1.12);
+    \fill[ink] (\p) circle (1.6pt) node[\pos] {\(\i\)};
+  }
+  \node[rust] at (1.04,.25) {\(\theta\)};
+  \begin{scope}[shift={(5.9,1.2)}]
+    \node at (3,1.55) {Phase in the square clock};
+    \draw[ink,thick] (0,0)--(6,0);
+    \draw[ink,fill=white] (0,0) circle (2pt);
+    \fill[teal] (1.5,0) circle (2pt);
+    \fill[ink] (6,0) circle (2pt);
+    \draw[rust,thick] (3,-.08)--(3,.08);
+    \node[below] at (0,-.1) {\(-1\)};
+    \node[below,teal] at (1.5,-.1) {\(-3/4\)};
+    \node[below,rust] at (3,-.1) {\(-1/2\)};
+    \node[below] at (6,-.1) {\(0\)};
+    \node[above] at (.75,.05) {\(0\)};
+    \node[above,teal] at (1.5,.05) {\(1\)};
+    \node[above] at (3.75,.05) {\(2\)};
+    \node[above] at (6,.05) {\(3\)};
+    \node[teal] at (1.5,.9) {second axis};
+    \node[rust] at (3,.9) {\(\theta\)};
+    \node at (6,.9) {first axis};
+  \end{scope}
+\end{tikzpicture}
+\caption{On the Bar from 0 to 1, the two teal arrows show where
+to read the pipes of the fixed Ray \(x\). The rust arrows give the
+common direction \(\theta\). With the first axis at zero, the second
+axis is at \(75^\circ\) (\(D=3\)) and \(\theta\) at \(30^\circ\).
+In clock units \(5/4=2-3/4\) puts the second axis in slot 2, layer 1,
+and \(1/2=1-1/2\) puts \(\theta\) in slot 1, layer 2. The numbers
+above the interval index the layers. Layers 1 and 3 are singletons.}
+\label{fig:scope-clock}
+\end{figure}
+
+For two Zones, \code{Zone.orders} allows the comparison of their
+layers, or all three phase comparisons if both lie in the same open
+layer. In particular, for an axis Zone \(Z\) and any Zone \(z\) the
+comparison is determined. Write \(\delta(Z,z)\) for the resulting
+coded gap, computed by \code{Zone.gap} using \eqref{eq:harp-gap}.
+
+For each direction \(\theta\) form a \emph{Shot} consisting of its
+Zone \(z\) and a triple \((p,m,y)\) for each Bar in cyclic order
+\(0,1,3,2\) of the source corners. Here \(p\) indexes the pipe at
+\(\theta\) at the source in corner coordinates, \(m\) indexes the
+assigned Map and \(y\) indexes the Ray at \(\theta\) in the Bar's
+Choir. In the code, \code{m.x} on the chosen Map gives the fixed
+Ray index \(x\), while \code{shot.x[b]} gives the varying index \(y\)
+for Bar \(b\) in this order.
+
+\begin{lemma}\label{lem:scope-list}
+For a Shape consisting of a cycle of four Bars with joined Choirs,
+the list returned by \code{Band.scope} contains the Shot of every
+direction for every designated assignment of that Shape.
+\end{lemma}
+
+\begin{proof}
+Use the iteration for the Zone \(z\) of the direction. Consider a Bar
+on axis \(j\) with source \(i\), and take its assigned Map. Let \(r\)
+be the source side and \(g,h\) the maps from corner to side coordinates
+at source and destination, respectively. Both have the same sign
+since the maps from corner to square and from side to spine preserve
+orientation (Figure~\ref{fig:book-ray}). With the sign action on
+gap codes of Section~\ref{sub:band-projection}, the code computes
+\[
+  d=g\cdot\delta(Z_{i,j},z),\qquad
+  e=g\cdot\delta(Z_{i,1-j},z).
+\]
+For the Ray \(y\) at \(\theta\), the gap from the pivot on side
+\(r\) is precisely \(d\). The Ray \(x\) of the Map uses the other
+outgoing axis, whose direction is the same at the two ends of the
+Bar. Thus the gap from \(x\) to \(y\) in spine orientation is \(e\).
+The sign transports directed gaps. We must compare the phases
+afresh in the \emph{spine} clock, since even moving the clock cut
+can change their order. The actual comparison \(k\) in that clock
+witnesses the test in \code{Stage.carries}. The Stage Relation
+contains \((x,y,k)\) and \code{diff} gives \(e\).
+
+Applying \(g^{-1}\) and \(h^{-1}\) to the respective pipes of \(y\)
+recovers the corner pipes. Consequently the \code{row} for the source
+pipe contains the destination pipe together with the Map and Ray
+indices. Each destination pipe agrees with the next source pipe,
+including at the last Bar. The four nested loops of \code{scope}
+enumerate this closed chain. The argument also works for repeated
+physical nodes in a degenerate square.
+\end{proof}
+
+Choose one such list index at each direction. These indices form the
+signal for the Sweep. We call the indices so chosen \emph{occurring}.
+All listed Shots have Zones in range, whether or not they occur.
+
+\subsection{Testing the assignments}\label{sub:scope-test}
+
+A report specifies a joined Choir, a posting \((x,L)\) in its sole
+layer and a mask indexed by that Choir's Rays. To construct the mask
+we test tuples of Chords, since even Chords with the same endpoint
+frames can use different postings. Their common Shots must cover
+every Zone of the sweep and every mark at every corner.
+
+\begin{lemma}\label{lem:scope-test}
+Suppose a Poly built for a four-Bar cycle with joined Choirs in the
+current Band and Quire retains a designated assignment. At any
+trial depth, \code{Poly.test} accepts
+the Shape and issues, for each Chord of this assignment, a report
+for its posting containing every occurring Ray on its edge.
+\end{lemma}
+
+\begin{proof}
+For each Chord, \code{rim} marks the Shots with the same Map index
+and with Ray allowed in the Link row. All occurring Shots are marked
+for each designated Chord. A \code{Beam} here is a tuple of four
+matching Chord indices. To see that \code{beams} enumerates our
+tuple, write its successive endpoint values as
+\(a,b,c,d,a\). The last two Chords, from \(c\) through \(d\) to
+\(a\), are stored in \code{back} at \(a\). While processing \(a\)
+the procedure groups these pairs by \(c\) and joins them to every
+first pair from \(a\) through \(b\) to \(c\). It retains the indices
+even for Chords with identical endpoints.
+
+Consider the iteration for our tuple. The lookup \code{ports} uses
+the starting value of each Chord in the Domain of its source corner
+to recover the four frames. The intersection of the four masks in
+\code{pick} contains all occurring Shots. It passes both coverage
+tests. All \(6n\) Zones occur, and after applying each frame to the
+corresponding pipes we see every mark of that Voice. Extra Shots
+cannot set bits outside the tested ranges. There are at most 24
+Zones and at most 31 marks per Voice, and the mark masks have the
+ban bit removed.
+
+At depth zero we keep this list. At positive depth \(s\) we apply
+\code{scan}. We check that its inputs satisfy the hypotheses of
+Lemma~\ref{lem:sweep-main}.
+\begin{itemize}
+\item The set bits just selected give distinct external Shot indices
+in \code{old}, including all occurrences, with their Zones.
+\item The left and right keys of \code{serial} are the four left and
+four right letters, respectively, in Bar order. Corner coordinates
+agree in orientation with the square. Hence a joint trajectory for
+the four corners matches the keys componentwise, including at
+wraparound. Each six-bit letter fits in the \code{u8} used here.
+\item Each Track uses the source frame to obtain the Voice and to
+map the corner pipe into preferred coordinates. Its sign is correct
+because the clock uses the square orientation. The stabilizer acts
+by a permutation of the pipe list, so the Note pipe indices are in range.
+\item When a Relation is needed, \code{zones} uses the Zones of the
+current sublist. For each batch of columns it tabulates the
+comparisons allowed by \code{Zone.orders} for each possible row
+layer, then assigns each row its entry. This supports the signal
+for any sublist retaining all occurrences.
+\end{itemize}
+For \(s=1\) the procedure calls \code{trim}, and for \(s>1\) it calls
+\code{turn} with \(s-1\) rounds. In either case the Sweep Lemma
+preserves all occurrences.
+
+Thus the resulting list \code{ix} is nonempty, so the Shape passes.
+For each Bar, \code{test} sets the Ray bit from every Shot in this
+list in the mask of the chosen Chord. These masks have the respective
+Choirs' Ray counts as their sizes. Further tuples can only add bits,
+and all nonempty masks are reported.
+\end{proof}
+
+\subsection{Restricting the Link rows}\label{sub:scope-telescope}
+
+\begin{proposition}\label{prop:scope-telescope}
+The operation \code{Band.telescope} preserves the Band invariant
+for any selection predicate \code{want} on Shapes and any nonnegative
+trial depth.
+\end{proposition}
+
+\begin{proof}
+The procedure processes the square records in parallel, building
+and trimming a Poly for every Shape. Lemma~\ref{lem:shapes-trim}
+preserves the designated assignments. For selected four-Bar cycles
+with joined Choirs the procedure applies Lemma~\ref{lem:scope-test}.
+In all other cases a successful trim gives direct votes for the
+surviving Chords. The Boolean operation
+\verb!|=! evaluates the test even when an earlier Shape of the same
+square has passed. Thus we preserve square coverage and obtain a
+direct vote or a report for every posting of every designated
+assignment. The workers join before the votes and reports are used.
+
+The procedure \code{hear} groups the reports by Choir and posting.
+It takes the union of the masks in each group and gives the
+corresponding posting a vote.
+Only joined Choirs with reports undergo the following further
+restriction. In such a Choir let \(M_{x,L}\) be the union for the
+pair of Ray \(x\) and Link \(L\), taking the full Ray set for a
+direct vote and the empty set if there is neither a report nor a
+direct vote. This last convention covers pairs that have no posting.
+The code groups the nonempty masks by Link in \code{notes}, using
+\code{None} for a direct vote.
+
+Fix an actual edge \(E\) assigned to this Choir, let \(L\) be its
+designated Link and let \(A_E\) be its set of occurring Rays. Then
+\begin{equation}\label{eq:scope-masks}
+  x\in A_E\quad\Longrightarrow\quad A_E\subseteq M_{x,L}.
+\end{equation}
+Indeed, for each occurrence of \(x\) we can use a square having that
+direction as its other axis on \(E\). Lemma~\ref{lem:shapes-voting}
+gives a designated assignment with precisely this posting. A direct
+vote gives the inclusion immediately, and in the other case the
+report in Lemma~\ref{lem:scope-test} contains all of \(A_E\).
+The inclusion holds separately for every edge using the same Link.
+
+For a mark on either side let \(X\) be the set of Rays whose pipe on
+that side displays the mark after transformation by the Link Port.
+For this mark the procedure updates the Link row by
+\[
+  R(L)\ \longleftarrow\ R(L)\cap\biggl(\bigcup_{x\in X} M_{x,L}\biggr).
+\]
+If any such Ray has a direct vote, the code skips the intersection
+for this mark. By the Voice invariant some direction exhibits the
+mark, so \(X\cap A_E\ne\varnothing\). Equation~\eqref{eq:scope-masks}
+shows that the union contains \(A_E\). This holds for every mark on
+both sides, so all required bits survive the successive restrictions.
+The indices are unchanged until the votes are applied. We can now
+use \code{Quire.apply} and the ensuing \code{tidy} by
+Lemma~\ref{lem:shapes-voting}.
+\end{proof}

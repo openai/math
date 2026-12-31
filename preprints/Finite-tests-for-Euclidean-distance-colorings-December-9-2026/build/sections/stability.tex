@@ -1,0 +1,255 @@
+\section{Stability under changes of the length law}\label{sec:stability}
+
+The computation of the edge cost in Section~\ref{sec:effective} uses a finite list of
+lengths. To pass to arbitrary probability laws on $(0,\infty)$, we
+need to control the effect of moving each length, uniformly over
+periodic colorings. Uniform measures on circles of distinct radii
+are mutually singular, even for nearby radii. Their projections
+onto a line, however, have densities close in $L^1$ when the ratio
+of the radii is close to one. This controls every Fourier frequency
+at once.
+
+\begin{theorem}\label{thm:stability-law}
+Let $\lambda,\nu$ be probability laws on $(0,\infty)$,
+and put $C_k=2(1-1/k)$. For every coupling $\pi$ of these laws,
+\begin{equation}\label{eq:stability-relative}
+ |B_k(\lambda)-B_k(\nu)|
+ \le \int \min\left\{1,C_k\sqrt{\frac{|r-s|}{\max(r,s)}}\right\}
+       \,d\pi(r,s).
+\end{equation}
+In particular, for laws supported in $[a,\infty)$ with $a>0$ and finite first moments,
+\[
+ |B_k(\lambda)-B_k(\nu)|\le C_k\sqrt{W_1(\lambda,\nu)/a},
+ \qquad W_1(\lambda,\nu)=\inf_\pi\int |r-s|\,d\pi(r,s).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a measurable coloring $c$ of the square torus of side $L$, with normalized area
+measure $m$. Write $f_i$ for the indicator of color $i$ and $P_c(r)$
+for the probability of agreement at distance $r$, with uniform starting
+point and independent uniform direction. Parseval's identity gives
+\begin{align*}
+ P_c(r)
+ &=\sum_{i=1}^k\int_{S^1}\int f_i(x)f_i(x+rv)\,dm(x)\,d\sigma(v)\\
+ &=\sum_{\xi\in L^{-1}\mathbb Z^2}w_\xi J_0(2\pi|\xi|r),
+ \qquad w_\xi=\sum_{i=1}^k|\widehat f_i(\xi)|^2 .
+\end{align*}
+Here the characters are $e^{2\pi i\xi\cdot x}$ and
+$J_0(t)=\int_{S^1}\cos(tv_1)\,d\sigma(v)$.
+The weights sum to one by Parseval, justifying termwise integration,
+and $w_0=\sum_i(\int f_i\,dm)^2\ge 1/k$.
+
+For the circle multiplier compare the decay argument in
+\cite[proof of Lemma~6.2]{Transfer}. We need a bound on its variation
+uniform in frequency. The first coordinate of $rv$ has density
+\[
+ h_r(x)=\frac{1}{\pi\sqrt{r^2-x^2}}\quad (|x|<r),
+ \qquad h_r(x)=0\quad (|x|\ge r).
+\]
+For $0<r\le s$ we have $h_r\ge h_s$ on $(-r,r)$, so for every real $t$,
+\[
+ |J_0(tr)-J_0(ts)|\le \|h_r-h_s\|_1
+   =2\int_{|x|>r} h_s(x)\,dx
+   =\frac4\pi\arccos(r/s)\le 2\sqrt{1-r/s}.
+\]
+The last inequality follows from the chord bound
+$\sin y\ge 2\sqrt2\,y/\pi$ on $[0,\pi/4]$ with
+$y=\tfrac12\arccos(r/s)$. The zero frequency cancels and
+the remaining weights sum to at most $1-1/k$. Since $0\le P_c\le1$,
+we obtain
+\begin{equation}\label{eq:stability-pointwise}
+ |P_c(r)-P_c(s)|\le
+ \min\left\{1,C_k\sqrt{\frac{|r-s|}{\max(r,s)}}\right\}.
+\end{equation}
+Integrate against $\pi$ and take the infima over the same family of
+square-periodic colorings for both laws, using
+Proposition~\ref{prop:defect-periodic}. The $W_1$ estimate follows by
+Cauchy--Schwarz.
+\end{proof}
+
+For the cost $\mathcal B_M(\lambda;t,u)$ with holes, the hole cost cancels
+for each fixed labeling. The nonhole Fourier weights sum to at most one.
+Thus \eqref{eq:stability-pointwise} holds with constant $2$ for the
+probability of a nonhole agreement, and \eqref{eq:stability-relative}
+holds for the cost with $C_k$ replaced by $2$ and the bound multiplied
+by $u$.
+
+\subsection{Computation without bounds on the support}
+
+\begin{corollary}\label{cor:stability-compute}
+The function $B_k$ is weakly continuous and uniformly computable from
+$k$ and a sequence of finitely supported rational probability laws with
+positive rational atom locations and certified rational error bounds
+tending to zero in the metric
+\[
+ W_\wedge(\lambda,\nu)=\inf_\pi\int \min\{1,|r-s|\}\,d\pi(r,s).
+\]
+The same conclusions hold for $\mathcal B_M(\lambda;t,u)$ given
+also the choice of palette and approximations to $t,u$ with errors
+$2^{-n}$. No bounds on the support need be supplied.
+\end{corollary}
+
+\begin{proof}
+For $0<\tau\le1$, separate $s<\tau$ in \eqref{eq:stability-relative}.
+On $s\ge\tau$ the relative difference under the square root is at most
+$\min\{1,|r-s|\}/\tau$. Hence
+\begin{equation}\label{eq:stability-truncate}
+ |B_k(\lambda)-B_k(\nu)|
+ \le \nu((0,\tau))+C_k\sqrt{W_\wedge(\lambda,\nu)/\tau}.
+\end{equation}
+Weak convergence implies convergence in $W_\wedge$. Indeed, given
+$\varepsilon>0$, cover all but $\varepsilon$ of the limiting mass by
+finitely many disjoint half-open intervals of diameter at most
+$\varepsilon$ whose endpoints have zero limiting mass. Match as much
+mass as possible within each interval. By convergence of the interval
+probabilities the unmatched mass is at most $\varepsilon+o(1)$ and
+costs at most one per unit to match. Taking $\nu$ as the limiting law in
+\eqref{eq:stability-truncate} and then letting $\tau$ decrease to zero
+proves continuity. The argument for $\mathcal B_M$ uses the bound
+for holes above. Changing $t,u$ by $\Delta t,\Delta u$ changes each
+cost by at most $|\Delta t|+|\Delta u|$, uniformly in the law. The same bound holds for the infimum.
+
+For each $j\ge1$ search the supplied sequence for an approximant
+$\nu_j$ whose certified error is at most $2^{-3j}$. Set $\tau=2^{-j}$.
+Then \eqref{eq:stability-truncate} gives the rational error bound
+\[
+ |B_k(\lambda)-B_k(\nu_j)|\le \nu_j((0,\tau))+C_k\,2^{-j}.
+\]
+It tends to zero. Indeed, transporting mass from $r\ge2\tau$ to
+$s<\tau$ costs at least $\tau$ per unit, so
+\[
+ \nu_j((0,\tau))\le \lambda((0,2\tau))+2^{-3j}/\tau .
+\]
+We need only evaluate the mass for the known rational law $\nu_j$.
+Search until the rational error bound is smaller than half the
+requested error and compute $B_k(\nu_j)$ within the other half by
+Theorem~\ref{thm:effective-compute}. For $\mathcal B_M$ use $2$ in
+place of $C_k$ and multiply the bound by a rational upper bound on
+$u$ obtained from its approximations. Together with
+Theorems~\ref{thm:effective-local} and~\ref{thm:effective-compute}, this
+proves Theorem~\ref{thm:effective} in the plane. Section~\ref{sec:edgehigher}
+will complete the argument in higher dimensions.
+\end{proof}
+
+\subsection{A lower bound from one finite graph}
+
+Theorem~\ref{thm:main} and Proposition~\ref{prop:defect-stable}
+already determine when the defect vanishes. The modulus of continuity
+quantifies the obstruction even when the law gives zero mass to
+every individual edge length.
+
+\begin{corollary}[The support of the law]\label{cor:stability-support}
+With $D=\operatorname{supp}\lambda$ one has
+\[
+ B_k(\lambda)=0\quad\Longleftrightarrow\quad \chi(D)\le k .
+\]
+More precisely, let $G$ be a finite graph drawn with distinct vertices
+in the plane and edge lengths $r_e\in D$. If $\beta=b_k(G)>0$, then
+\begin{equation}\label{eq:stability-witness}
+ B_k(\lambda)\ge \frac{\beta}{2}
+ \min_{e\in E(G)}\lambda\bigl(\{s:|s-r_e|<\beta^2 r_e/16\}\bigr)>0 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+A proper coloring gives a measurable one by Theorem~\ref{thm:main},
+hence zero defect. For the explicit bound, rotate $G$ uniformly and translate it by an
+independent uniform point of the period cell of any square-periodic
+coloring $c$.
+The expected monochromatic fraction is the average of $P_c(r_e)$ over
+the edges and is at least $\beta$. Some edge therefore has
+$P_c(r_e)\ge\beta$. By \eqref{eq:stability-pointwise} we have
+$P_c(s)\ge\beta/2$ throughout the indicated neighborhood of $r_e$,
+since $C_k\le2$. The edge can depend on $c$, so we take the minimum
+of the neighborhood masses. Each such neighborhood has
+positive mass by the support hypothesis. Integrate and apply
+Proposition~\ref{prop:defect-periodic}. If $\chi(D)>k$, compactness
+supplies a finite $G$ with $\beta>0$.
+\end{proof}
+
+\paragraph{Labelings with holes.}
+We can also quantify the occupancy assertion of
+Proposition~\ref{prop:defect-stable}. Fix a finite test $P$ with
+$G=G(P,D)$ having at least one edge. Let $c$ be a square-periodic
+labeling with values in $\{0,\ldots,k\}$ and occupied fraction $q$,
+allowing conflicts. In each placement of $G$ delete one endpoint
+of every monochromatic edge of nonzero color. At most
+$|P|a_k(P,D)$ occupied vertices remain. Averaging over the placements
+above gives
+\[
+ \sum_{e\in E(G)}P_c(r_e)\ge |P|\bigl(q-a_k(P,D)\bigr),
+\]
+where $P_c$ now counts only nonhole agreements.
+If $q\ge a_k(P,D)+\delta$ for $\delta>0$, the average edge
+agreement is therefore at least $\beta=\delta |P|/|E(G)|$.
+The same argument as for \eqref{eq:stability-witness}, with the
+constant $2$ for holes, bounds the mean nonhole defect
+$\int P_c(s)\,d\lambda(s)$ below by the right-hand side of
+\eqref{eq:stability-witness} with this value of $\beta$.
+
+For a labeling with this occupancy on a single square of side $R$,
+the periodization estimate \eqref{eq:defect-seam} gives the same
+lower bound for the mean defect on that square, less a boundary
+error of at most $\int\min\{1,4r/R\}\,d\lambda(r)$. If the occupied fractions exceed
+$A_k(D)+2\delta$ along a subsequence of growing squares, choose one
+test $P$ with $a_k(P,D)<A_k(D)+\delta$. It necessarily has an edge.
+Its neighborhood masses are fixed and positive while the boundary
+error tends to zero, ruling out vanishing defect even for labelings
+varying with the squares.
+
+\subsection{The seven-color interval}
+
+For the interval problem of Exoo~\cite{Exoo}, put
+\[
+ T_7=\sup\{b\ge1:\chi([1,b])\le7\}.
+\]
+
+\begin{corollary}\label{cor:stability-endpoint}
+The number $T_7$ is finite and right-computable, that is, the limit
+of a computable nonincreasing sequence of rational upper bounds.
+For $b\ge1$,
+\[
+ \chi([1,b])=7\quad\Longleftrightarrow\quad 1\le b\le T_7 .
+\]
+At $T_7$ there is a proper measurable seven-coloring locally constant
+on a dense open set. For $b>T_7$, every length law of support $[1,b]$
+has strictly positive seven-color defect.
+\end{corollary}
+
+\begin{proof}
+Isbell's hexagonal construction gives $T_7\ge\sqrt7/2$
+\cite[Figure~1 and Corollary~1.1]{Voronov}. Eight consecutive integer
+points on a line give a clique for $b\ge7$. By Theorem~\ref{thm:main},
+the defining condition is $A_7([1,b])=1$. This defines an initial
+interval of $[1,\infty)$ by monotonicity in $b$. The interval is
+closed by the Hausdorff continuity in Theorem~\ref{thm:effective-compute},
+so it contains its supremum. The same theorem gives a test
+which halts exactly when $A_7([1,b])<1$ for rational $b\ge1$.
+Running these tests in parallel and keeping the smallest upper bound
+found, starting at $7$, gives a nonincreasing sequence of rational upper
+bounds converging to $T_7$. For $b>1$ the lower bound seven
+follows from Voronov~\cite[Theorem~1.1]{Voronov} by scaling
+$[1-\varepsilon,1+\varepsilon]$ to a subinterval of $[1,b]$ for
+sufficiently small $\varepsilon>0$. At $b=1$ the lower bound is
+the unit-distance theorem~\cite[Theorem~1.1]{Seven}.
+Apply Theorem~\ref{thm:regular} and Corollary~\ref{cor:stability-support}
+for the remaining assertions.
+\end{proof}
+
+For comparison, the computer-assisted exclusion reported by
+Parts~\cite[Tables~1 and~6]{PartsInterval} for
+$b>\sqrt{1300/675}$ gives the upper bound $T_7\le\sqrt{52/27}$.
+
+Unrestricted attainment alone has a short elementary proof.
+If $b>1$ and every $[1,b']$ with $1\le b'<b$ admits $k$ colors,
+every finite configuration for $(1,b)$ has all its edge lengths
+in some $[1,b']$ with $b'<b$. Thus compactness gives a coloring for
+$(1,b)$. The color closures still
+avoid $(1,b)$ by openness. Their interiors cover a dense open set
+since the boundaries of the finitely many closed sets are nowhere
+dense. Each interior avoids $[1,b]$, as a pair at either endpoint
+could be perturbed inside the interior. Every finite point set has a
+translate in the dense open union, by intersecting finitely many
+translates of that union. Choosing an available color there and invoking
+compactness once more gives a coloring for $[1,b]$.

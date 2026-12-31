@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Polish
-import Mathlib.Topology.GDelta.MetrizableSpace
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.MetricSpace.Polish
+public import Mathlib.Topology.GDelta.MetrizableSpace
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 namespace OAI
 

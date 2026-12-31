@@ -485,6 +485,7 @@ import OAI.Geometry.NodalSets.Main
 import OAI.Geometry.Perimeter.Regularity.Main
 import OAI.Geometry.PeriodicTiling.Main
 import OAI.Geometry.PinnedDistances.Pins
+import OAI.Geometry.PlaneColoring.Erdos508
 import OAI.Geometry.PlaneColoring.Five
 import OAI.Geometry.PlaneColoring.Main
 import OAI.Geometry.PolarProducts.Main

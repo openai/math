@@ -1,0 +1,34 @@
+module
+
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Settling
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Area.Result
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Barrier.Glow
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.JT.BarrierKerr
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Barrier.Local
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Barrier.Propagate
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Barrier.Seed
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Build
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.PhysicalCanonicalProof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Continue.ContinuationProof
+public import OAI.MathematicalPhysics.VacuumCollapse.VIPhysicalContinuationTrials
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.EH.Proof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Setup.Proof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.EmissionProof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Fan.Crossing
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Fan.Patch
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Fan.Proof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.JT.Proof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.JT.Wrap
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Kit
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.PhysicalLateProof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Attachment.PhysicalNormalization
+public import OAI.MathematicalPhysics.VacuumCollapse.VIPhysicalRetainedProof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.ScaleMeter.Proof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Deck.SightProof
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Physical.Slice.Proof
+
+/-!
+# Physical proof imports
+
+Assembly providers, as well as postprocessing.
+-/

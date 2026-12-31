@@ -1,4 +1,8 @@
-import OAI.Analysis.PlaneSpectrum.Multipliers
+module
+
+public import OAI.Analysis.PlaneSpectrum.Multipliers
+
+@[expose] public section
 
 namespace OAI
 
@@ -142,7 +146,7 @@ lemma wild_line_average_re_zero (ν : Measure D) [IsProbabilityMeasure ν]
     (φ : ℝ → ℝ) (hc : UniformContinuous φ) {N : ℕ} {B : ℝ}
     (hs : ∀ t : ℝ, (N : ℝ) < |t| → φ t = 0)
     (hb : ∀ t, |φ t| ≤ B) :
-    integralReal (fun t : F => φ t * (lineFourier ν a t).re)
+    integralReal (B := B) (fun t : F => φ t * (lineFourier ν a t).re)
       (fun t ht => by rw [hs t ht, zero_mul])
       (fun t => by
         rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]

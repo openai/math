@@ -1,0 +1,328 @@
+module
+
+public import Mathlib
+
+/-! # The grand Riemann hypothesis -/
+
+@[expose] public noncomputable section
+
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain IsLocalRing
+open scoped Matrix
+
+namespace OAI.NumberTheory.Langlands
+
+/-- Finite places of a number field. Write `FinPlace` for dot notation. -/
+abbrev FinPlace (K : Type) [Field K] [NumberField K] :=
+  HeightOneSpectrum (𝓞 K)
+
+/-- All places of a number field. -/
+inductive Place (K : Type) [Field K] [NumberField K] where
+  | finite (v : FinPlace K)
+  | infinite (v : InfinitePlace K)
+
+variable {K : Type} [Field K] [NumberField K]
+
+instance : Coe (FinPlace K) (Place K) := ⟨.finite⟩
+
+instance : Coe (InfinitePlace K) (Place K) := ⟨.infinite⟩
+
+/-- A finite place viewed as a place. -/
+abbrev FinPlace.toPlace (v : FinPlace K) : Place K := v
+
+noncomputable def FinPlace.q (v : FinPlace K) : ℕ := Ideal.absNorm v.asIdeal
+
+abbrev MGL (n : ℕ) (R : Type) [Semiring R] := GL (Fin n) R
+
+def integers (L : Type) [NormedField L] [IsUltrametricDist L] : ValuationSubring L :=
+  NormedField.valuation.valuationSubring
+
+abbrev resField (L : Type) [NormedField L] [IsUltrametricDist L] :=
+  ResidueField (integers L)
+
+namespace Satake
+
+/-- Indexing type for the r-th minuscule Hecke operator. -/
+structure Cell (n : ℕ) (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] (r : ℕ) where
+  sub : Submodule (resField K) (Fin n → resField K)
+  rk : Module.finrank (resField K) sub + r = n
+
+variable {n : ℕ} {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] {r : ℕ}
+
+/-- Column lattice of an invertible matrix. -/
+def colLattice (g : MGL n K) : Set (Fin n → K) :=
+  Set.range fun v : Fin n → integers K => g.val *ᵥ fun i => (v i : K)
+
+/-- Lattice defined by a residue subspace. -/
+def Cell.lattice (W : Cell n K r) : Set (Fin n → K) :=
+  (fun v : Fin n → integers K => fun i => (v i : K)) ''
+    {v | (fun i => residue (integers K) (v i)) ∈ W.sub}
+
+open Classical in
+/-- A coset representative, chosen to have column lattice `W.lattice` if possible. -/
+def Cell.rep (W : Cell n K r) : MGL n K :=
+  if h : ∃ g, colLattice g = W.lattice then h.choose else 1
+
+end Satake
+
+universe u
+
+/-- A representation of a topological group on a Hilbert space, with continuous orbit
+maps. For locally compact groups (or unitary representations) this implies joint
+continuity. -/
+structure HilbRep (G : Type*) [Group G] [TopologicalSpace G] where
+  V : Type
+  [normed : NormedAddCommGroup V]
+  [ips : InnerProductSpace ℂ V]
+  [complete : CompleteSpace V]
+  ρ : G →* V →L[ℂ] V
+  continuous_ρ (x : V) : Continuous fun g => ρ g x
+
+variable {G : Type u} [Group G] [TopologicalSpace G]
+
+namespace HilbRep
+
+attribute [instance] normed ips complete
+
+instance : CoeSort (HilbRep G) Type := ⟨V⟩
+
+attribute [coe] V
+
+variable (π σ : HilbRep G)
+
+/-- The norm on the representation space is invariant. -/
+def Unitary : Prop :=
+  ∀ (g : G) (x : π), ‖π.ρ g x‖ = ‖x‖
+
+/-- Stability of a subspace (not necessarily closed). -/
+def Stable (S : Submodule ℂ π) : Prop :=
+  ∀ (g : G) {x : π}, x ∈ S → π.ρ g x ∈ S
+
+/-- Topologically irreducible. -/
+def Irred : Prop :=
+  Nontrivial π ∧
+    ∀ (S : Submodule ℂ π), IsClosed (S : Set π) → π.Stable S → S = ⊥ ∨ S = ⊤
+
+end HilbRep
+
+end OAI.NumberTheory.Langlands
+
+namespace OAI.MeasureTheory.Langlands
+
+instance instMeasurableSpaceMatrix {m n R : Type*} [MeasurableSpace R] :
+    MeasurableSpace (Matrix m n R) :=
+  inferInstanceAs (MeasurableSpace (m → n → R))
+
+end OAI.MeasureTheory.Langlands
+
+namespace OAI.NumberTheory.Langlands.Challenges
+
+open Filter _root_.MeasureTheory Topology _root_.NumberField
+open scoped Matrix InnerProductSpace _root_.RestrictedProduct
+
+variable (F : Type) [Field F] [NumberField F]
+
+/-- Completions with their dense embeddings. At a finite place the norm induces
+the adic valuation. Its normalization in the idèle norm is fixed below. -/
+structure Completions where
+  K : Place F → Type
+  [field (v : Place F) : NontriviallyNormedField (K v)]
+  [complete (v : Place F) : CompleteSpace (K v)]
+  [ultra (v : FinPlace F) : IsUltrametricDist (K v.toPlace)]
+  emb (v : Place F) : F →+* K v
+  dense (v : Place F) : DenseRange (emb v)
+  finiteNorm (v : FinPlace F) : ∃ (b : NNReal) (hb : 1 < b),
+    ∀ x : F, ‖emb v x‖ = v.adicAbv hb x
+  archNorm (v : InfinitePlace F) (x : F) : ‖emb v x‖ = v x
+  [cells (v : FinPlace F) (n r : ℕ) : Finite (Satake.Cell n (K v.toPlace) r)]
+
+attribute [instance] Completions.field Completions.complete Completions.ultra Completions.cells
+
+variable {F} (C : Completions F) (n : ℕ)
+
+instance (v : Place F) : MeasurableSpace (C.K v) := borel _
+
+instance (v : FinPlace F) (r : ℕ) : Fintype (Satake.Cell n (C.K v.toPlace) r) :=
+  Fintype.ofFinite _
+
+def Completions.ring (v : Place F) : Subring (C.K v) :=
+  match v with
+  | .finite u => (integers (C.K u.toPlace)).toSubring
+  | .infinite _ => ⊤
+
+abbrev Adeles := Πʳ v : Place F, [C.K v, C.ring v]
+
+instance : MeasurableSpace (Adeles C) := borel _
+
+abbrev Global := HilbRep (MGL n (Adeles C))
+abbrev Local (v : Place F) := HilbRep (MGL n (C.K v))
+
+/-- Choices of quotient, Haar measures, and local inclusions for GL(n). -/
+structure Atlas where
+  diag : F →+* Adeles C
+  degree : Place F → ℕ
+  norm : MGL n (Adeles C) → ℝ
+  single (v : Place F) : MGL n (C.K v) → MGL n (Adeles C)
+  haar : Measure (MGL n (Adeles C))
+  center : Subgroup (MGL n (Adeles C)) -- rational points times split center
+  space : Measure (MGL n (Adeles C) ⧸ center)
+  unip (l r : ℕ) (h : l + r = n) : Subgroup (MGL n (Adeles C))
+
+  period (l r) (h : l + r = n) : Measure (unip l r h)
+  K (v : Place F) : Subgroup (MGL n (C.K v))
+  axis (v : InfinitePlace F) : (C.K v) →+* ℂ
+
+variable {C n}
+
+namespace Atlas
+
+variable (A : Atlas C n)
+local notation "G" => MGL n (Adeles C)
+
+abbrev Space := G ⧸ A.center
+def project (g : G) : A.Space := (g⁻¹ : G)
+
+/-- Vanishing constant terms in L² convention. -/
+def Cuspidal (f : A.Space → ℂ) : Prop :=
+  ∀ (l r : ℕ) (h : l + r = n), 0 < l → 0 < r →
+    ∀ᵐ g ∂A.haar, ∫ u, f (A.project ((u : A.unip l r h).val * g)) ∂A.period l r h = 0
+
+/-- Irreducible unitary cusp. Spectral convention: after some imaginary power twist,
+embeds in cuspidal L² on the automorphic quotient by the split center. -/
+structure Cusp (π : Global C n) : Prop where
+  unitary : π.Unitary
+  irred : π.Irred
+  spectral : ∃ (t : ℝ) (T : π →ₗᵢ[ℂ] Lp ℂ 2 A.space),
+    (∀ g v, T (((A.norm g : ℂ) ^ (Complex.I * t)) • π.ρ g v)
+      =ᵐ[A.space] fun x => T v (g⁻¹ • x)) ∧
+    (∀ v, A.Cuspidal (T v))
+
+/-- Local component, via embedding. -/
+structure Component (π : Global C n) (v : Place F) (σ : Local C n v) : Prop where
+  unitary : σ.Unitary
+  irred : σ.Irred
+
+  embeds : ∃ T : σ →ₗᵢ[ℂ] π, ∀ g u, T (σ.ρ g u) = π.ρ (A.single v g) (T u)
+
+def Fixed (v : Place F) (σ : Local C n v) (x : σ) : Prop :=
+  ∀ k ∈ A.K v, σ.ρ k x = x
+
+def Spherical (v : Place F) (σ : Local C n v) : Prop :=
+  ∃ x : σ, x ≠ 0 ∧ A.Fixed v σ x
+
+structure Hecke (v : FinPlace F) (σ : Local C n v.toPlace) (roots : Multiset ℂ) : Prop where
+  spherical : A.Spherical v σ
+  card : roots.card = n
+  eigen (r : ℕ) : r ≤ n → ∀ x, A.Fixed v σ x →
+    ∑ W : Satake.Cell n (C.K v.toPlace) r, σ.ρ W.rep x =
+      ((Real.sqrt v.q : ℂ) ^ (r * (n - r)) * roots.esymm r) • x
+
+def SatakeMatch (π : Global C n) (v : FinPlace F) (roots : Multiset ℂ) : Prop :=
+  ∃ σ, A.Component π v σ ∧ A.Hecke v σ roots
+
+def projectMatrix (C : Completions F) (v : Place F) : MGL n (Adeles C) →* MGL n (C.K v) :=
+  Matrix.GeneralLinearGroup.map (_root_.RestrictedProduct.evalRingHom _ v)
+
+abbrev rational : MGL n F →* G := Matrix.GeneralLinearGroup.map A.diag
+
+def localNorm (v : Place F) {m : ℕ} (g : MGL m (C.K v)) : ℝ :=
+  ‖g.val.det‖ ^ A.degree v
+
+/-- Field facts on display so that construction of completion needn't be checked. -/
+
+def Scalar (g : G) (a : ℝ) : Prop :=
+  (∀ v : FinPlace F, projectMatrix C v g = 1) ∧
+  (∀ (v : InfinitePlace F) i j,
+    A.axis v ((projectMatrix C v g) i j) = if i = j then a else 0)
+
+/-- These conditions determine the adèlic quotient and its constant terms.
+They are part of the conclusion. -/
+structure Sound : Prop where
+  diagonal (x : F) (v : Place F) : A.diag x v = C.emb v x
+  degree_pos (v : Place F) : 0 < A.degree v
+  uniformizer (v : FinPlace F) : ∃ ϖ : (C.K v), 0 < ‖ϖ‖ ∧ ‖ϖ‖ < 1 ∧
+    ‖ϖ‖ ^ A.degree v = (v.q : ℝ)⁻¹ ∧ ∀ y : (C.K v), ‖y‖ < 1 → ‖y‖ ≤ ‖ϖ‖
+  axis (v : InfinitePlace F) : Isometry (A.axis v)
+  range (v : InfinitePlace F) :
+    (A.degree v = 1 ∧ Set.range (A.axis v) = Set.range Complex.ofReal) ∨
+    (A.degree v = 2 ∧ Function.Surjective (A.axis v))
+
+  total (g : G) :
+    (Function.mulSupport fun v => A.localNorm v (projectMatrix C v g)).Finite ∧
+    A.norm g = ∏ᶠ v, A.localNorm v (projectMatrix C v g)
+  single (v : Place F) (g : MGL n (C.K v)) :
+    projectMatrix C v (A.single v g) = g ∧
+    ∀ w, w ≠ v → projectMatrix C w (A.single v g) = 1
+  integral (v : FinPlace F) (k : MGL n (C.K v)) :
+    k ∈ A.K v ↔ (∀ i j, ‖k i j‖ ≤ 1) ∧ ∀ i j, ‖(k⁻¹) i j‖ ≤ 1
+  lattice (v : FinPlace F) {r : ℕ} (W : Satake.Cell n (C.K v.toPlace) r) :
+    Satake.colLattice W.rep = W.lattice
+  archK (v : InfinitePlace F) (k : MGL n (C.K v)) :
+    k ∈ A.K v ↔ ∀ x : Fin n → (C.K v),
+      Real.sqrt (∑ i, ‖(x ᵥ* k.val) i‖ ^ 2) = Real.sqrt (∑ i, ‖x i‖ ^ 2)
+  compact (v : Place F) : IsCompact (A.K v : Set (MGL n (C.K v)))
+
+  borel : BorelSpace G
+  haar : A.haar.IsHaarMeasure
+  split (a : ℝ) : 0 < a → ∃ z, A.Scalar z a
+  center (g : G) :
+    g ∈ A.center ↔ ∃ γ z a, 0 < a ∧ A.Scalar z a ∧ g = A.rational γ * z
+  closed : IsClosed (A.center : Set G)
+  quotientBorel : BorelSpace A.Space
+  invariant (g : G) : MeasurePreserving (g • ·) A.space A.space
+  finite : IsFiniteMeasure A.space
+  nonzero : A.space ≠ 0
+
+  unip (l r : ℕ) (h : l + r = n) (g : G) :
+    g ∈ A.unip l r h ↔ ∀ i j : Fin n, (l ≤ i.val ∨ j.val < l) →
+      g.val i j = if i = j then 1 else 0
+  prob (l r : ℕ) (h : l + r = n) : IsProbabilityMeasure (A.period l r h)
+  -- invariant measure once passing to the quotient
+  period (l r : ℕ) (h : l + r = n) (p : A.unip l r h → ENNReal) (hp : Measurable p)
+      (inv : ∀ x : A.unip l r h, x.val ∈ A.rational.range → ∀ y, p (x * y) = p y)
+      (u : A.unip l r h) :
+    ∫⁻ y, p (y * u) ∂A.period l r h = ∫⁻ y, p y ∂A.period l r h
+  regular (w : Lp ℂ 2 A.space) (f : A.Space → ℂ) (hf : Measurable f)
+      (e : w =ᵐ[A.space] f) :
+    (A.Cuspidal f ↔ A.Cuspidal w) ∧
+    ∀ l r (h : l + r = n), ∀ᵐ g ∂A.haar,
+      Integrable (fun u : A.unip l r h => f (A.project (u.val * g))) (A.period l r h)
+
+end Atlas
+
+/-- The incomplete L-function. The Euler product away
+from S converges for Re > 1, extends meromorphically to ℂ, and all zeros in
+Re > 0 are on Re = 1/2 (also poles in Re > 0 are simple, on Re = 1).
+
+We spell out the meaning using the integers `k s` (orders). Since equality
+holds even at s, the assigned value at a pole is 0. -/
+def IncompleteRH (S : Finset (FinPlace F)) (α : FinPlace F → Multiset ℂ) : Prop :=
+  ∃ (L : ℂ → ℂ) (k : ℂ → ℤ),
+    (∀ s : ℂ, 1 < s.re →
+      let D := fun v => ((α v).map fun a => 1 - a * (v.q : ℂ) ^ (-s)).prod
+      (∀ v ∉ S, D v ≠ 0) ∧ L s ≠ 0 ∧
+        HasProd (fun v : {v // v ∉ S} => (D v.val)⁻¹) (L s)) ∧
+    (∀ s, ∃ g : ℂ → ℂ, AnalyticAt ℂ g s ∧ g s ≠ 0 ∧
+      ∀ᶠ z in 𝓝 s, L z = (z - s) ^ k s * g z) ∧
+    (∀ s : ℂ, 0 < s.re → 0 < k s → s.re = 1/2) ∧
+    (∀ s : ℂ, 0 < s.re → k s < 0 → s.re = 1 ∧ k s = -1)
+
+def Atlas.SatakeAway (A : Atlas C n) (π : Global C n) (S : Finset (FinPlace F))
+    (α : FinPlace F → Multiset ℂ) : Prop :=
+  ∀ v ∉ S, A.SatakeMatch π v (α v)
+
+/-- The grand Riemann hypothesis for the standard and Rankin–Selberg L-functions
+of unitary cuspidal representations of general linear groups over number fields. -/
+theorem grandRiemannHypothesis (F : Type) [Field F] [NumberField F] :
+    ∃ (C : Completions F) (A : ∀ n, Atlas C n),
+      (∀ n, n ≠ 0 → (A n).Sound ∧ ∃ π, (A n).Cusp π) ∧
+      (∀ n m, n ≠ 0 → m ≠ 0 → ∀ π τ, (A n).Cusp π → (A m).Cusp τ →
+        ∃ S α β, (A n).SatakeAway π S α ∧ (A m).SatakeAway τ S β) ∧
+      (∀ n, n ≠ 0 → ∀ π S α, (A n).Cusp π → (A n).SatakeAway π S α → IncompleteRH S α) ∧
+      (∀ n m, n ≠ 0 → m ≠ 0 → ∀ π τ S α β, (A n).Cusp π → (A m).Cusp τ →
+        (A n).SatakeAway π S α → (A m).SatakeAway τ S β →
+        IncompleteRH S (fun v => (α v).bind fun a => (β v).map fun b => a * b)) := by
+  sorry
+
+end OAI.NumberTheory.Langlands.Challenges

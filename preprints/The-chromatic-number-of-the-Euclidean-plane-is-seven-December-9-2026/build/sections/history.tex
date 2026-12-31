@@ -1,0 +1,140 @@
+\subsection{History and earlier approaches}\label{sec:history}
+
+Edward Nelson posed the problem in 1950. He found the lower bound
+four, and John Isbell found the seven-color hexagonal tiling.
+Soifer~\cite[pp.~15--19]{Soifer} traces these observations through
+correspondence with both mathematicians. Hadwiger's published
+formulation~\cite{Hadwiger} asks how many sets, each avoiding unit
+distance, suffice to cover the plane. The sets may overlap, since one
+can assign each point to the first set containing it. Isbell's tiling leaves an
+entire interval of distances absent within each color. The lower bound asks for a
+coincidence at a single prescribed distance, however the colors are
+distributed.
+
+\paragraph{Finite obstructions.}
+The seven-point spindle of Leo and William Moser~\cite{Moser}
+shows how to force such a coincidence with three colors. Glue two equilateral unit triangles
+along an edge, with their third vertices on opposite sides. In any
+proper three-coloring, these two tips have the same color. Two copies of this
+rhombus can share one tip and have their other tips a unit apart,
+since each long diagonal has length $\sqrt{3}$. The two forced
+equalities contradict the last edge constraint.
+
+The compactness theorem of de Bruijn and Erd\H{o}s~\cite[Theorem~1]{dBE}
+makes the search for finite obstructions conclusive in principle.
+For any fixed finite palette, if every finite subgraph can be colored,
+so can the whole graph. Yet the lower bound stayed at four until
+2018, when de Grey~\cite{deGrey} constructed a finite graph excluding
+four colors. He used two competing constraints on a regular unit
+hexagon with its center. In any proper four-coloring of his first configuration,
+at least one such hexagon has three vertices of the same color.
+They must alternate around the rim, since consecutive vertices are a
+unit apart. A second configuration attached at each hexagon rules out
+such a triple. His paper also gives
+a graph on $1{,}581$ vertices. Heule~\cite{Heule} used proofs of
+unsatisfiability to extract smaller obstructions on $553$ vertices,
+and Parts~\cite{PartsMin} obtained one on $509$. See also the
+alternative argument of Exoo and Ismailescu~\cite{EI} and the
+hand-checkable proof of Parts~\cite{PartsHand}.
+
+How large must a graph be to exclude \emph{six} colors?
+A partial coloring of the plane gives a lower bound on its size. Suppose a proper partial six-coloring is measurable and periodic,
+leaving a fraction $q$ of the plane uncolored. Translate any $n$ points uniformly modulo
+the lattice of periods. The expected number left uncolored is $nq$, so if
+$nq<1$ some translate is entirely colored. Pritikin~\cite{Pritikin}
+proved six-colorability up to $6{,}197$ vertices. Parts~\cite{Parts}
+reported a tiling covering more than $99.985698\%$ of the plane with
+six colors, raising the six-colorability bound to $6{,}992$ vertices. One can also count monochromatic
+edges under random rigid motions, as in the probabilistic formulation
+of Bourgeat, Heinrich, Melotti and Robert~\cite{Bourgeat} and the
+finite graph bounds of Gwyn and Stavrianos~\cite{GwynStavrianos}.
+De Grey and Parts~\cite{deGreyParts} estimated this edge count for
+specific tilings. By combining random placement with repairs, O'Neill, Kirkby, Astra
+and Fable~\cite[Theorems~1 and~2]{OKAF} obtain lower bounds of
+$10{,}690$ vertices and $245{,}511$ edges for any seven-chromatic
+unit-distance graph in the plane.
+
+\paragraph{Measurability and density.}
+Falconer~\cite{Falconer} had already proved in 1981 that four
+\emph{measurable} colors cannot suffice. The distinction matters even
+for graphs built from a dense set of unit directions. Payne~\cite{Payne}
+considered the graph on the whole plane in which a unit pair is
+joined only when both coordinates of its displacement are rational.
+Payne showed that this graph is bipartite and that every measurable
+proper coloring requires at least five colors. Density points make
+small perturbations of displacements available in the measurable
+problem. We return to this example in Corollary~\ref{cor:dense-directions}.
+
+How much area can one color occupy? Take upper density to mean the
+limit superior of the fraction covered in expanding squares centered
+at the origin. By averaging translates, Larman and Rogers~\cite{LR}
+bounded the upper density of a measurable set avoiding unit distance
+by the independence ratio of any finite unit-distance graph, the
+largest fraction of its vertices forming an independent set.
+Ambrus, Csisz\'arik, Matolcsi, Varga and Zs\'amboki~\cite{ACMVZ}
+bounded the density by $0.2470$. D\'ucz and Varga~\cite{DV} found
+a finite graph with independence ratio below $1/4$.
+In fact, the supremum of the densities equals the infimum of the ratios.
+
+Proofs using spectral rigidity~\cite[Theorem~2.3]{Transfer} were given
+by D\'ucz~\cite[Theorem~1.1]{Ducz}, by Gal\'an~\cite[Corollary~3]{GalanFD}
+and by Li and Su~\cite[Theorem~1.1]{LiSu}. The companion paper
+\emph{Finite tests for Euclidean distance colorings}~\cite[Theorem~1.1]{FiniteTests}
+extends the identity to several colors and arbitrary forbidden distances.
+The one-color bound cannot rule out six colors. The union of the open disks
+of radius $1/2$ centered on $2\mathbb Z^2$ avoids unit distance and
+has density $\pi/16>1/6$.
+
+\paragraph{Intervals and maps.}
+A way to force geometric structure is to forbid an interval of
+distances. Exoo~\cite{Exoo} studied the interval
+$[1-\varepsilon,1+\varepsilon]$ and conjectured a lower bound of
+seven for arbitrarily small positive $\varepsilon$.
+Voronov~\cite[Theorem~1.1]{Voronov} proved this bound for every
+norm on the plane. The positive width permits a decisive reduction.
+Choose one representative in each small hexagonal cell and give the
+cell its representative's color. If the diameter is at most $h$,
+distances change by at most $2h$, so a smaller forbidden interval
+survives when $2h<\varepsilon$. At a single forbidden distance this
+argument loses the constraint altogether.
+
+One can instead assume a decomposition into regions. Woodall~\cite{Woodall}
+studied closed covers and planar maps. Townsend~\cite{Townsend,TownsendFull}
+corrected the argument giving a lower bound of six for maps.
+Sokolov and Voronov~\cite[Theorems~1 and~2]{SV} reached seven for
+locally finite polygonal maps and for certain maps with curved
+boundaries. Two ideas from this work are important here. If the
+distances from a point to a monochromatic path take values on both
+sides of one, the point cannot have the path's color. Also, along
+two curves parametrized at unit distance from one another, the
+changes of color can be compared through an integer index when only
+three colors are available~\cite[Section~6.1 of the preprint]{SV}.
+Our global argument will compare two walks by allowing their
+parameters to vary independently.
+
+\paragraph{From five colors to six.}
+The proof excluding five colors~\cite[Theorem~1.1]{Transfer}
+brought the measurable and geometric approaches together.
+For every finite palette the transfer theorem of that paper
+produces a weak measurable coloring from the existence of an
+arbitrary proper coloring. The new coloring need bear no pointwise
+relation to the original. The five-color argument studies limiting
+color distributions on circles as their centers tend to a given point
+and their radii tend to one. It extracts a cycle of labels and a family
+of connected sets, one for each successive pair, all meeting at a
+common point. The resulting exclusions on the unit circle and its
+two sides rule out every possible cycle~\cite[Sections~5--8]{Transfer}.
+
+The extra color already matters in an idealized cover by closed sets
+that individually avoid unit distance. Regard each set as a color.
+At a point belonging to three sets, all three colors are excluded
+on its unit circle. With five colors
+in total this leaves two closed sets to cover the circle. Both are
+needed, since a chord can have length one. They must meet by
+connectedness, leaving no color for the other endpoint of a unit chord
+drawn from a meeting point. With six colors there are three sets left,
+and a meeting of two still leaves a choice. We must understand how
+these choices fit together at different centers. In the actual
+cover constructed below even the exclusion at boundary points needs
+care. That is why the classification of local configurations precedes
+the construction of a plane map.

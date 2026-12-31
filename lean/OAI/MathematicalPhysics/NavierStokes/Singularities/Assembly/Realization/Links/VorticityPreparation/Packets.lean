@@ -1,0 +1,32 @@
+module
+
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.IncompressibleFlow.Chamber
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.PotentialTheory.Impulse
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.PotentialTheory.Kernels
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.ActiveActivate
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Stroke.Proof
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.PocketCut
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Passive.Calibration
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Quad.Proof
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.SlotMove.MoveProof
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Track.Removal
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.LocalizedVorticity.Wash.Assemble
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Assemble
+
+
+namespace OAI.MathematicalPhysics.NavierStokes.Singularities
+
+@[expose] public noncomputable section
+
+realize_link VorticityPreparation.LocalizedVorticity.Block.theory
+realize_link VorticityPreparation.LocalizedVorticity.pocketCutAPI
+realize_link VorticityPreparation.LocalizedVorticity.Passive.theory
+realize_link VorticityPreparation.LocalizedVorticity.Stroke.theory
+realize_link VorticityPreparation.LocalizedVorticity.Wash.api
+realize_link VorticityPreparation.LocalizedVorticity.SlotMove.api
+realize_link VorticityPreparation.LocalizedVorticity.Quad.proof
+realize_link VorticityPreparation.LocalizedVorticity.Track.uncutAPI
+
+end
+
+end OAI.MathematicalPhysics.NavierStokes.Singularities

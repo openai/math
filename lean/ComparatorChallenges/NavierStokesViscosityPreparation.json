@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.NavierStokesViscosityPreparation",
+  "solution_module": "OAI.MathematicalPhysics.NavierStokes.WholeSpace.ViscosityPreparation",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NavierStokes.WholeSpace.prepare_at_common_time",
+    "OAI.MathematicalPhysics.NavierStokes.WholeSpace.small_data_cannot_prepare"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.NavierStokesPrescribedBlowup",
+  "solution_module": "OAI.MathematicalPhysics.NavierStokes.WholeSpace.FirstSingularities",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NavierStokes.WholeSpace.prescribe_first_singularities_holder",
+    "OAI.MathematicalPhysics.NavierStokes.WholeSpace.alternate_on_ray"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

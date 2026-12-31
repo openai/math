@@ -1,0 +1,110 @@
+\input{preamble}
+\title{\bfseries\color{navy}The chromatic number of\\ the Euclidean plane is seven}
+\author{OpenAI}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every six-coloring of the Euclidean plane contains a
+monochromatic pair at distance one. Together with Isbell's seven-color
+tiling this resolves the Hadwiger--Nelson problem. The proof works in
+ZFC for arbitrary color classes. A transfer theorem reduces the problem
+to measurable colorings that separate almost every unit pair. From
+such a coloring we construct a closed cover and use a computer-assisted
+classification of its boundary configurations to build a plane map.
+We obtain a contradiction in each of two cases, using winding numbers
+in one and positive curvature in the other.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/history}
+\input{sections/overview}
+\input{sections/tiling}
+\input{sections/consequences}
+\clearpage
+\markright{Contents}
+\pdfbookmark[0]{Contents}{reading.contents}
+\tableofcontents
+
+\vspace{1.6em}
+\noindent\textbf{Reading the proof.}
+Parts~\ref{part:1}--\ref{part:5} lead to a plane map.
+Parts~\ref{part:6} and~\ref{part:7} treat the absence and presence
+of a wheel-$5$, respectively, and can be read independently of one
+another. The computation ends in Section~\ref{sec:ribbon}.
+Appendix~\ref{sec:verification} gives the dependencies of the finite
+checks. The index in Appendix~\ref{sec:index} links geometric terms
+and program names to their definitions.
+
+\input{sections/part1}
+\input{sections/regular}
+\input{sections/local}
+\input{sections/beams}
+\input{sections/logic}
+\input{sections/fan}
+\input{sections/six}
+
+\input{sections/part2}
+\input{sections/parity}
+\input{sections/crowns}
+\input{sections/pipes}
+\input{sections/squares}
+\input{sections/queen}
+
+\input{sections/part3}
+\input{sections/book}
+\input{sections/harp}
+\input{sections/worlds}
+\input{sections/rhythm}
+\input{sections/sheets}
+\input{sections/band}
+\input{sections/chordal}
+\input{sections/sweep}
+\input{sections/shapes}
+\input{sections/scope}
+\input{sections/air}
+\input{sections/schedule}
+
+\addtocontents{toc}{\protect\newpage}
+\input{sections/part4}
+\input{sections/knots}
+\input{sections/ribbon}
+\input{sections/wheels}
+\input{sections/pods}
+
+\input{sections/part5}
+\input{sections/surgery}
+\input{sections/sanctuary}
+\input{sections/carrier}
+\input{sections/tiles}
+\input{sections/skeleton}
+
+\input{sections/part6}
+\input{sections/pockets}
+\input{sections/sea}
+\input{sections/modes}
+\input{sections/pants}
+\input{sections/lift}
+\input{sections/frontier}
+
+\input{sections/part7}
+\input{sections/voices}
+\input{sections/orbit}
+\input{sections/assembly}
+\input{sections/size}
+\clearpage
+\bookmarksetup{startatroot}
+\appendix
+\input{sections/verification}
+\clearpage
+\bookmarksetup{startatroot}
+\input{sections/index}
+\clearpage
+\bookmarksetup{startatroot}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\markright{References}
+\begin{thebibliography}{99}
+\input{bibliography}
+\end{thebibliography}
+\end{document}

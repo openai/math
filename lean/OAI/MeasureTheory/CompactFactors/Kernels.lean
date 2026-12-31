@@ -1,4 +1,8 @@
-import OAI.MeasureTheory.CompactFactors.ConditionalLimits
+module
+
+public import OAI.MeasureTheory.CompactFactors.ConditionalLimits
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,0 +1,37 @@
+\section{The unit-distance problem}\label{sec:intro}
+Join two points of the Euclidean plane when their distance is one.
+The Hadwiger--Nelson problem asks for the chromatic number of this
+graph, the least number of colors in a coloring that assigns distinct
+colors to the endpoints of every edge. The color classes can be
+arbitrary sets. We work in ZFC.
+
+Isbell's tiling gives an upper bound of seven. The exclusion of five
+colors in~\cite[Theorem~1.1]{Transfer} left just two possibilities,
+six and seven. We rule out six.
+
+\begin{theorem}\label{thm:main}
+The chromatic number of the Euclidean plane is seven.
+There is a proper Borel seven-coloring. In every Lebesgue measurable
+six-coloring $c$, the set
+\[
+  \{(x,u)\in\mathbb R^2\times S^1 : c(x)=c(x+u)\}
+\]
+has positive measure for the completed product of area and normalized
+arc length.
+\end{theorem}
+
+Thus seven is also the answer for Borel and Lebesgue measurable
+colorings, and even for \emph{weak measurable} colorings. In the last
+problem the color classes are Lebesgue measurable and the endpoints
+need have distinct colors only for almost every edge in the product
+measure above.
+
+The main work is to exclude a weak measurable six-coloring. This
+suffices because the transfer theorem of~\cite[Theorem~1.3]{Transfer}
+produces such a coloring whenever an arbitrary proper six-coloring
+exists. Once we know the unrestricted lower bound, a short argument
+in the opposite direction gives more. There is a finite set of points
+requiring seven colors. Averaging over copies of this set gives a
+uniform positive lower bound on the frequency of monochromatic unit
+pairs in large squares for every measurable six-coloring
+(Section~\ref{sec:consequences}).

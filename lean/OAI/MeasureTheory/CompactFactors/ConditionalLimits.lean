@@ -1,4 +1,8 @@
-import OAI.MeasureTheory.CompactFactors.Approximation
+module
+
+public import OAI.MeasureTheory.CompactFactors.Approximation
+
+@[expose] public section
 
 namespace OAI
 

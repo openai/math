@@ -1,0 +1,311 @@
+\section{Worlds and the enumeration of crown profiles}\label{sec:worlds}
+
+The profile counts the landmarks on the whole circle. A Cut records
+six quiet pipes and the gaps containing the normals. To bound the
+possible locations of all landmarks at a given cut, we follow a walk
+from that Cut back to itself. Each landmark encountered on the walk can be
+assigned to one of the six open sextants at the starting cut. This
+recovers its location there, even though the slot numbers may have
+changed in the course of the walk.
+
+Fix a valid Source as in Definition~\ref{def:book-source} and a crown type
+$\mathrm D$ or $\mathrm P$. In \code{worlds.rs}, \code{Lyre} collects the
+Harp graph, the atom data \code{Ink}, and the bounds \code{Charge}
+of Section~\ref{sec:harp}. At each crown of this type fix any valid
+choice of free icons. Transport this choice under changes of
+standardization. Choose \emph{preferred coordinates} at the crown by
+minimizing its profile over the standardizations. We use the order of
+\code{Profile}, comparing first the free mask and then the array of
+atom codes with locations erased. We may break ties arbitrarily.
+
+At a cut the \emph{World} is the pair $(C,X)$ consisting of the Cut $C$
+and the multiset $X$ of landmark atoms with their locations, encoded by
+\code{Places}. The location of a landmark is the slot immediately
+preceding its angle at this cut. There is no ambiguity, since all
+six pipes at the cut are quiet. The free mask and the result of
+erasing locations in $X$ give the profile. A \emph{Page} lists Worlds
+under a single profile.
+Section~\ref{sec:sheets} will form arcs between Worlds on the same Page.
+
+There is a well-defined World on each side of every beat. Indeed, by
+synchronization we can realize the corresponding Cut arbitrarily close
+on that side. Since the landmarks are finite in number, their locations
+are constant for all sufficiently close cuts on that side. Along any
+sufficiently fine trajectory for this crown containing all its normal
+and landmark phases, the World after one beat agrees with the World
+before the next. The Cuts
+agree by Proposition~\ref{prop:harp-invariant}, and between the
+beats there is neither a landmark crossing nor a change of slot numbers.
+
+\begin{proposition}[Worlds Invariant]\label{prop:worlds-invariant}
+For either crown type and a valid Source, \code{Lyre::pages} produces
+at most one Page per profile. For every crown of that type, with any
+fixed valid free choice and any corresponding preferred coordinates,
+there is a Page for its preferred profile containing all its Worlds
+in those coordinates. Each distinct World has a unique index on the
+Page.
+\end{proposition}
+
+In arbitrary standard coordinates fix one cut as an \emph{anchor}. Two features of the enumeration
+require care. First, it may split a beat into several steps. We must
+still count every landmark exactly once, in its original sextant at
+the anchor. This will put the actual multiset $X$ among the outputs
+whenever the algorithm processes the anchor Cut. Second, we will
+process just one Cut per symmetry orbit. We must return from the
+coordinates chosen for each individual anchor to the \emph{same}
+preferred coordinates for the whole crown.
+
+\subsection{From an anchor to a closed walk}\label{sub:worlds-anchor}
+
+By Lemma~\ref{lem:pipes-interpolation}, take a sufficiently fine
+trajectory containing the anchor phase, all normal phases and all
+landmark phases. Include also a phase other than the anchor for each
+blocker, chosen so that the blocker occurs as a left letter. This is
+possible since each blocker occurs on an open arc of regular readings.
+The Harp Invariant gives a cyclic walk of beats. Omit the beat at the
+anchor, a self-loop with no landmark or normal crossing, and start
+immediately after it. The walk now starts and ends at the anchor Cut.
+
+We regard the graph as a finite automaton (\code{Nfa}). A run starts
+at its source and is accepting if it ends in the designated set of
+states. The graph in \code{base} has Cuts as states. Each arc bears a
+label \code{Song} consisting of the six pipes (the \emph{tune}), the
+normal crossing mask, and a mask \code{saw} of the sector-order diagonals
+appearing as letters of the starting Cut. These are the left letters of
+the beat. Thus the union of the masks along our walk contains both
+diagonals at $\mathrm D$, or at least four of the five at $\mathrm P$,
+by Section~\ref{sub:crowns-cycle}. Each job of \code{pages} processes
+a single anchor Cut. At the start of each job, \code{anchor} resets
+the source and the sole accepting state to the given Cut.
+
+For efficiency, \code{thin} deletes certain arcs from the copy of the
+graph used to enumerate Worlds. We will replace each deleted beat
+by a short walk with the same endpoints. The new walk need not come
+from a trajectory. What matters is that each pipe occurs individually
+in the correct anchoring sextant and that we preserve each move once.
+
+For a pipe $p$ write $\ell(p),r(p)$ for its quiet
+left and right pointers in \code{Effect}. A slot makes a move if its
+pipe $p$ differs from at least one of $\ell(p),r(p)$. Every active pipe
+makes a move. In the mask $m$ of an arc, bits $0$ through $5$ record
+which slots move and bit $6+j$ records the crossing of $N_j$.
+
+An arc is deleted only when \code{thin} finds two successive arcs of
+the original graph with the same combined endpoints and a partition of
+$m$ into two nonempty parts. More precisely, let $f$ be the proper
+nonempty submask assigned to the first arc. The first arc accounts for the
+moves and normal crossings in $f$, and the second for the rest.
+Follow the six moving angles using the slot numbers of the original
+beat. At an angle with original pipe $p$ the two tunes must have the
+following entries, before any renumbering.
+\[
+\begin{array}{lcc}
+\toprule
+ & \text{First arc} & \text{Second arc} \\
+\midrule
+\text{Move assigned to the first arc} & p & r(p) \\
+\text{Move assigned to the second arc} & \ell(p) & p \\
+\text{No move} & p & p \\
+\bottomrule
+\end{array}
+\]
+If the first arc crosses $N_0$, the second tune is rotated one
+place to the right, so a slot numbered $i$ becomes slot $i+1$ modulo
+six. The two dictionary lookups in \code{thin} check the tunes,
+crossing masks, intermediate state and final destination against the
+graph before deletion.
+
+On our walk each quiet pipe inserted by this operation comes from one
+of the two adjacent Cuts of the original beat. Both pointers of such a
+pipe equal the pipe itself. Further splits therefore only repeat these
+quiet pipes or insert the same two kinds of padding next to an original
+move. In particular, each child arc has strictly fewer moves and
+crossings in total than its parent. We can recursively split deleted
+arcs until the entire walk survives thinning. The first arc of every
+replacement retains the original starting Cut and hence its
+\code{saw} bits. Along each slot we retain the original move exactly
+once, with quiet padding on either side, and the slot number advances
+exactly at the crossing of $N_0$. It remains to locate these individual
+pipe occurrences relative to the anchor.
+
+\subsection{Registers and the six anchoring slots}\label{sub:worlds-registers}
+
+We impose three requirements on this run. It must cross each normal
+once, see enough diagonals as left letters and give the specified
+counts for the non-free icons. Each requirement can be checked with
+a finite register carried along the run.
+
+The operation \code{times} forms the product of an automaton with a
+finite register. The register starts at zero. On each arc \code{step}
+can forbid the transition or give a new register value and possibly
+relabel the arc. Acceptance requires both the old acceptance test and
+the new register test. Any accepting run that passes the transitions
+and ends with an accepted register value survives in the product.
+Indeed the queue starting at the paired source lists all reachable
+pairs of states and register values. Backward reachability from the
+accepting pairs keeps every state along such a run. The array
+\code{id} then renumbers the retained states and their arc endpoints,
+with the paired source at index zero. In particular the product cannot
+return \code{None} when this run exists.
+
+The first product in \code{anchor} records the normals already crossed,
+forbids repetitions, and requires all crossings at the end. Our walk
+crosses each normal once, including when several have the same phase.
+Write $A_j$ for the angle of anchoring slot $j$, with
+$A_j=A_0+j$ modulo six. If $\varepsilon$ indicates whether $N_0$
+has crossed \emph{before} the current arc, the slot that started at
+$A_j$ now has number $j+\varepsilon$ modulo six
+(Figure~\ref{fig:harp-clock}). Thus the rotation to the
+left by $\varepsilon$ in \code{anchor} puts the tune back in anchoring
+order. This also holds when a split puts the crossing of $N_0$
+between two moves of the original beat.
+
+In this order each pipe in position $j$ occurs at an angle in
+$(A_j,A_j+1)$, taken in the positive direction. Indeed, the original
+beat occurs at some increment $s$ from the anchor phase with
+$0<s<1$, and the angle reached from $A_j$ is $A_j+s$ modulo six.
+For padding we can realize the relevant adjacent Cut arbitrarily close
+to the beat on the required side, hence still in this open sextant.
+Consequently the coded gap from $A_k$ to this occurrence is
+\[
+                   2(j-k)+1\pmod {12}.
+\]
+The pair table of the valid Source therefore allows this pipe with
+each of the six anchoring pipes, exactly the test \code{ok}. These six
+comparisons use only the individual occurrence just established.
+
+The second product accumulates \code{saw} by bitwise union. Once the
+required number of diagonals has appeared, it replaces the mask by
+the full five-bit mask, which preserves acceptance. Hence the walk
+survives both products. We can now express the located multiset at
+the anchor as a sum along the run. Write $p_{e,j}$ for pipe $j$ on
+step $e$ in \emph{anchoring order}, and $L(p)$ for the set of atoms
+of $p$ in non-free lanes. Then
+\[
+       X=\biguplus_{\text{steps }e}\ \biguplus_{j=0}^{5}
+              \bigl\{(a,j):a\in L(p_{e,j})\bigr\}.
+\]
+Indeed only active pipes carry atoms, so every contribution comes from
+an original move. Conversely, the trajectory included every landmark
+phase, and splitting retained each move once. Each occurrence therefore
+contributes exactly once, with its correct location. In particular the
+sum gives the exact number of hits for each non-free icon.
+
+\subsection{The choices for complementary icons}\label{sub:worlds-branches}
+
+We next show that the run survives the successive products in
+\code{descend} along a branch giving the fixed free mask. For each
+complementary pair of icons, \code{branches} considers
+\[
+      (10,0),\quad (0,10),\quad (1,1),\quad (1,2),\quad (2,1),\quad (2,2).
+\]
+Here $10$ designates a free icon and all other entries specify hit
+counts. Lemma~\ref{lem:harp-charge} gives one of these possibilities
+for our fixed choice. When neither icon is hit, either free choice is
+valid.
+
+For an icon $k$ with specified count $a$, the test on each pipe $p$
+requires
+\[
+             \code{yes}[p][k]\le a\le \code{max}[p][k].
+\]
+The left side is the indicator of a hit and the right side is the
+bound from \code{Charge} conditional on the occurrence of $p$, with
+$10$ on the right representing no bound. Both
+inequalities hold for every pipe of our run, including each quiet
+padding pipe. The test for a free icon is vacuous.
+
+The two free choices always occupy positions zero and one in the
+branch list. For either such choice each allowed pipe costs zero and
+both counting targets are zero. With two positive targets a pipe
+passing the tests costs the first hit indicator plus $16$ times the
+second. The code retains the branch if there are pipes of costs $1$
+and $16$ or a pipe of cost $17$. The run witnesses this condition,
+since both counts are positive. In fact, for actual pipes the two hits
+must be separate, as their complementary triples cannot both fit in
+the palette of a neighbor of multiplicity at most five.
+
+Let $a,b$ now denote the counting targets, each at most two. We can
+store two counts $u,v$ in base four, but use base sixteen to add
+contributions from six pipes $p_j$ at once without a carry. The
+register update on one arc is
+\[
+ u+4v \quad\longmapsto\quad
+ y=u+16v+\sum_{j=0}^{5}\operatorname{cost}(p_j)
+ \quad\longmapsto\quad (y\bmod16)+4\lfloor y/16\rfloor ,
+\]
+with the last step subject to the count tests. A forbidden pipe costs $256$ and forces
+rejection. Otherwise the low digit before reduction is at most
+$2+6<16$, so there is no carry. The two new counts are
+$y\bmod 16$ and $\lfloor y/16\rfloor$. The transition requires them
+to be at most $a,b$ respectively and stores them again in base four.
+Along our run they increase weakly to exactly $a,b$. The stored value
+thus stays in the range from zero to the accepting value $a+4b$.
+By the product argument the run survives this step. At pair number
+$i$, counting from zero, the first two branches set free bits $2i$
+and $2i+1$, respectively. The remaining branches set no bit. Induction
+over pairs gives a run at full depth with the chosen free mask.
+
+\subsection{Recovering the multiset and returning to preferred coordinates}
+\label{sub:worlds-generation}
+
+Each arc of the final product contributes its \code{toll}, the inner
+sum over the six tune positions in our formula for $X$. Runs may be
+arbitrarily long. The key to summing their tolls is that all arcs
+inside a strongly connected component have zero toll. We show that
+\code{generate} includes $X$ among its totals at the source.
+
+The procedure groups states into strongly connected components. We
+need only that every reachable state belongs to a unique part, that
+arcs between parts go to strictly larger indices, and that arcs within
+a part have zero toll. The depth-first traversal visits all reachable
+states, and the subsequent traversal assigns an index exactly when
+adding a state to a part, skipping states already assigned. The last
+two properties are checked directly on the arcs.
+
+For each part, in decreasing order of its index, the algorithm includes
+the empty multiset if the part contains an accepting state. For each
+exit to another part it also adds the exit toll to every total already
+listed at that other part. Consider any suffix of our accepting run
+starting in the current part. If it does not exit, its total is empty.
+Otherwise its first exit contributes the first possibly nonzero toll,
+and the remaining suffix has its total listed by induction. The sum
+using \code{plus} is exact here, since every suffix of our run fits the
+two entries per lane (Section~\ref{sub:harp-profiles}). Removing
+duplicate exits and duplicate totals preserves this argument.
+We need no interpretation of a sum from some other walk that exceeds
+a lane capacity.
+
+Applying the induction at the source gives $X$. Thus whenever a job
+processes our anchor Cut, its map \code{src} includes $X$ under the
+profile obtained from the free mask and the multiset with locations
+erased.
+
+\begin{proof}[Proof of Proposition~\ref{prop:worlds-invariant}]
+Fix the preferred coordinates at the crown and consider any one of
+its cuts. Temporarily choose a standardization minimizing the index of
+this Cut, transporting the free choice with it. The cut condition is
+preserved, since even the shift by three angular units in the reflected
+normal leaves phase coincidence unchanged. By
+Lemma~\ref{lem:harp-turn} the minimum test in \code{pages} therefore
+selects this Cut as an anchor job. The preceding construction puts the
+exact anchored multiset in \code{src} in these temporary coordinates.
+
+For each profile in that map the code tries all elements of the
+signature stabilizer and retains \emph{every} element attaining the
+minimum transformed profile. Among these is the change back to the
+fixed preferred coordinates. It sends both the Cut and the located
+multiset to their correct values by Lemma~\ref{lem:harp-turn}.
+Retaining all ties is what allows the same preferred coordinates to
+work for every cut, even though the temporary coordinates may depend
+on the cut.
+
+Finally \code{pages} takes the union of the results of the parallel
+jobs for each profile, then sorts and removes duplicate Worlds on each
+Page. This gives the asserted simultaneous coverage and unique indices.
+\end{proof}
+
+Only the enumeration of Worlds used the split walks.
+Section~\ref{sec:sheets} uses the original Harp arcs, so a beat with
+several simultaneous moves still has its original transition available
+between the two Worlds just proved to be present.

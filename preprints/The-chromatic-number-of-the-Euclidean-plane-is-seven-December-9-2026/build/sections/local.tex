@@ -1,0 +1,610 @@
+\section{Local geometry of a six-color cover}\label{sec:local}
+
+Suppose from now on that six colors suffice. Fix a regular cover
+$(H_a)_{a=1}^6$ with the persistence and recurrence properties of
+Section~\ref{sec:regular}. Unless we explicitly perturb the cover,
+all our arguments take place in this one cover.
+
+We compare two graphs on the colors meeting at a point $x$.
+The \emph{interface graph} joins colors that share nontrivial
+connected compact sets arbitrarily near $x$. The \emph{graph of
+live pairs} joins colors when all the other colors together cover
+the unit circle about $x$. We will show that the first graph is a
+connected spanning subgraph of the second and that the second has
+no cut vertex. This lets us constrain interfaces by the geometry
+of the circle without assuming any smoothness of the interfaces.
+
+\subsection{Palettes and straddling}\label{sub:local-straddling}
+
+Write
+\[
+ M(x)=M_x=\{a:x\in H_a\},\qquad m(x)=|M(x)|,\qquad
+ S(x)=\{y:|x-y|=1\}.
+\]
+We call $M(x)$ the \emph{palette} at $x$ and $m(x)$ its
+\emph{multiplicity}. A color in the palette is \emph{present} at $x$.
+Palettes are upper semicontinuous in the following sense. All points
+$y$ sufficiently near $x$ have $M(y)\subseteq M(x)$, by closedness
+and finiteness of the colors. We will use this frequently. A point
+is in the \emph{interior of color $a$} precisely when its palette is
+$\{a\}$. These interiors have dense open union.
+
+A color can contain a unit pair on its boundary. Connected sets limit
+the ways this can happen, as in the connected-set exclusion
+of Sokolov and Voronov~\cite{SV} and its use in~\cite{Transfer}.
+
+\begin{lemma}[Straddle Rule]\label{lem:local-straddle}
+An interior point of $a$ has no point of $H_a$ at unit distance.
+If the distances from a point $y$ to a connected subset of $H_a$
+\emph{straddle} one, meaning that they take values strictly above and
+strictly below one, then $y\notin H_a$. In particular this exclusion
+holds if $S(y)$ crosses an arc of color $a$ transversely in its
+relative interior.
+
+Every component of $H_a$ is compact of diameter at most one.
+Between two components the distances are either all at most one
+or all at least one.
+\end{lemma}
+
+\begin{proof}
+Given a unit pair in $H_a$ with one endpoint interior, translate
+both endpoints by a common small vector that puts the second in the
+interior while keeping the first there. This contradicts regularity.
+When the strict inequalities for a straddle hold, they persist in a
+neighborhood of $y$. By connectedness every point of the neighborhood
+has distance one to some point of the connected set. Thus the
+neighborhood misses the interior of $a$, and $y$ misses its closure.
+
+Distances within a component are at most one, since zero is attained
+from each of its points. Components are closed, hence compact. Suppose
+two components contain respective points $p,p'$ and $q,q'$ with
+$|p-q|<1<|p'-q'|$. Straddling from $p$ would be impossible, so
+$|p-q'|\le1$. The same reasoning from $q'$ gives $|p-q'|\ge1$.
+Thus $|p-q'|=1$ and likewise $|p'-q|=1$. The same argument applies when the
+four points are varied independently in small relative neighborhoods.
+Neither component is a singleton, again by straddling. Every nonempty
+relatively open subset of either component is then infinite. We would
+have two infinite sets at all cross distances one, although two
+distinct centers have at most two common unit neighbors.
+\end{proof}
+
+\subsection{Dust and live subsets}\label{sub:local-dust}
+
+To prove connectivity of the interface graph, we need to know that
+intersections too small to give edges cannot separate an open ball.
+A relatively closed set in an open region is \emph{dust} there if
+it contains no nontrivial continuum, that is, no compact connected
+set of positive diameter. We will use two facts about dust. The
+condition is local and is preserved by finite unions. Also, dust
+cannot disconnect a connected open region of the plane.
+
+For the first fact, every nonempty relatively open piece of a
+nontrivial continuum contains a nontrivial continuum. Indeed take
+a point in the piece and intersect the continuum with a small closed
+ball about that point, chosen inside the piece in the relative
+topology and missing some point of the continuum. The component
+containing the center meets the sphere by the Boundary Bumping
+Theorem~\cite[Theorem~5.6]{Nadler}. This proves locality, and the
+Baire category theorem applied on the continuum gives the finite
+union assertion.
+
+For the second fact, it suffices to treat an open disk, since any
+two points of the open region can be joined by a chain of overlapping
+open disks and every overlap meets the complement of the dust.
+Identify an open disk with the plane and adjoin infinity to its closed
+dust. This compact set is still dust, since a nontrivial continuum
+in it would have a nontrivial subcontinuum away from infinity.
+Its components are points. Components in a compact Hausdorff space
+equal quasicomponents, so this compact set has a basis of sets both
+closed and open, called \emph{clopen} sets. Hence every finite open
+cover has a disjoint clopen refinement, and its positive-degree
+\v Cech cohomology vanishes. Alexander duality for compact subsets of
+the sphere~\cite[pp.~256--257]{Hatcher} gives connected complement.
+
+\paragraph{Connected regions.}
+It follows that the colors used in any connected open region form a
+connected graph if we join two whenever their common locus in the
+region is not dust. Indeed, if a partition into two nonempty groups
+had only dust intersections across it, the union of those intersections
+would be dust. Its removal would separate the region into two nonempty
+relatively closed parts. Each part contains interior points, by
+regular closedness.
+
+\begin{definition}\label{def:local-live}
+At $x$ call $P\subseteq M(x)$ \emph{live} if the colors outside $P$
+cover $S(x)$. Equivalently, there is no $y\in S(x)$ with
+$M(y)\subseteq P$. The \emph{graph of live pairs} on $M(x)$ joins
+$a$ and $b$ when $\{a,b\}$ is live.
+\end{definition}
+
+For a fixed set of colors $P$, liveness is closed
+as a condition on $x$. Indeed membership of $x$ in every color of
+$P$ is closed, and for each fixed unit vector $u$ the condition that
+$x+u$ have a color outside $P$ is closed.
+At a fixed point the live sets form a simplicial complex since subsets of live sets
+are live. The next observation relates this complex to the common
+loci of the colors.
+
+\begin{lemma}[Dust Rule]\label{lem:local-dust}
+If $P\subseteq M(x)$ is not live, then
+$\bigcap_{a\in P}H_a$ is dust in some neighborhood of $x$.
+\end{lemma}
+
+\begin{proof}
+A witness $y\in S(x)$ with $M(y)\subseteq P$ has an open neighborhood
+using only colors of $P$. For every $p$ close enough to $x$, the circle
+$S(p)$ meets this neighborhood in an open arc. If a continuum in the
+common locus near $x$ contains distinct $p,q$, choose a point of that
+arc off $S(q)$. Perturb it within the neighborhood across $S(p)$ to
+make its distances to $p,q$ straddle one. Lemma~\ref{lem:local-straddle}
+then excludes every color of $P$ there.
+\end{proof}
+
+Write $E=E_x$ for the \emph{interface graph} on $M(x)$. Its edges
+are the pairs $ab$ for which $H_a\cap H_b$ is not dust in any
+neighborhood of $x$. Here and below we often write $ab$ for
+the unordered pair $\{a,b\}$.
+
+\begin{lemma}\label{lem:local-interface}
+The interface graph is a connected spanning subgraph of the graph
+of live pairs.
+In particular a palette of multiplicity two is live.
+\end{lemma}
+
+\begin{proof}
+Take a ball about $x$ so small that only colors of $M(x)$ occur
+and every nonedge intersection is dust there. This is possible
+since there are finitely many pairs. The connected-region observation
+gives connectedness, and the Dust Rule gives liveness.
+\end{proof}
+
+\begin{lemma}[Fourfold dust]\label{lem:local-fourfold}
+The set of points of multiplicity at least four is dust.
+\end{lemma}
+
+\begin{proof}
+Otherwise, by the finite union property, some nontrivial continuum
+lies in four fixed colors. Take two close distinct points of this
+continuum and put them at $(\pm d/2,0)$ by an isometry, with $0<d<1$.
+From $(\cos\theta,\sin\theta)$ their distances straddle one whenever
+$\cos\theta>d/4$. This gives an arc of angular length greater than
+$120^\circ$ on which only the two remaining colors can occur.
+Each point on the arc has another point of the arc at unit distance,
+by moving $60^\circ$ in a suitable direction. A two-color palette
+would therefore fail to be live, contrary to
+Lemma~\ref{lem:local-interface}. The arc has singleton palettes
+throughout. They are locally constant, hence constant on the arc,
+contradicting interior properness.
+\end{proof}
+
+\subsection{Perturbations, strokes and contacts}\label{sub:local-strokes}
+
+A \emph{stroke} of color $c$ is a circle $S(y)$ with $y$ interior to
+$c$. It misses $H_c$ by the Straddle Rule, so a sufficiently small
+open tube about it also misses $H_c$. A point in the interior of
+another color can be reassigned to $c$ without conflicting with the
+old $c$-interior precisely when it lies on no such stroke.
+
+Here is the convention for making these changes on open patches.
+Any locally constant proper coloring of a dense open set gives a
+regular cover by taking the closures of its color classes. Indeed the
+classes are open, and no point of the dense open set lies in the
+closure of a different class. Thus the new interiors are disjoint.
+If two points of a new interior were at unit distance, a common small
+translation into the dense open set, staying in that interior, would
+contradict properness there.
+
+In particular we can work on the old union of interiors with the
+boundary of an open patch removed. If the patch has diameter less
+than one, no pair of changed points can conflict. If the changes are
+all to $c$ and the patches shrink into arbitrarily small neighborhoods
+of a fixed compact subset of $H_c$, the new covers converge to the
+old one. The old $H_c$ is retained by density, and every limit of
+added points belongs to $H_c$. The other colors can only shrink, and
+each of their old interior points survives eventually.
+These interior points are dense in their closed colors.
+
+We first use such a change to try to remove a common point of several
+colors. If all but one of the colors meet only in dust, we can place
+the patch boundary so that the common point cannot reappear there.
+Persistence will then force a stroke obstructing the change.
+
+\begin{lemma}[Stroke Rule]\label{lem:local-stroke}
+Suppose $c\in M(x)$ and the common locus of all colors in
+$M(x)\setminus\{c\}$ is dust near $x$. For each
+$d\in M(x)\setminus\{c\}$ there are $d$-interior points arbitrarily
+near $x$ lying on strokes of $c$.
+\end{lemma}
+
+\begin{proof}
+Fix $d$ for which the conclusion fails. Take a closed rational ball
+$B$ with $x$ in its interior, inside an open ball of diameter less
+than one where the dust hypothesis holds and no stroke of $c$ meets
+the $d$-interior. Write
+\[
+ D=B\cap\bigcap_{a\in M(x)\setminus\{c\}} H_a,\qquad
+ F=D\cap H_c .
+\]
+Choose an arbitrarily thin open neighborhood $U$ of $F$ in the
+larger ball with $\partial U\cap D=\varnothing$. Indeed $D$ is
+compact dust, so a finite union of relatively clopen pieces of $D$
+can enclose $F$ in any prescribed neighborhood. Thicken this union
+slightly, staying away from the remaining compact part of $D$.
+
+Recolor the $d$-interior in $U$ by $c$ under the convention above.
+The absence of a stroke ensures properness. Now $U$ has no $d$,
+and off $\overline U$ the cover is unchanged. On $\partial U\cap B$
+at least one color of $M(x)\setminus\{c\}$ was already absent,
+and none of those colors grew. Thus $B$ no
+longer contains a point in all the original colors of $M(x)$.
+The changes converge to the original cover and have bounded support,
+contradicting Proposition~\ref{prop:regular-persistence}.
+\end{proof}
+
+A color $c$ has a \emph{contact} at $x$ with $y$ if
+$c\in M(x)\cap M(y)$ and $|x-y|=1$. The point $x$ is \emph{hard}
+if every color at $x$ has a contact there.
+
+\begin{lemma}\label{lem:local-hard}
+If $M(x)$ is not live, then $x$ is hard.
+\end{lemma}
+
+\begin{proof}
+Singleton palettes are live by the Straddle Rule. If $c\in M(x)$
+has no contact at $x$, any witness to failure of liveness of $M(x)$
+also witnesses that $M(x)\setminus\{c\}$ is not live. By the Dust Rule
+and the Stroke Rule, strokes of $c$ then pass arbitrarily near $x$.
+A convergent subsequence of their centers gives a contact of $c$ at
+$x$, a contradiction.
+\end{proof}
+
+\subsection{Regular arcs and radial contacts}\label{sub:local-regular}
+
+On any circle call a point \emph{regular} if the palette is locally
+constant along the circle there. The regular points form a dense
+open set, since the relative boundaries of the finitely many closed
+colors on the circle are nowhere dense. We call the constant palette
+on such an open arc a \emph{regular reading}.
+
+An arc shared by several colors gives a second way to force contacts.
+Here we can let the colors meet on the patch boundary, provided that
+the boundary itself contains no circular arc.
+
+\begin{lemma}\label{lem:local-regular-hard}
+On a circle of positive integer radius, each regular point of
+multiplicity at least two is hard. Every contact at such a point
+is radial with respect to the circle.
+\end{lemma}
+
+\begin{proof}
+If $c$ at a regular point $y$ has no contact there, compactness of
+$S(y)$ and closedness of $H_c$ imply that $S(z)$ misses $H_c$ for
+all $z$ near $y$. Choose a closed rational ball $B$ around $y$ in
+such a neighborhood of diameter less than one. Inside $B$ there is
+a closed subarc of positive length in $c$ and a second color $d$.
+Fix a positive rational lower bound for its angular length.
+
+Fill an arbitrarily thin polygonal neighborhood of $B\cap H_c$
+by $c$, within the chosen safe neighborhood. We may use a finite
+union of open squares, omitting its boundary and then taking closures
+as above. The changes are proper and tend to the original cover.
+Within $B$ the overlap of $c$ with $d$ is now confined to finitely
+many line segments, which contain no nontrivial circular arc.
+This destroys the corresponding closed arc event in
+Proposition~\ref{prop:regular-persistence}. Thus the point is hard.
+For radiality, a nonradial contact would put the unit circle about
+the other endpoint transversely across the regular arc, violating the
+Straddle Rule.
+\end{proof}
+
+On a unit circle centered at $x$, radial contact at $x+u$ can be
+with $x$ or with $x+2u$. An open arc of outward contacts would
+propagate to circles of arbitrarily large integer radius. Recurrence
+would then bring the expanding arcs back as whole lines through $x$.
+
+\begin{lemma}[No Burst]\label{lem:local-no-burst}
+There is no open interval $I$ of unit directions such that, for
+every $u\in I$, the points $x+u$ and $x+2u$ share a color.
+\end{lemma}
+
+\begin{proof}
+Suppose such an interval exists. We prove by induction that $x+nu$
+and $x+(n-1)u$ share a color for every $n\ge2$ and $u\in I$.
+At stage $n$ the outer point has multiplicity at least two, by the
+Straddle Rule. On a dense open set of directions in $I$ the points
+on both circles are regular. Fix such a direction $u$.
+
+Some color at $x+nu$ is absent at $x+(n-1)u$. Indeed, take a short
+regular arc about the latter point. The point $x+(n-\epsilon)u$
+is at distance less than one from the middle of the arc, and at
+distance greater than one from a fixed other point of the arc for
+all small $\epsilon>0$. Thus all colors of the inner reading are
+excluded at $x+(n-\epsilon)u$ by straddling. The nonempty palette
+at this point is contained in that of $x+nu$ for small $\epsilon$,
+which proves the assertion.
+
+By Lemma~\ref{lem:local-regular-hard} the color absent from the
+inner reading must have a radial contact, necessarily at $x+(n+1)u$.
+The condition of sharing some color is closed in $u$, so this gives
+the induction step on all of $I$.
+
+Take a rational unit vector $u\in I$ and $q\in\mathbb N$ with
+$qu\in\mathbb Z^2$. By recurrence there are positive multiples
+$n$ of $q$ tending to infinity along which the cover translated
+by $-nu$ converges to the original cover. For a fixed real $t$, let
+$R_\alpha$ denote rotation by $\alpha$ radians. In these translated
+covers the points
+\[
+ x+nR_{t/n}u-nu\ \longrightarrow\ x+tR_{\pi/2}u
+\]
+have multiplicity at least two for all sufficiently large $n$.
+Closed-set convergence and finiteness of the colors give multiplicity
+at least two on the limiting line. Rational unit directions are dense
+in $I$, so the closed locus of multiplicity at least two contains
+an open sector. This contradicts density of the singleton palettes.
+\end{proof}
+
+\begin{lemma}[Clean Arc Rule]\label{lem:local-clean}
+Every regular reading on $S(x)$ is either a singleton outside $M(x)$
+or a pair or triple contained in $M(x)$. We call a reading of the
+second kind a \emph{blocker} at $x$.
+\end{lemma}
+
+\begin{proof}
+A singleton is outside $M(x)$ by the Straddle Rule.
+Lemma~\ref{lem:local-fourfold} bounds the size of a regular reading
+by three. For a reading of size at least two, each color must have a
+radial contact at every point of the regular arc by
+Lemma~\ref{lem:local-regular-hard}. A color absent at the center
+would give outward contacts throughout the arc, contrary to
+Lemma~\ref{lem:local-no-burst}.
+\end{proof}
+
+Write $G=G_x$ for the family of regular readings on $S(x)$.
+A subset of $M(x)$ is live exactly when it contains no blocker.
+Indeed, if some palette on the circle is contained in the subset,
+so are all palettes sufficiently near it on the circle. One can
+therefore take a regular witness and apply the Clean Arc Rule.
+In particular, the missing edges of the graph of live pairs are
+exactly the pair blockers.
+
+At two points on $S(x)$ separated by $60^\circ$, the palettes are
+disjoint if even one point is regular, since the unit circle about
+the other crosses its regular arc transversely. Thus $m(x)\ge5$
+forces a blocker. Otherwise two regular readings $60^\circ$ apart,
+which exist by density and openness, would need two distinct colors
+outside $M(x)$.
+
+A \emph{beam} at $x$ is a narrow open sector of positive radius
+with vertex $x$ omitted. We specify its direction by its bisector.
+
+\begin{lemma}[Exclusion by beams]\label{lem:local-beams}
+For a regular reading at $x+u$ on $S(x)$, two sufficiently short
+and narrow beams at $x$ in the directions perpendicular to $u$
+exclude all colors of the reading. At a hard point, two opposite
+beams together use at least two colors.
+\end{lemma}
+
+\begin{proof}
+Choose directions $u_-,u_+$ on either side of $u$ in the regular
+arc. For unit $v$ close to either perpendicular, the two inner
+products $v\cdot u_\pm$ have opposite signs and are bounded away
+from zero. Since
+\[
+ |tv-u_\pm|^2=1-2t\,v\cdot u_\pm+t^2,
+\]
+the arc straddles one from $x+tv$ for all sufficiently small $t>0$.
+This proves the exclusion. If two opposite beams at a hard point
+used only $c$, then $c$ would be present at the vertex by closedness.
+Take a contact of $c$ there and choose opposite rays in the beams
+not perpendicular to the contact direction. The two rays, with the
+vertex, give a connected set in $c$ whose distances to the contact
+point straddle one, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:local-low}
+Every blocker at $x$ leaves at least two other colors in $M(x)$.
+In particular, if $m(x)\le3$, the full palette is live.
+\end{corollary}
+
+\begin{proof}
+A blocker makes $M(x)$ nonlive and hence $x$ hard by
+Lemma~\ref{lem:local-hard}. Apply Lemma~\ref{lem:local-beams}
+inside a neighborhood using only $M(x)$.
+\end{proof}
+
+\subsection{Cut vertices and the graph of live pairs}\label{sub:local-graphs}
+
+A cut vertex of the interface graph separates colors whose common
+loci may still meet at $x$. Strokes of the separating color force
+two circular arcs through $x$ and determine their common tangent.
+We then use the restrictions from blockers to show that such a
+separation cannot survive in the larger graph of live pairs.
+
+\begin{lemma}[Articulation Lemma]\label{lem:local-articulation}
+If $c$ is a cut vertex of $E_x$, deleting $c$ gives exactly two
+components, called \emph{branches}. There are exactly two contacts
+of $c$ at $x$, antipodal on $S(x)$. The branches can be matched to
+the contacts so that the union of the colors of each branch covers
+an open unit circular arc through $x$ centered at its contact.
+\end{lemma}
+
+\begin{proof}
+Take an open ball about $x$ of radius less than one using only
+$M(x)$ and in which all nonedge intersections of $E_x$ are dust.
+Since the radius is less than one, the portion of any stroke of $c$
+in the ball, when nonempty, is a single open arc.
+It lies in a connected open subset of the ball avoiding
+$c$, for instance the component of the complement of $H_c$ there
+containing the portion. By the connected-region observation in
+Section~\ref{sub:local-dust}, the colors of this open subset are
+connected in $E_x$ and thus belong to one branch. This holds for
+the whole palette at every point of the stroke portion.
+
+The common locus of all colors in $M(x)\setminus\{c\}$ is dust near
+$x$, since it is contained in the intersection of colors from two
+different branches. By the Stroke Rule each branch therefore occurs
+on strokes passing arbitrarily near $x$. For each branch take such a
+sequence and pass to a limit of its centers. The limit is a contact
+of $c$ at $x$. An open arc through $x$ on its unit circle, taken
+inside the ball, is covered by the branch. Indeed each point of the
+arc is approximated by points of the strokes in the ball and the
+union of the colors in a branch is closed. Conversely every contact
+of $c$ arises with some branch, by approximating the contact point by
+$c$-interior centers and passing to a subsequence with fixed branch.
+
+Distinct branches cannot give the same center, since an entire arc
+would lie in their intersection, a finite union of dust sets.
+If their centers were not antipodal the two circles would cross
+transversely at $x$. The approximating strokes would then intersect
+in the ball, impossible since their palettes lie in disjoint
+branches. Thus the contact centers of any two different branches
+are antipodal. There are at least two branches, so this forces
+exactly two, each with a unique center.
+\end{proof}
+
+\begin{corollary}\label{cor:local-degree}
+Suppose $m(x)\ge3$. A color with contacts in nonparallel directions
+at $x$, in particular any color in a blocker there, is neither a cut
+vertex nor a leaf of $E_x$.
+\end{corollary}
+
+\begin{proof}
+The Articulation Lemma excludes a cut vertex. The neighbor of a leaf
+would be a cut vertex, and the leaf alone would form a branch. Hence
+the leaf color would cover an arc through $x$, allowing contacts only
+normal to it by straddling. A blocker supplies a whole arc of contact
+directions for each of its colors.
+\end{proof}
+
+\begin{lemma}[Pair Separation]\label{lem:local-separation}
+Suppose the blocker $ab$ at $x$ is read on a regular arc of $S(x)$.
+There is an open interval of unoriented line directions about the
+tangent direction at the arc midpoint such that no two distinct
+points sufficiently close to $x$, one in $H_a$ and one in $H_b$,
+have their joining line in this interval.
+\end{lemma}
+
+\begin{proof}
+A neighborhood of the midpoint uses only $a,b$. For distinct points
+$p,q$ near $x$ the intersections of their unit circles are
+\[
+ \frac{p+q}{2}\ \pm\
+ \sqrt{1-\frac{|p-q|^2}{4}}\,v,
+ \qquad v\perp(p-q),\quad |v|=1 .
+\]
+If the joining line is sufficiently close to the indicated tangent
+direction, one intersection is in that neighborhood. For fixed
+distinct $p\in H_a,q\in H_b$, approximate the centers by interior
+points of their respective colors, keeping the intersection in the
+neighborhood. The resulting two strokes exclude both $a$ and $b$
+at the intersection, a contradiction.
+\end{proof}
+
+\begin{lemma}[Live Graph Lemma]\label{lem:local-live-graph}
+The graph on $M(x)$ joining the live pairs is connected and has
+no cut vertex.
+\end{lemma}
+
+\begin{proof}
+This graph contains the connected graph $E_x$. A cut vertex $c$
+would also be one for $E_x$. Let $P,Q$ be the two branches from
+Lemma~\ref{lem:local-articulation}, with $P$ the smaller, so that
+$|P|\le2$ since there are at most six colors. Every pair across the
+branches must be nonlive, since even one live cross pair would
+connect the branches after deletion of $c$. Thus every cross pair
+is a blocker by the characterization of liveness following the
+Clean Arc Rule.
+
+Take the common tangent of the two branch arcs as horizontal, with
+$x$ the origin. For each cross pair choose a nonempty open subinterval
+of the forbidden joining directions of Lemma~\ref{lem:local-separation}
+whose closure avoids the horizontal. This is possible even if the
+original interval is centered on the horizontal. As there are finitely many pairs, the
+exclusions all hold in a single neighborhood of the origin.
+
+There are points $z_j$ on the vertical axis, distinct from the origin
+and tending to it, whose palettes lie in $Q$. Indeed take the
+approximating strokes for the $Q$ arc in the Articulation Lemma.
+They cross the vertical axis near the origin by transversality, and
+none contains the origin since $c$ is present there. After taking a
+subsequence and choosing the vertical orientation, write
+$z_j=(0,\delta_j)$ with $\delta_j>0$ and fix a color $q\in Q$
+at all $z_j$.
+
+Dilate by $1/\delta_j$. In these coordinates $z_j$ becomes $(0,1)$
+and the two branch arcs become graphs converging in $C^1$ on each
+bounded horizontal interval to the horizontal axis. Indeed the two
+graph functions near zero before dilation are
+$\pm(1-\sqrt{1-t^2})$. For each fixed bounded part of the new
+coordinates we may use the pair exclusions for all large $j$.
+We first project from $(0,1)$ to force one color of $P$ to cover
+a subarc of fixed horizontal extent. As the gap between the arcs
+shrinks, we can then project from a point of the $Q$ arc into this
+subarc in any fixed nonhorizontal direction
+(Figure~\ref{fig:local-projection}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=1.18,>=Latex,font=\small]
+\begin{scope}
+  \fill[rust!10] (0,2) -- (1.45,-.088)
+     plot[domain=1.45:3.45,samples=30] (\x,{sqrt(144-\x*\x)-12})
+     -- cycle;
+  \draw[ink!45,dashed] (-.65,0)--(4.25,0);
+  \draw[ink!45] (0,-.35)--(0,2);
+  \draw[thick,teal] plot[domain=-.65:4.2,samples=60] (\x,{12-sqrt(144-\x*\x)});
+  \draw[thick,rust] plot[domain=-.65:4.2,samples=60] (\x,{sqrt(144-\x*\x)-12});
+  \draw[rust,densely dashed] (1.45,-.088)--(0,2)--(3.45,-.507);
+  \draw[rust,line width=2.4pt] plot[domain=1.85:3.05,samples=24] (\x,{sqrt(144-\x*\x)-12});
+  \fill[ink] (0,0) circle(1.5pt) node[below left] {$x$};
+  \fill[teal] (0,2) circle(1.7pt) node[right] {$(0,1)$ in $q$};
+  \node[teal,right] at (4.18,.75) {$Q$};
+  \node[rust,right] at (4.18,-.75) {$P$};
+  \node[rust,below] at (2.43,-.44) {$p$ excluded};
+\end{scope}
+\begin{scope}[xshift=6.15cm]
+  \draw[ink!45,dashed] (-.55,0)--(4.25,0);
+  \draw[thick,teal] plot[domain=-.55:4.1,samples=60] (\x,{9-sqrt(81-\x*\x)});
+  \draw[thick,rust] plot[domain=-.55:4.1,samples=60] (\x,{sqrt(81-\x*\x)-9});
+  \draw[rust,line width=2.4pt] plot[domain=1.4:3.7,samples=36] (\x,{sqrt(81-\x*\x)-9});
+  \fill[ink] (0,0) circle(1.5pt) node[below left] {$x$};
+  \coordinate (w) at (2.55,{9-sqrt(81-2.55*2.55)});
+  \foreach \t in {1.93,2.35,3.15}
+    \draw[navy,->] (w)--(\t,{sqrt(81-\t*\t)-9});
+  \fill[teal] (w) circle(1.7pt) node[above left] {$w$};
+  \node[rust,below] at (2.45,-.56) {$p'$ throughout};
+  \node[teal,right] at (4.08,.99) {$Q$};
+  \node[rust,right] at (4.08,-.99) {$P$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two projections in the Live Graph Lemma, with the gap
+between the branch arcs exaggerated. The argument is independent of
+which branch is uppermost.
+On the left the forbidden directions for $pq$ exclude $p$ from the
+bold subarc of the $P$ arc. The right panel shows the case
+$P=\{p,p'\}$, $|Q|=3$. Color $p'$ covers the bold subarc. Each arrow
+uses a forbidden direction for $p'q'$ to exclude one $q'\in Q$ at $w$.}
+\label{fig:local-projection}
+\end{figure}
+
+Fix $p\in P$. The lines through $(0,1)$ in the forbidden interval
+for $pq$ meet the horizontal axis in an open interval. Choose a
+nondegenerate compact subinterval $I$ of it avoiding zero. For all
+large $j$, every point of the $P$ arc with horizontal coordinate in $I$
+joins $(0,1)$ in one of these forbidden directions, by uniform
+convergence. Hence $p$ is absent throughout that subarc. It follows
+that $P$ must have a second color $p'$ and this color covers the
+whole subarc.
+
+Fix a horizontal coordinate interior to $I$ and let $w$ be the point
+of the rescaled $Q$ arc there. For each $q'\in Q$ choose a fixed
+nonhorizontal forbidden direction for $p'q'$. The line through $w$
+in this direction meets the $P$ arc at a coordinate in $I$ for all
+large $j$. Indeed the limiting intersection with the horizontal
+axis is transverse and its coordinate is interior to $I$. The two
+points are distinct, since the arcs have only the origin in common
+and $0\notin I$. Thus $q'$ cannot occur at $w$. These exclusions
+hold simultaneously since $Q$ is finite, contradicting coverage of
+the $Q$ arc by its branch.
+\end{proof}

@@ -1,0 +1,385 @@
+\section{Uniform finite certificates and computation}\label{sec:effective}
+
+A finite drawing can lose edges under arbitrarily small perturbations
+of the prescribed lengths. Even for a drawing given by formulas in
+those lengths, checking that an edge has the right length may require
+deciding equality of two real numbers. We will certify strict bounds
+by a finite list of drawings. On an entire open box of inputs at least
+one drawing works, though which one works may depend on the input.
+We can check this assertion about the box using only rational data.
+
+We treat $A_k$ and $\chi$ in every dimension $d\ge2$, suppressing $d$
+in the notation and using cubes for the Banach averages. We use the
+finite test formula in the form
+\[
+ A_k(D)=\inf_{\substack{\varnothing\ne P\subset\mathbb R^d\\|P|<\infty}}
+             a_k(P,D).
+\]
+Indeed, translation averaging gives $A_k(D)\le a_k(P,D)$ for every
+such $P$. Conversely, on the field tests of Theorem~\ref{thm:main}
+we have $a_k(P,D)\le a_k(P,D_0)$ for the chosen countable dense
+sublist $D_0\subset D$. The edge cost $\mathcal B_M$ in this section
+is planar.
+
+\subsection{Local certificates}
+
+Write $s=(s_1,\ldots,s_m)\in(0,\infty)^m$, $D_s=\{s_1,\ldots,s_m\}$
+and $\lambda_{s,w}=\sum_j w_j\delta_{s_j}$, with $w$ in the probability
+simplex. We allow coincidences among the lengths. A \emph{recipe}
+gives the coordinates of a finite nonempty list of points by
+expressions in $s$ using rational constants, field operations and
+positive square roots. It also gives lists of pairs of point indices,
+one list for each $j$. It is valid if all expressions are defined,
+the points are distinct and every listed pair of index $j$ is at
+distance $s_j$. We impose no condition on unlisted pairs.
+
+\begin{itemize}[leftmargin=*]
+\item In a vertex test the score is the largest fraction of vertices
+inducing a $k$-colorable subgraph of the listed graph. Empty lists
+are allowed. For a valid recipe the score is at least $A_k(D_s)$,
+by the finite test formula and deletion of edges.
+\item In an edge test each list is a nonempty symmetric set of
+ordered pairs. Use uniform weights on the points and separately
+on each list. The score is \eqref{eq:defect-test}, with the palette
+$M$ and costs $t,u\ge0$ of Section~\ref{sec:defect}. It is at most
+$\mathcal B_M(\lambda_{s,w};t,u)$ by Theorem~\ref{thm:defect-finite}.
+\end{itemize}
+
+\begin{theorem}[Uniform finite certificates]\label{thm:effective-local}
+Fix a rational $q$. If $A_k(D_s)<q$, there is a neighborhood of $s$
+on which a finite list of vertex recipes certifies this inequality.
+At each input in the neighborhood some recipe is valid with score
+strictly below $q$. If $\mathcal B_M(\lambda_{s,w};t,u)>q$, the same
+holds with edge recipes of score strictly above $q$ on a relative
+neighborhood of $(s,w,t,u)$.
+\end{theorem}
+
+\begin{proof}
+Enumerate the recipes of the relevant type. If the conclusion fails,
+for each $n$ we can choose an input within $1/n$ of the given input
+at which none of the first $n$ recipes succeeds. We use this sequence
+to construct a field in which \emph{every} coordinate is given by
+a formula in the lengths.
+
+\emph{Choosing the field.}
+Take a nonprincipal ultrafilter on the indices and form the ordered
+field of real sequences modulo this ultrafilter. Equalities and
+inequalities are tested on sets in the ultrafilter. Let $r_j$ be the
+element represented by the sequence of $j$th lengths. Take the
+smallest subfield $L$ containing the $r_j$ and closed under positive
+square roots. Every element is given by a finite expression in the
+$r_j$ using rational constants, field operations and positive square
+roots, so $L$ is countable. In the notation of Section~\ref{sec:spectral},
+$r_j\in O$ and $\rho(r_j)=s_j$ by convergence.
+
+\emph{Testing at the exact lifted lengths.}
+In the vertex case, take an additive F\o lner sequence $(X_n)$ in the
+countable abelian group $O^d$. On $X_n$ list all pairs at each length
+$r_j$ and let $a_n$ be the vertex score. Extend a maximizing partial
+coloring $c_n$ by vacancies outside $X_n$. For $x$ uniform in $X_n$
+consider the law of the labeling
+\[
+                       z\longmapsto c_n(x+z)\qquad(z\in O^d).
+\]
+Along a subsequence realizing $\limsup_n a_n$, take a further
+subsequence on which these laws converge weakly on the compact
+metrizable space of labelings. The F\o lner property gives translation
+invariance of the limit. Each pair at a lifted length either lies
+in the translated test or meets a vacancy, so the exclusion holds
+in each law and passes to the limit by closedness. Occupation at
+zero is a cylinder event of probability $a_n$, so its limiting
+probability is $\limsup_n a_n$. Thus Lemma~\ref{lem:dimensions-ring},
+with unit reward, gives
+\[
+                         \limsup_n a_n\le A_k(D_s)<q.
+\]
+This supplies a finite test with score below $q$. In the edge case
+Lemma~\ref{lem:ring-defect} supplies tests in $O^2$ with lower limit
+of their scores at least $\mathcal B_M(\lambda_{s,w};t,u)>q$, using
+the limiting real parameters $w,t,u$. Choose one with score above $q$.
+In neither case do we require distinct test points to have distinct
+standard parts.
+
+\emph{Returning to the sequence.}
+Express each coordinate of the chosen test in the $r_j$ as above.
+Intermediate values may lie outside $O$. Together with the lists of
+pairs these expressions give a single recipe, say number $h$.
+It is valid on a set of indices in the ultrafilter. Indeed,
+definedness, distinctness and the prescribed squared distances
+require only finitely many field comparisons, and positive roots
+are evaluated coordinatewise wherever defined. The vertex score
+depends only on the listed graph. The edge score is the minimum of
+finitely many polynomials in $w,t,u$, hence continuous. Thus the
+strict inequality holds at all sufficiently late indices in this
+set. In particular recipe $h$ succeeds at some index $n\ge h$,
+a contradiction.
+\end{proof}
+
+For either type of test, enumerate rational open boxes and finite
+lists of recipes. For each box and list we ask whether at \emph{every}
+input in the box relative to the parameter domain, \emph{some} recipe
+in the list is valid and gives the required strict bound. This is a
+sentence over the reals with rational data. Introduce variables for
+intermediate values, specifying each square root by its square and
+strict positivity and requiring nonzero denominators. In a vertex
+test check that every proper partial coloring occupies a fraction
+below $q$. In an edge test check that every labeling costs more than
+$q$. Both checks involve only finitely many labelings.
+
+Tarski's decision method \cite[Section~2]{Tarski} decides the
+sentence. By Theorem~\ref{thm:effective-local} and the directions of
+the score bounds, the certified boxes cover exactly the inputs
+satisfying the strict inequality. Membership in a box can be
+certified by sufficiently accurate approximations to an interior
+point, without identifying a working recipe there. In particular
+$q=1$ in the vertex case gives an effectively open condition
+$\chi(D_s)>k$.
+
+\subsection{Approximation from both sides}
+
+For $k=1$ and finite distance lists, Bukh
+\cite[Theorem~20]{Bukh} gave an approximation algorithm. For the
+unit distance see also the convex optimization method of DeCorte,
+de Oliveira Filho and Vallentin \cite[Section~10.5]{DOV}.
+Castro-Silva's continuity theorem for lists of admissible
+configurations \cite[Theorem~5]{CastroSilva} includes the case of
+two-point configurations in every dimension $d\ge2$. For one color
+and compact distance sets, see also the lower semicontinuity argument
+of Howe et al.~\cite[Lemma~9.2]{HHKK}. Here the number of lengths in
+a finite approximation may vary.
+
+\begin{theorem}\label{thm:effective-compute}
+Take $d,k$, the list length $m$ when applicable, and the choice of
+palette as discrete inputs. On nonempty compact $S\subset(0,\infty)$,
+$A_k(S)$ is continuous in Hausdorff distance and uniformly computable from finite rational
+sets approximating $S$ to given Hausdorff errors $2^{-n}$. The
+condition $\chi(S)>k$ is effectively open. In the plane
+$\mathcal B_M(\lambda_{s,w};t,u)$, in particular $B_k(\lambda_{s,w})$,
+is continuous and uniformly computable from approximations to the
+real parameters with errors $2^{-n}$.
+\end{theorem}
+
+\begin{proof}
+The finite tests give upper bounds for the maximum density and
+lower bounds for the minimum cost. Periodic patterns supply the
+opposite bounds.
+
+\emph{From finite lists to compact sets.}
+For every nonempty $D\subset(0,\infty)$ we have
+\begin{equation}\label{eq:effective-sublists}
+ A_k(D)=\inf_{\substack{\varnothing\ne H\subset D\\ |H|<\infty}}A_k(H).
+\end{equation}
+Indeed, monotonicity gives one inequality. For the other, take any
+finite point test for $D$ and retain just the distances of its edges,
+or one arbitrary length in $D$ if it has no edges. The test has the
+same score for this finite list. Take the infimum over tests.
+
+Consequently $A_k(S)<q$ if and only if some certified length box
+$I_1\times\cdots\times I_m$ for this bound has $S\cap I_j\ne\varnothing$
+for all $j$. Here $m$ ranges over all positive integers, and a
+point of $S$ can serve for several indices. Each intersection
+condition is open and semidecidable. Search the finite approximations
+for a point farther than the Hausdorff error from the complement
+of $I_j$. Such a point certifies an intersection, and if $S$ meets
+$I_j$, approximations to a point in the intersection eventually
+pass this test. Taking $q=1$ proves
+the assertion about $\chi$. The corresponding strict lower bounds on
+$\mathcal B_M$ are already enumerated by the edge certificates.
+
+\emph{Periodic partial colorings.}
+For the reverse bound on $A_k$ we adapt the periodic construction
+of Gal\'an \cite[Lemma~14 and proof of Theorem~1]{GalanFD}.
+Use a cube of rational side $R$,
+subdivided into $N^d$ congruent half-open cubes, called pixels.
+Repeat its partial coloring with periods $R\mathbb Z^d$. Require
+positive clearance from $S$ for the distances between the
+\emph{closures} of every two pixels of the same nonvacant color,
+including a pixel paired with itself and all relevant period
+translates. The maximum of any finite approximation plus its
+Hausdorff error bounds $\max S$, leaving only finitely many shifts
+to check. For each pair the possible distances form a
+closed interval by connectedness, with endpoints computed by taking
+the smallest and largest coordinate separations in each coordinate
+and then the Euclidean norm. Positive distance from this interval to
+$S$ is open and semidecidable by Hausdorff approximation.
+
+To see that these patterns approach $A_k(S)$ from below, take
+arbitrarily large cubes on which a proper measurable partial coloring
+has occupied fraction close to $A_k(S)$. Inside each cube retain compact
+subsets of the color classes, losing arbitrarily little volume. The
+nonempty compact sets of different colors have positive pairwise
+separation. The compact set of distances within each one misses $S$
+by a positive margin. Center the cube in a rational period cube
+whose side exceeds the original side by more than $\max S$ and by
+at most $\max S+1$. The relative volume loss tends to zero with the
+original side tending to infinity. On a sufficiently fine grid color
+every pixel whose closure meets a retained compact set with that
+set's color. This assignment is unambiguous. Within a period the
+distances change by at most twice the pixel diameter, and across
+periods the gap still exceeds $\max S$ for fine enough mesh.
+Leaving all other pixels vacant proves the claim. Testing for an
+occupied fraction above $q$ now semidecides $A_k(S)>q$.
+
+\emph{Periodic costs.}
+For the planar cost use Proposition~\ref{prop:defect-periodic}.
+The cost of each periodic pixel labeling is computable. At displacement
+$z$, its agreement fraction is a sum of areas of intersections of
+same-color nonvacant rectangles with translates, divided by the
+period area. For bounded $z$ only finitely many period shifts can
+contribute, with an effective bound on their indices. Each intersection
+area is a product of two overlap lengths, given by minima, maxima
+and positive parts. The lengths are bounded by the pixel side and
+are Lipschitz in $z$ with constant at most two. Substituting
+$z=s_j(\cos\theta,\sin\theta)$ therefore gives a computable Lipschitz
+bound for the finite sum from any upper bound on $s_j$. Uniform
+Riemann sums compute its angular integral. The vacancy fraction is
+rational, so strict upper bounds on the total cost are semidecidable
+and open.
+
+For both optima run the searches for rational lower and upper bounds
+in parallel, interleaving all candidate tests so that no unsuccessful
+test blocks another. Stop when the gap is smaller than the requested
+error. The open tests on both sides also prove continuity.
+\end{proof}
+
+\begin{remark}\label{rem:effective-target}
+For any fixed nonempty finite undirected graph $T$, possibly with
+loops, the vertex certificates and the density computation in
+Theorems~\ref{thm:effective-local} and~\ref{thm:effective-compute}
+apply to homomorphisms into $T$ in place of $K_k$. Use $\rho_T$
+for the score and $A_T$ for the optimum in $\mathbb R^d$, as in
+Section~\ref{sec:targets} with cubes in dimension $d$. Nonexistence of a
+homomorphism on all of $\mathbb R^d$ is again effectively open since
+it is equivalent to $A_T(S)<1$ by Theorem~\ref{thm:dimensions}.
+In Lemma~\ref{lem:dimensions-ring} exclude each nonadjacent pair
+of labels at every lifted length. In the pixel
+construction require clearance for every such pair, including an
+equal pair precisely when the label lacks a loop. The corresponding
+compact sets have distance spectra disjoint from $S$, so the same
+proof works.
+\end{remark}
+
+\begin{corollary}\label{cor:effective-max}
+For fixed $m\ge1$ and $d\ge2$ the maximum chromatic number obtained
+by forbidding $m$ distances in $\mathbb R^d$ is unchanged if the
+distances are required to be rational. It is also unchanged if they
+are required to be algebraically independent over $\mathbb Q$.
+\end{corollary}
+
+\begin{proof}
+One length requires only a bounded number of colors depending on
+$d$. After scaling it to one, tile by half-open cubes of diameter
+less than one and color their grid indices modulo an integer so
+large that distinct cubes of one color are more than one unit apart.
+Taking products of $m$ colorings gives a uniform finite bound, so
+the maximum $k_{\max}$ exists. Apply Theorem~\ref{thm:effective-local}
+with $k=k_{\max}-1$ and $q=1$ at a maximizing tuple of distinct lengths.
+Since $k_{\max}\ge2$, this gives an open box of maximizing tuples, which
+we may shrink to have disjoint coordinate intervals. This box
+contains a rational tuple. It also contains an
+algebraically independent tuple, by choosing each coordinate outside
+the countable algebraic closure of the field generated over
+$\mathbb Q$ by its predecessors.
+\end{proof}
+
+\subsection{Fractional and circular colorings}
+
+A $b$-fold coloring from $a$ labels assigns a $b$-element subset of
+the labels to each vertex, with disjoint subsets on every edge.
+Write $\chi_f(G)$ for the infimum of $a/b$ over these colorings,
+as in \cite{GJSW}. Throughout this subsection an empty infimum is
+$+\infty$, as is any positive number divided by zero.
+On infinite graphs one may also take the supremum of $\chi_f$ over
+finite subgraphs. For the distance graphs here both conventions
+agree, even with Borel color classes in the first. For the unit
+graph of the plane, Matolcsi, Ruzsa, Varga and Zs\'amboki
+\cite[Theorem~2]{MRVZ} identified the finite-subgraph supremum with
+the supremum of the reciprocals of finite independence ratios.
+For finite lists of algebraic distances in the plane see Gal\'an
+\cite[Theorem~1 and Corollary~2]{GalanFD}, and for the fractional
+lower bound for arbitrary sets of algebraic distances see
+\cite[Theorem~13]{GalanFD}.
+
+\begin{corollary}\label{cor:effective-fractional}
+For every nonempty $D\subset(0,\infty)$ and $d\ge2$,
+\[
+ \sup_{\substack{\varnothing\ne P\subset\mathbb R^d\\ |P|<\infty}}
+       \chi_f(G(P,D))
+ =\chi_f(G(\mathbb R^d,D))
+ =\inf_{\text{Borel fold colorings}} a/b
+ =\frac{1}{A_1(D)},
+\]
+and on nonempty compact positive distance sets the common value is
+finite, continuous and computable.
+\end{corollary}
+
+\begin{proof}
+The first three quantities are nondecreasing from left to right,
+by restriction to finite sets and then by the Borel requirement.
+On a finite $P$ each label occurs on at most
+$|P|a_1(P,D)$ vertices. Counting all $b|P|$ incidences gives
+$a/b\ge1/a_1(P,D)$. The finite test formula therefore bounds the
+leftmost term below by $1/A_1(D)$.
+
+For compact $D$, repeat a cube of diameter less than $\min D$ with
+gaps larger than $\max D$ to see that $A_1(D)>0$. Take a periodic independent set of
+$J>0$ pixels in an $N^d$-pixel cell as in
+Theorem~\ref{thm:effective-compute}. Its $N^d$ grid translates
+modulo the period, indexed separately, cover each point exactly $J$
+times, including on pixel boundaries by the half-open convention.
+Give each point the indices of the translates covering it.
+Each label class is a translated independent set. This gives a Borel
+$J$-fold coloring with ratio $N^d/J$, which can approach $1/A_1(D)$
+arbitrarily closely. The computational and continuity assertions
+follow by taking reciprocals.
+
+The same colorings apply when $D$ has compact closure in
+$(0,\infty)$, since taking this closure preserves $A_1$ by
+Theorem~\ref{thm:main}. If $\inf D=0$, then $A_1(D)=0$. Indeed,
+any measurable set of positive measure has a bounded part of positive
+measure, which overlaps all sufficiently small translates of itself
+in positive measure by translation continuity in $L^1$.
+
+If $D$ is unbounded, fix a nonempty finite $H\subset D$ and let $r\to\infty$
+through $D$. By the one-color case of Theorem~\ref{thm:scales-two},
+the product law of Bukh~\cite[Theorem~1]{Bukh},
+\[
+ A_1(D)\le \lim_{r\to\infty} A_1(H\cup\{r\})
+       = A_1(H)A_1(\{1\})\le \tfrac12 A_1(H),
+\]
+where the last inequality uses a single unit edge. Taking the
+infimum over $H$ in \eqref{eq:effective-sublists} gives $A_1(D)=0$.
+\end{proof}
+
+For the circular chromatic number $\chi_c(D)$ take the infimum of
+circumferences $r$ admitting labels in $\mathbb R/r\mathbb Z$ at
+circular distance at least one on each edge, with no measurability
+condition. For the planar unit-distance problem see
+\cite{DeVosCirc,JS}.
+
+\begin{corollary}\label{cor:effective-circular}
+If $1\le k<\chi(D)$, then
+\[
+ \chi_c(D)\ \ge\ \frac{k}{A_k(D)}\ >\ k .
+\]
+\end{corollary}
+
+\begin{proof}
+Any admissible circumference $r$ exceeds $k$, since otherwise $k$
+half-open arcs of equal length would give a proper $k$-coloring.
+On a finite point set $P$, a uniformly shifted half-open arc of
+length $k$ catches $k|P|/r$ labels in expectation, counted with
+multiplicity. This average involves only finitely many labels, so
+no regularity of the labeling is needed. Dividing the arc into
+half-open unit arcs properly $k$-colors
+the captured vertices. Hence $a_k(P,D)\ge k/r$. Take the infimum
+over $P$ and use $A_k(D)<1$. If $A_k(D)=0$, this comparison rules
+out every finite circumference.
+\end{proof}
+
+In the plane, combining \cite[Theorem~1.1]{Seven} with the circular
+coloring of Junosza-Szaniawski \cite[Theorem~1]{JS} gives
+\[
+ 6 < \frac{6}{A_6(\{1\})}
+ \le \chi_c(\{1\}) \le 4+\frac{4}{\sqrt{3}} .
+\]

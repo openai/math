@@ -18,6 +18,6 @@ open _root_.CategoryTheory CategoryTheory
 /-- Real operators supported on the given set of axes. -/
 public noncomputable def realSupport (R : Realization)
     (S : Set ℝ) : Subalgebra ℝ (End R.W.arch) := by
-  exact R.program.real S
+  exact R.programReal S
 
 end OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization

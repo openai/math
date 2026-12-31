@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.BlackHoleFormation",
+  "solution_module": "OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.BlackHoleFormation",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Thresholds.twoThresholds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

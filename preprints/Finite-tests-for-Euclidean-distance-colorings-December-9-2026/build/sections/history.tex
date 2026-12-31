@@ -1,0 +1,66 @@
+\subsection{Earlier work}
+
+The Hadwiger--Nelson problem asks for $\chi(\{1\})$
+\cite{Hadwiger,Soifer}. By de Bruijn and Erd\H{o}s~\cite{dBE},
+a graph admits a proper coloring with a given finite palette if
+every finite subgraph does. This compactness argument gives little
+control over regularity. Falconer proved a lower bound of five for
+measurable colorings~\cite{Falconer} decades before de Grey found a
+finite unit-distance graph admitting no four-coloring~\cite{deGrey}.
+If we forbid only unit vectors with rational coordinates, two
+colors suffice in the plane, while measurable colorings require at
+least five~\cite{Payne}.
+
+For the full unit circle, the proof of the lower bound six
+\cite{Transfer} showed that proper $k$-colorability is equivalent
+to measurable $k$-colorability with distinct endpoint colors for
+almost every starting point and almost every direction
+\cite[Theorem~1.3]{Transfer}. The key is rigidity of rotation-invariant
+measures on the characters of the algebraic plane
+\cite[Theorem~2.3]{Transfer}. Gal\'an ruled out five colors on
+the ruler-and-compass plane~\cite{GalanField} and proved the
+almost-everywhere transfer for arbitrary sets of algebraic distances
+\cite[Theorem~12]{GalanFD}. For higher-dimensional transfer see
+Davies~\cite{Davies} for finite lists of rational squared lengths in $d\ge4$
+and Koshelev, Kupavskii and Voronov~\cite{KKV} for unit distance in $d=3$.
+
+Every translate of a finite configuration meets an independent set in
+at most the independence number of the finite graph. Averaging gives
+the bound of Larman and Rogers~\cite{LR}. The density of a measurable
+independent set is at most the finite independence ratio. For unit distance in the plane see
+\cite{Croft,ACMVZ,DV} for constructions and bounds.
+D\'ucz~\cite{Ducz}, Gal\'an~\cite{GalanFD} and Li and Su~\cite{LiSu}
+proved that the infimum of these ratios gives the exact planar
+unit-distance density. Gal\'an also proved the fractional coloring
+identity for finite lists of algebraic distances
+\cite[Theorems~1 and~13]{GalanFD}. For one color and finite lists
+Bukh proved computability and local optimality
+\cite[Theorems~11 and~20]{Bukh}, and continuity follows from
+Castro-Silva~\cite[Theorem~5]{CastroSilva}.
+Pritikin~\cite{Pritikin} and Parts~\cite{Parts} used partial colorings
+with several colors to bound the size of finite obstructions.
+
+For edge probabilities, Bourgeat, Heinrich, Melotti and
+Robert~\cite{Bourgeat} proved the finite lower bound and equality
+for two colors. Gwyn and Stavrianos~\cite{GwynStavrianos} formulated
+the planar problem using an invariant mean. Section~\ref{sec:minimax}
+identifies its value and proves their minimax conjecture for graphs. Our sparse
+constructions build on Tomon's use of Cartesian powers to preserve
+chromatic number at arbitrarily large girth~\cite[Section~5]{Tomon}.
+
+\paragraph{Consequences at separated scales.}
+Combining transfer with the separation estimate of Howe and
+coauthors~\cite[Theorem~7.1]{HHKK} and its extension to $d\ge2$,
+we show that in every $k$-coloring of $\mathbb R^d$ one class realizes
+all positive distances outside $O_d(\log k)$ intervals whose endpoint
+ratios are bounded in terms of $d$ (Corollary~\ref{cor:scales-omitted}).
+Corollary~\ref{cor:scales-independent} shows that even in the plane
+the number of colors required can grow exponentially in the number
+of algebraically independent forbidden distances. This rules out
+Bukh's conjectured bound in terms of dimension~\cite[before Theorem~22]{Bukh}.
+Joint optimization of several colors
+gives a composition law at any fixed number of widely separated
+scales (Corollary~\ref{cor:scales-many}). For instance, for all
+sufficiently large real $t$ the plane requires at least $29$ colors
+to avoid $1$ and $t$, since \eqref{eq:scales-fold} and
+\cite{Seven,ACMVZ} give $\chi(\{1,t\})\ge7/0.2470>28$.

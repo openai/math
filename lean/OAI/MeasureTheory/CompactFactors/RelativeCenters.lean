@@ -1,5 +1,9 @@
-import OAI.Analysis.PlaneSpectrum.Basic
-import OAI.MeasureTheory.CompactFactors.Centers
+module
+
+public import OAI.Analysis.PlaneSpectrum.Basic
+public import OAI.MeasureTheory.CompactFactors.Centers
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.NavierStokesStableBlowup",
+  "solution_module": "OAI.MathematicalPhysics.NavierStokes.WholeSpace.StableFirstSingularities",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NavierStokes.WholeSpace.stable_first_singularities"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

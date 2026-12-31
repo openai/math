@@ -1,6 +1,6 @@
 # Mathematics manuscript collection
 
-**764 manuscripts covering 382 result families.**
+**821 manuscripts covering 386 result families.**
 
 [**Read the overview PDF**](overview.pdf).
 
@@ -3774,7 +3774,25 @@ We prove that every finite nonempty graph <i>G</i> satisfies $`\chi_{\mathrm{lis
 <tbody><tr>
 <td>
 
-**158. The Euclidean plane cannot be colored with five colors.** Proves that every five-coloring of the Euclidean plane has a monochromatic pair at distance one, with no restriction on the color classes. This advances the Hadwiger–Nelson problem: together with the classical seven-coloring, only six and seven remain possible chromatic numbers of the plane. ([Lean](lean/docs/158.md))
+<a name="family-158"></a>**158. The chromatic number of the Euclidean plane is seven.** Resolves the Hadwiger–Nelson problem. Isbell’s tiling separates unit pairs with seven colors. Every six-coloring has a monochromatic unit pair. In dimensions two and higher, finite sets give sharp density bounds for measurable colorings with forbidden distances. ([Lean](lean/docs/158.md))
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[The chromatic number of the Euclidean plane is seven](preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/paper.pdf)
+
+We prove that every six-coloring of the Euclidean plane contains a monochromatic pair at distance one. Together with Isbell’s seven-color tiling this resolves the Hadwiger–Nelson problem. The proof works in ZFC for arbitrary color classes. A transfer theorem reduces the problem to measurable colorings that separate almost every unit pair. From such a coloring we construct a closed cover and use a computer-assisted classification of its boundary configurations to build a plane map. We obtain a contradiction in each of two cases, using winding numbers in one and positive curvature in the other.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Finite tests for Euclidean distance colorings](preprints/Finite-tests-for-Euclidean-distance-colorings-December-9-2026/paper.pdf)
+
+Fix any set of forbidden distances in $`\mathbb{R}^d`$, $`d\ge 2`$. The maximum upper Banach density attainable with $`k`$ measurable color classes equals the infimum of the $`k`$-colorable fractions of finite sets. A Borel partial coloring attains this density. If $`k`$ colors suffice everywhere, there is a measurable proper $`k`$-coloring locally constant on a dense open set. For unit distance, graphs of arbitrarily large girth determine both this density and the minimum spatially averaged probability that the endpoints of a unit segment have the same color.
 
 </td>
 </tr></tbody>
@@ -9615,6 +9633,533 @@ We prove the Birch and Swinnerton-Dyer conjecture for every abelian variety over
 Let $`A/K`$ be an abelian variety and $`F/K`$ a finite Galois extension of number fields. For each irreducible complex representation $`\tau`$ of $`\mathrm{Gal}(F/K)`$, the order of $`L(A/K,\tau,s)`$ at 1 equals the multiplicity of $`\tau`$ in $`A(F)\otimes\mathbb{C}`$. Determinants in synthetic arithmetic cohomology give the modulus of the leading coefficient. A general arithmetic formula for its phase remains open. For rational-valued characters, BSD invariants over intermediate fields give the coefficient itself. For a quintic trace kernel, height pairings and Gauss sums give the phases of four derivatives. These characterwise formulas leave the integral equivariant Tamagawa number conjecture open.
 
 For each prime <i>p</i> we realize every finite abelian <i>p</i>-group as $`\text{Ш}(Z/\mathbb{Q})[p^\infty]`$ for some abelian variety $`Z/\mathbb{Q}`$. Fix finitely many abelian varieties over number fields and a sufficiently large prime $`\ell`$. For a positive density of primes $`q\equiv1\bmod\ell`$, all their twists by Dirichlet characters of conductor <i>q</i> and $`\ell`$-power order have nonzero central values. We also prove Kato’s cyclotomic main conjecture for elliptic curves over ℚ at every height-one prime not containing two.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+<a name="family-388"></a>**388. Robust blowup in unforced 3D Navier–Stokes.** For every positive viscosity, finite-time blowup in the unforced Navier–Stokes equations on ℝ³ persists throughout an open ball of divergence-free H³ initial velocities centered at a smooth, compactly supported field. Moreover, the first singularity occurs at a single point, and its time and location vary continuously under perturbations of the initial velocity. At unit viscosity, one can prescribe global regularity or blowup independently at any finite set of positive multiples of a single initial velocity. For each blowup one can prescribe the time, location and any of infinitely many stable profiles that repeat up to rotation in rescaled variables. ([Lean](lean/docs/388.md))
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Robust blowup in unforced 3D Navier–Stokes I: Vorticity preparation by potential flows](preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/paper.pdf)
+
+We show how a prescribed flow that retraces its own particle trajectories can amplify vorticity. Diffusion prevents the return motion from undoing the gain. For a bounded family of smooth solenoidal velocity targets supported in a ball, we construct one such motion, irrotational there. We choose an arbitrarily small initial velocity for each target. The velocity at the end of the motion approximates the target uniformly over a compact interval of positive viscosities.
+
+In the cascade leading to stable blowup, each region must prepare vorticity for the next. In a local viscous model we bound the cost of preparing a vortex layer and estimate its response to disturbances in individual frequency bands. We also show how to store measurements for later use in a model allowing vorticity to be trimmed and reweighted.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Robust blowup in unforced 3D Navier–Stokes II: Harmonic fields generated by vortex layers](preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-II-Harmonic-fields-generated-by-vortex-layers-December-28-2026/paper.pdf)
+
+We show how moving vorticity can generate a prescribed potential flow in a neighboring region. On finitely many disjoint balls, a smooth three-dimensional Euler flow of finite energy can realize arbitrary smooth histories of harmonic gradients exactly. The force acts outside the balls and can be arbitrarily small in any fixed Sobolev norm. We use pairs of short waves in a vortex layer to drive a current far from the waves. For a cascade in which each layer prepares the next, we match the inward and outward harmonic expansions to any prescribed finite accuracy in an approximate Euler evolution.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Robust blowup in unforced 3D Navier–Stokes III: Pressure feedback in a viscous shear flow](preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-III-Pressure-feedback-in-a-viscous-shear-flow-December-28-2026/paper.pdf)
+
+We use unstable shears to suppress disturbances in the velocity transmitted to a smaller region. We study a modified viscous vorticity equation on the three-torus with a prescribed incident velocity and a truncated Biot–Savart law. One initial state nearly cancels a class of small harmonic perturbations in every time integral of the transmitted velocity coefficients. Varying the initial vorticity gives exact local control of finitely many velocity and strain measurements. We give conditions on the earlier viscous preparation of the layer that preserve the pressure response.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Robust blowup in unforced 3D Navier–Stokes IV: Stability of a self-sustaining cascade](preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf)
+
+We prove stable finite-time breakdown for unforced three-dimensional Navier–Stokes flow at every positive viscosity. There are open balls of initial velocities in <i>H</i><sup>3</sup>, <i>L</i><sup>∞</sup> and <i>L</i><sup>3</sup> about the same smooth, compactly supported velocity. The first singularity occurs at a single point. Its time and location depend Hölder continuously on the data. Pressure feedback stabilizes successive transfers to smaller scales.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities](preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
+
+We construct infinitely many stable blowup profiles that repeat up to rotation in rescaled variables. At viscosity one, we can assign global regularity or any of these profiles to finitely many prescribed positive multiples of one smooth, compactly supported initial velocity. At each blowup we can specify the time, point, phase and orientation exactly. Nearby initial velocities preserve the outcomes and profile classes while these coordinates vary. After a sufficiently small late kick the flow resumes tracking the same class. We also prove a separate theorem on preparing regular states across viscosities and determine the homotopy type of the common basin.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+<a name="family-389"></a>**389. The arithmetic tensor curve.** Constructs a geometric analogue for number fields of the base curve of a function field. Proves the Grand Riemann Hypothesis and the Generalized Ramanujan Conjecture for unitary cuspidal representations of GL<sub><i>n</i></sub> in every rank over every number field. Every zero of the completed standard <i>L</i>-function lies on the critical line, with multiplicity equal to the dimension of a harmonic eigenspace. Every local component is tempered. The group of motions of the curve is a global Langlands group, giving reciprocity and functoriality for GL<sub><i>n</i></sub> with full local parameters. Applications include proofs of the strong Artin conjecture, the Hasse–Weil conjecture for the <i>L</i>-functions of smooth proper varieties, the Fontaine–Mazur conjecture in Hodge–Tate weights zero and one, and the Bloch-Kato conjecture on orders of vanishing. ([Lean](lean/docs/389.md))
+
+[**Reading guide (PDF)**](preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf) · [Table of papers and sources](preprints/The-arithmetic-tensor-curve-December-30-2026/guide/README.md)
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[I. The arithmetic tensor curve and the zeros of Euler products](preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf)
+
+We construct a geometric analogue for number fields of the base curve of a function field. We call this space, together with its flow and its system of arithmetic sections, the arithmetic tensor curve. We construct sections in independent variables using a functional on tensors that extends logarithmic matrix rank. A finite place of norm <i>q</i> gives an orbit of period log <i>q</i>. For each continuous finite-dimensional representation of the compact symmetry group, the returns give Euler factors at all but finitely many primes. The incomplete product continues meromorphically to Re <i>s</i> &gt; 0. Degrees of spaces of sections determine its zeros there with multiplicities. All lie on Re <i>s</i> = 1/2. This applies, in unitary normalization, over every number field to finite-image twists of tensor products of symmetric powers of non-CM elliptic curves defined over ℚ.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[II. Harmonic forms and Hilbert–Pólya operators for Hecke <i>L</i>-functions](preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.pdf)
+
+For every unitary Hecke character χ of a number field <i>F</i>, we construct a self-adjoint operator <i>D</i><sub>χ</sub> on harmonic one-forms with coefficient χ on the arithmetic tensor curve of <i>F</i>. The eigenvalues of ½ + <i>iD</i><sub>χ</sub> are exactly the zeros of the completed <i>L</i>-function, with multiplicity. Following Deninger’s approach to the Hilbert–Pólya problem, we obtain the metric from heights. The separate count of zeros uses our earlier proofs of the Riemann hypothesis for Dedekind zeta functions and of Artin holomorphy.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[III. Local Weil groups and ramification on the arithmetic tensor curve](preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.pdf)
+
+For each admissible Euclidean price on rational tensors we construct an arithmetic tensor curve with the following symmetries on all number field covers. The stabilizer of a marked point is the local Weil group at infinity and the local Weil group times SU(2) at a finite place. At each prime <i>p</i> an elliptic curve with split multiplicative reduction at <i>p</i> gives the compact coordinate. We determine the measure of returns. At finite places, averages of traces at positive times give the Euler factors. The jumps at time zero give an operator whose spectral projections recover the upper ramification groups.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[IV. Spectral determinants and the zeros of completed <i>L</i>-functions](preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.pdf)
+
+We express the completed Euler product of a unitary coefficient on the arithmetic tensor curve by zeta-regularized determinants on harmonic forms. Its divisor is the signed spectrum of time, and its zeros lie on the critical line. We recover the conductor from the local symmetries. On the square, before taking the compact quotient, we construct a correspondence supported in arbitrarily short time. Given its profile and the compact markings, its cyclic intersection numbers of every order <i>n</i> ≥ 2 determine the harmonic spectrum with multiplicities on every number field cover.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[V. Weight–monodromy and Frobenius semisimplicity from one coefficient prime](preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.pdf)
+
+From a single coefficient prime we prove weight–monodromy and Frobenius semisimplicity at every finite place for semisimple geometric Galois representations of number fields. Two sharp integrality bounds hold even for nonsplit extensions. We deduce weight–monodromy for smooth proper varieties over every finite extension of ℚ<sub><i>p</i></sub>. For <i>p</i>-adic étale cohomology the operators act on potentially semistable periods.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[VI. Geometric Galois representations and their companions on the arithmetic tensor curve](preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.pdf)
+
+For each admissible tensor price we construct a correspondence on one arithmetic tensor curve between semisimple geometric Galois representations and algebraic coefficients. It matches full local parameters at every place of every number field. Each finite list of representations has companions at every prime over the completions of one number field. In weight <i>w</i> the completed <i>L</i>-function has all its zeros on Re <i>s</i> = (1 + <i>w</i>)/2, with multiplicities given by harmonic forms. We deduce the Hasse–Weil conjecture for the <i>L</i>-functions of smooth proper varieties over number fields.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[VII.A. Lattice modifications and spaces of sections on the arithmetic tensor curve](preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.pdf)
+
+We construct spaces of sections for chains of lattice modifications at marked positions on the arithmetic tensor curve. We compute the limiting normalized ranks from the top self-intersection of a polarization determined by the times of the modifications. In the generic category, products of sections for disjoint sets of measurements span the space for their union. We choose the spaces so that these products are compatible already at each finite resolution.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[VII.B. Specialization of section maps on the arithmetic tensor curve](preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.pdf)
+
+A weighted intersection on the arithmetic tensor curve can produce new maps of sections at the prime where it is measured. We give two ways to replace such maps by ordinary ones while preserving the limiting weighted measurements. One keeps the measuring prime fixed. The other starts with independently movable positions and varies the prime. Both preserve the earlier relations in a matrix and the limiting readings of its cone cut at a continuity point of the phase measure.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[VII. The grand Riemann hypothesis and the generalized Ramanujan conjecture](preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.pdf)
+
+For any number field <i>F</i>, any <i>n</i> ≥ 1 and any unitary cuspidal automorphic representation π of GL<sub><i>n</i></sub>(𝔸<sub><i>F</i></sub>), we prove that all zeros of its completed standard <i>L</i>-function lie on the critical line and that π is tempered at every place. In particular we prove Selberg's 1/4 eigenvalue conjecture for congruence subgroups. From the Hecke action we construct a coefficient <i>V</i><sub>π</sub> on the arithmetic tensor curve. The order of each zero is the dimension of the corresponding space of harmonic one-forms with coefficients in <i>V</i><sub>π</sub><sup>∨</sup>.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[VIII. Langlands reciprocity and functoriality for general linear groups over number fields](preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf)
+
+For every number field <i>F</i>, the group of motions of the arithmetic tensor curve over <i>F</i> is a global Langlands group. Its irreducible unitary representations of dimension <i>n</i> correspond bijectively to unitary cuspidal representations of GL<sub><i>n</i></sub>(𝔸<sub><i>F</i></sub>). Restriction gives the full local Langlands parameter at every place. On the field covers of one curve this gives functoriality for algebraic operations, base change, ordinary induction and tensor induction. We prove the strong Artin conjecture and identify the cuspidal factors and root number in each degree of the Hasse–Weil functional equation for smooth proper varieties.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[IX. Higgs bundles, logarithmic connections, and orders of vanishing](preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.pdf)
+
+On the arithmetic tensor curve, a nilpotent Higgs field on a graded coefficient bundle specifies a logarithmic connection. A quadratic correction at infinity makes the connection flat and preserves every finite residue. This gives an exact symmetric tensor equivalence. For a connection <i>M</i> consider extensions of the unit by <i>M</i> that split as unfiltered Weil–Deligne representations outside a finite set <i>S</i> of finite places. The dimension of this space of classes minus dim Hom(<b>1</b>, <i>M</i>) is the order at zero of the finite <i>L</i>-function of the Tate dual of <i>M</i> with <i>S</i> omitted.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[X.A. Simple connectivity of the Weil kernel of the arithmetic tensor curve](preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.pdf)
+
+At every admissible tensor price we construct a marked arithmetic tensor curve whose Weil kernel is a product of simply connected compact simple Lie groups. Over each number field a finite cover of its compact symmetry group descends to the absolute Galois group precisely when the circles at infinity lift. A failure of simple connectivity would force a positivity inequality for Weil's explicit formula without a pole term. We contradict it by computing finitely many moments of prime sums over a family of cuspidal representations of odd orthogonal groups.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[X. The canonical Langlands group and its local maps](preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.pdf)
+
+Any two marked arithmetic tensor curves realizing unitary cuspidal reciprocity for GL<sub><i>n</i></sub> in all ranks give isomorphic groups over Weil. The isomorphism respecting the labels over every number field is unique up to conjugation by the Weil kernel. The projection to Weil splits, yet for each continuous homomorphic section its Frobenius lifts fail to be conjugate to the marked ones on a set of primes of natural density one. With common Weil localizations, the local maps are conjugate at infinity. On each global orbit of simple factors a finite test decides conjugacy of the whole projected maps at every finite place. For logarithmic connections we construct two equivalences which can differ. One respects tensor products. The other identifies the filtered Weil–Deligne pairs at every finite place. They agree on extensions between pure objects when one factors through Weil.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XI. Selmer groups and the multiplicity of a central zero](preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.pdf)
+
+For a geometric Galois representation of weight −1 over a number field, we bound the dimension of its Bloch–Kato Selmer group by the order of its <i>L</i>-function at the center. In particular, a nonzero central value forces the Selmer group to vanish. To detect extension classes we compare fixed points of affine Frobenius actions. On the product of two copies of the arithmetic tensor curve the translations cancel along a graph. This lets us bound the number of independent classes using the harmonic spectrum of the semisimplification.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XII. Central orders and Bloch–Kato Selmer groups](preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.pdf)
+
+For a semisimple geometric Galois representation of weight −1 over a number field, the order of vanishing of its <i>L</i>-function at the center equals the dimension of its Bloch–Kato Selmer group. For the lower bound on this dimension we use one system of equations on sections of the arithmetic tensor curve. Stationary harmonic forms give independent solutions modulo those coming from lifts at infinity. At the given coefficient prime Selmer classes bound the rank of the same quotient. The orders for Artin twists determine the full Selmer character over each finite Galois extension.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XIII. Mixed reciprocity and the Bloch–Kato conjecture](preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.pdf)
+
+We prove the Bloch–Kato conjecture on the order of vanishing for geometric Galois representations over number fields. For such a representation <i>X</i>, the order at zero of the finite <i>L</i>-function of its Tate dual equals the dimension of the Selmer group of <i>X</i> minus the dimension of the Galois invariants in <i>X</i>. Omitting Euler factors relaxes the Selmer conditions at exactly those places. After extension of scalars to ℂ, we construct a tensor equivalence with logarithmic connections on the arithmetic tensor curve preserving the full unfiltered Weil–Deligne functors at finite places. We exhibit the freedom left in this equivalence even after identifying all first extensions of pure objects.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XIV. Selmer heights as cup products on the arithmetic tensor curve](preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.pdf)
+
+We associate stationary harmonic forms on the arithmetic tensor curve to individual classes in a common rational realization of the Bloch–Kato Selmer groups for pure geometric coefficients of weight −1. Their cup product recovers the arithmetic height. For an abelian variety and its dual the construction gives the Néron–Tate pairing of points. We also recover the free point lattice and describe the Cassels–Tate pairing on the Tate–Shafarevich groups.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XV. Leading terms and arithmetic volumes for abelian varieties](preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.pdf)
+
+For an abelian variety over a number field, the regularized determinant on the nonstationary forms of the arithmetic tensor curve gives the leading term of its <i>L</i>-function up to an explicit power of 2π. The numerical Birch and Swinnerton-Dyer formula identifies this determinant with a ratio of Haar volumes. For the whole first homology we construct a signed integral generator of the inverse determinant of compactly supported cohomology. A determinant basis for the regular representation of any finite Galois quotient extends to a compatible system. Its values on Artin representations after one fixed twist determine such a system uniquely.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XV.A. Signed special values of Artin <i>L</i>-functions](preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.pdf)
+
+Let <i>V</i> be an Artin representation over a number field with coefficient field <i>E</i>. At every integer the leading coefficients of <i>L</i>(<i>V</i>, <i>s</i>) under all embeddings of <i>E</i> are the period and regulator evaluations of one vector over <i>E</i>, with their signs and phases. At each prime a single system of integral determinant bases realizes these vectors in compactly supported Galois cohomology for all <i>V</i>, number fields and integers.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XV.B. Periods and signed leading terms of algebraic Hecke <i>L</i>-functions](preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.pdf)
+
+For a pure potentially abelian coefficient on a marked arithmetic tensor curve and an integer <i>j</i>, we express the leading term of the finite <i>L</i>-function at <i>j</i>, at every complex embedding, by evaluating a single vector over the coefficient field. At each prime one integral orientation, fixed by Artin representations, gives these vectors for all coefficients and all <i>j</i>. We describe which mixed coefficients inherit the comparison.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XVI. Abel–Jacobi images and the support of Selmer classes](preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.pdf)
+
+Fix a smooth projective variety <i>X</i> over a number field <i>K</i>. For all sufficiently large <i>p</i> and every finite extension <i>E</i>/<i>K</i>, each discrete Selmer class in degree 2<i>m</i> − 1 and twist <i>m</i> has an absolute representative on <i>X</i><sub><i>E</i></sub> supported in codimension at least <i>m</i> − 1. Support in codimension at least <i>m</i> singles out the image of the ℚ<sub><i>p</i></sub>-span of Abel–Jacobi classes of cycles on <i>X</i><sub><i>E</i></sub>. At every prime we recover the Selmer groups at every finite precision from higher Chow classes over the cyclotomic tower with a trivialization at one good fibre, imposing the Bloch–Kato local conditions on descent.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XVI.A. The least higher Chow degree of an extension](preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.pdf)
+
+For a nonzero extension of the unit by a coefficient of strictly negative weights in rational geometric realizations over a number field, we determine the least higher Chow degree of a cycle whose Abel–Jacobi class pushes out to the given extension. It is <i>d</i> − 1 if the smallest supporting subobject has lowest weight −<i>d</i>. One smooth rational affine cubic attains all the individual minima in any finite-dimensional space of classes. We also determine the degree for embeddings of the coefficient and characterize when the same cycle can be used in both directions. All three minima can differ for a single class.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XVI.B. Galois density at one prime and extensions by positive twists](preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.B/paper.pdf)
+
+For simultaneous realizations of algebraic pairs over a number field, the global Galois image in any one ℓ-adic realization is Zariski dense in the Betti tensor group over ℚ<sub>ℓ</sub>. For subquotients of finite sums of relative homologies with a positive Tate twist, all geometric extensions of the unit at each prime come by extension of scalars from one rational space. This holds also with the Bloch–Kato finite condition outside any given set of finite places. Over the reals the extension space is described by regulators and local residues subject only to product formulas.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XVI.C. Surjectivity of the higher regulator on products of elliptic curves over the rationals](preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.pdf)
+
+For a product <i>X</i> = <i>E</i> × <i>E</i>′ of elliptic curves over ℚ, the regulator from CH<sup>2</sup>(<i>X</i>, 1) ⊗ ℚ<sub>ℓ</sub> to <i>H</i><sup>1</sup><sub><i>g</i></sub>(ℚ, <i>H</i><sup>2</sup>(<i>X</i><sub>ℚ̅</sub>, ℚ<sub>ℓ</sub>)(2)) is surjective for every prime ℓ. Under a fixed Künneth inclusion, the Abel–Jacobi classes of rational higher cycles on <i>X</i> realize every extension of the unit by <i>H</i><sub>1</sub>(<i>E</i>) ⊗ <i>H</i><sub>1</sub>(<i>E</i>′) in the rational tensor category of realizations generated by cohomology of algebraic pairs over ℚ and Tate twists. When the curves are nonisogenous over ℚ or have complex multiplication, degree and addition determine CH<sub>0</sub>(<i>X</i>)<sub>ℚ</sub>.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XVI.D. Geometric origin of iterated elliptic extensions](preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.pdf)
+
+Let <i>L</i>/ℚ<sub>ℓ</sub> be finite and <i>V</i> a continuous finite-dimensional <i>L</i>-representation of the absolute Galois group of ℚ, unramified outside finitely many primes and de Rham at ℓ. Suppose its simple constituents are Tate twists of the first homologies of elliptic curves over ℚ. We realize <i>V</i> by a subquotient over <i>L</i> of a rational system generated by cohomologies of algebraic pairs and Tate twists. We determine exactly when untwisted homology or cohomology suffices. For additional Tate twists of trivial or quadratic characters we give a sufficient condition on sums of products of points in Chow groups.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XVII. The Fontaine–Mazur conjecture in Hodge–Tate weights zero and one](preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.pdf)
+
+Over any number field, an irreducible geometric ℓ-adic Galois representation whose Hodge–Tate weights over all embeddings form the set {0, 1} is a summand of the rational Tate module of a simple abelian variety after extension of scalars. The variety is unique up to isogeny over the given field. In arbitrary weights we characterize tensor generation by Tate modules using the Hodge–Tate cocharacters of the monodromy group. For fixed ℓ and varying number field we reduce the remaining cases of the Fontaine–Mazur conjecture to geometric lifts of fundamental representations of individual simple groups. For rational quotients of finite type of the Betti tensor group of pure systems, we characterize adelic openness after finite extension by an integral condition on cocharacters.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XVIII. Arithmetic spectral flow and the heights of rational points](preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf)
+
+For an elliptic curve of rank <i>r</i> over ℚ without complex multiplication, we vary the Euler factors at good primes. On one marked surface the Kummer class of every nontorsion rational point has <i>r</i> nonzero orthogonal components, one on each branch of the central zero. Their squared norms sum to twice the canonical height. For <i>r</i> ≥ 3 the share on any one branch determines the rational line of the point.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XIX. Nonlinear Poisson summation and transfer on automorphic forms](preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.pdf)
+
+We prove a spectral form of Braverman–Kazhdan Poisson summation for positively graded data on products of general linear groups and their inner forms over number fields. Each rational boundary point contributes a functional of the adelic germ of the test. We construct transfer operators to split general linear groups without a grading condition on the transfer. Starting with any nonzero smooth vector in a unitary cuspidal representation, we obtain the entire target standard module by varying the test. The proof uses all-place reciprocity, temperedness and the critical-line divisor from earlier papers in this series.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XX. All cuspidal <i>L</i>-functions of bounded rank in one quartic point count](preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf)
+
+For each rank bound we construct a smooth quartic hypersurface over ℤ. Counting all its positive integral points by their largest coordinate determines all zeros of the completed standard <i>L</i>-functions of unitary cuspidal representations over ℚ in that range. Each centered representation gives one vertical line of poles of the height zeta function. These poles determine the representation and the zero multiplicities. Our proof uses the correspondence and critical line on the arithmetic tensor curve.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXI. Ramanujan for reductive groups](preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.pdf)
+
+Let π be an irreducible unitary automorphic representation of a connected reductive group over a number field, weakly contained in automorphic <i>L</i><sup>2</sup>. We prove that temperedness at one spherical place implies temperedness at all spherical places. We give an exact test in terms of one adjoint Satake eigenvalue. In the discrete spectrum and for constituents of normalized unitary induction from discrete data, a Whittaker model at one place or temperedness at infinitely many places implies temperedness everywhere.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXII. Strict transfer and the arithmetic multiplicity formula](preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.pdf)
+
+For every finite extension <i>E</i>/<i>F</i> of number fields we prove strict transfer of automorphic subquotients under admissible <i>L</i>-homomorphisms, from any connected reductive group over <i>F</i> to quasi-split groups of types <i>A</i> through <i>D</i> and G₂ over <i>E</i>. A single subquotient realizes the prescribed local Langlands parameters at all places, including monodromy at the finite places. For connected reductive groups we give a weighted formula on the arithmetic tensor curve for the discrete multiplicity of an individual representation. In the classical and G₂ cases it is a sum of dimensions of spaces of invariants.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXIII. Universal cuspidal transfer and sharp base change](preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.pdf)
+
+We characterize the <i>L</i>-homomorphisms into a prescribed group of classical type that transfer every cuspidal representation to a cuspidal representation, with the full local parameters, over every finite extension of a number field. Under sharp restrictions on the degree of the normal closure, we give a weighted lower bound for each cuspidal multiplicity after base change. The bound uses one system of local weights for the cuspidal and discrete spectra.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXIV. Strict transfer reduced to two tests for split E₈](preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.pdf)
+
+Langlands transfer to every quasi-split group over number fields, with the full local parameter prescribed at every place, is equivalent to two existence assertions for split E₈. One concerns embeddings of <i>L</i>-groups, the other base change along primitive nonnormal extensions. Both need only be tested on globally generic, everywhere tempered cuspidal representations. Neither assertion is settled here.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXV. Integral packets in the <i>p</i>-adic local Langlands correspondence](preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.pdf)
+
+We give a fully faithful derived transform of smooth <i>p</i>-power torsion representations of a marked inner form over a <i>p</i>-adic field. Over each completed residual profile, a coherent sheaf and its endomorphism order describe the integral packets. Torsion in the ordinary fibers of the sheaf controls the lifting of packet functionals. With the full Galois action we identify the quotient on which the locally analytic transform is fully faithful. With coefficients in a finite extension of ℚ<sub><i>p</i></sub>, the mixed correspondence realizes every map from an analytic image to the specialization of an integral image.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXVI. Integral Hecke actions and reciprocity over number fields](preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.pdf)
+
+We describe the integral cochains of arithmetic quotients of GL<sub><i>n</i></sub> over a number field, with their Hecke operators and boundary maps, in terms of Galois parameters and local representations. For an absolutely irreducible balanced parameter modulo <i>p</i>, we determine the first Hecke eigenspace at any prescribed level. For this parameter every system of eigenvalues of commuting Hecke operators in higher degrees already occurs in that eigenspace. Conversely, from the cochains in any infinite set of ranks, with specified wild inertia operators at one place above <i>p</i>, we recover the absolute Galois group.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXVI.A. Multiplicity weights for exceptional groups and transfer to split F₄](preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.pdf)
+
+For regular root-integral elliptic Weil parameters of bounded image, we prove that the ordinary multiplicity weight in type F₄ is one. We obtain the same conclusion in types E₆, E₇, E₈ under explicit integral Hecke identities. We also give a transfer criterion for split F₄. For an irreducible automorphic subquotient and an admissible <i>L</i>-map with regular root-integral output at infinity, the criterion gives an automorphic subquotient over the original field realizing the prescribed parameters at every place. It requires a separate comparison of signed Euler ranks at the prime 2 only if the projected <i>L</i>-map has proper Zariski closure and a bounded elliptic ordinary parameter realizing the tuple has one of three specified Zariski closures.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXVII. Local packets and the dimensions of ordered eigenvarieties](preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.pdf)
+
+For GL<sub><i>n</i></sub> over a number field, we determine the action of the group at <i>p</i> on the lowest-degree Hecke eigenspace in completed cohomology attached to an absolutely irreducible <i>p</i>-adic Galois representation. We determine which ordered characters occur at finite slope and in which degrees. Using higher periods, we prove Hansen's dimension formula for every branch through a point with absolutely irreducible odd geometric Galois parameter.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXVIII. Hecke actions on Shimura towers and their integral cohomology](preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.pdf)
+
+For every pure Shimura datum and every prime <i>p</i>, we compute compactly supported cochains modulo <i>p</i> by a pairing on a stack of Galois parameters. With small central levels fixed, we obtain the Galois and derived Hecke actions as neat level varies at a suitable finite set of primes. If a mod <i>p</i> Hecke system at the other primes occurs outside the middle degree or on integral torsion, some matching residual parameter normalizes a proper parabolic of the dual group. Using definite automorphic forms and rank-one comparisons, we recover the integral map forgetting compact supports. Over totally real fields, bounded ordinary parameters in E₇<sup>sc</sup>(ℂ) with Zariski-dense image and principal infinitesimal character have weight one in the discrete multiplicity formula. On a Hilbert modular surface we exhibit an obstruction to lifting the derived endomorphism algebra to any bounded-below local realization with Galois support.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[XXIX. Periods, special values, and the choice of arithmetic tensor curve](preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.pdf)
+
+We compare the arithmetic obtained from different choices of tensor price. For any family of admissible prices there is one rational tensor comparison that preserves entire period matrices and Galois actions at every place on systems supplying asymptotically all independent mixed period coordinates in a chosen exhaustion. We give a growth criterion for agreement on every system. On a fixed curve we study what the expansions of <i>L</i>-functions at integers add to the field of periods. We prove that Euler's constant and log(2π) are algebraically independent over the field of all mixed periods of the curve. In particular, Euler's constant is not a period in the sense of Kontsevich and Zagier, as they conjectured. At finite primes we show how signed central values on individual rank-zero summands of abelian homology can force higher logarithmic coefficients of <i>p</i>-adic Artin <i>L</i>-functions.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+<a name="family-390"></a>**390. Failure of weak and strong cosmic censorship in vacuum.** Both conjectures fail on the same open set of smooth, asymptotically flat vacuum data in four spacetime dimensions. Future null infinity ends at finite Bondi time in every direction, and the maximal Cauchy development admits a continuum of conformally inequivalent smooth vacuum extensions. ([Lean](lean/docs/390.md))
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum](preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf)
+
+We construct an open set of smooth vacuum data in four spacetime dimensions for which weak and strong cosmic censorship both fail. No black hole forms in the maximal Cauchy development. Light from arbitrarily large curvature reaches every direction at infinity before a finite last Bondi time in that direction. Almost every freely falling observer receives such signals and crosses a smooth part of the Cauchy horizon. The development admits a continuum of conformally inequivalent maximal smooth vacuum extensions. Along any one axis the observer's tidal readings agree to all orders at the crossing and distinguish every pair of extensions arbitrarily soon afterwards. Incoming gravitational waves can produce this collapse from an exactly flat early past.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Vacuum gravitational collapse II: Gravitational radiation and the endpoints of null infinity](preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf)
+
+We give a physical test for completeness of future null infinity, a central condition in weak cosmic censorship. In an optical neighborhood of a last cut, the limiting affine lengths of transverse light rays measure the remaining Bondi time up to normalization, even at a continuous conformal boundary. We prove stability of past causal geodesic completeness and of the exterior through a prescribed outgoing cut. Near a smooth regular past with a Schwarzschild end, we construct maximal smooth retarded vacuum spacetimes for an open set of incoming Schwartz news. They are unique for given news in a fixed Bondi frame. Compact pulses are dense and give an exactly flat early past.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Vacuum gravitational collapse III: Vacuum waves and the focusing of light](preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/paper.pdf)
+
+We construct vacuum gravitational waves that focus light as a gas of massless particles would. Transverse displacements converge through caustics. Between caustics the missing null Ricci curvature reappears in the mean squared shear along each ray. In our discretely self-similar vacuum spacetimes a light ray encounters unbounded curvature in finite affine time. A beam along this ray collapses at two distinct rates without a conjugate point. Signals from arbitrarily late on the ray can reach every point of a second, regular similarity horizon. This focusing is a local ingredient of the counterexamples to cosmic censorship in [Paper I](preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf).
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Vacuum gravitational collapse IV: Stabilization by focused gravitational waves](preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/paper.pdf)
+
+We use focused gravitational waves to stabilize vacuum collapse, a step in constructing an open set of counterexamples to cosmic censorship. In the discretely self-similar spacetimes we construct, the linearized evolution in the collapsing region decays exponentially at fixed incoming profile and frame rates. The loss of one derivative is independent of the number of echoes. In the expanding region we can prescribe the quadratic return on any finite number of neutral modes. For each <i>m</i> ≥ 1 we thus obtain one interior with exactly 2<i>m</i> nearby nonisometric exteriors periodic under the same echo, all attracting small perturbations at fixed inflow.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Vacuum gravitational collapse V: Stable attractors and curvature growth in vacuum collapse](preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf)
+
+We construct stable attractors for vacuum collapse in four spacetime dimensions. Near the singularity the rescaled metric approaches the same discretely self-similar geometry for a whole open set of asymptotically flat data. Nonlinear wave interactions regenerate the incoming radiation. In each basin a family of freely falling observers measures a common oscillating curvature profile in remaining proper time. The profile and its blowup exponent are intrinsic to the spacetime. Across basins the exponents are dense in an interval above two. Weak cosmic censorship fails throughout each basin. In every direction, light from arbitrarily large curvature reaches future null infinity before a finite last Bondi time.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Vacuum gravitational collapse VI: Black hole formation and the concealment of vacuum singularities](preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf)
+
+We construct an open set of smooth, asymptotically flat vacuum data in four dimensions for which a black hole forms and weak cosmic censorship fails. We vary a late gravitational wave, keeping the geometry near the singularity fixed. Between the thresholds for formation and concealment, the area of the event horizon grows without bound and future null infinity ends at finite Bondi time in every direction. At the second threshold null infinity is complete, yet light from arbitrarily large curvature still reaches the whole sky. Only beyond it is the Kretschmann scalar bounded in the visible region.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+<a name="family-391"></a>**391. Newtonian explosions, computation and the semiclassical limit.** For any positive masses in two or three dimensions, finite-time escape has positive phase volume starting at six bodies. The threshold for complete superlinear escape is five. For six equal masses with standard Gaussian initial data, the probability of survival to time one is a universal halting probability. In the semiclassical limit the probability of explosion by time one appears at infinity in both position and momentum. The limiting probability of finding all six bodies in a fixed rational cube is computable. Yet no algorithm can choose a cube large enough to approximate survival to any requested accuracy. ([Lean](lean/docs/391.md))
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Sharp phase-volume thresholds for Newtonian explosion and superhyperbolic escape](preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/paper.pdf)
+
+For six or more gravitating bodies, noncollision singularities occur on a set of positive phase volume for every choice of positive masses, in the plane and in space. The diameter tends to infinity in finite time. This disproves Simon's conjecture of almost-everywhere global existence. Up to five bodies the conjecture holds. Complete motions with superlinear escape have positive volume starting at five bodies. With at most four, almost surely each body's mean velocity converges. We determine the joint support of lifetimes and growth rates at both ends, even at fixed energy and angular momentum. The construction carries positive flux through infinitely many encounters of a traveling binary. It uses two companion theorems and depends on four computer checks in the three-body proof.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Symplectic approximation and scattering in the Newtonian three-body problem](preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/paper.pdf)
+
+Fix three positive masses and a negative energy. In the plane or in space, a common positive iterate of a regularized Newtonian return map approximates prescribed symplectic embeddings of finitely many disjoint balls with disjoint images, to any prescribed finite derivative order. The angular momentum can be arbitrarily small. For a finite list of elementary maps we can fix the angular momentum and section once and improve accuracy by passing to smaller scales. Orbits through this section match binary shapes at infinity. Compact returns distinguish changes in mass ratios and angular momentum. The proof is computer-assisted.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Tidal observation and steering in the Newtonian N-body problem](preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/paper.pdf)
+
+Under separation and orientation hypotheses, a close Newtonian triple can recover the mass ratios and relative motions of distant bodies from their tide, up to rotation and similarity. The encounter can use these measurements to permute cells of a small section box. Both the error and the flux lost in the permutation on each regular joint level of energy and angular momentum can be smaller than any prescribed inverse power of the separation. We estimate the phase volume available for prescribing the binary orbit shape and the relative speed and longitude of escape. The results hold for arbitrary positive masses in the plane and in space.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Universal computation and algorithmic randomness in Newtonian gravity](preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf)
+
+For six equal Newtonian masses with standard Gaussian initial data, the probability of surviving to time one is a Chaitin halting probability. Decoding one position coordinate then gives the exact output law of a universal prefix-free machine, with no output on failure to survive. With positive probability the explosion time is Martin-Löf random given the launch. These results hold from six bodies on. For two to five bodies the decoded law is computable. Yet with five bodies, tests of one growth exponent have probabilities random relative to arbitrarily high finite iterates of the halting problem. We allow arbitrary positive masses in the plane and in space, with computation relative to the mass ratios.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td>
+
+&emsp;[Newtonian explosions and superlinear escape in the semiclassical limit](preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf)
+
+For Newtonian ensembles with zero collision probability, the semiclassical mass at infinity in both position and momentum equals the probability of explosion by the observation time. With position divided by elapsed time, the minimum mass at joint infinity over all diverging time scales also counts complete orbits of superlinear growth. In both the plane and space, the positive-volume thresholds are six bodies for explosion and five for superlinear escape. For six equal masses, take pure product states with a standard Gaussian classical limit. At every fixed positive time the entanglement entropy across every particle bipartition diverges as ℏ → 0. Each bounded rational detector window has a computable limiting probability at time one. Choosing window sizes to recover survival to arbitrary accuracy is equivalent to solving the halting problem.
 
 </td>
 </tr></tbody>

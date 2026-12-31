@@ -1,0 +1,258 @@
+\section{Local constancy on a dense open set}\label{sec:regular}
+
+The completion in Section~\ref{sec:targets} preserves labels at density
+points. A density point need not have a neighborhood of constant label.
+For a finite alphabet we can arrange that such neighborhoods have dense
+union, even when the distances forbidden between different labels
+accumulate at zero.
+
+\begin{theorem}\label{thm:regular}
+For each ordered pair of labels $i,j\in\{1,\ldots,k\}$ let
+$D_{ij}\subset(0,\infty)$. Choose a countable
+dense subset $D_{ij}^0$ of each $D_{ij}$ and a countable real field $F$
+containing all the $D_{ij}^0$ and closed under positive square roots.
+Suppose every finite subset of $F^2$ admits a labeling in which labels
+$i,j$ never occur at a distance in $D_{ij}^0$. Then the entire plane
+admits a Lebesgue measurable labeling in which labels $i,j$ never
+occur at a distance in $\overline{D_{ij}}_+$, and which is locally
+constant on a dense open set. In particular each label class has
+the Baire property.
+\end{theorem}
+
+The proof adapts the support minimization for regular covers in the
+companion paper~\cite[Sections~5.1--5.3]{Seven}, released concurrently.
+We give the proof here without using any result of that paper.
+Allow a probability vector of labels at each point. We seek closed
+supports of the labels covering the plane such that the interior
+of each misses all the others. We first minimize the supports.
+A local change can reduce the mass of a label without shrinking
+its support, so we use a second minimization. For each label separately,
+we minimize its weighted mass over the same family of fields with
+the chosen supports. This will rule out replacing any positive mass
+of that label locally by a single alternative within the family.
+Using just one replacement label $j$ is crucial when distances forbidden between
+different labels accumulate at zero. We will need a gap at zero
+only for $D_{jj}^0$ when $j$ has nonempty support.
+
+\begin{proof}
+Since both orders of each pair of points are tested, we may replace
+$D_{ij}$ by $D_{ij}\cup D_{ji}$ and likewise symmetrize the dense
+lists. Use the finite discrete label space with its singleton base and
+unit reward. Take
+\[
+ R_r=\{(i,j):r\notin D_{ij}^0\},\qquad S=\bigcup_{i,j}D_{ij}^0 .
+\]
+The finite tests have full occupancy, so we have a measurable labeling
+satisfying these exclusions everywhere by Theorem~\ref{thm:targets-reward}.
+For $k=1$ the list $D_{11}^0$ must be empty, since a listed $r$
+would forbid a labeling of $\{(0,0),(r,0)\}$. Assume $k\ge2$.
+
+\paragraph{Minimizing the supports.}
+Write
+\[
+ S_r g(x)=\int_{S^1}g(x+ru)\,d\sigma(u).
+\]
+Here $\sigma$ is uniform probability on the circle.
+We allow a probability vector $f(x)=(f_1(x),\ldots,f_k(x))$ of labels
+at each point, subject to the conditions
+\begin{equation}\label{eq:regular-pairs}
+ f_i S_r f_j=0\quad\text{almost everywhere}
+ \qquad (r\in D_{ij}^0).
+\end{equation}
+We work in $L^\infty(\mathbb R^2)^k$, using bounded Borel
+representatives in the integrals. For fixed $r$, both $x$ and $x+ru$
+avoid any given Borel null set for almost every $(x,u)$ by Tonelli's
+theorem. Hence $S_r$ respects almost-everywhere equality. In particular
+we obtain a feasible field by taking Borel versions of our label
+indicators, enclosing all changes in a Borel null set.
+
+The feasible fields form a weak-star compact metrizable set. Indeed,
+the simplex constraint is weak-star closed in the unit ball, which
+is compact and metrizable by Banach--Alaoglu and separability of
+$L^1$. To check~\eqref{eq:regular-pairs}, first observe that for
+$r,s>0$ the operator $S_r S_s$ is convolution with an $L^1$ density.
+The map $(u,v)\mapsto ru+sv$ on the two circles has full rank except
+where $u,v$ are parallel, a null set. Thus the assertion follows by
+change of variables in local coordinates.
+
+If $g_n\to0$ weak-star with all $g_n$ real and supported in a fixed
+ball, then $S_r^2 g_n(x)\to0$ at every $x$ by testing against the
+translated density. Weak-star convergence bounds the norms
+$\|g_n\|_\infty$ uniformly. Symmetry and bounded convergence give
+\[
+ \|S_r g_n\|_2^2=\int g_n S_r^2 g_n\longrightarrow0 .
+\]
+Cutting off on a ball enlarged by $r$ thus gives strong local $L^2$
+convergence of the averages for every weak-star convergent sequence.
+In each product in~\eqref{eq:regular-pairs}, tested against a bounded
+function of compact support, we can first pass to the limit in the
+averaged factor and then use weak-star convergence in the other.
+This proves compactness, one radius at a time.
+
+Let $K_i$ be the closed essential support of $f_i$, consisting of the
+points where every neighborhood has positive integral of $f_i$.
+Enumerate all rational open balls as $B_1,B_2,\ldots$. Choose a
+feasible field minimizing
+\[
+ \sum_{i=1}^k\sum_{n\ge1}2^{-n}\,
+     \mathbf 1_{\{\int_{B_n} f_i>0\}} .
+\]
+The cost is lower semicontinuous since each positivity test is open.
+Since the balls form a basis, any proper decrease of one support
+without enlarging another lowers the cost.
+
+Fix the minimizing supports $K_1,\ldots,K_k$. Restrict henceforth to
+feasible fields with each $f_j$ zero almost everywhere off $K_j$.
+These conditions are weak-star closed, as one can test on all basis
+balls disjoint from $K_j$. The restricted family contains the minimizer
+by the countable basis, and by minimality every member has exactly the
+same essential supports. These closed sets cover a conull set and hence
+the whole plane. We take Borel representatives in the simplex with
+$f_j=0$ off $K_j$ everywhere, assigning any exceptional point to the
+first label whose support contains it.
+
+Set $U_j=\operatorname{int}K_j$. Our goal is now
+\[
+                   U_j\cap K_i=\varnothing \qquad(i\ne j).
+\]
+We first check when we may use $j$ as a replacement on a small set.
+If $K_j\ne\varnothing$, restrict $f_j$ to a ball on which it has
+positive integral, extending by zero to obtain a nonzero $g\in L^2$.
+Since $h\mapsto\int g(x)g(x+h)\,dx$ is continuous and positive at
+zero, it has a positive lower bound throughout some ball
+$|h|<\delta_j$. Averaging over $h=ru$ gives
+\[
+ \int f_j S_r f_j\ge\int g S_r g>0
+                \qquad(0<r<\delta_j).
+\]
+Thus $D_{jj}^0\subset[\delta_j,\infty)$ by~\eqref{eq:regular-pairs}.
+
+\paragraph{Where a label is necessary.}
+Fix $i$. Within the restricted family choose $f$ minimizing
+\[
+                      \int_{\mathbb R^2} e^{-|x|}f_i(x)\,dx .
+\]
+This functional is weak-star continuous. The field $f$ and the
+functions defined below refer to this choice of $i$. We will detect
+where every alternative to $i$ is obstructed, either by its support
+or by the mass already present on forbidden circles.
+
+For each nonempty $D_{j\ell}^0$ let $P_{j\ell}$ be a probability mixture of
+the $S_r$ for $r\in D_{j\ell}^0$ giving every radius positive weight,
+with $P_{j\ell}=P_{\ell j}$. Set $P_{j\ell}=0$ for an empty list. Define
+\[
+ b_j(x)=\min\{1,\operatorname{dist}(x,K_j)\}
+                   +\sum_{\ell=1}^k P_{j\ell} f_\ell(x),
+ \qquad e_i(x)=\min_{j\ne i} b_j(x),
+\]
+with distance to the empty set taken as $+\infty$. Thus $b_j(x)=0$
+means that assigning $j$ at $x$ respects its support and encounters
+zero mass of every forbidden partner on the corresponding circles.
+By~\eqref{eq:regular-pairs} and countability of the tests, on a common
+conull set every label $j$ of positive mass has $b_j=0$. There,
+$e_i>0$ excludes every other label and forces $f_i=1$. Thus
+$0\le e_i\le(k+1)f_i$ almost everywhere.
+
+Conversely, $e_i>0$ almost everywhere on $\{f_i>0\}$. Otherwise,
+since there are finitely many alternatives, for some fixed $j\ne i$
+the set $\{f_i>0,\ b_j=0\}$ has positive area. It lies in $K_j$, so
+$\delta_j$ exists. Intersect it with a ball of diameter less than
+$\delta_j$ to obtain a set $A$ of positive area, using a countable
+cover by such balls. Transfer $g=f_i\mathbf 1_A$ to label $j$, setting
+\[
+      f'_i=f_i-g,\qquad f'_j=f_j+g,\qquad
+      f'_a=f_a\quad(a\notin\{i,j\}).
+\]
+The new field still takes values in the simplex and respects all
+support restrictions.
+
+For any $r\in D_{ab}^0$ we have
+\[
+ 0\le f'_a S_r f'_b
+ \le (f_a+\mathbf 1_{\{a=j\}}g)\,S_r(f_b+\mathbf 1_{\{b=j\}}g).
+\]
+The original term on the right vanishes almost everywhere.
+For $r\in D_{j\ell}^0$, the condition $b_j=0$ on $A$ gives
+$g S_r f_\ell=0$. By symmetry and Tonelli,
+$\int f_\ell S_r g=\int g S_r f_\ell=0$, so the reverse term
+also vanishes almost everywhere. This accounts for both linear
+terms, including when $\ell=i$. The quadratic term $g S_r g$
+arises only for $a=b=j$ and then vanishes by the diameter bound.
+Thus $f'$ is feasible and strictly lowers the weighted mass of $i$,
+a contradiction. We conclude that $e_i$ has essential support $K_i$.
+
+\paragraph{From essential supports to open sets.}
+The advantage of $e_i$ over $f_i$ is that $S_r e_i$ is continuous for
+each $r>0$. Indeed, changes of a finite minimum are bounded by the
+largest change of an entry, and the truncated distances are Lipschitz.
+Consequently
+\[
+ |S_r e_i(x+h)-S_r e_i(x)|
+ \le |h|+\sum_{j\ne i}\sum_{\ell=1}^k
+ S_r P_{j\ell}\bigl|f_\ell(\,\cdot+h)-f_\ell\bigr|(x).
+\]
+Each double average is convolution with an $L^1$ density, since
+the densities of its individual terms have norm one and the weights
+are summable. Approximate this density in $L^1$ by a bounded function
+of compact support. The approximation error is uniform in $h$ since
+$0\le f_\ell\le1$, and the bounded part tends to zero by local $L^1$
+continuity of translation.
+
+For $r\in D_{ij}^0$ the bound on $e_i$
+and~\eqref{eq:regular-pairs} give $f_j S_r e_i=0$ almost everywhere,
+so continuity gives $S_r e_i=0$ throughout $K_j$. Thus by Tonelli
+and symmetry,
+\[
+ 0=\int_{U_j} S_r e_i
+   =\int_{\mathbb R^2} e_i\,S_r\mathbf 1_{U_j}.
+\]
+If $x\in K_i$ and $x+ru\in U_j$ for some $u\in S^1$, an open arc of
+directions would still enter $U_j$ from every center in a neighborhood
+of $x$. The last integral would be positive by the support of $e_i$.
+This rules out such a pair at every listed radius. If the pair
+existed at a positive limit of listed radii, moving the endpoint
+slightly along the same ray would give one at a listed radius,
+since $U_j$ is open. Hence
+\begin{equation}\label{eq:regular-separation}
+      (K_i+rS^1)\cap U_j=\varnothing
+                \qquad(r\in\overline{D_{ij}}_+).
+\end{equation}
+
+Now repeat the secondary minimization for every $i$, always starting
+from the same restricted family. Since the supports are fixed,
+\eqref{eq:regular-separation} holds simultaneously for all pairs.
+At each point of $U_j$ the forbidden circles for partner $\ell$
+therefore miss $K_\ell$. Our Borel representatives vanish off their
+respective supports, so $b_j=0$ throughout $U_j$ in every one of
+the minimizing fields.
+
+For $i\ne j$ use the field minimizing the mass of $i$. Its $e_i$
+vanishes on the open set $U_j$, which must therefore miss its
+essential support $K_i$. This proves the desired disjointness.
+Since the $K_j$ cover the plane, the complement of $\bigcup_j U_j$
+lies in the finite union of their nowhere dense boundaries.
+
+\paragraph{Completion.}
+Take any field in the restricted family and at each point choose the
+least label of positive mass. This gives label $j$ throughout $U_j$.
+For each $r\in D_{ij}^0$,
+\eqref{eq:regular-pairs} and Fubini give a full-measure set of
+directions $u$ for which almost no $x$ has labels $i,j$ at $x,x+ru$.
+Take a countable dense subset of these directions for each test.
+The resulting displacements are dense among all those of lengths
+in $\overline{D_{ij}}_+$ for the corresponding pair. Apply
+Lemma~\ref{lem:repair} to the singleton rectangles $\{i\}\times\{j\}$
+in the alphabet of labels with nonempty support. This gives a
+measurable labeling satisfying all the exclusions
+everywhere. Every point of $U_j$ is a density point of label $j$, so
+the repair keeps all these labels. Each final class differs from
+its open set only on the closed nowhere dense complement of
+$\bigcup_j U_j$. This gives the Baire property without any
+measure estimate on that complement.
+\end{proof}
+
+For ordinary coloring, if $A_k(D)=1$ then every finite test on $F^2$
+has a full coloring for $D_0$ by Corollary~\ref{cor:targets}. Taking
+$D_{ii}=D$, $D_{ii}^0=D_0$ and all off-diagonal lists empty in
+Theorem~\ref{thm:regular} gives the dense open assertion of
+Theorem~\ref{thm:main}.

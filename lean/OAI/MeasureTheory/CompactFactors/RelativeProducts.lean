@@ -1,5 +1,9 @@
-import OAI.MeasureTheory.CompactFactors.Amenability
-import OAI.MeasureTheory.CompactFactors.BoundedFunctions
+module
+
+public import OAI.MeasureTheory.CompactFactors.Amenability
+public import OAI.MeasureTheory.CompactFactors.BoundedFunctions
+
+@[expose] public section
 
 namespace OAI
 
