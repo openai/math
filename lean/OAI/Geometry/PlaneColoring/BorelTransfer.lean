@@ -1,5 +1,9 @@
-import OAI.Analysis.PlaneSpectrum.Ergodicity
-import OAI.Geometry.PlaneColoring.Coloring
+module
+
+public import OAI.Analysis.PlaneSpectrum.Ergodicity
+public import OAI.Geometry.PlaneColoring.Coloring
+
+@[expose] public section
 
 namespace OAI
 
@@ -149,18 +153,30 @@ lemma orbitExtension_continuous {v : H} (hv : v ∈ space (A := E) U) : Continuo
   (dense_E.uniformContinuous_extend (orbit_uniformContinuous U hv)).continuous
 lemma orbitExtension_eq {v : H} (hv : v ∈ space (A := E) U) (a : E) : orbitExtension U v (a : ℂ) = op U a v :=
   dense_E.extend_eq (orbit_continuous U hv) a
-lemma orbitExtension_inner {v w : H} (hv : v ∈ space (A := E) U) (hw : w ∈ space (A := E) U) (x y : ℂ) :
-    ⟪orbitExtension U v x,orbitExtension U w (x+y)⟫_ℂ = ⟪v,orbitExtension U w y⟫_ℂ := by
+
+/-- The continuous extension of an orbit is equivariant under algebraic translations. -/
+lemma _root_.OAI.Geometry.PlaneColoring.op_orbitExtension
+    {v : H} (hv : v ∈ space (A := E) U) (a : E) (x : ℂ) :
+    op U a (orbitExtension U v x) = orbitExtension U v (x + a) := by
+  have hc := orbitExtension_continuous U hv
+  refine dense_E.denseRange_val.induction_on x
+    (isClosed_eq ((op U a).continuous.comp hc)
+      (hc.comp (continuous_id.add continuous_const))) ?_
+  intro b
+  change _ = orbitExtension U v ((b + a : E) : ℂ)
+  rw [orbitExtension_eq U hv, orbitExtension_eq U hv, add_comm b a, op_add (A := E) U]
+
+lemma orbitExtension_inner {v w : H} (hv : v ∈ space (A := E) U)
+    (hw : w ∈ space (A := E) U) (x y : ℂ) :
+    ⟪orbitExtension U v x, orbitExtension U w (x + y)⟫_ℂ = ⟪v, orbitExtension U w y⟫_ℂ := by
   have hc := orbitExtension_continuous U hv
   have hd := orbitExtension_continuous U hw
-  refine dense_E.denseRange_val.induction_on₂
-    (p := fun x y : ℂ => ⟪orbitExtension U v x,orbitExtension U w (x+y)⟫_ℂ = ⟪v,orbitExtension U w y⟫_ℂ) ?_ ?_ x y
-  · exact isClosed_eq ((hc.comp continuous_fst).inner (hd.comp (continuous_fst.add continuous_snd)))
-      (continuous_const.inner (hd.comp continuous_snd))
-  · intro a b
-    change ⟪orbitExtension U v (a : ℂ),orbitExtension U w ((a+b : E) : ℂ)⟫_ℂ = _
-    rw [orbitExtension_eq U hv,orbitExtension_eq U hw,orbitExtension_eq U hw,op_add (A := E) U]
-    exact Unitary.inner_map_map (U (Multiplicative.ofAdd a)) v (op U b w)
+  refine dense_E.denseRange_val.induction_on x
+    (isClosed_eq (hc.inner (hd.comp (continuous_id.add continuous_const))) continuous_const) ?_
+  intro a
+  rw [orbitExtension_eq U hv, add_comm (a : ℂ) y,
+    ← Geometry.PlaneColoring.op_orbitExtension U hw a y]
+  exact Unitary.inner_map_map (U (Multiplicative.ofAdd a)) v (orbitExtension U w y)
 end PlaneFiveColor.Spectral
 end
 
@@ -338,31 +354,51 @@ open MeasureTheory Filter Topology
 namespace PlaneFiveColor.LabelModel
 open Spectral EuclideanFiveColor EuclideanFiveColor.ContinuousVectors
 variable (k : ℕ) (ω : Space k)
+
+/-- At each point the weights agree almost surely with the real parts of
+the label vectors. The exceptional set may depend on the point. -/
+def RepresentsLabelField (H : Fin k → ℂ × Space k → ℝ) : Prop :=
+  ∀ i x, ∀ᵐ η ∂measure k ω, H i (x, η) = (fieldVector k ω i x η).re
+
+/-- There is a representative jointly measurable in the point and the labeling. -/
+theorem exists_measurable_label_representative :
+    ∃ H, (∀ i, Measurable (H i)) ∧ RepresentsLabelField k ω H := by
+  choose F hm hae using fun i : Fin k =>
+    exists_measurable_field (measure k ω) (fieldVector k ω i) (fieldVector_continuous k ω i)
+  exact ⟨fun i p => (F i p).re, fun i => Complex.continuous_re.measurable.comp (hm i),
+    fun i x => (hae i x).mono fun _ he => congrArg Complex.re he⟩
+
+namespace RepresentsLabelField
+
+variable {k ω} {H : Fin k → ℂ × Space k → ℝ}
+
+lemma sum_eq_one_ae (h : RepresentsLabelField k ω H) (x : ℂ) :
+    ∀ᵐ η ∂measure k ω, ∑ i, H i (x, η) = 1 := by
+  have hs := Lp.coeFn_fun_finsetSum Finset.univ (fun i : Fin k => fieldVector k ω i x)
+  rw [fieldVector_sum] at hs
+  filter_upwards [ae_all_iff.mpr (fun i => h i x), hs, one_ae k ω] with η he hs h1
+  simpa only [Complex.re_sum, Complex.one_re, ← he] using congrArg Complex.re (hs.symm.trans h1)
+
+lemma mul_eq_zero_ae (h : RepresentsLabelField k ω H) (x : ℂ) (u : Circle) :
+    ∀ᵐ η ∂measure k ω, ∀ i, H i (x, η) * H i (x + u, η) = 0 := by
+  apply ae_all_iff.mpr
+  intro i
+  have hz := positive_orthogonal (measure k ω) (fieldVector k ω i x) (fieldVector k ω i (x+u))
+    ((fieldVector_range k ω i x).mono fun _ h => ⟨h.1,h.2.1⟩)
+    ((fieldVector_range k ω i (x+u)).mono fun _ h => ⟨h.1,h.2.1⟩)
+    (fieldVector_unit_correlation k ω i x u)
+  filter_upwards [h i x, h i (x + u), hz] with η h1 h2 h3
+  simpa only [h1, h2] using h3
+
+end RepresentsLabelField
+
 lemma exists_label_field : ∃ H : Fin k → ℂ × Space k → ℝ,
     (∀ i, Measurable (H i)) ∧
     (∀ x : ℂ, ∀ᵐ η ∂measure k ω, ∑ i, H i (x,η) = 1) ∧
     (∀ x : ℂ, ∀ u : Circle, ∀ᵐ η ∂measure k ω, ∀ i, H i (x,η)*H i (x+u,η) = 0) := by
-  have hex (i : Fin k) := exists_measurable_field (measure k ω) (fieldVector k ω i) (fieldVector_continuous k ω i)
-  choose F hm hae using hex
-  refine ⟨fun i p => (F i p).re,fun i => Complex.continuous_re.measurable.comp (hm i),?_,?_⟩
-  · intro x
-    have hs := Lp.coeFn_fun_finsetSum Finset.univ (fun i : Fin k => fieldVector k ω i x)
-    rw [fieldVector_sum] at hs
-    filter_upwards [ae_all_iff.mpr (fun i => hae i x),hs,one_ae k ω] with η he hs h1
-    have hc : ∑ i : Fin k, F i (x,η) = 1 := by
-      simp_rw [he]
-      exact hs.symm.trans h1
-    have hr := congrArg Complex.re hc
-    simpa only [map_sum,Complex.re_sum,Complex.one_re] using hr
-  · intro x u
-    apply ae_all_iff.mpr
-    intro i
-    have hz := positive_orthogonal (measure k ω) (fieldVector k ω i x) (fieldVector k ω i (x+u))
-      ((fieldVector_range k ω i x).mono fun _ h => ⟨h.1,h.2.1⟩)
-      ((fieldVector_range k ω i (x+u)).mono fun _ h => ⟨h.1,h.2.1⟩)
-      (fieldVector_unit_correlation k ω i x u)
-    filter_upwards [hae i x,hae i (x+u),hz] with η h1 h2 h3
-    simpa only [h1,h2] using h3
+  obtain ⟨H, hm, h⟩ := exists_measurable_label_representative k ω
+  exact ⟨H, hm, h.sum_eq_one_ae, h.mul_eq_zero_ae⟩
+
 end PlaneFiveColor.LabelModel
 end
 
@@ -378,7 +414,14 @@ lemma positiveSupport_measurable (f : Fin k → X → ℝ) (hf : ∀ i, Measurab
   simp only [positiveSupport,Finset.mem_filter,Finset.mem_univ,true_and]
   exact measurableSet_setOfPred.mp (measurableSet_lt measurable_const (hf i))
 private def pickSupport (s : Finset (Fin k)) : Fin k := if h : s.Nonempty then h.choose else 0
-def positiveSelect (f : Fin k → X → ℝ) (x : X) : Fin k := pickSupport (positiveSupport f x)
+@[no_expose] def positiveSelect (f : Fin k → X → ℝ) (x : X) : Fin k := pickSupport (positiveSupport f x)
+
+omit [MeasurableSpace X] in
+/-- The selected color depends only on which weights are positive. -/
+theorem positiveSelect_eq_of_support_eq {Y : Type*} {f : Fin k → X → ℝ} {g : Fin k → Y → ℝ}
+    {x : X} {y : Y} (h : positiveSupport f x = positiveSupport g y) :
+    positiveSelect f x = positiveSelect g y :=
+  congrArg pickSupport h
 lemma positiveSelect_measurable (f : Fin k → X → ℝ) (hf : ∀ i, Measurable (f i)) : Measurable (positiveSelect f) :=
   (measurable_of_countable pickSupport).comp (positiveSupport_measurable f hf)
 omit [MeasurableSpace X] in
@@ -395,6 +438,25 @@ lemma positiveSelect_pos (f : Fin k → X → ℝ) (x : X) (hs : ∑ i, f i x = 
     exact hn.choose_spec
   exact (Finset.mem_filter.mp hmem).2
 end EuclideanFiveColor
+
+namespace Geometry.PlaneColoring
+
+open EuclideanFiveColor
+
+/-- If almost surely no color has nonzero weight at both points, selecting
+a color of positive weight yields almost surely distinct labels. -/
+lemma ae_positiveSelect_ne {X Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {k : ℕ} [NeZero k] {H : Fin k → X × Ω → ℝ}
+    (hp : ∀ x, ∀ᵐ ω ∂μ, ∑ i, H i (x, ω) = 1) {x y : X}
+    (ho : ∀ᵐ ω ∂μ, ∀ i, H i (x, ω) * H i (y, ω) = 0) :
+    ∀ᵐ ω ∂μ, positiveSelect H (x, ω) ≠ positiveSelect H (y, ω) := by
+  filter_upwards [hp x, hp y, ho] with ω hx hy hxy
+  intro he
+  have h := positiveSelect_pos H _ hx
+  rw [he] at h
+  exact (mul_pos h (positiveSelect_pos H _ hy)).ne' (hxy _)
+
+end Geometry.PlaneColoring
 end
 
 noncomputable section
@@ -410,15 +472,8 @@ lemma sample_field (H : Fin k → ℂ × Ω → ℝ) (hm : ∀ i, Measurable (H 
     ∃ c : ℂ → Fin k, Measurable c ∧ ∀ᵐ p ∂(volume : Measure ℂ).prod ν, c p.1 ≠ c (p.1+d p.2) := by
   let c : ℂ × Ω → Fin k := positiveSelect H
   have hc : Measurable c := positiveSelect_measurable H hm
-  have ha (p : ℂ × S) : ∀ᵐ ω ∂μ, c (p.1,ω) ≠ c (p.1+d p.2,ω) := by
-    filter_upwards [hp p.1,hp (p.1+d p.2),ho p.1 p.2] with ω h1 h2 h3
-    intro he
-    have hpos1 := positiveSelect_pos H (p.1,ω) h1
-    have hpos2 := positiveSelect_pos H (p.1+d p.2,ω) h2
-    change 0 < H (c (p.1,ω)) (p.1,ω) at hpos1
-    change 0 < H (c (p.1+d p.2,ω)) (p.1+d p.2,ω) at hpos2
-    rw [← he] at hpos2
-    exact (mul_pos hpos1 hpos2).ne' (h3 _)
+  have ha (p : ℂ × S) : ∀ᵐ ω ∂μ, c (p.1, ω) ≠ c (p.1 + d p.2, ω) :=
+    Geometry.PlaneColoring.ae_positiveSelect_ne hp (ho p.1 p.2)
   have hm1 : Measurable (fun q : (ℂ × S) × Ω => c (q.1.1,q.2)) :=
     hc.comp ((measurable_fst.fst).prodMk measurable_snd)
   have hm2 : Measurable (fun q : (ℂ × S) × Ω => c (q.1.1+d q.1.2,q.2)) :=
@@ -436,7 +491,7 @@ namespace EuclideanFiveColor
 lemma proper_to_borel_weak {k : ℕ} [NeZero k] {c : ℂ → Fin k} (hc : ProperColoring k c) :
     ∃ d : ℂ → Fin k, Measurable d ∧ WeakColoring k d := by
   let ω : PlaneFiveColor.LabelModel.Space k := ⟨fun x => c x,fun x y h => hc x y h⟩
-  obtain ⟨H,hm,hp,ho⟩ := PlaneFiveColor.LabelModel.exists_label_field k ω
+  obtain ⟨H, hm, hp, ho⟩ := PlaneFiveColor.LabelModel.exists_label_field k ω
   obtain ⟨d,hd,hunit⟩ := sample_field (PlaneFiveColor.LabelModel.measure k ω) angularMeasure
     direction direction_continuous.measurable
     H hm hp (fun x t => ho x (AddCircle.toCircle t))

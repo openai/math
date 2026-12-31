@@ -1,0 +1,377 @@
+\section{The Book of square, pair and ray tables}\label{sec:book}
+
+Take a square rooted at $X$, with one side $XY$ and the other
+leaving $X$ in direction $\theta$. Its record supplies two kinds of
+information.
+\begin{itemize}
+\item At $X$ we see a pair of pipes with a specified angular gap.
+\item If $XY$ is active, $Y$ is also reached. At $X$ and $Y$ we
+see the pipes in a \emph{common} direction $\theta$, together with
+the gap from $XY$ to that direction.
+\end{itemize}
+The first observation applies even when both pipes at $X$ are quiet.
+It will constrain the six slots at one node. The second will let us
+bound the number of certain events at $X$ by counting tokens spent
+at $Y$ (Section~\ref{sub:harp-charge}).
+Putting each corner separately in standard form obscures which colors
+are shared. We therefore keep the maps back to common coordinates
+and track them through both projections.
+
+Fix the regular cover, sectors and synchronized samples of
+Sections~\ref{sec:crowns} and~\ref{sec:pipes}. We call a configuration
+\emph{actual} if it occurs in these fixed data, in any choice of color
+labels and orientation. For example, the two pipes of an actual pair
+must occur together at one node. Angles range over the whole circle
+and may coincide. We shall show that every actual occurrence is
+represented, even in the presence of additional entries in the tables.
+
+\subsection{From the square enumeration to the Book}\label{sub:book-export}
+
+The program \code{score.py} writes the file \code{book} after the polishing
+step of Section~\ref{sec:squares}. The function \code{open} in
+\code{scoredata.rs} reads it into an immutable \code{Book}. We describe the
+stream of whitespace-separated integers in order. Indices begin at zero.
+The safe Rust code is part of the proof.
+Under the execution conventions of Appendix~\ref{sec:verification},
+the calls in \code{vec\_n} and \code{array::from\_fn} run in increasing
+index order. Throughout we use the ordinary iterators in the program,
+in particular the forward order when mapping a slice iterator into
+a vector.
+
+\paragraph{Coordinates.}
+We leave the angular origin unspecified. A change of coordinates is an
+element \(g\) of \(S_6\times\{+1,-1\}\), represented by \code{G}.
+Write \(\sigma(g)\) for its sign in the second factor. A negative sign
+reverses angular order, interchanges left and right readings and
+interchanges the heat bits. On the cyclic signatures it also reverses the
+sector order. We write \(gh\) for the product applying \(h\) first.
+
+The first \(2\cdot 6!=1440\) rows give the action of each element on all color masks
+\(0,\ldots,63\). The sort in \code{score.py} orders the permutations by
+their lists of images of \(1,2,4,8,16,32\), with the positive sign first
+for each permutation. Thus the identity has index zero and the odd
+indices give reflections. To compute \code{mul}, the reader looks up the
+positive element with singleton images \(g(h(2^j))\), \(0\le j<6\), then
+adds the parity of the sum of the two indices. These images determine the
+permutation uniquely. The position of the identity in each product row
+therefore gives \code{inv}.
+
+\paragraph{Pipe indices and frames.}
+Types \(\mathrm D,\mathrm P,\mathrm T,\mathrm S\) have indices \(0,1,2,3\), respectively, so
+\(t<2\) tests for a crown. For each type \(t\) let \(Q_t\) be the
+ordered list of keys of \code{Q[t]} in \code{parts.py}. These are pipe
+tuples with the standard signature of type \(t\) at the source. By
+Lemma~\ref{lem:squares-census}, every actual pipe in that signature has
+a unique position in \(Q_t\). We call this position its \emph{pipe index}.
+It identifies the full tuple, including the opposite half in the active case.
+The dictionary \emph{value} is a separate number, the spine index for
+an active pipe or \(-1\) for a quiet pipe.
+
+For a signature \(s\) of type \(t\), the frame \(C_s\) in \code{frames}
+is a positive map from the standard signature to \(s\), the identity
+for the standard signature itself. For a pipe \(a\) with source signature
+\(s\), the exporter \code{corner} gives
+\[
+   \bigl(t,\ C_s,\ \operatorname{index}_{Q_t}(C_s^{-1}a)\bigr),
+\]
+where a group element in the stream always denotes its index.
+Indeed, \code{norm} applies the inverse frame and \code{id0} looks up
+the resulting tuple.
+
+For each type in order, the stream gives the number of pipes and the size
+of the stabilizer of the standard signature. It then gives one record per
+pipe in \(Q_t\) order. The fields of \code{pipe(t,p)} for pipe index \(p\)
+have the following meanings.
+\begin{itemize}
+\item The first four words are the left and right letters \code{l,r},
+the color mask \code{near} and the heat mask \code{hot}. Bits \(0,1\)
+of the latter correspond to offsets \(-1,+1\), respectively.
+\item A quiet pipe has just one further word, the tag \(4\). The
+reader sets the neighbor type to \(4\) and \code{spent} to zero.
+\item For an active pipe \(a\) the remaining five words are
+\[
+   \underbrace{t',\ g,\ \text{\code{back}}}_{\text{\code{corner(spin(a))}}},
+   \qquad \text{\code{id}},\qquad \text{\code{spent}}.
+\]
+Thus \code{on} tests whether the neighbor type is less than \(4\).
+Here \(t'\) is that type, \(g\) takes its standard coordinates into
+ours and \code{back} is the reverse pipe index in those standard
+coordinates. Applying \(g\) to the standard palette of type \(t'\)
+gives \code{pal()}. The field \code{id} is the spine number. The field \code{spent} records tokens the source pays the neighbor,
+which are exactly the tokens \emph{received} in the opposite half of
+\(a\). For each such token with pair mask \(j\) in source coordinates,
+bit \(j\) of \code{spent} is set. The exporter sums \(2^j\) over distinct such
+masks, all at most \(16+32=48\), so the result fits in a 64-bit word.
+\end{itemize}
+After these records come the elements of the stabilizer \code{ty(t).sym},
+each followed by its action on \(Q_t\) in the same order. For a stabilizer
+element \(g\) the entry \code{g.p(t,p)} is the index of the transformed
+pipe, since \code{turn} acts on the entire tuple and the output signature
+is already standard. All three enumerations, for indexing, writing the
+records and writing each action row, use the same dictionary order.
+
+\paragraph{Spines.}
+Next come the spine count and one pair consisting of a type and a pipe
+index per spine. A spine represents an active pipe up to changes of
+coordinates and exchange of ends. The reader constructs two \code{Side}
+records, numbered \(0,1\), from this one pair. On side \(r\) we have a
+type, a positive frame \(A_r\) taking standard \emph{side coordinates}
+into the common \emph{spine coordinates}, and a \emph{pivot} pipe in side
+coordinates pointing toward the other end. On side \(0\) we take the
+exported pair and \(A_0=1\). On side \(1\) we take the neighbor type,
+frame and reverse pipe index of the exported pipe.
+
+A \emph{spine view} of an actual active edge consists of a numbering of
+the ends and a choice of common coordinates realizing its spine. Such
+a view exists by the orbit construction in Lemma~\ref{lem:squares-census}.
+In fact, making the pivot tuple at \emph{one} end agree with that of
+the indicated side suffices. The tuple specifies the linked pipe at the
+other end, and exchanging ends commutes with changes of coordinates.
+
+\paragraph{Squares.}
+Finally each \code{Square} starts with a gap code \(d\) and has four
+corner records in order \(0,1,2,3\). An unreached corner is encoded by
+\(4\) alone. A reached corner has a type \(t\), a positive frame \(C\)
+from standard \emph{corner coordinates} to square coordinates, and two
+pipe indices in corner coordinates in axis order. The check \code{good}
+in \code{squares.py} ensures that the two pipes have the same source
+signature, so the frame written for the first also applies to the second.
+The value \(12\) in place of a gap ends the file.
+
+Recall that an angular difference of \(k\) in units of \(60^\circ\) has
+code \(2k\) for integral \(k\), and a difference strictly between \(k\)
+and \(k+1\) has code \(2k+1\). Codes are taken modulo \(12\).
+Negating the angle negates its code (\code{neg}), and taking the opposite
+direction adds \(6\) (\code{opp}). Thus \code{each} visits the reached
+corners with gap \(d\) at \(0,3\) and \(d+6\) at \(1,2\), since precisely
+one outgoing axis reverses at \(1,2\).
+
+\subsection{Square coverage and pair tables}\label{sub:book-source}
+
+\begin{definition}[Source invariant]\label{def:book-source}
+A selection \code{sel} of square indices has \emph{coverage} if it
+represents every actual square up to changes of coordinates, re-rooting
+at any reached corner and exchange of axes. A pair table \(B_t\)
+(\code{Table}) for type \(t\) is valid if, at every node of that type
+in \emph{any} standardization, pipes \(p,q\) occurring at two angles
+with gap \(d\) from the first to the second satisfy
+\[
+                         q\in B_t[p][d].
+\]
+A \code{Source} is valid if its selection has coverage and its four
+pair tables are valid.
+\end{definition}
+
+\begin{proposition}\label{prop:book-source}
+The function \code{tables} in \code{scoredata.rs} produces a valid Source.
+The operations \code{trim} and \code{paths} preserve validity.
+\end{proposition}
+
+\begin{proof}
+The polished records have coverage by Proposition~\ref{prop:squares-coverage}.
+We first show that the two reductions before projection preserve it.
+
+\emph{The Queen test.}
+At a corner with both outgoing pipes active and gap different from
+\(0,6\), the two neighbors are at distance strictly between \(0\) and
+\(2\). The predicate \code{low} tests whether a specified triple is
+live at a neighbor of type \(\mathrm T\) or \(\mathrm S\). At \(\mathrm T\) the triple must be
+the entire palette, which is live. At \(\mathrm S\) it must lie in the palette
+and omit at least one member of the sole blocker, the image of the
+mask \(3\) under the neighbor frame. These conditions suffice by
+Sections~\ref{sec:local} and~\ref{sec:crowns}. The code tests all
+six-bit masks of weight three and their complements. If the
+neighbors have complementary live triples of this kind, the Queen
+Lemma~\ref{lem:queen-queen} applies. The corner and its opposite
+are the two unit-circle intersections, hence crowns, and all four edges
+are active. In particular the opposite corner is reached and both its
+pipes are active, as required by \code{admitted}.
+
+\emph{Removing duplicates.}
+The key \code{rep} is the least of a list of candidates. It suffices
+to show that \emph{each} candidate determines the record up to the
+allowed symmetries. Choose a reached root \(i\) with frame \(C_i\),
+an axis order \(j,1-j\) and an element \(g\) of the stabilizer at
+this root. Change square coordinates by \(F=gC_i^{-1}\). If \(d_i\)
+is the gap at \(i\), the first entry of the key is
+\(\sigma(g)(-1)^j d_i\bmod 12\). The new corner order is
+\[
+       i,\quad i\mathbin{\oplus}2^j,\quad
+       i\mathbin{\oplus}2^{1-j},\quad i\mathbin{\oplus}3,
+\]
+where \(\oplus\) is bitwise exclusive OR. At a reached corner with
+frame \(C\) put \(h=FC\). The code chooses a further standardization
+\(r\) in its type stabilizer minimizing the index of \(hr^{-1}\).
+For original pipes \(p_0,p_1\) it records
+\[
+               (t,\ hr^{-1},\ r p_j,\ r p_{1-j}).
+\]
+Applying the stored map to the stored pipes recovers \(h p_j,h p_{1-j}\)
+in the new common coordinates, even when the stored map is negative.
+The absent-corner tag \(4\) is distinct from all types. Thus equal keys
+determine the same transformed record. In particular, if one square is
+actual, all marked corners of the common record are connected by
+active edges, since the key recovers every incident activity flag.
+The original root of the other record is among these marked corners,
+so rerooting back to it is allowed. Thus the other record represents
+the same square. This also holds for degenerate squares, whose four corner
+positions remain distinct as indices. The parallel computation
+preserves the order of its results (Section~\ref{sub:book-base}).
+Keeping one square index per key therefore preserves coverage.
+
+\emph{Projection and trimming.}
+Every pair of angles at a node defines a square rooted there. In any
+equivalent record this root is still a reached corner. The function
+\code{project} visits all reached corners, inserts the pair in both
+orders and applies the full signature stabilizer, transforming the gap
+by the corresponding sign. This recovers all standardizations since any
+two differ by an element of that stabilizer. Hence coverage gives valid
+pair tables. Conversely, given such tables, \code{trim} can require the
+pair at every reached corner to belong to its table. The surviving
+squares still give coverage, so projecting again gives a valid Source.
+
+\emph{Extension to a third angle.}
+In a table \(B=B_t\), the test \code{pc} requires for each \(q\in B[p][d]\)
+that
+\[
+             B[p][e]\cap B[q][e-d]\ne\varnothing
+             \qquad(0\le e<12).
+\]
+Although gap codes need not add under arbitrary composition, one can
+choose a third angle realizing precisely these two codes. Put the
+first angle at zero and write the second as \(m+u\), where
+\(m=\lfloor d/2\rfloor\), with \(u=0\) for even \(d\) and
+\(0<u<1\) for odd \(d\). Write \(n=\lfloor e/2\rfloor\).
+Take the third angle to be
+\[
+  \begin{cases}
+      n & e\text{ even},\\
+      n+u & e,d\text{ both odd},\\
+      n+1/2 & e\text{ odd and }d\text{ even}.
+  \end{cases}
+\]
+The two codes are then \(e,e-d\) modulo \(12\). In particular, when both codes
+\(d,e\) are odd the second and third angles have the same phase.
+The pipe at this third angle witnesses the intersection for an actual pair.
+
+Thus, if the tables still contain every actual pair before a deletion,
+we can safely remove the failed pair and its reverse at gap \(-d\). Each pass of
+\code{paths} applies this test to all four tables and then trims and
+projects. Every pass preserves validity, in particular the last one,
+when the number of selected squares stays unchanged.
+\end{proof}
+
+\subsection{Rays along an active edge}\label{sub:book-rays}
+
+Fix a spine view of an active edge. For any angle \(\theta\), the
+\emph{Ray} at \(\theta\) is the record \((d,q_0,q_1)\), where \(q_r\)
+is the pipe in direction \(\theta\) at side \(r\), in its side coordinates,
+and \(d\) is the gap from the pivot on side \(0\) to \(\theta\).
+The two pivots are opposite, so \code{gap(r)} returns \(d+6r\bmod 12\).
+The two readings use the same direction, as in Figure~\ref{fig:book-ray}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \coordinate (X) at (0,0);
+  \coordinate (Y) at (2.9,0);
+  \coordinate (U) at (1.45,2.51);
+  \coordinate (V) at (4.35,2.51);
+  \draw[ink!55] (U)--(V);
+  \draw[teal,thick,->] (X)--(U) node[midway,left] {\(q_r(\theta)\)};
+  \draw[teal,thick,->] (Y)--(V) node[midway,right] {\(q_{1-r}(\theta)\)};
+  \draw[navy] (X)--(Y);
+  \draw[navy,thick,->] (X)--(1.27,0);
+  \draw[navy,thick,->] (Y)--(1.63,0);
+  \fill (X) circle (1.6pt) node[below] {\(X\)};
+  \fill (Y) circle (1.6pt) node[below] {\(Y\)};
+  \node[above] at (1.45,0.05) {pivots};
+  \begin{scope}[xshift=9cm,yshift=1.25cm]
+    \node (cx) at (-2.35,1) {corner \(X\)};
+    \node (sq) at (0,1) {square};
+    \node (cy) at (2.35,1) {corner \(Y\)};
+    \node (sr) at (-2.35,-1) {side \(r\)};
+    \node (sp) at (0,-1) {spine};
+    \node (ss) at (2.35,-1) {side \(1-r\)};
+    \draw[->] (cx)--node[above] {\(C_X\)} (sq);
+    \draw[->] (cy)--node[above] {\(C_Y\)} (sq);
+    \draw[->] (sr)--node[below] {\(A_r\)} (sp);
+    \draw[->] (ss)--node[below] {\(A_{1-r}\)} (sp);
+    \draw[->,teal,thick] (cx)--node[left] {\(g\)} (sr);
+    \draw[->,navy,thick] (sq)--node[right] {\(F\)} (sp);
+    \draw[->,teal,thick] (cy)--node[right] {\(h\)} (ss);
+  \end{scope}
+\end{tikzpicture}
+\caption{The Ray records the two parallel readings and the gap
+from the pivot on side \(0\). Here \(X\) is on side \(r\), which
+may be either side. The two routes from each corner to the spine
+must agree, so choosing \(g\) at \(X\) determines \(F\) and then
+\(h\) at \(Y\).}\label{fig:book-ray}
+\end{figure}
+
+\begin{lemma}[Ray coverage]\label{lem:book-rays}
+In an actual square record, choose a reached corner and an active
+edge leaving it. For every spine view of that edge, the call to
+\code{bar} at the chosen corner on that axis enumerates the spine
+number, the side of the starting corner, both corner-to-side maps
+and the Ray for the other outgoing axis. Consequently \code{Source.rays} for a valid Source
+contains, for each spine, the Rays at all angles in every actual view
+of that spine.
+\end{lemma}
+
+\begin{proof}
+Let the edge on axis \(j\) run from \(X\) to \(Y\). Write \(C_X,C_Y\)
+for the corner frames and \(A_0,A_1\) for the side frames.
+The pivot at \(X\) gives the spine number. For each \(r\in\{0,1\}\) with the type of \(X\),
+\code{bar} tries every map \(g\) in
+the type stabilizer taking that pivot to the side-\(r\) pivot. This
+includes the chosen view. In Figure~\ref{fig:book-ray} the two routes
+from each corner to the spine give
+\[
+       F=A_r g C_X^{-1},\qquad
+       h=A_{1-r}^{-1}F C_Y
+        =A_{1-r}^{-1}A_r g C_X^{-1}C_Y .
+\]
+The second formula is the one used in \code{bar}. Since the pivots
+are linked, \(h\) takes the reverse pipe to the opposite side's pivot.
+In particular \(h\) is in the stabilizer at \(Y\). It has the same
+sign as \(g\) since all four frames are positive.
+
+The outgoing pipes on axis \(1-j\) at \(X,Y\) now give \(q_r,q_{1-r}\)
+by applying \(g,h\), respectively. If the corner gap at \(X\) is
+\(d_X\), the gap from its pivot to the other axis in spine coordinates
+is \(\sigma(g)(-1)^j d_X\). Adding \(6r\) modulo \(12\) gives the gap
+from side \(0\), as required.
+
+Finally take any active edge and any direction \(\theta\). Form the
+square on that edge with other outgoing direction \(\theta\), allowing
+parallel or coincident directions. In an equivalent selected square
+we can transport the same view, since re-rooting and exchanging axes
+preserve the incident edges at each corresponding corner. The function
+\code{bars} visits each active edge once, starting at the endpoint
+whose bit for that axis is zero. Either endpoint suffices because
+\code{bar} tries both side assignments. Sorting the resulting lists
+and removing equal Ray tuples preserves the desired entry.
+\end{proof}
+
+\subsection{Implementation conventions}\label{sub:book-base}
+
+The utilities in \code{base.rs} use bitsets with low word first and low
+bit first in each 64-bit word. A \code{Mask} stores pipe indices in
+twelve words, and \code{open} checks that each \(Q_t\) has at most
+\(768\) entries. A \code{Set} holds a batch of \(256\) positions, and
+\code{Bits} has variable length. For restricting an indexed domain,
+\code{index\_kept} takes an array of indicators, returns the increasing
+list of old indices whose entries were nonzero, and writes their new
+indices back into those entries. These rewritten indices are used only
+on retained elements.
+
+The parallel map \code{par} pairs each job with its index and its own
+output slot. A mutex protects removal of these triples from the common
+iterator. Each worker initializes a private workspace whose mutations
+persist across jobs on that worker. The thread scope joins all workers
+before the program unwraps the output slots in input order. Thus the
+position of a result still identifies the original job. When several
+workers contribute to a common vote by logical OR, the program uses
+atomic updates or a locked reduction and reads the accumulated result
+after the join.

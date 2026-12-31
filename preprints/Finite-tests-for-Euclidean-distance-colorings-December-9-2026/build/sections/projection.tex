@@ -1,0 +1,319 @@
+\section{From finite labelings to fields of probabilities}\label{sec:projection}
+
+The pair formula in the overview connects a random labeling of a
+countable plane with a field of probabilities on the real plane.
+We first construct the random labeling. Given a finite test and a
+displacement $z$, we want to read the labels at $t$ and $t+uz$,
+with $t$ uniform on the test and $u$ a random rotation. We shall
+choose tests for which the second point rarely falls outside and
+the limiting law is invariant under all motions in our group.
+
+We then use Theorem~\ref{thm:rigidity} to transfer the law of this
+pair to the real plane whenever the displacement has nonzero standard
+part. At the two real points we take the product of their random
+label measures \emph{before} averaging over the field. We will use
+both the zeros of the resulting pair laws in Section~\ref{sec:targets}
+and their positive probabilities in Section~\ref{sec:defect}.
+
+Recall from Section~\ref{sec:spectral} that $E=O[i]$ is the plane
+over the finite elements of a countable ordered field closed under
+positive square roots, $K$ is its group of rotations about zero,
+and $\rho$ takes standard parts.
+Let $M$ be a nonempty
+compact metric space of labels. Write $\Omega=M^E$ and give it the
+product topology. For $g=(t,u)$ in $G=E\rtimes K$, put
+\[
+ (S_g\omega)(y)=\omega(t+uy),\qquad
+ (t,u)(z,v)=(t+uz,uv).
+\]
+These homeomorphisms give a right action, since $S_hS_g=S_{gh}$.
+A law on $\Omega$ is \emph{invariant} if every $S_g$ preserves it.
+
+\subsection{Averaging with a uniform starting vertex}
+
+For the unit-distance independence problem on the algebraic plane,
+Li and Su~\cite[Lemma~5.3 and Remark~5.4]{LiSu} first average
+translations of a maximum independent set and then average rotations
+of the limiting law. As they point out, averaging over a general
+finite set of motions can give unequal weights to the vertices.
+Here we perform both averages in one step, with explicit control
+of the fraction of edges leaving the test set.
+
+Call a sequence of products $W_n=X_n\times Y_n$ of finite nonempty
+sets $X_n\subset E$, $Y_n\subset K$ a sequence of \emph{F\o lner
+rectangles} if $Y_n=-Y_n$ and, for all fixed $v\in K$ and $z\in E$,
+\begin{equation}\label{eq:projection-rectangles}
+ \frac{|Y_nv\mathbin{\triangle}Y_n|}{|Y_n|}\longrightarrow0,
+ \qquad
+ \max_{u\in Y_n}\frac{|(X_n+uz)\mathbin{\triangle}X_n|}{|X_n|}
+       \longrightarrow0 .
+\end{equation}
+
+The first limit makes the directions asymptotically invariant
+under rotation. The second controls the loss of starting points
+uniformly in the chosen direction. The symmetry $Y_n=-Y_n$ lets us
+reverse any test edge with both ends in $X_n$, as we shall need in
+Section~\ref{sec:defect}.
+
+\begin{lemma}[Averaging on rectangles]\label{lem:rectangles}
+F\o lner rectangles exist, and every such sequence is right
+F\o lner in $G$. For arbitrary labelings $c_n\in\Omega$, the laws
+\begin{equation}\label{eq:projection-law}
+ \mu_n=\frac{1}{|W_n|}\sum_{(t,u)\in W_n}
+             \delta_{\,S_{(t,u)}c_n}
+\end{equation}
+have weakly convergent subsequences, and every subsequential limit
+is invariant. Under $\mu_n$ the origin has the empirical label law on
+$X_n$. For fixed $z\in E$, the pair at $0,z$ is distributed as
+$(c_n(t),c_n(t+uz))$ for uniform $(t,u)\in W_n$, and
+$\Pr(t+uz\notin X_n)\to0$.
+\end{lemma}
+
+\begin{proof}
+As in Section~\ref{sec:spectral}, for a finite list of shifts in
+an abelian group we take a box in the free coordinates of the
+subgroup they generate, times its entire finite torsion subgroup.
+A sufficiently large box makes all the relative symmetric
+differences as small as desired.
+
+Take increasing finite lists exhausting $K$ and $E$. Choose $Y_n$
+for the $n$th list in $K$, including $-1$ in the list. Since $-1$
+belongs to the torsion subgroup, $Y_n=-Y_n$ exactly. Then choose
+$X_n$ for all $uz$ with $u\in Y_n$ and $z$ on the $n$th list in $E$.
+Requiring relative errors at most $1/n$ gives
+\eqref{eq:projection-rectangles}.
+
+Right multiplication by $(z,v)$ shifts each fiber $X_n$ by $uz$
+and takes its index $u$ to $uv$. Comparing first with $X_n\times Y_nv$
+shows that $|W_n(z,v)\mathbin{\triangle}W_n|/|W_n|$ is at most the
+sum of the two ratios in \eqref{eq:projection-rectangles}, using
+the maximum in the second. Thus for each $h\in G$ and $f\in C(\Omega)$,
+\[
+ \left|\int f\circ S_h\,d\mu_n-\int f\,d\mu_n\right|
+ \le \|f\|_\infty\,\frac{|W_nh\mathbin{\triangle}W_n|}{|W_n|}
+ \longrightarrow0 .
+\]
+Since $E$ is countable, $\Omega$ is compact metrizable, as is the
+space of its Borel probabilities in the weak topology. This proves
+the limit assertions. The marginal formulas follow by evaluating the
+pullback at $0,z$. For each $u$ the number of starting points whose
+second endpoint falls outside is $|(X_n+uz)\setminus X_n|$, giving
+the last assertion.
+\end{proof}
+
+\subsection{The continuous factor and the pair law}
+
+The transfer for a single forbidden distance in
+\cite[Lemma~4.1 and Proposition~4.2]{Transfer} projects the indicators
+of colors onto a factor with continuous translations.
+Gal\'an~\cite[Theorems~12 and~13]{GalanFD} applies it to sets of algebraic
+distances, for proper colorings and for independent sets.
+We need to retain the entire pair law, including positive probabilities
+and correlations between \emph{different} labels. We also have to
+account for distinct points of $E$ with the same standard part.
+
+Write $\mathcal P(M)$ for the Borel probabilities on $M$ with the
+weak topology. For an invariant law $\mu$, write $\mu_0$ and
+$\mu_{0,z}$ for the laws of $\omega(0)$ and
+$(\omega(0),\omega(z))$, respectively. The \emph{continuous factor}
+consists of the events whose indicators change by a quantity tending
+to zero in $L^2(\mu)$ under translations by $z$ as $|\rho(z)|\to0$.
+We verify below that these events form a $\sigma$-algebra.
+
+\begin{lemma}[Continuous projection]\label{lem:projection}
+For every invariant probability $\mu$ on $\Omega$ there is a jointly
+Borel map
+\[
+       (x,\omega)\longmapsto p_x(\omega)
+       \quad\text{from }\mathbb R^2\times\Omega\text{ to }\mathcal P(M)
+\]
+such that $\mathbb E_\mu p_x=\mu_0$ for every $x$. For every
+$z\in E$ with $\rho(z)\ne0$ and all $x,h\in\mathbb R^2$ with
+$|h|=|\rho(z)|$ we have the identity of measures
+\begin{equation}\label{eq:projection-pair}
+         \mathbb E_\mu\bigl[p_x\otimes p_{x+h}\bigr]=\mu_{0,z}.
+\end{equation}
+The finite-dimensional distributions of the field are invariant
+under real translations and rotations. At the origin $p_0$ is the
+conditional law of $\omega(0)$ given the continuous factor.
+\end{lemma}
+
+The projection onto continuous vectors has two roles. It must preserve
+positivity to give probability measures, and the part it discards
+must contribute zero to every mixed correlation in
+\eqref{eq:projection-pair}. We prove these facts first, then realize
+the projected vectors as a jointly Borel field.
+
+\begin{proof}
+On $L^2(\mu)$ write $T_z f=f\circ S_{(z,1)}$ and
+$V_u f=f\circ S_{(0,u)}$. These are unitary and satisfy
+$V_u T_z V_u^{-1}=T_{uz}$. We take the inner product linear in its
+first argument.
+
+\paragraph{The continuous factor.}
+Use the subspace
+\[
+ H=\left\{v\in L^2(\mu):\ \|T_zv-v\|_2\longrightarrow0
+                          \text{ as }|\rho(z)|\longrightarrow0\right\}.
+\]
+The limit condition includes constant sequences with $\rho(z)=0$.
+Thus each translation by an element of $\mathfrak m$ acts trivially
+on $H$. The inequality
+\[
+ \|T_zv-v\|_2\le 2\|v-w\|_2+\|T_zw-w\|_2
+\]
+shows that $H$ is closed. Translations preserve it by commutativity,
+and rotations preserve it by covariance and $|\rho(uz)|=|\rho(z)|$.
+
+We claim that $H$ is exactly the spectral subspace on $C\subset X$.
+By the spectral theorem for the discrete abelian group $E$
+\cite[Theorem~D.3.1]{Bekka2008}, the translations have a
+projection-valued measure $\Pi$ on $X$. For the scalar measure
+$\lambda_v(A)=\|\Pi(A)v\|_2^2$ we have
+\[
+ \langle T_zv,v\rangle=\int_X\psi_z\,d\lambda_v,\qquad
+ \|T_zv-v\|_2^2=\int_X|\psi_z-1|^2\,d\lambda_v.
+\]
+If $\lambda_v(X\setminus C)=0$, dominated convergence in the second
+integral gives $v\in H$. Conversely, for $v\in H$ the function
+$\langle T_zv,v\rangle$ depends only on $\rho(z)$ and is uniformly
+continuous there, since the change under adding $w$ is bounded by
+$\|v\|_2\|T_wv-v\|_2$. The image $\rho(E)$ contains $\mathbb Q^2$.
+The continuous extension to $\mathbb R^2$ is positive definite by
+approximation of finite lists of points. Bochner's theorem
+\cite[Theorem~D.2.2]{Bekka2008} represents it by a finite measure
+on the real frequency plane. Its image under $j$ from
+Section~\ref{sec:spectral} is concentrated on $C$ and has the Fourier
+coefficients of $\lambda_v$. By Fourier uniqueness the two measures
+agree. Thus $H=\operatorname{ran}\Pi(C)$.
+
+To identify the projection as a conditional expectation, let
+$\mathcal F$ consist of the measurable sets whose indicators belong
+to $H$. Real and imaginary parts and Lipschitz functions of real
+members of $H$ stay in $H$, since $T_z$ acts by composition.
+Consequently $\mathcal F$ is closed under complements and finite
+intersections, using the minimum of two indicators. Closure under
+increasing unions follows from $L^2$ convergence, so $\mathcal F$
+is a $\sigma$-algebra. For real $v\in H$ and $a\in\mathbb R$, the
+functions $\min(1,n\max(v-a,0))$ converge in $L^2$ to the indicator
+of $\{v>a\}$. Thus $H\subset L^2(\mathcal F)$, and the reverse
+inclusion follows by simple approximation. The projection $P=\Pi(C)$
+is therefore conditional expectation onto $\mathcal F$. It commutes with
+translations and rotations, since these operators and their inverses
+preserve $H$.
+
+On $H$ the operators $T_z$ extend through $\rho$ to a strongly
+continuous unitary representation $R_x$ of $\mathbb R^2$. Indeed
+$R_xv$ is the limit of $T_{z_n}v$ whenever $\rho(z_n)\to x$.
+The identity $\|T_zv-T_wv\|_2=\|T_{z-w}v-v\|_2$ gives existence,
+independence of the sequence and continuity. Passing to limits in
+the group law gives the group law and inverses. Each $R_x$ fixes
+$1$ and preserves nonnegativity by closedness of the positive cone.
+We also have $V_uR_xV_u^{-1}=R_{\rho(u)x}$ on $H$.
+
+\paragraph{Mixed correlations.}
+For $\phi\in C(M;\mathbb C)$ write
+\[
+ f_\phi(\omega)=\phi(\omega(0)),\qquad
+ q_\phi=P f_\phi,\qquad b_\phi=f_\phi-q_\phi .
+\]
+Rotations fix the origin, so $V_u f_\phi=f_\phi$. Since $P$ commutes
+with $V_u$, all three vectors are fixed. In particular, the spectral
+measure of $b_\phi$ is $K$-invariant, since its Fourier coefficients
+at $uz$ and $z$ agree. Moreover,
+$\lambda_{b_\phi}(C)=\|P b_\phi\|_2^2=0$. Normalizing this measure
+when nonzero and applying Theorem~\ref{thm:rigidity} gives
+\[
+        \langle T_z b_\phi,b_\phi\rangle=0
+        \qquad (\rho(z)\ne0).
+\]
+Fix such a $z$ and take any $\theta\in C(M;\mathbb C)$. The identity
+also holds with $\phi$ replaced by $\phi+\theta$ and $\phi+i\theta$.
+Writing $A=\langle T_z b_\theta,b_\phi\rangle$ and
+$B=\langle T_z b_\phi,b_\theta\rangle$, we obtain $A+B=0$ and
+$i(A-B)=0$, hence $A=0$. The two terms mixing
+$H$ with $H^\perp$ vanish by translation invariance. Hence
+\[
+ \int_{M^2}\overline{\phi(a)}\,\theta(b)\,d\mu_{0,z}(a,b)
+   =\langle R_{\rho(z)}q_\theta,q_\phi\rangle
+   =\langle R_{x+h}q_\theta,R_xq_\phi\rangle
+       \qquad (|h|=|\rho(z)|).
+\]
+For the last equality, rotation invariance first gives the same
+coefficient at $\rho(u)\rho(z)$ for each $u\in K$. The rational
+unit directions in $\rho(K)$ are dense in $S^1$, so continuity
+gives it at $h$, and unitarity allows the common translation by $x$.
+
+\paragraph{A jointly Borel field.}
+We realize these vectors as integrals against a single random
+probability measure at each point. We need joint measurability, but
+for each fixed $x$ we may discard a different $\mu$-null set.
+Since $M$ is compact metrizable, we can
+take a countable rational vector subspace $\mathcal A$ containing
+$1$ and uniformly dense in $C(M;\mathbb R)$. For $\phi\in\mathcal A$ choose a
+jointly Borel representative $H_\phi(x,\omega)$ of $R_xq_\phi$ as
+follows. For each $n$, approximate the continuous map
+$x\mapsto R_xq_\phi$ within $2^{-n}$ in $L^2$ by a countably valued
+Borel map, taking the first sufficiently close value from a countable
+dense subset of its range. Use real Borel representatives of the
+countably many values. For every fixed $x$ the squared $L^2$ errors
+are summable, so these functions converge $\mu$-almost surely to a
+representative of $R_xq_\phi$. Take the pointwise limit where it
+exists and zero elsewhere.
+
+For each fixed $x$, almost surely the map
+$\phi\mapsto H_\phi(x,\omega)$ on $\mathcal A$ is rational linear,
+positive and sends $1$ to $1$. These are countably many Borel
+conditions, each valid by the properties of $R_xP$. They imply
+$|H_\phi|\le\|\phi\|_\infty$ by comparison with rational constants.
+The continuous extension to $C(M;\mathbb R)$ is real linear and
+positive. Indeed, for $f\ge0$ take $\phi_n\in\mathcal A$ within
+$1/n$ of $f$ uniformly. Then $\phi_n+1/n$ belongs to $\mathcal A$,
+dominates $f$ and converges uniformly to it. By the Riesz representation
+theorem the extension is integration against a probability
+$p_x(\omega)$. Where any condition
+fails, use a fixed point mass. This construction is jointly Borel,
+since evaluation on $\mathcal A$ embeds the compact space
+$\mathcal P(M)$ continuously and injectively in $\mathbb R^{\mathcal A}$.
+By uniform approximation, for every fixed $x$ and every continuous
+complex $\phi$ we have
+\begin{equation}\label{eq:projection-observable}
+       \int_M\phi\,dp_x=R_xq_\phi\qquad\text{in }L^2(\mu).
+\end{equation}
+At $x=0$ this gives precisely the conditional law assertion.
+
+Taking means gives the first marginal assertion, since $R_x$ fixes
+$1$ and $P$ preserves means. Taking inner products gives
+\eqref{eq:projection-pair} on products of continuous functions,
+which determine measures on $M^2$ by Stone--Weierstrass. In particular
+the identity applies to arbitrary Borel rectangles of labels.
+
+Finally, a simultaneous translation of finitely many points by
+$\rho(z)$, or rotation by $\rho(u)$, acts on the right sides of
+\eqref{eq:projection-observable} by the same measure-preserving
+operator $T_z$ or $V_u$, respectively. Their joint laws are unchanged.
+Strong continuity gives the same assertion for all real translations
+and rotations by convergence in probability of each finite list of
+observables. Using $\mathcal A$ again gives the assertion for the
+probability measures themselves.
+\end{proof}
+
+\begin{example}[Displacements of zero standard part]
+The exclusion of $\rho(z)=0$ in \eqref{eq:projection-pair} is essential.
+Give the points of $\rho(E)$ independent fair binary labels and pull
+them back to $E$. The law is invariant since each motion permutes the
+points of $\rho(E)$. Labels at $0$ and $z$ coincide for
+$z\in\mathfrak m$, whereas at every displacement of nonzero standard
+part they are independent. If the identity held also
+for some $z\in\mathfrak m$, then $a_x=p_x(\{1\})$ would satisfy
+\[
+ \mathbb E a_x^2=\tfrac12,\qquad
+ \mathbb E(a_x a_{x+h})=\tfrac14
+       \quad\text{for } h=(1/n,0),\quad n\ge1 .
+\]
+By joint measurability we may integrate over a unit square and
+interchange expectation and integration. For every sample the second integrand
+before expectation converges to $a_x^2$ in $L^1$ of that square by
+continuity of translations in $L^1_{\mathrm{loc}}$ and $0\le a_x\le1$.
+Dominated convergence of the integrals contradicts the two values.
+\end{example}

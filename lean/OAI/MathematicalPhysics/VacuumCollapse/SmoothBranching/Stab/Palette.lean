@@ -1,0 +1,73 @@
+module
+
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.StabDeskLatch
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Stab.StationWiring
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Stab.KeyAPI
+
+/-!
+# Meters at a palette station
+
+Connecting the chamber metrics, the physical metrics, and the local
+meter footprints. See Hc6–8 and Xm. This applies before considering rank,
+so only uses the geometric invariants.
+-/
+
+namespace OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Stab.Palette
+
+set_option autoImplicit false
+
+public section
+
+open scoped Ultra.UPar
+
+open Cal Set
+open scoped FastInstances
+
+variable [SiteCore] [SiteData] [Cusp.Engine] [KeyAPI]
+  {e : Env} {laser : Bool} {s : Console e.θ} (h : Palette e laser s)
+include h
+
+private lemma dual : Stereo e s ∧ Stereo.Zero e s :=
+  KeyAPI.stereo h.outline.story h.outline.cues.marks h.keyed h.outline.live.aligned.periodic_g
+
+lemma stereo : Stereo e s := h.dual.1
+
+lemma zero : Stereo.Zero e s := h.dual.2
+
+lemma outputs (i : s.board) : s.outputs i = 0 := by
+  obtain ⟨i, hi⟩ := i
+  cases i with
+  | row r => exact h.zero.row r ((row_mem_board ..).mp hi)
+  | pin => exact h.zero.pin (h.stereo.pin_mem.mp hi)
+  | alloc i => exact congrFun (congrFun h.outline.cues.muted i.1) i.2
+
+private lemma palette_depth : MR.depth s.cmd + 2 ≤ e.θ.palette := by
+  rw [MR.depth, h.stereo.job, h.outline.story.legit.job_loss]
+  upar at h.outline.live.valid.tower
+
+lemma wired : s.Wired keyhole (Pin.cage e.K) where
+  works := h.stereo.works.of_le (by upar at h.outline.live.valid.tower)
+  reads := ⟨h.stereo.accepts, by rw [h.stereo.pinned]; exact h.stereo.armed,
+    by rw [h.stereo.pinned]; exact h.stereo.shape_pos⟩
+  west _ hx := h.outline.story.cover.west (interior_subset hx)
+  east _ hx := h.outline.story.cover.east (interior_subset hx)
+  period := by rw [h.stereo.job]; rfl
+  depth := h.palette_depth.trans (by
+    unfold Turf.pitch Turf.sound Turf.cash
+    upar at h.outline.live.valid.tower)
+
+lemma arms [MR.IsoAPI] : MR.Arms keyhole (Pin.cage e.K) s.toRun s.cmd where
+  toReads := h.wired.reads
+  works := h.wired.works
+  period := by rw [h.wired.period]; exact h.outline.live.periodic.u
+  slicedI x hx := (h.outline.story.cover.metricI x (interior_subset hx)).1.sliced_near.self_of_nhds
+  slicedE x hx := (h.outline.story.cover.metricE x (interior_subset hx)).1.sliced_near.self_of_nhds
+  u := MR.IsoAPI.clean h.palette_depth h.outline.iso
+  v := MR.IsoAPI.clean h.palette_depth h.outline.union.iso
+  recvA i _ _ :=
+    (h.outline.union.studio.setup.smooth.recvA i).cd.contDiffAt.of_le (by
+      exact Nat.cast_le.mpr (show 6 ≤ e.θ.palette from by upar at h.outline.live.valid.tower))
+
+end
+
+end OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Stab.Palette

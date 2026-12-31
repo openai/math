@@ -1,4 +1,8 @@
-import OAI.MeasureTheory.CompactFactors.Separability
+module
+
+public import OAI.MeasureTheory.CompactFactors.Separability
+
+@[expose] public section
 
 namespace OAI
 

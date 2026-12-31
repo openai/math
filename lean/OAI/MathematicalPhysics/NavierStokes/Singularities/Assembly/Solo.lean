@@ -1,0 +1,398 @@
+module
+
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.IncompressibleFlow.Chamber
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Choreography
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.IncompressibleFlow.Existence
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.Harmonic.Frame
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.Harmonic
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.PotentialTheory.Impulse
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.PotentialTheory.Kernels
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.Layer
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Matching
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Pressure
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.SoloMatching
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.SoloPressure
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Repinning.Suppress
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.FinalInsertion.Booth
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.Equipping
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.FinalInsertion.ExteriorHaze
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.FinalInsertion.Gallery.Lamp
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.PressureColumns.Stages
+public import OAI.MathematicalPhysics.NavierStokes.PressureFeedback.MomentumMatchingAcrossTours
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.WakeConstruction.Results
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ViscosityInjectionForMainGate
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Burner
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Chops
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Journal
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Pepper
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CompilerRelay
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Construction
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Deletion.Magnet
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Deletion.Press
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Deletion.Weather
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ControllerOperation.Catalog
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Deploy
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Pulse
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Recut
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ControllerOperation.StabilityOfActivationRecipes
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ControllerOperation.Replay
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ControllerOperation.Tariff
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Fuse.Burn
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Engine
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.FuseFeed
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Fuse.Sessions
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ResponseInvariance.Proof
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ExchangeMoments.Aperture
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ExchangeMoments.Confluence
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ExchangeMoments.LockerProof
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ExchangeMoments.Matting
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ExchangeMoments.AssemblingGTMomentTheorem
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ExchangeMoments.Replay
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CapsuleExposure.Claims
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Performance
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Afterglow
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Byline
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Daylight
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Entry
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.StationaryEpoch
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Itinerary
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Octave
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Projection
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Step
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.Waiver
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ReturnCalibration.WindPrice
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Airspace.ObservationAndDepartureClearance
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Airspace.Clear
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PacketTravel.Journeys
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Seats
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.GapComposition
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Helm.Desks
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Helm.HelmFeed
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Helm.OnTime
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PacketTravel.ReserveItinerary
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CascadeTransport.Project
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CascadeTransport.CoordinateAndHistoryLemmas
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Season
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CascadeTransport.Spray
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.MemoryGeometry.House
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AfterburnStep
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AmbientField.Spark
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AmbientField.AirPlayback
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AmbientField.Radio
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AmbientField.Tariff
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AmbientField.Text
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Trend
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AmbientField.Visits
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CavityDisplay.Screening.Assembly
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CavityDisplay.ThroughSolutionEstimates
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CavityDisplay.PassingThemToVariations
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Activation.Cohort.Admission
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Activation.Models
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Activation.Cohort.Verdict
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ProbeEstimates.Issue
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ProbeEstimates.Quotes
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ProbeEstimates.Through
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ProbeEstimates.Ticking
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Activation.Palisade.Guard
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Activation.Steps
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Activation.Spacetime.Step
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ActivationMemory.Active
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ActivationMemory.VariationAndSecantsThroughHandoff
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ActivationMemory.ApplyingMemoryEstimate
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.SensingAperture.Transfer
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Header
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.DeletionComparison.Ledger
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Sign
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ChronologicalExpansion.AdapterProof
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ChronologicalExpansion.FreightProof
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.Lens.Ephemeris
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.Lens.LensRelay
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.Lens.Steps
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.Score.Bids
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.Score.SoundStep
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.Slice.SliceChambers
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.Stages
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PhysicalCascade.ValveRaw
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AssayBounds.Table
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PortObservation.Expose
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Film
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PortObservation.Optics
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PortObservation.Station
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PortObservation.Tracking
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PressureCalendar.Steps
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Mesh.Fare
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Mesh.Launch
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Mesh.Walls
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.PosingWire
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.FrameRegistration.Player
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.FrameRegistration.Rest
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.FrameRegistration.PoseRegistration
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.FrameRegistration.ActivationMemory
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.FrameRegistration.Steps
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Profile
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AssayBounds.Collect
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AssayBounds.Envelope
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.AssayBounds.Teller
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.RegularStages.Solver
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.Tests.Step
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.BeaconRegistration.RankAndStability
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.BeaconRegistration.Continues
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.BeaconRegistration.Periscope
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.BeaconRegistration.Requisition
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ShellMeasurement.Steps
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CascadeTransport.Service
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.CascadeTransport.Raw.Fuel
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ClampProbe.Kick
+public import OAI.MathematicalPhysics.NavierStokes.StableCascade.ClampProbe.Pass
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Assemble
+
+
+namespace OAI.MathematicalPhysics.NavierStokes.Singularities
+
+@[expose] public noncomputable section
+
+realize_link StableCascade.ResponseInvariance.theory
+realize_link StableCascade.ChronologicalExpansion.adapter
+realize_link StableCascade.ChronologicalExpansion.freight
+realize_step Solo StableCascade.CapsuleExposure.privateTests
+realize_step Solo StableCascade.PacketTravel.ticketing
+realize_step Solo StableCascade.CascadeTransport.locator
+realize_step Solo StableCascade.ExchangeMoments.shelfStep
+realize_step Solo StableCascade.ControllerOperation.Catalog.reserve
+
+realize_step Solo StableCascade.PacketTravel.works_step
+realize_step Solo StableCascade.BeaconRegistration.crossing
+realize_step Solo StableCascade.PacketTravel.book
+
+realize_step Solo StableCascade.FrameRegistration.resting
+realize_step Solo StableCascade.CascadeTransport.Raw.fuel
+realize_step Solo StableCascade.CascadeTransport.express
+realize_step Solo StableCascade.ReturnCalibration.slate
+realize_step Solo StableCascade.ReturnCalibration.echoStep
+realize_step Solo StableCascade.ReturnCalibration.staticStep
+realize_step Solo StableCascade.ReturnCalibration.outpostStep
+realize_step Solo StableCascade.CapsuleExposure.apertures
+realize_step Solo StableCascade.ReturnCalibration.storeStep
+realize_step Solo StableCascade.ReturnCalibration.openFront
+
+realize_step Solo PressureFeedback.FinalInsertion.Gallery.recall
+realize_step Solo StableCascade.ReturnCalibration.markerStep
+realize_step Solo StableCascade.Activation.Cohort.datesStep
+realize_step Solo StableCascade.Activation.Cohort.aimStep
+realize_step Solo StableCascade.AmbientField.install
+realize_step Solo StableCascade.AmbientField.issueOperations
+realize_step Solo StableCascade.AmbientField.issueBinding
+realize_step Solo StableCascade.ProbeEstimates.timed
+realize_step Solo StableCascade.ProbeEstimates.backstage
+realize_step Solo StableCascade.Activation.Spacetime.screen
+realize_step Solo StableCascade.Activation.Cohort.admissionStep
+realize_step Solo StableCascade.PacketTravel.Way.step
+realize_step Solo StableCascade.Airspace.lane
+realize_step Solo StableCascade.Activation.Cohort.interiorsStep
+realize_step Solo StableCascade.ReturnCalibration.greet
+realize_step Solo StableCascade.ReturnCalibration.Studio.strokeStep
+realize_step Solo StableCascade.Activation.Cohort.cohortStep
+
+realize_link StableCascade.ExchangeMoments.moment
+realize_step Solo StableCascade.AmbientField.issueEchoes
+realize_step Solo StableCascade.AmbientField.issueFront
+realize_step Solo StableCascade.CapsuleExposure.actual
+realize_step Solo StableCascade.Aura.crest
+realize_step Solo StableCascade.ExchangeMoments.joinedStep
+
+realize_step Solo StableCascade.Aura.clipped
+realize_step Solo StableCascade.Aura.coda
+realize_step Solo StableCascade.CavityDisplay.buildLights
+realize_step Solo StableCascade.Activation.light
+realize_step Solo StableCascade.Aura.mainLight
+realize_step Solo StableCascade.Aura.claims
+realize_step Solo StableCascade.ExchangeMoments.mattingStep
+realize_step Solo StableCascade.ExchangeMoments.breakStep
+realize_step Solo StableCascade.AmbientField.lock
+realize_step Solo StableCascade.ReturnCalibration.Studio.sunlightStep
+realize_step Solo StableCascade.ReturnCalibration.highNoon
+realize_step Solo StableCascade.ReturnCalibration.sunprints
+realize_step Solo PressureFeedback.FinalInsertion.horizon
+realize_step Solo StableCascade.ReturnCalibration.photometer
+
+realize_step Solo StableCascade.ReturnCalibration.park
+
+realize_step Solo StableCascade.ReturnCalibration.sail
+
+realize_step Solo StableCascade.MemoryGeometry.count
+realize_step Solo StableCascade.CascadeTransport.makeWet
+realize_step Solo StableCascade.CascadeTransport.fleet
+realize_step Solo StableCascade.ReturnCalibration.Itinerary.licensedStep
+realize_step Solo StableCascade.ReturnCalibration.moonlightStep
+realize_step Solo StableCascade.ReturnCalibration.twi
+realize_step Solo StableCascade.ReturnCalibration.radiometer
+realize_step Solo StableCascade.ReturnCalibration.drive
+
+realize_step Solo StableCascade.ReturnCalibration.deriveReady
+realize_step Solo StableCascade.ReturnCalibration.byline
+
+realize_step Solo StableCascade.FrameRegistration.seat
+realize_step Solo StableCascade.BeaconRegistration.checkIn
+realize_step Solo StableCascade.BeaconRegistration.authorize
+realize_step Solo StableCascade.BeaconRegistration.tether
+realize_step Solo StableCascade.FrameRegistration.secure
+realize_step Solo StableCascade.FrameRegistration.register
+
+realize_step Solo StableCascade.Tests.instrumentStep
+
+realize_step Solo StableCascade.FrameRegistration.pose_stage
+realize_step Solo StableCascade.PortObservation.apertures
+realize_step Solo StableCascade.PortObservation.stage
+realize_step Solo StableCascade.ControllerOperation.pay
+realize_step Solo StableCascade.RegularStages.Solver.stepRunning
+
+realize_step Solo PressureFeedback.Repinning.accuracy
+realize_step Solo StableCascade.ReturnCalibration.answer
+realize_step Solo StableCascade.ControllerOperation.welcome_step
+realize_step Solo StableCascade.ReturnCalibration.Era.presentStep
+
+realize_step Solo PressureFeedback.Actuator.install
+
+realize_step Solo StableCascade.DeletionComparison.target
+realize_step Solo StableCascade.DeletionComparison.district
+
+realize_step Solo StableCascade.RegularStages.Solver.stepPanel
+realize_step Solo StableCascade.ReturnCalibration.Era.epochStockStep
+realize_step Solo StableCascade.CascadeTransport.makeSpray
+realize_step Solo StableCascade.Aura.filmStep
+realize_step Solo StableCascade.CascadeTransport.seasons
+realize_step Solo StableCascade.ControllerOperation.horizontal_early
+realize_step Solo StableCascade.ControllerOperation.change_step
+realize_step Solo StableCascade.DeletionComparison.Sign.palette
+
+realize_step Solo StableCascade.AmbientField.windLine
+realize_step Solo StableCascade.CavityDisplay.receipts
+realize_step Solo StableCascade.CapsuleExposure.Drums.authority
+realize_step Solo StableCascade.Pepper.paid
+realize_step Solo StableCascade.Activation.Palisade.guardedStep
+realize_step Solo StableCascade.ControllerOperation.Main.dry_step
+realize_step Solo StableCascade.ActivationMemory.echoLaw
+realize_step Solo StableCascade.ActivationMemory.resonance
+realize_step Solo StableCascade.ActivationMemory.clearing
+
+realize_step Solo StableCascade.AmbientField.instant
+realize_step Solo StableCascade.AmbientField.visits
+realize_step Solo StableCascade.ProbeEstimates.start
+realize_step Solo StableCascade.ProbeEstimates.kiosk
+realize_step Solo PressureFeedback.FinalInsertion.Gallery.date
+realize_step Solo PressureFeedback.PressureColumns.clearance
+realize_step Solo StableCascade.PressureCalendar.raise
+realize_step Solo PressureFeedback.PressureColumns.chart
+realize_step Solo StableCascade.Airspace.setSail
+realize_step Solo StableCascade.ProbeEstimates.viewport
+realize_step Solo StableCascade.AmbientField.timeBook
+realize_step Solo StableCascade.AmbientField.clockwise
+realize_step Solo StableCascade.ProbeEstimates.calendar
+realize_step Solo StableCascade.WakeConstruction.results
+realize_step Solo StableCascade.ProbeEstimates.invoice
+
+realize_step Solo StableCascade.CapsuleExposure.issue_stub
+realize_step Solo StableCascade.AssayBounds.muster
+realize_step Solo StableCascade.PortObservation.sharp
+realize_step Solo StableCascade.AssayBounds.cashier
+realize_step Solo StableCascade.Airspace.dispatch
+realize_step Solo StableCascade.ReturnCalibration.voyage_released
+realize_step Solo StableCascade.AssayBounds.collect
+realize_step Solo StableCascade.RegularStages.Solver.stepProbe
+realize_step Solo StableCascade.AssayBounds.table
+
+realize_step Solo StableCascade.ClampProbe.signed_shots
+
+realize_step Solo PressureFeedback.FinalInsertion.fog
+realize_step Solo StableCascade.ExchangeMoments.outerStep
+realize_step Solo StableCascade.Airspace.fairway
+realize_step Solo StableCascade.BeaconRegistration.continues
+realize_step Solo StableCascade.BeaconRegistration.periscope
+realize_step Solo StableCascade.BeaconRegistration.exhibition
+
+realize_step Solo StableCascade.CapsuleExposure.presses
+realize_step Solo StableCascade.SensingAperture.Layout.sound
+realize_step Solo StableCascade.Deletion.print_reference
+
+realize_step Solo StableCascade.CapsuleExposure.pictures
+realize_step Solo StableCascade.Deletion.print_colour
+realize_step Solo StableCascade.Cabin.Vines.grow
+realize_step Solo StableCascade.ShellMeasurement.certify
+
+realize_step Solo StableCascade.DeletionComparison.Ledger.reserve
+
+realize_step Solo StableCascade.ClampProbe.choose_sign
+
+realize_step Solo StableCascade.ClampProbe.perturb
+
+realize_step Solo StableCascade.FrameRegistration.pose_silk
+realize_step Solo StableCascade.Helm.tides
+realize_step Solo StableCascade.PortObservation.veil
+realize_step Solo StableCascade.ReturnCalibration.chalk
+realize_step Solo StableCascade.ExchangeMoments.lightStep
+realize_step Solo StableCascade.ClampProbe.stock
+
+realize_step Solo StableCascade.Deletion.print_engraved
+realize_step Solo StableCascade.DeletionComparison.Ledger.finish
+
+realize_step Solo StableCascade.ControllerOperation.horizontal_late
+realize_step Solo StableCascade.ClampProbe.mount
+
+realize_step Solo StableCascade.ControllerOperation.Deploy.deploy_step
+
+realize_step Solo StableCascade.Helm.book
+realize_step Solo StableCascade.Mesh.PoseLine.Install.request
+realize_step Solo StableCascade.Mesh.reserve
+
+realize_step Solo StableCascade.MemoryGeometry.markers
+realize_step Solo StableCascade.Flash.lights
+realize_step Solo StableCascade.Fuse.prepare
+realize_step Solo StableCascade.Mesh.sessions
+realize_step Solo StableCascade.Mesh.PoseLine.Install.wire
+realize_step Solo StableCascade.PhysicalCascade.Valve.valveStep
+realize_step Solo StableCascade.AmbientField.issueClimate
+realize_step Solo StableCascade.Helm.permit
+realize_step Solo StableCascade.Helm.dock
+realize_step Solo StableCascade.ControllerOperation.Minus.make
+realize_step Solo StableCascade.Mesh.fuelDeparture
+realize_step Solo StableCascade.Fuse.playback
+
+realize_step Solo StableCascade.Helm.depart
+realize_step Solo StableCascade.ControllerOperation.Main.make
+realize_step Solo StableCascade.Mesh.fuelLighthouse
+realize_step Solo StableCascade.igniteBurner
+realize_step Solo StableCascade.afterburn
+realize_step Solo StableCascade.Helm.land
+realize_step Solo StableCascade.Mesh.feedback
+
+realize_step Solo StableCascade.Fuse.clearStep
+realize_step Solo StableCascade.CavityDisplay.Screening.main
+realize_step Solo StableCascade.Helm.feed
+realize_step Solo StableCascade.PhysicalCascade.recording
+
+realize_step Solo StableCascade.PortObservation.roll
+realize_step Solo StableCascade.PortObservation.through
+
+realize_step Solo StableCascade.BeaconRegistration.loud
+realize_step Solo StableCascade.PhysicalCascade.Lens.renderStep
+
+realize_step Solo StableCascade.PhysicalCascade.Lens.ephemerisStep
+realize_step Solo StableCascade.PhysicalCascade.Lens.forecastStep
+
+realize_step Solo StableCascade.PhysicalCascade.Lens.profileStep
+realize_step Solo StableCascade.PhysicalCascade.Slice.invoiceStep
+realize_step Solo StableCascade.PacketTravel.itinerary
+realize_step Solo StableCascade.PhysicalCascade.Score.soundStep
+realize_step Solo StableCascade.PhysicalCascade.Score.patrolStep
+
+realize_step Solo StableCascade.PhysicalCascade.display
+realize_step Solo NavierStokes.StableCascade.Mesh.assemble
+realize_step Solo StableCascade.Mesh.success
+
+-- Beyond waypoints
+realize_goal Solo StableCascade.Construction
+realize_link StableCascade.mainAPI
+
+end
+
+end OAI.MathematicalPhysics.NavierStokes.Singularities

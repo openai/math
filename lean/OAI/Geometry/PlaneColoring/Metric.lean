@@ -1,4 +1,9 @@
-import OAI.Geometry.PlaneColoring.Basic
+module
+
+public import Mathlib
+public import OAI.Geometry.PlaneColoring.Basic
+
+@[expose] public section
 
 namespace OAI
 

@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Digits.Barn
 public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Realization.Rings
+import Mathlib.Tactic.IrreducibleDef
 
 /-!
 # Palette criteria
@@ -116,6 +117,16 @@ namespace BSD.P2.Realization
 def program (R : Realization) : Digits.Season R where
   w := Digits.chosen
   guard := true
+
+-- These projections are irreducible so kernel replay preserves the abstraction
+-- used by the support lemmas. ContractAccess provides their defining equations.
+
+/-- The real operators supported on each set of axes in the chosen program. -/
+irreducible_def programReal (R : Realization) := R.program.real
+
+/-- The relations on `Wmod m` supported on each set of axes in the chosen program. -/
+irreducible_def programSystem (R : Realization) (m : ℕ) [NeZero m] :=
+  R.program.system m
 
 end BSD.P2.Realization
 

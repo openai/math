@@ -1,5 +1,9 @@
-import OAI.MeasureTheory.CompactFactors.AlgebraModels
-import OAI.MeasureTheory.CompactFactors.Stationary
+module
+
+public import OAI.MeasureTheory.CompactFactors.AlgebraModels
+public import OAI.MeasureTheory.CompactFactors.Stationary
+
+@[expose] public section
 
 namespace OAI
 

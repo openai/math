@@ -1,0 +1,30 @@
+module
+
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.PotentialTheory.Impulse
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.PotentialTheory.Kernels
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Realization.Links.Layer
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Proof
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.CompareProof
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.OutputFirstVariation
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Push
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Physical.RegularProof
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.ExistenceOfLayerSchedules
+public import OAI.MathematicalPhysics.NavierStokes.VorticityPreparation.VortexLayer.Time
+public import OAI.MathematicalPhysics.NavierStokes.Singularities.Assembly.Assemble
+
+
+namespace OAI.MathematicalPhysics.NavierStokes.Singularities
+
+@[expose] public noncomputable section
+
+realize_link VorticityPreparation.VortexLayer.scheduleAPI
+realize_link VorticityPreparation.VortexLayer.Issue.launchAPI
+realize_link VorticityPreparation.VortexLayer.Physical.regularity
+realize_link VorticityPreparation.VortexLayer.bridgeAPI
+realize_link VorticityPreparation.VortexLayer.comparisonAPI
+realize_link VorticityPreparation.VortexLayer.Endpoint.api
+realize_link VorticityPreparation.VortexLayer.finishAPI
+
+end
+
+end OAI.MathematicalPhysics.NavierStokes.Singularities

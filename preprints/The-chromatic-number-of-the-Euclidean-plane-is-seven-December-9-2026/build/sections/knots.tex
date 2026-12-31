@@ -1,0 +1,319 @@
+\section{Narrow arcs and chains of knots}\label{sec:knots}
+
+By Corollary~\ref{cor:schedule-five}, every crown now has type
+$\mathrm D$. Its two diagonals are both blockers. Which one gives
+the short arcs of the chains? We first distinguish the diagonals
+using the preferred coordinates of the Band Theorem
+(Theorem~\ref{thm:schedule-band}). At the end of the section we
+will show how to recognize them from the cover alone.
+
+Keep the cover, samples and preferred coordinates fixed. From now
+on the \emph{signature} of a crown $x$ is the ordered partition
+of the six colors into pairs
+\[
+    \sigma_x=(P_x,R_x,J_x)=(BD,AC,EF)
+    \quad\text{in preferred coordinates with sector order }ABCD.
+\]
+We call $P_x$ the \emph{narrow diagonal}, $R_x$ the \emph{wide
+diagonal} and $J_x$ the \emph{outside pair}. Thus $M_x=P_x\cup R_x$.
+Compared with the node signature of Section~\ref{sec:pipes}, this
+forgets the orientation of the sector cycle and orders its two
+diagonals. We will refer to the earlier beam graph by name, reserving
+$R_x$ for the wide diagonal.
+
+\subsection{Unit distances between crowns}
+
+Call a pair of points at unit distance a \emph{tie}. At a crown $x$, a direction is a \emph{tip} if exactly one of the left and right letters there is $P_x$. Both colors of $P_x$ then occur at the other endpoint, since every letter is contained in its palette. As $P_x$ is a blocker, the tie is active by Definition~\ref{def:pipes-active}. We first handle quiet ties, allowing the second point to be arbitrary.
+
+\begin{lemma}[Quiet Lemma]\label{lem:knots-quiet}
+Suppose $x$ is a crown, $y\in S(x)$ and the tie is quiet. If a diagonal $d$ of $x$ is contained in $M_y$, then $y$ is not a crown. If in addition $d$ is live at $y$ but is not an interface edge there, then $J_x$ is a blocker at $y$.
+\end{lemma}
+
+\begin{proof}
+Use the two stars of \code{mesh(1)} from Section~\ref{sec:queen}, centered at $x$ and $y$ with direction $0$ from $x$ to $y$. We can label the sectors at $x$ in cyclic order $ABCD$ with $d=BD$, since this test does not prescribe a narrow diagonal. In \code{unit.py}, \code{quiet\_test} imposes this order, multiplicity at most four at $y$, presence of $BD$ there and inactivity of the tie. In the masks of the test $BD=10$ and $EF=48$. The conjunction of the last three clauses says that either $y$ is a crown or the following three conditions hold at $y$.
+\[
+ BD\notin E_y,\qquad BD\text{ is not a blocker},\qquad EF\text{ is not a blocker}.
+\]
+For a pair present at a point, being live is equivalent to not being a blocker. Thus any failure of the lemma gives a model, excluded by \code{contradict}.
+\end{proof}
+
+Recall that an edge of the sector cycle at $x$ consists of one color of $P_x$ and one of $R_x$. We say that a pair is an \emph{edge at $x$} in this sense.
+
+\begin{lemma}[Tie table]\label{lem:knots-ties}
+For a tie between crowns $x,y$, the quiet case has exactly two shared colors. They form an edge at both crowns and have the same contact sign. The active cases are as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Narrow \textup{(N)}.} The direction to the other crown is a tip at both ends. Each narrow pair is an edge at the other crown.
+\item \emph{Crystal.} After possibly exchanging $x,y$, we have
+\[
+   \sigma_y=(J_x,P_x,R_x).
+\]
+We call $x$ the \emph{shaft}. Neither direction is a tip.
+\item \emph{Wide \textup{(W)}.} Each wide pair is an edge at the other crown. Exactly three colors are shared. Neither direction is a tip.
+\end{enumerate}
+Whenever a diagonal of either crown is shared, one of its colors has near contact and the other far contact.
+
+Moreover, an active tie from a crown $x$ to \emph{any} point sharing $P_x$ ends at a crown. No tip at $x$ is separated by one angular unit from a direction of an active tie to a crown.
+\end{lemma}
+
+\begin{proof}
+\emph{Quiet ties.}
+The two palettes share at least two colors. On a quiet tie they share no diagonal by Lemma~\ref{lem:knots-quiet}, hence only an edge at both ends. Opposite signs would pin a seam to the unit circle about the other end by Corollary~\ref{cor:crowns-pinning}. An arc in the two colors there would make them a blocker at that end by Lemma~\ref{lem:local-clean} and Theorem~\ref{thm:crowns-pairs}, contrary to their being an edge.
+
+\emph{Active ties viewed from one crown.}
+For these we use the checks in \code{knots.rs}, applied by \code{bandtest.rs} to the Band returned by \code{solve}. The masks \code{NAR}, \code{WIDE}, \code{OUT} are respectively $10,5,48$. By the Band invariant of Definition~\ref{def:band-invariant}, the designated Voice at $x$ is live, since its domain contains the pipe at every angle. Its Dyads contain the gap bit for every ordered pair of these occurrences in the same preferred coordinates. The first loop over Voices checks that an active pipe to any type other than D lacks a color of $P_x$. In particular every tip leads to a crown. Recall that a quiet pipe has neighbor tag $4$ regardless of the actual neighbor type. For a tip pipe $p$ the loop also excludes all active pipes to D at gap codes $2,10$ from $p$, which are precisely the two separations by one angular unit.
+
+\emph{Comparing the two ends.}
+For a given active tie of crowns, the designated Choir has both sides of type D and contains Rays, so the second loop includes it. On a copy of the Choir, the joining operation \code{tie} of Lemma~\ref{lem:chordal-tie} with limit \code{I::MAX} allows us to use a single designated Link $k$ for both sides. Its row still contains every occurring Ray. Let $S_i$ be the side-to-spine map \code{sp[i].g} and $K_i$ the side-to-preferred map \code{k.p[i].g}. With $x$ on side $r$ and $y$ on side $s=1-r$, the code forms
+\[
+ h_i=K_i S_i^{-1},\qquad g=h_r h_s^{-1}.
+\]
+Thus $g$ sends the preferred coordinates at $y$ to those at $x$, and the masks $n=g(\code{NAR})$, $w=g(\code{WIDE})$ give $P_y,R_y$ in the coordinates at $x$. The pivot pipe $a$ at $x$ is read in these same coordinates. For later use, every Ray in the designated row gives two pipes by applying the respective $K_i$ to its side pipes. For an actual Ray the two pipes refer to the same physical direction, even if one of the changes of coordinates reverses angular order.
+
+The code runs the checks for both choices of $r$. It checks equality of the two tip predicates and exactly one near color in each shared diagonal. In the tip branch $n$ meets each of $P_x,R_x$ once, giving the N rule in both directions. The next two branches recognize the two orders of a crystal. In the remaining branch $w$ meets $P_x,R_x$ once each, and $n$ meets $J_x,R_x$ once each. This gives three shared colors. Thus $R_y$ is an edge at $x$, and the check with the sides reversed shows that $R_x$ is an edge at $y$.
+\end{proof}
+
+At an N tie the shared colors contain the union of the two narrow pairs, so there are three or four shared colors. In the four-color case we call it a \emph{portal}. The \emph{sign} of an N tie is $+$ for near and $-$ for far on the unique color in $P_x\cap P_y$. For a W tie use $R_x\cap R_y$ instead. These signs agree when read from either end by Section~\ref{sec:crowns}. With exactly three shared colors, the sign is $+$ if and only if just one shared color is near. Indeed the other two colors both have the opposite sign to the distinguished color, by the shared-diagonal assertion of Lemma~\ref{lem:knots-ties}.
+
+\subsection{The arcs and their endpoints}
+
+We locate the tips by looking for equality in the half-plane constraints of the Sector Theorem (Theorem~\ref{thm:crowns-sectors}). For a fixed choice of which color of $P_x$ is near and which is far, consider the directions $n$ in which the corresponding sectors satisfy
+\[
+ u\cdot n\geq 0 \quad\text{on the near sector},\qquad
+ u\cdot n\leq 0 \quad\text{on the far sector}.
+\]
+Each condition gives a closed interval shorter than a semicircle, since the sector has positive width less than a semicircle. Their intersection is an interval, and reversing the signs gives its antipodal interval. Both intervals have positive length. Indeed $P_x$ occurs on an open arc of regular readings, with opposite signs on its two colors by Lemma~\ref{lem:pipes-tokens}. Every occurrence of $P_x$ as a letter lies in the union of the two intervals, by taking limits. These intervals are disjoint, and throughout either one the signs, when both colors occur with opposite signs, are determined.
+
+We write $\ell_x$ without an angle argument for an angular length, measured in units of $60^\circ$. The left sample in Section~\ref{sec:pipes} was denoted by $\ell_x(\theta)$.
+
+\begin{lemma}[Narrow arcs]\label{lem:knots-arcs}
+One or both of these intervals carry $P_x$ readings. On each such interval both letters are $P_x$ in its interior, and at either endpoint exactly the letter directed into the interval is $P_x$. There are no other $P_x$ letters. The corresponding closed arcs on $S(x)$ are precisely the closure of the regular readings of $P_x$. Each has angular length $\ell_x$ satisfying
+\[
+                   0<\ell_x<1.
+\]
+Their endpoints are exactly the tips and are crowns. No interior point of such an arc is a crown.
+\end{lemma}
+
+\begin{proof}
+Every tip gives an N tie $xy$ by Lemma~\ref{lem:knots-ties}. The pair $P_y$ consists of a narrow color and a wide color at $x$, with opposite contact signs. By seam pinning their common sector boundary is perpendicular to $y-x$. The sector of this narrow color therefore attains equality in its half-plane constraint. Rotating the radius slightly to one side makes the constraint fail at this boundary direction. Hence the tip is an endpoint of the interval containing it.
+
+Throughout the interior of either interval the indicator of a $P_x$ letter cannot switch. Interpolation by Lemma~\ref{lem:pipes-interpolation}, subdividing into steps of at most one angular unit if necessary, thus makes the indicator constant there, including the letters into the interval at the two ends. By synchronization, each outward letter at an endpoint comes from regular readings outside both intervals, where $P_x$ is impossible. This proves the claim about letters and tips. Regular readings are dense, and at a regular direction both letters equal the reading. This gives the closure assertion and puts each entire arc in both narrow colors. By Lemma~\ref{lem:pipes-tokens} these colors have opposite contact signs from $x$ at every point of the arc, including the endpoints.
+
+A connected set in one color has diameter at most one by Lemma~\ref{lem:local-straddle}. On a unit circle an arc shorter than a semicircle therefore has angular length at most one in our units. Equality would give two tips separated by one unit, contrary to Lemma~\ref{lem:knots-ties}. Finally, at an interior point of the arc, each of its colors has opposite through tangents. At a crown every through hull has width strictly less than a semicircle.
+\end{proof}
+
+We call these intervals, or their arcs on $S(x)$, the \emph{narrow arcs} at $x$. A crown with both arcs is \emph{double}, and one with just one arc is \emph{single}. A \emph{knot} consists of a crown and one of its narrow arcs. Thus a double crown supports two knots with the same position and signature.
+
+To find the neighbors of a knot at $x$, use its chosen arc. At each of its two tips we follow the N tie to the knot there whose arc in turn has $x$ as a tip. This knot is unique, since the two possible arcs are disjoint. The two neighbors are distinct and the relation is symmetric. Thus the graph of knots has degree two everywhere. We call its components \emph{chains}. Each is a finite cycle or a bi-infinite path.
+
+\begin{lemma}[Chain rules]\label{lem:knots-chain}
+Orient the plane and use the positive sense to distinguish the start and end of each arc. Suppose $x$ has sector order $ABCD$ and consider its narrow arc for $BD$ with $B$ near. For a neighbor $y$ via this arc the possibilities for $P_y$ are
+\[
+ \begin{array}{c|cc}
+   & + & -\\ \hline
+  \text{start at }x & BC & DA\\
+  \text{end at }x   & BA & DC
+ \end{array}
+\]
+A positive tie is a start at one end and an end at the other. A negative tie is either two starts or two ends. At a double crown all four ties at the tips are positive, and the neighbors' narrow pairs are the four different sector edges.
+\end{lemma}
+
+\begin{proof}
+Let $y$ be the start of the arc centered at $x$, write $n=y-x$ and let $n^\perp$ be its positive quarter-turn. For sign $+$ the pair $P_y$ consists of $B$ and a far adjacent color. Their common sector boundary is perpendicular to $n$. It must be $n^\perp$, since rotating $n$ slightly forward into the arc keeps the whole sector of $B$ in the near half-plane and would put $-n^\perp$ strictly outside it. The sector following $B$ is $C$, so $P_y=BC$.
+
+The arc centered at $y$ extends from $x$ along this same boundary direction. Indeed it supplies a through tangent of both colors, and their through hulls contain the boundary direction and have width less than a semicircle, excluding the opposite tangent. Since the radius at $x$ from $y$ is $-n$, the arc centered at $y$ ends at $x$. For sign $-$ the shared narrow color is $D$, whose sector must stay on the far side. Now the boundary is $-n^\perp$, the adjacent color is $A$, and the arc centered at $y$ starts at $x$. Figure~\ref{fig:knots-tips} shows the two orientations. Reflecting and exchanging $A,C$ restores the sector order $ABCD$ and gives the two end rules.
+
+At a double crown a negative tie would give a far narrow color and a near adjacent color. That narrow color is near in the antipodal direction, contradicting seam pinning for these consecutive colors. Thus all signs are positive. Apply the positive column also to the opposite arc, interchanging $B,D$ and $A,C$, to get the four different pairs.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round]
+\foreach \shift/\sgn/\pair/\ang in {0/+/BC/148,7.1/-/DA/212}{
+ \begin{scope}[xshift=\shift cm]
+  \coordinate (X) at (0,0);
+  \coordinate (Y) at (4.1,0);
+  \draw[ink!65,dashed] (X)--node[below,ink]{$1$}(Y);
+  \draw[ink!35] (0,-.72)--(0,.72) (4.1,-.72)--(4.1,.72);
+  \draw[teal,line width=1.45pt] (Y) arc[start angle=0,end angle=32,radius=4.1cm]
+      coordinate (U);
+  \draw[teal,line width=1.45pt,-{Stealth[length=2.6mm]}]
+      (13:4.1) arc[start angle=13,end angle=19,radius=4.1cm];
+  \draw[rust,line width=1.45pt] (X) arc[start angle=180,end angle=\ang,radius=4.1cm]
+      coordinate (V);
+  \ifnum\ang<180
+   \draw[rust,line width=1.45pt,-{Stealth[length=2.6mm]}]
+      ($(Y)+(161:4.1)$) arc[start angle=161,end angle=167,radius=4.1cm];
+   \node[rust,right] at (.44,1.67) {$P_y=\pair$};
+  \else
+   \draw[rust,line width=1.45pt,-{Stealth[length=2.6mm]}]
+      ($(Y)+(193:4.1)$) arc[start angle=193,end angle=199,radius=4.1cm];
+   \node[rust,right] at (.44,-1.67) {$P_y=\pair$};
+  \fi
+  \node[teal,left] at (3.66,1.06) {$P_x=BD$};
+  \fill[ink] (X) circle (2pt) node[left] {$x$}
+             (Y) circle (2pt) node[right] {$y$}
+             (U) circle (1.6pt) (V) circle (1.6pt);
+  \node[navy] at (2.05,2.66) {sign $\sgn$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The two start rules with $B$ near. The teal arc centered at $x$ starts at $y$ in both panels. The rust arc centered at $y$ ends at $x$ on the left and starts there on the right. Arrows show increasing angle. The arc lengths are schematic.}
+\label{fig:knots-tips}
+\end{figure}
+
+\subsection{Legal triples and crossing circles}
+
+We next ask when a crossing of two unit circles must lie on a narrow arc. First we give a condition on the colors at a point of $S(x)$ that puts it on such an arc. We then apply this condition at the crossing of two circles whose centers carry complementary triples of colors.
+
+A \emph{legal pair} at $x$ is a live pair there or, at a crown, the additional pair $P_x$. A \emph{legal triple} is a three-element subset of $M_x$ all of whose pairs are legal. At a crown it consists of $P_x$ and one wide color, since the only forbidden pair is $R_x$. Elsewhere it is exactly a live triple, since all blockers are pairs.
+
+\begin{lemma}[Arc rule]\label{lem:knots-arc-rule}
+Let $x$ be a crown. If $y\in S(x)$ and $P_x$ is legal at $y$, then $y$ lies on a narrow arc centered at $x$.
+\end{lemma}
+
+\begin{proof}
+For a crown $y$, Lemma~\ref{lem:knots-ties} leaves only an N tie. Indeed the only other possibility sharing $P_x$ is a crystal with shaft $x$, and then $P_x=R_y$ is not legal at $y$.
+
+Suppose now that $y$ is not a crown. The blocker $R_x$ gives opposite beams at $x$ using only $P_x$, with both colors used since $x$ is hard. If $P_x$ is an interface edge at $y$, the Probe Lemma~\ref{lem:beams-probe} gives nontrivial arcs on $S(x)$ in both colors arbitrarily close to $y$. Every regular reading on these arcs is $P_x$ by the Clean Arc Rule and the absence of triple blockers. Apply Lemma~\ref{lem:knots-arcs}.
+
+It remains to consider $P_x$ live at $y$ but not an interface edge there. Lemma~\ref{lem:knots-ties} forces the tie to be quiet, so Lemma~\ref{lem:knots-quiet} makes $J_x$ a blocker at $y$. Thus $M_y=P_x\cup J_x$. On a sufficiently small arc of $S(x)$ through $y$, regular readings can only be singletons in $J_x$. Indeed $R_x$ is absent, and a regular reading of $P_x$ would give an arc in the common locus, which is dust near $y$.
+
+By Lemma~\ref{lem:crowns-finiteness}, we can shrink this arc so that it contains no crown. At any switch between the two singletons both colors of $J_x$ occur. By Lemma~\ref{lem:parity-persistence} the pair is still a blocker there if the arc is sufficiently short. The switch makes the tie active. A blocker requires multiplicity at least four, so the entire palette $M_y$ occurs at the switch, in particular $P_x$. Lemma~\ref{lem:knots-ties} would then make the switch point a crown. Thus no switch occurs, and interpolation gives one color on a whole arc through $y$. Its contacts at $y$ must be normal to this arc by straddling. Yet this color belongs to the blocker $J_x$ at $y$, so has contacts in nonparallel directions. This contradiction finishes the proof.
+\end{proof}
+
+\begin{lemma}[Pinwheel Lemma]\label{lem:knots-pinwheel}
+Suppose $x,y$ carry complementary legal triples $X,Y$ and $0<|x-y|<2$. For either $z\in S(x)\cap S(y)$ at least one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The point $z$ lies on a narrow arc centered at $x$ or $y$.
+\item The point $z$ is a crown and, after possibly exchanging $(x,X)$ and $(y,Y)$, the point $x$ lies in the interior of a narrow arc centered at $z$ with $P_z\subset X$.
+\end{enumerate}
+If both $x$ and $y$ are crowns, \textup{(i)} always holds.
+\end{lemma}
+
+\begin{proof}
+Assume (i) fails. We will show that $X$ and $Y$ each contribute a blocker at $z$, making $z$ a crown. The Arc Rule will then apply with $z$ as center.
+
+A small arc of $S(y)$ through $z$ is covered by colors of $X$. Indeed, if $Y$ is live, this holds on all of $S(y)$ by definition. If $y$ is a crown, the only regular reading contained in $Y$ could be $P_y$, and the arc can be chosen disjoint from the closed narrow arcs at $y$. The claim follows by density of regular readings and closedness.
+
+At least two colors of $X$ occur at $z$. Otherwise a single color of $X$ would cover this crossing arc near $z$. As it also occurs at $x$ and $S(x)$ crosses the arc transversely, this violates straddling. Likewise at least two colors of $Y$ occur at $z$. Since multiplicity is at most four, the sets
+\[
+              U=M_z\cap X,\qquad V=M_z\cap Y
+\]
+are both pairs. We show that $U$ is a blocker at $z$.
+
+\emph{Suppose first that $U$ is an interface edge at $x$.}
+Take a short closed subarc $I$ of $S(y)$ with $z$ in its interior. We can assume that $U$ covers $I$, since the third color of $X$ is absent near $z$. The distances from $x$ to the ends of $I$ lie strictly on opposite sides of one. Choose a nontrivial continuum $K$ in both colors of $U$ close enough to $x$ that the same holds uniformly on $K$. The two relatively open subsets of $I$ given by
+\[
+ \min_{p\in K}|p-q|<1,\qquad \max_{p\in K}|p-q|>1
+ \qquad(q\in I)
+\]
+are disjoint by straddling, since each $q$ carries at least one color present throughout $K$. Each set contains an endpoint. They cannot cover $I$. At a point $z'$ left over, the entire continuum $K$ lies on $S(z')$. It contains a nontrivial arc, so the Clean Arc Rule and the absence of triple blockers make $U$ a blocker at $z'$.
+
+We may take $I$ arbitrarily short. If we do not obtain $z'=z$ directly, take distinct $z'$ tending to $z$. The blocker forces multiplicity four at $z'$, and for $z'$ close enough we have $M_{z'}=M_z$. Local finiteness of crowns gives just one blocker at each such $z'$. By Theorem~\ref{thm:parity-classification} at least one blocker exists at $z$, and by Lemma~\ref{lem:parity-persistence} it persists at these $z'$. It must be $U$.
+
+\emph{Suppose next that $U$ is not an interface edge at $x$.}
+There are three possibilities for $x$.
+\begin{itemize}
+\item At a crown the only such pair in $X$ is $P_x$. By Lemma~\ref{lem:knots-arc-rule} and failure of (i), this pair is not legal at $z$. In particular it is not live, so is a blocker there.
+\item At multiplicity three, the remaining color of $X$ would be the cut vertex in the connected interface graph with missing edge $U$. By the Articulation Lemma (Lemma~\ref{lem:local-articulation}), this remaining color has two antipodal contacts, and each leaf color covers an arc through $x$ centered at one of these contacts. Any contact of that leaf must lie on the normal line there, hence at one of the same two points. The contact at $z$ would give the remaining color there as well, a contradiction.
+\item At a point of type S, both colors in its blocker have degree at least two in the interface graph by Corollary~\ref{cor:local-degree}, and cannot be adjacent to each other. Thus all four pairs mixing a blocker color with a color outside the blocker are edges. Since $X$ is live, $U$ must be the pair $K_x$ complementary to the blocker in $M_x$, in the terminology of Section~\ref{sec:queen}.
+
+This pair has opposite beams at $x$ from the blocker there. If $U$ were an interface edge at $z$, the Probe Lemma would again give arcs in both colors on $S(x)$, making $U$ a blocker at $x$. It is therefore a nonedge at $z$. If $z$ is of type S, its pair $K_z$ cannot be $U$ by Lemma~\ref{lem:queen-kings}. At either type S or type D all remaining possibilities for this nonedge are blockers.
+\end{itemize}
+
+We have proved that $U$ is a blocker at $z$. The same proof applies to $V$, so $z$ is a crown. Say $P_z=U$. As $U$ is legal at $x$, Lemma~\ref{lem:knots-arc-rule} puts $x$ on a narrow arc centered at $z$. An endpoint would give an N tie, hence a narrow arc centered at $x$ containing $z$, contrary to our assumption. Thus (ii) holds. By Lemma~\ref{lem:knots-arcs} its interior point $x$ cannot be a crown.
+\end{proof}
+
+\begin{corollary}\label{cor:knots-complementary-live}
+Two points carrying complementary live triples are at distance at least two.
+\end{corollary}
+\begin{proof}
+They are distinct by the multiplicity bound, and neither is a crown. At distance less than two the Queen Lemma~\ref{lem:queen-queen} would make all four ties to the circle intersections active. Yet at either crossing $z$, Lemma~\ref{lem:knots-pinwheel} puts one of the two points in the interior of a narrow arc centered at $z$. Both letters there from $z$ equal $P_z$, and the point at the other end is not a crown. Neither end can make this tie active.
+\end{proof}
+
+Call crowns $x,y$ \emph{crossed} if all six off-diagonal entries in the matrix of intersections of the three parts of $\sigma_x$ with the three parts of $\sigma_y$ in signature order are nonempty.
+
+\begin{lemma}[Crossed Lemma]\label{lem:knots-crossed}
+Crossed crowns are at distance at least two.
+\end{lemma}
+
+\begin{proof}
+Each row and column has total cardinality two, so each off-diagonal entry is a singleton and each diagonal entry is empty. In particular each outside pair is an edge at the other crown. Thus the two crowns face, and at distance less than two there would be a Face Arm in \code{collect} by Lemma~\ref{lem:air-coverage}. Its Bow gap is nonzero, and its far Port map carries each of the three pairs into a pair meeting both differently indexed pairs at the other end. The final assertion in \code{knots.rs} excludes precisely this simultaneous condition.
+\end{proof}
+
+\begin{remark}[Geometric proof of the Crossed Lemma]
+The chain rules also give a proof independent of this last assertion. Label the signatures
+\[
+  \sigma_x=(AB,CD,EF),\qquad \sigma_y=(CE,AF,BD).
+\]
+If the distance were below two, consider either crossing $z$. Both ties to it are active by Lemma~\ref{lem:air-visibility}. Apply Lemma~\ref{lem:knots-pinwheel} to $ABD$ at $x$ and $CEF$ at $y$. The crossing is on a narrow arc at one center, say $x$. Indeed the permutation $(A\,C)(B\,E)(D\,F)$ exchanges the two signatures and the chosen triples, so we may interchange the centers. The crossing cannot be interior to this arc, since $A$ also occurs at $y$ and $S(y)$ crosses this arc transversely. Thus $xz$ is N.
+
+Now $P_z$ is an edge at $x$ and $AB\subset M_z$. A crystal tie $yz$ with shaft $z$ would force $P_z=AF$, and one with shaft $y$ would give $M_z=BD\cup CE$. Both are impossible. For a W tie, $R_z\subset M_y$ would force $B\in P_z$ since $B\notin M_y$. Also $R_y=AF$ would be an edge at $z$, so $P_z$ would meet $AF$. Since $P_z\subset M_x$, this would give $P_z=AB$, again impossible. Thus for either crossing both ties are N, whichever center we used first. In the original labeling the only edge common to the two sector cycles is $AC$. Consequently both distinct crossings are N neighbors of $x$ with the same narrow pair $AC$. This contradicts Lemma~\ref{lem:knots-chain}, since the start and end lists there are disjoint and at a double all four pairs are distinct.
+\end{remark}
+
+\subsection{Restrictions on neighbors of a tie}
+
+The next two results compare N neighbors of crowns joined by another kind of active tie. They convert the remaining gap and Ray tests in \code{knots.rs} into strict distance inequalities.
+
+\begin{lemma}[Crystal lever]\label{lem:knots-crystal}
+Let $xy$ be a crystal tie with shaft $x$. Then $x$ has no portal tie and is not double. The direction $x-y$ belongs to the angular narrow arc at $x$. For every N neighbor $u$ of $x$ and every N neighbor $v$ of $y$,
+\[
+                         |u-y|>1,\qquad |u-v|>1.
+\]
+\end{lemma}
+
+\begin{proof}
+In the shaft branch of \code{knots.rs}, let $p$ be the pivot pipe at $x$. For every pipe $q$ leading to a D with the full palette of $x$, the checked mask \code{gaps(p,q)} is zero. No actual such pair of occurrences is possible, so $x$ has no portal.
+
+The point $y$ is neither an interior point nor an endpoint of a narrow arc centered at $x$, by Lemmas~\ref{lem:knots-arcs} and~\ref{lem:knots-ties}. But $P_x$ is shared with opposite contact signs, so $y-x$ belongs to one of the two allowable sector intervals. This interval carries no narrow readings. Hence only its antipode carries them, and $x-y$ belongs to the unique angular narrow arc at $x$.
+
+The unit vectors $x-y$ and $u-x$ both lie in this interval of length less than one. Their sum is $u-y$, so $|u-y|>1$. The closed set of unit directions $e$ with $|y+e-u|\leq 1$ is the shorter arc between these two vectors, reduced to one point if they coincide. Indeed the sum bisects the angle and has length twice the cosine of its half-angle. The entire set lies in the angular narrow arc at $x$. On the other hand, the Ray in direction $v-y$ displays a tip at $y$. The shaft branch checks throughout the designated row that in such a direction neither letter at $x$ is $P_x$. Thus $v-y$ is outside even the closed narrow arc, giving $|u-v|>1$.
+\end{proof}
+
+\begin{lemma}[Wide lever]\label{lem:knots-wide}
+For a W tie $xy$, neither crown is double. The two N neighbors of $x$ are either both at distance less than one from $y$ or both at distance greater than one. If the N ties at $x$ have the same sign and the two neighbors' palettes together contain $J_x$, both distances are greater than one and the W sign is opposite to the common N sign.
+\end{lemma}
+
+\begin{proof}
+At a double crown every sector edge has already had its seam pinned to a unit circle by the corresponding neighbor's narrow pair, by Lemma~\ref{lem:knots-chain}. A W tie would pin one such seam to a different circle by the opposite signs on the neighbor's wide pair. Two distinct circles cannot share an arc. This excludes doubles at both ends.
+
+One color of $P_x$ occurs at $y$. Therefore the distances to $y$ along the narrow arc centered at $x$ cannot straddle one. Neither endpoint can be at unit distance from $y$, by the gap exclusion in Lemma~\ref{lem:knots-ties}.
+
+For the last assertion take the pivot $p$ of the W tie and let $q,l$ denote the pipes at the start and end of the narrow arc in preferred coordinates. Each N neighbor supplies at most one outside color, so in the stated case each supplies exactly one and they are different. All three ties therefore share exactly three colors with $x$. The two gap masks from $p$ to $q,l$ are nonzero, the gap from $q$ to $l$ has code $1$, and the union of the palettes of $x$ and its two N neighbors has mask $63$. The two tip pipes agree on whether the near set is a singleton. These are the hypotheses of the W check in \code{knots.rs}. It gives the opposite singleton test at $p$, hence the opposite sign, and excludes gap codes $1,11$ from $p$ to $q$. The directions are distinct, and codes $2,10$ were already excluded. Thus the shorter angular separation exceeds one, so the distance from the start tip to $y$ is greater than one. The same holds at the other tip.
+\end{proof}
+
+\subsection{Detecting the two diagonals from the cover}
+
+We finish by finding a witness for each outside color at a crown. This will allow us to recognize the wide diagonal without making any of the choices used to construct the Band.
+
+\begin{lemma}[Free Hit Lemma]\label{lem:knots-hit}
+For a crown $x$ and any $f\in J_x$ there is a point $y\in S(x)$ with
+\[
+            M_x\cap M_y=R_x,\qquad R_x\cup\{f\}\text{ legal at }y.
+\]
+If $y$ is a crown, it is the shaft of a crystal tie to $x$. Otherwise $y$ is not interior to any arc of $S(x)$ in both colors of $R_x$.
+\end{lemma}
+
+\begin{proof}
+For every live D Voice, \code{knots.rs} checks that the free mask on the Sheet's profile is $5$. By the Sheet invariant of Definition~\ref{def:sheets-carry} this holds for the preferred profile of $x$. Thus the free icons are $0,2$, namely $ACE,ACF$ in the notation of \code{triple} in \code{harpnotes.rs}.
+
+Each of these icons must have a hit, even though the definition of a free icon imposes no lower bound. Otherwise, in the complementary pair containing an unhit free icon, both icons are unhit by the definition of the free choice. Exchange the free designation in that pair alone. This is a valid choice before standardization, since hits and free choices transform exactly under changes of coordinates by Lemma~\ref{lem:harp-turn}. Theorem~\ref{thm:schedule-band} applies for every such choice, allowing new preferred coordinates but using the same final Band. After the exchange the two free triples intersect in just one color, whereas the checked mask $5$ requires an intersection of size two. A change of coordinates preserves this size, a contradiction.
+
+Take a hit for $R_x\cup\{f\}$. The predicate \code{pay} requires this triple in $M_y$ and a zero \code{wall} mask. If a narrow color at $x$ also belonged to $M_y$, the three consecutive colors consisting of it and the two wide colors would all have the same contact sign, by the two adjacent wall tests. Their sectors have total width greater than a semicircle, since the remaining sector is shorter than a semicircle. They cannot all fit in the half-plane for that sign. Hence $M_x\cap M_y=R_x$.
+
+At a crown $y$ the hit test in \code{knots.rs} gives $P_y=R_x$ and $R_y=J_x$, as required for a crystal with shaft $y$. In particular the triple is legal there. If $y$ is of type T, its triple is live. At type S, \code{pay} specifically excludes containment of the blocker in the triple, so again it is live. In these two cases only $x$ can initiate the activity required by \code{pay} and its two letters must differ. In the interior of an arc in both wide colors, every nearby regular reading would be $R_x$, precluding the switch.
+\end{proof}
+
+\begin{lemma}[Intrinsic test]\label{lem:knots-intrinsic}
+A diagonal $d$ at a crown $x$ is wide if and only if some $y\in S(x)$ satisfies one of the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The point $y$ is not a crown, $d$ is live there and $y$ is not interior to any arc of $S(x)$ in both colors of $d$.
+\item The point $y$ is a crown with $d$ also a diagonal there, and neither heat bit at $x$ in this tie is set.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A common pair that is a diagonal at both crowns forces a crystal by Lemma~\ref{lem:knots-ties}. The heat rule in Section~\ref{sec:pipes} then depends only on accumulation of regular readings at the two offsets by one angular unit. In \code{knots.rs} the heat mask is checked to be $3$ at the shaft and $0$ at the other end. Thus (ii) detects exactly the wide end of such a shared diagonal. Lemma~\ref{lem:knots-hit} supplies a witness of type (i) or (ii) for the wide diagonal. For $d=P_x$, condition (i) would put $y$ on a narrow arc by Lemma~\ref{lem:knots-arc-rule}, and in its interior because the endpoints are crowns. This is impossible.
+\end{proof}
+
+The two diagonals are therefore intrinsic, and so are the narrow arcs by their description as closures in Lemma~\ref{lem:knots-arcs}. In particular the chains and their signs can now be studied entirely in terms of the cover.

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.HasseWeil",
+  "solution_module": "OAI.NumberTheory.Langlands.Challenges.HasseWeil",
+  "theorem_names": [
+    "OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

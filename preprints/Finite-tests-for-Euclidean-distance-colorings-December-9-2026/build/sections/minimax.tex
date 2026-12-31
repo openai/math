@@ -1,0 +1,138 @@
+\section{Random colorings and invariant means}\label{sec:minimax}
+
+Gwyn and Stavrianos asked how well one can control the probability
+of agreement when an adversary chooses the edge
+\cite{GwynStavrianos}. We use the numbering of their preprint.
+On any graph the player chooses a law on colorings to minimize the
+worst agreement probability over edges. On the plane we can also
+ask for the infimum when the player chooses one coloring and moves
+it by a random isometry using a prescribed invariant mean. Both
+values on the unit-distance graph of the plane equal the measurable
+optimum $B_k(\delta_1)$.
+
+Fix $k\ge1$. Let $G=(V,E)$ be any graph with at least one edge and put
+$\mathcal C=\{1,\ldots,k\}^V$. For $e=xy$ write
+$H_e=\{c\in\mathcal C:c(x)=c(y)\}$.
+As in \cite[Definitions~2.3, 3.1 and 3.3]{GwynStavrianos},
+allow all finitely additive probabilities $P$ on the power set of
+$\mathcal C$. For the adversary allow nonnegative weights $w_e$ with
+$\sum_{e\in E} w_e=1$.
+
+\begin{proposition}\label{prop:minimax}
+For every such graph,
+\[
+ \min_P\sup_{e\in E}P(H_e)
+    =\sup_w\inf_{c\in\mathcal C}
+      \sum_{e\in E} w_e\mathbf 1_{H_e}(c).
+\]
+The supremum on the right is unchanged if we require $w$ to have
+finite support.
+\end{proposition}
+
+The proposition gives the equality in Conjecture~3.8 of
+\cite{GwynStavrianos} by a standard
+compact minimax argument \cite[Section~4]{Sion}. We give the short
+reduction to finite graphs.
+
+\begin{proof}
+Let $q$ be the supremum on the right over finitely supported weights.
+Truncating any weights to a finite set of mass $1-\eta>0$ and
+renormalizing changes the cost by at most $\eta$ for every coloring.
+Indeed, for $\eta>0$ the original cost is the weighted average of
+the two conditional costs in $[0,1]$. We can make $\eta$ arbitrarily
+small by the definition of the sum over $E$, so the unrestricted
+supremum is also $q$. Averaging each finite weighted cost under $P$
+gives $q\le\sup_e P(H_e)$ upon taking the supremum over weights.
+
+For a finite nonempty $J\subseteq E$, finite minimax on $J$ and the
+colorings of its endpoints gives a random coloring with
+$P(H_e)\le q$ for all $e\in J$
+\cite[Theorem~3.7]{GwynStavrianos}.
+Extend each coloring arbitrarily to $V$. The space of finitely
+additive probabilities is a closed subset of the compact cube
+$[0,1]^{\mathcal P(\mathcal C)}$. Each edge inequality is closed
+there, so the finite intersection property gives a single $P$
+satisfying them all.
+\end{proof}
+
+The plane isometry group admits a left-invariant mean on all bounded
+functions. Indeed, the abelian translation group is a normal subgroup
+with quotient $O(2)$, which itself has an abelian subgroup of index
+two \cite[Theorem~G.2.1 and Proposition~G.2.2(ii)]{Bekka2008}.
+
+\begin{corollary}\label{cor:minimax-plane}
+Let $G$ be the unit-distance graph of the plane. For every normalized
+finitely additive left-invariant measure $\mu$ on all subsets of the
+Euclidean isometry group, both values in Proposition~\ref{prop:minimax}
+equal
+\[
+  \inf_{c\in\mathcal C}
+   \mu\{T:c(T^{-1}0)=c(T^{-1}e_1)\}
+       =B_k(\delta_1),\qquad e_1=(1,0).
+\]
+The infimum here allows arbitrary color classes.
+\end{corollary}
+
+\begin{proof}
+Write $q$ for the common value in Proposition~\ref{prop:minimax}.
+Every coloring of finitely many vertices extends to the plane, and
+we can combine the two orientations of each edge. Hence the finite
+weights give exactly the tests in Theorem~\ref{thm:defect-finite}
+for the full palette and unit length. Thus $q=B_k(\delta_1)$.
+For fixed $c$, pushing $\mu$ forward by $T\mapsto c\circ T^{-1}$
+gives a finitely additive probability on all subsets of $\mathcal C$.
+Left invariance and transitivity on edges give the same agreement
+probability on every edge. Hence this probability is at least $q$,
+as in the finite-graph bound of
+\cite[Lemma~2.10]{GwynStavrianos}.
+
+For the reverse bound take a periodic grid coloring from
+Proposition~\ref{prop:defect-periodic}, with period lattice $\Lambda$.
+We verify the periodic averaging formula of
+\cite[Theorem~2.22]{GwynStavrianos} in this case.
+Write $T^{-1}x=t+Rx$ and reduce $t$ modulo $\Lambda$.
+The resulting mean on $(\mathbb R^2/\Lambda)\times O(2)$ is invariant
+under $(t,R)\mapsto(t+Ra,RS)$ for every translation vector $a$ and
+orthogonal matrix $S$, by right invariance after inversion.
+
+On continuous functions this mean agrees with normalized area times
+Haar probability. Indeed, average the displayed transformations over
+$a$ uniform in a disk of radius $L$ about zero and $S$ independently
+Haar distributed. For fixed $L$ the integrand is jointly continuous
+in $(t,R,a,S)$ on a compact set. Thus the average is a uniform limit
+of finite weighted averages and its mean is unchanged.
+The variables $Ra$ and $RS$ are still independent with
+the same laws. As $L\to\infty$ the averages converge uniformly to
+the product integral, since period cells meeting the boundary of
+any translated disk occupy a negligible fraction of its area.
+
+The agreement event $c(t)=c(t+Re_1)$ has boundary of product measure
+zero, since a boundary point must put at least one endpoint on a grid
+line. Continuous upper and lower approximations therefore give its
+mean as the ordinary periodic needle probability. Taking the infimum
+over these grid colorings proves the result.
+\end{proof}
+
+\paragraph{An optimal random Borel coloring.}
+The minimum over random colorings of the plane can be realized on a
+countably additive probability space, with a jointly Borel
+map $(x,\omega)\mapsto c_\omega(x)$ and
+\[
+  \Pr\{c_\omega(x)=c_\omega(y)\}=B_k(\delta_1)
+               \qquad\text{for every }|x-y|=1 .
+\]
+Indeed, use the full palette, $u=1$ and the single length one in the proof
+of Lemma~\ref{lem:ring-defect}, over the field of constructible reals.
+The finite test values converge to $B_k(\delta_1)$ by the proof of
+Theorem~\ref{thm:defect-finite}. Thus a limiting invariant law of the
+empirical minimizers has this agreement probability at $0,1$.
+The independent cell sampling in Lemma~\ref{lem:ring-defect} transfers
+it to every unit edge by \eqref{eq:projection-pair}.
+
+This construction gives a countably additive law on the cylinder
+$\sigma$-algebra. Its finite-dimensional probabilities extend to a
+finitely additive law on all subsets of $\mathcal C$ concentrated on
+Borel colorings. Indeed, for any finite list of vertices we can match
+their joint law by a finite mixture of sample colorings, choosing one
+sample for each pattern of positive probability. Apply the same compact
+cube argument as in Proposition~\ref{prop:minimax}.

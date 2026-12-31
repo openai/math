@@ -1,0 +1,301 @@
+\section{Successive projections in higher dimensions}\label{sec:dimensions}
+
+The finite tests for label rewards work in every dimension $d\ge2$.
+We shall apply the planar projection successively in the coordinate
+planes $(1,2),(2,3),\ldots,(d-1,d)$. Before each projection we average
+over rotations of its plane. That average can destroy continuity
+along the axis shared with the preceding plane. The projection
+restores continuity on both current axes, and all subsequent steps
+preserve it on the axis we leave behind. At the same time we shall
+retain the exclusions in a dense set of directions.
+
+For finite lists of distances with rational squares in $d\ge4$,
+Davies~\cite[Theorem~1.1]{Davies} proved the transfer of colorability
+and the independence density formula, with rational witnesses for
+$d\ge5$. For unit distance in three dimensions, Koshelev, Kupavskii
+and Voronov~\cite[Theorem~1.1 and Section~4.3]{KKV} applied planar
+rigidity to horizontal translations, keeping track of the vertical
+displacement as well. We use this observation at each projection.
+
+Use the compact label space $M$, vacancy convention $N=M\sqcup\{*\}$,
+relations $R_r$, reward $w$ and tests $S,F$ of
+Section~\ref{sec:targets}. Define $m(P)$ on finite subsets of $F^d$
+by the same rule, and use axis-parallel cubes for upper Banach
+averages. A sequence of finite nonempty sets $X_n\subset F^d$ is
+\emph{additive F\o lner} if
+$|(X_n+z)\mathbin{\triangle} X_n|/|X_n|\to0$ for every $z\in F^d$.
+
+\begin{theorem}\label{thm:dimensions}
+For $d\ge2$, the conclusions of Theorem~\ref{thm:targets-reward}
+hold in $\mathbb R^d$ with finite tests in $F^d$ and with any
+additive F\o lner sequence $(X_n)$ in $F^d$. In particular, for
+$k,D,D_0,F$ as in Theorem~\ref{thm:main} and every such sequence,
+\[
+ A_{k,d}(\overline D_+)=A_{k,d}(D)
+ =\inf_{\substack{\varnothing\ne P\subset F^d\\ |P|<\infty}}
+       a_k(P,D_0)
+ =\lim_n a_k(X_n,D_0).
+\]
+Theorem~\ref{thm:regular} on local constancy on a dense open set
+also holds with $F^d$ and $\mathbb R^d$ in place of the two planes,
+for arbitrary sets $D_{ij}\subset(0,\infty)$.
+\end{theorem}
+
+Even for $d=2$ no rotation condition on the finite sets $X_n$ is
+needed here. The limiting law obtained by averaging translations
+already has the same exclusions in every direction at each tested
+length. This allows us to average rotations afterwards.
+
+\subsection{Keeping the exclusions}
+
+For the comparison over the ring $O$ of Section~\ref{sec:spectral},
+take standard parts coordinatewise on $O^d$ and compute lengths in $L$.
+As in the plane, $\rho(|z|)=|\rho(z)|$.
+
+\begin{lemma}\label{lem:dimensions-ring}
+Let $d\ge2$ and let $c$ be a random labeling of $O^d$ by $N$ with
+translation-invariant law. For each pair $U,V$ in the countable base
+of $M$, suppose there is a list $\mathcal L_{UV}$ of positive
+lengths in $O$ with positive standard parts dense in $D(U,V)$.
+Suppose further that
+\begin{equation}\label{eq:dimensions-null}
+ \Pr\{c(0)\in U,\ c(z)\in V\}=0 \qquad (z\in O^d,\ |z|=r)
+\end{equation}
+for every $U,V$ and $r\in\mathcal L_{UV}$. Then there is a Borel
+labeling of $\mathbb R^d$
+admissible for the closures whose centered cube averages of the
+reward converge to a value at least $\mathbb E w(c(0))$.
+If $c(0)$ is almost surely occupied, there is
+also a Lebesgue measurable labeling admissible for the closures
+without vacancies.
+\end{lemma}
+
+\begin{proof}
+Replace each label by its point mass. We work with translation-invariant
+laws on $\mathcal P(N)^{O^d}$, writing $p_z$ for the coordinate at $z$
+and $T_z$ for the shift on functions as in Lemma~\ref{lem:projection}.
+We keep the mean measure $\mathbb E p_0$ fixed. For a listed test the
+quantity required to vanish is
+\[
+                  \mathbb E[p_0(U)p_z(V)] .
+\]
+The zero condition passes to weak limits of laws. Indeed, $U,V$
+are open in $N$ since the vacancy is isolated, so the integrand
+is nonnegative and lower semicontinuous. For $\phi\in C(N;\mathbb C)$
+put $f_\phi(p)=\int\phi\,dp_0$. Under a law $\mu$ we measure the change
+along the $i$th coordinate axis by
+\[
+ C_i(\mu,t,\phi)=\|T_{te_i}f_\phi-f_\phi\|_{L^2(\mu)}^2
+ \qquad(t\in O).
+\]
+By continuity on this axis we mean that $C_i(\mu,t,\phi)\to0$
+as $|\rho(t)|\to0$, for every $\phi$. This includes constant
+sequences with $\rho(t)=0$.
+
+At step $j=1,\ldots,d-1$, use the plane of coordinates $j,j+1$.
+We enter the step with the following two properties.
+\begin{enumerate}[nosep]
+\item We have continuity on every axis $i<j$.
+\item For every $U,V$ and $r\in\mathcal L_{UV}$ we have
+$\mathbb E[p_0(U)p_z(V)]=0$ whenever
+\[
+           |z|=r,\qquad \rho(z_i)\ne0\quad(1\le i<j).
+\]
+\end{enumerate}
+Initially the first condition is vacuous and the second follows
+from~\eqref{eq:dimensions-null}. We will advance both conditions
+from $i<j$ to $i\le j$.
+
+\paragraph{Averaging.}
+Starting from the current law $\mu$, average the law of $(p_{uz})_z$
+over a F\o lner sequence of the abelian group $K$, acting in the indicated
+plane and fixing the other coordinates. Take a weak subsequential
+limit $\nu$. As in Lemma~\ref{lem:rectangles}
+the limit is $K$-invariant. It is translation-invariant since each
+rotated law is, and the mean at the origin is unchanged. The zero
+conditions above persist because the rotations preserve lengths and
+the first $j-1$ coordinates. For $i<j$ we have
+$C_i(\nu,t,\phi)=C_i(\mu,t,\phi)$ for every fixed $t$.
+Indeed, the integrand is a bounded continuous function of the measures
+at $0$ and $te_i$. Both sites are fixed by all the rotations, so the
+equality passes to the weak limit. For $j>1$ the preceding projection
+also gave continuity on axis $j$. The average can destroy this
+continuity, as Example~\ref{ex:dimensions-axis} below illustrates.
+
+\paragraph{Projection.}
+On $L^2(\nu)$ let $P$ project onto the vectors continuous for
+translations in this plane through standard part. The plane shifts
+and rotations act by measure-preserving transformations with
+$V_uT_aV_u^{-1}=T_{ua}$ for shifts $a$ in the plane.
+Thus the continuous-factor argument of Lemma~\ref{lem:projection}
+applies to this restricted action. The projection $P$ is conditional
+expectation onto the factor with spectral support in $C$. It commutes
+with the plane rotations and with all translations, since the latter
+commute with the plane shifts.
+Replace $p_z$ by the random probability $q_z$ given by
+\[
+               \int\phi\,dq_z=T_zP f_\phi .
+\]
+Indeed one can form $q_0$ by conditional expectation on a countable
+dense space of tests as in Lemma~\ref{lem:projection}, then translate
+it to all the countably many sites. The law $\mu'$ of $q$ is
+translation-invariant and has the same mean measure. Continuity holds
+on both axes of the plane by the definition of $P$. For $i<j$ we have
+\[
+ C_i(\mu',t,\phi)
+ =\|P(T_{te_i}f_\phi-f_\phi)\|_{L^2(\nu)}^2
+ \le C_i(\nu,t,\phi)=C_i(\mu,t,\phi).
+\]
+This proves continuity on every earlier axis as well.
+
+The projection preserves more than the required zeros. For any
+$z\in O^d$, write $z=a+b$ with $a$ in this plane and $b$ in the
+complementary coordinates. Relative to the \emph{averaged} law
+$\nu$, we claim the identity of measures
+\begin{equation}\label{eq:dimensions-projection}
+       \mathbb E_\nu[q_0\otimes q_z]=\mathbb E_\nu[p_0\otimes p_z]
+                     \qquad(\rho(a)\ne0).
+\end{equation}
+Put $h_\phi=(1-P)f_\phi$. Both $h_\phi$ and $T_bh_\theta$ are
+fixed by plane rotations and orthogonal to the continuous subspace.
+Here it matters that the rotations fix $b$. For any complex linear
+combination $v$ of these two vectors, its spectral measure for the
+plane shifts is $K$-invariant and gives $C$ mass zero.
+Applying Theorem~\ref{thm:rigidity} after normalization when the
+measure is nonzero gives $\langle T_av,v\rangle=0$ for $\rho(a)\ne0$.
+Expanding at $v=h_\phi+T_bh_\theta$ and at $v=h_\phi+iT_bh_\theta$
+gives $\langle T_aT_bh_\theta,h_\phi\rangle=0$ by polarization,
+as in Lemma~\ref{lem:projection}. The two terms mixing the range
+and kernel of $P$ vanish since $P$ commutes with $T_z$. Thus
+\[
+ \langle T_z f_\theta,f_\phi\rangle
+ =\langle T_zP f_\theta,P f_\phi\rangle.
+\]
+This proves \eqref{eq:dimensions-projection} on the products
+$\overline\phi\otimes\theta$, hence as an identity of measures.
+At a listed length we retain the zeros whenever each of the first
+$j$ coordinates has nonzero standard part, since $\rho(z_j)\ne0$
+ensures $\rho(a)\ne0$. Taking $\mu'$ as the next law of $p$ completes
+the induction.
+
+\paragraph{Passing to real points.}
+After the last step all axes have continuity. The inequality
+\[
+  \|T_zf_\phi-f_\phi\|_2
+       \le \sum_{i=1}^d\|T_{z_i e_i}f_\phi-f_\phi\|_2
+\]
+gives joint continuity through standard part. Thus every $f_\phi$
+belongs to the closed subspace of vectors continuous under the full
+translation group through $\rho$, as does every translate by
+commutativity. On this subspace the shifts extend by density to a
+strongly continuous unitary action $R_x$ for $x\in\mathbb R^d$, as in
+Lemma~\ref{lem:projection}. Its Borel realization argument, using
+only translations, gives a jointly Borel field $\widetilde p_x$
+representing these observables. For every fixed $x\in\mathbb R^d$
+and $z\in O^d$ we have
+\[
+ \mathbb E\widetilde p_x=\mathbb E p_0,\qquad
+ \mathbb E[\widetilde p_x\otimes\widetilde p_{x+\rho(z)}]
+      =\mathbb E[p_0\otimes p_z],
+\]
+by taking means and inner products for the final law. The field has
+translation-invariant finite-dimensional laws. Indeed this holds for
+shifts by $\rho(O^d)$, and the $L^2$ continuity of every observable
+extends the assertion to real shifts, as in Lemma~\ref{lem:projection}.
+
+The zeros for each listed $r$ now hold when the first $d-1$
+coordinates have nonzero standard part. In particular we may take
+$z=ru$ for any rational unit vector $u$ with all coordinates nonzero.
+These directions are dense on the sphere by stereographic
+parametrization with rational parameters. Thus the displacements
+$\rho(r)u$ give countable dense tests for the required exclusions.
+
+Select $s(\widetilde p_x)$ as in Lemma~\ref{lem:targets-selection}.
+Its reward is stationary. By Lemma~\ref{lem:targets-centered} the
+centered averages converge almost surely to a variable $W$ with
+\[
+   \mathbb E W=\mathbb E w(s(\widetilde p_0))
+      \ \ge\ \mathbb E\int w\,d\widetilde p_0
+      =\mathbb E w(c(0)).
+\]
+For each forbidden $U\times V$, a selected pair in the rectangle
+would require both open sets to have positive mass. The zero product
+identity and Fubini therefore give all the countably many null tests
+almost surely. If $c(0)$ is almost surely occupied, the mean identity
+gives $\widetilde p_x(\{*\})=0$ almost surely at each fixed $x$.
+Since $*$ is isolated, the selection is then occupied almost
+everywhere for almost every sample by Fubini.
+
+Choose a sample satisfying all these conclusions with
+$W\ge\mathbb E W$. As in Lemma~\ref{lem:targets-selection}, keeping
+only labels that agree with their density values gives the Borel
+conclusion without changing any integrals. In the full-occupancy
+case replace any remaining vacancies by one fixed label in $M$.
+This null change preserves all the null tests, so
+Lemma~\ref{lem:repair} with target $M$ gives the full labeling.
+\end{proof}
+
+In particular, if a translation-invariant partial $k$-coloring on
+$O^d$ almost surely avoids every listed length and the standard parts
+of those lengths are dense in $D$, the occupancy probability at zero
+is at most $A_{k,d}(D)$. Use unit reward on the $k$ colors and the
+same list for each forbidden diagonal pair.
+
+\begin{example}[Loss of continuity on the shared axis]\label{ex:dimensions-axis}
+On $F^3$ take independent fair bits $\xi_t$ indexed by $t\in F$,
+and label $z$ by $\xi_{z_3}$, with no exclusions. The law is
+translation-invariant. The first rotation average and projection
+leave it unchanged, since the labels are constant on each horizontal
+plane. At the second average, for fixed $t\in F\setminus\{0\}$, the labels
+at $0$ and $te_2$ are independent under every rotated law except
+those for $\pm1$, since all other rotations in the plane of axes $2,3$
+send $te_2$ to a point with nonzero third coordinate.
+The two exceptional rotations have vanishing weight
+along a F\o lner sequence in the infinite group $K$. Thus for the
+indicator $\phi$ of label one, $C_2(\nu,t,\phi)=1/2$ for every
+$t\ne0$ in the averaged limit. The second projection restores
+continuity on this axis.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimensions}]
+The translation bound of Theorem~\ref{thm:targets-reward} uses the
+volume ratio $(1+R/L)^d$ and gives the same upper bound by each
+$m(P)$. For the reverse bound take $O=F$. Extend maximizers on $X_n$
+by vacancies and translate by a uniform element of $X_n$. Along a
+subsequence realizing the upper limit of their rewards take a further
+subsequence along which the laws converge. The additive F\o lner
+property gives translation invariance. All constraints at lengths in
+$S$ hold in the limit by closedness, and the mean reward is $\limsup_n m(X_n)$.
+Lemma~\ref{lem:dimensions-ring} applies with lists $S\cap D(U,V)$.
+The resulting Borel partial labeling is admissible for the closures.
+Its centered reward limit is at least $\limsup_n m(X_n)$ and its
+upper Banach average is at most $\inf_P m(P)$. Since every $m(X_n)$
+is at least this infimum, we have equality and attainment.
+
+For unit reward, optimum one means that the limiting law has no
+vacancy at the origin. The lemma then gives a full Lebesgue measurable
+labeling admissible for the closures. This implies a full labeling
+for the original relations, which restricts to $F^d$ and hence to
+every finite test at the lengths in $S$. Full occupancy on every
+finite test gives optimum one. Taking the target $K_k$ gives the
+displayed formula, since the maximizer is admissible also for the
+closure distances.
+
+The full-labeling conclusion just proved supplies the initial field
+for the proof of Theorem~\ref{thm:regular} in $\mathbb R^d$. Use
+spherical averages in that proof.
+At every nonparallel pair the map $(u,v)\mapsto ru+sv$ from two
+unit spheres has full rank, since the two tangent hyperplanes span
+$\mathbb R^d$. Outside the null set of parallel pairs we may therefore
+use the sum as the first $d$ local coordinates. Integrating in the
+remaining $d-2$ coordinates gives absolute continuity by Fubini,
+hence an $L^1$ density for the double average.
+This is the only dimension-dependent analytic input to that proof.
+Open arcs are replaced by open spherical patches, and the final
+density-point repair applies as above. In particular, the transfer of
+mass to a single label $j$ needs only a lower bound for $D_{jj}^0$
+when its support is nonempty. The same $L^2$ overlap argument supplies
+that bound in every dimension. This proves the assertion for all
+pairwise lists. Taking $D_{ii}=D$ and the off-diagonal lists empty
+completes the proof of Theorem~\ref{thm:main}.
+\end{proof}

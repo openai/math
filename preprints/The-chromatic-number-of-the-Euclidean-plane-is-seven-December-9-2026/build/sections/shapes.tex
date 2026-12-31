@@ -1,0 +1,274 @@
+\section{Squares as paths and cycles of constraints}\label{sec:shapes}
+
+The Band assigns a Voice to each node and a Choir to each active edge.
+On a square, two incident active edges must agree on the Voice at
+their common corner. They must also induce the same change from
+corner coordinates to preferred coordinates there. In \code{shapes.rs}
+we express these agreements as equality of consecutive endpoint
+values along a path or cycle. We will use the resulting assignments
+both to test square records and to restrict the rows of Links.
+
+\subsection{From a square record to a Shape}\label{sub:shapes-bars}
+
+Assume the Band invariant of Definition~\ref{def:band-invariant}. Fix an actual
+square and a record representing it in the Band's square coverage,
+choosing the root, axes and coordinates accordingly. The reached
+corners are the component of the root under active square edges
+(Section~\ref{sec:pipes}). We use the abstract four corners even
+for a degenerate rhombus. Orient the edges by the order \code{ROUND},
+\[
+                     0\longrightarrow 1\longrightarrow 3
+                     \longrightarrow 2\longrightarrow 0.
+\]
+The active edges in this component form a path, possibly empty, or
+the full cycle. To put a path in order, \code{shapes} rotates the
+list at the break between consecutive edges if there is such a break.
+
+A \emph{Bar} is one of these oriented edges with a choice of Choir
+index \code{id} and a list \code{v} of possible \emph{Maps}. The
+Choir must have the spine of the edge. A Map records
+\begin{itemize}
+\item the side $r$ at the source of the Bar,
+\item the Ray index $x$ in that Choir for the outgoing direction
+of the other axis at the source, and
+\item the two coordinate maps $g_0,g_1$ from the respective corners
+to their side coordinates.
+\end{itemize}
+The other-axis direction is the same at the two ends of this Bar.
+A \emph{Shape} consists of the square index and the ordered list of
+Bars, each with nonempty Map list. For each edge the procedure tries
+every Choir with the required spine index, including any copies
+created by a fork. It obtains the Maps by calling \code{bar} and
+looking up the resulting Rays by binary search in the Choir's sorted
+list. It extends every partial list of Bars by every available choice.
+
+By Lemma~\ref{lem:book-rays}, \code{bar} includes the designated spine
+view of the actual edge, and the Band invariant supplies the Ray in
+its designated Choir. Consequently some Shape uses the designated
+Choir at every Bar, and on each Bar we can choose the Map of this
+view. For an edgeless square we have the empty list of Bars.
+
+\subsection{Frames, postings and Chords}\label{sub:shapes-chords}
+
+We want to choose one Map per Bar and one Link per layer of that
+Bar's Choir. Every chosen Link must allow the Map's Ray. On a split
+Bar both Links must use the same Map. At a shared corner the incident
+Bars must yield the same Voice and the same coordinate change. The two index tables of \code{Quire} let us
+express these conditions and record which row bits a choice uses.
+
+At a corner $X$ the square record already specifies a map $C_X$
+from corner to square coordinates (Section~\ref{sec:book}). We need
+a second map $h$, from corner to \emph{preferred} coordinates.
+We call the Port $(i,h)$ consisting of the Voice index and this
+second map a \emph{frame} in the constraint graph. Since both coordinate systems standardize
+the same signature, $h$ belongs to its stabilizer. The table
+\code{frame} numbers all such Ports globally by concatenating the
+stabilizers in Voice order. The inverse index is the offset
+\code{base} of the Voice plus the position \code{code} of the group
+element in the stabilizer of its type.
+
+For each layer of each Choir a \code{Roll} numbers the
+\emph{postings}
+\[
+              (x,L)\qquad\text{with } x\in R(L),
+\]
+where $x$ is a Ray index and $L$ a Link index in the layer, with
+row $R(L)$ as in Section~\ref{sec:chordal}. The code counts the
+Links containing each Ray and uses prefix sums to give the Ray
+a consecutive range \code{span} of posting numbers $t$. A second
+pass fills the Link numbers \code{col} in those ranges, once per
+set row bit. For the Shape and Maps of an actual square chosen
+above, the Ray of each Map has a posting with the designated Link
+in each layer of its Choir.
+
+For a Shape, \code{Poly.build} constructs a path or cycle by
+subdividing each Bar with a split Choir once. This gives $k$ edges,
+one for each joined Bar and two for each split Bar. At each corner
+the possible values are frames. At an inserted vertex the possible
+values are the Map indices for its Bar. Equality at that vertex
+enforces the common choice of Map.
+
+For each of the $k$ edges the list \code{edges} contains choices
+called \emph{Chords}. A Chord has an initial value $a$, a terminal
+value $b$, and a Post (field \code{post}) giving its Bar, layer, Map index
+$m$ and posting number $t$. To construct it, fix a Map and a layer
+and enumerate the postings in the span of the Map's Ray. For each
+posting let the corresponding Link have Ports $(i_j,h_j)$ on the
+participating sides $j$. Its frame on such a side is
+\[
+                         (i_j,h_jg_j),
+\]
+since $g_j$ takes corner coordinates to side coordinates and $h_j$
+takes side coordinates to preferred coordinates. For a joined
+Choir we use the frame on side $r$ as $a$ and that on side $1-r$
+as $b$. For a split Choir the layer on side $r$ gives a Chord from
+its frame to $m$, and the other layer one from $m$ to its frame.
+On a split Bar the first Chord comes from the source side, whose
+layer number $r$ can vary with the Map.
+Figure~\ref{fig:shapes-subdivision} shows both cases.
+
+An \emph{assignment} chooses one Chord per edge with matching values
+at every shared vertex. We retain the Post of each Chord, since
+Chords with equal endpoints can use different row bits.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  frame/.style={draw=navy,thick,fill=mist,rounded corners=2pt,
+                minimum width=12mm,minimum height=7mm},
+  choice/.style={draw=teal,thick,circle,minimum size=7mm},
+  chord arrow/.style={->,thick,draw=navy},
+  chord tag/.style={midway,above,font=\small}]
+  \node[anchor=east] at (-.95,1.4) {Joined};
+  \node[anchor=east] at (-.95,0) {Split};
+  \node[frame] (a) at (0,1.4) {$F_X$};
+  \node[frame] (b) at (7.6,1.4) {$F_Y$};
+  \draw[chord arrow] (a) -- node[chord tag] {Map $m$, posting $t$} (b);
+  \node[frame] (c) at (0,0) {$F_X$};
+  \node[choice] (d) at (3.8,0) {$m$};
+  \node[frame] (e) at (7.6,0) {$F_Y$};
+  \draw[chord arrow] (c) -- node[chord tag] {posting $t_r$} (d);
+  \draw[chord arrow] (d) -- node[chord tag] {posting $t_{1-r}$} (e);
+\end{tikzpicture}
+\caption{A Bar from $X$ to $Y$ for a fixed Map $m$ with source side
+$r$. Each arrow is a Chord. A joined Link supplies both frames
+$F_X,F_Y$. In the split case, matching at $m$ forces the postings
+$t_r,t_{1-r}$ to use the same Ray, each with a Link in its own layer.}
+\label{fig:shapes-subdivision}
+\end{figure}
+
+Each corner uses a local numbering of frames, shared by all Chords
+incident there. The \code{Domain} stores global numbers in \code{key}
+with inverse \code{lookup}. When the workspace is reused, the
+procedure clears the inverse entries corresponding to the old keys
+and empties the Chord lists. The size \code{n} at each corner is
+taken after all its frames have been entered. At an inserted vertex
+it is the length of the Map list. A cycle has at most eight edges
+and a path at most six, so in either case the eight entries available
+for vertex sizes suffice.
+
+\begin{lemma}[Designated assignment]\label{lem:shapes-assignment}
+For every actual square represented in the coverage, the Shape and
+Maps obtained from its designated spine views and Choirs admit a
+choice of one Chord per edge using the designated Links. The Chords
+agree at every common vertex, including the closing vertex of a cycle.
+\end{lemma}
+\begin{proof}
+Choose in each layer the posting of the Map's Ray with the designated
+Link. The construction includes these Chords. At an inserted vertex
+we used the same Map on both sides. At a corner the two compositions
+give the same frame because the node has a single designated Voice
+and preferred coordinate system, and both compositions start in the
+same corner coordinates. If a degenerate square repeats a physical
+node or edge, we use its fixed designation at every occurrence.
+The edgeless case has the empty assignment.
+\end{proof}
+
+\subsection{Exact propagation along the path or cycle}\label{sub:shapes-trim}
+
+We can test whether a single Chord extends to a whole assignment
+by propagation on a path. For a cycle we cut at one vertex and keep
+track of its value. This is an instance of the use of acyclic
+constraint graphs for propagation \cite{DechterPearl}.
+
+\begin{lemma}[Trimming]\label{lem:shapes-trim}
+For a \code{Poly} with any sublists of its Chords, \code{trim}
+returns true precisely when there is an assignment. On success it
+retains exactly the Chords that occur in at least one assignment.
+\end{lemma}
+\begin{proof}
+An empty path succeeds immediately, and an edge with empty list
+precludes success. Otherwise, for a cycle choose a vertex of smallest
+domain and cut there. Write the vertices of the resulting path as
+$0,\ldots,k$, with $0$ and $k$ two copies of the cut vertex in the
+cycle case. Denote by $E_j$ the Chords from $j$ to $j+1$.
+
+For a cycle give each possible cut value a distinct bit. For an
+ordinary path use one unrestricted bit. Let $F_0(a)$ and $B_k(a)$
+be the sets of bits available at the two ends for value $a$.
+On the cut cycle each contains just the bit of $a$, and on an
+ordinary path every endpoint value receives the unrestricted bit.
+Propagate in the two directions by
+\[
+ F_{j+1}(b)=\bigcup_{e\in E_j:\,b(e)=b} F_j(a(e)),
+ \qquad
+ B_j(a)=\bigcup_{e\in E_j:\,a(e)=a} B_{j+1}(b(e)).
+\]
+By induction $F_j(a)$ gives exactly the bits permitting a matching
+prefix ending at $a$, and $B_j(a)$ gives those permitting a matching
+suffix starting there. Hence a Chord $e\in E_j$ extends precisely if
+\[
+                  F_j(a(e))\cap B_{j+1}(b(e))\ne\varnothing .
+\]
+Indeed a common bit joins the prefix to the suffix through $e$,
+with the same cut value at both ends when the path came from a cycle.
+
+The code processes cut values in batches of $256$, accumulating the
+intersection test by disjunction in \code{ok}. On a path it uses
+all bits of a single batch interchangeably. The index function
+\code{at} implements the cyclic shift to the cut and returns to it
+after $k$ edges. The forward pass stores the prefix masks and the
+reverse pass tests each Chord before moving the suffix mask back
+one vertex. Thus the final filtering keeps exactly the stated
+Chords. When $k>0$, a retained Chord on the first edge is equivalent
+to the existence of an assignment.
+\end{proof}
+
+In particular we may trim after any restriction preserving a
+designated assignment. The exactness here concerns the finite path
+or cycle constraints. Only the forward implication from an actual
+square to an assignment is needed for the geometry.
+
+\subsection{Returning votes to the Band}\label{sub:shapes-voting}
+
+An assignment can certify more than the survival of a square. Each
+Chord in it records a Ray allowed by a Link. A vote for that posting
+sets its flag \code{yes} in the corresponding Roll. The operation
+\code{Quire.apply} deletes the row bits of unvoted postings, then
+calls \code{tidy} on each Choir. To justify this operation we need
+a witness for every required row bit.
+
+\begin{lemma}[Voting]\label{lem:shapes-voting}
+Suppose the Band invariant holds. For each geometric occurrence
+of a square, choose any representative in the coverage and its
+designated assignment from Lemma~\ref{lem:shapes-assignment}.
+For every active edge and every occurring Ray on it, the posting
+of this Ray with the designated Link in each layer occurs in one
+of the chosen assignments. Thus retaining the chosen square records
+and voting for all postings used by these assignments suffices to
+preserve the Band invariant when the votes are applied.
+\end{lemma}
+\begin{proof}
+Fix the edge and an angle giving the Ray. Form a square at one end
+of the edge using the edge direction and this angle. In every
+representative allowed by the coverage, the edge is still a Bar
+of the corresponding Shape, and the other axis there still points
+in the specified direction after transforming coordinates back.
+Indeed, re-rooting and exchanging axes preserve the outward edges
+at corresponding formal corners. The ends of the Bar differ only
+in its own axis bit, so even traversing it from the opposite end
+leaves the other outgoing direction unchanged
+(Lemma~\ref{lem:book-rays}). Lemma~\ref{lem:shapes-assignment} thus
+gives the required posting in every layer. Varying the edge and
+angle accounts for every required row bit. Hence \code{Roll.apply}
+deletes none of them, and \code{tidy} preserves the designations.
+Keeping the squares of the designated assignments ensures square
+coverage as well.
+\end{proof}
+
+Different geometric occurrences represented by the same square
+index can require different assignments and votes. Finding a single
+successful assignment for that index could therefore miss a required
+posting.
+
+The argument allows intermediate row restrictions preserving the
+required bits, provided the posting indices still refer to the same
+Links and Rays when votes are applied. The workers only set atomic
+flags to true and join before the flags are read. Thus we can process
+the squares in parallel. For each square we process \emph{all} its
+Shapes, since different Shapes of one record may supply different
+required votes. We retain the square on any success. One way to
+supply the votes is to preserve every designated assignment during
+the tests and call \code{Poly.vote} on all surviving Chords of
+each successful Shape. Sections~\ref{sec:scope} and~\ref{sec:air}
+use this principle with additional restrictions.

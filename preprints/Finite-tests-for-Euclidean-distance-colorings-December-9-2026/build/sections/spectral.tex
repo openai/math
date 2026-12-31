@@ -1,0 +1,283 @@
+\section{Characters and averages along lines}\label{sec:spectral}
+
+Let $\omega$ be a translation-invariant random coloring of $F^2$,
+where $F\subset\mathbb R$ is a countable subfield closed under
+positive square roots. For a fixed color $c$ the function
+\[
+ z\longmapsto\mathbb P\{\omega(0)=c,\ \omega(z)=c\}
+\]
+is the autocorrelation of the indicator of color $c$ at the origin.
+By the spectral theorem for discrete abelian groups
+\cite[Theorem~D.3.1]{Bekka2008} it is the Fourier transform of a
+finite positive measure on the character group. If the law of $\omega$
+is invariant under the rotations about zero with entries in $F$,
+so is the measure, by Fourier uniqueness. We will show that its
+restriction to the ordinary continuous characters already accounts
+for the entire correlation at every nonzero displacement. This part
+of the correlation extends continuously to the real plane.
+
+We shall need this assertion also for lengths that vary along a sequence.
+In the ordered fields used to encode such sequences, two distinct lengths
+can have the same real limit. We therefore keep track both of exact
+displacements and of their standard parts. In this setting the
+conclusion will hold whenever the length has positive standard part.
+
+\subsection{The plane and its rotations}
+
+Let $L$ be a countable ordered field in which every positive element has a
+square root. Write
+\[
+ O=\{t\in L: |t|\le n\text{ for some }n\in\mathbb N\},
+ \qquad
+ \rho(t)=\sup\{q\in\mathbb Q:q\le t\}\quad(t\in O),
+\]
+where the supremum is taken in $\mathbb R$. The finite elements $O$
+form a subring of $L$. The standard part $\rho$ is a nondecreasing
+ring homomorphism fixing the rationals. Indeed, each finite element
+lies in rational intervals of arbitrarily small positive rational
+length, and their closures in $\mathbb R$ contain its standard part.
+The sums and products of such intervals enclose the corresponding sums
+and products in both fields, with widths tending to zero.
+An element $t\in O$ is a unit precisely when $\rho(t)\ne0$, since this
+is equivalent to $|t|$ being bounded below by a positive rational.
+In the case $L\subset\mathbb R$ with its usual order we simply have
+$O=L$ and $\rho(t)=t$.
+
+Extend $\rho$ coordinatewise to the plane $E=O[i]$, and put
+\[
+ \mathfrak m=\ker(\rho:E\longrightarrow\mathbb C),\qquad
+ K=\{u\in L[i]:u\bar u=1\}.
+\]
+We write $|z|=\sqrt{z\bar z}$ in $L[i]$. For $z\in E$ this lies in $O$
+and $\rho(|z|)=|\rho(z)|$ by taking squares. The units of $E$ are
+exactly the elements outside $\mathfrak m$, by the formula
+$z^{-1}=\bar z/|z|^2$. Every element of $K$ lies in $E$, and
+$\rho(K)$ is dense in $S^1$ since it contains the rational rotations
+$(1+it)/(1-it)$ for $t\in\mathbb Q$.
+
+The countable abelian group $K$ acts by multiplication on $E$. It acts
+transitively on each circle about zero of positive radius in $O$.
+Indeed, for two points of equal nonzero modulus their quotient, formed
+in $L[i]$, belongs to $K$ even if both points belong to $\mathfrak m$.
+The square map on $K$ is onto. For $u\in K$ with $u\ne-1$ use
+$(1+u)/|1+u|$, whose square is $(1+u)/(1+\bar u)=u$, and for $-1$
+use $i$.
+
+\subsection{The spectral assertion}
+
+Take the additive group of $E$ with the discrete topology. Its dual
+\[
+ X=\widehat{E_{\mathrm{disc}}}
+   =\{\gamma:E\longrightarrow S^1:\gamma(z+w)=\gamma(z)\gamma(w)\}
+\]
+is a compact metrizable group in the topology of pointwise convergence,
+being closed in a countable product of circles. Write its operation
+additively, so $(\gamma+\eta)(z)=\gamma(z)\eta(z)$. For $a,z\in E$
+and $u\in K$ set
+\[
+ (a\gamma)(z)=\gamma(az),\qquad
+ \psi_z(\gamma)=\gamma(z),\qquad U_u f(\gamma)=f(u\gamma).
+\]
+For a finite Borel measure $\nu$ on $X$ we use the Fourier convention
+\[
+ \widehat\nu(z)=\int_X\psi_z\,d\nu.
+\]
+These values determine $\nu$, since the linear span of the $\psi_z$
+is a self-adjoint unital algebra separating points of $X$.
+
+To express continuity in the plane, give $E$ the pseudometric
+$(z,w)\mapsto|\rho(z-w)|$. The characters continuous for this
+pseudometric form the subgroup
+\[
+ C=j(\mathbb R^2),\qquad
+ j(\xi)(z)=\exp\bigl(i\xi\cdot\rho(z)\bigr),
+\]
+where we identify $\mathbb C$ with $\mathbb R^2$. Indeed, such a
+character is trivial on $\mathfrak m$ and descends to a continuous
+character on the dense subgroup $\rho(E)$. By uniform continuity it
+extends to $\mathbb R^2$, whose characters are the ordinary exponentials.
+The map $j$ is a continuous injection by density. Its restrictions to
+closed balls are homeomorphisms onto compact sets, so $C$ is Borel
+and $j^{-1}$ is Borel on $C$. Each unit $a$ of $E$ acts on $X$ by an
+automorphism preserving $C$. In frequency coordinates it acts by the
+transpose of multiplication by $\rho(a)$, an orthogonal map when
+$a\in K$.
+
+Following \cite[Definition~2.2]{Transfer}, call a $K$-invariant Borel
+probability law on $X$ \emph{wild} if it gives $C$ measure zero. We shall prove the
+following extension of \cite[Theorem~2.3]{Transfer}.
+
+\begin{theorem}[Rigidity of wild character laws]\label{thm:rigidity}
+Let $L$ be a countable ordered field closed under positive square roots,
+with $E,K,X,C$ as above. If $\nu$ is a $K$-invariant Borel probability
+measure on $X$ and $\nu(C)=0$, then
+\[
+ \widehat\nu(z)=0\qquad(z\in E,\ \rho(z)\ne0).
+\]
+Equivalently, among $K$-invariant laws the wild ones are precisely
+those invariant under translation by every character trivial on
+$\mathfrak m$.
+\end{theorem}
+
+For $L\subset\mathbb R$ with its usual order, the unique wild law is
+Haar probability on $X$. For a $K$-invariant finite positive measure,
+the restriction to $X\setminus C$ is invariant and, if nonzero, wild
+after normalization.
+Thus only the integral over $C$ contributes at displacements outside
+$\mathfrak m$, as needed in Lemma~\ref{lem:projection}.
+
+The proof of Theorem~\ref{thm:rigidity} ends in
+Section~\ref{sec:interpolation}. Here we show that the coefficients
+of a wild law average to zero along each line $aO$ with $\rho(a)\ne0$,
+against continuous compactly supported tests of the standard part of
+the line parameter. In particular, they cannot have a strictly positive
+lower bound throughout an interval $[0,R]$ in $O$ with $\rho(R)>0$.
+
+To pass from averages to individual coefficients we will use
+differences of two independent draws from the same conditional law.
+Such differences have nonnegative Fourier coefficients. Section~\ref{sec:singular} shows
+when these laws remain wild. The estimates of Section~\ref{sec:mixing}
+then allow us to propagate positivity at a radius of positive standard
+part to the forbidden lower bound on an interval.
+
+We begin by adapting \cite[Lemmas~2.4 and~2.5]{Transfer}. For the
+null sets we use rotations with distinct standard parts. For the line
+average we give a direct $L^\infty$ argument.
+
+\begin{lemma}\label{lem:null}
+Let $\nu$ be a wild probability measure on $X$. Every
+coset of $C$ is $\nu$-null, and the difference of two independent
+samples from $\nu$ has wild law. For each $a\in E$ with $\rho(a)\ne0$,
+the set of characters continuous on the line $aO$,
+\[
+ L_a=\{\gamma\in X:\text{there is a }\lambda\in\mathbb R\text{ with }
+                  \gamma(at)=e^{i\lambda\rho(t)}\text{ for all }t\in O\},
+\]
+is Borel and $\nu$-null.
+\end{lemma}
+
+\begin{proof}
+A coset $\gamma+C$ of positive mass has finite orbit under $K$,
+because the cosets in its orbit are disjoint and have equal mass.
+Its stabilizer has finite index in $K$, so its image has finite index
+in the infinite group $\rho(K)$. Choose $u$ in the stabilizer with
+$\rho(u)\ne1$. Then $(u-1)\gamma\in C$ and $u-1$ is a unit, giving
+$\gamma\in C$, a contradiction. Integrating $\nu(\gamma+C)=0$
+against $\nu$ shows that the difference law gives $C$ mass zero.
+It inherits invariance under $K$ from the diagonal action on the two
+samples, so it is wild.
+
+The map $\gamma\mapsto(t\mapsto\gamma(at))$ into
+$\widehat{O_{\mathrm{disc}}}$ is continuous. As for $C$, the
+one-dimensional exponentials in this dual form a Borel set by compact
+exhaustion, and they are exactly the characters continuous for the
+pseudometric $|\rho(t-s)|$. Thus $L_a$ is Borel.
+
+If $\rho(a),\rho(b)$ are linearly independent over $\mathbb R$, the
+determinant of $a,b$ in the basis $1,i$ is a unit of $O$. Hence every
+$z\in E$ has a unique expression $at+bs$ with $t,s\in O$. A character
+in $L_a\cap L_b$ takes on $z$ the value
+$\exp(i(\lambda\rho(t)+\eta\rho(s)))$ for fixed real $\lambda,\eta$.
+Thus the character lies in $C$, by the real change of basis with
+columns $\rho(a),\rho(b)$. By density of $\rho(K)$ we can choose infinitely many
+rotations $u$ for which the $\rho(ua)$ are pairwise nonparallel.
+Since $L_{ua}=u^{-1}L_a$, these sets
+have equal measure. Their pairwise intersections are null, forcing the
+common measure to vanish.
+\end{proof}
+
+\subsection{A translation-invariant average on the line}
+
+The value of $\widehat\nu(at)$ can depend on the exact value of $t\in O$.
+We therefore construct a positive translation-invariant functional
+on all bounded functions of $t$ that vanish outside a set
+$|\rho(t)|\le A$, where $A$ may depend on the function. On continuous compactly
+supported tests of $\rho(t)$ it will agree with Lebesgue integration.
+
+Following \cite[Section~2.2]{Transfer}, start with an invariant mean
+$M$ on the discrete abelian group $O/\mathbb Z$. Recall the construction
+by finite averages \cite{vonNeumann1929,Folner1955}. At stage $n$, the subgroup
+generated by the first $n$ elements in an enumeration is a product of
+a finite group and a free abelian group of finite rank. Take the finite
+factor times a box large enough that translation by each of these
+elements changes the set by symmetric difference of size at most $1/n$
+times its size. A weak-star cluster point of the uniform averages on
+these sets is a positive functional on all bounded functions, invariant
+under every translation and satisfying $M(1)=1$.
+
+For bounded $h:O\to\mathbb C$ vanishing outside $|\rho(t)|\le A$ for
+some $A>0$, put
+\[
+ \mathcal I(h)=M\left(t+\mathbb Z\longmapsto
+                              \sum_{n\in\mathbb Z}h(t+n)\right).
+\]
+At most $2A+2$ terms contribute for each $t$. Thus $\mathcal I$ is
+well defined, positive and invariant under translations by $O$. For
+$\phi\in C_c(\mathbb R)$,
+\begin{equation}\label{eq:spectral-test}
+ \mathcal I(\phi\circ\rho)=\int_{\mathbb R}\phi(x)\,dx.
+\end{equation}
+Indeed, the periodization is a continuous function of $\rho(t)$ modulo
+one. The mean on such functions agrees with circle integration, since
+invariance under rational shifts kills each nonconstant Fourier mode
+and trigonometric polynomials are uniformly dense.
+
+\begin{lemma}[Vanishing line average]\label{lem:line-average}
+If $\nu$ is a wild probability measure on $X$,
+$a\in E$ satisfies $\rho(a)\ne0$, and $\phi\in C_c(\mathbb R)$, then
+\[
+ \mathcal I\bigl(t\mapsto\phi(\rho(t))\,\widehat\nu(at)\bigr)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+We average the characters $\psi_{at}$ by duality, since the invariant
+mean need not commute with countably additive integration. We will see
+that a continuous weight makes the average vanish off $L_a$.
+For each $h$ in the domain of $\mathcal I$, define
+$V_h\in L^\infty(\nu)$ by
+\[
+ \int_X gV_h\,d\nu
+   =\mathcal I\left(t\mapsto h(t)\int_X g\psi_{at}\,d\nu\right)
+       \qquad(g\in L^1(\nu)).
+\]
+The right side has absolute value at most
+$\mathcal I(|h|)\|g\|_1$, so $V_h$ exists and
+$\|V_h\|_\infty\le\mathcal I(|h|)$.
+
+Translation invariance gives $\psi_{as}V_h=V_{h(\cdot-s)}$ for every
+$s\in O$. For $h=\phi\circ\rho$, formula~\eqref{eq:spectral-test}
+therefore yields
+\[
+ \|(\psi_{as}-1)V_h\|_\infty
+ \le\int_{\mathbb R}|\phi(x-\rho(s))-\phi(x)|\,dx.
+\]
+The right side tends to zero as $\rho(s)\to0$ by continuity of
+translations in $L^1(\mathbb R)$. For this fixed $\phi$, countability
+of $O$ gives a single conull set on which the pointwise bounds hold
+for all $s$. There, whenever $V_h(\gamma)\ne0$, division by
+$|V_h(\gamma)|$ shows that $\gamma(as)\to1$ as $\rho(s)\to0$.
+Thus the line character is continuous at zero for the pseudometric.
+In particular $\gamma(as)=1$ whenever $\rho(s)=0$. Hence
+$\gamma\in L_a$, and Lemma~\ref{lem:null} forces $V_h=0$ almost
+everywhere. Taking $g=1$ in its definition proves the assertion.
+\end{proof}
+
+\paragraph{From a line average to a single radius.}
+A vanishing average alone says little about one Fourier coefficient.
+For an ergodic wild law $\mu$ we shall choose a factor $Y$ of its
+rotation action and study
+\[
+ m(z)=\big\|\mathbb E_\mu(\psi_z\mid Y)\big\|_2^2
+      \ge |\widehat\mu(z)|^2 .
+\]
+This is the Fourier coefficient of the difference of two characters
+sampled independently conditional on $Y$. We need the factor to
+retain little enough information that the difference law is still
+wild, so Lemma~\ref{lem:line-average} applies. It must also retain
+enough information for conditional expectations of certain rotated
+products to approximately factor on average over rotations. Sections~\ref{sec:singular}
+and~\ref{sec:mixing} reconcile these requirements.
+Section~\ref{sec:interpolation} then shows how a single positive
+value of $m$ at a radius of positive standard part would force a
+positive line average.

@@ -1,0 +1,227 @@
+\section{Rhythm and reachability along cyclic walks}\label{sec:rhythm}
+
+Suppose we observe a symbol $y$ at a phase $P$. Can a proposed
+transition occur earlier than $P$? At a crown, for example, we can
+include both phases in a sufficiently fine trajectory with all the
+normal and landmark phases. We must then be able to fit the transition
+into a closed walk on the states of Section~\ref{sec:worlds} through
+$P$. Every symbol along the walk must be allowed on its own side of
+$P$ or at $P$ itself.
+
+We turn this necessary condition into a reachability test. The same
+test will apply to walks recording the pipes at one crown and to walks
+recording Rays along an active edge. The implementation is in
+\code{rhythm.rs}.
+
+\subsection{Signals and performances}
+
+Fix a clock as in Section~\ref{sec:harp}. Write \(\kappa(X,Y)\) for the
+comparison of the phases of angles \(X,Y\), with values \(0,1,2\)
+(\code{PRE}, \code{EQ}, \code{POST}) according as the first phase
+is earlier than, equal to, or later than the second. We use the same
+notation with a phase in either argument. For slots \(i,j\) and
+comparison \(k=\kappa(X,Y)\), the function
+\code{gap} implements \eqref{eq:harp-gap} from the first angle to the second,
+\begin{equation}\label{eq:rhythm-gap}
+  \operatorname{gap}(i,j,k)=(13+2j-2i-k)\bmod 12.
+\end{equation}
+The added multiple of 12 keeps the unsigned subtraction in range.
+
+A \emph{signal} assigns a symbol from a finite alphabet to every
+angle. We index the alphabet from zero. A \code{Relation} \(R\)
+\emph{supports} a signal \(s\) if
+\[
+  R\bigl(s(X),s(Y),\kappa(X,Y)\bigr)=1
+  \qquad\text{for all angles }X,Y,
+\]
+including \(X=Y\). A symbol may occur at many different phases.
+
+There are two ways we will read a walk. At a crown we can read six
+pipes with their slots in parallel, one step per phase
+(Section~\ref{sec:sheets}). Along an active edge we can read Rays
+serially, one step per angle (Section~\ref{sec:band}).
+
+A \code{Pulse} is a finite directed multigraph whose arcs each carry
+a list of \(N\) symbols, with \(N=1\) or \(6\) fixed throughout the
+graph. Each arc has two flags, \code{vital} and \code{end}.
+A \emph{performance} of \(s\) on this graph consists of the following
+designations, subject to a walk condition.
+\begin{itemize}
+\item In a \emph{serial} performance (\(N=1\)), designate at each angle
+an arc carrying its symbol. At every angle in slot zero this arc must
+have \code{vital} set. It may also be set in other slots.
+\item In a \emph{parallel} performance (\(N=6\)), designate at each phase
+an arc with \code{vital} set, carrying the list of symbols at the six
+angles of that phase, in any order.
+\end{itemize}
+In either case a designated occurrence has \code{end} set exactly
+when its phase is the end phase of the clock.
+
+The designations at \emph{all} angles or phases are fixed in advance.
+The walk condition is that every finite set of phases extends to a
+finite set on which these designated arcs form a cyclic walk. In the
+serial case we read all the angles over this set once in angular order.
+In the parallel case we read the set once in phase order. Successive
+endpoints must agree, including at wraparound. To
+preserve a performance we must retain all these designations,
+tracking any changes of index.
+
+\subsection{The column test}
+
+Consider the column \(M(x,k)=R(x,y,k)\) of a supporting Relation.
+An occurrence of \(y\) at phase \(P\) makes \(P\) an \emph{anchor}.
+All symbols along a designated walk through \(P\) must satisfy this column at
+their actual comparisons with \(P\). Cut the walk at each vital arc
+at \(P\). The pieces between cuts run from just after one such arc
+to just before the next, possibly in zero steps. We can test for
+these paths by searching forward and backward, keeping a flag to
+distinguish the two sides of \(P\).
+
+The procedure \code{Pulse.test} works for any input bits \(M(x,k)\)
+without knowing \(P\). It returns new bits of this form and reports
+bits for each arc and comparison through \code{outcome}.
+
+For an arc \(e\) from \(a\) to \(b\), the pair \((e,k)\) is allowed by
+\code{read} if \(M(x,k)=1\) for every symbol \(x\) on \(e\), with
+\(k=0\) excluded when \code{end} is set. We double the state space,
+using a flag to record whether we have passed the anchor. For an
+allowed pair the new endpoints \code{src} and \code{dst} are
+\[
+  \left(a,\left\lfloor k/2\right\rfloor\right)
+  \longrightarrow
+  \begin{cases}
+     (b,0) &\text{if \code{end} is set},\\
+     \left(b,\left\lfloor(k+1)/2\right\rfloor\right)
+          &\text{otherwise}.
+  \end{cases}
+\]
+Thus an equality changes the flag from zero to one unless it falls
+at the end phase. Leaving the end phase always resets the flag to zero.
+
+Call an allowed pair \emph{special} if \(k=1\) and the arc has
+\code{vital} set. In the graph of the other allowed pairs, let \(F\)
+be the states reachable from destinations of special pairs, and \(B\)
+the states from which sources of special pairs can be reached. We
+include paths of length zero. The test reports a bit for \((e,k)\)
+precisely when it is allowed, its source belongs to \(F\), and its
+destination belongs to \(B\). This applies also to the special pairs
+themselves. Each reported bit sets the new bit \((x,k)\) for every
+symbol \(x\) on \(e\), starting from an empty column.
+
+\begin{lemma}[Column Lemma]\label{lem:rhythm-column}
+Let a signal \(s\) have a performance on the given Pulse. Suppose
+that for some phase \(P\), the input column contains
+\((s(X),\kappa(X,P))\) for every angle \(X\). Then the updated column still
+contains all these bits. For every designated arc occurrence the test
+also reports the bit for its arc and the comparison of its phase
+with \(P\).
+\end{lemma}
+
+\begin{proof}
+Choose any occurrence to protect and take a cyclic walk through its
+phase, \(P\), and the end phase. Every occurrence on this walk is
+allowed at its actual comparison. Indeed, all its symbols satisfy the
+column condition, and the end phase can never precede \(P\).
+
+The walk lifts to a cyclic walk on the doubled states. The source flags
+for the three comparisons are \(0,0,1\) and the destination flags are
+\(0,1,1\) before the end reset. Since the walk includes \(P\), it
+cannot pass from an earlier to a later phase without visiting the
+equality. Since it includes the end phase, the reset occurs at each
+wraparound in phase order. In the serial case this happens at the end
+of each slot. If \(P\) itself is the end phase, there are no later
+phases and the reset occurs at equality.
+
+At least one occurrence is special, namely the one at \(P\) in a
+parallel walk or the one in slot zero at \(P\) in a serial walk. Cut
+the cyclic walk at every special occurrence. Between consecutive cuts
+we have a walk from a destination of a special pair to a source of a
+special pair, possibly of length zero. Every state on this walk lies
+in both \(F\) and \(B\). This accounts for all states of the walk,
+including the endpoints of the special occurrences. Hence every
+occurrence on the walk contributes its reported bit and all its
+symbol bits. The chosen occurrence was arbitrary.
+\end{proof}
+
+For a supporting Relation use \(M(x,k)=R(x,y,k)\) in column \(y\).
+Each occurrence of \(y\) supplies a possible anchor \(P\). Applying
+Lemma~\ref{lem:rhythm-column} separately to each such occurrence on the
+same input shows that the update preserves support. No choice of a
+single representative occurrence of \(y\) is required.
+
+\paragraph{Simultaneous columns.}
+The code handles 256 columns at once. Each symbol has one \code{Block}
+of three \code{Set}s, one set of columns per comparison, and the
+output for each arc has the same form. For reachability, consecutive
+arcs with the same \code{Way} have their permissions united separately
+for each comparison. They agree in both endpoints and both flags, so
+this gives the same edges and initial sets column by column.
+The two loops in \code{flood} propagate the forward and backward
+sets by union along permitted edges until a full scan produces no
+growth. Thus they compute the two reachability closures. The final
+pass reads each arc individually against the original input, intersects
+with the two closures, and constructs the updated columns in a fresh
+array.
+
+\subsection{Restricting and transporting relations}\label{sub:rhythm-relations}
+
+When arcs are deleted, \code{Pulse.shrink} retains the symbol indices
+still used, and \code{states} retains the state indices still used.
+Each procedure returns the increasing list of retained old indices
+and rewrites the arcs with their new indices. If all designated arcs
+survive, so does the performance. We detail the corresponding operations
+on Relations, whose columns are stored in consecutive batches of 256.
+
+\paragraph{Restriction and reversal.}
+For a list \(u\) of old indices, \code{restrict} forms the submatrix
+with entries \(R(u_i,u_j,k)\). It selects rows directly and copies runs
+of consecutive columns, ending each run before a word boundary in
+either array. A run therefore has length between 1 and 64 and stays
+within a single batch in each array.
+
+Reversing the order of two angles transposes their pair of symbols
+and sends the comparison \(k\) to \(2-k\). We use this operation
+both to enforce symmetry and to transfer support between alphabets.
+The operation \code{meet} replaces \(R(x,y,k)\) by
+\[
+ R(x,y,k)\ \wedge\ R(y,x,2-k).
+\]
+Both bits are required for any actual pair. Updating in place works
+because the reversal is an involution.
+
+The routine \code{transpose} transposes a \(64\times64\)
+bit matrix by successively exchanging corresponding row and column
+address bits of weights \(d=32,16,\ldots,1\). At a given weight, pair
+each row whose bit is zero with the row \(d\) places later. The
+\code{mask} selects columns whose bit is zero. Shifting the first
+row right by \(d\) and taking the masked exclusive OR with the second
+row gives exactly the differences between the two groups of entries
+to exchange. Applying these differences to the second row and, shifted
+left by \(d\), to the first row effects the exchange. The initial mask
+selects the low 32 columns. Its exclusive OR with itself shifted left
+by \(d/2\) gives the mask for the next weight when \(d>1\). The last
+mask update is unused.
+
+\paragraph{Transfer between alphabets.}
+Suppose two signals use the same clock. We can transfer support from
+one alphabet to the other if we know a list including the correspondence
+of their symbols at every angle. The procedure \code{deposit} adds bits to a destination Relation \(R'\) by the rule
+\begin{equation}\label{eq:rhythm-deposit}
+ i\mapsto x,\quad j\mapsto y,\quad R(i,j,k)=1
+ \quad\Longrightarrow\quad R'(y,x,2-k)=1.
+\end{equation}
+The list need not describe a function. The outer loop groups consecutive
+entries by their source word, the inner loop by their destination word.
+Take the outer group \code{w} containing \(j\mapsto y\) and the inner
+group \code{v} containing \(i\mapsto x\). The source bit enters the
+temporary matrix in row \(x\bmod64\) and column \(j\bmod64\).
+Transposition and the write for \(j\mapsto y\) put it in the position
+in \eqref{eq:rhythm-deposit}. The writes use bitwise OR, so all
+contributions are retained.
+
+To see that the new Relation supports the second signal, apply
+\eqref{eq:rhythm-deposit} to each reversed pair of angles of the
+first signal, using its supporting Relation.
+In particular \code{gather} uses \(u_i\mapsto i\) to reindex a signal
+whose symbols are all retained. Its result is the transpose of the
+selected submatrix with comparisons reversed, which suffices for support.

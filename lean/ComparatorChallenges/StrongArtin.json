@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.StrongArtin",
+  "solution_module": "OAI.NumberTheory.Langlands.Challenges.StrongArtin",
+  "theorem_names": [
+    "OAI.NumberTheory.Langlands.Challenges.strongArtin"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

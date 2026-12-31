@@ -1,0 +1,272 @@
+\section{Pockets and holes at wheels and double roots}\label{sec:pockets}
+
+Fix a triple $T$ of colors and call a post token of a color in $T$
+a $T$-token. We first specify what it means to isolate a family of
+these tokens.
+
+\begin{definition}\label{def:pockets-pocket}
+A \emph{pocket} for $T$ is a compact clopen set of $T$-tokens such that
+the union of their positions has diameter at most $10$ and no post-edge
+joins a token in the set to a $T$-token outside it. A position is
+\emph{dangerous} for $T$ if it is a position of some $T$-token belonging
+to no pocket. Write $F_T$ for the set of dangerous positions.
+\end{definition}
+
+The tokens belonging to no pocket form a closed subset of the $T$-tokens.
+By the topology of post tokens (Lemma~\ref{lem:surgery-topology}), the
+position relation is closed and the tokens with a position in a fixed
+compact set form a compact set. Consequently $F_T$ is closed. We will
+also use the fact that a closed set of tokens with bounded positions
+is compact.
+
+\begin{definition}\label{def:pockets-hole}
+A \emph{hole} for $T$ is a bounded open Jordan disk $H$ of diameter at
+most $10$, with $\overline H\cap F_T=\varnothing$, equipped with a
+continuous map
+\[
+ g\colon\mathbb R^2\setminus H\longrightarrow S^1
+\]
+of degree one around $H$. We require some $\epsilon>0$ such that
+$g(p)=-g(q)$ implies $|p-q|\ge 1+\epsilon$ throughout the closed exterior.
+\end{definition}
+
+The separation condition will allow us to compare angles at points
+slightly more than one apart in Section~\ref{sec:pants}. In this
+section we take $g(p)=(p-x)/|p-x|$ for a point $x\in H$. Thus it
+suffices to give $H$ a continuous positive radius about $x$ such that
+the radii in opposite directions always sum to more than one.
+
+At both wheels and double roots we use a triangle of special post-edges,
+with one firm token of each color in $T$. We test each $T$-token
+against the vertex of its color. The near responses will give a pocket,
+after taking a union of tests in the wheel case. We then need distance
+bounds only for tokens that respond far.
+
+\subsection{A pocket from the spokes of a wheel}
+
+For a wheel-$3$, call the choice of $T$ \emph{rich} if it consists of
+the center color and any two of the three labels of the wheel.
+
+\begin{proposition}\label{prop:pockets-wheels}
+At any wheel-$3$ and for every rich choice of $T$, there is a pocket
+containing the center token and both endpoints of every spoke with
+colors in $T$. Membership in this pocket is determined by comparisons
+with finitely many firm post tokens. There is a round hole for $T$
+of radius $0.7$ centered at a vertex of the wheel.
+Consequently, if there is a wheel, some fixed $T$ admits two such holes
+arbitrarily far apart.
+\end{proposition}
+
+\begin{proof}
+At a vertex $x$ whose label is one of the two chosen labels, take
+the jump spoke and the incident arc spoke of the other chosen label.
+They form a triangle of special edges with the exterior edge between
+the two noncenter tokens. Indeed, at the crown the narrow pair together
+with either wide color is a legal triple (Section~\ref{sec:knots}).
+All three tokens occur at $x$.
+
+Test a $T$-token by its near bit against the token of its color in
+this triangle. The tokens of the triangle are firm, so the near
+responses form a clopen set. By Reach
+(Lemma~\ref{lem:surgery-reach}) all their positions are within one of
+$x$. Along a post-edge in $T$ joining distinct colors, the test gives
+equal bits at its ends except possibly on a spoke of this very wheel,
+by the Post Rule (Lemma~\ref{lem:surgery-post}). Along an AA step we
+have equality because wheel-vertex tokens are protected
+(Lemma~\ref{lem:surgery-protected}).
+
+Take the union of the near responses over all such triangles on the
+wheel. Every jump spoke in $T$ occurs in one of the triangles, since
+the adjacent labels in knot order are the two other labels. Each arc
+spoke in $T$ also occurs in one, since its two ends have those two other
+labels. Thus the union contains both endpoints of every exceptional
+spoke, by reflexivity of the near bit. Membership is therefore preserved
+along all post-edges within $T$. The union is clopen and its positions
+have diameter at most $3$, since the wheel has diameter one. This proves
+the pocket assertion.
+
+Fix any one of the testing vertices $x$. We claim that
+\[
+                \operatorname{dist}(x,F_T)\ge \sqrt 3-1.
+\]
+A $T$-token outside every pocket responds far at $x$. Its exterior
+occurrences are thus at distance at least one from $x$. If the token
+centers a wheel, this is a different wheel, and the same bound holds at
+all its vertices. If it fills a pod, both options $R,E$ for that fill
+respond far by protection of the testing token, giving the bound at
+all three pod vertices. In both cases $x$ lies outside the interior of
+the shape by Lemma~\ref{lem:pods-meetings}. The Spindle Test
+(Lemma~\ref{lem:surgery-spindle}) gives the claimed bound throughout
+the shape.
+
+Since $0.7<\sqrt3-1$, the closed disk of radius $0.7$ avoids $F_T$.
+Opposite radial directions in its closed exterior give distance at
+least $1.4$. Wheel recurrence (Lemma~\ref{lem:pods-recurrence}) preserves the
+label cycle and hence the rich choice, giving the last assertion.
+\end{proof}
+
+\subsection{The virtual triangle at a double root}
+
+Assume now that there are no wheels. At a double root $x$ use the
+notation of Section~\ref{sec:surgery}, with narrow colors $A,B$ and
+wide colors $C,D$. Name the two pods at $x$ by their \emph{center}
+colors, calling them the $A$-pod and the $B$-pod. Thus the exchange
+in color $A$ is on the $B$-pod. We take $T=\{A,B,C\}$.
+
+\begin{proposition}\label{prop:pockets-double}
+In the absence of wheels, each such double root $x$ lies in a hole
+for $T$ with angular function given by radial direction from $x$.
+If there is a double root, two holes for the same triple can be taken
+arbitrarily far apart.
+\end{proposition}
+
+\begin{proof}
+Write the two exchanges at $x$ as follows.
+\[
+\begin{array}{c|c|cc}
+ \text{Pod}&\text{Fill color}&\text{Erased root token }R&
+                              \text{Ear token }E\\ \hline
+ B\text{-pod}&A&s_A&t_A\\
+ A\text{-pod}&B&s_B&t_B
+\end{array}
+\]
+Thus $s_A$ is the center token of the $A$-pod and $t_A$ fills the
+$B$-pod, with the symmetric convention for color $B$.
+Our testing tokens are $t_A,t_B$ and the $C$-token $t_C$ at $x$.
+They form a triangle of special edges. The virtual edge joins
+$t_A,t_B$, and an ear jump joins each to $t_C$, since in each pod
+the $C$-arc connects the relevant ear to $x$. All three tokens have
+position $x$, as both pods have type~I and use $E$ for the fill.
+
+Again test each $T$-token against the testing token of its own color.
+The Post Rule gives agreement along every distinct-color post-edge
+within $T$. Each of the ear tokens $t_A,t_B$ has pre-edges to three distinct
+colors, via the two ear jumps and the arc to the center token. Thus
+neither can witness an AA step, by the AA Rule
+(Corollary~\ref{cor:surgery-aa}). The wide token $t_C$ is protected by
+Lemma~\ref{lem:surgery-protected}. This gives agreement along AA steps
+as well. The near responses form a clopen set with positions
+within one of $x$ by Reach, hence a pocket. In particular every
+$T$-token outside all pockets responds far. For color $C$, protection of
+the wide token $t_C$ gives the same estimate as in
+Proposition~\ref{prop:pockets-wheels}, namely distance at least
+$h=\sqrt3-1$ from $x$ for all positions of these tokens.
+
+\smallskip
+\noindent\textbf{The two narrow colors.}
+We analyze $A$, the argument for $B$ being symmetric. The testing
+token $t_A$ has $x$ only as a fill position. A far response to $t_A$
+therefore gives no direct lower bound on distance from $x$. But the
+erased token $s_A$ has an original occurrence at $x$, and we can still
+compare with it because it is firm.
+
+Write $Q$ for the partner of the $A$-pod and $y$ for the root of $Q$.
+This partner has center color $B$ and fill color $A$. Fix an $A$-token
+$w$ outside every pocket for $T$. We will show that every position of
+$w$ at distance less than $h$ from $x$ lies in the closed unit disk
+about $y$ and outside the open unit disk about the foot of the $B$-pod.
+Together these constraints will give the required sum of radii on
+opposite rays.
+
+We first prove two assertions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $w$ is near to $s_A$, then $w$ is $E$ of $Q$ and has position $y$.
+\item Every fill position of $w$ is at distance at least $h$ from $x$.
+\end{enumerate}
+
+For (i), first observe that $w$ has an incident post-edge within $T$.
+Otherwise it has a compact clopen neighborhood of $T$-tokens with no
+such incident edge. Indeed the set with an incident edge is closed
+by properness, and the token space is locally compact and
+zero-dimensional. We may also require the positions in the
+neighborhood to have collective diameter less than $10$, since the
+positions of $w$ have diameter at most one and the position sets are
+upper semicontinuous by Lemma~\ref{lem:surgery-topology}. This would
+give a pocket containing $w$.
+
+Consequently $w$ has a pre-edge to one of $B,C,D$. An exterior edge
+already gives a neighbor in $B$ or $C$, and at a virtual edge or AA
+step the endpoint has pre-neighbors of three different colors among
+the five other colors. If $w$ is near to $s_A$, it witnesses the
+exchange in $A$ at $x$, since it responds far to $t_A$. Apply the
+Exchange Lemma (Lemma~\ref{lem:surgery-exchange}) to the pre-edge.
+The first alternative gives an erased center, impossible for a post
+token. The second identifies $w$ with $E$ of $Q$. This token fills $Q$
+by the type-I rule, proving (i).
+
+For (ii), suppose that $w$ fills a pod $P$. We show that if either
+fill option of $P$ is near to $s_A$, then $P=Q$.
+\begin{itemize}
+\item If $w$ itself is near, it is a witness as in (i), so by protection
+it cannot be a post $R$ token. Thus $w$ is $E$ of $P$. Its two ear
+jumps and its arc edge taken at an ear supply three neighbor colors,
+including one of $B,C,D$. The second alternative of the Exchange Lemma
+locates this edge on $Q$. Since an ear belongs to only one shape, $P=Q$.
+\item If $w$ is far but the other option is near, $s_A$ witnesses
+the exchange on $P$. Of its pre-edges at $x$ to three different colors,
+at least one goes to a companion for this exchange. At a root the
+second alternative of the Exchange Lemma is impossible, since it
+requires an ear jump or an edge on the ear-to-ear arc. Thus $s_A$
+centers the partner of $P$. Confinement of the center token to its pod
+identifies that partner with the $A$-pod at $x$, so again $P=Q$.
+\end{itemize}
+The type-I chamber inequalities of Lemma~\ref{lem:pods-chambers} give distance
+at least one from $x$ throughout $Q$. In the remaining case both
+options are far, so all three vertices of $P$ are at distance at least
+one from $x$. As $x$ is not interior to $P$, the Spindle Test proves (ii).
+
+\smallskip
+\noindent\textbf{Opposite rays.}
+Set $L_A=|x-y|-1$ and define $L_B$ in the same way for the $B$-pod.
+The foot construction in Lemma~\ref{lem:pods-foot} gives
+$0<L_A,L_B<h$. Suppose that $p$ is a position of $w$ with
+$r=|p-x|<h$. By (ii) it is an exterior occurrence. Thus $w$ is near
+to $s_A$ by the original occurrences at $p,x$. By (i), $p$ and $y$
+are positions of the same post token $w$, so $|p-y|\le 1$ by
+Lemma~\ref{lem:surgery-topology}. It follows that
+\begin{equation}\label{eq:pockets-short}
+                  r>L_A,\qquad r\ge 1-L_B .
+\end{equation}
+Indeed $r\ge L_A$ by the triangle inequality, and equality would place
+$p$ at the foot of the $A$-pod on the segment $xy$, where the center
+color $A$ has no exterior occurrence. For the second bound use that
+$w$ is far from $t_A$, which has an exterior occurrence at the foot
+of the $B$-pod at distance $L_B$ from $x$.
+
+Thus every point of $F_T$ is a positive distance from $x$, uniformly
+at least $1-h$. We claim that any two dangerous positions on opposite
+rays from $x$ have radii summing to more than one. This follows from $2h>1$ if
+both radii are at least $h$, and from $1-L_B+h>1$ or its symmetric
+version if just one is smaller. Two short positions of color $A$
+cannot be opposite since the closed unit disk about $y$ contains
+both and excludes $x$. The same holds for $B$. For one short position
+of each color the sum is strictly greater than
+$L_A+(1-L_A)$ by~\eqref{eq:pockets-short} and its counterpart for $B$.
+
+\smallskip
+\noindent\textbf{Choosing the radius.}
+For $u\in S^1$ let
+\[
+ d(u)=\min\bigl(\{1\}\cup
+       \{r\in[0,1]:x+ru\in F_T\}\bigr).
+\]
+Closedness of $F_T$ gives lower semicontinuity, and the preceding
+bounds give $d(u)>0$ and $d(u)+d(-u)>1$ even with the cap at one.
+The continuous functions
+\[
+ d_n(u)=\min_{v\in S^1}\bigl(d(v)+n|u-v|\bigr)-1/n
+\]
+increase pointwise to $d$ from strictly below. Indeed they are
+$n$-Lipschitz, and the minimizing $v$ tend to $u$, so lower
+semicontinuity gives convergence. By compactness a single $n$ gives
+$d_n(u)>0$ and $d_n(u)+d_n(-u)>1$ everywhere, since the open sets
+where both inequalities hold increase to the circle.
+
+Take $H$ with radial function $d_n$ about $x$. Its boundary is a
+Jordan curve, its diameter is at most two and its closure misses $F_T$.
+The radial map has degree one, and the continuous sum of the two
+opposite radii has minimum strictly greater than one. This gives
+the required uniform margin. Recurrence of the double signature
+from Lemma~\ref{lem:pods-recurrence} gives the same triple arbitrarily far
+out, proving the proposition.
+\end{proof}

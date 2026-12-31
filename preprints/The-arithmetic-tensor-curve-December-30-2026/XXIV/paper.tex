@@ -1,0 +1,3191 @@
+\documentclass[11pt]{article}
+
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage[a4paper,textwidth=153mm,textheight=248.1mm,
+  centering,headheight=15pt,headsep=19pt,footskip=28pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,array,tabularx,enumitem,xcolor,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing,backgrounds}
+\usepackage{titlesec,etoolbox}
+\usepackage{xurl,fancyhdr,needspace}
+\definecolor{ink}{HTML}{142F39}
+\definecolor{link}{HTML}{025D70}
+\definecolor{bronze}{HTML}{84502B}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  linktoc=all,pdfauthor={OpenAI}]{hyperref}
+\hypersetup{pdftitle={Strict transfer reduced to two tests for split E\unichar{8328}},
+  pdfsubject={Strict transfer reduced to two tests for split E\unichar{8328}}}
+\usepackage{bookmark}
+\bookmarksetup{depth=2,numbered,open,openlevel=1}
+\titleformat{\section}{\normalfont\Large\bfseries\color{ink}}{\thesection.}{.48em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .4ex}{1.3ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{2.65ex plus .6ex minus .3ex}{.9ex plus .2ex}
+\newcommand{\sectionroom}{%
+  \ifcsdef{headingpair\number\numexpr\value{section}+1\relax}
+    {\Needspace{10\baselineskip}}
+    {\Needspace{6\baselineskip}}}
+\makeatletter
+\newcommand{\beforeheading}[1]{\if@nobreak\else#1\fi}
+\makeatother
+\pretocmd{\part}{\Needspace{11\baselineskip}}{}{}
+\pretocmd{\section}{\beforeheading{\sectionroom}}{}{}
+\newcommand{\headingroom}{%
+  \ifcsdef{keeptogether\thesection.\number\numexpr\value{subsection}+1\relax}
+    {\Needspace{9\baselineskip}}
+    {\Needspace{4.5\baselineskip}}}
+\pretocmd{\subsection}{\beforeheading{\headingroom}}{}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\normalfont\small\scshape\color{ink}Strict transfer and split \(E_8\)}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1.4em}
+\emergencystretch=1.5em
+\linespread{1.025}
+\setcounter{tocdepth}{1}
+\makeatletter
+\patchcmd{\l@part}{2.25em}{.72em}{}{}
+\pretocmd{\l@part}{\Needspace{4\baselineskip}}{}{}
+\patchcmd{\l@section}{1.0em}{.13em}{}{}
+\patchcmd{\l@section}{\bfseries}{\mdseries}{}{}
+\patchcmd{\l@section}{1.5em}{2.18em}{}{}
+\makeatother
+\patchcmd{\thebibliography}{\section*{\refname}}%
+  {\Needspace{9\baselineskip}\phantomsection
+   \addcontentsline{toc}{section}{\refname}\section*{\refname}}{}{}
+\AtBeginEnvironment{thebibliography}{\small\raggedright}
+\apptocmd{\thebibliography}{\setlength{\itemsep}{3.8pt plus .4pt minus .3pt}}{}{}
+\setlist{itemsep=.20em,topsep=.4em,parsep=0pt}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\widowpenalty=5000
+\clubpenalty=5000
+\interfootnotelinepenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\reserveheading}[1]{%
+  \BeforeBeginEnvironment{#1}{\beforeheading{\Needspace{4.5\baselineskip}}}}
+\forcsvlist{\reserveheading}{theorem,lemma,corollary,proposition,definition,notation,example,remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\id}{id}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\articleid}[1]{{\newline\footnotesize\color{ink}\def\UrlBreaks{\do\-}\nolinkurl{#1}}}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \begin{center}
+  \vspace*{2mm}
+  {\LARGE\bfseries\color{ink}\printedtitle\par}
+  \vspace{4mm}
+  {\large\@author\par}
+  \vspace{1.2mm}
+  {\small\@date\par}
+  \end{center}\vspace{2mm}}
+\makeatother
+
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\one}{\mathbf 1}
+\DeclareFontFamily{U}{wn}{}
+\DeclareFontShape{U}{wn}{m}{n}{<-> wncyr10}{}
+\DeclareSymbolFont{wncyr}{U}{wn}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{wncyr}{"58}
+\pdfglyphtounicode{tfm:wncyr10/X}{0428}
+\pdfgentounicode=1
+
+
+\newcommand{\Lef}{\mathbb L}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\AJ}{AJ}
+\DeclareMathOperator{\fib}{fib}
+\newcommand{\DM}{\mathrm{DM}}
+\newcommand{\DA}{\mathrm{DA}}
+
+\newcommand{\cPth}{\mathsf P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cQ}{\mathcal Q}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\WD}{WD}
+\newcommand{\dR}{\mathrm{dR}}
+
+
+\title{Strict transfer reduced to two tests for split \(E_8\)}
+\newcommand{\printedtitle}{Strict transfer reduced to\\two tests for split \(E_8\)}
+\author{OpenAI}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Langlands transfer to every quasi-split group over number fields,
+with the full local parameter prescribed at every place, is
+equivalent to two existence assertions for split \(E_8\).
+One concerns embeddings of \(L\)-groups, the other base change
+along primitive nonnormal extensions. Both need only be tested
+on globally generic, everywhere tempered cuspidal representations.
+Neither assertion is settled here.
+\end{abstract}
+
+\section{Two tests for strict transfer}\label{sec:intro}
+
+Changing the group and changing the field give two cases of
+Langlands functoriality. We prove that if both operations preserve
+automorphy in a restricted range with target the split simple group of
+type \(E_8\), they preserve it for every quasi-split target.
+In each case we prescribe the whole local parameter, even at
+places where it is ramified.
+
+Let \(A\) and \(B\) be connected reductive groups over a number
+field \(k\), with \(B\) quasi-split. Write \({}^LA\) and \({}^LB\)
+for their Weil \(L\)-groups. Given an admissible homomorphism
+\(f:{}^LA\to{}^LB\) and an irreducible automorphic subquotient
+\(\pi\) on \(A(\A_k)\), \emph{strict transfer} asks for one
+irreducible automorphic subquotient \(\sigma\) on \(B(\A_k)\)
+such that
+\begin{equation}\label{intro:match}
+   \phi_{\sigma_v}\sim_{\widehat B} f_v\circ\phi_{\pi_v}
+   \qquad\text{at every place }v.
+\end{equation}
+Here \(\phi\) denotes the ordinary local Langlands parameter and
+\(W'_v\) its domain.
+At each \(v\) a single element of the complex dual group
+\(\widehat B\) must conjugate the whole map, including the
+Weil action and, at a finite place, the Deligne
+\(\mathrm{SL}_2\) that records monodromy.
+No packet enhancement or cuspidality is prescribed for \(\sigma\).
+
+\begin{theorem}\label{intro:main}
+Strict transfer for every \(k,A,B,f,\pi\) as above is
+equivalent to the conjunction of the following two assertions.
+In both, \(k\) ranges over all number fields, \(A\) is quasi-split
+and \(\pi\) is cuspidal, everywhere tempered and globally generic
+for a \(k\)-rational Whittaker datum.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.6em]
+\item \emph{Embeddings.} For split simple \(B\) of type \(E_8\),
+strict transfer holds for every bounded admissible embedding
+\(f\). Omit surjections and maps whose entire image is
+conjugate into a proper rational \(L\)-Levi.
+\item \emph{Base change.} Take \(A\) split simple of type \(E_8\).
+For every finite nonnormal extension \(F/k\) with no strict
+intermediate field, there is one irreducible automorphic
+subquotient \(\sigma\) on \(A(\A_F)\) with
+\[
+        \phi_{\sigma_w}\sim_{\widehat A}
+          \phi_{\pi_v}|_{W'_w}\qquad(w\mid v)
+\]
+for every prolongation \(w\) of every place \(v\).
+\end{enumerate}
+\end{theorem}
+
+In~(A), boundedness means relative compactness of the dual
+coordinates of \(f(1,w)\) as \(w\) ranges over the Weil group
+\(W_k\). These elements enter the Levi condition along with
+\(f(\widehat A)\). The rank of \(\widehat A\), including its
+center, is at most eight. In~(B), \(W'_w\) denotes the local
+Weil group with the Deligne factor adjoined at finite places.
+Restriction leaves that factor intact. A finite extension with
+no strict intermediate field is called \emph{primitive}. If
+it is also normal and nontrivial, it is cyclic of prime degree.
+The restricted parameter in~(B) need not be elliptic.
+
+\subsection{The obstruction to descent}
+
+Langlands asked for compatibility of local correspondences with
+a global automorphic representation in
+\cite[Questions~4 and~5]{introProblems}, developing ideas of his
+letter to Weil~\cite{introLetter}. Borel formulated the functorial
+operations in terms of \(L\)-groups~\cite{fieldsBorel}.
+Base change was a proving ground for the trace formula, in
+Langlands's work on \(\GL_2\) and that of Arthur and Clozel on
+\(\GL_n\)~\cite{introBase, introAC}.
+In our setting the diagonal into a group obtained by restriction
+of scalars makes~(B) a case of~\eqref{intro:match}.
+The converse must recover smaller groups from occurrences on
+\(E_8\).
+
+Two features of the arithmetic tensor curve make this possible.
+On one marked curve a bounded parameter is a homomorphism on a
+single group of symmetries. Passing to a field cover restricts
+the homomorphism and gives all the required local maps. Moreover,
+two bounded parameters with the same Satake classes almost
+everywhere have conjugate values at each symmetry. This makes
+every linear representation available for comparison.
+Langlands's proposal to count invariants by poles of
+\(L\)-functions~\cite[\S0.1]{linearBeyond} applies here even
+to a prescribed character on a Lie algebra, by twisting
+(Lemma~\ref{linear:orders}).
+
+Larsen studied elementwise conjugacy~\cite{introLarsen}. He found two
+homomorphisms from a finite group to compact \(E_8\) with
+conjugate values and no common conjugator~\cite[Theorem~3.4]{introLarsenII}.
+Over function fields, Vincent Lafforgue~\cite[\S0.7]{introVLafforgue}
+singles out \(E_8\) when comparing unramified Hecke eigenvalues
+with his decomposition of cusp forms by excursion operators.
+
+For~\eqref{intro:match} we need one conjugator per local domain.
+In either test, each competing automorphic tuple comes from one
+or more global classes. Counting them gives the field-independent bound in
+Theorem~\ref{finite:test}. It suffices, for \emph{every} set of
+finite places up to that size, to find one
+subquotient matching the full maps there and the Satake classes
+almost everywhere.
+
+\subsection{Keeping the smaller group visible}
+
+Yu proves Larsen's result for \(E_8\) by adjoining to the
+domain a finite abelian factor on which both maps agree~\cite[Lemma~2.3 and Proposition~2.2(vii)]{introYu}.
+Any common conjugator must centralize the image of the factor and hence lie
+in a Levi of derived type \(D_4\).
+
+Our local domain is fixed. For descent from \(E_8\) to
+\(E_7\), take the complex dual \(G\)
+of type \(E_8\) and a Levi \(H\) of derived type \(E_7\).
+In its one-dimensional connected center \(U\) choose a
+finite-order element \(s\) with centralizer \(H\). If two
+local maps send one inertia element to \(s\), any
+\(G\)-conjugator of the maps belongs to \(H\).
+
+There is a difficulty in using this observation for~(A).
+The inclusion of \(H\) by itself is exactly a Levi inclusion
+excluded from the test. We arrange that an element of the Weil
+group acts by inversion on \(U\). This removes the extra
+invariant direction. Over the auxiliary quadratic field that
+kills the inversion we can still recognize \(H\) by the inertia
+value. For~(B) we place the same construction over a second
+field, as in Figure~\ref{intro:fields}.
+
+\begin{center}
+\begin{minipage}{.94\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex, line width=.65pt, text=ink,
+                  every node/.style={inner sep=3pt}]
+\node (k) at (0,0) {$k$};
+\node (F) at (6,0) {$F$};
+\node (K0) at (0,2.0) {$K_0$};
+\node (K) at (6,2.0) {$K=F K_0$};
+\draw[->,link] (k) -- node[below,font=\small]{requested extension} (F);
+\draw[->,link] (K0) -- (K);
+\draw[->,ink] (k) -- node[left,font=\small]{cyclic} (K0);
+\draw[->,ink] (F) -- node[right,font=\small]{cyclic} (K);
+\end{tikzpicture}
+\smallskip\par
+\refstepcounter{figure}\label{intro:fields}
+\small\raggedright
+\textbf{Figure~\thefigure.} The arrows are field inclusions.
+The auxiliary extension \(K_0/k\) retains its degree over \(F\).
+The required automorphic representation is over \(F\).
+\end{minipage}
+\end{center}
+
+The twist must do two jobs. At one auxiliary place it identifies
+the Levi inside the larger group. At each exceptional finite
+place it keeps one local conjugator in that Levi. We prescribe
+the values simultaneously in Lemma~\ref{markers:inertia}.
+For the step from \(E_8\) to \(E_6\) we rotate the relative
+center by \(2\pi/3\). From \(E_7\) to \(E_6\) we invert it
+and act by opposition on the derived group
+(Proposition~\ref{models:rows}).
+
+For occurrence on a quasi-split group, a \emph{generic
+presentation} by locally generic unitary discrete data on
+a rational Levi suffices. For~(B) we need a global Whittaker
+period on \(E_8\). In the two \(E_8\) rows,
+Proposition~\ref{period:forward} supplies it when the marked
+tuple over \(k\) is isolated.
+
+Suppose the ambient tuple over \(F\) belongs to the chain class
+of Definition~\ref{setting:class}. If it comes by a proper
+step with a fixed lift from another member, we keep the
+untouched factors and reduce the others to classical groups
+(Proposition~\ref{proper:return}). Otherwise it is isolated.
+The sum of nonnegative coefficients in~\eqref{period:mass}
+is then positive. A contributing term gives an antecedent
+in the marked Levi extension or a subgroup of it
+(Proposition~\ref{period:return}). In both cases
+Propositions~\ref{local:match} and~\ref{smaller:chains}
+recover the requested tuple and give a generic presentation.
+
+For \(F_4\) the relevant comparison has a
+different form. In the elliptic case with a one-dimensional
+fixed space in the \(27\) of \(E_6\), the trace of
+opposition on an \(E_6\) multiplicity space measures the
+dimension of the corresponding space for \(F_4\)
+(Proposition~\ref{fold:return}).
+
+\subsection{Inputs and order of proof}
+
+Our inputs include strict transfer for targets of types
+\(A\)--\(D\) and \(G_2\) and the individual multiplicity formula
+\cite[Theorems~1.1 and~1.2]{Transfer}.
+Transfer to \(\GL_n\) at all places already gives the
+half-spin pole bound at zero (Corollary~\ref{linear:halfspin}).
+The quasi-split hypothesis on the target matters. A parameter can fail to be
+relevant on a prescribed inner form
+\cite[Theorem~1.1]{Cuspidal}.
+
+We use~(B) for restriction to larger fields
+(Proposition~\ref{induction:fields}) and~(A) in an induction
+on the number of source roots (Proposition~\ref{induction:maps}).
+When \(W_k\) permutes the simple factors of \(\widehat B_{\rm ad}\),
+we transfer over the field fixing one factor and recover the
+whole orbit of factors by restriction of scalars. Thus we need both tests over every field.
+Proposition~\ref{setting:reduction} restores the real
+exponents of the original map and inducing data.
+
+
+\medskip\Needspace{9\baselineskip}
+\pdfbookmark[0]{Contents}{toc}
+{\fontsize{11}{16.5}\selectfont\tableofcontents}
+\clearpage
+\part{Automorphic representations and local tuples}\label{part:tuples}
+
+\section{Bounded tuples and automorphic occurrence}\label{sec:setting}
+
+In a field extension we can restrict a whole arithmetic parameter
+even when we do not know whether its localizations occur together.
+We use a class of tuples for which this arithmetic parameter exists.
+For the special members to which we will apply tests~(A) and~(B),
+we also need a global Whittaker period.
+
+\subsection{One arithmetic tower}
+
+\begin{notation}\label{setting:tower}
+Work on the marked arithmetic curve of
+\cite[Notation~2.1 and
+Theorem~31.2]{Transfer}, with its field
+covers and place maps. For a number field \(k\) the symmetry group
+\(Z_k\) maps onto \(W_k\) by a quotient map \(b\) with perfect
+kernel. Both groups are products of a central real line and a
+compact group. On the line use the coordinate \(\log|b(z)|\).
+For \(F/k\) finite in the chosen algebraic closure,
+\(Z_F=b^{-1}(W_F)\). Write \(\iota_v:W'_v\to Z_F\) at a place
+of \(F\), with \(W'_v=W_{F_v}\times\mathrm{SU}(2)_{\rm D}\)
+at finite places and \(W'_v=W_{F_v}\) at infinity. The
+finite Deligne factor is written in its compact form, with
+algebraic complexification understood. On each sheet of a field
+cover the local map restricts by the corresponding Weil inclusion
+and the identity on that factor, after transport by the sheet.
+\end{notation}
+
+For a complex connected reductive dual group \(D\) with pinned
+Weil action, we use \(D\rtimes W_F\). An admissible map is
+continuous over Weil, algebraic on the dual kernel, preserves
+semisimplicity and carries the unramified inertia sections to
+the unramified sections almost everywhere. It is bounded when
+the dual coordinates of the image of the Weil section are
+relatively compact. We also use Weil extensions \(\mathcal X\)
+with kernel \(D\) as in \cite[\S19]{Transfer}.
+The chosen section acts by pinned automorphisms. Its action and
+central multiplication defect factor through a finite Galois
+quotient, with compact defect. Boundedness is measured relative
+to these sections.
+
+An \emph{ordinary} local parameter has domain \(W'_v\).
+There is no additional Arthur \(\SL_2\). It is bounded if its
+Weil part has relatively compact dual coordinates. A bounded ordinary position \(p:Z_F\to\mathcal X\) is a continuous
+map of groups over \(b\) with relatively compact dual coordinates.
+It is elliptic if \((\operatorname{Lie}D_{\rm der})^p=0\).
+It realizes the tuple \(x=([p\iota_v]_D)_v\). Brackets signify
+conjugacy of the whole homomorphism, with one conjugator per
+place. We use ordinary tuples unramified almost everywhere
+and call the almost-everywhere Satake classes their
+\emph{exterior}. On an ordinary \(L\)-group, occurrence of a
+tuple means that one irreducible automorphic subquotient on
+the quasi-split group has all its local classes.
+
+\subsection{When a tuple has a Whittaker realization}
+
+\begin{definition}\label{setting:class}
+An ordinary tuple on a quasi-split group admits a \emph{generic
+presentation} if it is the image under a rational Levi inclusion
+of the tuple of a unitary discrete automorphic representation
+of the Levi, generic at every place. The Levi may be the whole
+group. For \(\mathcal X\) use the auxiliary group construction of
+\href{https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationVIfinal.pdf\#page=50}{M{\oe}glin and Waldspurger (Part~VI, \S3.3)},
+who credit
+\href{https://www.math.toronto.edu/arthur/pdf/54.pdf\#page=90}{Arthur (Lemma~7.1)}
+with the choice of auxiliary data unramified outside a prescribed
+set in ordinary endoscopy. Take a bounded embedding in an ordinary
+\(L\)-group with permutation torus quotient, keeping the section
+it induces in that quotient. Generic presentation of the image is
+independent of the auxiliary group
+\cite[Definition~18.10 and
+Lemma~19.2]{Transfer}.
+
+A \emph{projective step} into \(\mathcal X\) is specified by
+a semisimple \(s\in D_{\rm ad}\) and an extension \(\mathcal Y
+\subset\mathcal X\) fixing \(s\), with kernel
+\[
+ B=\operatorname{pr}^{-1}Z_{D_{\rm ad}}(s)^\circ,
+ \qquad \operatorname{pr}:D\to D_{\rm ad}.
+\]
+The inclusion must be bounded and admissible. The step is proper
+if \(B\ne D\), and ordinary if \(\mathcal Y\) fixes a lift in
+\(D\). It has a \emph{fixed lift}
+if \(\mathcal Y\) fixes a lift of \(s\) in the simply connected
+cover of \(D_{\rm ad}\). The coset over each Weil element is
+part of the step.
+
+Write \(\mathscr C(\mathcal X)\) for the images of tuples
+admitting generic presentations along possibly empty chains of
+proper steps with fixed lifts. A tuple is \emph{isolated} if no
+such chain of positive length gives it
+\cite[Definitions~28.1 and
+28.2]{Transfer}.
+\end{definition}
+
+The local Whittaker data in a generic presentation may vary.
+The presenting representation is tempered everywhere and cuspidal
+\cite[Theorem~1.3 and
+Proposition~47.3]{Ramanujan}.
+For a global period we require a single rational Whittaker datum
+and a copy on which the integral against its character is nonzero.
+For a bounded tuple, the \emph{pinned tensor} is the restricted
+tensor product of the local packet members generic for the
+Whittaker datum from the pinning and a fixed nontrivial
+additive character of \(F\backslash\A_F\)
+\cite[Lemma~9.3]{Transfer}.
+
+The primitive coefficient of a bounded tuple is its stable
+coefficient if the completed derived adjoint product has the
+continuation of
+\cite[Definition~21.3]{Transfer}
+and is regular and nonzero at one. Otherwise it is zero.
+
+\begin{proposition}\label{setting:chain}
+Every \(x\in\mathscr C(\mathcal X)\) is realized by one bounded
+ordinary position over \(F\). If \(x\) is isolated, it has positive
+primitive coefficient and every bounded position of its exterior
+is elliptic. On an ordinary quasi-split group the pinned tensor
+at such an \(x\) has an everywhere tempered cuspidal copy with
+nonzero global Whittaker period. If \(x\) is nonisolated, it comes
+by a proper step with a fixed lift from a tuple in \(\mathscr C\)
+for a kernel with strictly fewer absolute roots.
+
+On any quasi-split group an ordinary tuple with tempered
+spherical exterior occurs if and only if it admits a generic
+presentation.
+\end{proposition}
+
+\begin{proof}
+For the last assertion recall the local order \(y_v\preceq x_v\).
+In a common parameter variety the orbit of \(y_v\) must lie in the
+closure of that of \(x_v\). At finite places these are Vogan's
+monodromy orbits at fixed infinitesimal parameter
+\cite[Proposition~4.5]{settingVogan}. At infinity they are flag
+orbits, as in the real parameter variety of Adams, Barbasch
+and Vogan \cite[Propositions~6.16--6.17 and~7.14]{settingABV}.
+For the precise varieties, including the extra class held fixed
+over \(\mathbb R\), see \cite[Definitions~18.3
+and~18.7]{Transfer}.
+
+Given occurrence with tempered spherical exterior,
+\cite[Theorem~258.2]{Transfer}
+gives a generic presentation. Conversely, the inducing tuple in
+such a presentation gives equality at every place in the local
+order. With real exponent zero,
+\cite[Theorem~18.12]{Transfer}
+then gives occurrence.
+
+For the first assertion start at an isolated member of
+\(\mathscr C\), as we may by
+\cite[Theorem~28.3]{Transfer}.
+On its prescribed auxiliary isolation persists by
+\cite[Lemma~28.4]{Transfer}.
+
+Here is the argument of \cite[Lemma~214.4]{Transfer}
+on this quasi-split group. The stable coefficient is positive
+at the whole starting tuple by the final assertion of
+\cite[Theorem~28.3]{Transfer}.
+Use the ordinary part of
+\cite[Corollary~210.4]{Transfer}.
+The tuple is bounded, so a nontrivial Arthur weight cannot
+occur at a good place. A contributing proper inducing Levi
+would have positive primitive coefficient and hence a generic
+presentation by \cite[Corollary~210.5]{Transfer}.
+A proper rational Levi inclusion has a fixed lift. Indeed a
+multiple of its defining cocharacter in the adjoint group
+lifts uniquely to the simply connected cover. Evaluate it
+at a positive real number different from one. Such a Levi
+would contradict isolation. The whole-group primitive
+coefficient is therefore positive. By the same corollary
+the pinned tensor has the asserted cuspidal copy.
+
+For a Weil extension the primitive coefficient uses exactly
+this auxiliary tuple with its prescribed quotient. By
+\cite[Proposition~215.2]{Transfer}
+its normalized value is a sum indexed by bounded elliptic
+positions in the extension giving the whole tuple. Positivity
+makes the list nonempty. The exterior determines the dimension
+of the derived invariants
+\cite[Corollary~3.2]{Transfer}, so all
+bounded positions of that exterior are elliptic. Compose one
+position from the list along the chain. This realizes its
+endpoint, and deleting the last step of a nonempty chain
+gives the stated predecessor. Its roots are the ambient roots
+trivial on the defining element. Properness omits at least one.
+\end{proof}
+
+\subsection{Transport of the tuple}
+
+\begin{proposition}\label{setting:transport}
+The following rules hold over every number field. All maps in (1)
+are bounded and admissible.
+\begin{enumerate}
+\item A map surjective on derived kernels
+preserves membership in \(\mathscr C\) and preserves generic
+presentation. Tuples with either property lift with that
+property through a central surjection with torus kernel.
+An embedding with permutation torus quotient detects both
+properties and isolation on its prescribed image.
+\item Products and restriction of scalars identify both
+properties factor by factor and over the defining field,
+respectively. Both are preserved by bounded central Weil
+twists and rational Levi inclusions.
+\item Projective steps and cyclic field restrictions preserve
+membership in \(\mathscr C\). If the image of a step on a
+member of \(\mathscr C(\mathcal Y)\) has the exterior of a
+bounded elliptic position in \(\mathcal X\), the predecessor
+has elliptic exterior. The step is elliptic, meaning that
+\[
+      (\operatorname{Lie}Z(B)/\operatorname{Lie}Z(D))^{W_F}=0 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For generic presentations use
+\cite[Corollary~19.1 and
+Lemma~19.2]{Transfer}.
+Rational Levi inclusions compose. For chains use
+\cite[Theorem~28.3 and
+Lemma~28.4]{Transfer}.
+In particular cyclic restriction keeps the whole maps at
+every prolongation. For an auxiliary embedding the fixed
+points of the permutation quotient are connected. They lift
+to fixed central elements by averaging on Lie algebras.
+Removing such a lift from a local conjugator upstairs gives
+a conjugator in the original kernel.
+
+For membership in \(\mathscr C\), the change of center in that
+lemma induces an adjoint isomorphism. To obtain (1) for a
+map \(h:\mathcal X\to\mathcal X'\) that omits some simple
+ideals, let \(D_0\) be the product of their adjoint groups.
+It is stable under the action of \(\mathcal X\), since the
+omitted ideals form the kernel on derived Lie algebras.
+Conjugation on \(D_0\), written
+as an inner automorphism times a pinned one, gives a map
+\(h_0:\mathcal X\to D_0\rtimes W_F\) by retaining the Weil
+coordinate. Here \(W_F\) acts by the pinned part. With the
+pinning inherited from \(D\), the chosen section acts by
+pinned automorphisms. Thus \(h_0\) is bounded and admissible.
+Now
+\[
+ (h,h_0):\mathcal X\longrightarrow
+ \mathcal X'\times_{W_F}(D_0\rtimes W_F)
+\]
+induces an adjoint isomorphism. Apply the change of center and
+then the product rule to keep the first coordinate.
+
+Finally realize the predecessor by Proposition~\ref{setting:chain}.
+Its image is elliptic by the exterior test. Both the derived Lie
+algebra of \(B\) and the quotient of central Lie algebras in (3)
+embed in \(\operatorname{Lie}D_{\rm der}\), the latter by projection
+along \(\operatorname{Lie}Z(D)\). The action on the latter factors
+through Weil. Neither space has invariants.
+\end{proof}
+
+
+\subsection{Removing the real exponent from the map}
+
+The inducing representation and the Weil section of the
+\(L\)-homomorphism can both contribute a real exponent.
+We combine them before choosing a Levi in the target.
+
+\begin{proposition}\label{setting:reduction}
+Fix a number field \(k\). Suppose every bounded admissible map
+between \(L\)-groups of quasi-split connected reductive groups
+over \(k\) carries every tuple in \(\mathscr C\) on the source
+to the tuple of an automorphic subquotient on the target.
+Then for any connected reductive \(A\) and quasi-split connected
+reductive \(B\) over \(k\), any admissible
+\(f:{}^LA\to{}^LB\) and any irreducible automorphic subquotient
+\(\pi\) on \(A\), there is one irreducible automorphic subquotient
+\(\Pi\) on \(B\) with
+\[
+                 \phi_{\Pi_v}\sim_{\widehat B}
+                 f_v\circ\phi_{\pi_v}\qquad\text{at every }v.
+\]
+Here \(f_v\) is the localization of \(f\). One conjugator at \(v\) works on the whole local domain,
+including the Deligne factor at a finite place.
+\end{proposition}
+
+\begin{proof}
+Use the common \(L\)-group of \(A\) and its quasi-split inner
+form \(A^*\). Admissible maps preserve the local order
+\(\preceq\) by \cite[Proposition~18.11]{Transfer}.
+By \cite[Theorem~258.2]{Transfer},
+there are a \(k\)-Levi \(M\) of \(A^*\), a unitary cuspidal
+representation \(\sigma\) of \(M\) generic at every place and
+a real exponent \(\nu\in X_k^*(M)\otimes_{\mathbb Z}\mathbb R\)
+such that
+\[
+         \iota_M(\phi_{\sigma_v}|\cdot|_v^\nu)
+                      \preceq\phi_{\pi_v}\qquad(v\text{ any place}).
+\]
+The tuple of \(\sigma\) belongs to \(\mathscr C({}^LM)\)
+by the chain of length zero. Put
+\(g(m,w)=f\iota_M(m|w|^\nu,w)\) on \({}^LM\).
+
+Silberger and Zink use the hyperbolic part of Frobenius to
+select a Levi for a nonarchimedean parameter
+\cite[Proposition~5.5]{settingSZ}. Here we apply the argument
+of \cite[Lemma~259.3]{Transfer}
+to \(g\). On the central positive real section of \(W_k\)
+the dual coordinates of \(g\) form a semisimple one-parameter
+group. Taking the moduli of its characters in a containing
+torus gives its positive part \(|w|^\mu\). This part commutes
+with the entire image of \(g\), since the section is central
+in \({}^LM\) and taking moduli commutes with conjugation.
+Conjugate \(\mu\) into the closed dominant chamber.
+Each pinned Weil translate of \(\mu\) is dominant and
+inner conjugate to it, hence equal to it. Its centralizer
+in \(\widehat B\) is therefore dual to a standard \(k\)-Levi
+\(L\) of \(B\), with \(\mu\in X_k^*(L)\otimes_{\mathbb Z}\mathbb R\).
+In these coordinates \(g\) lands in \({}^LL\).
+Removing the central norm twist gives an admissible map
+\(g_0:{}^LM\to{}^LL\). It is bounded since the remaining
+real section has unitary torus coordinates and the norm-one
+Weil subgroup is compact.
+
+By hypothesis \((g_{0,v}\circ\phi_{\sigma_v})_v\) occurs on \(L\).
+It is bounded, so Proposition~\ref{setting:chain} gives a
+generic presentation by a unitary discrete representation
+\(\tau\) on a \(k\)-Levi \(R\) of \(L\).
+Restore the exponent by restricting \(\mu\) to \(R\).
+Order preservation now gives at every place
+\[
+      \iota_R^B(\phi_{\tau_v}|\cdot|_v^{\mu|_R})
+        \sim_{\widehat B} g_v\circ\phi_{\sigma_v}
+        \preceq f_v\circ\phi_{\pi_v}.
+\]
+The right-hand tuple is unramified almost everywhere by
+admissibility. Take a \(k\)-parabolic of \(B\) with Levi \(R\).
+Now \cite[Theorem~18.12]{Transfer}
+realizes the prescribed tuple by one subquotient using this
+parabolic, \(\tau\) and \(\mu|_R\).
+\end{proof}
+
+
+
+
+
+\section{Fields of definition and simple factors}\label{sec:fields}
+
+Restriction of scalars lets us read a change of field as a transfer
+over the original field. In the converse direction we meet the
+same operation even for a map over one field. When Weil permutes
+simple factors of the target, the map to a single factor is defined
+over its stabilizer field. We will need to restrict the source
+tuple to that field.
+
+\subsection{Necessity of the two tests}
+
+
+\begin{proposition}\label{fields:necessity}
+Strict transfer for all admissible maps over each number field,
+with arbitrary connected reductive source and quasi-split connected
+reductive target, implies test~(A) and test~(B).
+\end{proposition}
+
+\begin{proof}
+Test~(A) is a special case. For test~(B) let \(B\) be the split simple group of
+type \(E_8\) over \(k\), with dual \(G\), and take any finite
+extension \(F/k\). The group \(R=\Res_{F/k} B_F\) is quasi-split
+over \(k\), since restriction of scalars carries a Borel
+subgroup over \(F\) to one over \(k\). On the sheets
+\(I=\Hom_k(F,\bar k)\) the Weil action just permutes copies
+of \(G\). Thus we have a bounded admissible map
+\[
+    {}^LB=G\times W_k\longrightarrow{}^LR=G^I\rtimes W_k,
+    \qquad (g,a)\longmapsto ((g)_{i\in I},a).
+\]
+Langlands gives this diagonal construction for \(\GL_2\)
+\cite[example following Question~5]{introProblems}.
+The map preserves the pinned Weil section and is unramified wherever
+\(F/k\) is unramified.
+
+Apply strict transfer to the input \(\pi\) of test~(B). At each
+\(v\) of \(k\) write \(b_v\) for the dual coordinate of
+\(\phi_{\pi_v}\) and \(y_v\) for that of the resulting parameter
+on \(R\). One \(c_v\in G^I\) works for every local argument \(u\),
+giving
+\[
+          y_v(u)_i=c_{v,i}\,b_v(u)\,c_{v,u^{-1}i}^{-1}.
+\]
+Here \(u\) acts on sheets through its Weil coordinate.
+The factors of \(F\otimes_k k_v=\prod_{w\mid v}F_w\) index
+the \(W_{k_v}\)-orbits. In each orbit choose a sheet \(i\),
+thus fixing an embedding of \(F_w\) over \(k_v\).
+Borel's application of Shapiro's lemma
+\cite[Lemma~4.5 and Proposition~8.4]{fieldsBorel}
+reads the parameter over \(F_w\) in coordinate \(i\) on
+its stabilizer. This is \(W_{F_w}\) with the same Deligne
+\(\SL_2\) at a finite place. There the formula is
+conjugation by \(c_{v,i}\) alone. This gives the prescribed
+restriction on the whole domain, including \(W_\C\) when a
+real place becomes complex.
+
+The occurring tuple on \(R\) is bounded on Weil by temperedness
+of \(\pi\), so it admits a generic presentation
+\cite[Theorem~258.2]{Transfer}.
+The identities \(R(k)=B(F)\) and \(R(\A_k)=B(\A_F)\)
+identify such presentations, with the parameters read on the
+stabilizers just used
+\cite[Corollary~19.1 and
+Lemma~27.5]{Transfer}.
+Hence the tuple over \(F\), at all \(w\) together, occurs as an
+automorphic subquotient by
+\cite[Theorem~18.12]{Transfer}
+with zero exponent and equality in the local orbit order.
+This proves test~(B) even if restriction loses ellipticity.
+\end{proof}
+
+
+
+
+\subsection{A predecessor with a fixed lift}
+
+After passing to a smaller source, we will compose its inclusion
+with the given map into \(E_8\). We need an ordinary \(L\)-group
+on which that composite is defined.
+
+\begin{lemma}\label{fields:ordinary}
+Let \(x\in\mathscr C(D\rtimes W_k)\) be nonisolated. Then
+\(x\) is the image of a member of \(\mathscr C(M\rtimes W_k)\)
+under a bounded admissible embedding of ordinary \(L\)-groups,
+where \(M\) has strictly fewer roots than \(D\).
+\end{lemma}
+
+\begin{proof}
+Take the last proper step \(\mathcal Y\hookrightarrow D\rtimes W_k\)
+of a nonempty chain presenting \(x\). Write \(B\) for its kernel
+over Weil and \(\tilde s\in D_{\rm sc}\) for its fixed lift.
+The image \(s\) of \(\tilde s\) in \(D\) lies in \(Z(B)\)
+and is fixed by \(\mathcal Y\).
+
+Suppose first that the step is elliptic. If \(\tilde s\) has infinite order,
+the Zariski closure of its powers has a positive-dimensional
+torus as identity component. Its image in \(Z(B)\) is fixed
+pointwise and still has positive dimension modulo \(Z(D)\),
+since the map to \(D_{\rm ad}\) has finite kernel. This
+contradicts ellipticity. Thus \(\tilde s\) has finite order,
+and \((s,\mathcal Y)\) gives an ordinary elliptic datum with
+a fixed lift, as in the proof of
+\cite[Theorem~28.3]{Transfer}. By
+\cite[Proposition~20.2]{Transfer}
+it has a direct bounded embedding with image \(\mathcal Y\)
+up to conjugacy. The proof there corrects the signs of the
+inherited root vectors even for diagram reversal in type
+\(A_{2n}\). Use this pinned splitting with \(M=B\), transporting
+the predecessor tuple by Proposition~\ref{setting:transport}.
+
+For a nonelliptic step choose a \(\mathcal Y\)-fixed cocharacter of
+\(Z(B)^\circ\) noncentral in \(D\), by averaging on the rational
+cocharacter spaces. Conjugate it into the closed dominant
+chamber. Its pinned Weil translates are dominant and conjugate
+to it, hence equal. Its centralizer is therefore a proper
+rational \(L\)-Levi \(M\rtimes W_k\) containing \(\mathcal Y\).
+Inside this Levi, \(B\) is again the inverse image of the
+connected centralizer of the class of \(s\) in \(M_{\rm ad}\).
+Indeed \(B\) contains a maximal torus of \(D\), and the roots
+of \(M\) of value one on \(s\) are exactly the roots of \(B\).
+The same cosets over Weil still fix \(s\). Thus the inclusion
+into the Levi is equality or a projective step. By
+Proposition~\ref{setting:transport} its image tuple belongs to
+\(\mathscr C(M\rtimes W_k)\), without requiring a fixed lift
+in \(M_{\rm sc}\). Both constructions retain the whole local
+maps under composition and lose roots.
+\end{proof}
+
+
+
+\subsection{Lifting the given map}
+
+A change of center on the target may require one on the source.
+The number of source roots will be our induction variable.
+The following construction preserves it and lifts the given
+map on Weil, including any correction to the pinned section.
+
+\begin{lemma}\label{fields:pullback}
+Let \(f:X\rtimes W_k\to D\rtimes W_k\) be bounded and admissible.
+Let \(q:J\to D\) be a surjective pinned equivariant homomorphism
+with central torus kernel. Extend \(q\) by the identity on Weil.
+There is a pinned equivariant surjection \(a:X'\to X\) with
+the same central torus kernel, and a bounded admissible
+\(f':X'\rtimes W_k\to J\rtimes W_k\), such that
+\[
+                         q f'= f a .
+\]
+Every member of \(\mathscr C(X\rtimes W_k)\) lifts through \(a\)
+to a member of \(\mathscr C(X'\rtimes W_k)\).
+\end{lemma}
+
+\begin{proof}
+Let \(s(w)=f(1,w)\). This bounded Weil section lifts to
+a bounded section \(s'\) in \(J\rtimes W_k\).
+For the underlying lifting theorem see Labesse
+\cite[Theorem~7.1]{fieldsLabesse}. For the bounded lift on our
+chosen arithmetic, apply
+\cite[Lemma~27.1]{Transfer}
+to \(s\circ b\) on \(Z_k\). The lift maps \(\ker b\) into
+\(\ker q\), hence kills it by perfectness. It therefore factors
+through \(W_k\). It is unramified almost everywhere.
+
+Take \(X'=X\times_D J\) using \(f|_X\) and \(q\). This is
+connected and reductive because \(a\), the projection to \(X\),
+is onto with central torus kernel. Let \(w\) act on the two
+coordinates by its pinned action on \(X\) and by conjugation
+by \(s'(w)\) on \(J\). The defining equality of the fibre
+product is preserved since \(q s'=s\). Lift the pinning of \(X\)
+through \(a\) by taking preimages of the torus and Borel
+and lifting the simple root vectors. The action preserves this
+pinning. It factors through a finite Galois group. Indeed it
+has relatively compact image by boundedness of \(s'\), and
+pinned automorphisms form a discrete group. The finite action
+thus factors through the Galois quotient of \(W_k\).
+
+Now \(f'((x,j),w)=j s'(w)\) has the asserted equality on
+the entire extension. It is algebraic on \(X'\).
+In coordinates over a common finite Galois quotient, \(q\)
+reflects semisimplicity, since the unipotent part of a lift
+of a semisimple element must lie in the torus kernel.
+Thus \(f'\) preserves semisimplicity, and \(s'\) gives the
+remaining admissibility and boundedness properties. Apply Proposition~\ref{setting:transport}
+to \(a\) for the lift of the tuple.
+\end{proof}
+
+\subsection{Assembly over the stabilizer fields}
+
+Let \(D\) be the connected dual of a quasi-split group over \(k\).
+For each Weil orbit of simple factors of \(D_{\rm ad}\) choose
+one factor and write \(L\) for its stabilizer field. Over \(L\)
+choose a dual model \(M_L\) with this pinned adjoint group,
+simply connected derived group, connected center and permutation
+torus abelianization. For example, if \(S\) is the simply
+connected cover with pinned torus \(T_S\), Vinberg's enhanced
+group \cite[\S2.1.1]{fieldsSchieder}
+\[
+                 (S\times T_S)/\{(z,z^{-1}):z\in Z(S)\}
+\]
+has these properties. The simple roots form a permuted
+character basis of its abelianization
+\cite[Equation~27.1]{Transfer}.
+The choice of \(M_L\) is separate for each orbit, even when
+two stabilizer fields coincide.
+
+\begin{proposition}\label{fields:assembly}
+Each of the following reductions uses just the chosen models.
+\begin{enumerate}[label=(\roman*)]
+\item For a finite extension \(F/k\), restriction preserves
+\(\mathscr C\) on \(D\) if it does so on each \(M_L\) from \(L\)
+to every field factor of \(L\otimes_k F\).
+\item Let \(f:X\rtimes W_k\to D\rtimes W_k\) be bounded and
+admissible. Suppose restriction from \(k\) to each \(L\)
+preserves \(\mathscr C\) on \(X\) and its central torus covers.
+Suppose also that over each \(L\) bounded admissible maps
+to \(M_L\) from ordinary \(L\)-groups with the same number of roots
+as \(X\) carry \(\mathscr C\) into \(\mathscr C\).
+Then \(f\) carries \(\mathscr C\) into \(\mathscr C\).
+\item If every member of \(\mathscr C\) on each \(M_L\) admits
+a generic presentation over \(L\), then every member on \(D\)
+admits one over \(k\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Form \(M\) over \(k\) by taking the product of the models induced
+from their stabilizers. Thus \(M_{\rm ad}=D_{\rm ad}\) with the
+same pinned action. Put
+\[
+ J=D\times_{D_{\rm ad}}M,\qquad A=J_{\rm ab},\qquad P=M_{\rm ab}.
+\]
+In the diagram of \cite[Equation~27.2]{Transfer}
+\[
+               D \xleftarrow{\ q\ } J=A\times_P M
+                       \lhook\joinrel\longrightarrow A\times M
+\]
+the left kernel is \(Z(M)\), a torus. Indeed \(J_{\rm der}\)
+is the graph of the covering \(M_{\rm der}\to D_{\rm der}\).
+Consequently, once the \(A\)-coordinate has been lifted to \(J\),
+there is a unique adjustment in \(J_{\rm der}\) to attain any
+compatible \(M\)-coordinate. The quotient on the right is
+\(P\), via the ratio of the two projections. It remains a
+permutation torus after every restriction.
+
+In all three parts we will have a prescribed tuple on \(J\).
+It suffices to treat its two projections to \(A\) and \(M\).
+Indeed the product gives its image in \(A\times M\), and
+the permutation quotient detects membership in \(\mathscr C\)
+and existence of a generic presentation
+(Proposition~\ref{setting:transport} and
+\cite[Corollary~19.1]{Transfer}).
+To see why this recovers whole maps, a conjugator between two
+maps in the image projects to a fixed point of \(P\).
+The fixed subgroup is connected by the permutation basis.
+The connected center upstairs maps onto \(P\), and the
+differential remains onto on invariants by finite averaging.
+Divide the conjugator by a fixed central lift of its projection
+to obtain a conjugator in \(J\).
+
+For (i) lift the given tuple to \(J\) over \(k\) and take
+its restriction as the prescribed tuple. The \(A\)-coordinate
+restricts by torus reciprocity. On an induced factor the
+\(W_F\)-orbits on \(\Hom_k(L,\bar k)\) correspond to the
+fields \(E\) in \(L\otimes_k F\). On each orbit the return
+to a sheet is the restriction of the original \(M_L\)-tuple
+along the corresponding embedding \(L\to E\).
+Indeed transport the sheet back to the distinguished one.
+Its stabilizer in \(W_F\) then becomes the subgroup for \(E\)
+in \(W_L\). The same transport on \(Z_k\) uses the preimages
+under \(b\), and commutes with localization
+\cite[Lemma~27.5]{Transfer}.
+By hypothesis these returns belong to \(\mathscr C\).
+Reassemble by restriction of scalars and products, detect the
+prescribed tuple on \(J\) and project to \(D\).
+
+For (ii) use Lemma~\ref{fields:pullback} with \(q\). The
+prescribed tuple on \(J\) is the image under \(f'\) of
+a lift of the source tuple. Its \(A\)-coordinate comes from
+a unitary automorphic character by Proposition~\ref{setting:transport}.
+On a distinguished sheet, restrict the lifted source tuple
+to \(L\), then apply \(f'\) on \(X'\rtimes W_L\) followed by
+projection to \(M_L\rtimes W_L\).
+The source has the same number of roots as \(X\), so both
+operations preserve membership by hypothesis. Reassemble and
+project as in (i). In particular, if Weil fixes each simple
+factor, this argument requires no change of field.
+
+For (iii) lift the tuple to \(J\) in \(\mathscr C\) as in (i).
+The torus character gives its own presentation. On each
+distinguished sheet the hypothesis gives a presentation
+of the returned tuple. These presentations combine on
+\(A\times M\), descend to the prescribed tuple on \(J\)
+and project to \(D\) by the same corollary.
+\end{proof}
+
+
+
+\section{Linear tests and pole orders}\label{sec:linear}
+
+Langlands proposed reading the multiplicity of the trivial
+representation on a parameter subgroup from a pole at one
+\cite[\S0.1, (II)]{linearBeyond}. We shall also need to count
+a specified character on the adjoint representation. A twist
+reduces this to the same calculation. For a Weil extension,
+finite coordinates retain the
+dual kernel and replace the Weil group by any finite Galois
+quotient through which the action and multiplication defect
+of the section factor.
+
+\begin{lemma}\label{linear:orders}
+Let \(p,p'\) be bounded ordinary positions of the same exterior
+in one Weil extension with connected kernel \(D\), on the fixed
+\(Z_F\). For each \(z\in Z_F\) their values are \(D\)-conjugate.
+In each algebraic representation of the extension in finite
+coordinates they give isomorphic \(Z_F\)-modules.
+
+Let \(V\) be such a module and \(\chi\) a finite-order Weil
+character, pulled back to \(Z_F\). Omit the infinite places and
+any finite set containing the bad places, writing \(S\) for
+all omissions. Then
+\[
+ -\ord_{s=1}L^S(s,\chi^{-1}\otimes V)
+       =\dim\Hom_{Z_F}(\chi,V).
+\]
+The order is unchanged on completing the product with the local
+factors of any bounded tuple agreeing outside \(S\). For a
+cyclic extension \(K/F\), the sum of the displayed dimensions
+over the characters of \(\Gal(K/F)\) is \(\dim V^{Z_K}\).
+\end{lemma}
+
+\begin{proof}
+Apply \cite[Lemma~3.1 and
+Proposition~3.3]{Transfer} with trivial
+Arthur action. The two positions have the same Weil projection,
+so conjugacy by \(D\) in finite coordinates lifts to conjugacy
+of the values over Weil. The twist is bounded. Apply
+\cite[Corollary~3.2]{Transfer} to it.
+On a finite Deligne string of highest weight \(j\), the
+inverse roots of the Euler polynomial have modulus
+\(q_v^{-j/2}\). At infinity the gamma shifts have nonnegative
+real part. Thus the restored factors are holomorphic and
+nonzero at one. Finally \(Z_K\) is the kernel of
+\(Z_F\to\Gal(K/F)\), so its fixed space splits into the indicated
+character spaces.
+\end{proof}
+
+For each linear test a single intertwiner works on all local
+domains by restriction. It need not come from \(D\).
+At zero even the order of a product can change on replacing
+local factors. Here strict transfer to \(\GL_d\) lets us keep
+every factor.
+
+\begin{lemma}\label{linear:GL}
+Let \(x\) be the ordinary tuple of an irreducible automorphic
+subquotient on a connected reductive group \(B/F\), and
+\(r:{}^LB\to{}^L\GL_d\) an admissible map. Suppose that at
+one finite place \(v\), \(r x_v\) is unramified with trivial
+monodromy and all its Frobenius eigenvalues have modulus one.
+Then at every place \(w\) the linear parameter of \(r x_w\) is
+the direct sum of the parameters of a single list of unitary
+cuspidal automorphic representations of general linear groups
+over \(F\).
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem~1.1]{Transfer} the
+whole tuple \(r x\) occurs on \(\GL_d\). As in the proof of
+\cite[Theorem~258.2]{Transfer}, take
+a lower tuple from a unitary cuspidal automorphic representation
+of a Levi
+\(\prod_i\GL_{d_i}\), with real exponents \(\nu_i\).
+Its factors on the individual blocks are tempered everywhere
+\cite[Theorem~1.2]{Grand}.
+At \(v\) the lower class equals the given one, since the
+monodromy orbit of zero is closed
+\cite[Definition~18.3]{Transfer}.
+Thus each block has zero monodromy, and its Frobenius eigenvalues
+have absolute value \(q_v^{-\nu_i}\). These moduli are one,
+so every \(\nu_i=0\). The lower tuple is now bounded everywhere
+and hence maximal by
+\cite[Proposition~18.11]{Transfer}.
+Equality at every place gives the assertion.
+\end{proof}
+
+\begin{corollary}[Half-spin pole bound]\label{linear:halfspin}
+For \(n\ge8\) let \(P\) be either half-spin space of
+\(\operatorname{Spin}_{2n}(\mathbb C)\). Take the split group
+\(B/F\) with dual
+\[
+ D=\mathbb C^\times\im\bigl(\operatorname{Spin}_{2n}(\mathbb C)
+                                  \to\GL(P)\bigr).
+\]
+Let \(r\) extend the inclusion into \(\GL(P)\) by the identity
+on Weil. For an everywhere tempered cuspidal automorphic
+representation of \(B\) with ordinary tuple \(x\), the product \(\prod_w L(s,r x_w)\) over
+all places continues meromorphically and has pole order at
+zero at most \(2^{n-1}\).
+\end{corollary}
+
+\begin{proof}
+At any good place the hypothesis of Lemma~\ref{linear:GL} holds.
+Local factors multiply on direct sums, including the gamma
+factors at infinity. Thus, up to a nowhere vanishing conductor
+power, we obtain the product of the completed standard
+\(L\)-functions of the representations in the list. Only a
+trivial rank-one factor can have a pole at zero, and it is
+simple. Indeed take the second representation to be the
+trivial character of \(\GL_1\) in the pole theorem of M{\oe}glin and Waldspurger
+\cite[Appendix, Corollary, p.~667]{linearMW},
+as in \cite[Lemma~4.5]{Grand}.
+The ranks sum to \(\dim P=2^{n-1}\).
+\end{proof}
+
+
+
+\section{How many finite places must be matched together?}\label{sec:finite}
+
+For a fixed request in~(A) or~(B) we will show that one
+suitably chosen set of finite places distinguishes the
+requested tuple from all others that can occur with the
+same exterior. We bound the size of that set without
+having to know which places it contains. Thus we can ask
+for a subquotient for every set up to the bound and allow
+the subquotient to vary with the set.
+
+\begin{theorem}\label{finite:test}
+In either test of Theorem~\ref{intro:main}, one may replace the
+required conclusion by the following. For every set of at most
+\[
+                         3^{248^2-249}-1
+\]
+finite places of the output field, including the empty set,
+there is one irreducible automorphic subquotient matching the
+requested Satake classes almost everywhere and the full local
+maps at the places in the set. If a bounded position realizing
+the request has Zariski-dense image in the split dual, matching
+the Satake classes almost everywhere suffices.
+\end{theorem}
+
+Let \(F\) be the output field, which in~(A) equals \(k\).
+Use Proposition~\ref{setting:chain} on the input and compose
+or restrict its arithmetic position as requested. This gives
+a bounded position over \(F\) without any assumption that
+the output occurs. On the split dual \(D=E_8(\C)\) we can
+regard such a position as a homomorphism \(p:Z_F\to D\),
+omitting its prescribed Weil coordinate. We count the possible
+global conjugacy classes before localizing.
+
+Weidner proved a uniform bound, depending only on the connected
+complex reductive target, for the number of conjugacy classes of
+semisimple homomorphisms elementwise conjugate to a given one
+\cite[Proposition~20]{finiteWeidner}. Here boundedness gives
+semisimplicity. For \(E_8\) we make the bound explicit by using
+equations of degree two and three in the entries of a
+conjugating matrix.
+
+\begin{lemma}\label{finite:bound}
+At the exterior of \(p\) there are at most
+\(3^{248^2-249}\) conjugacy classes of bounded positions.
+If \(p(Z_F)\) is Zariski dense in \(D\), there is just one.
+\end{lemma}
+
+\begin{proof}
+Realize \(D\) in \(\GL(V)\) by the adjoint representation on
+\(V=\operatorname{Lie}D\), of dimension \(n=248\).
+It is the common stabilizer of the Killing form \(B\) and
+the trilinear form
+\[
+                     Q(u,v,w)=B([u,v],w).
+\]
+Indeed, \(B\) is nondegenerate, so the two forms determine the
+bracket. The center and the diagram automorphism group of
+\(E_8\) are both trivial.
+
+By Lemma~\ref{linear:orders} every competing position has the
+form \(gpg^{-1}\) for some \(g\in\GL(V)\). It takes values in
+\(D\) precisely when the pullbacks \(g^*B\) and \(g^*Q\)
+are invariant under \(p\). Let \(Y\) be the reduced variety of
+invertible \(g\) satisfying these conditions. There are two ways
+to change \(g\) without changing the conjugacy class of the
+position. Multiply on the left by \(D\) or on the right by
+the centralizer \(C\) of \(p(Z_F)\) in \(\GL(V)\).
+Together these operations account for every such change.
+
+Each orbit is open in \(Y\). We give Richardson's tangent
+space argument \cite[Lemma~3.1]{finiteRichardson}. Let \(Ag\) be tangent
+to \(Y\) at \(g\). Differentiate the condition that
+\(gp(z)g^{-1}\) belongs to \(D\). With \(h=gp(z)g^{-1}\), this
+gives
+\[
+                     A-hAh^{-1}\in\operatorname{Lie}D.
+\]
+Average \(hAh^{-1}\) over the compact closure of \(gp(Z_F)g^{-1}\).
+The average belongs to \(g\operatorname{Lie}(C)g^{-1}\), and
+its difference from \(A\) belongs to \(\operatorname{Lie}D\).
+Thus \(Ag\) is tangent to the orbit. The locally closed orbit
+is smooth, and its dimension bounds the local dimension of
+\(Y\) from below while the tangent dimension bounds it from
+above. Equality makes \(g\) smooth in \(Y\) and the orbit a
+neighborhood of \(g\). In particular each irreducible component
+meets just one orbit.
+
+To bound the number of components, impose the two invariance
+conditions in \(\operatorname{End}(V)\) before discarding singular
+matrices. These are quadrics and cubics, so finitely many
+equations span them. Start with affine space and impose one
+equation at a time. Give each irreducible component \(X\) weight
+\(3^{\dim X}\deg X\), using its projective closure for the degree.
+On a component cut properly, the dimension drops by one and
+Bézout's inequality bounds the sum of the new degrees by
+\(3\deg X\). A component contained in the hypersurface keeps
+its weight. Thus the final sum is at most \(3^{n^2}\).
+A component meeting the invertible locus has dimension at
+least \(249\), since the connected group \(\C^\times D\)
+preserves it and acts freely there. Passing to the open locus
+therefore leaves at most \(3^{n^2-249}\) components.
+
+If \(p(Z_F)\) is Zariski dense, then \(gDg^{-1}\subset D\)
+for every \(g\in Y\), hence equality by dimension.
+The induced automorphism is inner, giving just one class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite:test}]
+Any automorphic subquotient with the given exterior has a tuple
+realized by a bounded position on the same curve
+(Proposition~\ref{setting:chain}). All these positions agree
+up to local conjugacy at infinity by
+\cite[Corollary~175.3]{Transfer},
+since the component map is fixed and the split dual has
+simply connected derived group and trivial center.
+
+For each distinct competing tuple different from the request,
+choose one finite place where it differs. Lemma~\ref{finite:bound}
+bounds the size of the union, counting also the class of the
+request in the lemma. A witness for this one set realizes the
+request everywhere. If there is no competing tuple, take the
+witness for the empty set. Conversely a strict lift works for
+every set.
+\end{proof}
+
+
+
+\section{Generic presentations in types
+\texorpdfstring{$E_6$ and $E_7$}{E\unichar{8326} and E\unichar{8327}}}
+\label{sec:smaller}
+
+In types \(E_6\) and \(E_7\), membership in the chain class
+suffices for occurrence. We will use the classical
+multiplicity formula on a Levi of the last predecessor.
+For the induction we include the description of the
+predecessors in \(E_8\).
+
+\begin{lemma}\label{smaller:last}
+Let \(\mathcal B\subset D\rtimes W_F\) be a proper step with a
+fixed lift, with kernel \(B\). If the pinned action on
+\(D_{\rm der}\) is trivial, then \(\mathcal B=B\rtimes W_F\)
+with the inherited action, trivial on \(B_{\rm der}\).
+
+Suppose \(D_{\rm der}\) has one absolute simple factor.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item In type \(E_6\), for either diagram action, all factors
+of \(B_{\rm der}\) are classical.
+\item In type \(E_7\) the same holds unless \(\mathcal B\)
+is a rational Levi extension of derived type \(E_6\).
+\item In type \(E_8\) at most one factor of \(B_{\rm der}\)
+is exceptional, of type \(E_6\) or \(E_7\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let \(\tilde s\) be the fixed semisimple lift in the simply
+connected cover \(S\) of \(D_{\rm der}\), and \(s\) its image
+in \(D\). We have \(B=Z_D(s)^\circ\). The stabilizer in \(D\)
+of \(\tilde s\) is the product of \(Z(D)^\circ\) and the
+image of \(Z_S(\tilde s)\). It is connected by Steinberg's
+theorem \cite[Theorem~8.1]{smallerSteinberg} and has the
+same Lie algebra as \(B\), so it equals \(B\). If the pinned
+action on \(D_{\rm der}\) is trivial, the pinned Weil section
+already fixes \(\tilde s\). The only possible coset over \(w\)
+is then \(B w\). This allows arbitrary action on \(Z(D)^\circ\).
+
+In a common maximal torus the roots of \(B\) form a proper
+subsystem of the roots of \(D\). They are simply laced.
+The rank bound and properness give (1) and (3) and leave
+only \(E_6\) or \(E_6+A_1\) as exceptional possibilities
+in (2). In the latter case the square of the root lattice
+index would be
+\[
+ \frac{\det(E_6)\det(A_1)}{\det(E_7)}
+       =\frac{3\cdot 2}{2}=3 ,
+\]
+using Cartan determinants with squared root length two
+\cite[Ch.~VI, Plates~I, V--VII]{smallerBourbaki}.
+Thus only \(E_6\) remains. In the derived torus take a
+nonzero cocharacter annihilated by these six simple roots.
+Its centralizer has semisimple rank six and contains all
+72 roots of \(E_6\). No simply laced system of rank six
+has more, so the centralizer equals \(B\). The diagram
+of \(E_7\) has trivial automorphism group. Hence the
+cocharacter is Weil-fixed and the cosets just computed
+give precisely the rational Levi inclusion.
+\end{proof}
+
+\begin{proposition}\label{smaller:chains}
+Over any number field, if the derived group of the kernel of \(\mathcal X\)
+has absolute type \(E_6\) or \(E_7\), every tuple in
+\(\mathscr C(\mathcal X)\) admits a generic presentation.
+Both actions on \(E_6\) and arbitrary centers are allowed.
+\end{proposition}
+
+\begin{proof}
+Pass if necessary to an ordinary extension \(D\rtimes W_F\)
+with the prescribed quotient section, as in
+Proposition~\ref{setting:transport}. It has the same derived
+group. Prove the assertion first for \(E_6\), then for \(E_7\).
+An isolated tuple has a presentation by
+Proposition~\ref{setting:chain}. Otherwise take the last
+step \(\mathcal B\) of a nonempty chain. In the Levi case
+of Lemma~\ref{smaller:last}(2), use the result for \(E_6\)
+and compose the two rational Levi inclusions.
+
+In all other cases \(B\) has classical factors. By
+Proposition~\ref{setting:chain} the predecessor has one
+bounded position \(p:Z_F\to\mathcal B\) giving its whole
+tuple. Take a minimal rational Levi extension
+\(\mathcal M\subset\mathcal B\) containing \(p\), up to
+conjugacy, and write \(M\) for its kernel. Then \(p\) is
+elliptic in \(\mathcal M\). Indeed the action of \(p\) on
+\(M_{\rm der}\) has compact closure, so its connected
+fixed group is reductive. If positive dimensional, it
+contains a nonzero cocharacter. Conjugate the position and
+cocharacter together to make the latter dominant. Its
+pinned Weil translates are dominant and conjugate to it,
+since \(Z_F\) covers the finite diagram action. Thus they
+all equal it. Its centralizer would give a smaller
+rational Levi. On an auxiliary the same construction
+leaves the quotient section unchanged.
+
+Write \(y\) for the tuple of \(p\) in \(\mathcal M\).
+The classical formula
+\cite[Proposition~215.2 and
+Theorem~224.1]{Transfer}
+expresses its normalized primitive coefficient as a sum
+of reciprocals of centralizer orders modulo
+\(T=(Z(M)^{W_F})^\circ\). The class of \(p\) is in that
+sum. Hence the primitive coefficient at \(y\) is positive,
+also when Weil permutes the classical factors.
+
+Take \(s\) as in the proof of Lemma~\ref{smaller:last}
+and let \(L=Z_D(T)\). By the argument of
+\cite[Lemma~258.1]{Transfer},
+\(Z_{D\rtimes W_F}(T)\) is a rational Levi extension with
+kernel \(L\). In it \(\mathcal M\) gives an elliptic
+endoscopic datum. Indeed \(Z_L(s)^\circ=M\), the given
+cosets fix \(s\) itself, and \((Z(L)^{W_F})^\circ=T\).
+For \(M\ne L\) this is a relevant ordinary datum with
+trivial twisting character, as in the proof of
+\cite[Theorem~28.3]{Transfer}.
+Apply
+\cite[Proposition~210.6]{Transfer}
+to \(y\) with its prescribed auxiliary. For \(M=L\) use
+\cite[Corollary~210.5]{Transfer}
+directly. Either way we obtain a generic presentation in
+the Levi with kernel \(L\). Composing with its rational
+inclusion gives the required tuple in \(D\rtimes W_F\).
+\end{proof}
+
+Here the positive primitive coefficient was needed at the
+tuple in \(\mathcal M\). A generic presentation in the
+parent may use a proper Levi. When we need a global
+Whittaker period on the parent itself, we will establish
+positivity there.
+
+
+\part{Descent from a larger group}\label{part:descent}
+
+\section{Three Levi subgroups and their normalizers}\label{sec:models}
+
+To recover a smaller group inside a split one, we shall distinguish
+a Levi subgroup by a line or a plane in the Lie algebra of its center.
+A cyclic group
+acts there without invariant vectors. We need to know how much
+conjugacy in the split group tells us on the cosets implementing
+this action.
+
+Work on the complex dual side. Write \(G\) for the ambient group,
+\(H\) for a standard Levi and \(U=(Z(H)\cap G_{\rm der})^\circ\).
+Use Bourbaki's numbering \cite[Ch.~VI, Plates~V--VII]{smallerBourbaki}.
+Figure~\ref{models:diagram} exhibits both the nested Levi diagrams
+and the orthogonal roots we use in \(E_8\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=1.04cm,
+  nd/.style={circle,draw=ink,line width=.75pt,inner sep=0pt,
+             minimum size=6.7mm,font=\small},
+  base/.style={nd,fill=ink,text=white},
+  outer/.style={nd,fill=white,text=ink}]
+\draw[ink,line width=.85pt] (0,0) -- (6,0) (2,0) -- (2,1);
+\draw[bronze,line width=.85pt,dashed] (6,0) -- (7,0);
+\foreach \x/\n in {0/1,1/3,2/4,3/5,4/6}
+  \node[base] at (\x,0) {\(\n\)};
+\node[base] at (2,1) {\(2\)};
+\node[outer] at (5,0) {\(7\)};
+\node[outer] at (6,0) {\(8\)};
+\node[nd,draw=bronze,fill=white,text=bronze] at (7,0) {\(0\)};
+\end{tikzpicture}
+\caption{The filled nodes form \(E_6\). Adjoining \(7\) gives
+\(E_7\), then \(8\) gives \(E_8\). The extra node \(0\) represents
+the negative highest root of \(E_8\). It is orthogonal to \(E_7\),
+and the pair \(0,8\) forms an \(A_2\) orthogonal to \(E_6\).}
+\label{models:diagram}
+\end{figure}
+
+\begin{proposition}\label{models:rows}
+Take \(G=E_8\) in the first two rows below. In the third take
+\(G=(E_{7,\mathrm{sc}}\times\mathbb G_m)/\mu_2\) with diagonal
+central identification. Delete the indicated nodes of \(G_{\rm der}\)
+to form \(H\). There is an \(r\in N_G(H)\) preserving the Levi
+pinning, with the following actions of order \(e\) on \(H\).
+\[
+\begin{array}{@{}cccccc@{}}
+\toprule
+ G_{\rm der}&\textnormal{deleted nodes}&H_{\rm der}
+  &r\textnormal{ on }H_{\rm der}&r\textnormal{ on }X_*(U)_{\R}& e\\
+\midrule
+ E_8&8&E_7&\textnormal{identity}&-1&2\\
+ E_8&7,8&E_6&\textnormal{identity}&\textnormal{rotation by }2\pi/3&3\\
+ E_7&7&E_6&\textnormal{opposition}&-1&2\\
+\bottomrule
+\end{array}
+\]
+The derived groups are simply connected, \(Z(G)\) and \(Z(H)\)
+are connected, and
+\[
+ \Lie G_{\rm der}\cap\Lie H=\Lie H_{\rm der}\oplus\Lie U.
+\]
+Every nonzero eigenvector of \(r\) in \(\Lie U\) has centralizer
+\(H\) in \(G\).
+
+In \(E_8\) we have \(U=Z(H)\). In the first row \(U\) is the
+coroot torus of the highest root. In the second the coroots at
+\(0,8\) span \(X_*(U)_{\Q}\), an irreducible rational plane for \(r\).
+In both \(r^e\in Z(H)\). In the third row we can take \(r^2=1\).
+There \(r\) interchanges a basis of each of the character lattices
+of \(Z(H)\) and \(H^{\rm ab}\), so \(H\) with this action is a
+clean model in the sense of
+\cite[Definition~27.2]{Transfer}.
+\end{proposition}
+
+\begin{proof}
+The simple coroots of a Levi span a direct summand of the
+ambient coroot lattice, so \(H_{\rm der}\) inherits simple
+connectivity. In the semisimple Cartan the orthogonal complement
+of these coroots is \(\Lie U\), giving the Lie algebra decomposition.
+We have \(Z(H)^\circ=U Z(G)^\circ\) and \(Z_G(U)=H\).
+
+Write \(\delta\) for the highest root of \(E_8\). Its simple
+root coefficients are \((2,3,4,6,5,4,3,2)\). Pairing with the
+simple coroots gives zero except for \(1\) at node \(8\).
+This gives the line and plane in Figure~\ref{models:diagram},
+as in \cite[Lemma~274.1]{Transfer}.
+Use the reflection at \(0\) in the first row and the product of
+the reflections at \(0,8\) in the second. The latter has
+characteristic polynomial \(t^2+t+1\) on the plane.
+The simple roots of \(E_8\) are a basis of the character lattice,
+so quotienting by the Levi simple roots leaves \(Z(H)\) connected.
+
+In the third row use the product of the longest Weyl elements
+of \(E_7\) and \(E_6\). The first is \(-1\) on the root space,
+so the product negates the relative central line and induces
+\((1\,6)(3\,5)\) on the Levi diagram. In each row the Weyl
+element preserves the Levi simple system. Multiplying a
+representative by a torus element we can prescribe the scalings
+of the Levi simple root vectors independently, hence preserve
+the pinning. Its \(e\)-th power belongs to the torus and acts
+trivially on these vectors, so lies in \(Z(H)\).
+For any nonzero eigenvector \(v\in\Lie U\), no nonzero
+character of \(U\) has differential vanishing on \(v\).
+Indeed this is immediate on a line. For the rotation, the real
+and imaginary parts of \(v\) span \(X_*(U)_\R\).
+Thus \(\exp(\C v)\) is Zariski dense in \(U\), and
+\(Z_G(v)=Z_G(U)\).
+
+It remains to check the third row in the actual central quotient.
+For the common maximal torus of \(G,H\) the characters are pairs
+\((\lambda,a)\) with \(\lambda\) an \(E_7\) weight and \(a\in\Z\),
+such that \(\lambda\equiv a\omega_7\) modulo roots. Indeed the
+Cartan determinant is two and the coefficient of \(\alpha_7\)
+in the fundamental weight \(\omega_7\) is \(3/2\).
+On \(H^{\rm ab}\) the allowed \(\lambda\)'s are multiples
+of \(\omega_7\), giving the basis \((\pm\omega_7,1)\).
+For \(Z(H)\) divide by the first six simple roots. The quotient
+is recorded by \((u,a)\), where \(u\) is the coefficient of
+\(\alpha_7\) in \(\lambda\).
+Indeed a difference with \(a=u=0\) lies in the root lattice
+and involves only the first six nodes.
+For each \(a\) the possible \(u\) fill \(a/2+\Z\), so
+\((\pm1/2,1)\) form a basis in these coordinates.
+The action fixes \(a\) and negates \(u\), interchanging both
+pairs of basis elements. In particular \(Z(H)^r\) is a torus.
+Multiplying \(r\) by a square root of \(r^{-2}\) in this torus
+gives the required involution.
+\end{proof}
+
+
+\subsection{Conjugacy on the other cosets}\label{models:cosets}
+
+The two \(E_8\) rows will require a test at a single inertia
+element whose value centralizes \(H_{\rm der}\). For the outer
+\(E_6\) we need to distinguish all the semisimple classes on
+the opposition coset.
+
+\begin{lemma}\label{models:conjugacy}
+Suppose \(x,x'\in Hr^j\), \(0<j<e\), are conjugate in \(G\).
+In the first two rows of Proposition~\ref{models:rows}, assume
+that \(x\in Z(H)r^j\) and that \(x\) belongs to a compact
+subgroup. Then \(x'\in Z(H)r^j\) and \(U\) conjugates \(x\)
+to \(x'\). In the third row, if \(x\) is semisimple, then
+\(x,x'\) are conjugate in \(H\).
+\end{lemma}
+
+\begin{proof}
+In the first two rows \(r^j\) fixes no nonzero weight of \(U\).
+Thus the nonzero weight spaces in \(\Lie G\) contribute zero
+to the trace of either element. The weight-zero space is
+\(\Lie H\), and the actions on its center agree. Since \(x\)
+fixes \(\Lie H_{\rm der}\) pointwise, \(x'\) has trace
+\(\dim H_{\rm der}\) there. It acts semisimply with eigenvalues
+of modulus one, so also fixes this algebra pointwise. Hence
+\(x'r^{-j}\in Z(H)=U\). The map \(u\mapsto ur^ju^{-1}r^{-j}\)
+is an isogeny of \(U\), which proves the assertion.
+
+In the third row we will recover the regular \(H\)-class
+functions on \(Hr\) by restricting characters of \(G\).
+The key is to choose a positive system for \(G\) extending
+that of \(H\) such that every \(r\)-fixed \(H\)-dominant
+weight is already \(G\)-dominant.
+
+Normalize roots to have squared length two. In the real
+\(E_7\) root space the fixed subspace of \(r\) has basis
+\[
+ b_1=\tfrac12(\alpha_1+\alpha_6),\qquad
+ b_2=\tfrac12(\alpha_3+\alpha_5),\qquad
+ b_3=\alpha_2,\qquad b_4=\alpha_4 .
+\]
+The first six simple roots project orthogonally to basis
+vectors. The projection of \(\alpha_7\) is
+\[
+ -2b_1-3b_2-b_3-2b_4 ,
+\]
+as its inner products with the four basis vectors are
+\((-1/2,0,0,0)\). Thus every root projects to an integral
+combination of the \(b_i\). Their mutual inner products
+off the diagonal belong to \(\{0,-1/2,-1\}\), and their
+squared lengths are integers. Every nonzero integral
+combination therefore has squared length at least one.
+If both signs occur in the coefficients, the positive
+and negative parts, taken with absolute values, have
+nonpositive inner product. Their difference has squared
+length at least two.
+
+For a root outside \(E_6\) the projection strictly shortens
+it, since the fixed subspace lies in the \(E_6\) span.
+For a root inside \(E_6\) the original coefficients are
+all nonnegative or all nonpositive. Hence no root changes sign on the
+fixed dominant cone, where all four \(b_i\) pair nonnegatively
+with the weight. Perturb a relative interior point slightly
+to a regular point. Its positive system has the required
+property, since a root vanishing at the interior point
+vanishes on the cone. The extra central coordinate does
+not enter any of these inequalities.
+
+Use the character lattice of the common maximal torus
+in \(G\) itself. By algebraic Peter--Weyl, a basis of the
+regular \(H\)-class functions on \(Hr\) consists of
+\[
+ hr\longmapsto\tr\bigl(V_\lambda(h)B_\lambda\bigr)
+\]
+for the \(r\)-fixed \(H\)-dominant weights \(\lambda\)
+in this lattice. Indeed the invariants on the matrix
+coefficients of the simple \(H\)-module \(V_\lambda\)
+are the intertwiners \(B_\lambda\) implementing \(r\).
+They form a line for a fixed weight and vanish otherwise.
+Choose a nonzero \(B_\lambda\) in each such line.
+Mohrdieck gives this character basis in the semisimple case
+\cite[\S2.5, proof of Theorem~2.1(ii)]{modelsMohrdieck}.
+Xiao and Zhu give the invariant matrix coefficient calculation
+for reductive groups \cite[Remark~4.2.2]{modelsXiaoZhu}.
+
+Now take the simple \(G\)-module of highest weight \(\lambda\).
+Its highest line generates a copy of \(V_\lambda\) of
+multiplicity one. Thus its character on \(Hr\) contains
+the indicated twisted trace with nonzero coefficient.
+Exchanged \(H\)-isotypes contribute zero. Every other fixed
+highest weight that occurs is also \(G\)-dominant, and is
+strictly lower in the order for the chosen positive system.
+Induction in that order gives the asserted span by restrictions
+of \(G\)-characters.
+
+The \(H\)-orbit of a semisimple element in \(Hr\) is closed.
+Indeed its closure lies in the closed semisimple \(G\)-class.
+The characteristic polynomial on \(\Lie H\) is constant
+on the closure, so by semisimplicity the dimension of the
+fixed Lie algebra is constant there. A boundary orbit
+would have smaller dimension. Regular invariants separate
+closed orbits on the affine coset, since \(H\) is reductive.
+Their values at \(x,x'\) agree by the spanning assertion.
+\end{proof}
+
+
+
+
+
+\section{Prescribing inertia to distinguish the Levi}\label{sec:markers}
+
+We want to recognize \(H\) from a tuple viewed in \(G\),
+even after an extension of the number field. At a new place \(v_+\)
+we prescribe an inertia value in \(U\) of large prime order.
+Its powers let us compare two arithmetic positions on
+\(Z_K\) in Lemma~\ref{proper:alignment}. At each finite place of
+ramification of the requested tuple, a single inertia value with centralizer \(H\) will keep
+a conjugator for the whole local map in \(H\)
+(Proposition~\ref{local:match}). One twist over the initial
+field will give all these values. In the two \(E_8\) rows
+we first use a different place \(v_-\) to realize the
+generating coset by an inertia element acting trivially on
+\(H_{\rm der}\).
+
+\subsection{The two fields and the lift}
+
+Use \(G,H,U,e,r\) of Proposition~\ref{models:rows}. In rows~1
+and~2 take a split dual group \(D\) with connected center and
+\(D_{\rm der}\simeq H_{\rm der}\), and identify the two derived
+pinnings. In row~3 take \(D=H\) with the action through the
+given quadratic diagram field \(K_0/k\) by conjugation by \(r\).
+Write \(\mathcal D=D\rtimes W_k\) in each case.
+Consider either of the following data.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A bounded admissible map \(f:\mathcal X\to\mathcal D\)
+from an ordinary \(L\)-group over \(k\), and a tuple
+\(x\in\mathscr C(\mathcal X)\). Put \(F=k\) and \(y=f_*x\).
+\item A nonnormal finite extension \(F/k\) with no proper
+intermediate field, and \(x\in\mathscr C(\mathcal D)\).
+Put \(y=x|_F\).
+\end{enumerate}
+
+Choose a finite set \(S\) of finite places of \(k\) such that
+\(y\) is unramified at all finite places of \(F\) outside those
+above \(S\). In row~3 include the ramification of \(K_0/k\).
+
+In rows~1 and~2 choose by Chebotarev a place \(v_-\notin S\)
+of residue characteristic prime to \(e\), split completely in
+the normal closure of \(F(\mu_e)/k\). Over \(k_{v_-}\) adjoining
+an \(e\)-th root of a uniformizer gives a totally ramified
+cyclic extension of degree \(e\). By Grunwald--Wang
+\cite[Chapter~X, Theorem~5]{markersArtinTate} there is a
+cyclic \(K_0/k\) of degree \(e\) with this completion and
+split completely at \(S\). Indeed prescribe a faithful
+character of the local cyclic group and trivial characters
+at \(S\). Their common exponent is two or three, outside
+the exceptional case.
+
+In all three rows \(K=FK_0\) has degree \(e\) over \(F\)
+as in Figure~\ref{intro:fields}. Indeed in~(ii) the
+prime-degree cyclic field \(K_0\) can be neither \(F\) nor
+a proper intermediate field. For instance, if \(F/k\)
+is a nonnormal cubic extension, the diagram field in row~3
+could be the quadratic subfield of its normal closure.
+Then \(K\) is that normal closure and \([K:F]=2\).
+Identify \(\Gal(K/F)\) with \(\Gal(K_0/k)\)
+by restriction, and choose a generator \(\gamma\).
+Define
+\begin{equation}\label{markers:cosets}
+ \mathcal H=
+ \bigcup_{0\le j<e} H r^j\times
+       \{w\in W_k:w|_{K_0}=\gamma^j\}
+ \ \subset\ G\times W_k .
+\end{equation}
+We use the same letters for extensions pulled back to \(W_F\).
+Values in \(\mathcal H\) will be read in \(G\) when the Weil
+argument is understood.
+
+We call rows~1 and~2 the split rows, referring to the action
+on the smaller derived group. In row~3 the section with first coordinate \(r^j\) identifies
+\(\mathcal D\) with \(\mathcal H\). In the split rows \(r^e\)
+may be nontrivial. Use the bounded pinning-preserving section,
+unramified almost everywhere, of \cite[Lemma~30.3]{Transfer}, obtained
+by Rajan's vanishing theorem and Moore's classification of
+extensions. Indeed \(G\) has simply connected derived group
+and connected center. The cyclic group acts trivially on \(G\),
+and~\eqref{markers:cosets} comes from one coset of the standard
+Levi over each cyclic group element. In the chosen pinning
+the section has first coordinate in \(Z(H)r^j\). Hence it
+acts trivially on \(H_{\rm der}\), and the adjoint projection
+of \(\mathcal H\) is to the same split \(\mathcal D_{\rm ad}\)
+as that of \(\mathcal D\). In these coordinates the inclusion
+of~\eqref{markers:cosets} is bounded and admissible. For
+semisimplicity one can take the \(e\)-th power, where the
+Weil section acts trivially on \(H\) and has central first
+coordinate in \(H\).
+
+\begin{lemma}[Lifting the input over the initial field]\label{markers:lift}
+In rows~1 and~2 put
+\begin{equation}\label{markers:fibre}
+            \mathcal Y=\mathcal D\times_{\mathcal D_{\rm ad}}\mathcal H .
+\end{equation}
+In row~3 put \(\mathcal Y=\mathcal H=\mathcal D\).
+Both projections carry chain tuples to chain tuples and
+admit lifts of chain tuples, also over \(F\).
+In the split rows \(Z(D)=\ker(Y\to H)\) embeds as a closed subtorus
+of \(Y^{\rm ab}\), where \(Y\) is the dual kernel of \(\mathcal Y\).
+
+In~\textup{(i)} the map \(f\) lifts to a bounded admissible
+map into \(\mathcal Y\) after a central torus cover of the
+source, with the same number of source roots. In~\textup{(ii)}
+use \(\mathcal Y\) itself as the covered source. In both cases
+\(x\) lifts on the covered source over \(k\) to a chain tuple
+with one bounded position realizing it at every place.
+\end{lemma}
+
+\begin{proof}
+In~\eqref{markers:fibre} the two pinned sections pair.
+The diagonal simply connected derived group and the two
+connected centers generate \(Y\), since the diagonal group
+maps onto the common adjoint group. Thus \(Y\) is connected
+reductive, with that diagonal derived group. The projections
+are central surjections with torus kernels. The kernel of
+\(Y\to H\) meets \(Y_{\rm der}\) trivially, proving the
+assertion about the abelianization.
+
+In~(i) Lemma~\ref{fields:pullback} applied to
+\(\mathcal Y\to\mathcal D\) makes
+\(\mathcal X\times_{\mathcal D}\mathcal Y\) an ordinary
+source with the indicated lift. Its projection to \(\mathcal D\)
+through \(\mathcal Y\) agrees with \(f\) on the covered
+source, including the Weil cosets. Use
+Proposition~\ref{setting:transport} for the projections and
+lifts, then Proposition~\ref{setting:chain} on the lifted tuple.
+\end{proof}
+
+In~(i) push this tuple and position along the lifted map.
+In~(ii) keep them on \(\mathcal Y\). Let
+\(\xi:W_k\to U\) be a bounded cocycle for the action
+in~\eqref{markers:cosets}. In the split rows multiply only
+the \(\mathcal H\)-coordinate in~\eqref{markers:fibre}
+by \(\xi\) on the left. In row~3 twist the single coordinate
+in \(\mathcal H=\mathcal D\) by \(\xi\) in the same way.
+In either case this is a bounded automorphism over
+Weil, with inverse given by \(\xi^{-1}\). In~(i) include it
+in the lifted map. In~(ii) the twisted tuple still belongs
+to \(\mathscr C(\mathcal Y)\) over \(k\).
+Write \(y_{Y,0},p_{Y,0}\) for the resulting tuple and position,
+and \(y_{H,0},p_0\) for their projections to \(\mathcal H\).
+Over \(F\) denote their restrictions by \(y_Y,p_Y,y_H,p\),
+respectively. They agree on whole local domains at every
+prolongation by Notation~\ref{setting:tower}. In rows~1 and~2 the projection
+of \(y_Y\) to \(\mathcal D\) is \(y\). In row~3 one recovers
+\(y\) by removing the twist.
+
+In the split rows choose at any prolongation of \(v_-\) to
+\(F\) an inertia argument mapping to \(\gamma\), and write
+\(a_-\in Z_F\) for its image. The \(D\)-coordinate of
+\(p_Y(a_-)\) is one by unramifiedness of \(y\). Thus
+\begin{equation}\label{markers:minus}
+                 p(a_-)\in Z(H)r,\qquad
+                 \operatorname{Ad}(p(a_-))|_{H_{\rm der}}=1 .
+\end{equation}
+The same argument works over \(k\), since \(v_-\) splits
+completely in \(F\).
+
+
+\subsection{Prescribing inertia values}
+
+To force a local conjugator to lie in \(H\), it suffices to make
+it fix one element with centralizer \(H\). We adapt the construction
+in \cite[Lemma~30.1]{Transfer} so that the
+twist has finite order and the chosen inertia elements remain
+available after restriction to \(F\).
+
+\begin{lemma}\label{markers:inertia}
+Write \(h=|W(G)|\) for the order of the Weyl group of \(G\).
+There is a finite-order \(U\)-valued Weil cocycle \(\xi\) over \(k\)
+with the following properties. At a new finite place \(v_+\) of
+\(k\) split completely in \(FK_0\), there is an inertia element
+\(a_+\) on which the \(G\)-coordinate of \(p_0\) is an element
+\(s\in U\) of prime order \(\ell>h\), with \(Z_G(s)=H\).
+The same holds for \(p\) with the same \(s\) at a compatible
+prolongation.
+
+At every place of \(F\) above \(S\cup\{v_+\}\) there is an inertia
+element over \(K\) on which \(p\) and \(y_H\) have the same
+\(G\)-coordinate \(t\in U\), with
+\[
+                      Z_G(t^j)=H \qquad (1\le j\le h).
+\]
+The same assertion holds over \(k\) for \(p_0,y_{H,0}\), with
+inertia over \(K_0\).
+\end{lemma}
+
+\begin{proof}
+Fix a faithful algebraic representation of \(G\). Choose a primitive
+cocharacter \(\lambda\) of \(U\) on which distinct \(U\)-weights
+of this representation have distinct pairings. This excludes only
+finitely many rational hyperplanes. If the order of a root of unity
+\(\zeta\) exceeds \(h\) times the largest difference of the pairings,
+the eigenspaces of \(\lambda(\zeta)^j\) for each \(1\le j\le h\) are
+exactly the \(U\)-weight spaces. Its full centralizer in \(G\) is
+therefore \(Z_G(U)=H\).
+
+Let \(N\) be the normal closure of \(FK_0/k\). By Chebotarev
+choose \(v_+\) split completely in \(N\), outside all previously
+chosen places, with residue characteristic \(\ell\) exceeding both
+this bound and \(h\). Take \(\zeta_{v_+}\) of order \(\ell\).
+Then \(s=\lambda(\zeta_{v_+})\) has order \(\ell\) by primitivity.
+For each \(v\in S\) take \(\zeta_v\) whose order is a sufficiently
+large power of the residue characteristic.
+
+We prescribe one character of \(K_0\) for all these places.
+Fix \(v\in S\cup\{v_+\}\) of residue characteristic \(l\).
+Let \(w\) be the place of \(K_0\) induced by the chosen
+localization at \(v\), and put \(L=(K_0)_w\).
+In the inertia group of \(L\) take the subgroup fixing \(N\)
+on which the untwisted local \(G\)-coordinate is trivial.
+It is open since the continuous image of inertia is a profinite
+Lie group, hence finite. Under local reciprocity its image is
+open in \(\mathcal O_L^\times\).
+
+For a normal basis generator \(b\) of \(L/k_v\), take
+\(u=\exp(l^n b)\) in this image with \(n\) sufficiently large,
+and lift \(u\) to an element \(a_v\) of the chosen subgroup.
+The conjugates of \(u\) freely generate a closed \(\Z_l\)-module
+in the multiplicative group of principal units. Indeed logarithm
+on sufficiently deep units identifies their closed span with that
+of the conjugates of \(l^n b\), which are independent over
+\(\Q_l\). Assign \(\zeta_v\) to \(u\) and \(1\) to its other
+conjugates. This continuous character extends to a finite-order
+character of \(L^\times\). To see this, divide the units by an
+open subgroup meeting the closed span inside the character kernel,
+extend on the resulting finite abelian group and assign \(1\)
+to a uniformizer. Prescribe the trivial character at the other
+places of \(K_0\) above \(v\).
+
+By the Grunwald--Wang theorem in the character form of
+Artin and Tate~\cite[Chapter~X, Theorem~5]{markersArtinTate},
+there is an idèle class character \(\chi\) of \(K_0\) with all
+these local restrictions. If \(m\) is the least common multiple
+of their orders, the global order can be taken to divide \(2m\).
+Shianghaw Wang's dyadic exception can require this doubling
+without changing any prescribed value.
+
+Take the Shapiro cocycle of \(\chi\) in the permutation torus
+on \(\Gamma=\Gal(K_0/k)\). Project it to \(U\) by sending the
+basis cocharacter at \(\sigma\) to \(\sigma\lambda\).
+The resulting cocycle \(\xi\) has finite image. On \(W_{K_0}\)
+the coordinates before projection are the conjugates of \(\chi\).
+At \(a_v\) the coordinates indexed by the decomposition group of
+\(w\) evaluate the local character on the conjugates of \(u\).
+All other coordinates are \(1\) by the prescriptions away from
+\(w\) above \(v\). Hence only the identity coordinate contributes,
+giving \(\xi(a_v)=\lambda(\zeta_v)\). Take \(a_+=a_{v_+}\).
+
+Since \(a_v\) fixes \(N\), it belongs to inertia over every
+local sheet of \(K/k\). Transport to another prolongation
+conjugates its twisted value by an element of some coset
+\(Hr^j\). This preserves \(U\), the order of the value and
+the centralizer \(H\) of each indicated power.
+By Lemma~\ref{markers:lift} the tuple and position agree up to
+\(H\)-conjugacy locally. On these elements the coset is \(H\)
+itself and the value is central in \(H\), so the agreement is exact.
+\end{proof}
+
+
+
+\subsection{Ellipticity before and after restriction}
+
+Call the whole image of \(f\) elliptic when
+\((\Lie D_{\rm der})^{f(\mathcal X)}=0\). Even with this
+hypothesis the image of a particular position may have
+invariants.
+
+\begin{corollary}\label{markers:elliptic}
+With the twist of Lemma~\ref{markers:inertia}, in~\textup{(i)}
+if the whole image of \(f\) is elliptic, the composite lifted
+map into \(G\times W_k\) has elliptic whole image.
+Over either \(k\) or \(F\) the marked position is elliptic
+in \(G\) exactly when it is elliptic in \(\mathcal H\).
+In particular, in~\textup{(ii)} if \(y_{H,0}\) has elliptic
+exterior then \(p_0\) is elliptic in \(G\) over \(k\).
+In the split rows, whenever \(p\) is elliptic in \(G\) over
+\(F\), one has
+\[
+          (\Lie G_{\rm der})^{p(Z_K)}=\Lie U .
+\]
+The same assertion holds for \(p_0\) with \(K_0/k\).
+\end{corollary}
+
+\begin{proof}
+An invariant must commute with \(s\), so in \(\Lie G_{\rm der}\)
+it belongs to \(\Lie H_{\rm der}\oplus\Lie U\).
+Over both \(k\) and \(F\) the full cyclic action occurs,
+so the second summand has no invariants. This proves the
+equivalence for positions. In~(i) the whole lifted image
+contains the values of the marked position. Its action on
+the first summand has the same image as that of \(f\), since
+the source cover is onto and the twist is central in \(H\).
+
+Over \(K\) the argument giving \(s\) is still available and
+\(\Lie U\) is fixed pointwise. In the split rows \(Z_F\)
+is generated by \(Z_K\) and \(a_-\), which acts trivially on
+\(\Lie H_{\rm der}\) by~\eqref{markers:minus}. Its fixed space
+under \(Z_K\) is therefore the same as under \(Z_F\). The
+argument over \(K_0/k\) is identical. In~(ii), the
+ellipticity used over \(k\) to obtain a Whittaker period
+therefore puts no ellipticity condition on the restricted
+position over \(F\).
+\end{proof}
+
+
+
+\section{Return from a proper predecessor}\label{sec:proper}
+
+Suppose the marked tuple in the split ambient group comes from
+a proper step with a fixed lift. We will use the tuple on that
+predecessor to return to the twisted Levi. The first task, common
+to both the proper and the isolated cases, is to locate the
+marked torus \(U\) in a second realization of the ambient exterior.
+For a proper predecessor we then change its center to separate
+the factors. Where the adjoint projection of \(U\) is trivial, we
+keep the lifted tuple. Elsewhere the centralizer of the projection
+has only classical simple factors, so the bounded inverse theorem
+applies.
+
+\subsection{Aligning two positions}
+
+Use the data of Lemmas~\ref{markers:lift} and~\ref{markers:inertia}
+over \(F\). We write positions in the split ambient coordinates
+as homomorphisms \(Z_F\to G\), suppressing the projection to
+\(W_F\). Write \(s=p(a_+)\) for the marker in \(U\) of prime
+order \(\ell>|W(G)|\), with \(a_+\in Z_K\) and \(Z_G(s)=H\).
+
+\begin{lemma}\label{proper:alignment}
+Let \(p'\colon Z_F\to G\) be bounded with the same ambient exterior
+as \(p\). One can conjugate \(p'\) to have \(p'(a_+)=s\).
+For every such choice,
+\begin{equation}\label{proper:coset}
+ p'(a)\sim_H p(a)\quad(a\in Z_K),\qquad
+ p'(b)\in p(b)H\quad(b\in Z_F).
+\end{equation}
+In the two \(E_8\) rows, \(p'(a_-)\sim_H p(a_-)\) and their
+actions on \(\Lie H\) agree, acting trivially on \(\Lie H_{\rm der}\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{linear:orders} the values are elementwise
+\(G\)-conjugate. This gives the choice at \(a_+\) and equality
+of the kernels in the split coordinates. For \(a\in Z_K\),
+the commutator of \(a\) with \(a_+\) lies in that common kernel,
+so \(p'(a)\in H\).
+
+Move \(p(a)\) and \(p'(a)\) separately under \(H\) into one maximal
+torus, obtaining \(x,x'\). Both moves fix \(s\). Applying the
+comparison to \(a_+^j a\) shows that \(s^jx,s^jx'\) are in the
+same \(W(G)\)-orbit. For two distinct \(j\) in \(0,\ldots,\ell-1\)
+the same Weyl element works. Taking the ratio shows that it fixes
+a generator of \(\langle s\rangle\). Its representative therefore
+belongs to \(H\) and carries \(x\) to \(x'\).
+
+For \(b\in Z_F\) apply this \(H\)-comparison to \(ba_+b^{-1}\in Z_K\).
+The value under \(p\) lies in \(U\), so the two values are equal.
+Thus \(p(b)^{-1}p'(b)\) centralizes \(s\), proving the coset
+assertion. In the two \(E_8\) rows the inertia value
+\(p(a_-)\in Z(H)r\) is compact. Lemma~\ref{models:conjugacy}
+applies in this coset of \(H\), so \(p'(a_-)\) also lies in
+\(Z(H)r\). Proposition~\ref{models:rows} gives the action there.
+\end{proof}
+
+
+\subsection{The projection of the marked torus}
+
+\begin{lemma}\label{proper:projection}
+In any of the three rows of Proposition~\ref{models:rows},
+let \(C\subsetneq G\) be connected reductive of full rank.
+Suppose \(p'\colon Z_F\to C\) is aligned as in
+Lemma~\ref{proper:alignment}, with \(p'(a_+)=s\).
+Then \(U\subset C_{\rm der}\). Write \(C_{\rm ad}=\prod_i C_i\)
+with simple factors, and let \(U_i\) be the image of \(U\) in \(C_i\).
+For \(U_i\ne1\) the derived group of \(Z_{C_i}(U_i)\) has only
+classical simple factors. For \(U_i=1\) the requirement that an
+element of \(C\) act on \(U\) by a prescribed power of \(r\)
+imposes no condition on its \(C_i\)-coordinate.
+\end{lemma}
+
+\begin{proof}
+A maximal torus \(T\) of \(C\) containing \(s\) is maximal in \(G\)
+and lies in \(Z_G(s)=H\). Thus it contains \(U\).
+Conjugation by \(p'(Z_F)\) induces the full cyclic action on \(U\)
+and acts trivially on \(C/C_{\rm der}\). Since the cyclic action
+has no invariant vectors on the rational cocharacter space of \(U\),
+the projection to this quotient is trivial. Now two homomorphisms
+from \(U\) to \(C_{\rm der}\) agreeing in every \(C_i\) agree in
+\(C_{\rm der}\), since their pointwise quotient lies in its finite
+center and \(U\) is connected. This proves the assertion about
+the prescribed action. In particular \(J=Z_C(U)=C\cap H\) maps
+onto \(\prod_i Z_{C_i}(U_i)\).
+
+The roots of \(C\) relative to \(T\) are among those of \(G\),
+with the same coroots since the opposite root spaces coincide.
+All the roots have the same length. By the Killing--Cartan classification
+\cite[Ch.~VI, \S4, Theorem~3]{smallerBourbaki},
+the only possible exceptional factors are \(E_6\) and, for
+\(G=E_8\), \(E_7\). Indeed, a factor of the ambient derived type
+would account for all the roots of \(G\), giving \(C=G\).
+The centralizer of \(U_i\) is a Levi subgroup of \(C_i\).
+Its roots vanish on \(U_i\), so its semisimple rank is at most
+\(\operatorname{rank} C_i-\dim U_i\).
+Subdiagrams of types \(A\) and \(D\) have only classical components.
+In type \(E_6\) with \(U_i\ne1\) its rank is at most five,
+too small for a simply laced exceptional factor.
+In the cubic row the cyclic action on the rational cocharacter
+plane of \(U\) is irreducible. Since conjugation in \(C\)
+preserves each factor, every nontrivial \(U_i\) then has dimension
+two. This settles \(E_7\) in that row as well.
+
+Suppose now that \(C_i\) has type \(E_7\) in the quadratic
+\(E_8\) row and \(U_i\ne1\). Here a rank bound of six would
+still allow \(E_6\). By Lemma~\ref{proper:alignment},
+the \((-1)\)-eigenspace of \(\operatorname{Ad}p'(a_-)\) on
+\(\Lie H\) is exactly the line \(\Lie U\).
+Project a generator of this line to the simple ideals of
+\(\Lie C_{\rm der}\). Each projection belongs to
+\(\Lie T\subset\Lie H\), and projection
+commutes with \(\operatorname{Ad}p'(a_-)\). Two nonzero projections
+would therefore give two independent vectors in that line.
+Hence the entire line lies in the \(E_7\) ideal.
+
+By Proposition~\ref{models:rows} this is an ambient coroot line
+for \(T\), since all maximal tori of \(H\) are conjugate in \(H\).
+The ambient coroots in the real span of the \(E_7\) coroots form
+an irreducible system, since the \(E_7\) subsystem is irreducible
+and spans it. In rank seven the simply laced possibilities
+\(A_7,D_7,E_7\) have \(56,84,126\) roots respectively.
+Thus all the coroots in this span already belong to \(E_7\).
+By Weyl conjugacy we may take the generating coroot to be
+the highest coroot of \(E_7\). Number the simple roots of this factor as in
+Figure~\ref{models:diagram}. The highest coroot has coefficients \((2,2,3,4,3,2,1)\)
+\cite[Plate~VI]{smallerBourbaki}. Its pairings with the
+simple roots are \((1,0,0,0,0,0,0)\).
+The roots vanishing on it are therefore precisely those
+in the subdiagram obtained by deleting node one, of type \(D_6\).
+\end{proof}
+
+
+
+\subsection{Keeping the tuple on the unchanged factors}
+
+\begin{proposition}\label{proper:return}
+Suppose the ambient tuple of \(p\) is a nonisolated member of
+\(\mathscr C(G\times W_F)\). There is a tuple
+\(z_H\in\mathscr C(\mathcal H)\) with bounded position \(p'\)
+realizing it at every place, such that \(p'(a_+)=s\)
+and~\eqref{proper:coset} holds. The image of \(z_H\) in \(G\)
+is the tuple of \(p\) on the whole local domains.
+\end{proposition}
+
+\begin{proof}
+Take a last proper step with fixed lift \(t\) and a predecessor
+tuple in the chain class by Proposition~\ref{setting:chain}.
+Here \(G_{\rm der}\) is simply connected. By Steinberg's
+connectedness theorem \cite[Theorem~8.1]{smallerSteinberg},
+\(C=Z_G(t)\) is connected and is the kernel of the step.
+Since \(G\) is split, every Weil coset fixing \(t\) has
+\(G\)-coordinate \(C\). Thus the predecessor is split.
+
+We choose its position after separating the simple factors.
+This allows us to keep a given chain tuple on any exceptional
+factor left unchanged. Let \(B=\prod_i B_i\) be the product of
+Vinberg's enhanced groups for the simply connected simple factors
+of the cover of \(C_{\rm der}\). They are split, with connected
+centers, and \(B_{\rm ad}=C_{\rm ad}\). As in the proof of
+Proposition~\ref{fields:assembly}, use the diagram
+\cite[Equations~27.1
+and~27.2]{Transfer}
+\begin{equation}\label{proper:fiber}
+ C\ \longleftarrow\ V=C\times_{C_{\rm ad}}B=A\times_P B\
+ \lhook\joinrel\longrightarrow\ A\times B,\qquad
+ A=V_{\rm ab},\quad P=B_{\rm ab}.
+\end{equation}
+The left kernel is the torus \(Z(B)\), the right quotient the
+split torus \(P\). By Propositions~\ref{setting:transport}
+and~\ref{setting:chain}, lift the predecessor tuple to the
+chain class on \(V\) and take one bounded position \(q\) there
+realizing the lift everywhere. Its projection \(p'\) to \(C\)
+gives the entire predecessor tuple, and its coordinates on \(A\)
+and the \(B_i\) give chain tuples.
+
+In \(G\) the two positions \(p,p'\) now realize the same tuple.
+Align them by Lemma~\ref{proper:alignment}, carrying \(C,t\) and
+the diagram along with \(p'\).
+By Lemma~\ref{proper:projection}, \(U\subset C\).
+Put \(J=Z_C(U)=C\cap H\). Intersect \(C\times W_F\) with
+\(\mathcal H\) to obtain \(\mathcal J\). Each Weil fibre is
+nonempty by~\eqref{proper:coset} and surjectivity of \(Z_F\to W_F\).
+It consists of the elements of \(C\) inducing the prescribed
+action on \(U\), since \(Z_G(U)=H\).
+
+Impose the same action in~\eqref{proper:fiber} through the
+common adjoint group. More explicitly, for every \(v\in\Lie U\)
+and Weil class \(\gamma^j\in\operatorname{Gal}(K/F)\), the
+\(i\)-th coordinate must send the projection of \(v\) to that of
+\(\operatorname{Ad}(r^j)v\). These conditions suffice by
+Lemma~\ref{proper:projection}. On the right they are independent
+between factors and leave \(A\) free. Write \(\mathcal B_i\)
+for the resulting extension in \(B_i\times W_F\) and
+\(\mathcal V\) for the one in \(V\times W_F\).
+The corresponding coordinates of \(q\) meet every Weil fibre.
+The kernels are connected Levis, being centralizers of tori.
+These extensions have bounded sections with central multiplication
+defect over the finite cyclic quotient. Indeed one may adjust the
+coset representatives to preserve a pinning of the Levi, choosing
+compact representatives of the Weyl elements and correcting the
+simple root vectors by compact torus elements.
+
+If the projection to the \(i\)-th ideal vanishes,
+\(\mathcal B_i=B_i\times W_F\) and we have its chain tuple already.
+Otherwise the kernel has only classical simple factors by
+Lemma~\ref{proper:projection}. In \(B_i\), which has simply connected
+derived group and connected center, take this Levi to standard
+position. By \cite[Lemma~30.3]{Transfer}
+there is a bounded pin-preserving homomorphic section over Weil,
+unramified almost everywhere. In these ordinary coordinates
+\cite[Theorem~257.1]{Transfer} gives a
+generic presentation of the whole localized tuple of the
+\(i\)-th coordinate of \(q\). Thus on the right we have chain
+membership for every coordinate of the same \(q\).
+
+The restricted arrows still identify adjoint kernels and have
+the original central kernel and quotient. Indeed the conditions
+factor through \(C_{\rm ad}\), and \(Z(B)\) still maps onto
+\(P\) and is fixed in every coset. In particular, a local
+conjugator on the right between two maps in \(\mathcal V\)
+can be divided by a central lift of its quotient to give a
+conjugator in the kernel of \(\mathcal V\).
+Proposition~\ref{setting:transport} now detects membership on
+\(\mathcal V\) for the prescribed tuple of \(q\), then carries
+it to \(\mathcal J\).
+
+Finally \(t\) commutes with \(s\), so \(t\in H\) and
+\(J=Z_H(t)\). This connected group is the preimage of the
+connected centralizer of the class of \(t\) in \(H_{\rm ad}\).
+Indeed both are generated by a maximal torus containing \(t\) and the
+root groups with root value one there. The cosets of
+\(\mathcal J\) fix \(t\). Hence \(\mathcal J\hookrightarrow\mathcal H\)
+is an ordinary projective step, or equality. By
+Proposition~\ref{setting:transport} its image belongs to
+\(\mathscr C(\mathcal H)\). Its position is \(p'\), so the
+ambient local maps are still those of the original tuple.
+\end{proof}
+
+
+
+\section{Whittaker periods and the marked Levi}
+\label{sec:period}
+
+For a restriction request in either \(E_8\) row we may need a
+cuspidal representation with a nonzero Whittaker period on the
+split group over \(k\). Over \(F\) we need to go back to
+\(\mathcal H\), now with only a chain tuple required there.
+The same identity gives both implications. Its coefficients
+refer to whole local tuples.
+
+\subsection{The character of the relative center}
+
+Work over \(F\), or use \(k,K_0,p_0\) throughout in place of
+\(F,K,p\). Write \(\mathfrak g=\Lie G_{\rm der}\) and choose
+a character \(\chi\) of \(\Gal(K/F)\) occurring in \(\Lie U\).
+Then \(X_0=(\Lie U)[\chi]\) is a line. In the cubic row we can
+use either of the two characters. Put \(y_G\) equal to the
+whole tuple of \(p\) in the split extension of \(G\). In this
+subsection suppose the included position is elliptic. Let \(Z_F\) act on
+\(\mathfrak g\) through \(\operatorname{Ad}p\). Then
+\(\Gal(K/F)\) acts on \(\mathfrak g^{Z_K}\). Set
+\[
+       a=\dim\Hom_{Z_F}(\chi,\mathfrak g)
+         =\dim\bigl(\mathfrak g^{Z_K}\bigr)[\chi].
+\]
+We have \(a\ge1\). In the two \(E_8\) rows
+Corollary~\ref{markers:elliptic} gives
+\(\mathfrak g^{Z_K}=\Lie U\), so \(a=1\).
+In the opposition row the entire fixed space over \(K\) is
+a sign space since \(\mathfrak g^{Z_F}=0\). It can contain
+directions in \(\Lie H_{\rm der}\) as well.
+
+Recall the character flats of
+\cite[Section~268]{Transfer}.
+Let \(W\) act on the derived Cartan as its Weyl group. For a
+subspace \(X\) take the pairs in \(W\times\Gal(K/F)\) acting
+on \(X\) by the indicated value of \(\chi\). They must project
+onto \(\Gal(K/F)\), and \(X\) must be their full common
+\(\chi\)-space. Write \(G_X=Z_G(X)\) and \(\mathcal G_X\)
+for the extension whose elements over \(w\in W_F\) act on
+\(X\) by \(\chi(w)\). It admits bounded pinned coordinates by
+\cite[Lemma~268.1]{Transfer}. The marked line \(X_0\) is such a flat.
+Indeed the pairs include the Weyl group of \(H\) over the
+identity, with fixed space \(\Lie U\), and the representative
+of the cyclic generator over that generator. Their common
+character space is already \(X_0\). By
+Proposition~\ref{models:rows}, \(Z_G(X_0)=H\), also for a
+single cubic eigenline. The cosets prescribed by \(r\)
+then give \(\mathcal G_{X_0}=\mathcal H\).
+
+Write \(B_D(z)\) for the primitive coefficient at a bounded
+tuple \(z\) in the indicated extension with kernel \(D\),
+divided by the Tamagawa number of the quasi-split group
+with this dual datum. It is nonnegative. Positivity
+is equivalent to a discrete copy with a nonzero global
+Whittaker period at precisely \(z\) in bounded pinned
+coordinates. Such a copy is cuspidal and everywhere tempered
+\cite[Corollary~210.5,
+Lemma~19.2]{Transfer}.
+With \(W_X\) the pointwise stabilizer of \(X\) and
+\(\Omega_X=N_W(X)/W_X\), we have
+\begin{equation}\label{period:mass}
+ B_G(y_G)=
+ \sum_{\substack{[X]_W\\ \dim X=a}}
+       \frac{1}{|\Omega_X|}
+       \sum_{z\mapsto y_G} B_{G_X}(z).
+\end{equation}
+Here \(z\) ranges over bounded tuples in \(\mathcal G_X\)
+matching \(y_G\) at every place. Only finitely many terms
+are positive by \cite[Proposition~272.3]{Transfer}.
+
+Indeed the split diagrams with the quadratic character in
+\(E_7,E_8\) or the cubic character in \(E_8\) are covered by
+\cite[Propositions~271.7
+and~272.8]{Transfer}.
+The latter gives~\eqref{period:mass} on the single universal
+model, even at singular infinitesimal characters.
+Lemma~\ref{linear:orders} reads \(a\) from a pole at one.
+The spectral comparison is what gives the identity at the
+prescribed tuple.
+
+The universal model here is Vinberg's enhanced group for
+\(G_{\rm der}\) (Section~\ref{sec:fields}). It is isomorphic
+to \(G\) times a split torus. In \(E_8\) the
+derived center is trivial. In \(E_7\) keep one character
+coordinate of the enhancing torus nontrivial on the derived
+center of order two. Subtract it from each other coordinate
+nontrivial there. This integral basis change splits off the
+remaining torus, leaving the third-row model
+\cite[proof of Lemma~254.1]{Transfer}.
+The added torus acts trivially on the derived Cartan, so
+each flat extension acquires the same direct factor. Give
+it the trivial tuple. Every matching tuple has this same
+coordinate, of normalized mass one. Products multiply the
+masses \cite[Proposition~215.2 and its
+proof]{Transfer}. This proves the asserted specialization.
+
+\subsection{Going up over the initial field}
+
+\begin{proposition}\label{period:forward}
+In a restriction request in either \(E_8\) row over \(k\),
+suppose \(y_{H,0}\) has
+elliptic exterior and positive primitive
+coefficient. Its included tuple \(y_{G,0}\) has an everywhere tempered
+cuspidal realization on split \(E_8\) with nonzero global
+Whittaker period.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{markers:elliptic} the included
+position is elliptic over \(k\). In~\eqref{period:mass}
+we have \(a=1\), and the term at \(X_0\) gives
+\[
+              B_G(y_{G,0})\ \ge\
+              \frac{B_H(y_{H,0})}{|\Omega_{X_0}|}>0 .
+\]
+This gives the stated realization without any isolation
+condition on \(y_{G,0}\).
+\end{proof}
+
+\subsection{Returning from an isolated tuple}
+
+\begin{proposition}\label{period:return}
+In any of the three rows over \(F\), suppose \(y_G\) is
+an isolated member of the chain class. There is a tuple
+\(z_H\in\mathscr C(\mathcal H)\) mapping to \(y_G\) at
+every place. It has a bounded position \(p'\) with
+\(p'(a_+)=s\), elementwise \(H\)-conjugate to \(p\)
+on \(Z_K\). In particular the tuple \(z_H\) has the
+prescribed central value \(s\) at the local argument
+giving \(a_+\).
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{setting:chain}, \(y_G\) has elliptic
+exterior and positive primitive coefficient. Hence the
+included \(p\) is elliptic by Lemma~\ref{linear:orders},
+even if the request imposed no ellipticity after restriction.
+Choose a positive term \(z\) in~\eqref{period:mass}.
+It admits a whole-group Whittaker presentation and therefore
+belongs to \(\mathscr C(\mathcal G_X)\). Use
+Proposition~\ref{setting:chain} for a bounded position
+\(p'\) realizing \(z\) at all places.
+
+The included \(p'\) has the same ambient exterior as \(p\).
+Apply Lemma~\ref{proper:alignment}, conjugating the flat
+and its extension along with \(p'\). This gives the stated
+alignment and puts \(p'\) in the prescribed \(H\)-cosets.
+The full \(\chi\)-space of \(p'\) in \(\mathfrak g\) has
+dimension \(a\) by Lemma~\ref{linear:orders}. It contains
+the transported \(X\) by definition, hence equals \(X\).
+Since the \(H\)-cosets act as prescribed on \(\Lie U\),
+we get \(X_0\subseteq X\). Thus
+\(\mathcal G_X\subseteq\mathcal G_{X_0}=\mathcal H\).
+When \(a=1\) these extensions coincide and we are done.
+
+It remains to pass from \(G_X\) to \(H\) when the sign
+space in the opposition row has dimension greater than one.
+Let \(S\) be the torus obtained by taking the Zariski closure
+of \(\exp X\). Then \(G_X=Z_H(S)\), and \(\mathcal G_X\)
+acts on \(S\) by identity or inversion. Start with \(J=H\)
+and the extension \(J\mathcal G_X\). As long as \(J\ne G_X\),
+the image of \(S\) in \(J_{\rm ad}\) is a positive-dimensional
+torus, since trivial image would give \(J\subseteq Z_H(S)\).
+Choose an element \(t\) of order two in this image. It is
+fixed by \(\mathcal G_X\). Let \(J'\) be the inverse image
+in \(J\) of \(Z_{J_{\rm ad}}(t)^\circ\). It contains the
+connected group \(G_X\) and is normalized by \(\mathcal G_X\).
+It is connected, since its identity component maps onto the
+connected centralizer and contains a maximal torus of \(J\),
+hence all of \(Z(J)\). As \(J_{\rm ad}\) has trivial center,
+\(J'\) has fewer roots than \(J\).
+
+Now \(J'\mathcal G_X\) specifies one coset over each Weil
+element fixing \(t\). These cosets depend only on
+\(\Gal(K/F)\). To choose a pinned section, take a common
+maximal torus in \(G_X\), then a compact Weyl representative
+in the nonidentity coset preserving positive roots of \(J'\).
+Adjust by a compact torus element to fix the pinning.
+Its square is compact central in \(J'\). This gives a
+projective step into \(J\mathcal G_X\), without requiring a
+fixed lift of \(t\). Iteration ends at \(G_X\). By
+Proposition~\ref{setting:transport} the image of \(z\)
+through these inclusions belongs to \(\mathscr C(\mathcal H)\).
+Its position is still the aligned \(p'\), and the whole
+ambient tuple is unchanged.
+\end{proof}
+
+
+
+\section{Recovering the whole local maps}\label{sec:local}
+
+A conjugator in \(G\) for a local map need not preserve \(H\).
+We used the powers of one inertia value to put the two arithmetic
+positions in the same \(H\)-cosets. We now use a value at each
+place over \(S\) to keep the \emph{same} local conjugator for
+all Weil and Deligne arguments there. This is the local use
+of the separating twist in the proof of
+\cite[Lemma~30.2]{Transfer}.
+
+\begin{proposition}\label{local:match}
+Use the data of Lemmas~\ref{markers:lift} and~\ref{markers:inertia}
+over \(F\). Suppose \(z_H\in\mathscr C(\mathcal H)\) has the
+prescribed value \(s\) at the local argument giving \(a_+\).
+Suppose its image in \(G\) has the exterior of \(p\) and agrees
+with the whole ambient local map of \(p\) at every place over
+\(S\). Then the requested tuple \(y\) belongs to
+\(\mathscr C(\mathcal D)\).
+\end{proposition}
+
+\begin{proof}
+Lift \(z_H\) to \(z_Y\in\mathscr C(\mathcal Y)\) and take
+a bounded position \(p'_Y\) realizing \(z_Y\) at all places
+(Lemma~\ref{markers:lift} and Proposition~\ref{setting:chain}).
+Denote its projection to \(\mathcal H\) by \(p'\).
+In the third row \(\mathcal Y=\mathcal H\). Read \(p,p'\)
+in the split \(G\)-coordinates. Since \(s\) is central in \(H\),
+the prescribed value is independent of the local representative.
+In particular \(p'(a_+)=s=p(a_+)\) even after taking this new
+position. Lemma~\ref{proper:alignment} therefore gives
+\[
+                        p'(a)\sim_H p(a)\qquad(a\in Z_K)
+\]
+without moving the Levi.
+
+\paragraph{Places over \(S\).}
+Fix such a place \(w\) of \(F\). By hypothesis one \(g_w\in G\)
+conjugates the localization of \(p'\) to that of \(p\).
+On the inertia argument over \(K\) chosen at \(w\) in
+Lemma~\ref{markers:inertia}, the value of \(p\) belongs to \(U\).
+Its \(H\)-class is a singleton, so \(p'\) has the same value.
+Its centralizer in \(G\) is exactly \(H\). Thus \(g_w\in H\).
+This proves simultaneous conjugacy in \(\mathcal H\) at \(w\),
+including when the local Weil image meets another coset.
+
+\paragraph{The opposition row.}
+On \(Z_F\setminus Z_K\) the two values lie in \(Hr\).
+They are semisimple by boundedness and \(G\)-conjugate by
+Lemma~\ref{linear:orders}. Lemma~\ref{models:conjugacy}
+makes them \(H\)-conjugate. Undo the central twist on both
+positions and on \(z_H\). This preserves the comparisons,
+including the single conjugation at each \(w\) over \(S\),
+and preserves chain membership by Proposition~\ref{setting:transport}.
+The untwisted position on the requested side realizes \(y\).
+
+\paragraph{The two split rows.}
+Here \(p(a_-)\in Z(H)r\). By Lemma~\ref{proper:alignment}
+the two values at \(a_-\) are \(H\)-conjugate. Since
+\(p(a_-)\) centralizes \(H_{\rm der}\), conjugation by some
+\(u\in Z(H)\) suffices. Conjugate \(p'_Y\) by \((1,u)\in Y\).
+Now \(p'(a_-)=p(a_-)\), with no change on \(Z_K\).
+For \(a\in Z_K\) one can conjugate
+\(p'(a)\) to \(p(a)\) by \(H_{\rm der}\), since both lie in
+\(H=Z(H)H_{\rm der}\). The common value at \(a_-\) centralizes
+\(H_{\rm der}\). The same conjugator thus works for
+\(aa_-^j\). Such arguments exhaust \(Z_F\), since \(a_-\)
+maps to a generator of \(\operatorname{Gal}(K/F)\).
+
+For each \(b\in Z_F\) lift the resulting conjugation through
+\(Y_{\rm der}\simeq H_{\rm der}\), say by \(h_b\).
+Since \(Z(D)\) is the kernel of \(Y\to H\), we have
+\[
+        p_Y(b)=c(b)\,h_b p'_Y(b)h_b^{-1},\qquad c(b)\in Z(D).
+\]
+There is a single central twist giving all these corrections.
+Indeed in \(\mathcal Y/Y_{\rm der}\) the image of \(c(b)\) is
+the ratio of the two positions, in the order \(p_Y(b)p'_Y(b)^{-1}\).
+By Lemma~\ref{markers:lift}, \(Z(D)\) embeds as a closed
+subtorus of \(Y^{\rm ab}\). Hence \(c\) is independent of
+\(h_b\) and is a continuous bounded cocycle. On the perfect
+kernel of \(Z_F\to W_F\) it is a homomorphism into a torus,
+hence trivial. It therefore descends continuously to \(W_F\)
+(Notation~\ref{setting:tower}). Twist \(p'_Y\) and \(z_Y\)
+by \(c\). The two positions now agree in the abelianization
+and are elementwise conjugate by \(Y_{\rm der}\).
+
+At \(w\) over \(S\), the auxiliary field splits. All local
+\(G\)-coordinates lie in \(H\), so we may take the single
+\(H\)-conjugator found above in \(H_{\rm der}\) by removing a
+central factor. Lift it to \(Y_{\rm der}\). Any discrepancy
+left on a local argument lies in \(Z(D)\) and has trivial
+image in \(Y^{\rm ab}\), hence is trivial. Project the corrected
+tuple and position to \(\mathcal D\). The tuple is still in
+the chain class by Proposition~\ref{setting:transport},
+and the projection of \(p_Y\) realizes \(y\).
+
+\paragraph{The remaining places.}
+In each row we now have two bounded positions in \(\mathcal D\)
+whose values are elementwise \(D\)-conjugate on \(Z_F\).
+At a finite place outside the places over \(S\), the requested
+map is unramified. In pinned coordinates the diagram action
+is trivial on inertia. Thus both maps have trivial dual
+coordinate on inertia and trivial compact Deligne action,
+hence trivial algebraic Deligne action by Zariski density.
+One conjugation at Frobenius matches the entire maps.
+At infinity apply
+\cite[Corollary~175.3]{Transfer}.
+The final model is clean by construction and
+Proposition~\ref{models:rows}, the component maps coincide,
+and the cofinite Frobenius classes agree. This gives simultaneous
+conjugacy also at real places with opposition. The resulting
+chain tuple equals \(y\) at every place.
+\end{proof}
+
+
+
+\section{Descent from split \texorpdfstring{\(E_6\) to \(F_4\)}{E6 to F4}}\label{sec:fold}
+
+Work over the receiving field \(F\). Take split dual groups
+\(E=E_{6,\mathrm{sc}}\) and \(Q=E^\theta\) of type \(F_4\),
+where \(\theta\) is pinned opposition. We suppress the Weil
+coordinate. For a bounded ordinary position \(p:Z_F\to Q\),
+write \(x\) for its tuple and \(y\) for its image tuple in \(E\).
+We will use occurrence at \(y\) only when the image of \(p\)
+is elliptic in \(E\).
+
+\begin{proposition}[Descent to \(F_4\)]\label{fold:return}
+If \(y\) occurs as the tuple of an automorphic subquotient
+on split adjoint \(E_6\) over \(F\), then \(x\) admits a generic
+presentation on split \(F_4\) over \(F\).
+\end{proposition}
+
+The relevant two modules come from Chevalley and Schafer's
+realization of the Lie algebras on the Albert algebra
+\cite{foldCS}. Let \(J\) be this complex algebra, a minuscule
+\(27\) of \(E\), and \(J^0\) its traceless part. Then
+\begin{equation}\label{fold:modules}
+            J|_Q=\C 1\oplus J^0,\qquad
+            (\Lie E)|_Q=\Lie Q\oplus J^0 .
+\end{equation}
+Indeed \(\Lie Q\) consists of derivations and the complementary
+summand acts by Jordan multiplication. In particular, if
+\(p\) is elliptic in \(Q\) and \(d=\dim(J^0)^{p(Z_F)}\), the
+invariant dimensions on \(J\) and \(\Lie E\) are \(1+d\) and \(d\).
+
+For \(D=Q,E\) let \(\mathcal M_D(z)\) denote the discrete
+automorphic multiplicity space of the member at \(z\) selected
+by the pinned local Whittaker data. It may be zero. Opposition
+fixes \(y\) and its pinned member. Write \(U_y\) for the
+operator on \(\mathcal M_E(y)\) obtained by factoring the
+local Whittaker operators out of the automorphic action.
+When the image is elliptic, we show that its trace counts
+copies on \(F_4\), and its two possible signs cannot cancel.
+
+\begin{lemma}\label{fold:trace}
+If \(p\) is elliptic and \(d=0\), then
+\[
+                  \tr U_y=\dim\mathcal M_Q(x).
+\]
+\end{lemma}
+
+\begin{proof}
+Both exteriors are elliptic by \eqref{fold:modules}.
+Use compatible compact forms. In the polar decomposition
+of a conjugator between compact images the positive factor
+centralizes the source image. For an elliptic image it is
+trivial, since the centralizer is finite.
+The inclusion identifies the lists of bounded arithmetic
+conjugacy classes realizing the two whole tuples, as in
+\cite[proof of Proposition~273.5]{Transfer}.
+Indeed every realization of \(y\) fixes a unique line pointwise
+in \(J\) and has no Lie invariants by Lemma~\ref{linear:orders}.
+After compact conjugation the line is the unit line, whose
+stabilizer is \(\mu_3 Q\), by
+\cite[Lemma~273.1]{Transfer}.
+The action on the line is trivial, so the image lies in \(Q\).
+Griess's strong control of fusion
+\cite[Theorem~3]{foldGriess} gives a single \(Q\)-conjugator
+on any subset of \(Q\) carried into \(Q\) by an \(E\)-conjugator.
+Applied on each entire local image this gives \(x\), and
+on the global image it gives injectivity on the lists.
+
+For one such class represented by \(q\) in \(Q\) write
+\(P=Z_Q(q)\), a finite group by ellipticity. The unique
+fixed line gives \(Z_E(q)=\mu_3\times P\). Hence the opposition
+insertions are precisely \(\zeta a\theta\) with \(\zeta\in\mu_3\),
+\(a\in P\). The pinned trace formula
+\cite[Proposition~215.5]{Transfer}
+uses the full centralizer order here, since both connected
+centres are trivial. These are split groups with a pure
+diagram action on \(E\) and the identity action on \(Q\). Each insertion
+is weighted by the product of the nonnegative primitive
+ratios for the simple ideal orbits of its fixed Lie algebra
+\cite[Corollary~210.5,
+Definition~215.1 and
+Equation~(215.2)]{Transfer}.
+The three choices of \(\zeta\) have the same fixed algebra
+and arithmetic action. Their sum cancels
+the \(3\) in the divisor \(3|P|\). For \(a=1\) the remaining
+weight is the \(F_4\) primitive ratio \(h_Q(q)\), the same
+as for the identity insertion on \(Q\). We need only its
+nonnegativity.
+
+For \(a\ne1\) the connected centralizer in \(Q\) is proper,
+with rank at most four and fewer roots than \(F_4\).
+We check that \(Z_E(a\theta)^\circ\) also has no \(F_4\) factor.
+The insertion is outer, so its fixed algebra has dimension
+less than \(78\), already excluding \(E_6,E_7,E_8\).
+If there were an \(F_4\) factor, the restrictions of \(J\)
+and \(\Lie E\) to it would be \(1+26\) and \(52+26\),
+by the dimension calculation in
+\cite[proof of Proposition~267.4]{Transfer}.
+The line lemma just used would conjugate it to \(Q\).
+Since \(Z_E(Q)=\mu_3\), the conjugated insertion would be
+\(\zeta'\theta\), with full fixed group \(Q\).
+The conjugated \(q\) would then lie in \(Q\) too. Uniqueness
+of its fixed line forces the conjugator into \(\mu_3 Q\),
+where conjugation cannot remove the nonidentity \(Q\)-factor
+of \(a\theta\).
+
+Thus both weights for \(a\ne1\) are one by
+\cite[Theorem~224.1]{Transfer}, applied
+on the stabilizer field of each simple ideal. The contribution
+on either side is
+\begin{equation}\label{fold:count}
+                  \frac{h_Q(q)+|P|-1}{|P|}.
+\end{equation}
+Summing proves the lemma.
+\end{proof}
+
+
+\begin{lemma}[Opposition on the pinned multiplicity]\label{fold:scalar}
+Let \(y\) be the tuple of a bounded elliptic ordinary arithmetic
+position in the split dual \(E=E_{6,\mathrm{sc}}\) over \(F\).
+Suppose \(\theta y=y\) and the trivial representation occurs
+once in the minuscule \(J=\mathbf{27}\) of this position.
+If \(\mathcal M_E(y)\ne0\), then
+\[
+             U_y=1,\qquad \tr U_y=\dim\mathcal M_E(y)>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Occurrence makes \(y\) unramified almost everywhere.
+Every discrete copy at this exterior is cuspidal by
+\cite[Lemma~69.1(b)]{Cuspidal}.
+Let \(M\) be the Levi obtained by omitting node~\(7\) in
+split adjoint \(E_7\). Its dual has derived group \(E\).
+On inclusion in \(\widehat M\) the position stays elliptic
+modulo the centre. The unique positive weight space of
+\(Z(\widehat M)^\circ\) on the ambient dual Lie algebra restricts
+to \(J\) or \(J^\vee\), both with one invariant.
+
+We identify the multiplicities as in the proof of
+\cite[Proposition~273.5]{Transfer}.
+The simple roots form a character basis in adjoint \(E_7\),
+so \(M\to M_{\rm ad}\) has split torus kernel of dimension one.
+It is surjective on rational and local points by Hilbert's
+Theorem~90, and on integral points almost everywhere since
+line bundles over a local ring are trivial. After dividing
+out the positive split centre, the fibres on automorphic
+quotients are compact. With probability measure on the fibres,
+pullback identifies the entire discrete space for \(M_{\rm ad}\)
+with the part for \(M\) trivial on the kernel. The pinned member
+pulls back to the pinned member at the included tuple.
+
+The product of the ambient and Levi longest Weyl elements
+reverses the central axis and acts on the Levi diagram by
+opposition. Adjust a rational representative by a rational
+torus element to preserve the Levi pinning, using the same
+character basis. Pullback then intertwines the automorphic
+actions. The maximal unipotent groups identify, so it also
+intertwines the local operators fixing the Whittaker functionals.
+Thus the remaining action on multiplicities is exactly \(U_y\),
+an involution since both the automorphic and Whittaker actions
+square to one.
+
+The last assertion of
+\cite[Proposition~267.4]{Transfer}
+now gives \(U_y=1\). In the ambient group use the identity
+component without a character twist. The ordinary stable
+expansions with arithmetic realizations are given by
+\cite[Corollary~210.4 and
+Proposition~216.2]{Transfer}.
+For the iteration in
+\cite[Proposition~218.2]{Transfer},
+the local comparisons on the neutral form, including opposition
+on the Levi, have Whittaker coefficient one
+\cite[Theorem~260.1
+and Corollary~266.5]{Transfer}.
+The classical and \(G_2\) weights are one by
+\cite[Theorem~224.1]{Transfer}.
+
+In the proof of the opposition assertion, the single invariant gives a simple pole
+at one by Lemma~\ref{linear:orders}. The normalized
+quotient for the crossing has value \(-1\) at zero by
+\cite[Proposition~266.6]{Transfer}.
+Arthur's identity cancels the sum
+with all weights set to one. At the fixed ambient tuple,
+group the remaining terms by their whole Levi tuple. The
+contribution from \(y\) is
+\[
+ \tfrac14\bigl(\tr U_y-\dim\mathcal M_E(y)\bigr)
+             =-\tfrac12\dim\ker(U_y+1)
+\]
+by \cite[Equation~(267.5)]{Transfer}.
+Each such contribution is nonpositive and their sum is a
+discrete multiplicity. Hence each minus eigenspace vanishes.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Proposition~\ref{fold:return}]
+If \(p\) is nonelliptic, a nonzero cocharacter centralizing
+it puts it in a proper Levi of \(Q\). This Levi is rational
+up to conjugation since the action is split. Its simple factors
+are classical. Apply
+\cite[Theorem~257.1]{Transfer} and
+compose the presenting Levi inclusion with this inclusion.
+
+Suppose \(p\) is elliptic. On the \(Q\)-side
+\eqref{fold:count} holds for every class at \(x\) even when
+\(d>0\), since only the proper centralizers in \(Q\) enter.
+If \(d>0\), place \(p\) in compact \(Q\), acting on the real
+Albert algebra of Hermitian octonionic matrices. A nonzero
+real traceless invariant can be diagonalized by this group
+\cite[\S3.4]{foldBaez}. It has a simple eigenvalue, and
+polynomial interpolation gives a fixed rank-one idempotent
+\(b\). Write \(L_b\) for Jordan multiplication by \(b\).
+The Peirce reflection \(1-8L_b(1-L_b)\)
+\cite[Exercise~8.1.3(1)--(2)]{foldMcCrimmon} commutes with \(p\).
+In coordinates with \(b=\diag(1,0,0)\) it changes the signs
+of the off-diagonal entries in the first row and column.
+Thus it is a nonidentity Jordan automorphism in \(Q\).
+The term for \(p\) in \eqref{fold:count} is strictly positive
+and all the others are nonnegative.
+
+Finally let \(d=0\). The image position is elliptic in \(E\).
+By \cite[Lemma~69.1(b)]{Cuspidal}
+the subquotient at \(y\) occurs cuspidally. Thus
+\(\mathcal M_E(y)\ne0\) by
+\cite[Corollary~221.3]{Transfer}.
+Lemmas~\ref{fold:scalar} and~\ref{fold:trace} now give
+\[
+               \dim\mathcal M_Q(x)=\tr U_y
+                                    =\dim\mathcal M_E(y)>0 .
+\]
+In both elliptic cases a pinned discrete copy on split
+\(F_4\) gives the required presentation.
+\end{proof}
+
+
+\part{The two tests}\label{part:tests}
+
+\section{The two inductions for strict transfer}
+\label{sec:induction}
+
+We first use test~(B) to restrict tuples to a larger field.
+We then use test~(A) for maps into a single simple factor
+over the given field. The two proofs can proceed independently
+in types \(E_6,E_7,E_8\). They meet when we restrict in type
+\(F_4\) and when Weil permutes target factors.
+
+In both proofs we will use the following consequence of the
+marked comparison. In any row of Proposition~\ref{models:rows},
+write \(y\) for the requested tuple over \(F\), \(y_H\) for the
+marked tuple there and \(y_G\) for its image in the split ambient
+group. With the choices of Lemmas~\ref{markers:lift}
+and~\ref{markers:inertia}, we have
+\begin{equation}\label{induction:return}
+  y_G\in\mathscr C(G\times W_F)
+       \quad\Longrightarrow\quad y\in\mathscr C(\mathcal D).
+\end{equation}
+Indeed take the antecedent \(z_H\) of
+Proposition~\ref{proper:return} if \(y_G\) is nonisolated,
+and that of Proposition~\ref{period:return} if it is isolated.
+Each has the value \(s\) at the prescribed inertia argument
+and gives the full ambient tuple. Proposition~\ref{local:match}
+therefore gives \(y\). If we know directly that
+\(y_H\in\mathscr C(\mathcal H)\), the same proposition applies
+with \(z_H=y_H\).
+
+For classical factors and \(G_2\), both operations are already
+available. By Proposition~\ref{setting:chain} take one bounded
+position realizing the input. Its restriction or its image
+under a bounded map is again bounded. If the receiving group
+has only these types, apply
+\cite[Theorem~257.1]{Transfer}
+to obtain a generic presentation of its whole tuple.
+This includes tori.
+
+\subsection{Restriction along primitive extensions}
+
+\begin{proposition}\label{induction:fields}
+Assume test~(B) over all number fields. Let \(D\) have one
+absolute simple factor in its derived group, of type other
+than \(F_4\). For any finite extension \(F/k\),
+\[
+ x\in\mathscr C(D\rtimes W_k)
+       \quad\Longrightarrow\quad
+ x|_F\in\mathscr C(D\rtimes W_F).
+\]
+\end{proposition}
+
+\begin{proof}
+Take first an extension \(F/k\) with no proper intermediate
+field. If normal and nontrivial, it is cyclic of prime degree,
+so Proposition~\ref{setting:transport} applies. For a nonnormal
+step we prove the result, over all \(k\), in the order
+\[
+ E_6\ \text{split},\qquad E_7\ \text{split},\qquad
+ E_8\ \text{split},\qquad E_6\ \text{with opposition}.
+\]
+Here the action specified is on the derived diagram.
+By Proposition~\ref{fields:assembly}(i) a single model
+for that action suffices. Indeed the stabilizer field
+is \(k\). The same reduction works on products of factors
+fixed individually by Weil, with arbitrary action on the center.
+
+\emph{Split \(E_6\) and \(E_7\).}
+Use rows~2 and~1 respectively. Take a split model \(D\)
+with simply connected derived group and connected center.
+For \(E_7\) take the ambient group of row~3.
+For \(y=x|_F\) make the choices above over \(k\).
+In particular we have \(y_{H,0}\in\mathscr C(\mathcal H)\)
+over \(k\), by lifting, projection and the central twist.
+Its restriction is \(y_H\). We test isolation on
+\(y_{H,0}\) itself.
+
+If it is nonisolated, take its last proper step with a fixed lift.
+The pinned action on \(H_{\rm der}\) is trivial in both rows.
+By Lemma~\ref{smaller:last} the predecessor is ordinary with
+trivial action on its derived group. Its factors are classical
+except possibly for split \(E_6\) in row~1. Thus its tuple
+restricts in the chain class, using the result for row~2
+when necessary. The same step over \(F\) still fixes the lift,
+so its image \(y_H\) belongs to the chain class. This gives \(y\).
+
+If \(y_{H,0}\) is isolated, Proposition~\ref{setting:chain}
+gives elliptic exterior and positive primitive coefficient.
+By Proposition~\ref{period:forward} the included \(E_8\)-tuple
+over \(k\) has an everywhere tempered cuspidal copy with
+a nonzero global Whittaker period. Apply test~(B) to this
+copy and \(F/k\). The resulting occurrence at \(y_G\)
+gives a generic presentation by Proposition~\ref{setting:chain},
+hence membership in \(\mathscr C\). Use~\eqref{induction:return}.
+In particular we used neither isolation of the included tuple
+over \(k\) nor ellipticity of its restriction.
+
+\emph{Split \(E_8\).}
+Take \(D=E_8\). For an isolated \(x\),
+Proposition~\ref{setting:chain} gives the cuspidal copy
+required by test~(B), and the restricted bounded tuple again
+admits a generic presentation. Otherwise the last proper step
+has split derived action and at most one exceptional factor,
+of type \(E_6\) or \(E_7\), by Lemma~\ref{smaller:last}.
+Restrict on the predecessor by the two cases just proved
+and include over \(F\).
+
+\emph{Opposition on \(E_6\).}
+In row~3 the quadratic diagram field \(K_0\) cannot lie in
+\(F\), since \(F/k\) is primitive and nonnormal. Thus
+\(FK_0/F\) is still quadratic. Take the model \(D=H\)
+of this row. The marked twist gives \(y_{H,0}\) in the
+chain class over \(k\). Its inclusion into \(G\times W_k\)
+is a projective step. Indeed evaluate the fundamental coweight
+of the omitted node in \(G_{\rm ad}\) at \(-1\). Inversion
+on the relative central line fixes this element. The node
+has coefficient one in the highest root, so the roots of
+value one are exactly those of \(H\).
+Proposition~\ref{setting:transport} puts the included tuple
+in the chain class. Restrict it by the split \(E_7\) result
+and use~\eqref{induction:return}.
+
+Finally, take any maximal chain of intermediate fields from
+\(k\) to \(F\). Every step is primitive, and after it the
+tuple is again in the chain class. The diagram action may
+become trivial, in which case the next step uses the split
+case. Restriction on the marked tower is transitive on every
+prolongation. This proves the proposition.
+\end{proof}
+
+
+\subsection{Induction on the source}
+
+Recall the whole-image condition of test~(A). For a bounded
+admissible map \(f:X\rtimes W_k\to D\rtimes W_k\),
+\[
+ (\Lie D_{\rm der})^f=0
+ \quad\Longleftrightarrow\quad
+ f\ \text{cannot be conjugated into a proper rational \(L\)-Levi}.
+\]
+Indeed take a compact form of \(X\) preserved by its pinning
+automorphisms. Its image together with that of the Weil
+section generates a relatively compact group in finite
+coordinates, since the latter normalizes the former. Their
+joint centralizer in \(D_{\rm der}\) is reductive and is also
+the centralizer of the whole image by Zariski density in \(X\).
+If it has positive dimension, take a nonzero cocharacter in it.
+The centralizer of this cocharacter in the \(L\)-group contains
+the image of \(f\), so meets every component. This is Borel's
+torus criterion for an \(L\)-Levi
+\cite[Lemma~3.5]{fieldsBorel}, in the form stated by Silberger
+and Zink \cite[Lemma preceding Proposition~5.5]{settingSZ}.
+To identify the Levi, conjugate the cocharacter into the dominant chamber.
+The pinned Weil translates
+of this cocharacter are dominant and conjugate to it,
+hence equal. Its centralizer gives the required proper
+rational \(L\)-Levi. Conversely, a proper rational Levi
+has such a defining cocharacter in \(D_{\rm der}\).
+We call the whole image elliptic when the displayed
+conditions hold. This allows the image of a particular
+position under \(f\) to be nonelliptic.
+
+\begin{proposition}\label{induction:maps}
+Assume test~(A) over all number fields. Let \(D_{\rm der}\)
+have one absolute simple factor. For every bounded admissible
+map \(f:X\rtimes W_k\to D\rtimes W_k\) and every
+\(x\in\mathscr C(X\rtimes W_k)\), the tuple \(f_*x\)
+admits a generic presentation over \(k\).
+\end{proposition}
+
+\begin{proof}
+First take the split models of \(E_6,E_7,E_8\) used in
+Proposition~\ref{induction:fields} and the \(E_6\) model with
+opposition. We use their root data here without assuming
+test~(B). Induct simultaneously on the number \(n\) of
+absolute roots of \(X\). At fixed \(n\) we first treat elliptic
+images, starting with \(E_8\), then maps into proper rational
+\(L\)-Levis, starting with \(E_6\). At smaller \(n\) both
+cases are available.
+
+\emph{Elliptic whole image in split \(E_8\).}
+Take \(D=E_8\), put \(I=f(X)\), and give \(I\) the pinning
+induced by the quotient from \(X\). Its Weil action is
+induced by the source action. Factor \(f\) as
+\[
+ X\rtimes W_k\longrightarrow I\rtimes W_k
+       \xrightarrow{\ j\ } E_8\times W_k,\qquad
+ j(i,w)=i f(1,w).
+\]
+The first map preserves the pinned sections. The second is
+a bounded admissible embedding with the original whole image.
+For semisimplicity, lift a semisimple element of \(I\rtimes W_k\)
+to \(X\rtimes W_k\) and take the semisimple part in coordinates
+over a common finite diagram quotient. This still lifts the
+element and we retain its Weil coordinate. Now use admissibility
+of \(f\).
+
+The first map is surjective on derived groups, so
+Proposition~\ref{setting:transport} gives the image tuple
+\(x_I\in\mathscr C(I\rtimes W_k)\). If it is nonisolated,
+Lemma~\ref{fields:ordinary} gives an ordinary source with
+fewer roots than \(I\), hence fewer than \(n\), and a chain
+tuple there mapping to \(x_I\). Compose that embedding with
+\(j\) and apply induction. The composite may have lost
+ellipticity. This branch cannot occur when \(n=0\).
+
+If \(x_I\) is isolated, Proposition~\ref{setting:chain} gives
+a cuspidal representation on the quasi-split group dual to
+\(I\), tempered everywhere and with a nonzero global
+Whittaker period, realizing \(x_I\). This includes a torus,
+where the unipotent group is trivial. If \(I=E_8\), transport
+the generic presentation by the isomorphism \(j\). Otherwise
+\(j\) satisfies test~(A). One occurrence of \(j_*x_I=f_*x\)
+suffices since this bounded tuple then admits a generic
+presentation by Proposition~\ref{setting:chain}.
+
+\emph{Elliptic whole image in the smaller models.}
+Use rows~1 and~2 with \(F=k\). Lemma~\ref{markers:lift}
+lifts \(f\) after a central torus cover of \(X\) and lifts
+\(x\) in the chain class. The cover still has \(n\) roots.
+Twist the lifted map and include it into split \(E_8\)
+as in Lemma~\ref{markers:inertia}. Its whole image is
+elliptic by Corollary~\ref{markers:elliptic}. The case
+just proved gives a generic presentation at \(y_G\),
+so~\eqref{induction:return} puts \(f_*x\) in the chain class.
+Proposition~\ref{smaller:chains} gives a generic presentation.
+Now do the same in row~3, using the elliptic whole-image
+case for split \(E_7\) in place of split \(E_8\).
+
+\emph{Maps into a proper rational \(L\)-Levi.}
+Still at \(n\) roots, treat both \(E_6\) actions first,
+then split \(E_7\), then split \(E_8\). Conjugate the whole
+map into such a Levi. If the Levi has only classical factors,
+as in either \(E_6\) case, the bounded inverse
+\cite[Theorem~257.1]{Transfer} gives
+a generic presentation there, even for permuted factors.
+
+Otherwise we are in split \(E_7\) or \(E_8\). Any exceptional
+factor occurs earlier in this order, and each factor is
+Weil-stable. Proposition~\ref{fields:assembly}(ii)
+puts the image tuple in the chain class on the Levi.
+Indeed the stabilizer fields are all \(k\), and the maps
+to the Levi models still have sources with \(n\) roots.
+The Levi itself may have more than \(n\) roots. To obtain
+a generic presentation there, apply
+Proposition~\ref{fields:assembly}(iii), using
+Proposition~\ref{smaller:chains} on the exceptional factors
+and the bounded inverse on the others. In both cases compose the presenting
+Levi inclusion with the inclusion into \(D\).
+This finishes the induction, including torus sources.
+
+Applying the result to the identity gives generic presentation
+of every chain tuple on each of these models. Thus
+Proposition~\ref{fields:assembly}(ii) and~(iii) give the same
+map assertion for arbitrary center with one of these
+derived diagrams. In particular we can take \(D=E_{6,\rm sc}\)
+split.
+
+To treat split \(F_4\), realize \(x\) by a bounded position
+and compose \(f\) with \(F_4\hookrightarrow E_{6,\rm sc}\).
+We have just obtained a generic presentation, hence occurrence,
+for the composite tuple. Proposition~\ref{fold:return} gives
+a generic presentation at \(f_*x\) over \(k\). Using the
+identity and changing the center as above finishes this case.
+\end{proof}
+
+\subsection{Combining the two assertions}
+
+\begin{corollary}\label{induction:assembly}
+Assume tests~(A) and~(B) over all number fields.
+For arbitrary ordinary \(L\)-groups, both restriction to a finite
+extension and passage along a bounded admissible map over
+one field take every member of the chain class to a tuple
+admitting a generic presentation.
+\end{corollary}
+
+\begin{proof}
+For restriction on split \(F_4\), take a bounded position
+realizing the chain tuple over \(k\).
+Proposition~\ref{induction:maps} gives a generic presentation
+for its image in split \(E_{6,\rm sc}\). Restrict there by
+Proposition~\ref{induction:fields}. Over \(F\) the result
+admits a generic presentation by Proposition~\ref{smaller:chains}.
+It is the image of the restricted \(F_4\)-position.
+Apply Proposition~\ref{fold:return} over \(F\).
+
+We now have restriction in the chain class on every simple
+model over every stabilizer field \(L\) and to every field
+factor of \(L\otimes_k F\). Proposition~\ref{fields:assembly}(i)
+therefore gives restriction on arbitrary groups.
+
+Why do we need this even for a map over \(k\)? When \(W_k\)
+permutes the simple factors of the target adjoint group,
+projection to one factor is equivariant only for its stabilizer
+\(W_L\). Thus over \(L\) we need the restriction of the source
+tuple, possibly on a central torus cover. We have just proved
+that restriction there preserves \(\mathscr C\). Apply
+Proposition~\ref{induction:maps} over each such \(L\) and
+reassemble over \(k\) by Proposition~\ref{fields:assembly}(ii).
+Finally, part~(iii)
+gives generic presentation in both assertions, using
+Proposition~\ref{induction:maps} on the identity of each model.
+\end{proof}
+
+
+
+
+
+\Needspace{8\baselineskip}
+\subsection{Completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{intro:main}]
+Universal strict transfer implies the two tests by
+Proposition~\ref{fields:necessity}. Conversely, suppose both tests
+hold. For every bounded admissible map over one field,
+Corollary~\ref{induction:assembly} gives a generic presentation
+on the target for the image of every tuple in the source chain
+class. Such a presentation gives an automorphic occurrence by
+Proposition~\ref{setting:chain}. Proposition~\ref{setting:reduction}
+now gives~\eqref{intro:match} for the original map and subquotient,
+including when the source is an inner form.
+\end{proof}
+
+On the arithmetic tensor curve the operations in the two tests
+are already defined. Compose a bounded position with the embedding
+in~(A), or restrict it to the group of a field cover in~(B).
+This specifies the entire output tuple. What remains open
+in each test is its occurrence as the tuple of an automorphic
+subquotient. When the resulting position has Zariski-dense
+image in \(E_8\), it suffices to realize its Satake classes
+almost everywhere. In general one must also be able to
+prescribe the full maps on each set of finite places up to
+the bound in Theorem~\ref{finite:test}. The subquotient may
+depend on the set. These existence assertions for split
+\(E_8\) would give strict transfer to every quasi-split target.
+
+
+\bookmarksetup{startatroot}
+
+\providecommand{\noopsort}[1]{}
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{settingABV}
+Jeffrey Adams, Dan Barbasch, and David~A. Vogan, Jr., \emph{The {Langlands} classification and irreducible characters for real reductive groups}, Progress in Mathematics, vol. 104, Birkh{\"a}user, Boston, 1992, \href{https://www.math.utah.edu/~ptrapa/math-library/abv/abv.pdf}{Full text}.
+
+\bibitem{introAC}
+James Arthur and Laurent Clozel, \emph{Simple algebras, base change, and the advanced theory of the trace formula}, Annals of Mathematics Studies, no. 120, Princeton University Press, 1989.
+
+\bibitem{markersArtinTate}
+Emil Artin and John Tate, \emph{Class field theory}, AMS Chelsea Publishing, Providence, RI, 2009.
+
+\bibitem{foldBaez}
+John~C. Baez, \emph{The octonions}, Bull. Amer. Math. Soc. (N.S.) \textbf{39} (2002), 145--205, \href{https://math.ucr.edu/home/baez/octonions/octonions.pdf}{Article}.
+
+\bibitem{fieldsBorel}
+Armand Borel, \emph{Automorphic {$L$}-functions}, Automorphic forms, representations and {$L$}-functions, Proc. Sympos. Pure Math., vol. 33, part 2, Amer. Math. Soc., Providence, RI, 1979, pp.~27--61.
+
+\bibitem{smallerBourbaki}
+Nicolas Bourbaki, \emph{{Lie} groups and {Lie} algebras, {Chapters} 4--6}, Springer-Verlag, Berlin, 2002, \href{https://link.springer.com/book/9783540691716}{Publisher's record}.
+
+\bibitem{foldCS}
+Claude Chevalley and R.~D. Schafer, \emph{The exceptional simple {Lie} algebras {$F_4$} and {$E_6$}}, Proc. Nat. Acad. Sci. U.S.A. \textbf{36} (1950), 137--141, \href{https://doi.org/10.1073/pnas.36.2.137}{Article}.
+
+\bibitem{foldGriess}
+Robert~L. Griess, Jr., \emph{Basic conjugacy theorems for {$G_2$}}, Invent. Math. \textbf{121} (1995), 257--277, \href{https://doi.org/10.1007/BF01884298}{Article}.
+
+\bibitem{fieldsLabesse}
+Jean-Pierre Labesse, \emph{Cohomologie, {$L$}-groupes et fonctorialit{\'e}}, Compositio Math. \textbf{55} (1985), 163--184, \href{https://www.numdam.org/item/CM_1985__55_2_163_0/}{Article}.
+
+\bibitem{introLetter}
+Robert~P. Langlands, \emph{Letter to {Andr\'e Weil}}, 1967, \href{https://publications.ias.edu/book/export/html/43}{Manuscript and transcription}.
+
+\bibitem{introProblems}
+\bysame, \emph{Problems in the theory of automorphic forms}, Lectures in Modern Analysis and Applications, III, Lecture Notes in Mathematics, vol. 170, Springer, 1970, pp.~18--61.
+
+\bibitem{introBase}
+\bysame, \emph{Base change for {$\mathrm{GL}(2)$}}, Annals of Mathematics Studies, no.~96, Princeton University Press, 1980, \href{https://publications.ias.edu/sites/default/files/base-change-for-gl2_rpl_2.pdf}{Author's text}.
+
+\bibitem{linearBeyond}
+\bysame, \emph{Beyond endoscopy}, Contributions to Automorphic Forms, Geometry, and Number Theory, Johns Hopkins University Press, Baltimore, 2004, \href{https://publications.ias.edu/sites/default/files/beyond-endoscopy_rpl_6.pdf}{Author's text}, pp.~611--697.
+
+\bibitem{introLarsen}
+Michael Larsen, \emph{On the conjugacy of element-conjugate homomorphisms}, Israel J. Math. \textbf{88} (1994), 253--277.
+
+\bibitem{introLarsenII}
+\bysame, \emph{On the conjugacy of element-conjugate homomorphisms {II}}, Quart. J. Math. Oxford Ser. (2) \textbf{47} (1996), no.~1, 73--85, \href{https://doi.org/10.1093/qmath/47.1.73}{DOI}.
+
+\bibitem{foldMcCrimmon}
+Kevin McCrimmon, \emph{A taste of {Jordan} algebras}, Universitext, Springer, New York, 2004, \href{https://doi.org/10.1007/b97489}{DOI}.
+
+\bibitem{linearMW}
+C.~M{\oe}glin and J.-L. Waldspurger, \emph{Le spectre r\'esiduel de {$\mathrm{GL}(n)$}}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{22} (1989), 605--674, \href{https://doi.org/10.24033/asens.1595}{doi:10.24033/asens.1595}.
+
+\bibitem{modelsMohrdieck}
+Stephan Mohrdieck, \emph{Conjugacy classes of non-connected semisimple algebraic groups}, Ph.D. thesis, Universit{\"a}t Hamburg, 2000, \href{https://webdoc.sub.gwdg.de/ebook/dissts/Hamburg/Mohrdieck2000.pdf}{Full text}.
+
+\bibitem{Ramanujan}
+{OpenAI}, \emph{{Ramanujan for reductive groups}}, The arithmetic tensor curve, Paper XXI, December 30, 2026.
+
+\bibitem{Transfer}
+{OpenAI}, \emph{{Strict transfer and the arithmetic multiplicity formula}}, The arithmetic tensor curve, Paper XXII, December 30, 2026.
+
+\bibitem{Grand}
+{OpenAI}, \emph{{The grand Riemann hypothesis and the generalized Ramanujan conjecture}}, The arithmetic tensor curve, Paper VII, December 30, 2026.
+
+\bibitem{Cuspidal}
+{OpenAI}, \emph{{Universal cuspidal transfer and sharp base change}}, The arithmetic tensor curve, Paper XXIII, December 30, 2026.
+
+\bibitem{finiteRichardson}
+R.~W. Richardson, \emph{On orbits of algebraic groups and {Lie} groups}, Bull. Austral. Math. Soc. \textbf{25} (1982), 1--28, \href{https://doi.org/10.1017/S0004972700005013}{Article}.
+
+\bibitem{fieldsSchieder}
+Simon Schieder, \emph{Monodromy and {Vinberg} fusion for the principal degeneration of the space of {$G$}-bundles}, Ann. Sci. \'{E}c. Norm. Sup\'{e}r. (4) \textbf{52} (2019), 821--866, \href{https://doi.org/10.24033/asens.2398}{Article}.
+
+\bibitem{settingSZ}
+Allan~J. Silberger and Ernst-Wilhelm Zink, \emph{{Langlands} classification for {$L$}-parameters}, J. Algebra \textbf{511} (2018), 299--357, Numbering as in \href{https://arxiv.org/abs/1407.6494v1}{arXiv:1407.6494v1}.
+
+\bibitem{smallerSteinberg}
+Robert Steinberg, \emph{Endomorphisms of linear algebraic groups}, Memoirs of the American Mathematical Society, no.~80, American Mathematical Society, Providence, RI, 1968, \href{https://doi.org/10.1090/memo/0080}{DOI}.
+
+\bibitem{settingVogan}
+David~A. Vogan, Jr., \emph{The local {Langlands} conjecture}, Representation theory of groups and algebras, Contemporary Mathematics, vol. 145, American Mathematical Society, 1993, \href{https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-LLC.pdf}{Author's text}, pp.~305--379.
+
+\bibitem{finiteWeidner}
+M.~Weidner, \emph{Pseudocharacters of homomorphisms into classical groups}, Transform. Groups \textbf{25} (2020), 1345--1370, \href{https://mattweidner.com/assets/pdf/pseudocharacters_revised_2_public.pdf}{Author's text}.
+
+\bibitem{modelsXiaoZhu}
+Liang Xiao and Xinwen Zhu, \emph{On vector-valued twisted conjugation invariant functions on a group}, Representations of reductive groups, Proc. Sympos. Pure Math., vol. 101, Amer. Math. Soc., Providence, RI, 2019, with an appendix by Stephen Donkin, \href{https://arxiv.org/abs/1802.05299v2}{arXiv:1802.05299v2}, pp.~361--425.
+
+\bibitem{introYu}
+Jun Yu, \emph{Acceptable compact {Lie} groups}, Peking Math. J. \textbf{5} (2022), 427--446, \href{https://doi.org/10.1007/s42543-021-00038-6}{DOI}. Numbering as in \href{https://arxiv.org/abs/1806.06316}{arXiv:1806.06316}.
+
+\bibitem{introVLafforgue}
+Vincent Lafforgue, \emph{Chtoucas pour les groupes r\'eductifs et param\'etrisation de {Langlands} globale}, J. Amer. Math. Soc. \textbf{31} (2018), no.~3, 719--891, \href{https://arxiv.org/pdf/1209.5352v10\#page=36}{Author's text, \S0.7}.
+
+\end{thebibliography}
+
+\end{document}

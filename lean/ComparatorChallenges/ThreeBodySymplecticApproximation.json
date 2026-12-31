@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.ThreeBodySymplecticApproximation",
+  "solution_module": "OAI.MathematicalPhysics.NewtonianGravity.Two.ThreeBodySymplecticApproximation",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.ThreeBody.Two.symplecticApproximation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

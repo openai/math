@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.MultipleVacuumSingularities",
+  "solution_module": "OAI.MathematicalPhysics.VacuumCollapse.StableAttractors.MultipleVacuumSingularities",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.VacuumCollapse.StableAttractors.Results.multipleVacuumSingularities"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

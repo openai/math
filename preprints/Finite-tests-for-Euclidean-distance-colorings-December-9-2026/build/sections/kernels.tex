@@ -1,0 +1,307 @@
+\section{Radial kernels without a measurability assumption}\label{sec:kernels}
+
+For a random coloring of the plane with a translation- and
+rotation-invariant law, the autocorrelation of a color indicator
+is a radial positive definite function. We first give an application of Theorem~\ref{thm:rigidity}
+to such functions in their own right. Part~\ref{part:2} will use
+rigidity directly to handle joint probabilities of different labels.
+
+A function $f$ on an additive group is \emph{positive definite} if
+$[f(x_j-x_k)]_{j,k=1}^m$ is positive semidefinite for every finite
+list $x_1,\ldots,x_m$. A function on a subset of Euclidean space is
+\emph{radial} if it depends only on the norm. A radial positive
+definite function is real by Hermitian symmetry.
+
+For a measurable radial positive definite function on $\mathbb R^n$
+with $n\ge2$, Crum's theorem separates a continuous positive definite
+part and a nonnegative jump at zero \cite{Crum1956,GneitingSasvari1999}.
+The connection with character laws is noted in \cite[Section~2, after Theorem~2.3]{Transfer}.
+We obtain the decomposition from finite positivity alone, even if
+the points range over a subfield closed under positive square roots.
+The continuous part has Schoenberg's
+spherical integral representation \cite{Schoenberg1938CM}.
+
+\begin{theorem}[Radial kernels]\label{thm:kernels-radial}
+Let $n\ge2$ and let $F\subseteq\mathbb R$ be any subfield closed
+under positive square roots, possibly $\mathbb R$ itself. A radial
+function $f\colon F^n\to\mathbb C$ is positive definite if and only if
+it admits a representation
+\begin{equation}\label{eq:kernels-radial}
+ \begin{aligned}
+ f(x)&=a\mathbf 1_{\{0\}}(x)+G(x) &&(x\in F^n),\\
+ G(x)&=\int_{[0,\infty)}\int_{S^{n-1}}
+        e^{is u\cdot x}\,d\sigma_{n-1}(u)\,d\tau(s)
+       &&(x\in\mathbb R^n),
+ \end{aligned}
+\end{equation}
+where $a\ge0$, $\sigma_{n-1}$ is normalized surface measure and $\tau$
+is a finite positive Borel measure. The pair $(a,\tau)$ is unique.
+In particular $G$ is continuous and positive definite on $\mathbb R^n$.
+\end{theorem}
+
+\begin{proof}
+A coordinate plane suffices to recover the radial profile. We shall
+then use the original finite tests in dimension $n$ to prove that
+the continuous part is positive definite in that dimension.
+
+First suppose $n=2$ and $F$ is countable. With $L=F$ in
+Section~\ref{sec:spectral} we have $E=F^2$ and $\mathfrak m=\{0\}$.
+By Bochner's theorem for the discrete group $E$
+\cite[Theorem~D.2.2]{Bekka2008}, a positive definite $f$ is the
+Fourier transform of a finite positive measure on $X$. Radiality
+and Fourier uniqueness make the measure $K$-invariant. Let $a$ be
+its mass on $X\setminus C$. If $a>0$, the normalized restriction to
+this invariant set is wild, hence Haar probability by
+Theorem~\ref{thm:rigidity}. Thus the contribution from $X\setminus C$
+is $a\mathbf 1_{\{0\}}$.
+
+The restriction to $C$ transfers under $j^{-1}$ to a finite measure
+on $\mathbb R^2$, invariant under the transposes of the rotations
+in $K$ by the formula for $j$. Its Fourier transform is continuous
+and invariant under a dense group of rotations, hence radial on the
+real plane. This continuous function agrees with $f$ off zero on
+$F^2$ and takes the value $f(0)-a$ at zero.
+
+Now take any $F$ and $n\ge2$ as in the theorem. For each countable
+subfield $F_0\subseteq F$ closed under positive square roots, apply
+the planar argument to the restriction of $f$ to the first two
+coordinates over $F_0$. The resulting continuous radial profiles agree
+at every positive rational radius, hence on $[0,\infty)$. Write $g$
+for their common profile. The jump $a=f(0)-g(0)$ is common as well.
+For each $x\in F^n$, the radius $|x|$ belongs to $F$. Adjoining it
+to $\mathbb Q$ and iterating square-root closure gives such an $F_0$.
+Since $f(x)=f(|x|e_1)$, the continuous function $G(x)=g(|x|)$ on
+$\mathbb R^n$ gives the first identity in \eqref{eq:kernels-radial}.
+
+To test $G$ in dimension $n$, we spread each coefficient over many
+nearby points so that the diagonal excess tends to zero.
+Given a finite list $x_j\in\mathbb R^n$ and coefficients $c_j$,
+replace each $x_j$ by $N$ points of $F^n$ within $1/N$ of it, each
+with coefficient $c_j/N$.
+Choose all the replacement points distinct, even when the original
+list has repetitions. In the quadratic form for $f$ the diagonal
+excess contributes only
+\[
+                   \frac aN\sum_j |c_j|^2 .
+\]
+Each difference moves by at most $2/N$ from one of the original
+finitely many differences. The sum of the absolute values of the
+coefficient products is $(\sum_j|c_j|)^2$, independently of $N$.
+By continuity the remaining contribution therefore tends to the
+quadratic form for $G$ on the given list.
+This proves positivity of $G$.
+
+Apply Bochner's theorem on $\mathbb R^n$ and average over rotations.
+A frequency $\xi$ then contributes the spherical average in
+\eqref{eq:kernels-radial} with $s=|\xi|$. For uniqueness, the
+values of $f$ off zero determine $G$ by density, and $a=f(0)-G(0)$.
+Any representing measure $\tau$ gives the unique spectral measure
+of $G$ by sending $(s,u)$ to $su$ under $\tau\otimes\sigma_{n-1}$.
+Taking norms recovers $\tau$, including its possible atom at zero.
+Conversely the integral is a positive mixture of characters and the
+diagonal term gives a positive semidefinite matrix on every list.
+\end{proof}
+
+On the dual of the discrete group $F^n$, the two terms in
+\eqref{eq:kernels-radial} correspond to $a$ times Haar probability
+and the image of the ordinary spectral measure under restriction of
+characters. This image measure is Radon, since restriction is
+continuous and we can approximate inverse images of Borel sets from
+within by compact sets. The evaluations separate points, so
+Stone--Weierstrass gives uniqueness among Radon measures even for a
+nonmetrizable dual. The two parts are mutually singular. As at the
+end of Section~\ref{sec:interpolation}, evaluation at $e_1/m$ has
+uniform circle law under Haar probability for every positive integer
+$m$. For each arc about $1$, the probability of eventual membership
+is at most the normalized arc length. Thus the Borel event that these
+evaluations converge to $1$ has Haar probability zero, yet contains
+every ordinary character.
+
+The dimension restriction is essential. On $\mathbb R$ the indicator
+of $\mathbb Q$ is radial and positive definite, since its matrix tests
+membership in the same coset. It is nowhere continuous.
+
+Density of the subfield alone does not suffice. Let
+$A\subset\mathbb Q$ consist of the rationals whose reduced denominator
+is prime to three. The indicator of the subgroup $A^2$ in $\mathbb Q^2$
+is positive definite by the same coset test. It is nowhere continuous
+in the Euclidean topology of $\mathbb Q^2$, since $A^2$ contains
+all dyadic pairs and $(1/3,0)+A^2$ is a distinct dense coset. It is radial because
+$x\in A^2$ exactly when $|x|^2\in A$. Indeed, write $x=(p/q,r/q)$
+with least positive common denominator $q$. If $3\mid q$, at least
+one numerator is prime to three, so $p^2+r^2\not\equiv0\pmod3$.
+
+\subsection{Extension from a ball}
+
+Rudin proved extension for continuous radial positive definite
+functions on a ball \cite{Rudin1970}. Gneiting and Sasv\'ari treated
+the measurable case \cite{GneitingSasvari1999}. We specify the two
+radii in the local test, since the points and their differences
+range over different balls. Write $B_r=\{x\in\mathbb R^n:|x|<r\}$.
+
+\begin{corollary}\label{cor:kernels-ball}
+Let $F,n$ be as in Theorem~\ref{thm:kernels-radial} and $R>0$.
+Suppose $f$ is radial on $B_R\cap F^n$ and the matrices
+$[f(x_j-x_k)]$ are positive semidefinite for all finite lists in
+$B_{R/2}\cap F^n$. Then $f$ extends to a radial positive definite
+function on $\mathbb R^n$.
+\end{corollary}
+
+\begin{proof}
+Put $B=B_{R/2}$ and let $h(z)$ be the volume of $B\cap(B+z)$.
+This continuous radial function is positive precisely on $B_R$.
+On $F^n$ define $p=hf$ inside $B_R$ and $p=0$ elsewhere.
+Fix a finite list $x_j\in F^n$. For each $t\in\mathbb R^n$ keep
+just the points in $t+B$. This sublist fits in $t'+B$ for some
+$t'\in F^n$, since the set of admissible centers is open and
+contains $t$. Translating by $-t'$ preserves the differences, so the
+matrix of $f$ on the sublist is positive semidefinite. Pad it with
+zeros at the omitted indices and integrate over $t$. The result is
+the matrix of $p$, since
+\[
+ \int_{\mathbb R^n}\mathbf 1_{t+B}(x_j)\mathbf 1_{t+B}(x_k)\,dt
+       =h(x_j-x_k).
+\]
+Pairs at distance at least $R$ are never selected together. Only
+the membership indicators depend on $t$, so the argument requires
+no measurability of $f$.
+
+By Theorem~\ref{thm:kernels-radial}, $p=a'\mathbf 1_{\{0\}}+G'$.
+Thus on $B_R\cap F^n$ we have
+\[
+ f=a\mathbf 1_{\{0\}}+g,\qquad a=a'/h(0),\qquad g=G'/h .
+\]
+Division by $h$ gives continuity of $g$ on $B_R$. To check positivity,
+apply the distinct-point approximation of Theorem~\ref{thm:kernels-radial}
+to the local quadratic forms for $f$, keeping all replacement points
+in $B_{R/2}\cap F^n$. The diagonal excess again tends to zero, proving local
+positivity of $g$ on real lists in $B_{R/2}$. Rudin's
+theorem \cite{Rudin1970} extends $g$ to a continuous radial positive
+definite function on $\mathbb R^n$. Here one can rescale to $R=1$ and
+normalize by $g(0)$ when it is positive. If $g(0)=0$, the test at
+$\pm z/2$ gives $g(z)=0$ for every $z\in B_R$. Adding back $a\mathbf 1_{\{0\}}$ gives
+the extension of $f$.
+\end{proof}
+
+\begin{remark}[The endpoint]\label{rem:kernels-endpoint}
+Under the hypotheses of Corollary~\ref{cor:kernels-ball}, suppose
+also that $R\in F$. Write $f=a\mathbf 1_{\{0\}}+g$ on $B_R\cap F^n$
+as in the proof. Since $g$ admits a continuous radial extension,
+the limit $g(R):=\lim_{t\uparrow R}g(te_1)$ exists and is
+independent of the extension.
+
+If we close both balls, the possible common radial values at radius
+$R$ under the closed half-ball tests are exactly
+\[
+                       g(R)+b,\qquad b\in\mathbb R,\quad |b|\le a .
+\]
+Only $b=0$ permits a positive definite extension to $F^n$, even if
+we drop radiality of the extension. In that case there is a radial
+positive definite extension to $\mathbb R^n$.
+\end{remark}
+
+\begin{proof}
+First suppose $|b|\le a$. Only antipodal boundary pairs in the
+closed half-ball realize distance $R$. On distinct points, the matrix for $f$ is the
+sum of the continuous positive definite matrix and a matrix with
+singleton blocks $[a]$ and blocks
+$\left(\begin{smallmatrix}a&b\\ b&a\end{smallmatrix}\right)$
+on the antipodal pairs. These blocks are positive semidefinite
+when $|b|\le a$. Repeated points merely duplicate rows and columns.
+
+Conversely, the two-point test at $\pm(R/2)e_1$ forces the common
+radial value at $R$ to be real by Hermitian symmetry. Write it as
+$g(R)+b$. Give the two endpoints arbitrary coefficients $c,d$.
+Near each endpoint add $N$ interior field points converging uniformly
+to it, with respective coefficients $-c/N$ and $-d/N$. Choose all
+$2N$ added points distinct. The continuous contribution tends to
+zero by cancellation. The added points contribute
+$a(|c|^2+|d|^2)/N$ to the diagonal excess, and only the original
+pair realizes distance $R$. Passing to the limit leaves
+\[
+           a(|c|^2+|d|^2)+2b\operatorname{Re}(c\bar d)\ge0 .
+\]
+Thus the two-by-two block must be positive semidefinite, so $|b|\le a$.
+
+When $b=0$, the extension in Corollary~\ref{cor:kernels-ball} still
+works. Conversely, let $H$ be any positive definite extension to $F^n$.
+Restrict it to the first coordinate plane over a countable subfield
+of $F$ containing $R$ and closed under positive square roots. Since
+$|H(z)|\le H(0)$ by the two-point test, we can form
+\[
+                     r(z)=M_{u\in K}H(uz),
+\]
+where $M$ is an invariant mean on the countable abelian rotation
+group $K$ of this plane, as in Section~\ref{sec:spectral}. Every
+finite quadratic form remains nonnegative by positivity of the mean.
+Transitivity on circles makes $r$ radial, and $r$ agrees with the
+prescribed radial data on the closed ball in this plane. By
+Theorem~\ref{thm:kernels-radial}, $r$ is continuous at $Re_1$.
+Approaching along field radii from below gives $b=0$.
+\end{proof}
+
+\subsection{Squared Hilbert distances}
+
+\begin{corollary}\label{cor:kernels-hilbert}
+Let $F,n$ be as in Theorem~\ref{thm:kernels-radial}. Suppose that
+$v$ maps $F^n$ into a Hilbert space and
+$\|v(x)-v(y)\|^2=\psi(x-y)$ with $\psi$ radial. There is a unique decomposition
+\[
+ \psi(x)=b\mathbf 1_{\{x\ne0\}}+\Psi(x),\qquad b\ge0,
+\]
+where $\Psi$ is continuous and radial on $\mathbb R^n$ and
+$\Psi(x-y)=\|w(x)-w(y)\|^2$ for some map $w$ from $\mathbb R^n$ into
+a Hilbert space. In particular, if $F$ is uncountable and the target
+of $v$ is separable, $v$ is uniformly continuous.
+\end{corollary}
+
+\begin{proof}
+We first recover the continuous part from a Gaussian kernel, then
+verify that it still gives squared Hilbert distances.
+Apply Schoenberg's Gaussian test \cite[Theorem~1]{Schoenberg1938PD}
+to each finite list to see that $e^{-\psi}$ is positive definite.
+Indeed, put $v_j=v(x_j)$ in the underlying real Hilbert space. The matrix
+$[\exp(2\langle v_j,v_k\rangle)]$ is positive semidefinite by the
+power series and tensor powers. Multiplying row and column $j$ by
+$\exp(-\|v_j\|^2)$ gives the Gaussian matrix.
+
+Write $e^{-\psi}=a\mathbf 1_{\{0\}}+G$ by
+Theorem~\ref{thm:kernels-radial}. To take the logarithm we need
+strict positivity of $G$ everywhere. Since $G$ is positive off zero
+on $F^n$ and $|G(x)|\le G(0)$, we have $0<G(0)\le1$. For each positive
+integer $m$, the triangle inequality along $m$ equal steps gives
+\[
+  \sqrt{\psi(x)}\le m\sqrt{\psi(x/m)},\qquad
+  G(x)\ge G(x/m)^{m^2}\qquad (0\ne x\in F^n).
+\]
+For fixed $m$ the second inequality extends by continuity to all
+$x\in\mathbb R^n$. Now for any $x$ we can take $m$ large enough
+that $G(x/m)>0$, proving $G(x)>0$.
+Set $b=-\log G(0)\ge0$ and $\Psi=-\log G-b$. Then
+$\Psi(0)=0$ and $\psi(x)=b+\Psi(x)$ for nonzero $x\in F^n$.
+
+For real coefficients summing to zero, the quadratic form of squared
+Hilbert distances equals $-2\|\sum_j c_jv_j\|^2$. The distinct-point
+approximation of Theorem~\ref{thm:kernels-radial} preserves the zero
+sum, and the off-diagonal constant contributes
+$-(b/N)\sum_j c_j^2$, which tends to zero. Passing to the limit gives
+$\sum_{j,k}c_jc_k\Psi(x_j-x_k)\le0$ for all $x_j\in\mathbb R^n$ and real $c_j$ with
+$\sum_j c_j=0$.
+
+For arbitrary real coefficients $c_j$, add the coefficient
+$-\sum_j c_j$ at the origin. Expanding the inequality and using
+$\Psi(0)=0$ shows that the Gram kernel
+\[
+              \frac{\Psi(x)+\Psi(y)-\Psi(x-y)}2
+\]
+is positive semidefinite. On the formal span of symbols $w(x)$
+indexed by all real points, use this kernel for the inner products,
+quotient by the null space and complete. The squared norm of
+$w(x)$ is $\Psi(x)$, so $\|w(x)-w(y)\|^2=\Psi(x-y)$.
+
+Continuity determines $b$ as the limit of $\psi$ at zero through
+nonzero field points and then determines $\Psi$ by density.
+If $b>0$, the image is $\sqrt b$-separated,
+impossible for an uncountable domain in a separable target.
+When $b=0$, continuity of $\Psi$ at zero gives uniform continuity of $v$.
+\end{proof}

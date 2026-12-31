@@ -1,0 +1,420 @@
+\section{Synchronizing comparisons outside a sanctuary}\label{sec:sanctuary}
+
+The Post Rule of Section~\ref{sec:surgery} leaves open the comparison
+of two nonspecial exterior edges with the same color pair. The
+difficulty is at unit distance, where the strict distance comparison
+can change sign. We shall assign a locally constant near bit to
+\emph{all} same-color token pairs, allowing an arbitrarily small
+error in distance. We can then confine any new conflicts to a
+prescribed neighborhood, called a \emph{sanctuary}, of a closed
+set of unit pairs whose ends form dust.
+
+\subsection{Live pairs at unit distance}
+
+A \emph{joint} for $ab$ is a pair of points $x,y$ at unit distance with
+$ab$ live at both. Liveness at each end forces some color other than $a,b$
+at the other end. Thus both ends have multiplicity at least three.
+By Sections~\ref{sec:crowns} and~\ref{sec:schedule}, the possibilities
+are now $\mathrm T$, $\mathrm S$ and $\mathrm D$. At an $\mathrm S$ point $v$ recall that $K_v$ is the pair
+left in $M_v$ after removing its unique blocker.
+
+The next exclusion will matter when we replace a point of type
+$\mathrm S$ by an interval in Section~\ref{sec:carrier}. Along the
+open interval only colors of $K_v$ can remain together.
+
+\begin{lemma}\label{lem:sanctuary-joints}
+At a joint for $ab$, neither end can be an $\mathrm S$ point $v$ with $K_v=ab$.
+In particular, no two points at unit distance have the same live triple.
+\end{lemma}
+
+\begin{proof}
+Suppose $x$ is such a point. The blocker at $x$ gives opposite beams using
+only $a,b$. By the Probe Lemma~\ref{lem:beams-probe}, if $ab$ were an
+interface edge at $y$, then $S(x)$ would contain an arc in both $a,b$.
+A regular reading on that arc would have to be $ab$, by the Clean Arc
+Rule (Lemma~\ref{lem:local-clean}) and the absence of triple blockers
+(Theorem~\ref{thm:crowns-pairs}). This contradicts liveness of $ab$ at $x$.
+
+At $\mathrm D$ every live pair is an interface edge. At $\mathrm S$ each color of the
+blocker has degree at least two in the interface graph, by
+Corollary~\ref{cor:local-degree}, and the two blocker colors are nonadjacent.
+Thus each is joined to both remaining colors. If $y$ were of type $\mathrm S$,
+the only possibility would be $K_y=ab$, contrary to the Kings Lemma
+(Lemma~\ref{lem:queen-kings}).
+
+It remains to consider $M_y=abc$. Since $ab$ is missing from the connected interface
+graph, $c$ is a cut vertex. By the Articulation Lemma
+(Lemma~\ref{lem:local-articulation}), $c$ has two antipodal contacts at $y$, and
+$a$ covers an arc through $y$ centered at one of them. The contact of
+$a$ with $x$ must be normal to this arc by straddling. Thus $x$ is one
+of the two contacts of $c$. Now $abc$ is live at $x$, since it contains
+$K_x$ and just one color of the blocker. This contradicts $M_y=abc$.
+
+Finally, if a triple is live at both ends of a unit pair, each palette
+must contain an additional color. $\mathrm D$ admits no live triple, so both ends
+are of type $\mathrm S$. Every live triple there contains both colors left
+after removing the blocker. Taking $K_x$ at the first end therefore
+gives a joint of the excluded kind.
+\end{proof}
+
+\subsection{The exceptional ends}
+
+Away from crowns, we would like to assign the far bit in both
+colors of a joint. Since each bit compares individual components,
+we must watch for nearby pairs at distance less than one even in
+\emph{one} of those colors. We also set aside the ends of type
+$\mathrm S$, which will require separate treatment on the carrier.
+
+Call a joint for $ab$ \emph{exceptional} if neither end is a crown and
+at least one of the following holds.
+\begin{enumerate}
+\item One of the ends is of type $\mathrm S$.
+\item For some $i\in\{a,b\}$ there are $p_n,q_n\in H_i$ with
+      $(p_n,q_n)\to(x,y)$ and $|p_n-q_n|<1$.
+\end{enumerate}
+In the second condition neither approximating point needs to
+carry the other color.
+
+First we determine the direction of a joint at a $\mathrm T$ end. The following
+use of the Persistence Principle (Proposition~\ref{prop:regular-persistence}) requires
+one more countable family of events. Include in our list, for all rational
+closed balls $B_1,B_2$ and color sets $A_1,A_2$, the event
+\[
+  \exists\, x_1\in B_1,\ x_2\in B_2
+  \quad |x_1-x_2|=1,\qquad A_i\subseteq M_{x_i}\quad(i=1,2).
+\]
+These events are local and closed by compactness of the balls.
+
+\begin{lemma}[Alignment]\label{lem:sanctuary-alignment}
+Let $x,y$ form a joint for $ab$, with $M_x=abc$ and $y$ not a crown.
+Then $c$ has a contact at $x$. Every such contact is at $y$ or $2x-y$.
+Consequently, for fixed $x,a,b$, the partner $y$ is unique up to antipodes
+on $S(x)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c$ has no contact at $x$. By compactness, in a sufficiently
+small open ball about $x$ of diameter less than one, we can freely use
+$c$. No point there is at unit distance from $H_c$.
+
+Choose disjoint rational closed balls about $x,y$, with the first inside
+this open ball. Take them small enough that palettes in each are contained
+in the palette at the corresponding end. Moreover, wherever the full
+palette $M_y$ occurs in the second ball, $ab$ is live there. This is
+automatic for $\mathrm T$ by Corollary~\ref{cor:local-low}. For $\mathrm S$ the blocker persists wherever both its colors
+occur sufficiently close to $y$, since liveness of that pair is closed.
+There are no crowns nearby to supply a second blocker.
+
+Use the event just described with the sets $M_x,M_y$, and let $F$ be
+the compact set of all possible first points witnessing the event.
+Fill a shrinking open neighborhood of $F$ with $c$, staying inside the
+free ball and away from the second closed ball. We use the perturbation
+of Section~\ref{sub:local-strokes}, coloring on a dense open set and taking
+closures. These changes have common bounded support in the free
+ball. The resulting covers converge to the original since
+$F\subset H_c$. Yet any first witness in a new cover must already have
+had $a,b$, as only $c$ can have gained points. Its partner in the
+unchanged second ball has $ab$ live, so originally the first witness
+also had a third color, necessarily $c$. It therefore belonged to $F$,
+where only $c$ remains. This contradicts persistence.
+
+Finally, near $x$ the circle $S(y)$ is covered by $c$, since $ab$ is
+live at $y$ and only $a,b,c$ are available near $x$. Every contact of
+$c$ at $x$ must be radial to this circle by straddling. The existence
+of one such contact fixes the line of the joint.
+\end{proof}
+
+\begin{lemma}[Dust Lemma]\label{lem:sanctuary-dust}
+The exceptional joints form a closed set, and the set of all their ends
+is closed dust.
+\end{lemma}
+
+\begin{proof}
+For a fixed pair, the set of points where it is live is closed. Among points of multiplicity at least three, every crown
+is isolated by Lemma~\ref{lem:crowns-palettes}, since only $\mathrm D$ crowns remain.
+Thus the restriction to joints without crowns is closed. On this set
+the $\mathrm S$ condition is closed by upper semicontinuity of palettes, and the
+second exceptional condition is a finite union of closure conditions.
+The projections from the unit-distance locus to either factor are
+proper, so the exceptional ends also form a closed set.
+
+\paragraph{Reduction to paired continua.}
+Suppose the ends contain a nontrivial continuum. The fourfold points
+form closed dust by Lemma~\ref{lem:local-fourfold}, so we can find a nontrivial continuum $X$ of $\mathrm T$ ends for
+one fixed pair $ab$, with fixed palette $abc$, and with partners having
+one fixed palette. We may also require that the two ends range over
+respective patches of diameter less than one, separated by a horizontal
+line after a rotation, with the partners above. To justify these
+reductions, cover the exceptional joints with first end $\mathrm T$ by countably
+many compact pieces with the indicated restrictions. This is possible
+because fixing an exact palette is a locally closed condition and we
+can use a countable choice of small patches. Project these pieces to
+the first factor and apply the Baire theorem on the given continuum,
+including the closed fourfold set in the cover. Every nonempty relatively
+open portion contains a nontrivial subcontinuum by boundary bumping
+(Section~\ref{sub:local-dust}), so one projected piece contains such an $X$.
+
+Within this compact piece the partner $y$ of each $x\in X$ is unique
+by Lemma~\ref{lem:sanctuary-alignment}, since the partner patch
+of diameter less than one cannot contain antipodes. It depends
+continuously on $x$ by compactness. Its image $Y$ is a nontrivial continuum. Indeed, a
+constant partner would put $X$ on one circle, giving an arc there in
+all three colors $a,b,c$, contrary to the Clean Arc Rule and the
+absence of triple blockers. Thus the fixed partner palette is also
+of size three, by fourfold dust. Reverse alignment shows that the
+pairing is bijective.
+
+\paragraph{Separation by reflection.}
+We claim that
+\[
+  |u-v|\ge 1\qquad (u\in X,\ v\in Y),
+\]
+and each point on either side has a strict inequality against some
+point on the other side. Fix a pair of partners $x,y$. The palette at $y$ has
+size three and contains $a,b$. It cannot also contain $c$, since
+$abc$ is live at $x$. Hence the contact in
+Lemma~\ref{lem:sanctuary-alignment} is
+\[
+ z=2x-y.
+\]
+For $y'\in Y$ close to $y$, the portion of $S(y')$ in a fixed small
+neighborhood of $x$ lies in $H_c$, since $ab$ is live at $y'$. It follows
+that
+\begin{equation}\label{eq:sanctuary-reflection}
+ |y'-z|\ge 2.
+\end{equation}
+Indeed, if the distance were less than two, the circles $S(y')$ and
+$S(z)$ would cross transversely near $x$. An arc of $S(y')$ in $H_c$
+would then straddle unit distance from $z\in H_c$.
+Their intersections must be near $x$ because the limiting circles are
+tangent there. See Figure~\ref{fig:sanctuary-dust}.
+Since $|x-z|=1$, the triangle inequality gives $|y'-x|>1$ for such
+$y'\ne y$, with equality possible only on the ray from $z$ through $x$
+at $y$. There are distinct $y'$ arbitrarily close to $y$. Now $Y$ is
+connected and lies in $H_a$, so straddling excludes every distance
+less than one from $x$ to $Y$. Interchanging the two ends gives the
+remaining strict comparisons.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small, line cap=round, line join=round]
+  \begin{scope}[scale=1.8]
+    \coordinate (x) at (0,0);
+    \coordinate (y) at (0,1);
+    \coordinate (z) at (0,-1);
+    \coordinate (yp) at (.45,.8);
+    \draw[thin,ink!55] (y)--(z);
+    \draw[thin,dashed,ink!65] (z)--(yp);
+    \draw[thin,dashed,ink!65] (y) ++(214:1) arc (214:326:1);
+    \draw[thick,rust] (z) ++(34:1) arc (34:146:1);
+    \draw[thick,teal] (yp) ++(213:1) arc (213:313:1);
+    \fill (x) circle (1pt) node[above left,yshift=3pt] {$x$};
+    \fill (y) circle (1pt) node[above] {$y$};
+    \fill (z) circle (1pt) node[below] {$z$};
+    \fill (yp) circle (1pt) node[above right] {$y'$};
+    \node[rust,left] at (-.83,-.44) {$S(z)$};
+    \node[teal,right] at (1.13,.07) {$S(y')$};
+  \end{scope}
+  \begin{scope}[shift={(6.15cm,0cm)},scale=1.6]
+    \draw[thick,teal] (0,-.5)--(2.75,-.5) node[right] {$X$};
+    \draw[thick,teal] (0,.5)--(2.75,.5) node[right] {$Y$};
+    \draw[thin,dashed,ink!65] (.45,-1)--(.45,.5) (2.3,-.5)--(2.3,1);
+    \draw[thick,rust] (.45,-1)--(2.3,1);
+    \draw[thin,ink] (.45,-.5)--(2.3,.5);
+    \fill (.45,-1) circle (1.1pt) node[below] {$p$};
+    \fill (2.3,1) circle (1.1pt) node[above] {$q$};
+    \fill (.45,-.5) circle (1.1pt) node[above left] {$u$};
+    \fill (2.3,.5) circle (1.1pt) node[below right] {$v$};
+    \fill (.45,.5) circle (1.1pt) node[above] {$u'$};
+    \fill (2.3,-.5) circle (1.1pt) node[below] {$v'$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two steps in the Dust Lemma. Left, the forbidden crossing if
+$|y'-z|<2$. The dashed segment joins $z$ to $y'$ and the
+dashed arc belongs to $S(y)$. Right, a schematic view of the final
+distance comparison. The graphs $X,Y$ are drawn straight and the
+horizontal scale is exaggerated.
+Comparing $p$ with the partner $u'$ of $u$, and $q$ with the partner
+$v'$ of $v$, gives $|p-q|\ge |u-v|\ge 1$. Only the projections $p,u$
+and $q,v$ need be vertically aligned.}
+\label{fig:sanctuary-dust}
+\end{figure}
+
+\paragraph{Ordering nearby occurrences.}
+It follows that horizontal projection is injective on $X$. Of two
+points on one vertical line the higher would be strictly closer than
+one to the partner of the lower, since that partner lies above both.
+The same argument applies to $Y$ with the order reversed. Thus $X,Y$
+are continuous graphs over nondegenerate closed intervals. Choose
+partners $x,y$ with both projections interior to these intervals,
+avoiding at most four pairs.
+
+Every $p\in H_a\cup H_b$ sufficiently close to $x$ has distance at
+least one from all of $Y$. Indeed, the strict far comparison of $x$
+with some point of $Y$ persists at $p$, and $Y$ is connected in both
+colors. Let $u\in X$ have the horizontal coordinate of $p$. Comparing
+$p$ to the partner $u'$ of $u$ shows that $p$ lies on or below $u$,
+since $p$ is below the separating line. Similarly every
+$q\in H_a\cup H_b$ sufficiently close to $y$ lies on or above the
+point $v$ of $Y$ at its horizontal coordinate. Hence
+\[
+ |p-q|\ge |u-v|\ge 1.
+\]
+This contradicts exceptionality at the $\mathrm T$--$\mathrm T$ joint $x,y$.
+\end{proof}
+
+\begin{remark}\label{rem:sanctuary-normal}
+The reflected contact also gives a quantitative form of alignment.
+Consider two nearby $\mathrm T$--$\mathrm T$ joints $(x,y)$ and $(x',y')$ for $ab$, with
+the same respective palettes and $M_x=abc$. Write $y=x+n$, $y'=x'+n'$,
+$d=x'-x$. The crossing argument for
+\eqref{eq:sanctuary-reflection} uses only the two joints. It applies
+in either order, uniformly after restricting to sufficiently small
+patches around a fixed joint, since one fixed neighborhood of the
+first end uses only $a,b,c$. Thus
+\[
+  |n+n'+d|\ge 2,\qquad |n+n'-d|\ge 2.
+\]
+Squaring and using $|n+n'|^2=4-|n-n'|^2$ gives
+\[
+  |n-n'|^2+2|d\cdot(n+n')|\le |d|^2.
+\]
+In particular the unit normal $n$ is locally $1$-Lipschitz in $x$,
+and $|y'-y|\le |d|+|n'-n|\le 2|d|$. Reversing the roles of the two
+ends gives $|x'-x|\le 2|y'-y|$ for the inverse partner map.
+\end{remark}
+
+\subsection{A clopen comparison on tokens}
+
+For each color pair $ij$ let $L_{ij}$ be the closed set of points
+where $ij$ is live. We take a \emph{sanctuary} to be a symmetric
+open neighborhood of the exceptional joints in
+\[
+ \coprod_{i<j} (L_{ij}\times L_{ij}).
+\]
+The label $ij$ is retained in this space. Symmetry means invariance
+under interchanging the two points.
+
+\begin{lemma}[Synchronization Lemma]\label{lem:sanctuary-sync}
+Given a sanctuary $U$ and a continuous symmetric tolerance
+$\varepsilon\colon\mathbb R^2\times\mathbb R^2\to(0,\infty)$, there is
+a symmetric, locally constant bit $b$ on all same-color token pairs
+with $b(s,s)=1$ for every token $s$ and the following properties.
+Write $1$ for near and $0$ for far.
+\begin{enumerate}
+\item For every pair of original occurrences $p,q$ of the respective
+      tokens $s,t$,
+      \[
+      \begin{aligned}
+       b(s,t)=1&\ \Longrightarrow\ |p-q|\le 1+\varepsilon(p,q),\\
+       b(s,t)=0&\ \Longrightarrow\ |p-q|\ge 1-\varepsilon(p,q).
+      \end{aligned}
+      \]
+      The near bound holds also for post positions of post tokens.
+\item Whenever at least one token is firm, $b$ agrees with the firm
+      comparison of Section~\ref{sub:surgery-tokens}.
+\item For two post-edges of the same distinct-color pair, if either
+      is special, a conflict occurs exactly for opposite spokes.
+      Every other conflict is between two exterior live edges whose
+      points, with their color pair, belong to $U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We shall prescribe each bit on a closed class of token pairs,
+then separate the two classes by a clopen partition. Replacing
+$\varepsilon$ by $\min(\varepsilon,1/2)$ only strengthens the
+required bounds. Make the following prescriptions.
+\begin{enumerate}
+\item For original occurrences $p,q$ with
+      $\bigl||p-q|-1\bigr|\ge\varepsilon(p,q)$ use the strict
+      distance sign, near for $|p-q|<1$ and far for $|p-q|>1$.
+      Taking $p=q$ gives $b(s,s)=1$.
+\item Keep all firm comparisons.
+\item For $(x,y)\in L_{ij}\times L_{ij}$ outside $U$, prescribe a
+      \emph{common} bit for the comparisons in colors $i$ and $j$
+      between their tokens at $x$ and $y$. For $|x-y|\ne1$ use
+      the strict distance sign. At a joint with a crown end take
+      the firm comparisons. They agree by the Conflict Rule
+      (Lemma~\ref{lem:surgery-conflict}), since the two live edges
+      are not jumps. At a joint without crowns prescribe far.
+\end{enumerate}
+
+\paragraph{Compatibility on token pairs.}
+Except possibly for the far bit at a joint without crowns, each
+prescription has a strict witness, meaning original occurrences of the two tokens at distance strictly
+on the specified side of one. This includes firm comparisons by
+Section~\ref{sub:surgery-tokens}. Any two such witnesses agree by
+the component form of the Straddle Rule (Lemma~\ref{lem:local-straddle}).
+
+At a joint without crowns outside $U$ both ends are $\mathrm T$, and nonexceptionality gives
+neighborhoods of the ends in which no $i$ occurrence on one side is
+strictly near an $i$ occurrence on the other. The same holds for $j$.
+Consider either color. If one of its two token components is
+nontrivial, take a nontrivial subcontinuum through the corresponding
+end in its small neighborhood, by boundary bumping. Its distances
+to the other end cannot all be one. Otherwise it would contain an
+arc of that color on the unit circle about the other end, which is
+$\mathrm T$ and carries that color. The Clean Arc Rule would force a blocker
+there, impossible at $\mathrm T$. This gives a strict far witness. If both
+components are singletons their only distance is one, so they admit
+no competing strict prescription. This proves compatibility.
+
+\paragraph{Continuity of the common bit.}
+We work on the complement of $U$ in the space of live-edge pairs.
+Away from unit distance continuity is immediate. At a joint without
+crowns it follows from nonexceptionality and the local absence of
+crowns. The nearby distances are at least one, and the bit is far
+also at equality.
+
+Suppose now that $x$ is a crown and $y$ the other end of the joint.
+With $x$ fixed, continuity follows from the clopen comparisons against
+its firm tokens. To allow $x$ to move, put $n=y-x$. The two colors
+$i,j$ are consecutive at the $\mathrm D$ crown. Their two sectors lie in the
+same closed semicircle, with projection on $n$ nonnegative for near
+and nonpositive for far, by Theorem~\ref{thm:crowns-sectors}. Every common tangent direction of the two
+colors at $x$ lies in the interior of the union of these sectors.
+Indeed each of the other two sectors is contained in a tangent hull
+disjoint from one of the two given hulls, by Lemma~\ref{lem:crowns-pointing} applied to the
+diagonally opposite colors. Thus each common tangent has \emph{strict}
+projection sign.
+
+For nearby live-edge pairs $x',y'$ with $x'\ne x$, all limiting
+directions of $x'-x$ are common tangents. In
+\[
+ |y'-x'|^2=|y'-x|^2-2(y'-x)\cdot(x'-x)+|x'-x|^2
+\]
+the first term is already on the required weak side of one. Indeed,
+with $x$ fixed, the firm comparisons persist at $y'$ and the Straddle
+Rule applies to the corresponding occurrences. By compactness of the limiting directions, the linear
+correction has the required strict sign and dominates the quadratic
+term for all sufficiently close such pairs. This proves continuity
+also when both ends move.
+
+\paragraph{Extension.}
+For each bit the prescribed token pairs form a closed set.
+Indeed the distance prescriptions are closed on occurrence pairs,
+as are the two classes of the common prescription by the continuity
+just proved and openness of $U$. Their images are closed because
+the component quotient maps are proper. For the firm prescriptions,
+firm tokens form a locally finite family by Lemma~\ref{lem:crowns-finiteness}
+and the diameter bound on components, and comparison against each
+is clopen.
+
+The space of same-color token pairs is zero-dimensional and second
+countable by Section~\ref{sub:surgery-tokens}. Cover it by countably
+many clopen sets each missing at least one of the two disjoint closed
+classes. Subtracting the finitely many predecessors from each set in
+the enumeration gives a clopen partition. Assign a compatible bit
+on each piece and intersect the resulting near set with its transpose.
+The prescriptions are symmetric, so this gives a symmetric clopen
+extension retaining all of them.
+
+Every added post position belongs to a firm token, so the near
+bound there follows from Lemma~\ref{lem:surgery-reach}. The far
+bound concerns original occurrences only. Both tokens
+of any special edge are firm. Hence the Post Rule
+(Lemma~\ref{lem:surgery-post}) remains valid, and the common
+prescription precludes every other conflict outside $U$, since every nonspecial
+post-edge of distinct colors is an exterior live edge.
+\end{proof}

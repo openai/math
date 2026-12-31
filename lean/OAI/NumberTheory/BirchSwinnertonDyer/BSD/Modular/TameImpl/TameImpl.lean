@@ -75,8 +75,12 @@ private lemma closed_comap {G H : Type*} [Group G] [TopologicalSpace G] [Group H
   (Set.toFinite (s : Set H)).isClosed.preimage f.continuous
 
 open scoped LocalNorm in
-lemma Wq_closed : IsClosed (Wq q : Set (Gq q)) := by
-  exact closed_inf _ (fun L => closed_comap (GalAbs.quotient L.val) (localLower ℚ_[q] L 1))
+private lemma localWild_closed (F : Type*) [NontriviallyNormedField F] [LocalFld F] :
+    IsClosed (localWild F : Set (GalAbs F)) :=
+  closed_inf _ (fun L => closed_comap (GalAbs.quotient L.val) (localLower F L 1))
+
+lemma Wq_closed : IsClosed (Wq q : Set (Gq q)) :=
+  localWild_closed ℚ_[q]
 
 end TameImpl
 end OAI.NumberTheory.BirchSwinnertonDyer.BSD.Modular

@@ -1,0 +1,152 @@
+\clearpage
+\subsection{Sharp bounds for the auxiliary surface}\label{sub:orbit-size}
+
+For the contradiction we needed only the finiteness of the surface.
+How large can a triangulation satisfying the local valence conditions
+be? We answer this question without imposing any transport hypothesis.
+
+\begin{remark}[Total curvature]\label{rem:orbit-size}
+An alternative proof of Lemma~\ref{lem:orbit-finite} uses the Euclidean comparison triangles and the
+total-curvature bound of DeVos and Mohar~\cite[Theorem~1.3]{DeVosMohar}.
+On the universal cover the lifted Euclidean triangulation is tame,
+meaning that distinct vertices have a uniform positive separation. Indeed, the
+minimum altitude of the two triangle shapes gives a positive lower
+bound on the length of a path from a vertex to any other vertex,
+since the path must reach a side opposite the starting vertex. There is no negative curvature,
+and every vertex contributes at least $8^\circ$ of angle defect.
+The total curvature is at most $4\pi$, so the cover and hence the
+original triangulation are finite.
+\end{remark}
+
+We can be more precise by using the cyclic orders in the links. The
+key point is that two kinds of edges cannot alternate in a link of
+odd length.
+
+\begin{proposition}\label{prop:orbit-size}
+Consider a connected surface without boundary with a locally finite
+triangulation as in Lemma~\ref{lem:orbit-finite}, except for the
+following valence conditions. Designate an independent set of vertices
+as centers. Each other vertex, called a normal, has valence at most
+five. If the centers have valence at most ten, there are at most
+$72$ vertices in all. If they have valence at most eleven, there are
+at most $84$. Both bounds are sharp. Allowing valence twelve at
+centers admits an infinite example.
+\end{proposition}
+
+\begin{proof}
+For the bound of eleven on center valences, replace $17^\circ$ by
+$16^\circ$ in the edge lengths in Lemma~\ref{lem:orbit-finite}.
+The limiting angle sums are at most $11\cdot32^\circ=352^\circ$ at
+centers and $4\cdot74^\circ+60^\circ=356^\circ$ at normals. Indeed,
+at a normal of valence five at least one triangle has three normals,
+and at lower valence there are at most four angles. The same diameter
+argument gives finiteness.
+
+Write $C,N$ for the numbers of centers and normals, $e$ for the
+number of edges incident to centers and $h$ for the number of
+centers of valence eleven. Count incidences with multiplicity. Set
+\[
+  D=2N-e,\qquad L=\sum_{v\ \mathrm{normal}}(5-\deg v).
+\]
+Both are nonnegative, since a normal has at most two center neighbors
+in its cyclic link. We claim that $h\le D+2L$.
+
+Each position in a link corresponds to one incident edge, even when
+the same neighbor occurs several times. In the link of a center mark
+an edge if the triangle across it also contains a center. Consider a
+normal of valence five with two center incidences. Its own cyclic link
+has the form $c_1,a,c_2,b,d$, where $c_1,c_2$ are centers, possibly
+equal. At the position of this normal in the link of $c_1$, the two
+incident link edges have different marks. The third vertices across
+them are $c_2$ and $b$. At the incidence with $c_2$ the third
+vertices are $c_1$ and $d$, again giving different marks. Thus an eleven-cycle, on which the marks cannot alternate, needs
+at least one exceptional position. A normal with at most one center
+incidence accounts for at most one such position and contributes
+at least one to $D$. A normal with two center incidences and valence
+at most four accounts for at most two and contributes at least one
+to $L$. This proves the claim.
+
+Summing six minus the valence and using Euler's formula gives
+\[
+ 12\ge 6\chi=N+L+6C-e
+          =6C-\tfrac12 e+\tfrac12 D+L\ge C+\tfrac12(D+2L-h)\ge C,
+\]
+since $e\le10C+h$. Thus $C\le12$, and $N\le12+e-6C$ gives
+$N\le60$ when $e\le10C$ and $N\le72$ in general.
+
+For equality at $72$, truncate a regular dodecahedron and cone each
+of the twelve decagons from a new center. Each of the sixty vertices
+of the truncation lies on two decagons and gains two neighbors,
+raising its valence from three to five.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[line join=round,font=\small,x=1.12cm,y=1.12cm]
+\foreach \shift/\k/\legend in {-3.1/0/{Decagons},3.1/1/{Eleven-sided faces}}{
+ \begin{scope}[shift={(\shift,0)}]
+  \foreach \j in {0,1,2}{
+   \coordinate (p\j) at ({90+120*\j}:1.03);
+   \coordinate (a\j) at ({150+120*\j}:1.95);
+  }
+  \foreach \j/\n in {0/1,1/2,2/0}{
+   \coordinate (m\j) at ($(p\j)!.5!(p\n)$);
+   \fill[teal!11] (p\j)--(p\n)--(a\j)--cycle;
+   \draw[teal,semithick] (p\j)--(a\j)--(p\n);
+   \draw[navy,semithick] (p\j)--({90+120*\j}:1.58);
+   \ifnum\k=1 \draw[teal,semithick] (m\j)--(a\j);\fi
+  }
+  \draw[navy,thick] (p0)--(p1)--(p2)--cycle;
+  \ifnum\k=1
+   \draw[navy,thick,fill=navy!9] (m0)--(m1)--(m2)--cycle;
+  \fi
+  \foreach \j in {0,1,2}{
+   \fill[navy] (p\j) circle[radius=1.8pt];
+   \fill[rust] (a\j) circle[radius=2.4pt];
+   \ifnum\k=1 \draw[navy,thick,fill=white] (m\j) circle[radius=2.1pt];\fi
+  }
+  \node at (0,-2.43) {\legend};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{A triangular face of the truncation and the three adjacent
+centers. The red dots mark the centers. We show only their spokes to the
+boundary of the triangle. On the right each new midpoint
+has two old neighbors, two new neighbors and one center.}
+\label{fig:orbit-size}
+\end{figure}
+
+For equality at $84$, choose four vertices of the original dodecahedron
+meeting every face once. In the dual icosahedron take poles $p,q$
+and pentagons $u_i,v_i$ around them, respectively, with $v_i$
+adjacent to $u_i,u_{i+1}$ as in Figure~\ref{fig:voices-gates}.
+The four faces below partition the twelve vertices.
+\[
+  p u_0 u_1,\qquad u_2 u_3 v_2,\qquad u_4 v_3 v_4,\qquad q v_0 v_1 .
+\]
+Their dual vertices give the desired choice. After truncation,
+subdivide each of the four corresponding triangles by joining its
+three side midpoints (Figure~\ref{fig:orbit-size}). Each decagon
+acquires exactly one new vertex. Cone the resulting eleven-sided
+faces. The sixty vertices of the truncation retain their valence
+five, and the twelve new midpoints each have four neighbors before
+coning and five afterwards.
+
+Finally, truncate the regular hexagonal tiling of the plane and cone
+every dodecagon. The new centers have valence twelve, and every other
+vertex again has valence five.
+\end{proof}
+
+The example with $72$ vertices retains one further feature of the
+orbit surface. It admits a map to the icosahedron that takes each
+triangle bijectively to a face and has local degree two at the
+centers and one elsewhere. To see this, identify one oriented face
+with a face of the icosahedron and extend across each edge to the
+other incident face. As we go around a vertex the ordered target
+face repeats every five steps. A full circuit of five or ten steps
+therefore restores the original identification. The boundaries of the dual faces normally generate
+all loops in the dual graph, since attaching these faces gives the
+sphere~\cite[Proposition~1.26(a)]{Hatcher}. The identification is
+therefore independent of the path taken. The links go around once
+or twice as claimed. The covering away from the vertices has degree
+seven, since the triangulated sphere has $2(72-2)=140$ faces and
+the icosahedron has twenty.

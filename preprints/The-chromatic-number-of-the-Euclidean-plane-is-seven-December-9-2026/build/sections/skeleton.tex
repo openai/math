@@ -1,0 +1,420 @@
+\section{The skeleton of the sampled map}\label{sec:skeleton}
+
+We want a connected plane map in which each edge crosses a through
+band and its comparison extends to an entire face. Twice we will
+pass to an infinite component. We do this first in the color network
+to obtain disk faces in which to draw the dual. We then delete the
+dual edges crossing pure bands. The systems of Section~\ref{sec:tiles}
+control the sizes of the faces opened up by these deletions, but the
+remaining graph may be disconnected. Its infinite component will be
+our skeleton. We keep the same plane coordinates on the carrier and
+put \(D=1+5\delta<2\).
+
+\subsection{Passing to an infinite component}\label{sub:skeleton-trunk}
+
+We use local finiteness in the plane, so that compact sets meet only
+finitely many edges and vertices. As before we allow circle components,
+which we may subdivide. By a \emph{polygon} we mean an open disk with a
+finite boundary walk. The attaching map from the boundary of the
+abstract polygon can repeat vertices or edges.
+
+\begin{lemma}[Trunk]\label{lem:skeleton-trunk}
+Let a locally finite plane graph have all its open faces of diameter
+at most \(d<\infty\). It has a unique infinite component, called its
+\emph{trunk}. The faces of the trunk alone are polygons of diameter at
+most \(d\). Each is obtained by filling the holes of a face of the
+original graph, keeping its outer boundary walk.
+\end{lemma}
+
+\begin{proof}
+Consider a bounded face \(U\). One graph component supplies its outer
+boundary walk. Keeping only this component gives a polygon containing
+\(U\), with that walk as boundary. The holes filled in this operation
+can include slits or isolated points. Each inner boundary belongs to
+a separate bounded component.
+
+To see these assertions, take a finite subgraph containing all vertices
+and whole edges meeting a bounded neighborhood of the closed convex
+hull of \(\overline U\).
+For each component of the full graph represented there, connect its
+pieces by finitely many paths in that component. This finite graph
+records both the entire boundary of \(U\) and which pieces of it are
+connected in the full graph. The assertions for the finite graph
+follow from the boundary walks of a connected plane graph and the
+nesting of its components. The filled polygon lies in the convex hull
+of the outer walk, hence in the region where the finite graph contains
+the whole original graph. In particular the filling does not increase
+the diameter.
+
+An infinite component must supply the outer walk of every face
+incident to it. Looking at a local incidence of each of its own faces
+therefore identifies that face with one of the filled polygons just
+described. A second infinite component would be trapped in such a
+bounded face, which is impossible by local finiteness.
+
+For existence, surround any finite component by the outer contour of
+a sufficiently small regular neighborhood. The contour lies in one
+face of the full graph. Hence the component it encloses has diameter
+at most \(d\), and the outer walk of that face belongs to a strictly
+enclosing component. If all components were finite we could iterate
+this construction indefinitely. The enclosing components would all
+meet a fixed compact ball about a point of the first component, by
+the common diameter bound. This contradicts local finiteness.
+\end{proof}
+
+\subsection{The two stages of the construction}\label{sub:skeleton-map}
+
+Apply Lemma~\ref{lem:skeleton-trunk} to the color network, using the
+tile diameter bound \(D\) from Lemma~\ref{lem:tiles-heavy}. In the
+plane dual \(M\) of its trunk, a vertex represents the original tile
+whose open region gave the corresponding filled polygon. Each dual
+edge crosses a band, and each junction gives a triangular face with
+three distinct tile colors in the cyclic order at the junction.
+
+Choose one crossing point in the interior of each band, using the
+same point on the two corresponding sides of the abstract polygons.
+We place each dual vertex in the original open tile and keep each
+arm in that tile until it reaches the crossing. Indeed, in the abstract
+polygon a sufficiently thin collar of the boundary avoids all the
+components removed in the filling. Take a boundary interval containing
+all the chosen points in its relative interior. In a disk-like strip
+along this interval in the collar we can draw the dual vertex and
+its star, with disjoint arms except at that vertex. Each dual edge
+then crosses its band just once.
+
+In each abstract polygon these arms divide the disk into sectors,
+one for each corner. At a junction the three corresponding sectors
+belong to distinct polygons, since their colors differ. Gluing them
+along the three half-bands from the junction to the crossing points
+gives a disk bounded by three dual edges. This argument works with
+boundary walks that repeat vertices, since it uses the individual
+corners of the abstract polygons. Each closed dual triangle lies
+in the union of the three closed filled polygons incident to its junction.
+Thus every point of the triangle is within \(D\) of that junction.
+The dual is locally finite by this bound and local finiteness of the
+original network.
+
+Keep all vertices of \(M\) and precisely the edges crossing through
+bands. Call the resulting graph the \emph{through graph}. Its open
+faces correspond bijectively to the systems in the first trunk.
+Indeed, one passes from one open triangle to the next across a deleted
+edge exactly when their junctions are joined by a pure band. Since
+every vertex of \(M\) remains, these are all the ways of joining the
+open triangles. Each such system is a whole system of the original
+network, as the connecting bands lie in the same component.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=.95, line cap=round, line join=round,
+   dual/.style={navy,line width=1.05pt},
+   junction/.style={circle,fill=rust,inner sep=2.1pt},
+   tile/.style={circle,fill=navy,inner sep=2pt}]
+ \foreach \move in {0,7} {
+  \begin{scope}[xshift=\move cm]
+   \coordinate (i) at (-2,0);
+   \coordinate (j) at (2,0);
+   \coordinate (u) at (0,1.6);
+   \coordinate (v) at (0,-1.6);
+   \coordinate (p) at (0,.56);
+   \coordinate (q) at (0,-.56);
+   \ifnum\move=7
+     \fill[mist] (i)--(u)--(j)--(v)--cycle;
+   \else
+     \draw[navy,densely dashed] (i)--(j);
+     \foreach \s in {-1,1} {
+       \draw[teal,line width=.85pt] (p)--(\s,.8)--(1.3*\s,1.04);
+       \draw[teal,line width=.85pt] (q)--(\s,-.8)--(1.3*\s,-1.04);
+     }
+   \fi
+   \draw[dual] (i)--(u)--(j)--(v)--cycle;
+   \draw[rust,line width=1.35pt] (p)--(q);
+   \node[junction] at (p) {};
+   \node[junction] at (q) {};
+   \node[tile,label=left:\(i\)] at (i) {};
+   \node[tile,label=right:\(j\)] at (j) {};
+   \node[tile,label=above:\(k\)] at (u) {};
+   \node[tile,label=below:\(k\)] at (v) {};
+  \end{scope}
+ }
+ \draw[-{Stealth[length=2.5mm]},ink] (2.7,0)--(4.3,0);
+\end{tikzpicture}
+\caption{Two triangles of \(M\) over the color network. The two
+vertices labeled \(k\) represent distinct tiles in this example.
+The dashed dual edge crosses the pure band between the red junctions.
+If the four outer edges cross through bands, deleting the dashed edge
+gives the shaded open face on the right. The red band and its endpoints
+form the system onto which this face retracts.}\label{fig:skeleton-system}
+\end{figure}
+
+In the proof of Seed Survival we will need to move a loop in a
+through-graph face onto its system while avoiding all vertices of
+\(M\). In fact each open face deformation retracts onto its system,
+as illustrated in Figure~\ref{fig:skeleton-system}.
+
+Use a barycentric subdivision of \(M\) with the junctions as face
+centers, the crossings as edge centers, and the portions of bands as
+the arcs joining these centers. Indeed, the three half-bands in each
+dual triangle cut it into the three corner sectors just described.
+Join the junction to the corresponding dual vertex within each sector
+to obtain the six small triangles. This subdivision agrees across
+shared sides even when the dual has parallel edges.
+On each small triangle set the
+barycentric coordinates of the original vertices and retained
+edge centers to zero, renormalizing the remaining coordinates to
+sum to one. The denominator is positive precisely off the through
+graph. These projections agree along common sides. Straight-line
+interpolation in the small triangles gives the retraction, whose image
+consists of the junctions and the bands through the deleted edge
+centers.
+
+By the Pure Bound (Lemma~\ref{lem:tiles-pure}) each system has
+diameter at most \(D\). Every point of its face is within \(D\) of
+a junction of the system, so the face has diameter at most \(3D\).
+We can now apply Lemma~\ref{lem:skeleton-trunk} a second time.
+
+\begin{definition}\label{def:skeleton-map}
+The \emph{skeleton} is the trunk of the through graph. Its vertices
+have as \emph{labels} the colors of their tiles. The \emph{defining
+system} of a skeleton face is the system of the through-graph face
+from which it was obtained by filling.
+\end{definition}
+
+Other systems may lie inside the holes filled at this stage.
+The defining system controls the outer boundary walk.
+
+\begin{proposition}\label{prop:skeleton-map}
+The skeleton is an infinite connected locally finite plane map with
+polygonal faces of diameter at most \(3D<6\). Adjacent vertices have
+different labels. Each face uses two or three labels on its boundary,
+all in the triple of its defining system. Every boundary vertex
+represents a tile participating at some junction of that system.
+
+A wheel center tile retained as a vertex has its entire star. Its
+edges correspond to its spokes, its neighbors are distinct and none
+is a center. Each consecutive pair of spoke edges lies in a triangular
+face at the center.
+\end{proposition}
+
+\begin{proof}
+The boundary walk retained in the filling runs along sides of
+triangles of the defining system. This proves the assertion about
+the labels and the tiles, since each such triangle has the system's
+triple and the two ends of any edge have different colors.
+At a wheel center every boundary band is a spoke, and every band at
+one of its junctions is through, by Lemma~\ref{lem:tiles-spokes}.
+Thus each incident triangle has all three sides in the through graph.
+If even one side belongs to the skeleton, all three belong to it,
+so the triangle itself survives as a face. In particular a retained
+center keeps its entire star. Its neighboring tiles are distinct by
+the same lemma, and wheel center disks have no mutual contacts by
+Section~\ref{sec:carrier}.
+\end{proof}
+
+Every point of the skeleton belongs to a closed heavy tile. Indeed,
+by our choice of the dual embedding each half of a through edge lies
+in such a tile, including the crossing point, and every vertex of the
+trunk is incident to an edge. Hence the skeleton misses the light
+locus by Lemma~\ref{lem:tiles-heavy}. Each connected component of
+that locus is contained in one open face, so has diameter at most
+\(3D\) in these coordinates and projected diameter at most
+\(3D+2\delta<7\). The carrier, its light locus and the projection are
+fixed as we vary the sample. Letting \(\delta\) tend to zero therefore
+gives the projected diameter bound \(3\).
+
+In the case without a wheel-5, Section~\ref{sec:pants} will use a
+fixed skeleton to partition subsets of the light locus into bounded
+pieces while varying the comparison on the carrier. In the presence
+of a wheel-5 we will choose one sufficiently fine sample retaining
+a prescribed center, as justified in Section~\ref{sub:skeleton-seed}.
+
+\subsection{Comparison between an edge and a face}\label{sub:skeleton-comparison}
+
+For vertices \(v,w\) of the same label write \(B(v,w)\) for the
+near bit between their tiles. By heaviness it is independent of the
+chosen stamps. The matrix \(B\) on each label is symmetric and
+reflexive. If \(B(v,w)=1\), stamps at the embedded vertex points give
+\(|v-w|\le D<2\) by the same estimate as in
+Lemma~\ref{lem:tiles-heavy}. A center is near only itself among
+vertices of its label, by Reach (Lemma~\ref{lem:surgery-reach}) and the
+exact sampling of the center disk.
+
+The following rule compares an edge with two corners of a face.
+The corners need not be adjacent and may come from different
+triangles of \(M\).
+
+\begin{lemma}[Edge--Face Rule]\label{lem:skeleton-edge-face}
+Let \(v_i v_j\) be any skeleton edge with labels \(i,j\).
+In any face whose boundary uses both labels, choose arbitrary
+occurrences \(w_i,w_j\) of vertices of these labels. Then
+\[
+                  B(v_i,w_i)=B(v_j,w_j)
+\]
+with one convention for comparing two incidences at the same center.
+Use zero there if the spoke of the edge and the spoke of the face
+for the pair \(i,j\) are opposite. This convention leaves the vertex
+bit \(B(v,v)=1\) unchanged. The same rule holds for two edges with
+the same label pair.
+\end{lemma}
+
+\begin{proof}
+In a face at a center the two chosen vertices are joined by an edge,
+since this face is a triangle. Compare stamps on the two through bands
+for the pair \(i,j\). By authentication and Through Immunity
+(Lemma~\ref{lem:tiles-immunity}) their bits agree except for opposite
+spokes. In that case one spoke is an arc and one a jump of the same
+wheel. The bits are one at the common center and zero at the other
+ends, so the convention gives equality.
+
+Any other face has a noncenter defining system. Indeed, a center
+junction gives a singleton system. If it defines a skeleton face, a
+side of its triangle lies on the retained boundary walk, so the whole
+triangle survives by Proposition~\ref{prop:skeleton-map}. For the
+noncenter system take a junction for each of the two chosen boundary
+tiles, using the same proposition. The through band of \(v_i v_j\)
+compares with a common bit across the two labels and throughout the
+system by Lemma~\ref{lem:tiles-through-system}. We may use the stamp
+at either chosen junction for the corresponding comparison, by
+heaviness of the comparing endpoint. This proves the formula even
+when \(w_i,w_j\) occur at different junctions. For the two-edge version
+take either face incident to the second edge and use its endpoints.
+\end{proof}
+
+\subsection{Protection around a five-cycle}\label{sub:skeleton-shield}
+
+Suppose a wheel-5 has a center vertex \(a\) in the skeleton. Denote
+its label also by \(a\), and write the other five labels in the
+cyclic order \(01234\) of the wheel. Relative to this wheel, call a
+triple \emph{good} if it consists of \(a\) and two consecutive labels
+of the cycle, or if it consists of three cycle labels that do not
+form a consecutive string. All other triples are \emph{bad}.
+
+\begin{lemma}[Shield Rule]\label{lem:skeleton-shield}
+If \(v\) is a neighbor of \(a\) and \(B(v,w)=1\), every tricolor
+face incident to \(w\) has a good triple.
+\end{lemma}
+
+\begin{proof}
+If the face uses label \(a\), compare it with the edge \(av\) by
+Lemma~\ref{lem:skeleton-edge-face}. The comparison with \(v\) is one,
+as \(v\) is not a center. Hence the face contains the center \(a\)
+itself. Its other two labels are consecutive.
+
+Suppose now that the face has a bad triple avoiding \(a\), say
+\(234\) after rotation. The common label of \(v,w\) is one of
+\(2,3,4\).
+
+First let \(av\) be an arc spoke. Choose a junction of the defining
+system at which the tile of \(w\) participates. The three labels of
+the face exhaust the triple of the system. Authenticate the junction,
+and let \(y\) be the projection of
+the authenticating site. By Proposition~\ref{prop:carrier-properties}, \(y\) is
+outside the interior of the wheel body \(K\) and has the exposed legal
+triple \(234\). The authenticated token for \(w\) compares near to
+the firm exterior token on the arc for \(v\). The point \(y\) is a
+position of the former token, and the entire arc consists of positions
+of the latter. By Reach, \(|y-p|\le1\) for every point \(p\) on this
+arc. The midpoint of two distinct such points lies in \(K\) by
+convexity (Proposition~\ref{prop:wheels-shape}). By strict convexity of
+the Euclidean unit disk about \(y\), this midpoint is at distance
+less than one from \(y\), contradicting the Neighbor Test
+(Lemma~\ref{lem:pods-neighbor}).
+
+If \(av\) is a jump spoke, at least one of the two adjacent spokes
+has another label in \(234\), since these form a consecutive string.
+Write it as \(au\). It is an arc spoke and there is an edge \(vu\).
+Compare this edge to the face. Neither endpoint is a center, so the
+Edge--Face Rule gives \(B(u,w')=1\) for a vertex \(w'\) of the
+matching label in the face. This is the arc case just excluded.
+\end{proof}
+
+\subsection{Survival of a specified wheel}\label{sub:skeleton-seed}
+
+The two passages to an infinite component could in principle discard
+a center. To use the Shield Rule we need one specified wheel-5 to
+remain. The diameter bounds on tiles and systems give this for
+either type of wheel because its center disk projects onto the whole
+wheel body.
+
+\begin{lemma}[Seed Survival]\label{lem:skeleton-seed}
+For any fixed wheel, all sufficiently small choices of \(\delta\)
+in the sampling construction retain its center as a skeleton vertex.
+\end{lemma}
+
+\begin{proof}
+Write \(K\) for its body and \(A\) for its closed center tile in
+carrier coordinates. If the center is lost, we first construct a
+loop \(C\) disjoint from \(A\), winding nontrivially about it, with
+\(\operatorname{diam} C\le 1+5\delta\). In the first case below, one
+constant sampled color occurs throughout the loop. In the second case
+each point of the loop carries at least two distinct sampled colors.
+
+If the component of the color network carrying \(\partial A\) is
+finite, take the outer contour of a small regular neighborhood of
+that component. It surrounds \(A\) and lies in a single open color
+region. Its label and diameter have the required properties.
+
+Otherwise the center gives a dual vertex. If it is lost in the second
+passage to a trunk, take the outer contour of a small regular
+neighborhood of its finite through-graph component. This contour lies
+in one open face of the through graph. The face bound \(3D\) is too
+large for our purpose. Deform the contour to the system of that face
+by the retraction of Section~\ref{sub:skeleton-map}. The
+homotopy avoids the center vertex, preserving the nonzero winding
+there. Hence the system is not a singleton. It misses the entire
+center tile, since all junctions on its boundary are singleton
+systems and all its boundary bands are through. The deformed loop
+therefore has the same nonzero winding throughout the connected disk
+\(A\). The Pure Bound controls its diameter, and every point of the
+loop lies on a band or at a junction, so carries at least two colors.
+
+In either case \(A\) lies in the convex hull of \(C\), since the
+winding is zero outside that hull. We show that the loop must approach
+every wheel arc. Fix a point \(x\) in the interior of an arc centered
+at \(p\) and set \(n=x-p\), a unit vector. Choose \(q\in C\) maximizing
+\(n\cdot q\). As \(A\) projects onto \(K\) and the projection
+moves points by less than \(\delta\), both \(x\) and \(p\) are within
+\(\delta\) of the convex hull of \(C\). This hull has the diameter of
+\(C\), so
+\[
+ n\cdot(q-p)\ge 1-\delta,\qquad |q-p|\le 1+6\delta.
+\]
+Consequently
+\[
+ |q-x|^2=|q-p|^2+1-2n\cdot(q-p)
+       \le 14\delta+36\delta^2 .
+\]
+
+Fix two physical test points independently of \(\delta\). Take them
+in the interiors of two arcs with different exterior labels, where
+the physical palette is just the arc pair and there is no contact
+with another shape. Regular readings of the pair are dense on the
+arc by Lemma~\ref{lem:knots-arcs}, and the other shapes meet it in
+only finitely many points by local finiteness and
+Lemma~\ref{lem:pods-meetings}.
+
+Over either test point \(x\), the collar construction of
+Section~\ref{sub:carrier-collars} allows only the center token and the
+exterior arc token. For all carrier sites projecting sufficiently
+close to \(x\), every token other than the center therefore has the
+arc label. Indeed, otherwise
+properness and compactness over bounded regions would give a limiting
+site and token over \(x\), present by closedness. The center token is
+isolated among post tokens by Reach and clopen comparison with that
+fixed firm token, so the limit could not be the center token either.
+This gives a neighborhood of each physical test point independent
+of the sampling scale.
+
+For each test point \(x\), take the corresponding \(q\) on the loop.
+By Lemma~\ref{lem:tiles-sampling}, any authenticator \(y\) of \(q\)
+satisfies
+\[
+ |\pi(y)-x|\le 2\delta+\sqrt{14\delta+36\delta^2}.
+\]
+For sufficiently small \(\delta\) both projections therefore fall
+in the respective neighborhoods. No sampled stamp at either \(q\)
+can be the center stamp, since \(C\) misses \(A\). Thus each of these
+two points on the loop has only its prescribed exterior color.
+The colors differ, ruling out a single color throughout the loop
+in the first case. Either point rules out the second case, which
+requires at least two colors everywhere.
+\end{proof}

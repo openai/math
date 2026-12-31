@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.CosmicCensorship",
+  "solution_module": "OAI.MathematicalPhysics.VacuumCollapse.CosmicCensorship.CosmicCensorship",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.VacuumCollapse.CosmicCensorship.cosmicCensorship"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

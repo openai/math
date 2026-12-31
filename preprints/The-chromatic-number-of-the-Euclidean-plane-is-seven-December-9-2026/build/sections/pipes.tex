@@ -1,0 +1,397 @@
+\section{Pipes and simultaneous angular interpolation}\label{sec:pipes}
+
+A mesh in Section~\ref{sec:fan} samples any finite list of directions.
+We now want to compare several such tests, even when the directions
+for one test depend on the readings in another. We shall choose samples
+once for all centers and all directions. On finitely many circles we
+will then be able to follow the readings from one angle to another
+by finitely many simultaneous steps. At each step the outgoing word
+of samples must match the incoming word at the next step. The actual
+readings in between may change arbitrarily often.
+
+To compare two directions at a crown, we must also know how a change
+of reading in one direction constrains the point a unit away. We
+shall specify a finite record of these constraints for each direction.
+
+\subsection{Joint readings and jumps}\label{sub:pipes-interpolation}
+
+Fix an orientation and a choice of sectors at every crown as in
+Theorem~\ref{thm:crowns-sectors}. Return to angular units of \(60^\circ\).
+We now distinguish a hexagon of directions from a choice of its first
+direction. An \emph{angle} \(\theta\in\mathbb R/6\mathbb Z\) retains the
+first direction, as in the ordered readings of Section~\ref{sec:parity}.
+Its \emph{phase} in \(\mathbb R/\mathbb Z\) forgets this choice. With
+\(\theta\) as slot zero, the six angular \emph{slots} of its phase are
+\(\theta+j\), \(j=0,\ldots,5\). We use real lifts to compare angles
+and write \(d(\theta)\) for the unit vector in direction \(\theta\).
+
+For a finite list \(X\) of centers, the \emph{joint word} at \(\theta\) is
+\[
+ W_X(\theta)=
+ \bigl((M(x+d(\theta+j)))_{j=0}^{5}\bigr)_{x\in X}.
+\]
+We read this word only when all the indicated points are regular on their
+respective circles. Its domain is dense and open, and it is locally constant
+there. Write \(\mathcal W_X\) for its finite set of values. Increasing
+\(\theta\) by one rotates each six-letter word by one position, with the
+old slot \(1\) becoming slot \(0\).
+
+At each center \(x\) and angle \(\theta\) we shall choose two letters
+\(\ell_x(\theta)\) and \(r_x(\theta)\), sampled on the rails of \(S(x)\)
+approaching \(\theta\) from below and above, respectively. We call them
+the left and right samples. Write \(W_X^-(\theta)\) and \(W_X^+(\theta)\)
+for the joint words formed from the left and right samples, respectively, using the
+same slots as above. We call the transition
+\(W_X^-(\theta)\to W_X^+(\theta)\) a \emph{jump}, allowing equal words.
+
+\begin{lemma}[Simultaneous interpolation]\label{lem:pipes-interpolation}
+There is a single choice of samples on all unit circles with the following
+properties for every finite list of centers \(X\).
+\begin{enumerate}
+\item \emph{Synchronization.} For each \(\theta\) and each sign, there are
+arbitrarily small \(\varepsilon>0\) for which \(W_X(\theta\pm\varepsilon)\)
+is defined and equals \(W_X^\pm(\theta)\). The same shift works for all
+centers in \(X\) and all six slots. Shifts for distinct phases or opposite
+signs need not agree.
+\item \emph{Interpolation.} For any \(a<b\le a+1\) there are angles
+\[
+ a=a_1<a_2<\cdots<a_n=b,\qquad
+ W_X^+(a_i)=W_X^-(a_{i+1})\quad(1\le i<n).
+\]
+At most \(|\mathcal W_X|-1\) intermediate angles are needed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix one phase and one side. For each finite list \(X\),
+the requirement that the sampled joint word occur arbitrarily close on
+that side is a closed condition in the product of finite discrete alphabets
+over all centers and slots. It depends on only finitely many coordinates.
+For finitely many requirements, take the union of the lists, approach
+the phase through joint regular readings, and pass to a subsequence with
+constant word. Compactness of the product gives synchronized samples on
+that side at every center.
+
+Moreover, we can prescribe any one joint word on a finite list if it
+occurs arbitrarily close on the given side. At each shift realizing the
+word, its letters persist on a neighborhood of that shift. We can
+therefore perturb the shifts slightly to achieve simultaneous regularity
+at any finitely many additional centers, and use the same compactness
+argument. The two sides can be treated independently. Changing slot zero
+at this phase simply rotates the words.
+
+\paragraph{Reaching a prescribed word.}
+We shall arrange one further property. For every \(X\), every partition
+\(\mathcal W_X=A\sqcup B\), and every \(s<t\le s+1\) with regular joint
+readings in \(A\) at \(s\) and in \(B\) at \(t\), require a jump
+\begin{equation}\label{eq:pipes-cut}
+ W_X^-(u)\in A,\qquad W_X^+(u)\in B
+ \quad\text{at some }s<u<t.
+\end{equation}
+We first show why this suffices. Start at angle \(a\) with the set
+\(A=\{W_X^+(a)\}\). For each word in \(A\) we keep a path to it from
+\(W_X^+(a)\), initially the empty path. A path uses jumps in increasing
+order after \(a\) and up to the current angle, each jump starting with
+the word reached so far. The right word at the current angle belongs to
+\(A\).
+
+If \(W_X^-(b)\notin A\), synchronization gives regular readings in \(A\)
+arbitrarily close on the right of the current angle, and readings outside
+\(A\) arbitrarily close on the left of \(b\). Choose them in this order.
+Property~\eqref{eq:pipes-cut} supplies a later jump before \(b\) from a
+word in \(A\) to a new one. Advance to its angle, add its right word to
+\(A\), and obtain a path there by appending the jump to the path for its
+left word. All earlier paths remain available, since a path may skip
+jumps. Each step adds a distinct word,
+so after at most \(|\mathcal W_X|-1\) steps we can use a retained path to
+\(W_X^-(b)\). Inserting the angles of this path between \(a\) and \(b\)
+gives the assertion.
+
+\paragraph{Realizing the jumps simultaneously.}
+To achieve~\eqref{eq:pipes-cut}, fix one such requirement and consider
+closed subintervals of \([s,t]\) with regular endpoint readings in \(A\)
+then \(B\). If in any such interval all regular \(A\)-readings precede
+all regular \(B\)-readings, there is a unique cut between them by density.
+It is interior by local constancy at the endpoints. Synchronization alone
+forces the required jump at that cut.
+
+Otherwise, in every such interval we find a \(B\)-reading followed by
+an \(A\)-reading. Together with the endpoints these give two disjoint
+closed subintervals, each again starting in \(A\) and ending in \(B\).
+Each subinterval can be shortened arbitrarily while retaining this
+property. Indeed, partition it with arbitrarily fine mesh using regular
+joint readings, and take two successive partition points where the part
+changes from \(A\) to \(B\). Iterating gives a binary tree of nested
+intervals with lengths tending to zero. Distinct branches have distinct
+limits. No branch limit is an endpoint of one of its intervals, since
+both parts accumulate at the limit and the endpoints are regular.
+Consequently the left endpoints along that branch approach the limit
+from the left in \(A\), and the right endpoints from the right in \(B\).
+By finiteness we can prescribe a joint cluster word of the required type
+on each side. This gives continuum many candidate angles in \((s,t)\),
+all of distinct phases.
+
+There are at most continuum many requirements. Well-order them in the
+initial ordinal of their cardinality, so that fewer than continuum many
+phases have been assigned at each stage. A forced jump needs no choice.
+In the other case choose a candidate at a still unassigned phase and
+extend the prescribed words there to synchronized samples for all centers
+as above. Finally choose synchronized samples at the remaining phases.
+Every requirement now holds.
+\end{proof}
+
+In particular, any \(r\ge1\) prescribed distinct phases extend to a cyclic
+list of at most \(r|\mathcal W_X|\) phases with matching successive words.
+Apply the lemma in each gap, remembering the slot shift when the lift has
+advanced by one. We can include a witness to every regular letter at every
+center in \(X\) by first prescribing a phase from the interior of an arc
+on which it occurs. We can also make the gaps arbitrarily small by
+prescribing a fine mesh. Count all these prescribed phases in \(r\)
+before applying the bound. This construction requires no bound on the
+number of changes of the actual readings. Reversing the orientation
+reverses the order of traversal,
+interchanges left and right, and reverses the order of the slots. Thus
+the same choices, expressed in the new coordinates, still give matching
+jumps.
+
+\subsection{Nodes and active edges}\label{sub:pipes-nodes}
+
+Fix these samples for the remainder of the proof. The points of
+multiplicity at least three are our \emph{nodes}. The classification in
+Sections~\ref{sec:parity} and~\ref{sec:crowns} gives the following four
+types. A node's \emph{signature} consists of its type and the indicated
+color data.
+\[
+\begin{array}{cclc}
+\toprule
+\text{Type}&\text{Multiplicity}&\text{Color data}&\text{Standard data}\\
+\midrule
+\mathrm D&4&\text{cyclic sector order}&ABCD\\
+\mathrm P&5&\text{cyclic sector order}&ABCDE\\
+\mathrm T&3&\text{palette as a set}&ABC\\
+\mathrm S&4&\text{blocker pair, then the remaining pair}&AB,CD\\
+\bottomrule
+\end{array}
+\]
+The crowns are the nodes of types \(\mathrm D,\mathrm P\). At type
+\(\mathrm P\) the signature omits any information about a missing
+diagonal. A color permutation can put any one node in its standard
+signature. The standard letters are fresh local names. At crowns they
+run in sector order, so \(AC\) is a diagonal in both standard cycles.
+Reflection reverses the cyclic orders at crowns and exchanges the two
+samples at every angle.
+
+Let \(x\) be a node and \(y=x+d(\theta)\). The letters at \(x\) toward
+\(y\) are \(\ell_x(\theta),r_x(\theta)\). Both are subsets of \(M_y\) by
+closedness. By the Clean Arc Rule of Section~\ref{sec:local} and
+Theorem~\ref{thm:crowns-pairs}, each is either a singleton outside \(M_x\)
+or a blocker pair at \(x\). In particular, distinct letters are
+incomparable under inclusion.
+
+A change between the two letters at a crown can exhibit a blocker at
+either end of the unit edge. Even a change between two outside
+singletons can display a blocker at the far end. In these cases we
+will keep data from both ends together.
+
+\begin{definition}[Active edge]\label{def:pipes-active}
+A unit edge is \emph{active} if, from at least one end \(x\) toward the
+other end \(y\), the following holds. The point \(x\) is a crown, its two
+letters differ, and either at least one letter is a blocker at \(x\) or
+both are singletons whose union is a blocker at \(y\).
+\end{definition}
+
+Both ends of an active edge are nodes. In the first case the two letters
+together give at least three colors at \(y\). In the second case a blocker
+requires at least four colors at its center.
+
+We call the record at \(x\) in direction \(\theta\) a \emph{pipe}.
+It includes the two letters for this slot of the jump. The additional
+data depend on the activity of the edge.
+\begin{itemize}
+\item On a \emph{quiet} (inactive) edge we keep the signature at \(x\)
+and the two letters there. If \(x\) is a crown we also keep the set of
+colors in these letters that give near contacts from \(x\) to \(y\).
+This set is empty by convention at a noncrown.
+\item On an \emph{active} edge we keep the signatures and the two letters
+at each end, read toward the other end. We keep the set of all
+colors in \(M_x\cap M_y\) giving near contacts from a crown end. The
+signs agree when both ends are crowns, by Section~\ref{sub:crowns-pointing}.
+At each end we also keep the tokens and heat bits defined below.
+\end{itemize}
+On a quiet pipe the token list is empty and both heat bits are zero.
+The two active pipes on an edge are linked. Either one determines
+the other by exchanging the ends, retaining the order of the letters
+within each end.
+
+\subsection{Tokens and heat}\label{sub:pipes-tokens}
+
+Suppose a pair occurs on regular arcs of \(S(x)\) arbitrarily close
+to \(y\). The arcs give an interface at \(y\). To count such occurrences
+at many crowns we need to know whether the same interface at \(y\)
+can account for several centers \(x\).
+
+\begin{lemma}[Token bound]\label{lem:pipes-tokens}
+Let \(x\) be a crown and \(y\in S(x)\). A pair \(p\) occurs as a regular
+reading on \(S(x)\) arbitrarily close to \(y\) if and only if \(p\in E_y\)
+and its two colors give contacts of opposite signs from \(x\) to \(y\).
+For fixed \(y\) and \(p\), at most one crown \(x\in S(y)\) has this
+property.
+\end{lemma}
+
+\begin{proof}
+Regular readings of \(p\) give common arcs of its colors arbitrarily
+close to \(y\), hence \(p\in E_y\). At each such reading both contacts
+from \(x\) are signed. They have opposite signs, since only these two
+colors occur nearby and both sides of \(S(x)\) must be covered.
+Pass to a subsequence with the same signs. Since the crown \(x\)
+is fixed, the separation of near and far contact directions proved
+after Theorem~\ref{thm:crowns-sectors} gives the same signs at the
+limit \(y\).
+
+Conversely, opposite signs confine the common locus of the two colors
+near \(y\) to \(S(x)\). Indeed, one color is confined to the closed disk
+and the other to its closed exterior by the Straddle Rule
+(Lemma~\ref{lem:local-straddle}). If
+\(p\in E_y\), this common locus contains nontrivial continua arbitrarily
+close to \(y\). Each contains a nontrivial circular arc. Regular points
+of \(S(x)\) are dense in this arc and have palette exactly \(p\) there
+by Theorem~\ref{thm:crowns-pairs}.
+A second such crown would confine the same common locus to two distinct
+unit circles, whose intersection cannot contain an arc.
+\end{proof}
+
+On an active edge \(xy\) with \(x\) a crown, we say that \(y\)
+\emph{pays} \(x\) a \emph{token} labeled \(p\) for each pair in
+Lemma~\ref{lem:pipes-tokens}. The test uses all accumulating regular
+readings on either side, including pairs that neither chosen sample
+displays. We record each token at its recipient \(x\) in both linked
+pipes. For a fixed node \(y\) and pair \(p\), at most one incident
+edge can spend that token from \(y\). This is the bound we shall use
+to count occurrences in Section~\ref{sec:harp}.
+
+The remaining data compare the active edge with the two adjacent
+angular slots. At a node \(x\) take \(\phi=\theta\pm1\). The two
+left letters at \(\theta,\phi\) are disjoint, as are the two right
+letters. Indeed a common realizing shift places the two regular
+readings at the ends of a unit chord, so the disjointness observation
+after Lemma~\ref{lem:local-clean} applies. Across the jump the letters
+can intersect. We say the two angles form a \emph{swap} if
+\[
+ \ell_x(\theta)\cap r_x(\phi)\ne\varnothing
+ \quad\text{and}\quad
+ \ell_x(\phi)\cap r_x(\theta)\ne\varnothing .
+\]
+At each end \(x\) of an active edge \(xy\), let \(\theta\) point from
+\(x\) to \(y\). The two \emph{heat bits} at \(x\) are indexed in order
+by \(-1,+1\). Set them by the following rules.
+\begin{enumerate}
+\item Suppose both multiplicities are four and \(M_x\cap M_y\) contains
+a pair belonging to neither \(E_x\) nor \(E_y\). For \(s\in\{-1,1\}\),
+set bit \(s\) if some blocker pair at \(x\) disjoint from \(M_y\) occurs
+as a regular reading on \(S(x)\) arbitrarily close to angle \(\theta+s\).
+\item Suppose \(x\) has type \(\mathrm P\), \(y\) has type \(\mathrm D\),
+and both letters at \(y\) toward \(x\) are singletons. Set both bits at
+\(x\) if \(\theta\) participates in a swap there.
+\end{enumerate}
+All bits not set by these rules are zero, including those on quiet pipes.
+Reflection exchanges the two bits.
+
+For example, suppose the ends of an active edge have sector orders
+\(ABCD\) at \(x\) and \(AECF\) at \(y\) in the same color names. Their
+common pair \(AC\) is a diagonal at both crowns and hence absent from
+both interface graphs. The first rule asks separately at each offset
+of \(60^\circ\) from \(xy\) whether the other diagonal \(BD\) accumulates
+as a regular reading on \(S(x)\). At \(y\) it asks the same question
+about \(EF\) at the two offsets from \(yx\). This can distinguish the
+ends even though the common diagonal is the same, as we shall see in
+Lemma~\ref{lem:knots-intrinsic}. The second rule uses only the chosen
+samples for its swap test. A swap at either offset suffices to set
+both bits under its hypotheses.
+
+\subsection{Two directions at a node}\label{sub:pipes-squares}
+
+We can now compare two pipes at a node while retaining the information
+they give about neighboring nodes. Moving a unit step in either direction
+lets us examine the two axes again at another corner of a rhombus.
+For a finite record we keep only the exact slot offset, if there is one,
+or the two successive slot offsets between which the turn falls.
+
+\begin{definition}[Square record]\label{def:pipes-square}
+Take a node \(x\) and two ordered directions \(u=d(\alpha)\),
+\(v=d(\beta)\). Call the unit rhombus with corners
+\[
+ 0:\ x,\qquad 1:\ x+u,\qquad 2:\ x+v,\qquad 3:\ x+u+v
+\]
+a \emph{square}, rooted at \(0\). A corner is \emph{reached} if it is
+the root or can be reached from it along active edges of this square.
+At each reached corner record the two outward pipes along the incident
+edges, in axis order. Leave the other corners empty. Even when \(u=\pm v\)
+we use four formal corners. Coincidence of two corners gives no extra
+step for reachability, which uses only the edges \(01,13,32,20\).
+
+Record also the \emph{gap code} \(d\) at the root. If
+\(\delta\in[0,6)\) represents \(\beta-\alpha\) modulo six, define
+\[
+ d=\begin{cases}
+     2k & \delta=k,\\
+     2k+1 & k<\delta<k+1,
+   \end{cases}
+ \qquad k\in\{0,\ldots,5\}.
+\]
+\end{definition}
+
+Each reached corner is a node by Definition~\ref{def:pipes-active} and
+the observation following it. Reversing one axis adds six to the gap
+code modulo twelve, as illustrated in Figure~\ref{fig:pipes-square}.
+Reversing both axes preserves the code. Interchanging the axes or
+reflecting the plane negates it modulo twelve.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,baseline=(current bounding box.center)]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (3.3,0);
+  \coordinate (B) at (70:3.3);
+  \coordinate (C) at ($(A)+(B)$);
+  \draw[ink!55,dashed,thick] (O)--(B)--(C);
+  \draw[teal,line width=1.6pt] (O)--(A)--(C);
+  \draw[rust,thick,->] (0.78,0) arc[start angle=0,end angle=70,radius=.78];
+  \draw[rust,thick,->] ($(A)+(180:.65)$) arc[start angle=180,end angle=430,radius=.65];
+  \node[rust] at (35:1.08) {\(d\)};
+  \node[rust,below] at ($(A)+(0,-.72)$) {\(d+6\)};
+  \foreach \p in {O,A,C}{\fill[navy] (\p) circle (2.1pt);}
+  \draw[ink,fill=white] (B) circle (2.1pt);
+  \node[below left] at (O) {\(0\)};
+  \node[above left] at (A) {\(1\)};
+  \node[above left] at (B) {\(2\)};
+  \node[above right] at (C) {\(3\)};
+  \node[below] at ($(O)!.47!(A)$) {\(u\)};
+  \node[left] at ($(O)!.52!(B)$) {\(v\)};
+\end{tikzpicture}
+\hspace{2em}
+\(\begin{array}{ccc}
+\toprule
+ \text{Corner}&\text{Outward directions}&\text{Gap code}\\
+\midrule
+ 0 & (u,v) & d\\
+ 1 & (-u,v) & d+6\\
+ 2 & (u,-v) & d+6\\
+ 3 & (-u,-v) & d\\
+\bottomrule
+\end{array}\)
+\caption{A schematic square with gap codes modulo twelve. The arrows
+show the positive turn from the first outward direction to the second.
+At \(0\) the turn of \(70^\circ\) gives \(d=3\). Reversing the first
+axis at \(1\) gives \(250^\circ\) and code \(9\).
+If only the solid edges are active, the record rooted at \(0\) contains
+the pipes at \(0,1,3\). Corner \(2\) stays empty despite having two
+reached neighbors.}\label{fig:pipes-square}
+\end{figure}
+
+Changing the root to any reached corner preserves the set of reached
+corners, since activity is symmetric. In Section~\ref{sec:squares} we
+construct a finite table covering all square records up to these changes
+of root, permutations of colors, reflections and exchanges of the axes.
+The table constrains which pairs of pipes can occur together. The
+Simultaneous Interpolation Lemma (Lemma~\ref{lem:pipes-interpolation})
+constrains how the letters of those pipes can change as the phase advances.

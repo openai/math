@@ -1,0 +1,532 @@
+\section{Voices on the truncated icosahedron}\label{sec:voices}
+
+Fix a wheel-$5$, called the \emph{seed}. By the Seed Survival
+Lemma~\ref{lem:skeleton-seed} we may choose a skeleton containing its
+center. The Shield Rule (Lemma~\ref{lem:skeleton-shield}) confines
+tricolor faces at its neighbors, and at vertices comparing near to
+those neighbors, to the seed's good triples. We will propagate this
+restriction to every tricolor face of the skeleton.
+The same argument gives the transport law needed to construct a
+triangulated surface in Section~\ref{sec:orbit}.
+
+The terms \emph{port}, \emph{signal} and \emph{voice} in this part
+refer to the linear construction below, independently of the
+combinatorial data of Part~\ref{part:3}.
+
+\subsection{The icosahedral pattern}\label{sub:voices-pattern}
+
+Label the antipodal pairs of vertices of an icosahedron $I$ by the six
+labels of the skeleton. Give one pole the seed's center label $a$ and
+arrange the other labels around it in the seed's cyclic order, say
+$0,1,2,3,4$. The good triples are exactly the label sets of the
+triangles of $I$. Indeed, the two pentagons between the poles are
+staggered. The vertex of the second pentagon adjacent to $r$ and $r+1$
+of the first is antipodal to $r+3$, with indices modulo five. Thus the
+triples at the poles have the form $\{a,r,r+1\}$, and those away from
+the poles have the form $\{r,r+1,r+3\}$, as in
+Figure~\ref{fig:voices-gates}.
+
+By symmetry, we may use \emph{any} vertex $i$ of $I$ as pole in this
+description. The five vertices of its link carry all five other labels
+once each. In particular, the bad triples avoiding the label of $i$
+are precisely the blocks of three consecutive labels in this link.
+We use $i,j,\ell$ for vertices of $I$ and also for their labels when
+speaking of the skeleton. A skeleton label has two lifts to $I$,
+one at each of a pair of antipodes. Once the lift $i$ is chosen,
+each other label has a unique lift adjacent to $i$.
+
+A skeleton vertex is \emph{coherent} if no incident face has a bad
+triple. We call a wheel center in the skeleton a \emph{center} and
+every other vertex a \emph{normal}. Recall from
+Section~\ref{sub:carrier-corners} and Proposition~\ref{prop:skeleton-map}
+that the faces at a center are triangles between successive spokes.
+The labels of its neighbors run around a simple three- or five-cycle
+$2k$ times, where $k$ is odd. We call $k$ the \emph{multiplicity} of
+the center. The seed is coherent by the definition of good
+triples. Conversely, at any coherent center of label $i$ the simple
+cycle lies in the link of $i$ and hence is the entire five-cycle,
+up to reversal. Thus every coherent center belongs to a wheel-$5$ to which the
+Shield Rule applies with the \emph{same} good triples.
+
+\subsection{Gates and ports}\label{sub:voices-gates}
+
+When comparing an edge with a face, the Edge--Face Rule makes
+an exception for opposite spokes of a center. We will record the
+label we wish to move toward and, at a center, the individual spoke
+used to reach that label. A \emph{gate} $ij$ is an ordered edge of $I$, based
+at $i$ and facing $j$. There are two kinds of step between gates. We
+can go \emph{across} from $ij$ to $ji$, or \emph{turn} from $ij$ to
+$i\ell$ for a triangle $ij\ell$ of $I$. This is the graph of the
+truncated icosahedron. The turns at one vertex of $I$ give a pentagon,
+and each triangle $ij\ell$ gives a hexagon with alternating steps
+as shown in Figure~\ref{fig:voices-gates}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,line join=round,line cap=round,
+    point/.style={circle,fill=white,draw=navy,inner sep=0pt,
+                  minimum size=15pt,text=navy},
+    gate/.style={circle,fill=white,draw=ink,inner sep=0pt,
+                 minimum size=19pt,text=ink},
+    turn/.style={rust,very thick,densely dashed},
+    across/.style={teal,very thick}]
+\begin{scope}
+  \coordinate (A) at (0,0);
+  \foreach \r in {0,...,4}{
+    \coordinate (U\r) at ({90+72*\r}:1.14);
+    \coordinate (V\r) at ({126+72*\r}:2.32);
+  }
+  \fill[teal!20] (A)--(U0)--(U1)--cycle;
+  \fill[rust!22] (U0)--(U1)--(V0)--cycle;
+  \foreach \r/\s in {0/1,1/2,2/3,3/4,4/0}{
+    \draw[navy!65] (A)--(U\r)--(U\s)--(V\r)--(U\r)
+                   (V\r)--(V\s);
+  }
+  \draw[teal,thick] (U0)--(A)--(U1);
+  \draw[rust,thick] (U0)--(V0)--(U1);
+  \node[point] at (A) {$a$};
+  \foreach \r/\s in {0/3,1/4,2/0,3/1,4/2}{
+    \node[point] at (U\r) {$\r$};
+    \node[point] at (V\r) {$\s$};
+  }
+\end{scope}
+\begin{scope}[xshift=7.0cm,yshift=.25cm]
+  \coordinate (I) at (0,2.0);
+  \coordinate (J) at (-2.45,-2.24);
+  \coordinate (L) at ( 2.45,-2.24);
+  \draw[thin,navy!45] (I)--(J)--(L)--cycle;
+  \foreach \u/\v in {I/J,J/I,J/L,L/J,L/I,I/L}{
+    \coordinate (\u\v) at ($(\u)!.33333!(\v)$);
+  }
+  \fill[mist] (IJ)--(JI)--(JL)--(LJ)--(LI)--(IL)--cycle;
+  \draw[across] (IJ)--(JI) (JL)--(LJ) (LI)--(IL);
+  \draw[turn] (JI)--(JL) (LJ)--(LI) (IL)--(IJ);
+  \node[above,text=navy] at (I) {$i$};
+  \node[left,text=navy] at (J) {$j$};
+  \node[right,text=navy] at (L) {$\ell$};
+  \foreach \p/\q in {IJ/ij,JI/ji,JL/j\ell,LJ/\ell j,LI/\ell i,IL/i\ell}{
+    \node[gate] at (\p) {$\q$};
+  }
+  \draw[turn] (-.9,-.57)--(-.18,-.57);
+  \node[right] at (-.12,-.57) {turn};
+  \draw[across] (-.9,-1.12)--(-.18,-1.12);
+  \node[right] at (-.12,-1.12) {across};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, the icosahedron with the open star of the opposite
+pole removed. The shaded triangles represent the two types of
+good triples, $a01$ at the pole and $013$ away from it. At right,
+truncating a triangle of $I$ gives its six gates. The path
+from $ji$ to $\ell i$ through $j\ell$ and $\ell j$ uses two turns
+and one step across.}
+\label{fig:voices-gates}
+\end{figure}
+
+At gate $ij$ define the following set of \emph{ports} in the skeleton.
+Every normal of label $i$ gives one port, even if it has no neighbor
+of label $j$. Each center of label $i$ gives one port for each of its
+spokes to a neighbor of label $j$. A center of multiplicity $k$
+therefore gives $2k$ ports if $j$ occurs in its cycle, one per lap,
+and none otherwise. The gate is part of the data, even though
+antipodal gates index their ports by the same vertices and spokes.
+
+At each gate define a symmetric matrix $B$ on its ports. On normals
+use the near comparison of Section~\ref{sec:skeleton}.
+Each center forms an isolated block, with all entries one except for
+zeros between opposite spokes. Thus on a nonempty center block
+\[
+ B=J-P,
+\]
+where $J$ has all entries one and $P$ is the permutation matrix of
+opposition. The name $B$ will refer to the matrix at the gate in use.
+
+An edge $e$ of the skeleton with labels $i,j$ connects a port
+$p_e$ at $ij$ to a port $q_e$ at $ji$. A face containing both labels
+also specifies ports at the two gates for each occurrence of the
+respective labels. At a center we take the spoke in that face with the
+specified other label, which exists since the face is a triangle.
+The Edge--Face Rule (Lemma~\ref{lem:skeleton-edge-face}) now reads
+\begin{equation}\label{eq:voices-comparison}
+ B(p,p_e)=B(q,q_e)
+\end{equation}
+for \emph{any} such ports $p,q$ of the face. The same equality holds
+when $p,q$ come from a second edge. The face need not have an edge
+joining the chosen occurrences.
+
+\subsection{The signed degree}\label{sub:voices-degree}
+
+Equation~\eqref{eq:voices-comparison} lets us match a contribution
+at one end of an edge with the same contribution at the other end.
+To distribute a value at a vertex among the incident edges without
+choosing a preferred edge, we will count them with signs.
+
+Orient the plane of the skeleton and the surface of $I$. In each
+surface take the positive order around a vertex to be the boundary
+orientation of a small disk about it. At a coherent skeleton vertex
+of label $i$, read the opposite endpoints of the incident edges
+in this order. Their labels give a closed walk in the link
+of $i$. Consecutive equal labels give pauses, and distinct consecutive
+labels give link edges because the intervening face has a good triple.
+
+At a coherent normal let $m$ be the signed winding number of this
+walk around the oriented link. It can be zero when the steps cancel.
+At a coherent center the winding is $\pm 2k$. Use just its sign for
+$m$, since each lap already has a separate port at a given gate. Call $m$ the \emph{degree} and use it at each
+port of the vertex. Replacing $i$ by its antipode changes the sign
+of $m$, since the antipodal map reverses the orientation of $I$.
+
+For a triangle $ij\ell$ of $I$, call any face $F$ of the skeleton
+with this label set an \emph{$ij\ell$ face}, regardless of the length
+of its boundary walk. For each occurrence $e$ of an edge with labels
+$i,j$ on this walk, write $\varepsilon(F,e)=+1$ if the positive boundary
+walk of $F$ traverses these labels in the direction of the positive
+boundary of the target triangle, and $-1$ otherwise. The sign is the
+same for both endpoints of the occurrence. We count edge occurrences
+with multiplicity throughout.
+
+\begin{lemma}[Degree formula]\label{lem:voices-degree}
+At a port $p$ of a coherent vertex at gate $ij$, either triangle
+$ij\ell$ incident to the edge of $I$ gives
+\begin{equation}\label{eq:voices-degree}
+ m(p)=\sum_{F}\ \sum_{\substack{e\text{ of labels }i,j
+                      \text{ on }\partial F\\ p_e=p}}
+                   \varepsilon(F,e),
+\end{equation}
+where $F$ ranges over the $ij\ell$ faces.
+\end{lemma}
+
+\begin{proof}
+At a normal, group the terms by corners at the vertex. A corner with
+two edges to $j$ contributes opposite signs, and one with two edges
+to $\ell$ contributes nothing. A corner between edges to $j$ and $\ell$
+contributes the signed step across the link edge $j\ell$. Indeed, if
+$(i,j,\ell)$ is positively oriented, a positive step from $j$ to
+$\ell$ around the vertex means the positive face walk enters via
+$\ell$ and leaves via $j$, giving sign $+1$ on the $ij$ edge.
+Reversing the step gives $-1$. Every such step occurs on an $ij\ell$
+face. The net number of traversals of this
+one oriented link edge is the winding number. At a center, exactly
+one of the two corners on the specified spoke has third label $\ell$,
+and its contribution has the sign of the lap.
+\end{proof}
+
+\subsection{Signals and the transport problem}\label{sub:voices-signals}
+
+A \emph{signal} at a gate is a finitely supported real vector $X$
+indexed by the ports there. Its entries are \emph{charges}.
+A charge at a port $p'$ contributes to every port $p$ with
+$B(p,p')=1$. The resulting \emph{amplitudes} are
+\[
+       f(p)=\sum_{p'} B(p,p')X(p'), \qquad f=BX .
+\]
+They too have finite support, by the bounded range of comparison and
+local finiteness.
+
+We want to preserve amplitudes across every skeleton edge of the
+given label pair. The degree formula suggests how to distribute the
+charges. Fix a scale $\lambda>0$. At a coherent port $p$ give each
+edge occurrence in~\eqref{eq:voices-degree} the signed contribution
+$\varepsilon(F,e)f(p)/\lambda$. The total is $m(p)f(p)/\lambda$.
+We require this total to recover the original charge $X(p)$.
+
+We must also control where the degree formula is available.
+A \emph{fault} of a signal is a bad triple occurring on a face
+incident to a vertex where at least one port has nonzero amplitude.
+We record the triple itself, so several faces can witness the same
+fault. A signal is fault-free exactly when its amplitudes vanish
+at all incoherent vertices.
+
+\begin{definition}\label{def:voices}
+A \emph{voice} is a fault-free signal satisfying
+\begin{equation}\label{eq:voices-law}
+ \lambda X(p)=m(p) f(p)
+\end{equation}
+at every coherent port $p$, with $X(p)=0$ at every incoherent port.
+Here coherence of a port means coherence of its vertex.
+\end{definition}
+
+Thus at an incoherent port we require both the amplitude and the
+charge to vanish. The voices at a gate form a real vector space.
+They have a natural linear transport on turns. To turn from $ij$ to $i\ell$, keep the
+normal coordinates unchanged. At a coherent center match each spoke
+to $j$ with its adjacent spoke to $\ell$ and carry the charge along
+this bijection. It preserves opposition, hence also amplitudes. At
+incoherent centers use zero throughout, even if the two port counts
+differ. This preserves the degree at coherent ports and gives an
+isomorphism with inverse the reverse turn.
+
+\begin{theorem}[Voice Theorem]\label{thm:voices}
+All vertices of the skeleton are coherent. For every $\lambda>0$ there
+are linear isomorphisms of voice spaces across the gates $ij,ji$,
+inverse to one another in the two directions. They have the following
+properties.
+\begin{enumerate}
+\item Transport around the hexagon of any triangle of $I$, using the
+      turn maps above, is the identity.
+\item On going across from $ij$ to $ji$, the source amplitude at $p_e$
+      equals the destination amplitude at $q_e$ for every skeleton edge
+      $e$ of labels $i,j$.
+\end{enumerate}
+\end{theorem}
+
+We will use~\eqref{eq:voices-comparison} to match amplitudes by assigning
+equal signed contributions to both ends of an edge. We must arrange
+for these contributions to reproduce the given charges and prevent
+nonzero amplitudes from reaching incoherent vertices.
+
+\subsection{Tuning a hexagon}\label{sub:voices-hexagons}
+
+Fix a triangle $ij\ell$ of $I$. Our first step is to allow arbitrary
+real values $s(F)$ on the $ij\ell$ faces of the skeleton, only finitely
+many nonzero. We will then determine when these values are reproduced
+as amplitudes. At each of the six gates form the signed sum of
+Lemma~\ref{lem:voices-degree} with each occurrence weighted by
+$s(F)/\lambda$. For example, the signal at $ij$ is
+\begin{equation}\label{eq:voices-push}
+ X_{ij}(p)=\frac{1}{\lambda}
+ \sum_{F}\ \sum_{\substack{e\text{ of labels }i,j
+                    \text{ on }\partial F\\ p_e=p}}
+          \varepsilon(F,e)\,s(F).
+\end{equation}
+This formula uses all ports, coherent or otherwise. We write
+$f_{ij}=BX_{ij}$, and similarly for the other gates.
+
+\begin{lemma}[Agreement on the hexagon]\label{lem:voices-agree}
+For arbitrary such face values the following hold, with the same
+statements for any permutation of $i,j,\ell$.
+\begin{enumerate}
+\item On the turn between $ij$ and $i\ell$, the charges and amplitudes
+      agree at each normal and at spokes paired by an $ij\ell$ face.
+      At a center with no such face they vanish on both sides.
+      The two signals have the same faults.
+\item Across $ij,ji$, on \emph{any} face containing labels $i,j$,
+      all the amplitudes at its ports for these two gates agree. The
+      amplitudes also agree across every edge of these labels.
+      The two signals have the same faults containing both labels.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the turn, consider one contributing face at a normal. The corner
+calculation in Lemma~\ref{lem:voices-degree} gives equal signed counts
+for the two gates already on this face. A mixed corner contributes
+the same sign at the two gates, and a corner with identical other
+labels gives zero net contribution at both. This argument needs no
+coherence.
+
+At a center of label $i$ incident to an $ij\ell$ face, the labels $j,\ell$
+are adjacent in its repeated simple cycle. Hence all spokes toward
+$j$ are paired bijectively with spokes toward $\ell$ by those faces.
+The two contributions from each such face agree. The pairing commutes
+with opposition, since the shift by half the full list of spokes
+preserves every label and takes adjacent pairs to adjacent pairs
+(Section~\ref{sub:carrier-corners}). At any remaining center both
+blocks have zero charge, even if one of them is empty. Applying $B$
+preserves all these agreements, so the vertices carrying a nonzero
+amplitude are the same on both sides of the turn. This gives the
+claim about faults.
+
+For the across step, fix an occurrence $(F,e)$ contributing
+to~\eqref{eq:voices-push}. It adds equal charges at $p_e$ and $q_e$.
+For ports $p,q$ of any face with both labels, its contributions to their
+amplitudes are
+\[
+ B(p,p_e)\,\frac{\varepsilon(F,e)s(F)}{\lambda}
+ \quad\text{and}\quad
+ B(q,q_e)\,\frac{\varepsilon(F,e)s(F)}{\lambda}.
+\]
+These agree by~\eqref{eq:voices-comparison}. Summing proves the assertion
+on faces, and the same calculation applies to edges.
+
+If a fault at $ij$ contains both labels, take a face with that triple
+at a vertex with nonzero amplitude. At a normal the port is unique.
+At a center, cycle repetition lets us choose a face of the same triple
+using the very spoke with nonzero amplitude. Thus the agreement on
+this face produces the fault at $ji$ as well. The reverse implication
+follows by symmetry.
+\end{proof}
+
+On each $ij\ell$ face there is consequently one common amplitude at all
+its ports for all six gates. Indeed, the across equalities give one
+value for each pair of labels and the turns equate these three values.
+Call the hexagon \emph{tuned} if this common amplitude is $s(F)$ on
+every such face.
+
+In a tuned hexagon every fault-free signal is a voice. For each port
+$p$ the terms of~\eqref{eq:voices-push} use $s(F)=f_{ij}(p)$.
+At a coherent vertex the degree formula gives~\eqref{eq:voices-law},
+and at an incoherent vertex fault-freeness makes every contribution
+zero. Moreover, a turn from a voice in a tuned hexagon gives precisely
+its turn transport, by Lemma~\ref{lem:voices-agree}.
+
+\begin{lemma}[Tuning Lemma]\label{lem:voices-tuning}
+A voice at any one gate of the hexagon determines a unique choice of
+face values giving a tuned hexagon with that voice at the specified gate.
+\end{lemma}
+
+\begin{proof}
+Let the given voice be at $ij$. On any face containing both labels
+$i,j$, the voice amplitude is constant among the ports at $ij$.
+Indeed, every port carrying nonzero charge has nonzero degree, hence
+is used by an edge of labels $i,j$ by Lemma~\ref{lem:voices-degree}.
+Apply~\eqref{eq:voices-comparison} to that edge, keeping a port of
+the face on the $j$ side fixed. The comparison with the charged port
+is constant over the $i$ side. Sum over the charged ports to get
+constancy of amplitude.
+
+For each $ij\ell$ face this forces the choice of $s(F)$. These values
+have finite support by local finiteness and finite amplitude support.
+Substitution in~\eqref{eq:voices-push} recovers the given charges by
+the degree formula and the voice equation, with zero contributions at
+incoherent vertices. The resulting hexagon is tuned, since its common
+amplitude on each face is already the prescribed one at $ij$.
+\end{proof}
+
+\subsection{Sending a voice across an edge}\label{sub:voices-sending}
+
+From a voice at $ij$, choose either triangle of $I$ incident to this
+edge and use its tuned hexagon to obtain a signal at $ji$. We call
+this operation \emph{sending}. It is linear by the construction in
+the Tuning Lemma. Do the two triangles of $I$ give the same signal?
+If they do, is that signal a voice?
+
+\begin{lemma}\label{lem:voices-send}
+The two choices of triangle give the same signal at $ji$.
+\end{lemma}
+
+\begin{proof}
+Assign to every skeleton face containing both labels the common
+source amplitude on it, as in the proof of the Tuning Lemma.
+Form the sum~\eqref{eq:voices-push} at $ji$ using all these faces,
+now with a single sign convention throughout. Give sign $+1$ to a
+traversal from $i$ to $j$ in the positive face walk, and $-1$ to the
+reverse. The total at each destination port is zero. Indeed, on the
+two sides of each edge we use the same source amplitude at $p_e$
+and opposite signs, even if the two sides belong to the same face.
+
+Each bichrome face contributes zero on its own, by cancellation at
+each $j$ corner, since it contains no center. A face with a bad triple
+has zero source amplitude. The only remaining faces have the triples
+of the two target triangles. Their positive boundary orientations give
+opposite directions on the shared edge. Thus the sum just shown to
+vanish is, up to sign, the difference of the two proposed signals.
+\end{proof}
+
+We can now send a voice unambiguously, and the output agrees in
+amplitude across every corresponding edge. By tuning, the sole
+remaining obstruction to obtaining a voice is the presence of faults.
+
+\subsection{Clearing faults}\label{sub:voices-clearing}
+
+Fix a voice at a gate based at $i$. For each of the five neighbors
+$j$ of $i$ in $I$, make any sequence of turns at $i$ ending at $ij$,
+then send to $ji$. Call $j$ a \emph{destination}. Different turn paths
+can permute the spokes of a center. We use the Shield Rule to show
+that these choices have no effect on the faults at a destination.
+We will then see that any fault must occur at three destinations
+together.
+
+First suppose the voice is supported on centers. All nonzero source
+amplitudes then occur on coherent centers, since the center blocks
+are isolated. A nonzero term in a send comes from a face with nonzero
+source amplitude, so the edge contributing that term starts at a
+coherent center. Destination charges are therefore supported on normal
+neighbors of such centers. A nonzero destination amplitude requires
+near comparison with at least one of these neighbors. The Shield Rule
+makes every such vertex coherent. Thus there are no destination faults.
+
+For a general voice the difference of two turn transports to $ij$ is
+a voice supported on centers, since turns fix normals. By linearity,
+the two resulting destination amplitudes agree on all incoherent
+vertices. This proves the asserted independence. Call a voice
+\emph{clear} if all five destinations are fault-free. Clarity is
+invariant under turns.
+
+\begin{lemma}\label{lem:voices-faults}
+If a fault $T$ occurs at a destination of a voice based at $i$, its three labels are
+consecutive in the link of $i$, and it occurs at all three of those
+destinations. In particular, a voice is clear if any three destinations
+are fault-free, or even if two nonconsecutive destinations are fault-free.
+\end{lemma}
+
+\begin{proof}
+A fault $T$ at $ji$ contains $j$ and cannot contain $i$, by the across
+agreement of Lemma~\ref{lem:voices-agree} with the fault-free source
+at $ij$. Thus $T$ is a consecutive block of three in the link of $i$.
+Let $\ell$ be adjacent to $j$ in this block. Use the tuned hexagon
+of $ij\ell$ starting from the voice turned to $ij$. It also gives the
+tuned hexagon of the turned voice at $i\ell$, by uniqueness. Thus its
+signals at $ji$ and $\ell i$ are the sends for the two destinations
+with these turn choices. Along the path
+\[
+ ji\ \xrightarrow{\mathrm{turn}}\ j\ell\
+     \xrightarrow{\mathrm{across}}\ \ell j\
+     \xrightarrow{\mathrm{turn}}\ \ell i
+\]
+in Figure~\ref{fig:voices-gates}, the fault persists by
+Lemma~\ref{lem:voices-agree}, since it contains both $j$ and $\ell$.
+This argument applies even when the intervening signals have faults.
+Independence of turn choices now lets us repeat the argument along
+the block. The final assertion follows because the complement of a
+consecutive triple in a pentagon is a consecutive pair.
+\end{proof}
+
+\begin{lemma}\label{lem:voices-clear}
+Sending a clear voice gives a clear voice.
+\end{lemma}
+
+\begin{proof}
+Suppose we send from $ij$ to $ji$, and write $\ell,r$ for the
+third vertices of the two triangles of $I$ incident to $ij$.
+Both tuned hexagons at the starting gate consist entirely of voices.
+Indeed, in each hexagon we have the starting voice and its turn, then
+two fault-free sends by clarity, and their turns give the remaining
+two voices.
+
+At $ji$ these same two hexagons are still the uniquely tuned ones.
+They give a fault-free send back to $i$ and, after turning to
+$j\ell$ or $jr$, fault-free sends to $\ell$ and $r$. These three
+destinations are therefore fault-free for all turn choices.
+Lemma~\ref{lem:voices-faults} gives clarity at $ji$.
+\end{proof}
+
+\subsection{Propagation from the seed}\label{sub:voices-seed}
+
+\begin{proof}[Proof of Theorem~\ref{thm:voices}]
+For any coherent center $c$ of multiplicity $k$, choose the vertex $i$
+of $I$ bearing its label at which its degree is positive. At any gate $ij$ there,
+take
+\begin{equation}\label{eq:voices-center}
+ \lambda=2k-1,\qquad
+ X(p)=
+ \begin{cases}
+  1 & \text{if $p$ belongs to $c$},\\
+  0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+The block has $2k$ ports, each with one opposite, so the amplitude
+is $2k-1$ throughout the block and zero elsewhere. Since $m=1$ at
+these ports we have a voice. It is clear by the center-supported case
+of Section~\ref{sub:voices-clearing}.
+
+Apply this construction at the seed and fix the resulting $\lambda$.
+We claim that at every skeleton vertex there is some gate and a
+clear voice with nonzero amplitude at a port of that vertex.
+Whenever the claim holds at a vertex, the vertex is coherent. To
+pass along any edge out of it, turn to face the label at the other
+end. At a normal this leaves the amplitude unchanged. At a center
+each full circuit of turns moves the port by one lap of the repeated
+cycle. These circuits act transitively on the ports of the block,
+so we can arrange nonzero amplitude on the particular spoke of the
+edge. Now send across. Lemmas~\ref{lem:voices-agree}
+and~\ref{lem:voices-clear} preserve the nonzero amplitude along
+that edge and the clarity of the voice. Connectedness proves the
+claim and therefore coherence everywhere.
+
+Return to arbitrary $\lambda>0$. Faults are now impossible. Every
+signal of a tuned hexagon is a voice, and from any one of them the
+Tuning Lemma recovers that same hexagon. Thus sending back is inverse
+to sending across, and transport around a hexagon is the identity.
+Agreement along the edges is the across assertion of
+Lemma~\ref{lem:voices-agree}.
+\end{proof}

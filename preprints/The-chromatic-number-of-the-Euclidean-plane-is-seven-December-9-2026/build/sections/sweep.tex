@@ -1,0 +1,359 @@
+\section{Combining performances in a Sweep}\label{sec:sweep}
+
+At an active edge, the Ray at an angle records a pipe at each end.
+We can therefore test a proposed pair of Rays in several ways. The
+letters at the two ends must fit into a serial performance around the
+circle. At each end that is a crown, the pipes must also occur in a
+parallel performance on its Sheet. When both ends are crowns, their
+clocks can have different end phases and even opposite orientations.
+
+A \emph{Sweep} puts these tests on a common clock. In an edge trial
+we begin with the Rays allowed by one Link. We keep a column of the
+Ray Relation fixed, using any occurrence of its Ray as an anchor.
+For the serial test we read the pair of letters at the two ends.
+For a test at one node we project each row to the pipe there and its
+position on the clock. Each performance can use its own walk through
+the prescribed phases. All the tests compare with the same anchor.
+
+We give the construction in \code{sweep.rs} for a general signal,
+so that we can also apply it to four nodes in Section~\ref{sec:scope}.
+
+\subsection{Data for a Sweep}\label{sub:sweep-data}
+
+Fix a clock, including its orientation, as in Section~\ref{sec:harp}.
+Partition its ordered phases into a positive even number \(n\) of
+nonempty layers, numbered from \(0\) to \(n-1\). Even layers are open
+intervals and odd layers are single phases, the last being the end
+phase. The \emph{Zone} of an angle is the pair \((\ell,s)\) of its
+layer and its slot, with \(0\leq s<6\). These layers describe the clock
+and are independent of the layers of a Choir.
+
+Let \(\xi\) be a signal in the sense of Section~\ref{sec:rhythm}. We call
+its symbols \emph{shots}. In the edge trial these are the Rays, with
+two layers for the open interval and the end phase. A \code{Walk}
+stores a Pulse together with either an empty list or one tag per arc.
+We use the Voices and preferred
+coordinates of the Band invariant of Section~\ref{sec:band}.
+The following data specify a Sweep for \(\xi\).
+
+\begin{enumerate}
+\item The list \code{old} consists of distinct external shot indices
+and includes every occurring shot. The internal index of a shot is
+its position in this list. The array \code{z} gives a Zone in range for
+each listed shot. At every occurrence of a shot the entry must equal
+the Zone of the angle.
+
+\item The serial Walk \code{path} has an empty tag list and the Pulse
+constructed by \code{serial}. Its input \code{lr} associates to each
+shot a left and a right key in a totally ordered set. We require that
+for some fixed finite list of nodes, on every trajectory for those
+nodes, the right key of each shot equals the left key of the next shot
+when we read the angles once around the circle, including the closing
+step.
+
+\item Each \emph{Track} concerns one node. To \code{Track::new} we give
+its Voice and a Port with that Voice index. The sign \(\sigma\) of the
+Port's coordinate change \(g\) must be positive if the sweep and
+preferred orientations agree and negative otherwise. In shot order
+we supply \emph{Notes}, each consisting of a Zone in range and a pipe
+index for the node's type. At each occurrence these must be the
+actual sweep Zone and the actual pipe at the node in preferred
+coordinates. The resulting map \code{via} from shots to Note indices
+may identify several shots. Composing \(\xi\) with \code{via}
+gives the \emph{Note signal} at this node. Once the Notes have been
+supplied, only the sign of \(g\) enters this construction.
+\end{enumerate}
+
+\subsection{Changing clocks and preserving the performances}\label{sub:sweep-walks}
+
+\begin{lemma}[Sweep Lemma]\label{lem:sweep-main}
+Given the data of Section~\ref{sub:sweep-data}, each of the
+following operations, on successful completion, replaces \code{old}
+by a sublist still containing all occurring shots.
+\begin{enumerate}
+\item Apply \code{trim} with a live set containing every occurring
+shot. It returns the increasing list of retained internal indices
+in the indexing before the operation.
+\item Apply \code{turn} for any nonnegative number of rounds.
+Its initializer must, for any sublist of \code{old} containing all
+occurring shots, give a Relation of the corresponding size supporting
+\(\xi\) in the sublist's internal indices. The returned Relation supports
+\(\xi\) in the resulting internal indices.
+\end{enumerate}
+Throughout, each crown Track has a tagged Walk \code{w} giving a
+parallel performance of its Note signal. At every phase its designated
+arc has \code{end} set exactly at the sweep end phase. Its tag records
+the index of the designated Staff arc on the crown's Sheet at that phase
+and the offset \(o\) taking local slot \(i\) of the preferred harp clock
+to sweep slot
+\begin{equation}\label{eq:sweep-slots}
+                     s\equiv o+\sigma i\pmod 6 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of the Sweep Lemma]
+We first construct the performances and establish the tag formula,
+which will let us return the results of the trial to the original
+Sheet. We then check that the deletions in both operations preserve the
+designations and the required pair information.
+
+\paragraph{Serial performance.}
+Group each open layer with the singleton that follows it. Write
+\(q(\ell)=\lfloor\ell/2\rfloor\) for the number of the pair and
+\(\ell^+=(\ell+1)\bmod n\). For a shot in Zone \((\ell,s)\) with
+left and right keys \(L,R\), let \(e\) indicate \(\ell=n-1\).
+Up to the use of even indices \(2q\) for the pairs, the arc of
+\code{serial} is
+\[
+       (q(\ell),s,L)\longrightarrow
+       (q(\ell^+),s+e\bmod 6,R).
+\]
+Its symbol is the internal shot index, its \code{end} flag is \(e\),
+and its \code{vital} flag indicates \(s=0\).
+
+Given any finite set of phases, take a trajectory for the given
+nodes containing those phases and all singleton layers
+(Section~\ref{sub:harp-clocks}). From a sampled phase in an open layer we
+either stay in that layer or reach its terminating singleton. On
+leaving a singleton we advance to the next pair, even if the entire
+open layer of that pair is skipped. The slot advances precisely on
+leaving the end phase. Hence \code{Zone.next} gives \code{Zone.start}
+of the next angle. The key matching hypothesis supplies the last
+state component, giving the cyclic walk required for a serial
+performance.
+
+\paragraph{A crown Track.}
+For every Track, \code{Track::new} identifies equal Notes by the address
+\(6np+6\ell+s\) for pipe index \(p\) and Zone \((\ell,s)\).
+This address is injective on the stated ranges, and each new Note
+receives a checked index distinct from the sentinel \code{NIL}.
+Thus \code{via} gives the projected signal at every angle.
+
+For a crown, fix a phase, viewed as a set of six angles, and
+its designated Staff arc from Section~\ref{sec:sheets}. The two
+clocks may give this phase different coordinates. They number its
+six angles in cyclic order, possibly reversed, so there is a unique
+offset \(o\in\{0,\ldots,5\}\) satisfying \eqref{eq:sweep-slots}.
+This offset can change with the phase. Put
+\(d=6\ell+o\). For a Label on the Staff arc with local slot \(i\) and
+pipe \(p\), \code{project} looks up the Note with pipe \(p\), layer
+\(\ell\), and slot \((d+g\cdot i)\bmod 6\), using the gap action of
+\eqref{eq:band-port}. Here the code applies the
+gap routine to a slot number. Reducing the result modulo six gives
+\(\sigma i\bmod 6\), as required by \eqref{eq:sweep-slots}.
+All six Notes occur. Consequently bit \(d\) is present in each of
+the six lookup masks and survives their intersection. The code checks \(6n\leq64\) for these masks. We designate
+the arc generated at this bit. Its tag is the Staff arc index with
+offset \(o\). It carries the six projected Notes in local slot order,
+has \code{vital} set and uses the sweep end flag.
+
+It remains to match the states. Take a cyclic walk for the Staff
+performance including the requested phases, the local end phase and
+all the sweep's singleton layers. Read it in sweep order by cyclically
+shifting the walk and reversing it if \(\sigma=-1\). The paired layers
+match as in the serial case.
+
+Write \(e,f\) for the sweep and local end flags at the current phase.
+Use primes for the next phase in sweep order. Follow one angle from
+the current phase to the next. Since we included both end phases, its
+sweep slot increases by \(e\), and the change in its local slot is
+determined as follows.
+\begin{itemize}
+\item For \(\sigma=1\), the local slot increases by \(f\), giving
+\(o'\equiv o+e-f\pmod 6\) by \eqref{eq:sweep-slots}.
+\item For \(\sigma=-1\), the next phase is the previous one locally.
+We cross the local cut on \emph{arrival} at the local end phase,
+so the local slot changes from \(i\) to \(i-f'\). Thus
+\[
+       o'-(i-f')\equiv o-i+e\pmod 6,
+       \qquad o'+f'\equiv o+e\pmod 6 .
+\]
+\end{itemize}
+For a local Staff transition \(A\to B\), the states in
+\code{Track::new}, omitting the paired layer, are
+\[
+\begin{array}{c@{\qquad}c@{\quad}c@{\quad}c}
+\toprule
+\text{Sign} & \text{Source} && \text{Destination} \\
+\midrule
++1 & (A,o)   & \longrightarrow & (B,o+e-f) \\
+-1 & (B,o+f) & \longrightarrow & (A,o+e) \\
+\bottomrule
+\end{array}
+\]
+with offsets modulo six. The two congruences show that in each row
+the destination equals the next source, including at the closing
+step. This proves the parallel walk condition.
+
+\paragraph{Trimming the walks.}
+Given live bits containing all occurring symbols, \code{Walk.trim}
+first retains arcs all of whose symbols are live. To check the next
+filter, take any designated occurrence and a cyclic walk through it
+and the end phase. Some arc of this walk is both vital and at the
+end, using slot zero in the serial case. The procedure starts forward
+reachability at the destinations of all such arcs and backward
+reachability at their sources. Following the cyclic walk shows that
+the designated occurrence has a forward-reachable source and a
+backward-reachable destination. In each direction \code{more} detects
+every new reachable state, so the loops reach closure. The final
+filter therefore keeps all designated arcs, with their tags in the
+same order. The live bits recomputed from the retained arcs still
+include all occurring symbols.
+
+The loop of \code{Sweep.trim} applies this argument to the serial
+Walk, then to each crown Walk. For the latter it takes the union of
+the live shot bits over each fiber of \code{via}, trims the Notes,
+and keeps a live shot only if its Note survives. Every occurrence
+survives each pass. The live set can only decrease, so equality of
+successive counts certifies that no further shot was lost in that
+pass. In particular, when the loop stops the symbols still on the
+serial arcs are exactly the live shots.
+
+All \(6n\) Zones occur because every layer is nonempty. Also, every
+mark of every participating Voice occurs at an angle whose shot is
+still present. By the mask bounds in Section~\ref{sec:band} no
+extra shot can set a bit outside the mark range. Thus even the
+equality test against the full mark mask succeeds, and the branch
+for infeasibility cannot occur here. The serial Pulse now gives
+the retained indices in increasing order by \code{shrink}. We use
+this same list to restrict \code{via}, \code{old} and \code{z}.
+Renumbering the states of the walks by \code{states} preserves
+their incidence and arc order (Section~\ref{sec:rhythm}). Note indices
+remain fixed, and the arc filters retain the corresponding tags in
+order. Later rounds need only these projections and performances,
+even if rebuilding the walks from the shorter list would give
+additional arcs.
+
+\paragraph{Pair constraints from a Track.}
+We have preserved the walks. We next show how to use a Track to
+restrict a supporting shot Relation without losing any actual pair.
+First, \code{Track.dyads} groups the columns of each batch by the
+second Note. For two angles in sweep slots \(i,j\) with phase
+comparison \(k\), let \(d\) be their coded gap in preferred coordinates
+at this node. Their two pipes have the Dyads bit for \(d\). As the
+action on gaps is its own inverse, \eqref{eq:rhythm-gap} gives
+\[
+        1+2j-g\cdot d\equiv 2i+k\pmod {12}.
+\]
+For the one-based ordinal of the first pipe, the code places
+the column in \code{ok} at the residue on the left, adding twelve
+before subtraction. This is exactly the residue on the right queried
+for the row and comparison. This proves preservation under the Dyads
+intersection.
+
+Next consider \code{Track.press}. Fix a shot column \(y\) and take
+as anchor the phase of any occurrence of \(y\). Write \(H(x,y,k)\)
+for the incoming bit and \(\pi\) for \code{via}. The Note rows for
+this column are
+\[
+             D(u,k)=\bigvee_{x:\,\pi(x)=u} H(x,y,k).
+\]
+The union merges rows only. For every Note occurrence, the
+corresponding shot contributes the bit for its comparison with
+the chosen occurrence of \(y\). At a crown we apply the Column Lemma
+(Lemma~\ref{lem:rhythm-column}) to the parallel performance just
+constructed. The resulting rows \(D'\) retain all those bits. At
+other nodes we take \(D'=D\). Each mark has a witnessing Note
+occurrence, so taking the union over its Notes and all comparisons
+sets the column bit in \code{hit} for this mark. Intersecting these
+sets over all marks gives \code{keep}, which contains the column
+also when there are no marks. Hence
+intersecting \(H(x,y,k)\) with \(D'(\pi(x),k)\) and \code{keep}
+preserves every required bit. The argument applies separately to
+every possible occurrence of the column shot.
+
+At a crown the Column Lemma also gives an \code{EQ} output for the
+designated arc at the anchor. This sets the bit in \code{saw} for
+the sweep slot of the chosen occurrence of \(y\). For any phase we
+can use each of its six angles in turn as the column occurrence.
+All six give votes for the same designated arc. Since \code{saw}
+accumulates the votes across all batches before the filter is
+applied, every designated arc retains its six bits and survives.
+
+\paragraph{Combining the tests.}
+The operation \code{turn} first trims with all shots live, calls
+the supplied initializer and applies the Dyads intersections.
+This suffices for zero rounds. In each round it tests the serial
+performance by the Column Lemma, applies the Track tests just
+proved, and intersects with the reversed relation by \code{meet}.
+Taking the same angle twice shows that every occurring shot \(x\)
+still has the bit \((x,x,\text{\code{EQ}})\). We may
+therefore trim with these diagonal bits as the live set. If the list
+shrinks, \code{restrict} takes the submatrix in the new indexing.
+All the claimed properties follow by induction on the rounds.
+\end{proof}
+
+\subsection{Trials on active edges}\label{sub:sweep-trials}
+
+\begin{proposition}\label{prop:sweep-trial}
+For any selection of spines and any nonnegative number of rounds,
+\code{Band.trial} preserves the Band invariant.
+\end{proposition}
+
+\begin{proof}
+For each selected spine the operation tests all its Choirs with
+nonempty Stage list \code{s.y}. Every Choir assigned to an actual
+edge has a nonempty list. We verify both the restrictions on the
+Choirs and the resulting restrictions on Staff arcs.
+
+\paragraph{Links.}
+Fix an actual edge of a selected spine and the designated Link in
+one layer of its Choir. In \code{Link.trial} the shots are Rays and
+\code{old} lists the indices allowed by the Link row. The clock is
+the Stage clock with two layers, the open interval and the end
+phase. The Zone is given by the Ray's end flag and slot.
+The left and right keys are the pairs of left and right letters
+at the two ends. They match consecutively by the same trajectory
+argument as for the Stage in Section~\ref{sec:band}. Both side
+orientations agree with the spine orientation. Hence on each
+participating side the Port has the required sign and transforms
+the Ray's pipe there to the preferred pipe. Even for extra shots
+the resulting pipe index is in range, since the lookup uses a
+stabilizer permutation. Finally, \code{gather} transfers Stage
+support to the current sublist. By Lemma~\ref{lem:sweep-main} we
+may replace the Link row by the returned \code{old} list.
+
+\paragraph{Choirs.}
+For each layer, \code{Choir.trial} forms a new Stage Relation by
+taking the union of the contributions of its Links. Each designated
+Link contributes via \code{deposit} along the correspondence from
+retained internal indices back to Stage indices. This supplies all
+bits needed for its edge by \eqref{eq:rhythm-deposit}. In particular
+the transposition and reversal of comparison in \code{deposit} give
+the desired bit from the reversed ordered pair. The locked iterator
+assigns each Link to one worker, and the workers combine their
+private Relations by union under a lock. Each layer thus leaves
+support for every assigned edge, so a second layer can use the
+result of the first. The final \code{tidy} preserves these
+designations by Section~\ref{sec:band}.
+
+\paragraph{Votes for Staff arcs.}
+Fix a crown, a phase, and a slot \(i\) of the designated Staff arc
+whose pipe is active on a selected spine. The corresponding edge
+has just been tested. If our crown is on side \(r\in\{0,1\}\), the
+designated Link in the layer for that side gave a Track for this
+crown. The direction in question points to the other end of the
+edge. It is therefore at the sweep end phase in sweep slot \(3r\).
+By Lemma~\ref{lem:sweep-main}, after \code{turn} there is still a
+designated end arc with the correct Staff index and offset \(o\).
+Solving \eqref{eq:sweep-slots} shows that \code{Echo.ring} sets the
+bit for precisely our local slot,
+\[
+                         i\equiv\sigma(3r-o)\pmod 6 .
+\]
+The argument \(3r+6-o\) passed to \code{gap} lies between \(1\)
+and \(9\). Reducing the result modulo six therefore gives the
+displayed slot.
+
+Here we vote for a slot in the \emph{local} Staff. The offset in the
+tag accounts for the different sweep clocks that can contribute to
+that Staff. Within a single Track, the six bits of \code{saw}
+were indexed by sweep slots.
+
+The Staff lists stay fixed until all trials have finished. Atomic
+\code{fetch\_or} accumulates the votes for each Staff index, and
+\code{Echo.hear} reads them after all workers have joined. It
+requires a vote only in slots with an active pipe on a selected
+spine. We have supplied every such vote on every designated Staff
+arc, completing the proof.
+\end{proof}

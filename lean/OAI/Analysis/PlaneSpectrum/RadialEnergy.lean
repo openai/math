@@ -1,5 +1,9 @@
-import OAI.Analysis.PlaneSpectrum.Energy
-import OAI.Analysis.PlaneSpectrum.Selections
+module
+
+public import OAI.Analysis.PlaneSpectrum.Energy
+public import OAI.Analysis.PlaneSpectrum.Selections
+
+@[expose] public section
 
 namespace OAI
 

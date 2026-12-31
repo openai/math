@@ -1,0 +1,55 @@
+\input{preamble}
+\title{\bfseries\color{navy}Finite tests for Euclidean distance colorings}
+\author{OpenAI}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix any set of forbidden distances in $\mathbb R^d$, $d\ge2$.
+The maximum upper Banach density attainable with $k$ measurable
+color classes equals the infimum of the $k$-colorable fractions
+of finite sets. A Borel partial coloring attains this density.
+If $k$ colors suffice everywhere, there is a measurable proper
+$k$-coloring locally constant on a dense open set.
+For unit distance, graphs of arbitrarily large girth determine both
+this density and the minimum spatially averaged probability that
+the endpoints of a unit segment have the same color.
+\end{abstract}
+\input{sections/intro}
+\input{sections/history}
+\input{sections/overview}
+\clearpage
+\markright{Contents}
+\pdfbookmark[0]{Contents}{paper.contents}
+\tableofcontents
+\beginpart{1}{Rotation invariance and continuity}
+\input{sections/spectral}
+\input{sections/singular}
+\input{sections/mixing}
+\input{sections/interpolation}
+\input{sections/kernels}
+\beginpart{2}{From finite tests to measurable colorings}
+\input{sections/projection}
+\input{sections/targets}
+\input{sections/regular}
+\input{sections/dimensions}
+\input{sections/scales}
+\beginpart{3}{Edge probabilities and effective bounds}
+\input{sections/defect}
+\input{sections/effective}
+\input{sections/stability}
+\input{sections/minimax}
+\input{sections/edgehigher}
+\beginpart{4}{Sparse Euclidean distance graphs}
+\input{sections/sparse}
+\input{sections/geometry}
+\input{sections/edgesparse}
+\clearpage
+\bookmarksetup{startatroot}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\markright{References}
+\begin{thebibliography}{99}
+\input{bibliography}
+\end{thebibliography}
+\end{document}

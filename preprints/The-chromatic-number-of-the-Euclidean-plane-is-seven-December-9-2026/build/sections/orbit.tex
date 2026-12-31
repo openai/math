@@ -1,0 +1,308 @@
+\section{The orbit of an evaluation and positive curvature}\label{sec:orbit}
+
+We continue under the assumption that the skeleton contains a wheel-$5$
+center. The Voice Theorem (Theorem~\ref{thm:voices}) gives invertible
+transport along every path of gates. We use the induced transport of
+linear functionals to construct a surface over the icosahedron $I$.
+The surface inherits the infinitude of the skeleton. Its vertices have
+valence five or ten and no two of valence ten are adjacent. A positive curvature argument rules out such an infinite
+triangulation.
+
+\subsection{Transport of evaluations}\label{sub:orbit-evaluations}
+
+For a given $\lambda>0$, write $V_g$ for the voice space at a gate $g$.
+Each port $p$ at $g$ defines an \emph{evaluation}
+\[
+   \operatorname{ev}_p\in V_g^*, \qquad \operatorname{ev}_p(X)=(BX)(p) .
+\]
+When a turn or an across step transports voices by an isomorphism
+$T\colon V_g\to V_h$, we transport a functional $\phi$ at $g$ to
+$\phi\circ T^{-1}$ at $h$. This preserves its value on each transported
+voice. We keep track of the gate as part of the data of a functional.
+Since transport around each hexagon is trivial, we have a local system
+on the truncated icosahedron with the interiors of the pentagons removed.
+A tour around a pentagon can permute the ports of a center.
+
+Choose any skeleton center, let $k$ be its multiplicity and set
+$\lambda=2k-1$. Choose the lift of its label to $I$ at which the degree
+is positive, and fix one of its ports $p_0$ at a gate there. Let
+$\mathcal O$ be the orbit of $\operatorname{ev}_{p_0}$ under transport
+along all finite paths of gates. The voice with unit charge throughout
+this center block and zero elsewhere gives amplitude $2k-1$ at $p_0$,
+as in~\eqref{eq:voices-center}. Consequently every functional in
+$\mathcal O$ is nonzero.
+
+We need two assertions about this orbit. First, at every skeleton
+vertex we can find a port representing an element of $\mathcal O$.
+Second, every element of $\mathcal O$ must have a representative
+somewhere on the skeleton. For the first assertion we choose paths
+following actual skeleton edges. For the second we must handle
+arbitrary paths of gates.
+
+\begin{lemma}\label{lem:orbit-infinite}
+For every choice of starting center the orbit $\mathcal O$ is infinite.
+\end{lemma}
+
+\begin{proof}
+Each nonzero functional at a gate is the evaluation of at most finitely
+many ports. Indeed, choose a voice on which it is nonzero. All those
+ports belong to the finite support of the amplitude of this voice.
+
+On the other hand, every skeleton vertex has a port at some gate whose
+evaluation belongs to $\mathcal O$. To see this, propagate the assertion
+along a skeleton edge from a vertex where it holds. At a normal, turns
+keep the vertex fixed and can bring us to the gate facing the label at
+the other end of the edge. At a center, successive turns run through
+the entire repeated cycle of spokes, so we can reach the particular
+spoke of the edge. In both cases the turns carry the given evaluation
+to the evaluation at the desired port. The across step now carries it
+to the evaluation at the opposite endpoint by the edge agreement of
+Theorem~\ref{thm:voices}. The result follows from the connectedness and
+infinitude of the skeleton (Proposition~\ref{prop:skeleton-map}).
+\end{proof}
+
+\begin{lemma}\label{lem:orbit-multiplicity}
+Every center has multiplicity one.
+\end{lemma}
+
+\begin{proof}
+If a center had multiplicity $k>1$, start there, so that $\lambda>1$.
+Consider the charges of any voice in any center block. On that block
+$B=J-P$, where $J$ is the all-ones matrix and $P$ is the permutation
+matrix of opposition. Both preserve the orthogonal complement of the
+constants, on which $J$ vanishes. Projecting the voice law in
+Equation~\eqref{eq:voices-law} to this complement gives
+\[
+   \lambda X_\perp=-mP X_\perp .
+\]
+Here $|m|=1$, so taking norms gives $X_\perp=0$. Thus every voice is
+constant on each center block.
+
+A pentagon tour now fixes every voice, since it fixes normals and merely
+permutes ports within each center block. The hexagon tours also act
+trivially. Filling both types of faces of the truncated icosahedron gives
+a sphere. By the cellular presentation of its fundamental group, transport
+along a path therefore depends only on its endpoints. There can be at
+most one element of $\mathcal O$ at each of the finitely many gates,
+contrary to Lemma~\ref{lem:orbit-infinite}.
+\end{proof}
+
+\subsection{Conservation of signed mass}\label{sub:orbit-mass}
+
+We now have $\lambda=1$. Each center block consists of two opposite
+ports, so $B$ is the identity on that block. At a center of negative
+degree the voice equation forces both charges to vanish. At a center
+of positive degree the unit vector at either port is itself a voice
+whose amplitude is that same unit vector. Thus the evaluation at such a
+port is nonzero and is distinct from the evaluation at every other port
+of its gate.
+
+It remains to represent every element of the orbit. A gate path may
+require an across step toward a label missing at our chosen
+representative. We therefore count all representatives with signs. The sum will stay equal to one
+even though the representatives need not be unique.
+
+\begin{lemma}[Mass Lemma]\label{lem:orbit-mass}
+At any gate $g$, every $\phi\in\mathcal O$ at $g$ satisfies
+\[
+       M_g(\phi) \coloneqq \sum_{p:\,\operatorname{ev}_p=\phi} m(p)=1 ,
+\]
+where $m(p)$ is the degree at the port $p$. In particular, every element
+of the orbit is an evaluation.
+\end{lemma}
+
+\begin{proof}
+The sum is finite by the finite-support argument of
+Lemma~\ref{lem:orbit-infinite}. Its value at the starting evaluation
+is one by the unit-vector test above. Turns carry ports bijectively to
+ports and preserve both their degrees and the correspondence of their
+evaluations.
+
+For an across step from $ij$ to $ji$, write $\psi$ for the transport
+of $\phi$. Use the same oriented triangle $ij\ell$ of $I$ in the degree
+formula of Lemma~\ref{lem:voices-degree} at both gates. Expanding the
+two sums $M_{ij}(\phi)$ and $M_{ji}(\psi)$ gives identical signed edge
+occurrences. Indeed, for each occurrence of an edge $e$ of labels
+$i,j$ on an $ij\ell$ face $F$, edge agreement and invertibility give
+$\operatorname{ev}_{p_e}=\phi$ if and only if $\operatorname{ev}_{q_e}=\psi$.
+The sign $\varepsilon(F,e)$ compares the traversal of this edge on $F$ with its
+direction on the oriented triangle, and so is the same at both ends.
+This proves conservation across and hence along every path.
+\end{proof}
+
+\subsection{The surface of the orbit}\label{sub:orbit-surface}
+
+Every element of $\mathcal O$ is a nonzero evaluation by our choice
+of starting voice and the Mass Lemma. If it is represented at a normal,
+it returns after one pentagon tour. If it is represented at a center,
+the degree there must be positive. One tour advances by five spokes
+in a cycle of ten and thus exchanges the two opposite ports. Their
+evaluations are distinct by the unit-vector test, giving period exactly
+two. In particular these alternatives are disjoint.
+
+Construct a triangular surface $\Sigma$ over $I$. Regard each element
+of $\mathcal O$ at a gate $g$ as a \emph{lift} of $g$, with turns and
+across steps between lifts given by transport.
+\begin{itemize}
+\item The vertices of $\Sigma$ are the cycles of successive turns in
+a fixed sense. It takes five turns to return to the same base gate,
+so the cycles have length five or ten according to the period above.
+\item Each pair of lifts joined by an across step gives one edge.
+Its endpoints are the turn cycles containing the two lifts.
+\item For each triangle of $I$ lift its hexagon of gates by transport.
+Every lift closes after one circuit by Theorem~\ref{thm:voices}.
+Attach a triangle along the three edges given by the across steps of
+each lifted circuit, counting the circuit up to choice of start and
+direction.
+\end{itemize}
+
+The three vertices of a lifted triangle have distinct images in $I$.
+For a hexagon incident to $g$, prescribing a lift of $g$ determines
+a unique lifted circuit, since transport is invertible and the
+hexagon acts trivially. Thus each edge belongs to two triangles, one over each
+of the two adjacent base triangles. At a vertex there is exactly one
+corner for each turn between consecutive gates of its cycle. Hence
+the link is that finite cycle, and $\Sigma$ is a surface without
+boundary with a locally finite triangulation, allowing parallel edges.
+Its projection to $I$ is a covering away from vertices, with
+local degree one or two at the vertices. The surface is connected by
+the definition of the orbit. It has infinitely many vertices because
+the orbit is infinite and each turn cycle has length at most ten.
+
+Call the vertices of valence ten \emph{centers} of $\Sigma$ and the
+vertices of valence five \emph{normals}. No two centers are adjacent.
+In fact, at every gate of a ten-cycle the functional is the evaluation
+at a skeleton center. The across step takes it to the evaluation at
+the neighbor on that spoke, a skeleton normal by
+Proposition~\ref{prop:skeleton-map}. The corresponding turn cycle therefore
+has length five.
+
+\subsection{Positive curvature}\label{sub:orbit-curvature}
+
+A center is incident to ten triangles. To give it positive angle
+defect we shall make its corners smaller than $36^\circ$, at the cost
+of larger angles at neighboring normals. The separation of the centers bounds
+this cost, as Figure~\ref{fig:orbit-links} illustrates.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  line join=round, font=\small,
+  ordinary/.style={circle,draw=navy,fill=white,line width=.85pt,inner sep=0pt,minimum size=5.5pt},
+  special/.style={circle,draw=rust,fill=rust,inner sep=0pt,minimum size=6.5pt}]
+  \begin{scope}[xshift=-3.25cm]
+    \foreach \j in {0,...,9}{
+      \coordinate (a\j) at ({90-36*\j}:1.37);
+    }
+    \foreach \j [evaluate=\j as \jj using {int(mod(\j+1,10))}] in {0,...,9}{
+      \draw[draw=navy,fill=rust!10] (0,0)--(a\j)--(a\jj)--cycle;
+    }
+    \foreach \j in {0,...,9}{
+      \node[ordinary] at (a\j) {};
+      \pgfmathtruncatemacro{\letter}{mod(\j,5)}
+      \node at ({90-36*\j}:1.69) {$\letter$};
+    }
+    \node[special] at (0,0) {};
+    \node at (0,-2.16) {Center, two circuits};
+  \end{scope}
+  \begin{scope}[xshift=3.25cm]
+    \foreach \j in {0,...,4}{
+      \coordinate (b\j) at ({90-72*\j}:1.37);
+    }
+    \foreach \j [evaluate=\j as \jj using {int(mod(\j+1,5))}] in {0,...,4}{
+      \draw[draw=navy,fill=rust!10] (0,0)--(b\j)--(b\jj)--cycle;
+    }
+    \draw[draw=navy,fill=teal!25] (0,0)--(b3)--(b4)--cycle;
+    \foreach \j in {0,...,4}{
+      \node[ordinary] at (b\j) {};
+      \node at ({90-72*\j}:1.69) {$\j$};
+    }
+    \foreach \j in {0,2}{\node[special] at (b\j) {};}
+    \node[ordinary] at (0,0) {};
+    \node at (0,-2.16) {Normal, one circuit};
+  \end{scope}
+\end{tikzpicture}
+\caption{The link of a vertex of valence ten projects twice around
+its icosahedral link, and the link at valence five projects once.
+Numbers indicate positions in the base link and solid dots mark
+centers. At a normal, even two center neighbors leave a triangle
+with three normals, shown between positions $3$ and $4$.}
+\label{fig:orbit-links}
+\end{figure}
+
+\begin{lemma}\label{lem:orbit-finite}
+Let a connected surface without boundary have a locally finite
+triangulation in which each triangle has three distinct vertices and
+each vertex has valence five or ten. Parallel edges are allowed and
+counted with multiplicity. If no two vertices of valence ten are
+adjacent, then the triangulation is finite.
+\end{lemma}
+
+\begin{proof}
+Call the two types of vertices normals and centers as above.
+Give every edge between normals length $s$ and each edge incident
+to a center length $s/(2\sin 17^\circ)$. For sufficiently small
+$s>0$ these lengths determine spherical triangles on the unit sphere.
+Glue the triangles isometrically along their common sides. As $s$
+tends to zero, their angles tend to the Euclidean comparison angles.
+These are $60^\circ$ in a triangle of normals, and $34^\circ$ at the
+center and $73^\circ$ at the two normals in a triangle with a center.
+In the link of a normal, center neighbors cannot be consecutive, so at
+most two of the five positions are occupied by centers. Hence the
+limiting angle sums at a center and at a normal are bounded respectively by
+\[
+      10\cdot 34^\circ=340^\circ,\qquad
+      4\cdot 73^\circ+60^\circ=352^\circ .
+\]
+Fix $s$ small enough that every angle sum is strictly below $360^\circ$.
+
+We prove a diameter bound directly, in the spirit of the smooth
+Bonnet--Myers theorem~\cite{Myers}. The intrinsic length metric has
+ordinary spherical charts off the vertices and spherical cone charts
+at the vertices. It induces the surface topology, since a path from a
+chart center to the exterior of the chart must first traverse a
+positive radial distance.
+
+This metric is proper. For each closed triangle take the finite patch
+of all closed triangles sharing a vertex with it. The triangle lies in
+the interior of the patch. By compactness its distance within the patch
+to the patch boundary is positive whenever that boundary is nonempty.
+There are only finitely many patch types, by the valence bound and the
+two triangle shapes. Thus some uniform $r>0$ works for all triangles,
+in the sense that a path of length less than $r$ starting in a triangle
+stays in its patch. Subdividing paths into such pieces puts any ball
+of radius $R$ in a finite union of triangles, using paths of length at
+most $R+1$ from its center. In particular closed balls are compact.
+
+Any two points can now be joined by a shortest path, by applying
+Arzel\`a--Ascoli to a sequence of paths of lengths tending to the
+distance, parametrized at constant speed on $[0,1]$. Their images lie
+in a common compact ball, and length is lower semicontinuous under
+uniform convergence. A shortest path has no vertex in its interior.
+Indeed, in a cone chart a minimizing path to the apex must approach
+along a radius, since length dominates radial displacement with equality
+only for radial motion. The two radii of a passage through a vertex
+bound a sector of angle less than $\pi$ on at least one side, giving a
+strict shortcut.
+
+Suppose a shortest path has length greater than $\pi$. Take a subarc
+of length $\pi$ strictly inside it. In spherical charts this subarc is
+locally a great circle, so it develops to a semicircle. A small rotation
+about the axis through its antipodal endpoints fixes both endpoints and
+preserves length. This variation lifts back to the surface. Indeed,
+subdivide the subarc into finitely many pieces in spherical charts,
+aligning each successive chart with the previous one on a neighborhood
+of the switching point by a spherical isometry. For a sufficiently small
+rotation each piece stays in the corresponding chart image and each
+switch stays in the chosen overlap. We obtain a path of the same length
+with a corner at the join to the unchanged part of the path. Shortening
+this corner contradicts minimality.
+
+Thus the diameter is at most $\pi$. The bounded-ball argument puts the
+whole surface in a finite union of triangles.
+\end{proof}
+
+Applying Lemma~\ref{lem:orbit-finite} to $\Sigma$ contradicts
+Lemma~\ref{lem:orbit-infinite}, since every vertex of $\Sigma$ accounts
+for at most ten elements of $\mathcal O$. This excludes the wheel-$5$
+case.

@@ -1,4 +1,8 @@
-import OAI.Analysis.PlaneSpectrum.Basic
+module
+
+public import OAI.Analysis.PlaneSpectrum.Basic
+
+@[expose] public section
 
 namespace OAI
 

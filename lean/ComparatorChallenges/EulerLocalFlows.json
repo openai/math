@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.EulerLocalFlows",
+  "solution_module": "OAI.MathematicalPhysics.Euler.WholeSpace.PrescribedLocalFlows",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.Euler.WholeSpace.prescribed_local_flows"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

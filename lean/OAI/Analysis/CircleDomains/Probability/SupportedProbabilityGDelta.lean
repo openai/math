@@ -1,6 +1,11 @@
-import OAI.Analysis.CircleDomains.Sobolev.WeakProbabilityMeasurability
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import OAI.Analysis.CircleDomains.Sobolev.WeakProbabilityMeasurability
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Measure.Portmanteau
+
+@[expose] public section
 
 namespace OAI
 

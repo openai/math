@@ -1,0 +1,495 @@
+\section{A plane carrying the post-surgery palettes}\label{sec:carrier}
+
+The post-edges of Section~\ref{sec:surgery} specify which tokens may
+meet. We realize these constraints on a plane by three local changes.
+A collar along each boundary arc controls which exterior token meets
+the fill. A disk at each corner lets us choose a diagonal of the
+four-cycle there. Finally, an interval at each remaining point of
+type $\mathrm S$ separates the two colors of its blocker.
+
+The resulting plane, called the \emph{carrier}, will stay fixed when
+we sample locally finite maps from it in Section~\ref{sec:tiles}.
+This will allow us to take limits even if the complexity of the maps
+increases without bound.
+
+We call a point of the carrier a \emph{site}. We construct a proper
+surjection $\pi$ from the carrier onto the physical plane, uniformly
+approximable to arbitrary accuracy by homeomorphisms onto that plane.
+Each site $p$ will carry a nonempty palette $\mathcal P(p)$ of at most
+three post tokens, all having $\pi(p)$ as a position. The distinction
+between positions and original occurrences allows us to use a fill
+throughout a shape while retaining the near bound of
+Lemma~\ref{lem:surgery-reach}.
+We require \emph{closed presence}, meaning that
+\[
+  p_n\longrightarrow p,\quad t_n\in\mathcal P(p_n),\quad t_n\longrightarrow t
+  \qquad\Longrightarrow\qquad t\in\mathcal P(p).
+\]
+Consequently, for any open neighborhood of $\mathcal P(p)$ in token
+space, all palettes sufficiently near $p$ are contained in it. Indeed,
+tokens with positions in a fixed compact region form a compact set by
+Lemma~\ref{lem:surgery-topology}.
+
+\subsection{Collars on the shape boundaries}\label{sub:carrier-collars}
+
+We begin in physical coordinates with the outer shapes of
+Section~\ref{sec:pods}. A \emph{fill} is the wheel center token for a
+wheel and the low token of the exchange for a pod. We want the fill to
+meet the exterior token of each boundary arc without introducing
+contacts with other tokens that happen to occur along that arc.
+
+Insert a thin collar on the shape side of each open boundary arc.
+In normal coordinates let $w$ be its width, positive along the open
+arc and tending to zero faster than the distance to either endpoint.
+We choose the strips of twice these widths disjoint in their interiors
+and inside their respective shapes. This is possible by the positive
+corner angles and compactness away from the corners, taking, for
+example, a sufficiently small multiple of a function vanishing
+quadratically at the ends of each arc. At a tangency the two shapes
+have disjoint interiors. We can take all widths bounded by one.
+
+The first projection collapses the collar in the normal direction.
+In the depth coordinate use the piecewise linear map through
+$(0,0),(w,0),(2w,2w)$ and leave the rest unchanged. This maps the
+closed remainder of the shape onto the whole shape. Replacing the
+middle output by $\epsilon w$, for $0<\epsilon<1$, gives a homeomorphism
+with uniform error at most $\epsilon$.
+
+Away from the vertices, take the union of the following entries wherever
+they apply.
+\begin{itemize}
+\item Off the shape interiors, take all exterior occurrences.
+\item On the closed collar, take the exterior arc token.
+\item On the closed remainder of the shape, take the fill.
+\end{itemize}
+At depth zero the exterior arc token is already present. At the
+inner edge of the collar we use both the arc token and the fill,
+counting a token just once if they coincide. The exterior occurrences
+are closed by confinement, and every entry has the projected point as
+a position. This gives closed presence away from the vertices.
+
+\subsection{Resolving the corners}\label{sub:carrier-corners}
+
+Replace each vertex by a closed disk, with its rim parametrized by
+directions of approach. In disjoint, locally finite small disks about
+the vertices, collapse a smaller concentric disk to the vertex and
+rescale the remaining annulus linearly in radius, fixing the outer
+circle. To project a site to the physical plane, first apply this
+radial collapse, then the collar projection. Off the inserted disks
+pull back the preceding palettes by the radial collapse.
+
+Giving the collapsed disk a small positive image radius approximates
+this collapse by homeomorphisms. Here and in the next construction,
+we can prescribe the accuracy separately on each member of a locally
+finite family of relatively compact patches. Thus a new collapse can
+first be approximated so that its error \emph{after} the earlier
+projection is as small as desired, by uniform continuity on each
+closed patch. Then approximate the earlier projection uniformly.
+The composed projection remains surjective and proper. In particular,
+a continuous map at bounded distance from a homeomorphism onto the
+physical plane is proper.
+
+\paragraph{The rim.}
+Use the four sectors of Theorem~\ref{thm:crowns-sectors}, assigning the token
+of each color at the vertex, with the following replacement. For each
+shape meeting there, assign its fill to the sector of its center
+color. Use both entries at a sector boundary. The center sectors are
+exactly the corner angles, as shown in the proof of
+Lemma~\ref{lem:pods-meetings}. The opposite signs on an incident
+arc pin the sector boundary to its tangent ray.
+
+These assignments already include all limits from outside the disk
+in the closed corner angles. In an interior direction the taper of
+the collars leaves only the fill. At an incident arc direction, the
+tangent hulls of the center and the exterior arc color both contain
+that direction. Each remaining color is diagonal to one of the two,
+so its hull excludes the direction. On the exterior side, the center
+color is absent by confinement or erased on the boundary. Thus the
+exterior palette near the vertex in a sufficiently narrow wedge on
+this side consists of the exterior arc color alone. In fact we have
+the \emph{same token} throughout this wedge. The part on the exterior
+side, including the arc, is connected and lies in that color. We may
+shrink the wedge to avoid all other incident arcs, since their
+directions are distinct.
+
+Elsewhere on the rim include also all limits of entries from outside
+the disk. Such limits are vertex tokens by continuity of the component
+quotient. Their colors have the given direction as a tangent and cannot
+be center colors. In these directions the sector entries are unchanged
+from their original colors, whose tangent hulls contain the sectors.
+Since diagonal hulls are disjoint, at most two tokens occur
+at any rim point, consecutive in the cyclic list if there are two.
+Including all limits gives closed presence, since a limit of such
+limits is again obtained by a diagonal sequence.
+
+\paragraph{The interior.}
+Write the four sector entries in cyclic order as $T_1,T_2,T_3,T_4$,
+choosing the indexing so that we wish to join $T_1$ and $T_3$.
+Extend the four sectors into the disk by the tree dual to a
+quadrilateral with this diagonal, as in Figure~\ref{fig:carrier-corner}.
+The four interfaces from the sector boundaries meet in pairs at two
+junctions, which are joined by a segment. Each closed region carries
+its indicated token. Repeated tokens are allowed.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+  \begin{scope}[shift={(-3.1,0)}]
+    \fill[teal!9] (-1.7,0)--(0,1.25)--(1.7,0)--cycle;
+    \fill[navy!6] (-1.7,0)--(0,-1.25)--(1.7,0)--cycle;
+    \draw[ink,thick] (-1.7,0)--(0,1.25)--(1.7,0)--(0,-1.25)--cycle;
+    \draw[rust,very thick] (-1.7,0)--(1.7,0);
+    \foreach \x/\y/\pos/\i in {-1.7/0/left/1,0/1.25/above/2,1.7/0/right/3,0/-1.25/below/4}{
+       \fill[ink] (\x,\y) circle (1.6pt) node[\pos] {$T_{\i}$};
+    }
+    \node[teal] at (0,.48) {$u$};
+    \node[navy] at (0,-.48) {$v$};
+  \end{scope}
+  \draw[-{Stealth[length=2mm]},ink] (-.40,0)--(.55,0);
+  \begin{scope}[shift={(3.15,0)}]
+    \fill[teal!9] (45:1.64) arc (45:135:1.64) -- (0,.49)--cycle;
+    \fill[navy!6] (225:1.64) arc (225:315:1.64) -- (0,-.49)--cycle;
+    \draw[ink] (0,0) circle (1.64);
+    \draw[ink,thick] (135:1.64)--(0,.49)--(45:1.64)
+                         (225:1.64)--(0,-.49)--(315:1.64);
+    \draw[rust,very thick] (0,.49)--(0,-.49);
+    \fill[teal] (0,.49) circle (2pt) node[above=1pt] {$u$};
+    \fill[navy] (0,-.49) circle (2pt) node[below=1pt] {$v$};
+    \node at (-.99,0) {$T_1$};
+    \node at (0,1.23) {$T_2$};
+    \node at (.99,0) {$T_3$};
+    \node at (0,-1.23) {$T_4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Resolving a corner with cyclic entries $T_1,T_2,T_3,T_4$.
+The two triangles on the left give the palettes at $u,v$ in the disk
+on the right. Its open segment $uv$ carries the diagonal entries
+$T_1,T_3$. Repeated entries count only once in a palette. In
+particular $T_1=T_3$ can occur at a single root and $T_2=T_3$ at
+an ear. The angles are schematic.}
+\label{fig:carrier-corner}
+\end{figure}
+
+At a wheel vertex the diagonal is the jump, joining the wheel center
+and the vertex label. For pods the following table gives the list up
+to reversal, with the chosen diagonal in columns $T_1,T_3$.
+In the notation of Sections~\ref{sec:pods} and~\ref{sec:surgery}, we write $F$ for the low token $R$ or $E$ of
+color $A$. At a double root the two fills are the respective ear tokens,
+subscripted by their colors.
+\[
+\begin{array}{lcccc l}
+\toprule
+ &T_1&T_2&T_3&T_4&\text{Diagonal}\\
+\midrule
+\text{Single root}&R&C&F&D&\text{root to fill}\\
+\text{Double root}&E_A&C&E_B&D&\text{virtual edge}\\
+\text{Ear at vertex }4&C&F&E& * &\text{ear jump}\\
+\bottomrule
+\end{array}
+\]
+Here $*$ denotes the wildcard token. At the other ear interchange
+$C$ and $D$. At a single root the diagonal gives an AA step when
+$F=E$ and repeats the same token when $F=R$.
+
+Every pair of distinct tokens in a single palette on a corner disk
+or at the interface of a fill with a collar is realized by a special
+post-edge. Indeed, consecutive exterior entries at a corner are
+joined there. The edges incident to a wheel center are spokes, and
+a pod fill meets
+$C,D$ by edges at the root or ears. Against the exterior token $E$ of
+the ear-to-ear arc, the fill either coincides with $E$ or gives the
+AA step. The same alternatives occur for repeated colors in the
+table. In a three-token palette with two distinct tokens of the
+same color, the AA step supplied by this construction has the third
+token's color, $C$ or $D$, among its companions.
+
+Every tricolor palette on a disk projects to an exposed legal triple.
+At a wheel vertex we have the jump and a wide color. At a double
+root, the colors of the two fills form the narrow pair, again joined
+by one wide color. At ear~$4$ the tricolor junction has entries
+$C,E,*$, all exterior, and at a single root there is no tricolor
+junction. These triples are legal by Section~\ref{sec:knots}, and a
+crown cannot lie in the interior of a narrow arc.
+
+\paragraph{Wheel center disks.}
+Near every occurrence of a wheel center token we have an ordinary
+plane map, with singleton regions, both incident tokens along each
+interface, and triple junctions. At the rim this follows from the
+constant exterior token in the wedge above. The inner collar boundary
+extends as a simple arc to the rim, where it joins the interface drawn
+in the disk. We may use piecewise smooth boundaries. The wheel center
+token occupies a closed disk obtained by adjoining the center regions
+in the corner disks to the fill region along boundary intervals.
+Indeed the inner collar arcs bound a disk before the radial blow-up,
+as the normal-coordinate expansion identifies the closed remainder
+with the wheel. The blow-up replaces each corner of this disk by the
+interval of center-sector directions on the rim. The two adjoining
+inner collar arcs end at the two ends of that interval by the taper.
+Gluing the center region of the corner disk along the interval
+therefore preserves the disk topology. Its projection is the entire
+wheel. No two such disks touch, since
+collars separate the fills at tangencies and no wheel shares a vertex
+with another shape.
+
+Along the boundary, the interfaces between successive junctions are
+alternately jump and arc spokes. Each arc spoke projects onto its whole
+arc. To see the order precisely, index the $n$ knots cyclically,
+and denote the jump at $i$ by $J_i$ and the spoke for the arc centered
+there by $A_i$. The vertices occur in skip order, and each intervening
+arc has the skipped label. Thus the list begins
+\[
+ J_0,\ A_1,\ J_2,\ A_3,\ J_4,\ \ldots
+\]
+with indices taken modulo $n$. Since $n$ is odd, the $2n$ terms include
+each spoke once, with $J_i$ and $A_i$ exactly $n$ places apart. These
+are the opposite spokes of Section~\ref{sec:surgery}. The exterior
+labels of $J_0,A_1,J_2,\ldots$ are exactly the successive vertex
+labels in knot order, read twice around the chain. If the label
+cycle occurs $k$ times in knot order, it runs $2k$ times around the
+disk, where $k$ is odd by the Wheel Theorem~\ref{thm:wheels-labels}
+and the oddness of $n$.
+
+\subsection{Separating a blocker by an interval}\label{sub:carrier-wall}
+
+Call the sites off the closed corner disks that correspond under
+radial collapse to points outside the shape interiors \emph{exterior
+sites}. This includes the zero-depth edges of the collars. We identify
+these sites with their physical points for now, and after the next
+operation use the term for their full preimage.
+
+The remaining pairs to separate are precisely the blockers at exterior
+sites of type $\mathrm S$. Even on an open boundary arc both members of such a
+blocker remain, since neither arc color can belong to the blocker.
+Type $\mathrm S$ is impossible at an arc tangency by Section~\ref{sec:pods}.
+These sites form closed dust. Indeed they project injectively to the
+fourfold dust of Lemma~\ref{lem:local-fourfold}, are relatively closed on the
+exterior away from corner disks, and cannot accumulate at the disks,
+since a crown has a punctured neighborhood of multiplicity at most two
+by Lemma~\ref{lem:crowns-palettes}.
+
+Near such a site with blocker $bd$, work in the coordinates before the
+radial blow-up, which are physical coordinates on the exterior.
+The simultaneous presence of $b,d$ characterizes the sites to be
+resolved locally. Since liveness of $bd$ is closed, the blocker
+persists wherever both colors occur nearby. This forces multiplicity
+four, and there are no crowns nearby.
+Just inside a boundary arc the collar contains neither color. By
+Lemma~\ref{lem:local-separation}, we can choose a vertical
+direction so that a point of $b$ and a point of $d$ on one vertical
+line must coincide.
+
+Cover the sites to be resolved by disjoint, locally finite, relatively
+compact open patches of this kind, with the affected sites compact in
+each patch. Indeed a closed dust set has a basis of compact clopen
+sets. Exhaust it by increasing compact clopen subsets covering its
+intersections with successively larger closed balls, and partition
+each successive difference into finitely many sufficiently small
+clopen pieces. Each piece has positive distance from the union of the
+others, if any. Take open neighborhoods of thickness at most one and
+less than one third of each relevant separation, with closures inside
+the chosen charts.
+This gives the required local finiteness and separation.
+
+In each patch we shall insert an interval at every site carrying
+both blocker colors. We keep one color only at the top, the other
+only at the bottom, and all remaining entries along the whole
+interval. To obtain a plane again we use a function monotone on
+vertical lines. Its graph, completed across the jumps, gives the
+space for the intervals.
+
+\begin{lemma}[Wall blow-up]\label{lem:carrier-wall}
+Let $P$ be a bounded open patch in the plane, and $B,D$ nonempty
+compact sets in a neighborhood of $\overline P$. Suppose that any
+$b\in B$ and $d\in D$ on a common vertical line coincide.
+One can replace each point of $B\cap D$ in $P$ by an interval, keeping
+the patch homeomorphic to $P$ and the collapse uniformly approximable
+by homeomorphisms fixed at the frontier. The lifts of $B$ and $D$
+obtained by retaining only the top and bottom endpoints, respectively,
+over their intersection are disjoint and relatively closed.
+\end{lemma}
+
+\begin{proof}
+Let $e$ be the upward unit vector. Form the closed sets
+\[
+ U=B+[0,\infty)e,\qquad V=D-[0,\infty)e.
+\]
+By the hypothesis, $U\cap V=B\cap D$. Use the graph over $P$ of
+\[
+ s(p)=\frac{\operatorname{dist}(p,V)-\operatorname{dist}(p,U)}
+             {\operatorname{dist}(p,V)+\operatorname{dist}(p,U)}
+\]
+off this intersection and insert the whole interval $[-1,1]$ over
+each point of the intersection. The resulting graph is relatively
+closed in $P\times[-1,1]$. Along an upward vertical line the distance
+to $V$ is nondecreasing and the distance to $U$ nonincreasing, by
+translation of the two sets. Thus $s$ is nondecreasing. On a line
+through an inserted interval it is exactly $-1$ below the interval and
+$+1$ above. The asserted lifts are closed since they are given by
+$p\in B$, $s=1$ and $p\in D$, $s=-1$, respectively.
+
+To identify the graph with the patch, set
+$h(p)=\tfrac12\operatorname{dist}(p,P^c)$ and use the maps
+\[
+  F_t(p,s)=p+t h(p)s e,\qquad 0<t\le 1.
+\]
+Consider two graph points $(p_i,s_i)$ over a vertical line, with
+original heights $z_2>z_1$. Write $h_i=h(p_i)$. By monotonicity of
+$s$, the bound $|s|\le1$, and the Lipschitz constant $1/2$ of $h$,
+\[
+ h_2s_2-h_1s_1=h_2(s_2-s_1)+(h_2-h_1)s_1
+     \ge -\tfrac12(z_2-z_1).
+\]
+Thus the image heights increase by at least
+$(1-t/2)(z_2-z_1)$. Points of an
+inserted interval are also strictly ordered. Each component interval
+of the vertical slice of $P$ is therefore covered exactly once. Indeed
+the displacement vanishes at its ends and the inserted interval fills
+the only possible jump. The inverse is continuous by closedness of the
+graph and compactness of $[-1,1]$, since points approaching the frontier
+have displacement tending to zero and cannot map to a limit in $P$.
+Using $F_1$ as the identification, the homeomorphisms $F_t F_1^{-1}$
+extend by the identity outside $P$ and converge uniformly to the
+collapse, with error at most $t\sup h$.
+\end{proof}
+
+For $B,D$ in Lemma~\ref{lem:carrier-wall} use the sites carrying
+$b,d$, respectively, in the palettes already assigned, restricted
+to a compact neighborhood of the closed patch in the separation
+chart. These sets are compact by closed presence and compactness
+of the tokens over bounded regions. In particular the open collar
+contributes neither color. In the patch the intersection is exactly
+the compact set of sites to resolve, and the choice of separated
+patches excludes such sites on the frontier.
+
+On each inserted interval retain $b$ only at the top and $d$ only at
+the bottom. Keep every other entry over the entire interval. At
+least one such entry remains, even on a boundary arc, where the
+exterior arc color survives. Elsewhere pull back the palettes
+unchanged. Closedness of the two lifts gives closed presence in
+the patch, and no entry is deleted at its frontier, where the
+collapse extends by the identity. Each retained token still has
+the projected point as a position. The wall operation is a
+homeomorphism off the sites being resolved, so it preserves the
+ordinary map neighborhoods of the wheel center disks.
+
+\subsection{The resulting palettes}\label{sub:carrier-properties}
+
+Call a site \emph{tidy} if some neighborhood uses only finitely many
+tokens. We collect the properties of the fixed plane just constructed.
+
+\begin{proposition}[Carrier properties]\label{prop:carrier-properties}
+The carrier has the proper projection and closed presence specified
+above. Its palettes satisfy the following assertions.
+\begin{enumerate}
+\item Each palette contains one to three tokens. Every pair is joined
+by a post-edge. Two distinct tokens of the same color are joined by
+an AA step which, if there is a third token, has its color as a
+companion.
+\item Each wheel center token occupies a closed disk with the ordinary
+map and spoke order of Section~\ref{sub:carrier-corners}.
+\item Every tricolor palette projects to an exposed legal triple at
+a point outside all shape interiors.
+\item Around each non-tidy site there is a neighborhood throughout
+which all tokens have original occurrences at their projections.
+The colors of the palette at the site form a live set at its
+projection. Among non-tidy sites the
+projection is injective away from points of type $\mathrm S$ and crowns.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The collar and corner assertions were checked in
+Sections~\ref{sub:carrier-collars} and~\ref{sub:carrier-corners}.
+On the exterior all palettes are now live. At an $\mathrm S$ point we have
+removed at least one member of the only blocker. Elsewhere on the
+exterior the physical palette was already live. On an open boundary
+arc at least the center was erased, and in the $\mathrm S$ case we have also
+removed a blocker color. Thus no tricolor palette remains over an arc
+interior. Every narrow arc is a boundary arc of a retained shape or
+lies strictly inside a wheel, so the exterior tricolor palettes are
+exposed as well.
+
+The closed fill regions together with their attached closed sectors
+in the corner disks form a locally finite union of closed sets
+consisting of tidy sites. At the ends of a fill sector on the rim,
+this uses the constant exterior token in the adjacent wedge. All
+non-original entries are confined to this closed union. Positive-depth
+collar sites and corner disk interiors are tidy too. Thus a non-tidy
+site is exterior or lies on a rim outside the fill sectors, where it
+has at most a consecutive pair and hence a live palette. The only
+remaining possible multiple projections among such sites are those
+over $\mathrm S$ points and crowns.
+\end{proof}
+
+\subsection{Confining conflicts to dust}\label{sub:carrier-dust}
+
+We cannot simply take the full preimage of a dust set under the
+projection, since a single point can lift to a whole interval.
+For the exceptional ends of Section~\ref{sec:sanctuary}, the crucial
+restriction is that the site must still carry the pair defining the
+joint.
+
+\begin{lemma}[Dust Conflict Rule]\label{lem:carrier-dust}
+There is a fixed closed dust set $Z$ on the carrier, disjoint from
+the preimages of crowns and from the loci of AA steps and wheel center
+tokens. Each of its sites has a neighborhood with only original
+occurrences and no repeated color in any palette.
+For every open $N\supset Z$ and every allowed tolerance, the clopen
+comparison $b$ of the Synchronization Lemma~\ref{lem:sanctuary-sync}
+can be chosen so that, apart from opposite
+spokes, both of the following hold.
+\begin{enumerate}
+\item A conflict between an edge of a carrier palette and any post-edge
+of the same distinct-color pair requires the carrier site to be in $N$.
+\item Edges of two tricolor carrier palettes with the same triple of
+colors cannot conflict.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $Z$ consist of exterior sites carrying a pair for which their
+projection is an exceptional end. Exceptional ends form closed dust
+disjoint from crowns by Lemma~\ref{lem:sanctuary-dust}. Away from
+crown projections the exterior sites are relatively closed, since
+the zero-depth edges of the collars belong to the exterior. In a convergent sequence in $Z$ we can pass to a subsequence
+with the same color pair. Closed presence and compactness of tokens
+over compact regions then retain that pair at the limit, so $Z$
+is closed. At an $\mathrm S$ point only the two endpoints of the inserted interval
+can belong to $Z$. In its interior the remaining colors are contained
+in the pair $K$ complementary to the blocker in the physical palette,
+and $K$ cannot participate in a joint by Lemma~\ref{lem:sanctuary-joints}.
+Hence every fiber on $Z$ is finite. A continuum in $Z$ projects to a
+point and must itself be a point. The asserted neighborhood properties
+follow since these exterior sites avoid the closed fill regions and
+corner disks.
+
+For a pair of distinct colors in a carrier palette, use the special
+post-edge supplied by the construction whenever it supplies one.
+Otherwise the site is exterior and the pair gives an exterior live
+edge at its projection. The comparison depends only on the endpoint
+tokens, and a spoke cannot also have an exterior realization since its
+wheel center token has no exterior occurrence.
+
+Around each exceptional joint choose a neighborhood in the space of
+pairs of live edges of the given color pair. For either end separately
+we can require that every exterior site projecting to that end and
+carrying the specified pair lie in $N$. Otherwise, by properness and
+closed presence, a sequence approaching the joint would yield a
+limiting exterior site outside $N$ carrying that pair, hence in $Z$.
+We can also exclude two such exterior sites having tricolor palettes
+with the same triple of colors. Indeed,
+passing to a subsequence with fixed colors would give a live triple
+at both ends of the limiting joint, contrary to
+Lemma~\ref{lem:sanctuary-joints}. These limit arguments take place away
+from crown projections. Use the union of the neighborhoods and their
+transposes as the sanctuary. The Synchronization Lemma then gives
+both conclusions, since conflicts involving special edges are already
+governed by the Post Rule~\ref{lem:surgery-post}.
+\end{proof}
+
+Thus the carrier and $Z$ are fixed before any sampling scale or
+tolerance is chosen. In Section~\ref{sec:tiles} we will choose small
+patches around $Z$ and then choose the comparison. Apart from
+opposite spokes, a conflict with a fixed test edge will require a
+site in one of those patches, while matching tricolor palettes will
+agree even inside the patches.

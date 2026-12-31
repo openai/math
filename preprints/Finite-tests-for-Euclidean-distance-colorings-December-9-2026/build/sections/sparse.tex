@@ -1,0 +1,335 @@
+\section{Sparse approximation in Cartesian powers}\label{sec:sparse}
+
+We want finite tests as in Corollary~\ref{cor:targets} with arbitrarily
+large girth and a degree bound independent of the girth. Recall that
+$\rho_T(H)$ is the largest fraction of vertices on which one can define
+a partial homomorphism to $T$, that is, a homomorphism from the
+subgraph induced by its domain. For $T=K_k$ this is the maximum
+$k$-colorable fraction.
+
+We begin by making many overlapping copies of the test graph $H$.
+In this section $d$ counts the factors in the Cartesian power
+$H^{\square d}$. Its vertices are the tuples in $V(H)^d$. Two tuples
+are adjacent if they differ in exactly one coordinate and there by
+an edge of $H$. Fixing all but one coordinate gives a \emph{fiber}
+isomorphic to $H$. Restricting a partial homomorphism to the fibers
+in any one direction shows that it covers at most a fraction
+$\rho_T(H)$ of the power.
+
+Tomon~\cite[Section~5, Theorem~5.2]{Tomon} used Cartesian powers,
+graph containers and random sampling to preserve chromatic number at
+arbitrarily large girth. His proof samples with probability $d^{-3/4}$
+and allows a positive fraction of deletions. We use probability $C/d$
+so that a retained vertex has bounded expected degree. At this rate a
+given fiber survives even in part with probability at most
+$C|V(H)|/d$. Our main task is to show that the fraction of the sample
+covered by a partial homomorphism is still at most $\rho_T(H)$ up to
+a small error. A count of
+cycles uniform in their length will then let us take $d$ linear in the
+required girth.
+
+We will need the same sample to work for several targets and several
+spanning subgraphs of $H$. In Section~\ref{sec:geometry} these subgraphs
+correspond to testing different sets of distances on the same points.
+We also allow further vertex deletions to make room for a grid cut
+in that section.
+
+\begin{lemma}[Sparse approximation]\label{lem:sparse-approx}
+Let $H$ be a nonempty finite simple graph and let
+$(H_i,T_i)_{i\in\mathcal I}$ be a finite family in which each $H_i$
+is a spanning subgraph of $H$ and each $T_i$ is a nonempty finite
+undirected graph, possibly with loops. Fix $0<\eta<1$.
+There are constants $L,B$ depending only on these data such that
+for every integer $g\ge3$ some $1\le d\le Lg$ and some nonempty
+induced subgraph $J$ of $H^{\square d}$ satisfy
+\[
+ \operatorname{girth}(J)\ge g,\qquad \Delta(J)\le B.
+\]
+For every induced subgraph $J'$ obtained from $J$ by deleting at most
+an $\eta/8$ fraction of its vertices,
+\[
+ \rho_{T_i}\bigl(H_i^{\square d}[V(J')]\bigr)\le \rho_{T_i}(H_i)+\eta
+ \qquad (i\in\mathcal I).
+\]
+\end{lemma}
+
+\begin{proof}
+A single vertex suffices if $H$ has no edges or $\mathcal I$ is empty.
+Otherwise write $m=|V(H)|$, $\Delta=\Delta(H)$,
+$b=\max_i|V(T_i)|$ and $\varepsilon=\eta/20$.
+Put $G=H^{\square d}$, $G_i=H_i^{\square d}$ and $n=m^d$.
+
+\medskip\noindent
+\textbf{Counting conflicts in fibers.}
+Fix $i\in\mathcal I$ and put $r=\rho_{T_i}(H_i)$.
+Label a set $W\subseteq V(G)$ arbitrarily by vertices of $T_i$.
+An edge of $G_i[W]$ is a \emph{conflict} if the labels at its endpoints
+are nonadjacent in $T_i$. Write $q$ for the number of conflicts.
+
+We adapt the fiber count of Tomon~\cite[Claim~5.3]{Tomon}.
+In a fiber $F$ of $G_i$ with $q_F$ conflicts, delete one endpoint of
+each conflict. The remaining labels give a partial homomorphism
+from $H_i$ to $T_i$, so $|W\cap F|\le mr+q_F$.
+There are $dn/m$ fibers. Each vertex belongs to $d$ fibers and each
+edge to just one (Figure~\ref{fig:sparse-fibers}). Summing gives
+\begin{equation}\label{eq:sparse-conflicts}
+                        d|W|\le dnr+q .
+\end{equation}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  x=1.33cm,y=1.02cm,
+  allowed/.style={draw=teal,line width=.95pt},
+  conflict/.style={draw=rust,line width=1.35pt,densely dashed},
+  marked/.style={circle,draw=navy,fill=mist,inner sep=0pt,
+    minimum size=15pt,font=\small\bfseries,text=navy}]
+  \foreach \offset/\titletext in {0/Row fibers,5.6/Column fibers}{
+    \begin{scope}[xshift=\offset cm]
+    \node[font=\small\bfseries,text=navy] at (1,2.93) {\titletext};
+    \ifdim\offset pt=0pt
+      \draw[allowed] (0,2)--(1,2)--(2,2) (1,0)--(2,0);
+      \draw[conflict] (0,0)--(1,0) (0,2) to[bend left=28] (2,2);
+      \draw[allowed] (0,1) to[bend left=28] (2,1)
+                     (0,0) to[bend left=28] (2,0);
+    \else
+      \draw[allowed] (0,2)--(0,1)--(0,0) (2,1)--(2,0);
+      \draw[conflict] (2,2)--(2,1) (0,2) to[bend right=35] (0,0);
+      \draw[allowed] (1,2) to[bend right=35] (1,0)
+                     (2,2) to[bend right=35] (2,0);
+    \fi
+    \foreach \xx/\yy/\val in {0/2/0,1/2/1,2/2/0,0/1/1,2/1/0,0/0/0,1/0/0,2/0/1}
+      \node[marked] at (\xx,\yy) {\val};
+    \draw[ink!45,densely dotted] (1,1) circle[radius=7.5pt];
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{The fiber count for a partial labeling of $K_3^{\square 2}$
+with target $K_2$. The labeled set $W$ omits the center. Each vertex
+of $W$ is counted in both panels, each conflict (dashed) in just one.
+The four fibers avoiding the center have one conflict each and the
+other two have none. Each fiber retains at most $mr=2$ labeled vertices after
+deleting one endpoint of each conflict, giving $2\cdot8=6\cdot2+4$.}
+\label{fig:sparse-fibers}
+\end{figure}
+
+\medskip\noindent
+\textbf{Containers for partial homomorphisms.}
+For a partial homomorphism we have $q=0$, giving the bound $|W|\le rn$
+in the full power. To control all such domains after sampling, we will
+enclose each in a set with a short description. To bound the size
+of an enclosing set by slightly more than $rn$, it suffices by
+\eqref{eq:sparse-conflicts} to find \emph{one} labeling of that set
+with few conflicts.
+
+Form a graph on $V(G)\times V(T_i)$ by joining $(x,t)$ to $(y,u)$
+when $xy$ is an edge of $G_i$ and $tu$ is not an edge of $T_i$.
+Each partial homomorphism from $G_i$ to $T_i$ gives an independent
+set $I$ of pairs with distinct first coordinates. A general
+independent set may have several labels at one vertex.
+
+Apply the greedy container algorithm described by Tomon~\cite[Algorithm~1]{Tomon}.
+While the remaining graph has maximum degree at least $\varepsilon d$,
+choose a vertex of maximum degree, breaking ties by a fixed ordering.
+If it belongs to $I$, record it and remove it and all its remaining
+neighbors. Otherwise remove just that vertex. The set $S$ of recorded
+pairs, called the fingerprint, satisfies
+\[
+ |S|\le an/d,\qquad a=b/\varepsilon,
+\]
+since each recording removes at least $\varepsilon d$ vertices.
+Each queried pair belongs to $I$ precisely when we record it, so
+testing membership in $S$ reproduces all decisions. Thus $S$ determines
+the container consisting of $S$ and the pairs remaining at termination.
+It contains $I$ by independence, and its induced maximum degree is
+less than $\varepsilon d$ since the recorded pairs are isolated in it.
+
+Let $A=A(S)$ be the projection of the container onto $V(G)$.
+It contains the domain of the partial homomorphism. For each point of
+$A$ choose any one of its labels in the container. The conflicts are
+exactly the edges induced by the $|A|$ chosen pairs, so
+$q\le\varepsilon d|A|/2\le\varepsilon dn/2$.
+By \eqref{eq:sparse-conflicts},
+\[
+ |A|\le (r+\varepsilon/2)n .
+\]
+
+\medskip\noindent
+\textbf{Sampling at inverse degree.}
+Retain each vertex of $G$ independently with probability $p$,
+giving a set $X$. We first assume only $p\ge C/d$ for a sufficiently
+large constant $C$, with $d>C$.
+Counting all sets of at most $an/d$ labeled vertices would cost a
+factor $\log d$ in the exponent, too much when $p=C/d$.
+Instead we weight each fingerprint by the probability that the sample
+contains its projection, as in
+Saxton and Thomason~\cite[Lemma~10.3]{SaxtonThomason}
+and Tomon~\cite[pp.~19 and~28]{Tomon}.
+
+Fix the family of possible fingerprints using all partial homomorphisms
+on $G_i$ before sampling. For each such $S$ of size $s$, its $s$ first
+coordinates are distinct. Write $E_S$ for the event that all of them
+lie in $X$. We have $\mathbb P(E_S)=p^s$.
+Any partial homomorphism on $G_i[X]$ is one on $G_i$ with the same
+domain. If its domain has more than $(r+2\varepsilon)np$ points,
+then for its fingerprint $S$ both $E_S$ and
+$|A(S)\cap X|>(r+2\varepsilon)np$ hold.
+
+Conditional on $E_S$, all other vertices are sampled independently.
+Take $C\ge 2a/\varepsilon$, so $s\le\varepsilon np/2$. Then
+\[
+ \mathbb E\bigl[|A(S)\cap X|\mid E_S\bigr]
+ \le s+p|A(S)|\le (r+\varepsilon)np .
+\]
+The conditional probability of exceeding $(r+2\varepsilon)np$ is at
+most $\exp(-\varepsilon^2np/4)$. Indeed, the random part $Z$ is a sum
+of independent Bernoulli variables with mean $\mu\le np$, and for
+$0\le u\le1$,
+\[
+ \mathbb E e^{u(Z-\mu)}
+ \le \exp\bigl(\mu(e^u-1-u)\bigr)\le \exp(np u^2).
+\]
+Applying Markov's inequality with $u=\varepsilon/2$ and multiplying
+by $\mathbb P(E_S)$ gives
+\[
+ \mathbb P\bigl(E_S\ \text{and}\ |A(S)\cap X|>(r+2\varepsilon)np\bigr)
+ \le p^s\exp(-\varepsilon^2np/4).
+\]
+
+To specify $S$ we choose $s$ points and one of at most $b$ labels per
+point. For $0<t<1$ we have $t^{s-an/d}\ge1$ throughout the sum, so
+the total weight is at most
+\[
+ \sum_{s\le an/d}\binom ns(bp)^s
+ \le t^{-an/d}(1+bpt)^n
+ \le \exp\!\left(np\left[\frac aC\log(1/t)+bt\right]\right).
+\]
+Take $t=\varepsilon^2/(16b)$ and increase $C$ so that
+$(a/C)\log(1/t)\le\varepsilon^2/16$. For all $p\ge C/d$ the union bound
+over fingerprints and indices gives the following simultaneous bound
+with failure probability at most $|\mathcal I|\exp(-\varepsilon^2np/8)$.
+For each $i\in\mathcal I$, every partial homomorphism $f$ from $G_i[X]$
+to $T_i$ satisfies
+\[
+ |\operatorname{dom} f|\le\bigl(\rho_{T_i}(H_i)+2\varepsilon\bigr)np .
+\]
+Since $m\ge2$, we have $np\to\infty$ as $d\to\infty$. Thus this
+conclusion and the bound $|X|\ge(1-\varepsilon)np$ hold together
+with probability tending to one, the latter by Chebyshev's inequality.
+
+\medskip\noindent
+\textbf{Short cycles and high degrees.}
+Now set $p=C/d$ and take $d=Lg$ with $L$ a large positive integer.
+As in Tomon~\cite[Claim~5.5]{Tomon}, every coordinate changed by a
+closed walk must change at least twice.
+For $3\le\ell<g$ the number of simple cycles of length $\ell$ in $G$
+is therefore at most
+\[
+ n\Delta^\ell\sum_{j=1}^{\lfloor\ell/2\rfloor}\binom dj j^\ell
+ \le n\Delta^\ell\ell(ed\ell)^{\ell/2}.
+\]
+The first bound chooses a starting point, an unordered set of $j$
+coordinates, and at each step a coordinate and a neighbor in $H$.
+Keeping the factorial saving in $\binom dj$ gives the second bound,
+since
+$\binom dj j^\ell\le(ed)^j\ell^{\ell-j}\le(ed\ell)^{\ell/2}$
+for $j\le\ell/2$ and $\ell\le d$.
+Each simple cycle survives with probability $p^\ell$.
+Putting $M=e\Delta^2C^2$, the expected number of surviving cycles
+of length less than $g$, divided by $np$, is at most
+\[
+ \frac dC\sum_{3\le\ell<g}\ell (M\ell/d)^{\ell/2}
+ \le \frac MC\sum_{\ell\ge3}\ell^2(M/L)^{\ell/2-1}.
+\]
+In the last step we took out one factor $M\ell/d$ to cancel the
+leading $d$ and used $\ell/d\le1/L$ for the remaining power.
+The series tends to zero as $L\to\infty$, so we can make the bound
+less than $\varepsilon/8$.
+
+Conditional on a vertex lying in $X$, its expected degree in $G[X]$
+is at most $p d\Delta=C\Delta$. Thus the expected number of vertices
+of degree greater than $B$ in $G[X]$ is at most $np C\Delta/B$,
+less than $\varepsilon np/8$ for large $B$.
+
+By Markov's inequality, with probability at least $3/4$ we can remove
+all those vertices and one vertex of each short cycle at a total
+cost of at most $\varepsilon np$ vertices. Increase $L$ so that for
+every $g\ge3$ the two sampling conclusions hold jointly with probability
+greater than $3/4$. Choose an outcome satisfying all three conditions
+and let $J$ be the induced graph after the removals. It has at least
+$(1-2\varepsilon)np$ vertices. For each $J'$ as in the statement,
+a partial homomorphism on $G_i[V(J')]$ is still a partial homomorphism
+on $G_i[X]$. Consequently
+\[
+ \rho_{T_i}(G_i[V(J')])\le
+ \frac{\rho_{T_i}(H_i)+2\varepsilon}{(1-2\varepsilon)(1-\eta/8)}
+ \le \rho_{T_i}(H_i)+\eta .
+\]
+Indeed, the denominator $D$ satisfies $1-D\le9\eta/40$ and
+$D\ge31/40$. Since $\rho_{T_i}(H_i)\le1$, the excess over
+$\rho_{T_i}(H_i)$ is at most $(1-D+\eta/10)/D\le13\eta/31$.
+\end{proof}
+
+How sparse can the sample be if we want to recover the optimal
+fraction for the full power? For fixed $H$ and $T$ put
+\[
+ r_k=\rho_T(H^{\square k}),\qquad r_*=\inf_{k\ge1}r_k .
+\]
+Restricting a partial homomorphism to each slice with the last
+coordinate fixed gives $r_{k+1}\le r_k$. Thus $r_*$ is the limiting
+fraction, and $r_*<1$ precisely when some power fails to map to $T$.
+In this case the next result shows that $1/d$ is the correct order of
+the sampling probability for sufficiently small fixed error.
+
+\begin{corollary}\label{cor:sparse-sampling}
+Let $H$ be a finite simple graph with at least one edge and $T$ a
+nonempty finite undirected graph, possibly with loops. Sample the
+vertices of $H^{\square d}$ independently with probability $p=p(d)$
+to form $X$. For each $\zeta>0$ there is a constant $C_0$ such that
+if $p\ge C_0/d$, then with probability tending to one as $d\to\infty$,
+\[
+ X\ne\varnothing,\qquad
+ \bigl|\rho_T(H^{\square d}[X])-r_*\bigr|\le\zeta .
+\]
+If $p=o(1/d)$ and $|V(H)|^dp\to\infty$, then for every $\zeta>0$
+the sample is nonempty and $\rho_T(H^{\square d}[X])\ge 1-\zeta$
+with probability tending to one.
+\end{corollary}
+
+\begin{proof}
+Write $m=|V(H)|$ and $n=m^d$. The sampling bound uses the optimal
+fraction for the base graph. To bring this close to $r_*$, we use a
+power of $H$ as the base. Choose $k$ with $r_k<r_*+\zeta/2$ and
+$0<\varepsilon<\min\{1/20,\zeta/10\}$. Write $d=uk+j$ with
+$0\le j<k$. Fixing the last $j$ coordinates partitions the power
+into $m^j$ copies of $(H^{\square k})^{\square u}$.
+Apply the sampling estimates in the proof of Lemma~\ref{lem:sparse-approx}
+to each copy with base graph $H^{\square k}$ and target $T$.
+Before any deletions, those estimates require only that $up$ be
+sufficiently large.
+For large $d$ we have $up\ge C_0/(2k)$, and each copy has expected
+sample size $m^{ku}p\to\infty$.
+Thus for sufficiently large $C_0$, with probability tending to one
+all $m^j\le m^{k-1}$ samples are nonempty and within each sample
+every partial homomorphism covers at most a fraction
+\[
+ (r_k+2\varepsilon)/(1-\varepsilon)<r_*+\zeta
+\]
+of its vertices. Restricting to these copies gives the same upper
+bound on the entire sample. For the lower bound, intersect $X$ with
+a fixed optimal domain in the full power. The two counts of sampled
+vertices in this domain and in the whole power have means $r_dnp$
+and $np$, respectively, and variances at most $np$. Since $r_d\ge r_*$
+and $np\to\infty$, Chebyshev's inequality shows that after division by
+$np$ the two counts differ from $r_d$ and $1$, respectively, by
+quantities tending to zero in probability. Their ratio gives the
+required lower bound.
+
+Finally suppose $p=o(1/d)$ and $np\to\infty$. The expected number
+of sampled edges is at most $np^2d\Delta(H)/2=o(np)$. By Markov's
+inequality, with probability tending to one there are at most
+$\zeta np/2$ such edges. Also $|X|\ge np/2$ with probability tending
+to one. Deleting one endpoint of each sampled edge then leaves an
+independent set of size at least $(1-\zeta)|X|$. Its vertices can
+all map to any one vertex of $T$.
+\end{proof}

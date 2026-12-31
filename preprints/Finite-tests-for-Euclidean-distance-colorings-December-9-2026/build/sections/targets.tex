@@ -1,0 +1,499 @@
+\section{Finite tests and optimal measurable labelings}\label{sec:targets}
+
+Consider a random independent set in the unit-distance graph on
+$F^2$, with law invariant under translations and rotations. At the
+ends of a unit edge the two membership indicators have product zero.
+By Lemma~\ref{lem:projection}, for each fixed unit segment in the
+real plane the projected membership probabilities also have product
+zero almost surely. This suggests keeping the points of positive
+membership probability, as in Gal\'an's argument using the reverse
+Fatou lemma for algebraic distances \cite[proof of Theorem~13]{GalanFD}.
+
+Two issues arise. First, a null set of samples for each fixed
+segment does not give a single sample that works for every segment.
+We will use countably many displacements and pass to density points.
+Second, we want to choose a label of greatest reward from a compact
+space of labels. An individual label can have probability zero even
+when it belongs to the support. What matters is that every open
+neighborhood of a chosen label has positive probability.
+
+\subsection{The finite optimization problem}
+
+Let $M$ be a nonempty compact metric space of labels. For each $r>0$
+let $R_r\subset M^2$ be a closed relation. A labeling $c$ must satisfy
+\[
+ (c(x),c(y))\in R_{|x-y|}
+ \qquad\text{for every ordered pair of distinct labeled points }x,y.
+\]
+Thus we test both orders, even if $R_r$ is asymmetric.
+A point may be left vacant. We record a vacancy by an isolated symbol
+$*$ and put $N=M\sqcup\{*\}$. All pairs involving $*$ are allowed.
+Let $w\colon M\to[0,\infty)$ be continuous and set $w(*)=0$.
+For instance, $w\equiv 1$ on $M$ counts the points that receive a label.
+
+We record separately for each open rectangle $U\times V\subset M^2$
+the lengths at which it is forbidden. Put
+\[
+ D(U,V)=\{r>0:(U\times V)\cap R_r=\varnothing\}.
+\]
+We call a labeling \emph{admissible for the closures} if
+\begin{equation}\label{eq:targets-closure}
+ |x-y|\in\overline{D(U,V)}_{+}
+ \quad\Longrightarrow\quad
+ (c(x),c(y))\notin U\times V
+\end{equation}
+for all such $U,V$, where the closure is relative to $(0,\infty)$.
+It suffices to test a countable base $\mathcal U$ for $M$, since
+shrinking a rectangle enlarges its forbidden set. Any
+pair outside $R_r$ belongs to an open rectangle disjoint from $R_r$
+by closedness. Thus \eqref{eq:targets-closure} implies all the
+original constraints. We assume no regularity in $r$.
+
+Choose a countable set $S\subset(0,\infty)$ such that $S\cap D(U,V)$
+is dense in $D(U,V)$ for every $U,V\in\mathcal U$. One may simply
+take the union of countably many countable dense lists. Let $F\subset\mathbb R$
+be a countable subfield containing $S$ and closed under positive square
+roots. For finite nonempty $P\subset F^2$ define
+\[
+ m(P)=\max_c\frac{1}{|P|}\sum_{x\in P}w(c(x)),
+\]
+where $c\colon P\to N$ need only satisfy the constraints at lengths
+in $S$. The maximum exists by compactness. On the plane we use the
+upper Banach average
+\[
+ \overline M(f)=\limsup_{L\to\infty}\ \sup_{t\in\mathbb R^2}
+       \frac{1}{L^2}\int_{t+Q_L}f(x)\,dx .
+\]
+
+\begin{theorem}[Finite tests for compact labels]\label{thm:targets-reward}
+Let $M$ be nonempty compact metric, $R_r$ closed for each $r>0$ and $w$
+continuous and nonnegative, with the vacancy convention above.
+Choose $S$ and $F$ as above. For every sequence of F\o lner rectangles
+$X_n\times Y_n$ on $E=F[i]$,
+\begin{equation}\label{eq:targets-reward}
+ \max_{c}\overline M(w\circ c)
+   = \inf_{\substack{\varnothing\ne P\subset F^2\\ |P|<\infty}}m(P)
+   = \lim_{n\to\infty}m(X_n).
+\end{equation}
+The maximum ranges over Lebesgue measurable labelings of the plane
+with vacancies satisfying the original constraints at all distances.
+There is a Borel labeling $c$ admissible for the closures for which
+the centered averages
+\[
+ \frac{1}{L^2}\int_{Q_L}w(c(x))\,dx
+\]
+converge to the common value as $L\to\infty$.
+
+For $w\equiv1$ on $M$, the common value is one if and only if
+$F^2$ admits a labeling without vacancies satisfying the constraints
+at lengths in $S$. This is equivalent both to an unrestricted labeling
+of the whole plane satisfying the original constraints and to a Lebesgue
+measurable labeling of the whole plane satisfying
+\eqref{eq:targets-closure}, in each case without vacancies.
+\end{theorem}
+
+\subsection{Reduction to an invariant law}
+
+Let $\alpha=\inf_P m(P)$. Every measurable labeling $c$ of the plane
+satisfying the original constraints has upper Banach reward at most
+$\alpha$. Indeed, fix a finite test $P\subset F^2$ and choose $R$
+with $P\subset Q_R$. Integrating on translates of $P$ gives
+\[
+ |P|\int_{t+Q_L}w(c(x))\,dx
+ \le \int_{t+Q_{L+R}}\sum_{y\in P}w(c(x+y))\,dx
+ \le (L+R)^2 |P|\,m(P).
+\]
+For the first inequality use $t+Q_L-y\subset t+Q_{L+R}$ for every
+$y\in P$ and nonnegativity. For the second, each translate satisfies
+the finite test. Dividing by $|P|L^2$ and letting $L\to\infty$
+gives the bound by $m(P)$ uniformly in $t$.
+
+For the reverse inequality take $E=F[i]$, so $\rho$ is the identity.
+Choose a maximizer on each $X_n$ and put $*$ elsewhere in $E$.
+All translates and rotations of this labeling in $E\rtimes K$
+satisfy the constraints at lengths in $S$. Along a subsequence
+realizing $\limsup_n m(X_n)$ take a further subsequence on which
+the empirical laws of Lemma~\ref{lem:rectangles} converge.
+Their invariant limit $\mu$ obeys the same constraints, since each
+is closed. By the exact origin marginal and continuity of $w$,
+\begin{equation}\label{eq:targets-limit}
+ \int w\,d\mu_0=\limsup_n m(X_n).
+\end{equation}
+For each $U,V\in\mathcal U$ we have in particular
+\[
+ \mu_{0,(r,0)}(U\times V)=0\qquad(r\in S\cap D(U,V)).
+\]
+
+It remains to turn these zeros into an admissible labeling with
+centered reward limit at least $\int w\,d\mu_0$. We need
+two ingredients. Density points will enforce the constraints at
+all pairs, and averaging on centered squares will let us select a
+sample of sufficiently high reward. For unit reward, even a set of
+upper Banach density one can have large gaps. Full occupancy will
+instead follow from the absence of vacancies almost surely at the
+origin of the limiting law.
+
+\subsection{From null tests to exact constraints}
+
+The density-point argument in
+\cite[Lemma~4.3 and the proof of Theorem~1.3]{Transfer} gives a
+proper coloring on a conull set. Davies~\cite[Appendix~B, Lemma~B.1]{Davies}
+shows how to complete such a coloring measurably for distance graphs
+in any dimension. We give a version for compact labels and prescribed
+pairs.
+For a measurable map $g\colon\mathbb R^d\to N$ we say that $a$ is
+its \emph{density value} at $x$ if $g^{-1}(U)$ has density one at $x$
+for every open neighborhood $U$ of $a$. For a finite palette this
+just means that $x$ is a density-one point of the class of $a$.
+
+\begin{lemma}[Repair at density points]\label{lem:repair}
+Let $N$ be any nonempty compact metric space and let
+$g\colon\mathbb R^d\to N$ be Lebesgue measurable.
+For each of countably many open rectangles $U_j\times V_j\subset N^2$
+let $Z_j$ be a countable set of nonzero vectors in $\mathbb R^d$. Suppose
+that for every $j$ and every $z\in Z_j$,
+\[
+ (g(t),g(t+z))\notin U_j\times V_j
+ \qquad\text{for almost every }t.
+\]
+On the conull set $A$ where the density value $b(x)$ exists,
+\[
+ (b(x),b(y))\notin U_j\times V_j
+ \qquad (x,y\in A,\ x\ne y,\ y-x\in\overline{Z_j}).
+\]
+The labeling $b$ extends to a Lebesgue measurable map
+$\widetilde g\colon\mathbb R^d\to N$ agreeing with $g$ almost
+everywhere and satisfying these exclusions on all of $\mathbb R^d$.
+\end{lemma}
+
+\begin{proof}
+Density values are unique by disjoint neighborhoods. Almost every $x$
+has density value $g(x)$ by differentiation applied to the inverse
+images of a countable base.
+
+Suppose $x,y\in A$ are distinct, $b(x)\in U_j$, $b(y)\in V_j$ and
+$y-x\in\overline{Z_j}$. For each $h>0$ choose $z\in Z_j$ with
+$|z-(y-x)|<h$. Among $t\in B(x,h)$ the exceptions to $g(t)\in U_j$
+have volume $o(h^d)$. The exceptions to $g(t+z)\in V_j$ also have
+volume $o(h^d)$, uniformly in the choice of $z$, since
+$B(x,h)+z\subset B(y,2h)$. For small $h$ both memberships therefore
+hold on a set of positive volume, contradicting the test for this $z$.
+
+To extend $b$, impose its values on $A$ as closed conditions in
+$N^{\mathbb R^d}$. Each pair exclusion is closed too, being the
+complement of an open cylinder. To check finite compatibility, fix
+a finite set $P$ of points and choose translations $t_\ell\to0$ with
+$P+t_\ell\subset A$ and
+\[
+ b(x+t_\ell)\longrightarrow b(x)\qquad (x\in P\cap A).
+\]
+Indeed the first condition holds for almost every translation.
+At stage $\ell$ require $|t_\ell|<1/\ell$ and ask that each
+$b(x+t_\ell)$ for $x\in P\cap A$ lie within $1/\ell$ of $b(x)$.
+These finitely many conditions have density one at zero since $b=g$
+almost everywhere. The translated labelings of $P$ obey the
+exclusions, since translation preserves the displacements. A
+subsequential limit in $N^P$ also takes every prescribed value on
+$P\cap A$. Compactness now gives a simultaneous extension. It is
+Lebesgue measurable because it agrees with $g$ almost everywhere.
+\end{proof}
+
+\subsection{Centered averages}
+
+To select a sample whose limiting reward is at least the mean, we
+need convergence of centered averages. We use only stationarity
+of finite-dimensional laws. The argument works for cubes in any
+dimension and requires no ergodicity.
+
+\begin{lemma}\label{lem:targets-centered}
+Let $H(x,\omega)$ be a bounded jointly measurable real field on
+$\mathbb R^d$ with translation-invariant finite-dimensional laws.
+Its averages on $[-L/2,L/2]^d$ converge almost surely as
+$L\to\infty$, and the limit has mean $\mathbb E H(0,\cdot)$.
+\end{lemma}
+
+\begin{proof}
+The integrals over $j+[0,1)^d$, $j\in\mathbb Z^d$, form a stationary
+array. Indeed all joint moments are invariant under shifts by Fubini,
+and boundedness makes the moments determining. We can therefore
+work with the measure-preserving coordinate shifts on the space of
+arrays with this law. Let $A_n^{(i)}$ average over powers $-n,\ldots,n-1$ of the
+$i$th coordinate shift. For bounded $f$ the averages $A_n^{(1)}f$
+converge almost surely by Birkhoff's theorem applied to the shift and
+its inverse \cite[Theorem~2]{TaoDisintegration2008}.
+
+We prove convergence of the simultaneous averages by induction on $d$.
+Write $h=\lim_n A_n^{(1)}f$ and
+$B_n=A_n^{(2)}\cdots A_n^{(d)}$. For $n\ge m$,
+\[
+ \big|B_n A_n^{(1)}f-B_nh\big|
+ \le B_n e_m,\qquad
+ e_m=\sup_{j\ge m}\big|A_j^{(1)}f-h\big|.
+\]
+By induction $B_nh$ and all $B_ne_m$ converge almost surely.
+The limits for $e_m$ decrease to zero since their integrals are
+$\mathbb E e_m\to0$. This proves convergence. Taking $f$ to be the
+entry at the origin gives the cube averages at $L=2n$. The bounded
+field contributes a vanishing relative error between successive
+such cubes. Bounded convergence gives the asserted mean.
+\end{proof}
+
+\subsection{Choosing labels from the projected field}
+
+We now allow the general plane $E=O[i]$ of
+Section~\ref{sec:projection}, so a tested displacement can differ
+from its standard part. For an invariant law $\mu$ on $N^E$ and
+$U,V\in\mathcal U$, put
+\[
+ I(U,V)=\{z\in E:\rho(z)\ne0,\ \mu_{0,z}(U\times V)=0\}.
+\]
+We require that each forbidden length can be approximated by
+standard lengths of displacements with zero pair probability for
+the given rectangle, that is,
+\begin{equation}\label{eq:targets-null}
+ D(U,V)\subseteq\overline{\{|\rho(z)|:z\in I(U,V)\}}_+
+ \qquad(U,V\in\mathcal U).
+\end{equation}
+
+\begin{lemma}\label{lem:targets-selection}
+Suppose \eqref{eq:targets-null} holds and let $p_x$ be the field of
+Lemma~\ref{lem:projection} for $\mu$. There is a Borel labeling of the
+plane with vacancies admissible for the closures whose centered reward
+averages converge to a limit $\beta$ satisfying
+\begin{equation}\label{eq:targets-optimal}
+ \beta\ \ge\ \mathbb E_\mu\!\left[\max_{a\in\operatorname{supp}p_0}w(a)\right]
+ \ \ge\ \int w\,d\mu_0.
+\end{equation}
+If $\mu_0(\{*\})=0$, there is also a Lebesgue measurable labeling
+admissible for the closures with no vacancies and the same limit.
+\end{lemma}
+
+\begin{proof}
+We first maximize the reward pointwise on the support, then use
+the displacement tests to justify this choice.
+
+\paragraph{Selecting a maximizer.}
+For a probability measure $p$ on $N$ choose
+\[
+ s(p)\in\operatorname{supp}p,\qquad
+ w(s(p))=\max_{a\in\operatorname{supp}p}w(a).
+\]
+Here is a direct Borel choice. For each closed $H\subset N$ the test
+$H\cap\operatorname{supp}p\ne\varnothing$ is Borel, since it amounts
+to positivity of $p$ on every open $1/n$-neighborhood of $H$.
+Indeed a closed set missing the compact support has positive
+distance from it.
+Intersecting $H$ with closed superlevel sets of $w$ shows that the
+maximum over $H\cap\operatorname{supp}p$ is Borel as well, with
+value $-\infty$ for the empty set. Fix successive finite closed covers
+of $N$ of mesh tending to zero. At each stage choose the first member
+whose intersection with all previously chosen members still contains
+a maximizer in the support. The nested intersections determine a
+single point. Fix a representative in each nonempty cover member.
+The representatives of the chosen members converge to that point,
+since their distances to it are at most the respective meshes.
+This gives the Borel map $s$.
+
+Put $g(x,\omega)=s(p_x(\omega))$. By Lemma~\ref{lem:projection}
+its reward is a bounded jointly Borel field with stationary
+finite-dimensional laws. By Lemma~\ref{lem:targets-centered} the
+centered reward averages converge almost surely to a variable $W$
+with mean $\mathbb E_\mu w(s(p_0))$. This is the middle term of
+\eqref{eq:targets-optimal}. The second inequality follows by taking
+expectations in $w(s(p_0))\ge\int w\,dp_0$ and using the marginal
+identity.
+
+\paragraph{A common sample for the displacement tests.}
+Fix a countable dense set $\Theta\subset S^1$. For each basis
+rectangle take the countable set of real displacements
+\[
+ Z(U,V)=\{|\rho(z)|u:z\in I(U,V),\ u\in\Theta\}.
+\]
+By \eqref{eq:targets-null} and density of $\Theta$, its closure
+contains every vector of length in $\overline{D(U,V)}_+$.
+For $z\in I(U,V)$, $u\in\Theta$ and $v=|\rho(z)|u$, the projection identity
+gives
+\[
+ \mathbb E_\mu\big[p_x(U)\,p_{x+v}(V)\big]
+ =\mu_{0,z}(U\times V)=0
+ \qquad\text{for every }x.
+\]
+If $g(x,\omega)\in U$ then $p_x(\omega)(U)>0$, and similarly for
+$V$ at $x+v$. By nonnegativity and Fubini, for almost every sample
+the selected pair avoids $U\times V$ for almost every $x$.
+There are only countably many rectangles and tests, so almost every
+sample meets all the hypotheses of Lemma~\ref{lem:repair} at once.
+Its density values satisfy \eqref{eq:targets-closure}.
+
+When $\mu_0(\{*\})=0$, the marginal identity and Fubini give
+$p_x(\{*\})=0$ for almost every $x$ in almost every sample.
+Since $*$ is isolated, it then lies outside the support, so
+$g(x,\omega)\in M$ almost everywhere in such a sample.
+
+Choose one sample satisfying these almost sure conclusions and
+having $\beta=W\ge\mathbb E_\mu W$. Such samples exist since $W$
+cannot be strictly less than its mean almost surely.
+
+\paragraph{Borel partial labeling.}
+Retain the selected label wherever it agrees with its density value
+and put $*$ elsewhere. The retained set is Borel. Indeed, fix a
+countable base of $N$. For each member containing the label at $x$,
+test that the proportion of its inverse image in $B(x,1/n)$ tends
+to one. These averages are Borel functions of $x$ by integration in
+the ball variable. The tests suffice for all radii since the volume
+ratio of successive balls tends to one. All pairs involving a vacancy
+are allowed, and the change on a null set preserves the reward integrals.
+
+\paragraph{Full measurable labeling.}
+When $\mu_0(\{*\})=0$, start again with the selected labels of the
+same sample. Replace any vacancies by a fixed element of $M$. This
+preserves the null tests because each translate of a null set is null.
+Apply Lemma~\ref{lem:repair} with target $M$ to obtain a full
+Lebesgue measurable labeling with the same limit.
+\end{proof}
+
+\subsection{Attainment of the optimum}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:targets-reward}]
+Return to the law $\mu$ on $N^{F[i]}$ in \eqref{eq:targets-limit}.
+For each $U,V\in\mathcal U$, the set $I(U,V)$ contains $(r,0)$
+for every $r\in S\cap D(U,V)$. By our choice of $S$ this gives
+\eqref{eq:targets-null}. Lemma~\ref{lem:targets-selection} yields
+a Borel labeling $c$ admissible for the closures, with centered
+reward limit $\beta$. Combining the selection bound with the
+translation bound gives
+\[
+ \alpha\le\liminf_n m(X_n)\le\limsup_n m(X_n)
+ =\int w\,d\mu_0\le\beta\le\overline M(w\circ c)\le\alpha .
+\]
+Here the first inequality holds by the definition of $\alpha$.
+This proves \eqref{eq:targets-reward} and attainment.
+
+For unit reward on $M$, equality to one gives
+$\mu_0(\{*\})=0$. The last assertion of
+Lemma~\ref{lem:targets-selection} supplies a full measurable labeling
+admissible for the closures. Such a labeling satisfies the original
+constraints. Any full labeling satisfying those constraints restricts
+to a labeling of $F^2$ satisfying the tests at lengths in $S$, which
+in turn makes $m(P)=1$ for every finite test.
+\end{proof}
+
+\begin{corollary}[The reward at an optimum]\label{cor:targets-factor}
+For every invariant law on labelings of $F^2$ obeying the tests at
+lengths in $S$ and having mean reward $\alpha=\inf_P m(P)$, the
+origin reward $w(\omega(0))$ is measurable with respect to the
+continuous factor of Lemma~\ref{lem:projection}. In particular, for unit reward on $M$
+this factor determines whether the origin is occupied.
+\end{corollary}
+
+\begin{proof}
+The law satisfies \eqref{eq:targets-null} with the same vectors
+$z=(r,0)$ as above. In \eqref{eq:targets-optimal} the centered
+limit $\beta$ is at most the optimum $\alpha$, and the last term
+equals $\alpha$. Hence both inequalities are equalities.
+
+Since the maximum of $w$ on the support of $p_0$ dominates its
+mean under $p_0$, equality of their expectations implies that
+$w$ is constant $p_0$-almost everywhere for almost every
+sample. By \eqref{eq:projection-observable} at $x=0$, the integrals
+of $w$ and $w^2$ against $p_0$ are the first two conditional moments
+of the origin reward given the continuous factor. Its conditional
+variance is therefore zero, so the reward agrees almost surely with
+its conditional mean.
+
+In fact, the random limit $W$ in the proof of
+Lemma~\ref{lem:targets-selection} equals $\alpha$ almost surely.
+It has mean $\alpha$, and almost every sample admits the Borel
+repair preserving its integrals, so $W\le\alpha$ almost surely.
+\end{proof}
+
+\subsection{Distance graphs and simultaneous approximation}
+
+For a finite nonempty undirected graph $T$, possibly with loops,
+let $\rho_T(G)$ be the largest fraction of the vertices of a finite
+nonempty graph $G$ inducing a subgraph with a homomorphism to $T$.
+Write $G(P,D)$ for the graph on $P$ with all pairs at distances in
+$D$ as edges. Let $A_T(D)$ be the supremal upper Banach density
+of a measurable set in the plane admitting a measurable homomorphism
+of its distance graph to $T$.
+
+\begin{corollary}\label{cor:targets}
+Let $D\subset(0,\infty)$ be nonempty, $D_0\subset D$ countable
+and dense in $D$, and $F\subset\mathbb R$ a countable subfield
+containing $D_0$ and closed under positive square roots. For every
+sequence $X_n\times Y_n$ of Lemma~\ref{lem:rectangles} on $F[i]$
+and every finite nonempty graph $T$ as above,
+\[
+ A_T(\overline D_+)=A_T(D)
+ =\inf_{\substack{\varnothing\ne P\subset F^2\\ |P|<\infty}}
+       \rho_T(G(P,D_0))
+ =\lim_n\rho_T(G(X_n,D_0)).
+\]
+In particular, for each positive integer $k$,
+\[
+ A_k(\overline D_+)=A_k(D)
+ =\inf_{\substack{\varnothing\ne P\subset F^2\\ |P|<\infty}}
+       a_k(P,D_0)
+ =\lim_n a_k(X_n,D_0).
+\]
+Borel partial labelings satisfying the constraints at every length
+in $\overline D_+$ attain the suprema as limits of occupied fractions
+on centered squares. A single sufficiently late
+$X_n$ approximates the optima for any given finite list of targets
+to any prescribed positive accuracy.
+\end{corollary}
+
+\begin{proof}
+Take $M=V(T)$, $w\equiv1$ on $M$, and require adjacency in $T$ at
+lengths in $D$, allowing every pair at the other lengths. For the
+singleton base the forbidden set of each nonadjacent pair is $D$
+and that of each adjacent pair is empty. Thus $S=D_0$ suffices,
+and admissibility for the closures is exactly the homomorphism
+condition on the occupied points at lengths in $\overline D_+$.
+Apply Theorem~\ref{thm:targets-reward} and then specialize to the
+loopless complete graph $K_k$. The same rectangles work for every
+target, giving simultaneous approximation for any finite list.
+\end{proof}
+
+In the case $k=1$, $D=\{1\}$, the equality between measurable
+density and the infimum of finite independence ratios was proved
+by D\'ucz~\cite[Theorem~1.1]{Ducz}, Gal\'an~\cite[Corollary~3]{GalanFD}
+and Li and Su~\cite[Theorem~1.1]{LiSu}. For arbitrary sets of positive
+algebraic distances, see also Gal\'an's transfer and fractional bound
+\cite[Theorems~12 and~13]{GalanFD}.
+
+In the plane we have now proved the density formula and attainment
+in Theorem~\ref{thm:main}, and the equivalence of $A_k(D)=1$ with unrestricted
+$k$-colorability and with measurable $k$-colorability for
+$\overline D_+$. Section~\ref{sec:regular} proves the additional
+local constancy assertion.
+
+If $0$ is a limit point of $D$ then
+$A_k(D)=0$ for every finite $k$. Indeed a partial coloring with
+measurable classes and positive upper Banach density would have
+a color class containing a bounded
+measurable set of positive area. Its difference set contains a
+neighborhood of zero by continuity of translations in $L^1$,
+giving a forbidden pair.
+
+We record the form of the comparison that will be used when the
+lengths are represented in an ordered field.
+
+\begin{lemma}\label{lem:ring-occupancy}
+In the setting of Lemma~\ref{lem:projection}, let $\mu$ be an
+invariant law on $\{*,1,\ldots,k\}^E$ under translations and rotations,
+and let $c$ have law $\mu$.
+Let $D\subset(0,\infty)$ be nonempty. Suppose that a list
+$z_j\in E$ with $\rho(z_j)\ne0$ satisfies
+$D\subseteq\overline{\{|\rho(z_j)|:j\}}_+$ and
+\[
+ \mu\{c(0)=c(z_j)=i\}=0\qquad(1\le i\le k,\ \text{all }j).
+\]
+Then $\mu\{c(0)\ne *\}\le A_k(D)$.
+\end{lemma}
+
+\begin{proof}
+Use the singleton base and unit reward on the nonvacant labels in
+Lemma~\ref{lem:targets-selection}, with the given list for each
+diagonal pair.
+\end{proof}

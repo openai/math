@@ -1,0 +1,352 @@
+\section{Needle probabilities in higher dimensions}\label{sec:edgehigher}
+
+In the plane, under a rotation-invariant law, the agreement
+probability on a segment from the origin depends only on its length.
+The successive rotation averages in Section~\ref{sec:dimensions}
+can change the probability in a given direction. We use minimax to obtain a single upper bound valid
+for \emph{every tuple of directions}, one direction for each index
+in a list of lengths. Such a bound survives every rotation average.
+
+Write $\mathcal B_{M,d}(\lambda;t,u)$ and $B_{k,d}(\lambda)$ for the
+costs of Section~\ref{sec:defect} in $\mathbb R^d$, using cubes and
+uniform directions on $S^{d-1}$. We take $d\ge2$ and allow any
+probability law $\lambda$ on $(0,\infty)$.
+
+\subsection{Weighted tests in every dimension}
+
+\begin{theorem}\label{thm:edgehigher}
+Let $\lambda=\sum_{j=1}^m w_j\delta_{s_j}$ with $s_j>0$, $w_j\ge0$
+and $\sum_j w_j=1$. For either palette and $t,u\ge0$, the cost
+$\mathcal B_{M,d}(\lambda;t,u)$ equals the supremum of
+\eqref{eq:defect-test} over finite nonempty sets $P\subset\mathbb R^d$
+and probability distributions $\pi$ on $P$ and $\pi_j$ on its
+ordered pairs at distance $s_j$. Each distribution has total mass
+one, even for repeated lengths or zero weights.
+
+We may restrict to rational distributions and $P\subset F^d$ for
+any countable real field $F$ containing the $s_j$ and closed under
+positive square roots. For lifts $r_j\in O$ with $\rho(r_j)=s_j$,
+the supremum using rational distributions on tests in $O^d$ at
+the exact lengths $r_j$ is at least $\mathcal B_{M,d}(\lambda;t,u)$.
+\end{theorem}
+
+\begin{proof}
+We first record the periodic comparison for arbitrary length laws.
+Let $\nu$ be the displacement law and let $Q$ be a cube of side $R$.
+As in Section~\ref{sec:defect}, the mass of directed edges leaving
+$Q$ satisfies
+\[
+ J_\lambda(Q)=\int_Q\nu\{z:x+z\notin Q\}\,dx,\qquad
+ \frac{J_\lambda(Q)}{R^d}
+ \le\int\min\{1,2dr/R\}\,d\lambda(r)\longrightarrow0.
+\]
+Indeed only the strips of width $r$ along the $2d$ faces can
+contribute at length $r$. Repeating $Q$ periodically changes
+$\int_Q e_c$ by at most $uJ_\lambda(Q)$. On the torus changing a
+fraction $\eta$ of the labels changes the mean cost by at most
+$(t+2u)\eta$. Thus Proposition~\ref{prop:defect-periodic} holds
+with cubical pixels.
+
+For any real test, apply a Haar random rotation in $SO(d)$ and then
+an independent uniform translation modulo the period lattice of a
+periodic labeling. Each vertex is uniform modulo the lattice
+conditionally on the rotation, and each displacement of index $j$
+has uniform direction. Hence the expected cost is the period
+average. Taking the infimum proves the upper bound for every real
+test. It remains to prove the lifted lower bound, since we may then
+take $O=F$.
+
+\paragraph{One law for all choices of sites.}
+The adversary chooses one point for the hole cost and one ordered
+pair for each index of the edge cost, with no restriction on how
+these sites overlap.
+Call the lifted supremum $q$. There is a random labeling $c$ of
+$O^d$ such that for every $x$ and every tuple of pairs $(y_j,y'_j)$
+with $|y'_j-y_j|=r_j$,
+\begin{equation}\label{eq:edgehigher-game}
+ t\,\mathbb E h_c(x)+u\sum_j w_j\,\mathbb E d_c(y_j,y'_j)\le q .
+\end{equation}
+Indeed, on any finite collection of choices the adversary's mixed
+strategy yields a test on the points involved. Only its marginals
+at the single point and at each ordered pair enter the payoff.
+Real distributions give the same supremum by
+continuity of the finite minimum. Finite minimax therefore gives a
+law satisfying these inequalities, as in Proposition~\ref{prop:minimax}.
+Extend the labelings arbitrarily to $O^d$. Since $O$ is countable,
+$M^{O^d}$ is compact metrizable. The Borel probability laws on this
+space form a weakly compact set, and each inequality is closed since
+it involves only continuous cylinder functions. The finite
+intersection property gives the asserted law.
+
+Average the law over translations along a F\o lner sequence in $O^d$
+and take a weak subsequential limit. All inequalities persist, and the law is
+translation-invariant. As in Lemma~\ref{lem:dimensions-ring} start
+with $p_x$ the point mass at $c(x)$ and work thereafter with random
+probability vectors. Write $p_x(i)$ for the mass of label $i$, with
+$p_x(0)=0$ for the full palette. Our bound is now
+\begin{equation}\label{eq:edgehigher-directions}
+ t\,\mathbb E p_0(0)+u\sum_j w_j\sum_{i=1}^k
+       \mathbb E[p_0(i)p_{z_j}(i)]\le q
+                 \qquad (|z_j|=r_j).
+\end{equation}
+
+\paragraph{Preserving the bound through projection.}
+At step $\ell=1,\ldots,d-1$ suppose the bound holds whenever each
+$z_j$ has nonzero standard parts in coordinates $1,\ldots,\ell-1$.
+As in Lemma~\ref{lem:dimensions-ring}, average the law over a
+F\o lner sequence in $K$ acting in coordinates $\ell,\ell+1$.
+Each rotation acts on the whole tuple and fixes the earlier
+coordinates. The hypothesis therefore applies to every rotated
+tuple, so the inequality passes to the averaged law and its weak
+limit by continuity. Now project in this coordinate plane.
+The mean at zero is unchanged, and \eqref{eq:dimensions-projection}
+preserves each correlation of the \emph{averaged limit law}
+whenever coordinate $\ell$ of each $z_j$ also has nonzero standard
+part. This proves the induction.
+
+The continuity argument in the proof of Lemma~\ref{lem:dimensions-ring}
+uses only averaging and projection, independently of its zero
+conditions. It gives a jointly Borel field $\widetilde p_x$ on
+$\mathbb R^d$ with continuous two-point expectations. For the last
+projected law, every $x\in\mathbb R^d$ and every $z\in O^d$,
+\[
+ \mathbb E\widetilde p_x=\mathbb E p_0,\qquad
+ \mathbb E[\widetilde p_x\otimes\widetilde p_{x+\rho(z)}]
+     =\mathbb E[p_0\otimes p_z].
+\]
+Taking $z_j=r_jv_j$ for rational unit vectors $v_j$ with all
+coordinates nonzero gives \eqref{eq:edgehigher-directions} for
+$\widetilde p$ at displacements $s_jv_j$. By density in the product
+of spheres the bound holds for every tuple of directions.
+
+\paragraph{Returning to ordinary labelings.}
+Sample a labeling $c$ from $\widetilde p$ with independent uniforms
+on grid cells of diameter less than $\min_j s_j$, as in
+Lemma~\ref{lem:ring-defect}. For arbitrary $x,y_1,\ldots,y_m\in\mathbb R^d$
+the expected cost
+\[
+ H(v_1,\ldots,v_m)
+ =t\,\mathbb E h_c(x)+u\sum_j w_j\,\mathbb E d_c(y_j,y_j+s_jv_j)
+\]
+is independent of these starting points and continuous in the
+directions. Indeed, the two endpoints of each pair use independent
+uniforms given the field, so the mean and pair identities apply
+term by term. No independence between different pairs is needed.
+Thus $H\le q$. Taking expectations in the periodization bound on a
+cube and letting its side tend to infinity gives, for every $x$,
+\[
+ \mathcal B_{M,d}(\lambda;t,u)\le \mathbb E e_c(x)
+   =\int H\,d\sigma_{d-1}^{\otimes m}\le q .
+\]
+Here the middle identity follows by averaging the directions,
+using independence of the expected cost from the starting points.
+This proves the lifted assertion.
+\end{proof}
+
+\paragraph{Optimal random labelings.}
+When $O=F$ the upper bound $q$ equals the optimum.
+Since the product of spherical measures has full support,
+the continuous function $H$ must then equal the optimum everywhere.
+Thus one jointly Borel random labeling on a countably additive
+probability space achieves the optimal expected cost for every
+choice of the tested sites. This conclusion concerns the weighted sum.
+
+In particular for the full palette, unit length and $u=1$ we obtain
+$\Pr\{c(x)=c(y)\}=B_{k,d}(\delta_1)$ at every unit edge.
+Both values in Proposition~\ref{prop:minimax} for the unit-distance
+graph of $\mathbb R^d$ equal this number. Indeed, finite edge weights
+are precisely the full-palette tests for one length after combining
+orientations.
+
+\paragraph{A single test for several palettes.}
+The sparse construction in Section~\ref{sec:edgesparse} needs one
+edge distribution that works for several values of $k$. Averaging
+separately chosen tests gives no guarantee of the required accuracy
+for each palette. We let the minimizing player choose the palette
+as well as the coloring.
+
+\begin{corollary}\label{cor:edgehigher-simultaneous}
+For $d\ge2$, $k_0\ge1$ and $\varepsilon>0$ there is a finite
+unit-distance graph in $\mathbb R^d$ with constructible coordinates
+and a rational probability distribution $\pi$ on its edges such that
+for every $1\le k\le k_0$,
+\[
+ B_{k,d}(\delta_1)-\varepsilon
+ \le \min_{c:V\to\{1,\ldots,k\}}
+      \sum_{xy\in E}\pi(xy)\mathbf 1_{\{c(x)=c(y)\}}
+ \le B_{k,d}(\delta_1).
+\]
+\end{corollary}
+
+\begin{proof}
+Use the constructible real field and write $B_k^*=B_{k,d}(\delta_1)$.
+When the adversary chooses a unit edge $xy$, the payoff against a
+full $k$-coloring, $1\le k\le k_0$, is
+$\mathbf 1_{\{c(x)=c(y)\}}-B_k^*$. If the assertion fails, every
+rational distribution on a finite set of edges has minimum payoff
+below $-\varepsilon$, since all the upper bounds hold. By continuity
+of the finite minimum, every real distribution on those edges has
+minimum payoff at most $-\varepsilon$. As in \eqref{eq:edgehigher-game},
+compactness on the finite disjoint union of the coloring spaces
+gives a random choice with expected payoff at most $-\varepsilon$
+on every edge.
+
+Condition on each $k$ of positive probability $\alpha_k$. Use common
+translation and rotation averages and common subsequences for these
+finitely many laws. Project each conditional law separately. At every
+average the bound holds for the sum of the conditional payoffs weighted
+by $\alpha_k$, and each projection preserves the summands of this
+sum on the retained directions. Passing to real points and sampling
+as above gives random colorings $c_k$ with
+\[
+ \sum_k\alpha_k\bigl(\Pr\{c_k(0)=c_k(v)\}-B_k^*\bigr)
+ \le-\varepsilon\qquad(v\in S^{d-1}).
+\]
+Integrate over $v$ to obtain $\sum_k\alpha_k(P_k-B_k^*)\le-\varepsilon$,
+where
+\[
+ P_k=\int_{S^{d-1}}\Pr\{c_k(0)=c_k(v)\}\,d\sigma_{d-1}(v).
+\]
+The pair identities and independent cell sampling give the same
+spherical average at every starting point. Periodization thus gives
+$P_k\ge B_k^*$ for each $k$, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:needle-sparse} will give simultaneous tests with
+uniform edge weights.
+
+\subsection{Attainment uniformly over cubes}
+
+For a finite list of lengths the proof of Theorem~\ref{thm:edgehigher}
+gave a random labeling with optimal expected cost at all tested sites. The next assertion concerns one
+deterministic labeling and its spatial averages for any length law.
+
+\begin{proposition}\label{prop:edgehigher-attain}
+Fix $d\ge2$, either palette, $t,u\ge0$, a probability law $\lambda$
+on $(0,\infty)$ and $\varepsilon>0$. There is a Borel labeling $c$
+such that $\int_{\mathbb R^d}(e_{c'}-e_c)\ge-\varepsilon$
+for every measurable labeling $c'$ agreeing with $c$ outside a
+set of finite volume. For every translate $Q$ of $Q_R$ with $R>0$,
+\[
+ -uJ_\lambda(Q)\le
+ \int_Q e_c-R^d\mathcal B_{M,d}(\lambda;t,u)
+ \le 2uJ_\lambda(Q)+\varepsilon .
+\]
+If the lengths are bounded below by a positive number, we may take
+$\varepsilon=0$. In all cases the cube averages converge to the
+optimum uniformly in the center.
+\end{proposition}
+
+\begin{proof}
+Apply the proof of Proposition~\ref{prop:defect-attain} with cubes.
+The analytic input is weak-star continuity of local costs for
+simplex fields. For each positive radius the double spherical
+average has an $L^1$ kernel by the tangent-space calculation at the
+end of Section~\ref{sec:dimensions}. Thus the strong local $L^2$
+convergence of the averaged factors holds in dimension $d$, and
+bounded convergence integrates the local costs over the radii.
+For a fixed bounded replacement on $H$ the edge contribution to
+the cost change is bounded in absolute value by $2u|H|$ at each
+radius. In the exhaustion by $Q_{4n}$, once $H\subset Q_{2n}$, the
+omitted change comes only from edges entering $H$ from outside
+$Q_{4n}$, of mass at most $|H|\lambda((n,\infty))$. Hence the same
+minimizing field argument applies.
+
+The unit grid cubes still have volume one. For each cell $A$ of
+diameter at most $\delta_n$ in the $n$th cube the rounding error is
+at most $2u|A|\lambda((0,\delta_n])$. Choosing the diameters as in
+Proposition~\ref{prop:defect-attain} gives total error at most
+$\varepsilon$, or zero when the lengths are bounded away from zero.
+Truncating a finite-volume change on $H$ to $H\cap Q_m$ costs at
+most $(t+2u)|H\setminus Q_m|$, which tends to zero.
+
+Incoming and outgoing edges have equal mass $J_\lambda(Q)$, so
+comparison with translated periodic competitors gives the same
+upper bound as in \eqref{eq:defect-crossing}. Repeating $Q$ gives the
+lower bound. Since $J_\lambda(Q)/R^d\to0$ uniformly, the averages
+converge as claimed. For lengths in $[a,b]$ with $0<a\le b<\infty$
+the error in the average lies in $[-2dub/R,4dub/R]$ with
+$\varepsilon=0$.
+\end{proof}
+
+\subsection{Stability and computation}
+
+\paragraph{Dependence on the length law.}
+Theorem~\ref{thm:stability-law} holds in every dimension $d\ge2$
+with the same constants. In the torus Fourier expansion the
+multiplier at frequency parameter $\tau=2\pi|\xi|$ and radius $r$ is
+\[
+ \mathbb E\cos(\tau r v_1)=
+ \mathbb E J_0\bigl(\tau r\sqrt{v_1^2+v_2^2}\bigr),
+ \qquad v\ \text{uniform on }S^{d-1}.
+\]
+The identity follows by an independent uniform rotation in the first
+two coordinates. The bound for $|J_0(\tau r)-J_0(\tau s)|$ is uniform
+in $\tau$. The nonzero frequencies still carry total weight at most
+$1-1/k$ for full colorings and at most one with holes.
+Thus \eqref{eq:stability-pointwise} and all the coupling bounds
+follow with the same constants for each palette.
+
+For $d\ge3$ we can improve the modulus. Rotate the first three
+coordinates instead. The first coordinate of a uniform point on
+$S^2$ is uniform on $[-1,1]$, since the area element in polar
+coordinates is $\sin\theta\,d\theta\,d\phi$. Thus the multiplier at
+frequency parameter $\tau$ and radius $r$ is the average of $\cos(\tau b_v x)$ with
+$b_v=\sqrt{v_1^2+v_2^2+v_3^2}$ and, independently, $x$ uniform on
+$[-r,r]$. The $L^1$ distance between the uniform densities on
+$[-r,r]$ and $[-s,s]$ is $2|r-s|/\max(r,s)$. Hence we may replace
+the square root of $|r-s|/\max(r,s)$ by $|r-s|/\max(r,s)$ in
+\eqref{eq:stability-pointwise} and \eqref{eq:stability-relative}.
+For example, on $[a,\infty)$ with $a>0$ and finite first moments,
+\[
+ |B_{k,d}(\lambda)-B_{k,d}(\nu)|\le C_k W_1(\lambda,\nu)/a .
+\]
+
+\paragraph{Support and occupancy.}
+Corollary~\ref{cor:stability-support} holds in $\mathbb R^d$
+with the bound \eqref{eq:stability-witness}. Use Haar rotations in
+the finite graph argument and Theorem~\ref{thm:dimensions} for
+measurable colorability. When $d\ge3$ we can enlarge the neighborhood
+radius $\beta^2 r_e/16$ to $\beta r_e/4$, since the improved modulus
+still bounds the change of the agreement probability by $\beta/2$.
+
+Proposition~\ref{prop:defect-stable} also holds with $A_{k,d}$ and
+$\mathcal B_{M,d}$ for arbitrary length laws. Its local compactness
+argument uses the continuity on cubes established above. In the
+comparison with a finite test in $Q_{2r}$ the volume ratio is
+$(1+2r/R)^d$.
+The quantitative edge deletion estimate in
+Section~\ref{sec:stability} uses the same rotations as the support
+bound, with periodization error at most $J_\lambda(Q)/R^d$.
+The penalty limit follows from the occupancy implication as before.
+For the estimate $B_{k,d}(\lambda)\le 2(1-A_{k,d}(D))/k$,
+$D=\operatorname{supp}\lambda$, fill holes using cells of diameter
+less than $\delta$. The extra error for lengths below $\delta$ is
+at most $\lambda((0,\delta))$, and the second endpoint contributes
+a boundary error at most $J_\lambda(Q)/(kR^d)$. Let $R\to\infty$
+and then $\delta\downarrow0$.
+
+\paragraph{Effective finite tests.}
+The edge assertions of Theorems~\ref{thm:effective-local}
+and~\ref{thm:effective-compute} hold with rational distributions
+in place of the uniform weights on the points and on each pair list.
+We may symmetrize each list and its weights since the cost is
+symmetric in the endpoints. Theorem~\ref{thm:edgehigher} supplies
+a strict witness at the lifted lengths with the limiting real
+coefficients $w,t,u$ in the ultrafilter argument. Rational
+distributions are enumerable and the score remains a minimum of
+finitely many polynomials in $w,t,u$, so the same box tests apply.
+For the periodic upper bounds the overlap volumes are products of
+$d$ interval overlaps. Integrate the resulting Lipschitz functions
+in spherical angles on $[0,\pi]^{d-2}\times[0,2\pi]$, with weight
+$\prod_{\ell=1}^{d-2}\sin^{d-1-\ell}\theta_\ell$ normalized to mass
+one. The angle map and weight have computably bounded derivatives
+by their trigonometric formulas, so Riemann sums again suffice.
+The truncation estimate \eqref{eq:stability-truncate} now gives weak
+continuity and uniform computability for arbitrary length laws.
+The inputs are $d,k$, the palette, approximations to $t,u$ to given
+precision and the approximations to the law specified in
+Corollary~\ref{cor:stability-compute}.
+Together with the vertex certificates and the computation of
+$A_{k,d}$ in Section~\ref{sec:effective}, this completes the proof
+of Theorem~\ref{thm:effective}.

@@ -1,0 +1,646 @@
+\section{Squares and the static reduction}\label{sec:squares}
+
+Fix the cover, sectors and synchronized samples of Section~\ref{sec:pipes}.
+We seek a finite table representing every square of
+Definition~\ref{def:pipes-square} up to symmetry. In particular, at an
+arbitrary node we will be able to look up the pipes in \emph{any}
+two directions, including equal or opposite directions. The table can
+contain additional records. We must show that at least one representative
+of every actual record survives each reduction.
+
+We first extend the Fan model to include sectors and signed contacts.
+This gives a way to specify a pipe by a conjunction of literals. We use
+it twice, first to certify lists of individual pipes and then to enumerate
+squares. Finally, to reduce the table further, we test whether individual
+parts of a square are compatible with interpolation between fixed angles.
+
+\subsection{The Regal model}\label{sub:squares-regal}
+
+The extension in \code{regal.py} uses \code{Fan} with multiplicity bound
+five and triple blockers excluded, as justified by Theorems~\ref{thm:six-sixfold}
+and~\ref{thm:crowns-pairs}. We retain the notation of Section~\ref{sec:fan},
+in particular $d_i$ for a mesh direction and $\bar i$ for its opposite
+index. The signs $t=-1,+1$ indicate left and right shifts.
+
+\begin{proposition}[Regal model]\label{prop:squares-regal}
+Take any mesh, or any family of meshes in the slots of
+Proposition~\ref{prop:fan-guarantee}, with the samples fixed above.
+The actual vertex and rail observations extend to a model of
+\code{regal}. At each vertex this extension records whether it is a
+crown and, if so, the cyclic order of its sectors. On each edge whose
+two ends are mesh vertices it records the signed contacts from either
+crown end and the blockers accumulating on the rails from either end.
+\end{proposition}
+
+\begin{proof}
+We can choose the color labels and either orientation throughout.
+Reflection reverses sector order and interchanges the two samples at
+every angle. Proposition~\ref{prop:fan-guarantee} supplies the Fan
+assignment with these choices.
+
+\paragraph{Sector boundaries.}
+At a vertex $v$, let \code{C} mean that $v$ is a crown and
+\code{next}$(c,e)$ that color $e$ follows $c$ in its positive sector
+order. These variables satisfy the initial clauses of \code{crown}
+by Theorem~\ref{thm:parity-classification} and Section~\ref{sec:crowns}.
+Indeed, multiplicity at least four requires a blocker, multiplicity five
+forces a crown, and a noncrown has at most one blocker. At a crown the
+colors are solid and tame. The directed cycle gives each color one
+predecessor and one successor and orients each interface edge exactly
+once. At most one pair in the palette is neither an interface edge nor
+a blocker, and this exception requires multiplicity five.
+
+To find the sector containing the positive perpendicular to a
+slightly rotated radius, we track the projections of the sector
+boundaries. For each $(i,t)$ let $u$ be
+$d_i$ rotated by a sufficiently small positive amount in sense $t$.
+At a crown let $a_c,b_c$ be the unit vectors along the starting and
+ending rays of the sector of $c$. Set
+\[
+   L_{i,t}=\{c:a_c\cdot u>0\},\qquad
+   H_{i,t}=\{c:b_c\cdot u>0\}.
+\]
+Off crowns take both sets empty. The signs stabilize as the rotation
+tends to zero on its specified side, since no boundary is perpendicular
+to $u$ for sufficiently small nonzero rotations. For either set, passing from $i$ to $\bar i$ takes the
+complement in the crown palette. Also,
+\[
+   \code{next}(c,e)\quad\Longrightarrow\quad
+   \bigl(c\in H_{i,t}\ \Longleftrightarrow\ e\in L_{i,t}\bigr).
+\]
+At a crown each set is nonempty since the gaps between successive
+boundaries are strictly less than a semicircle.
+
+A boundary ray lies in the corresponding through-tangent hull, an
+interval shorter than a semicircle. If its projection is positive,
+one of the two extreme through tangents has positive projection.
+These are fixed tangents, so at least one has positive projection
+for all sufficiently small rotations in this sense. This gives the
+required membership in the fuzzy half $F_{H_v}(\bar i,t)$ of
+Section~\ref{sub:fan-beams}. Indeed the two opposite ranges partition
+the bins, and \eqref{eq:fan-fuzzy} excludes the range for $(i,t)$.
+
+At a crown $L_{i,t}\setminus H_{i,t}$ consists of the unique color
+whose sector contains $u^\perp$ in its interior, where $\perp$ denotes
+positive rotation by a right angle. Indeed, at this ray the projection
+onto $u$ changes from positive to negative. The code calls this color
+\code{tan}. Its sector
+has rays projecting with both signs onto $u$. Thus the color cannot
+have contact in direction $u$ or $-u$, by
+Theorem~\ref{thm:crowns-sectors}. This excludes it from both corresponding
+rail unions $Y_a$, since the exclusion holds for every sufficiently
+small rotation on the chosen side. Its closed sector contains the
+unshifted $d_i^\perp$. Hence all colors given by \code{tan} for either
+sense at $i$, together with the tangent colors of bin $2i$, have
+$d_i^\perp$ in their tangent hulls. They contain no blocker pair, by
+disjointness of the two hulls for a blocker. None has a tangent in
+the opposite bin, since the hulls are shorter than a semicircle.
+
+As $u$ turns, each of $a_c,b_c$ projects positively for one open
+semicircle. The semicircle for $b_c$ starts later by the sector width,
+which is strictly between zero and $\pi$. Thus the occurrences of $c$
+in $L$ form one cyclic interval in the list \code{dirs} of slightly
+shifted directions. If $c$ is now \code{tan}, the semicircle for $b_c$
+begins before the one for $a_c$ ends. The next step has size less than
+$\pi$, so it cannot pass right through the semicircle for $b_c$.
+At that step $c$ therefore belongs to $L$ or $H$, as required.
+
+\paragraph{Contacts and rails.}
+For $w=v+d_i$ a mesh vertex, use the \code{near} and \code{far} sets
+from $v$ to $w$ when $v$ is a crown, and empty sets otherwise. At a
+crown these partition the shared colors. For a near color the sector
+has positive width and lies in the closed positive half for $d_i$.
+Its start therefore projects strictly positively after a left shift
+and its end after a right shift, giving membership in $L_{i,-1}$ and
+$H_{i,+1}$. No through tangent has negative projection onto $d_i$.
+For a far color use the same statements with $\bar i$.
+
+For any $v$, \code{pay} at $i$ is the union of the pair sets $E_a$
+of the two rails from $v$ to $w$. Since all blockers are pairs, this
+is precisely the set of accumulating blockers there. If $v$ is a
+crown, each such pair has opposite contact signs, and conversely an
+interface edge at $w$ with opposite signs from $v$ must occur in
+\code{pay}. Indeed the common locus near $w$ is then confined to
+$S(v)$, so the continua witnessing that edge give common arcs.
+Lemma~\ref{lem:pipes-tokens} also gives uniqueness of the center
+claiming any given pair at $w$. This applies before we restrict to
+active edges.
+
+Suppose $e$ immediately follows $c$ in positive sector order at $v$,
+with $c$ near and $e$ far towards $w$. The transition from nonnegative to nonpositive
+projection puts their shared boundary at $d_i^\perp$.
+Corollary~\ref{cor:crowns-pinning} gives a common arc of $S(w)$ leaving $v$ in this direction. As
+viewed from $w$ this is the rail with index $\bar i$ and sense
+$-1$, so both colors belong to its core $H_a$. Interchanging the
+signs gives sense $+1$. The same corollary excludes near contacts of
+consecutive colors in opposite directions. These facts and token
+uniqueness verify the remaining clauses of \code{crown} and the
+first two loops of \code{more}.
+
+\paragraph{Forcing a blocker by a transverse intersection.}
+Let $z,w$ be neighbors of $v$ with $z-v$ and $w-v$ nonparallel.
+Suppose a pair $p$ is in $E_w$ and every regular palette accumulating
+on either rail from $z$ to $v$ meets $p$. We show that $p$ blocks at
+$v$ and, if $v$ is a crown, belongs to \code{pay} towards $w$.
+
+Finiteness of the alphabet, density of regular readings and closedness
+give a short closed arc $I$ of $S(z)$ with $v$ in its relative
+interior, covered by the union of the two colors of $p$.
+By transversality we can take $I\cap S(w)=\{v\}$ with its endpoints
+strictly on opposite sides of $S(w)$. Choose nontrivial continua
+$K_j$ in both colors of $p$ tending to $w$, with
+$K_j\subset B(w,1/j)$. For large $j$, one endpoint of $I$ is at
+distance less than one from every point of $K_j$, and the other is
+at distance greater than one from every point of $K_j$. For each
+$x\in I$ at least one of the two conditions
+\[
+   \max_{y\in K_j}|x-y|\le 1,
+   \qquad
+   \min_{y\in K_j}|x-y|\ge 1
+\]
+holds by Lemma~\ref{lem:local-straddle}, since $x$ has a color common
+to all of $K_j$.
+These closed conditions cover the connected arc and both are
+attained. They therefore hold simultaneously at some $x_j\in I$.
+Thus $K_j\subset S(x_j)$ and $x_j\to v$, since every limit point
+lies in $I\cap S(w)$.
+
+For these large $j$, each $K_j$ contains a nontrivial arc.
+On it a regular reading of
+$S(x_j)$ contains $p$, hence equals $p$ by exclusion of triple
+blockers. So $p$ blocks at $x_j$ and the multiplicity there is at
+least four. The same multiplicity bound holds at $v$ by closedness.
+If $v$ is of type $\mathrm S$, the $x_j$ eventually have the same
+palette as $v$ by upper semicontinuity, and are of type $\mathrm S$
+by Lemma~\ref{lem:crowns-finiteness}. The unique blocker at $v$
+persists there by Lemma~\ref{lem:parity-persistence}, so it equals $p$.
+If $v$ is a crown, Lemma~\ref{lem:crowns-palettes} gives multiplicity
+at most three in a punctured neighborhood.
+Then $x_j=v$ eventually, and the common arcs in $K_j$ give the
+required accumulation towards $w$ as well.
+
+\paragraph{A missing interface forces a third shared color.}
+For the last clause of \code{more}, suppose $|M_v|<4$ and two colors shared with a neighbor $w$ do not
+form an interface edge at $v$. Connectivity of $E_v$ forces a third
+color, a cut vertex separating the two. By the Articulation Lemma
+(Lemma~\ref{lem:local-articulation}), each of the two colors covers an arc through
+$v$ centered at one of the two antipodal contacts of the third color.
+Contacts of either arc color at $v$ must lie on their common normal
+line by straddling. Thus $w$ is one of those two contacts and also
+has the third color.
+
+\paragraph{Agreement across slots.}
+At each fixed vertex the cover and sectors determine the additional
+global vertex data. In a fixed direction the eventual projection signs
+and rail observations there are also independent of the moving phases.
+We may therefore choose how small to take the rotations separately in
+each slot. This proves the monadic assertion.
+\end{proof}
+
+\subsection{Exact matches and the pipe census}\label{sub:squares-census}
+
+The pipe census and the square enumeration both use the following
+argument. Work in a mesh whose initial constraints hold for the
+configuration under consideration. For each proposal add a clause
+banning an exact match. If the resulting constraints are certified
+inconsistent, the geometric assignment must violate some ban.
+We need to know that the corresponding proposal then describes the
+actual data exactly. The other proposals may be arbitrary.
+
+We first check how \code{parts.py} matches a proposed pipe on an
+oriented mesh edge. A signature starts with its type, and
+\code{base} uses the standard signatures of Section~\ref{sec:pipes},
+with color sets encoded by masks. An element of \code{group} gives
+the destinations of the six colors and a sign for orientation. The
+list \code{stab} for a type is the stabilizer of its standard
+signature. For every signature $s$, \code{frames} chooses a positive
+map from standard to $s$, taking the identity for a standard signature.
+
+A half of a pipe consists, in order, of the signature, the sorted
+list of distinct tokens \emph{received} at this end, the left and
+right letters, and the two heat bits in offset order $-1,+1$.
+The pipe tuple has three entries
+\[
+  (\text{source half},\ \text{recorded near colors},\
+                         \text{opposite half}).
+\]
+An empty opposite half indicates a quiet pipe. For an actual quiet
+pipe the token list is empty and both heat bits are zero.
+The operation \code{spin} exchanges the halves of an active pipe.
+The operation \code{turn} applies a group element. A reflection
+reverses the cyclic order at crowns, the two letters and the two
+heat bits. We start each cyclic list at its least color and sort the
+token list after relabeling.
+
+\begin{lemma}[Pipe matching]\label{lem:squares-match}
+Let $e$ be an \code{End} on an oriented edge with both endpoints in
+the mesh. Let $p$ have the tuple format above, with signatures in
+\code{frames}, six-bit color masks, sorted lists of distinct pair
+masks for tokens and exactly two letters and two Boolean heat bits
+in each nonempty half. In the geometric assignment of
+Proposition~\ref{prop:squares-regal}, all literals of \code{e.lits(p)}
+hold if and only if the source is a node with outward pipe $p$.
+\end{lemma}
+
+\begin{proof}
+The literals of \code{code} match the exact palette and, for a crown,
+its directed cycle. For type $\mathrm S$ they also match the
+distinguished blocker and the absence of a crown. Thus the signature
+is determined. At a crown distinct letters are incomparable under
+inclusion, since they are outside singletons or inside pairs.
+Consequently testing for a color in the left letter absent from the
+right detects a change. A letter meeting the source palette is a
+blocker. In the remaining case of two different singletons,
+\code{openbit} tests their union for membership in the neighbor's
+$G$. Applying this test from both ends gives precisely the active
+flag of Definition~\ref{def:pipes-active}.
+
+The two ends share this flag and the union of their near sets. For
+an active pipe, \code{lits} matches both halves and this union. At
+each crown end it tests all received tokens using the accumulating
+pairs, and at any other end it requires an empty token list. The first heat rule, enabled by \code{ice}, tests multiplicity
+four at both ends and a shared pair missing from both interface
+graphs. At each offset the rail pair sets then test for an
+accumulating blocker disjoint from the opposite palette, also at a
+noncrown. The second rule, \code{gift}, tests a $\mathrm P$ end
+opposite a $\mathrm D$ end, both letters at the latter outside its
+palette, and the two cross-intersections of a swap at either offset
+at the former. It sets both bits. For a quiet pipe the match uses only
+the source half and \code{calm}, the near set at the source restricted
+to the union of the two letters.
+
+Membership tests for all pair masks determine a sorted list of
+distinct tokens uniquely. Both heat bits are tested, also for a
+quiet pipe, in which case the activity guards force both bits and
+all token indicators to be false.
+\end{proof}
+
+All tuples used for matching satisfy the syntactic hypotheses of
+Lemma~\ref{lem:squares-match}. For the supplied file \code{spines},
+\code{parse} uses \verb|>| to separate the letters, checks the two
+field lengths and the signature, and sorts a set of checked pair
+masks for the tokens. For solver suggestions, \code{get} uses
+\code{here}, which checks the signature returned by \code{read},
+sorts a subset of the pair keys and takes a truth value for each of
+the two heat tests. The color masks in both constructions are sums
+of subsets of the six distinct color bits. The operations \code{spin}
+and \code{turn} preserve this format. A suggestion need not satisfy
+any geometric condition in advance. If it matches, the lemma recovers
+the entire tuple.
+
+We call an orbit representative of an active pipe tuple under changes
+of coordinates and exchange of ends a \emph{spine}. The file \code{spines}
+provides the candidates. For either orientation of each candidate,
+\code{norm} applies the inverse frame of the source signature.
+Applying all elements of its standard stabilizer then produces every
+copy with that standard source signature. The table $Q$ for the type
+assigns the same nonnegative spine index to all these copies, checking
+agreement on repeated insertions. The quiet entries have index $-1$.
+They use the candidate letters in \code{letters}. At a crown a quiet
+blocker letter must repeat, with exactly one of its colors near.
+Otherwise the quiet crown letters are outside singletons. At types
+$\mathrm T$ and $\mathrm S$ the near set is empty.
+
+\begin{lemma}[Pipe census]\label{lem:squares-census}
+For every node signature $s$, \code{pipes(s)} contains every actual
+outward pipe at that signature. The spine index of an active pipe is
+invariant under changes of coordinates and reversal, and its spine
+determines it up to these operations.
+\end{lemma}
+
+\begin{proof}
+At a standard signature, \code{census} takes one phase and uses the
+origin and its neighbor in direction zero as stars. It requires the
+given signature at the origin. For each entry $p$ of the corresponding
+$Q$ it adds a \emph{ban}, the single clause
+\[
+             \bigvee_{\ell\in\code{e.lits(p)}}\neg\ell .
+\]
+The four resulting formulas are certified unsatisfiable in the
+verification of \code{score.py} (Section~\ref{sec:verification}).
+Place any actual pipe at direction zero in this mesh.
+Proposition~\ref{prop:squares-regal} gives a model before the bans,
+so at least one ban is false in that model. By
+Lemma~\ref{lem:squares-match} its entry is exactly the actual pipe.
+Applying the positive frame gives the result for any $s$. The orbit
+construction gives the assertion about indices, since two ways of
+standardizing a signature differ by a stabilizer element.
+\end{proof}
+
+\subsection{Enumerating square records}\label{sub:squares-records}
+
+The list \code{records} in \code{squares.py} consists of pairs
+$(d,\text{shape})$, where $d$ is the gap code at corner $0$. The
+shape has four rows, one for each corner in the order of
+Definition~\ref{def:pipes-square}. At a reached corner the row is
+the pair of outward pipes in axis order. Elsewhere it is empty.
+We say that a list has \emph{coverage} if it contains each actual
+record up to color permutations, reflection, exchange of axes and
+rerooting at a reached corner.
+
+The mesh \code{sq(d)} has the oriented edges $01,23$ in \code{xy}
+and $02,13$ in \code{ab}. To see that it accommodates any actual
+gap with code $d$, consider generally a mesh with $h$ phases and
+the two axes at indices $0,k$. We can prescribe the actual directions
+whenever
+\begin{equation}\label{eq:squares-gap}
+ \begin{aligned}
+   k&=sh &&\text{if } d=2s,\\
+   sh<{}&k<(s+1)h &&\text{if } d=2s+1.
+ \end{aligned}
+\end{equation}
+In the second case place phase $k-sh$ at the actual fractional part
+of the gap and fill the remaining phases in order. The routine
+\code{sq} takes $(h,k)=(1,s)$ in the first case and $(2,2s+1)$ in
+the second. It includes the four corners and, at each one, the
+neighbors at offsets $\pm 1$ from both outward directions. In the
+one-phase case it includes all six neighbors. Coincident positions cause no difficulty since the
+geometric assignment agrees wherever the mesh identifies positions.
+We still determine reachability on the formal four-cycle.
+
+\begin{lemma}\label{lem:squares-enumeration}
+The list returned by \code{records} has coverage.
+\end{lemma}
+
+\begin{proof}
+Take an actual square. We will put it into one of the meshes used
+by the enumeration and check the initial constraints there. In each
+mesh the solver loop ends with a certificate of unsatisfiability
+under all the accumulated bans, by Proposition~\ref{prop:logic-guarantee}
+and Section~\ref{sec:verification}. Some ban must therefore be false
+on our geometric assignment. We check that the record output with
+that ban represents our square.
+
+\paragraph{Both root pipes quiet.}
+Only the root is reached. Standardize its signature by a color
+permutation, and exchange the axes if necessary to have
+$0\le d\le 6$. These are exactly the cases tried by \code{quiet}.
+Each iteration proposes two pipes and transforms both by the same
+positive element of the standard signature stabilizer for the first
+proposed type. It bans the simultaneous match for each such element.
+If the ban for proposals $p,q$ and a positive symmetry $h$ is
+violated, the actual pipes are $h p,h q$ by
+Lemma~\ref{lem:squares-match}. In particular both transformed
+signatures agree with the actual root signature. Applying $h^{-1}$
+to the actual record recovers the output pair $p,q$ with the same
+gap code.
+
+\paragraph{An active edge at the root.}
+We choose an active edge of the root component as an \emph{anchor}.
+We want every reached corner off the anchor to be joined to it
+by a single active edge. For a path of length three this requires
+the middle edge. In every
+other case we can choose an edge of least spine index in the component. Rerooting, exchanging axes and choosing
+coordinates, we may take the anchor to be $0\to1$ with pipe equal
+to its spine $p$, by Lemma~\ref{lem:squares-census}. The routine
+\code{active} is run for every spine and all twelve gap codes.
+
+Write $A,B,Z$ for the activity flags on $02,13,23$, respectively.
+The choice of anchor gives two restrictions, illustrated in
+Figure~\ref{fig:squares-anchor}.
+\begin{enumerate}
+\item If $Z$ holds, then $A$ and $B$ agree. Otherwise the anchor
+would be an end edge of a path of length three. In particular we
+allow $Z$ when both $A$ and $B$ are false, since the opposite edge
+then lies outside the reached component.
+\item The pipes on $02$ and $13$ belong to the lists for the two
+signatures specified by $p$. If either is active with a smaller
+spine index than $p$, the only possible choice of anchor was the
+middle edge of a path of length three. Then $A,B$ hold and $Z$
+fails.
+\end{enumerate}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,>=Stealth]
+\foreach \x/\diagramindex/\diagramtitle in {0/0/{Separate component},4.55/1/{Middle edge},9.10/2/{Excluded choice}}{
+  \begin{scope}[shift={(\x,0)}]
+    \coordinate (o) at (0,0);
+    \coordinate (a) at (2.1,0);
+    \coordinate (b) at (.56,1.88);
+    \coordinate (c) at (2.66,1.88);
+    \draw[ink!55,dashed] (o)--(b)--(c)--(a);
+    \ifnum\diagramindex=0
+      \draw[teal,very thick] (b)--(c);
+    \fi
+    \ifnum\diagramindex=1
+      \draw[teal,very thick] (o)--(b) (a)--(c);
+    \fi
+    \ifnum\diagramindex=2
+      \draw[teal,very thick] (o)--(b)--(c);
+    \fi
+    \draw[rust,very thick,->,shorten >=2pt] (o)--(a) node[midway,below] {$p$};
+    \path (o)--(b) node[midway,left] {$A$}
+          (a)--(c) node[midway,right] {$B$}
+          (b)--(c) node[midway,above] {$Z$};
+    \foreach \pt/\num/\pos in {o/0/below left,a/1/below right,b/2/above left,c/3/above right}{
+       \fill[ink] (\pt) circle (1.6pt) node[\pos] {$\num$};
+    }
+    \node[ink] at (1.33,-.87) {\diagramtitle};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Choosing the anchor $0\to1$ on the formal four-cycle.
+Solid edges are active. At left the index on $23$ is irrelevant.
+In the middle the anchor need not have least index. At right the
+three-edge path requires $02$ as its anchor.}
+\label{fig:squares-anchor}
+\end{figure}
+
+These are the initial restrictions in \code{active}. The routine
+\code{tune} only changes priorities and adds definitions before the
+solver session. Our geometric assignment thus extends to all these
+initial constraints.
+
+The middle-edge convention lets us read off reachability directly.
+Corner $2$ is reached exactly when $A$ holds, since a detour through $3$
+would require $B$ and $Z$, which imply $A$. Likewise corner $3$
+is reached exactly when $B$ holds. Each ban fixes the two proposed
+pipes $a,b$ on $02,13$ by their match literals. For each of these
+that is active, it also fixes the outward pipe along the opposite
+edge at the newly reached corner, using \code{end}. Thus a violated
+ban determines the first two rows as
+\[
+             (p,a),\qquad (\code{spin}(p),b).
+\]
+It determines the other rows as well. For example if $A$ holds,
+the row at $2$ consists of the tested pipe on $23$ followed by
+$\code{spin}(a)$, and if $A$ fails that row is empty. The same
+argument at $3$ uses $32$ and $\code{spin}(b)$ when $B$ holds.
+These are exactly the rows output by the loop.
+
+Finally \code{good} checks membership in the normalized pipe tables,
+agreement of the source signatures within each row, and presence of
+the reverse pipe at the adjacent corner for every active pipe.
+All these conditions hold for each actual representative found
+above. Hence this filter preserves coverage.
+\end{proof}
+
+\subsection{Interpolation tests and polishing}\label{sub:squares-polish}
+
+The enumeration used a fixed list of directions. We can impose
+additional restrictions on its records by varying the directions
+\emph{between} fixed ones. The monadic formulation lets different
+changes of letter have different witnesses while keeping all the
+observations on the fixed directions.
+
+In \code{polish.py} the routine \code{idle} takes an even number $h$
+of phases. Fix the even phases and use only formally fixed vertices
+as stars, so their coefficients at every odd phase vanish.
+A slot in the monadic sense of Section~\ref{sec:logic} now specifies
+one choice of \emph{all} the odd phases, each in the open gap between
+its two fixed neighbors. We include every such choice. Within one
+monadic slot each phase gives six angular slots by the usual turns
+through $60^\circ$. We use the samples fixed in Section~\ref{sec:pipes}.
+
+\begin{lemma}[Moving phases]\label{lem:squares-wave}
+For every such mesh the geometric assignment of
+Proposition~\ref{prop:squares-regal} extends to a model of the
+\code{wave} constraints at all the designated stars.
+\end{lemma}
+
+\begin{proof}
+At a star, consider a Boolean predicate on letters.
+The code uses membership of a given color. For an odd direction index $i$, write
+$a,b$ for its truth values on the right sample at $i-1$ and the
+left sample at $i+1$, respectively, using cyclic indices. These are
+fixed. Write $l,r$ for its values on the left and right samples at
+the moving index $i$. The four observations are in angular order
+\[
+                  a,\quad l,\quad r,\quad b.
+\]
+For positive sign in \code{bit}, set the global flag \code{up} if
+and only if $(l,r)=(0,1)$ in some slot. This gives the required
+existential goal. The six clauses require this flag whenever a zero
+precedes a one in the displayed sequence in any slot.
+
+Indeed, fix that slot. Interpolate from the first fixed direction to
+the moving one and from there to the last fixed direction, using
+Lemma~\ref{lem:pipes-interpolation}. Between $a$ and $l$, and between
+$r$ and $b$, this inserts sequences of jumps, with successive
+readings matching. Including the jump from $l$ to $r$, we must have
+a jump from zero to one strictly inside the fixed gap. Its phase
+can serve as the moving phase in a witness slot, since we included
+all choices. This proves the six clauses. For negative sign the same
+argument interchanges zero and one.
+
+Finally, for each regular palette at the star, \code{wave} requires
+a slot in which that palette occurs as a right sample at some odd
+direction index. It occurs on an open arc, so choose an angle internal
+to that arc off the finitely many fixed directions. The corresponding
+moving phase realizes the required sample. Each goal may use its own
+slot.
+\end{proof}
+
+\begin{lemma}[Heat at a swap]\label{lem:squares-light}
+At a node of type $\mathrm P$, suppose two angles form a swap.
+If the pipe at one angle has a heat bit set at this node, the neighbor
+in the other direction has multiplicity less than four.
+\end{lemma}
+
+\begin{proof}
+At type $\mathrm P$ the only rule producing heat sets both bits.
+Thus \code{light} can test just the first bit. Suppose the assertion
+fails. Take the angle with heat as zero and reflect if necessary to
+put the other angle at $+1$. The left and right letters at zero
+differ. Indeed, if equal, their cross-intersections in the swap would
+contradict disjointness of the same-side samples at separation one.
+There is only one possible singleton at a node of type $\mathrm P$,
+so one of the letters at zero is a diagonal of the sector cycle.
+By cyclic relabeling put the signature in standard form with this
+diagonal $AC$.
+
+These data satisfy the formula in \code{lighting}. It uses
+\code{idle} with $h=2$ and stars at the node and the two neighbors,
+at indices $0,2$. It imposes the standard signature, the negation
+of \code{light}, and inclusion of mask $5$ in one of the two
+letters at zero. Lemma~\ref{lem:squares-wave} supplies the model,
+contradicting the certified unsatisfiability in
+Section~\ref{sec:verification}.
+\end{proof}
+
+The last reduction, \code{polish}, can reject a whole square by
+testing at most three of its pipes. Here we impose the proposed
+match as an assumption. A certified contradiction then rules out
+every record requiring that match.
+
+\begin{proposition}[Square coverage]\label{prop:squares-coverage}
+The table obtained by applying \code{polish} to \code{records} in
+\code{score.py} represents every actual square up to color permutations,
+reflection, exchange of axes and rerooting at a reached corner.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:squares-enumeration} it suffices to show that
+\code{polish} retains every actual record in its input. It tests
+queries of the form $(m,d,p,q,r)$. Here $m\in\{0,1,2,3\}$ selects the test, $p,q$
+are pipes at one node with gap code $d$, and $r$ is optional. When
+present, $r$ is the pipe at the neighbor along the active pipe $p$,
+in the same direction as $q$.
+
+\paragraph{Queries from a record.}
+Every query generated by \code{cases} from an actual record has an
+actual occurrence. At corners $1,2$ add six to the
+original code modulo twelve, and at $0,3$ keep the code. Taking the
+second axis first negates this local code. Crossing the first selected
+edge leaves the other outgoing direction unchanged, so the other
+column at the adjacent corner supplies $r$ whenever requested. In
+mode three, the repeated pair $p,p$ at gap zero is also a genuine
+occurrence. The function \code{normal} first applies a positive inverse frame and
+then takes a minimum over the stabilizer, negating the gap on
+reflection. Its additional exchange of axes occurs only in mode
+zero, without $r$. The explicit exchange in mode two also omits $r$
+and negates the gap. The tests \code{flank} and \code{bill} select
+which of these queries to try. Their selection requires no inference
+about realizability.
+
+\paragraph{The test meshes.}
+For mode one with $d\ne4$, \code{test} uses the static mesh
+\code{sq(d)}. In all other cases it uses \code{idle} with
+\[
+       h=\begin{cases}2& d\text{ even},\\4& d\text{ odd},\end{cases}
+       \qquad k=dh/2 .
+\]
+In this moving mesh, \eqref{eq:squares-gap} allows the actual
+directions at indices $0,k$, both even. The following table gives
+the stars as displacements from the origin. All are fixed.
+\[
+\begin{array}{clc}
+\toprule
+\text{Mode} & \text{Stars in the moving mesh} & \text{Pipes tested}\\
+\midrule
+0 & 0,d_0,d_k & p,q\\
+1\ (d=4) & 0,d_0,d_k,d_0+d_k & p,q,r\\
+2 & 0,d_0 & p,q\\
+3 & 0,d_0 & p,p\\
+\bottomrule
+\end{array}
+\]
+Only mode one requests the third pipe $r$. In either mesh it is read
+at the neighbor reached along the first axis, looking in the direction
+of the second. Mode one also imposes four \code{light} clauses at
+the root, one for each axis and each offset $\pm1$. Both meshes
+include the corresponding neighbors, so Lemma~\ref{lem:squares-light}
+applies.
+
+\paragraph{Preservation under deletion.}
+Proposition~\ref{prop:squares-regal} and, in the moving case,
+Lemma~\ref{lem:squares-wave} apply. The queried edges have fixed
+endpoints and fixed directions. In a moving mesh, adding $3h$ or
+$\pm h$ preserves even parity, so the opposite and offset directions
+used to match the pipe data are fixed as well. The match uses only
+the intrinsic data of fixed vertices, the signs on these fixed
+incidences and the samples and accumulating palettes on fixed rails.
+In particular the heat tests use the pair sets derived from the
+accumulating palettes at the fixed offsets. All these variables and
+their Boolean combinations are global, and
+Lemma~\ref{lem:squares-match} makes every assumption true in this model. By Proposition~\ref{prop:logic-guarantee} the
+solver cannot certify a clause of their negations in \code{group\_test}.
+Only a certified \code{False} puts a query in the set of wins, so no
+query from this record can remove it. This proves coverage.
+\end{proof}
+
+There is one more geometric restriction we can impose on this
+table. In a nondegenerate square two active pipes at one corner tell
+us the signatures of both its neighbors. We now show how these
+signatures can force the opposite corner to be reached.

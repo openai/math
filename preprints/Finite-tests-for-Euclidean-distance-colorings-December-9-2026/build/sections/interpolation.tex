@@ -1,0 +1,315 @@
+\section{Radial rigidity by polynomial interpolation}\label{sec:interpolation}
+
+To prove Theorem~\ref{thm:rigidity}, first let $\mu$ be an ergodic
+wild law on $X$. Take the terminal factor $Y$ of Lemma~\ref{lem:tower}
+for this action. If $\gamma,\gamma'$ are independent samples of $\mu$
+conditionally on the same point of $Y$, the law $\nu$ of
+$\gamma-\gamma'$ is wild by Lemma~\ref{lem:singular} applied to the
+identity map on $X$. Following \cite[(3.10)--(3.11)]{Transfer}, put
+\[
+ P=\mathbb E_\mu(\,\cdot\mid Y),\qquad
+ g_z=P\psi_z,\qquad
+ m(z)=\|g_z\|_2^2=\int_X\psi_z\,d\nu
+ \quad(z\in E).
+\]
+The last equality follows by conditioning. In particular $0\le m\le1$,
+$m(0)=1$ and
+\begin{equation}\label{eq:interpolation-comparison}
+ |\widehat\mu(z)|^2=\left|\int_X g_z\,d\mu\right|^2\le m(z).
+\end{equation}
+Since $P$ commutes with rotations, $g_{uz}=U_u g_z$ for
+$u\in K$. Thus $m(z)=m(|z|)$, since even for $z$ infinitesimal and
+nonzero the quotient $z/|z|$ in $L[i]$ belongs to $K$.
+
+We will show that if $m(R)>0$ at a positive radius $R$, then $m$ has
+a uniform positive lower bound on $[0,R]$. When $\rho(R)>0$ this
+contradicts Lemma~\ref{lem:line-average} for $\nu$.
+For algebraic coordinates the propagation argument in
+\cite[Sections~3.3--3.5]{Transfer} uses a number field containing the
+coordinates of finitely many rotations. Here those coordinates may
+even include infinitesimals. We eliminate a common rotation by
+dividing two square roots, an operation that over the reals takes
+half the difference of two angles. This leaves a choice among finitely
+many Chebyshev polynomials. Interpolation then recovers the radius
+itself.
+
+\subsection{Two bounds from the same radial identity}
+
+To turn products into sums, write $w(t)=-\log m(t)$ for $t\in O$,
+allowing $+\infty$ at a zero. This is an even function with $w(0)=0$.
+The first two inequalities below let us control $w$ at differences
+and geometric means. The covering property supplies arguments on
+which to use them.
+
+\begin{lemma}\label{lem:interpolation-radial}
+For $A,B\in O_{\ge0}$,
+\begin{equation}\label{eq:interpolation-pair}
+ w(A-B)\le w(A)+w(B),\qquad
+ 2w(\sqrt{AB})\le w(A)+w(B).
+\end{equation}
+For each $a\in O_{>0}$ with $w(a)<\infty$ there are
+$q_1,\ldots,q_J\in K$ and $H<\infty$ such that
+\begin{equation}\label{eq:interpolation-cover}
+ \min_{1\le j\le J} w\bigl(2a\operatorname{Re}(q_jv)\bigr)\le H
+ \qquad(v\in K).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the equal-modulus identity of \cite[Lemma~3.3]{Transfer} twice,
+retaining different factors in the two estimates. Fix any Følner
+sequence $(\Phi_N)$ in $K$ and denote averaging over $u\in\Phi_N$
+by $\mathcal A_N$. For $z_0,z_1,z_2\in E$, Lemma~\ref{lem:mixing}
+gives
+\[
+ \mathcal A_N m(z_0+uz_1+u^2z_2)
+ =
+ \mathcal A_N\bigl\|g_{z_0}\,U_ug_{z_1}\,U_{u^2}g_{z_2}\bigr\|_2^2+o(1).
+\]
+Indeed the character at the sum is the product with exponents $0,1,2$.
+Both the projected product and the product of projections have
+modulus at most one, so the error in squared norms is at most twice
+the norm of their difference. Its average tends to zero by
+Cauchy--Schwarz and \eqref{eq:mixing-average}.
+With $z_1=0$ the norm squared on the
+right is the integral of $|g_{z_0}|^2 U_{u^2}|g_{z_2}|^2$. The square
+map on $K$ is onto, so the mean ergodic theorem and ergodicity of $Y$
+give
+\begin{equation}\label{eq:interpolation-average}
+ \lim_{N\to\infty}\mathcal A_N m(z_0+u^2z_2)=m(z_0)m(z_2).
+\end{equation}
+
+Put $b=\sqrt{AB}$. Dividing $-b+(A-B)u+bu^2$ by $u$ gives
+$(A-B)+2ib\operatorname{Im}u$, whence
+\[
+ |A-Bu^2|^2=(A-B)^2+4AB(\operatorname{Im}u)^2
+            =|-b+(A-B)u+bu^2|^2.
+\]
+By radiality and \eqref{eq:interpolation-average} with
+$z_0=A$, $z_2=-B$, the averaged squared norms of
+\[
+ g_{-b}\,U_ug_{A-B}\,U_{u^2}g_b
+\]
+tend to $m(A)m(B)$. Dropping the outer factors bounds this limit
+by $m(A-B)$. Dropping the middle factor leaves the average of
+$\int |g_{-b}|^2\,U_{u^2}|g_b|^2\,d\mu$, which tends to $m(b)^2$
+by mean ergodicity as above. Thus
+\[
+             m(A)m(B)\le\min\{m(A-B),m(b)^2\}.
+\]
+Taking negative logarithms gives both inequalities
+in \eqref{eq:interpolation-pair}, including the cases of zero radii
+or vanishing coefficients.
+
+Finally $|a+au^2|=2a|\operatorname{Re}u|$. By
+\eqref{eq:interpolation-average} the average of
+$m(2a\operatorname{Re}u)$ tends to $m(a)^2$ along every Følner
+sequence. Choose $H$ with $e^{-H}<m(a)^2$. If no finite list worked
+in \eqref{eq:interpolation-cover} for this $H$, take $\Phi_N$ as the
+list for each $N$. There would be a translate $\Phi_N v_N$ on which
+all the values of $m(2a\operatorname{Re}u)$ were below $e^{-H}$.
+Right translation preserves the symmetric-difference ratios, so
+these translates still form a Følner sequence, a contradiction.
+This is the covering argument of
+\cite[(3.16)]{Transfer}.
+\end{proof}
+
+\subsection{From finitely many rotations to an interval}
+
+We first record how much addition the difference inequality permits.
+The upper bound $R$ in the next lemma allows us to add terms of the same
+sign. The proof uses reordering in place of the residue calculation in
+\cite[Lemma~3.5]{Transfer}.
+
+\begin{lemma}\label{lem:interpolation-addition}
+Suppose $w:O\to[0,\infty]$ is even, $w(0)=0$, and
+$w(A-B)\le w(A)+w(B)$ for nonnegative $A,B\in O$.
+Let $R>0$ belong to $O$ and $\ell\ge1$. If $t_1,\ldots,t_\ell$
+and their sum $t$ all belong to $[-R,R]$, then
+\[
+ w(t)\le \sum_{j=1}^\ell w(t_j)+2\ell\,w(R).
+\]
+\end{lemma}
+
+\begin{proof}
+Order the terms so that every partial sum stays in $[-R,R]$.
+At a nonzero partial sum take a term of opposite sign if possible.
+Otherwise all further sums move monotonically to $t$. At zero take
+any term. For an addition of opposite signs apply the difference
+inequality directly. For two terms of the same sign take their absolute
+values $A,B$. Since $A+B\le R$, three applications of that inequality to
+\[
+ A+B=R-\bigl((R-A)-B\bigr)
+\]
+give $w(A+B)\le 2w(R)+w(A)+w(B)$. Iteration proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:interpolation-interval}
+Let $w:O\to[0,\infty]$ be even with $w(0)=0$.
+Assume \eqref{eq:interpolation-pair} for all $A,B\in O_{\ge0}$ and
+\eqref{eq:interpolation-cover} for each positive $a\in O$ of finite
+$w(a)$, with the rotations and bound allowed to depend on $a$.
+If $R\in O$ is positive and $w(R)<\infty$, then $w$ is uniformly
+bounded on the entire interval $[0,R]$ in $O$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the assertion for $R=1$. Indeed,
+$W(t)=w(Rt)$ satisfies the same hypotheses, since
+$\sqrt{(RA)(RB)}=R\sqrt{AB}$ and the covering bound for $W$ at $a$
+is the one for $w$ at $Ra$. Also $W(1)<\infty$. Even if $R$ is
+infinitesimal, every $s\in[0,R]$ has $s/R\in[0,1]\subset O$, with
+division taken in $L$.
+
+Assume therefore that $w(1)<\infty$. We call a family of arguments
+bounded in cost if $w$ on that family has a common finite upper bound.
+Lemma~\ref{lem:interpolation-addition} with $R=1$ preserves this
+property under integer combinations with bounded sum of absolute
+coefficients, provided each input and the output lie in $[-1,1]$.
+Indeed, use repeated signed copies of the inputs as the summands in
+that lemma. The individual multiples need not lie in $[-1,1]$.
+
+\paragraph{Choosing a smaller radius.}
+We seek a radius $r$ with $4r<1$ to leave room for the additions
+below. We also need $\rho(r)>0$ so that every point of $[0,1]$ is
+a sum of a bounded number of elements of $[0,4r]$.
+Apply \eqref{eq:interpolation-cover} at $a=1$ with bound $H_0$.
+The set of $u\in K$ with $w(2\operatorname{Re}u)\le H_0$ has finitely many translates
+covering $K$. Its image under $\rho$ is infinite, since $\rho(K)$ is
+infinite. On the ordinary circle each absolute real part has at most
+four preimages. Thus the values $2|\operatorname{Re}u|$ in question
+have infinitely many distinct standard parts in $[0,2]$.
+Choose two with distinct standard parts less than $1/8$ apart.
+Their absolute difference $r$ satisfies
+\[
+ 0<\rho(r)<1/8,\qquad w(r)<\infty,
+\]
+by the difference inequality. Set $h=2r$. Then $2h<1$, and $h,2h$
+have finite cost by Lemma~\ref{lem:interpolation-addition}.
+Fix $q_1,\ldots,q_J,H$ from \eqref{eq:interpolation-cover} at $a=r$.
+
+\paragraph{Canceling a common rotation.}
+For $x\in[-1,1]\subset O$ take $v=x+i\sqrt{1-x^2}\in K$.
+For each index $n=0,\ldots,J$ choose a rotation from the list
+satisfying \eqref{eq:interpolation-cover} at $v^{2n}$. Two indices
+$n>n'$ have the same choice $q$, even if some powers coincide.
+Choose $p\in K$ with $p^2=q$ and put $u=pv^n$, $u'=pv^{n'}$.
+Taking even powers has given us square roots with a common factor,
+so $u\overline{u'}=v^{n-n'}$.
+
+We know that $h\operatorname{Re}(u^2)$ and $h\operatorname{Re}((u')^2)$
+are bounded in cost, uniformly in $x$. By bounded addition so are
+$h\pm h\operatorname{Re}(u^2)$ and $h\pm h\operatorname{Re}((u')^2)$,
+all lying in $[0,2h]$. Now $1+\operatorname{Re}(u^2)=2(\operatorname{Re}u)^2$
+and $1-\operatorname{Re}(u^2)=2(\operatorname{Im}u)^2$.
+Taking geometric means with matching signs in
+\eqref{eq:interpolation-pair} therefore bounds the costs of
+\begin{align*}
+ \sqrt{(h+h\operatorname{Re}(u^2))(h+h\operatorname{Re}((u')^2))}
+   &=2h|\operatorname{Re}u\operatorname{Re}u'|,\\
+ \sqrt{(h-h\operatorname{Re}(u^2))(h-h\operatorname{Re}((u')^2))}
+   &=2h|\operatorname{Im}u\operatorname{Im}u'|.
+\end{align*}
+By evenness we can restore the signs of the two products. Their
+signed sum is
+$2h\operatorname{Re}(u\overline{u'})=4r\operatorname{Re}(v^{n-n'})$.
+Its absolute value is at most $2h<1$, so its cost is bounded as well.
+
+The Chebyshev polynomials $T_0=1$, $T_1(Z)=Z$,
+$T_{d+1}(Z)=2ZT_d(Z)-T_{d-1}(Z)$ satisfy
+$T_d(x)=\operatorname{Re}(v^d)$ by $v+\bar v=2x$.
+We have proved that for a single finite constant $H_1$,
+\begin{equation}\label{eq:interpolation-choice}
+ \min_{1\le d\le J} w(4rT_d(x))\le H_1
+ \qquad(-1\le x\le1).
+\end{equation}
+
+\paragraph{Eliminating the choice of degree.}
+We would like to isolate the linear polynomial from
+\eqref{eq:interpolation-choice}. For a fixed $d$ this is possible
+using $d$ distinct translates of $T_d$ and a constant. We arrange for
+enough translates to have the same $d$ by another pigeonhole argument.
+We have no rule for dividing an argument of bounded cost by an
+integer, so we must clear denominators uniformly before choosing the
+point of evaluation.
+
+Fix $J^2$ distinct rational offsets in $[-1/2,0]$. For any $1\le d\le J$
+and any set $B$ of $d$ of these offsets, the polynomials
+\[
+ 1,\qquad T_d(Z+b)\quad(b\in B)
+\]
+form a basis over $\mathbb Q$ of the polynomials of degree at most $d$.
+Indeed, for $0\le j<d$ the coefficient of $Z^{d-j}$ in $T_d(Z+b)$
+is a polynomial in $b$ of degree exactly $j$, with leading coefficient
+$2^{d-1}\binom dj$. The evaluation matrix on $B$ is therefore invertible
+by the Vandermonde determinant. Clearing denominators in the expansion
+of $Z$ for all these finitely many bases gives a common positive integer
+$N$ such that for each choice
+\[
+ NZ=a_0+\sum_{b\in B}a_b T_d(Z+b).
+\]
+The coefficients are integers, and the sum of their absolute values
+is bounded independently of the choice of $d$ and $B$.
+
+Now let $0\le t\le 1/N$ in $O$. For each offset $b$ use
+\eqref{eq:interpolation-choice} at $t+b\in[-1,1]$.
+Some degree $d$ occurs at least $J$ times. Choose $d$ of those offsets
+as $B$, evaluate the expansion at $t$, and multiply by $4r$.
+All inputs $4r$ and $4rT_d(t+b)$ have bounded cost and absolute
+value at most $4r$. The output $4rNt$ also lies in $[0,4r]$.
+Lemma~\ref{lem:interpolation-addition} gives a uniform bound on
+$w(4rNt)$. These outputs cover $[0,4r]$. Indeed, for any $s$ in this
+interval take $t=s/(4rN)$, which belongs to $O$ since $\rho(4rN)>0$,
+and satisfies $0\le t\le 1/N$.
+
+Let $H_*$ bound $w$ on $[0,4r]$. Choose a positive integer $M$ with
+$M\rho(4r)>1$. For each $s\in[0,1]$ we have $s/M\in[0,4r]$.
+Applying Lemma~\ref{lem:interpolation-addition} to $M$ copies of $s/M$
+gives $w(s)\le M H_*+2M w(1)$, as claimed.
+\end{proof}
+
+\subsection{The remaining Fourier coefficients}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+For the ergodic wild law $\mu$ at the beginning of this section,
+Lemma~\ref{lem:interpolation-radial} and
+Proposition~\ref{prop:interpolation-interval} rule out any $R$ of
+positive standard part with $m(R)>0$. Indeed, such an $R$ would give
+$m(t)\ge c>0$ throughout $[0,R]$.
+Choose a nonnegative continuous function $\phi$ of positive integral
+with compact support in $(0,\rho(R))$. Whenever $\phi(\rho(t))>0$
+we have $0<t<R$. By Lemma~\ref{lem:line-average} applied to the
+conditional difference law $\nu$ with slope $1$, positivity of
+$\mathcal I$ and \eqref{eq:spectral-test}, we obtain
+\[
+ 0=\mathcal I\bigl((\phi\circ\rho)m\bigr)
+ \ge c\,\mathcal I(\phi\circ\rho)
+ = c\int_{\mathbb R}\phi(t)\,dt>0.
+\]
+Consequently $m(|z|)=0$ for every $z\in E\setminus\mathfrak m$,
+so $\widehat\mu(z)=0$ by \eqref{eq:interpolation-comparison}.
+By ergodic decomposition for the countable group $K$ on the compact
+metrizable space $X$, the same holds for every wild invariant law.
+Indeed $C$ is invariant and Borel, so almost every ergodic component
+of such a law assigns it zero measure.
+
+Write $H=\mathfrak m^\perp\le X$ for the subgroup of characters trivial
+on $\mathfrak m$. Translating the law by any $\eta\in H$ multiplies
+its coefficient at $z$ by $\eta(z)$. For $z\in\mathfrak m$ this factor
+is one, and every other coefficient vanishes. Fourier uniqueness gives
+invariance under $H$.
+
+Conversely, under any $H$-invariant law, $\gamma(1/n)$ has uniform
+circle law for each positive integer $n$. Indeed $C\subset H$, and
+evaluation at $1/n$ maps $C$ onto the circle. The event
+$\gamma(1/n)\to1$ has probability zero. For any arc about $1$, the
+probability of eventual membership is at most the normalized arc
+length by Fatou's lemma. Every $\gamma\in C$ has this convergence, so
+the law assigns $C$ mass zero.
+
+If $\mathfrak m=\{0\}$, then $H=X$ and the unique wild invariant law
+is Haar probability on $X$. In general Haar probability on $H$ is
+$K$-invariant since $K$ preserves $\mathfrak m$, and its coefficient
+is one at every $z\in\mathfrak m$. Thus the exceptional set of
+displacements is sharp.
+\end{proof}

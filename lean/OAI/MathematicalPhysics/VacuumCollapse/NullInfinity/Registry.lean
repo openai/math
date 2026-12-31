@@ -1,0 +1,29 @@
+module
+
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.CEFE.Algebra
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.CEFE.Evo
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.CEFE.CartanBridgeFinish
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.CEFE.CartanInitialFinish
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Gate.StressProof
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Glue.Assembly
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Connector
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Lor.LorGeoProvider
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Lor.Limit.LorGlobalLimit
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Lor.LorPathProof
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.LorSurfaceAssembly
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.ManCurvatureAssembly
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.ManSecondAssembly
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.Ein.Cauchy
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.Ein.Evolution
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.GalerkinEvolution
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.Harmonic
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.PropagateProofs
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.SmoothPropagation.PropagateSmooth
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.SymProof
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.VarSym
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.Wave.FirstOrder
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.PDE.Wave.Theory
+public import OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.Static.Curvature
+public import OAI.MathematicalPhysics.VacuumCollapse.NullInfinity.Upgrade
+
+/-! Common part of the provider registry for II.B/C. -/

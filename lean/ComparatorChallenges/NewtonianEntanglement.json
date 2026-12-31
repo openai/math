@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.NewtonianEntanglement",
+  "solution_module": "OAI.MathematicalPhysics.NewtonianGravity.Five.NewtonianEntanglement",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NewtonianEntanglement.sixBodyEntanglement"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

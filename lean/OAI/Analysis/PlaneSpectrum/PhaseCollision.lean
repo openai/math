@@ -1,4 +1,8 @@
-import OAI.Analysis.PlaneSpectrum.PhaseEncoding
+module
+
+public import OAI.Analysis.PlaneSpectrum.PhaseEncoding
+
+@[expose] public section
 
 namespace OAI
 

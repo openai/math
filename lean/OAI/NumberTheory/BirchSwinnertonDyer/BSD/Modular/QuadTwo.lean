@@ -96,14 +96,18 @@ private lemma roots (σ : GalAbs K) (h : cyc K two σ = 1) :
 private lemma norm_two : ‖(2:K)‖ = (2:ℝ)⁻¹ := by
   simpa using (Padic.norm_p (p := 2))
 
+private lemma norm_map {F : Type*} [NontriviallyNormedField F] [LocalFld F] (a : F) :
+    ‖algebraMap F (AlgebraicClosure F) a‖ = ‖a‖ :=
+  norm_algebraMap' _ a
+
 private lemma contra {σ : GalAbs K} (hσ : σ ∈ localInertia K)
     (i : E) (hi : i ^ 2 = -1) (hσi : σ i = i)
     (x : E) (hx : σ x = -x) (a : K) (ha : ‖a‖ = 1) (hax : algebraMap K E a = x ^ 2) :
     False := by
   have hn : ‖x‖ = 1 := by
-    have : ‖x‖ ^ 2 = 1 := by rw [← norm_pow,← hax,norm_algebraMap',ha]
+    have : ‖x‖ ^ 2 = 1 := by rw [← norm_pow,← hax,norm_map,ha]
     nlinarith [norm_nonneg x]
-  have h2 : ‖(2:E)‖ = (2:ℝ)⁻¹ := by simpa only [map_ofNat,norm_two] using norm_algebraMap' E (2:K)
+  have h2 : ‖(2:E)‖ = (2:ℝ)⁻¹ := by simpa only [map_ofNat,norm_two] using norm_map (2:K)
   have far (d : E) (hd : σ d = d) : 1/2 < ‖x - d‖ := by
     by_contra! h
     have hc : ‖(x - d)/2‖ ≤ 1 := by rw [norm_div,h2,div_inv_eq_mul]; linarith
@@ -117,9 +121,9 @@ private lemma contra {σ : GalAbs K} (hσ : σ ∈ localInertia K)
     rw [sub_neg_eq_add,show (1:ℝ)/2 * (1/2) = 1/4 by norm_num] at h
     exact h
   rcases sign a ha with h|h
-  · rw [← norm_algebraMap' E, map_sub,hax,map_one] at h
+  · rw [← norm_map, map_sub,hax,map_one] at h
     exact h.not_gt (by simpa only [one_pow] using bound 1 (map_one _))
-  · rw [← norm_algebraMap' E,map_sub,hax,map_neg,map_one,← hi] at h
+  · rw [← norm_map,map_sub,hax,map_neg,map_one,← hi] at h
     exact h.not_gt (bound i hσi)
 
 private lemma trivial (χ : GalAbs K →ₜ* ℤˣ) (σ : GalAbs K) (hσ : σ ∈ localInertia K)

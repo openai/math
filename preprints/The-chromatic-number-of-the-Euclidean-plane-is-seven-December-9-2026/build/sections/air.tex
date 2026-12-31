@@ -1,0 +1,197 @@
+\section{Visibility and distances between crowns}\label{sec:air}
+
+Suppose that two pairs of active directions at a crown $X$ locate two further crowns $Y$ and $Z$. We can bound $|Y-Z|$ by comparing the directions at $X$. We also have an independent test. If $Y$ and $Z$ are less than two apart and their colors satisfy a condition we call \emph{facing}, the two intersections of their unit circles complete a square with all four edges active. The angles in this square constrain the same distance $|Y-Z|$.
+
+The operation \code{flare} in \code{air.rs} compares these two bounds. It collects records from squares, discards records that fail the comparison, then tests the squares again using the surviving records. We first prove the visibility assertion behind the second test and an arc estimate for the first.
+
+\subsection{Visibility and blocker arcs}\label{sub:air-geometry}
+
+Say that two crowns $X,Y$ \emph{face} if the colors missing at $Y$ are contained in a pair of consecutive colors in the sector order at $X$, and conversely. Missing colors are taken relative to all six colors. The test \code{faces} uses standard coordinates at the two crowns, with its group element mapping the second coordinates to the first.
+
+Facing crowns are distinct, since each has at least one missing color. Every letter at $X$ meets $M_Y$. Indeed, by the Clean Arc Rule (Lemma~\ref{lem:local-clean}) and the blocker classification of Section~\ref{sec:crowns}, including Theorem~\ref{thm:crowns-pairs}, the letter is either a singleton outside $M_X$ or a diagonal at $X$. Every outside color belongs to $M_Y$, and a diagonal cannot be contained in a consecutive pair. It follows by density of regular readings and closedness of the color sets that $S(X)$ is covered by colors in $M_Y$.
+
+\begin{lemma}[Visibility]\label{lem:air-visibility}
+If crowns $X,Y$ face and $|X-Y|<2$, both intersections of $S(X)$ and $S(Y)$ are joined to both centers by active edges.
+\end{lemma}
+
+\begin{proof}
+At an intersection $Z$, take the left and right letters at $X$ toward $Z$. Each color in either letter that belongs to $M_Y$ gives a contact at $Y$ with $Z$. This contact is signed by Theorem~\ref{thm:crowns-sectors}. Its sign confines this color near $Z$ to one closed side of $S(Y)$ by Section~\ref{sub:crowns-pointing}. The two approaches along $S(X)$ lie on opposite sides of $S(Y)$ by transversality. By synchronization in Lemma~\ref{lem:pipes-interpolation}, each letter occurs at regular readings arbitrarily close to $Z$ on its respective side. Hence the contacts from the two letters have opposite signs. If the letters were equal, any color in their common intersection with $M_Y$ would have both signs. Such a color exists by the observation above, so the letters differ.
+
+If either is a blocker, $XZ$ is active. If both are singletons, they are two colors missing at $X$ and hence consecutive at $Y$. By Seam Pinning (Corollary~\ref{cor:crowns-pinning}), an arc of $S(Z)$ starting at $Y$ lies in both colors. A regular reading inside this arc must be exactly their pair, since all blockers are pairs. This makes their union a blocker at $Z$, again giving activity of $XZ$ by Definition~\ref{def:pipes-active}. The argument applies at each intersection and with the centers interchanged.
+\end{proof}
+
+Two arcs in different blockers give an additional distance bound. We state it in a form that separates the role of the arcs from that of the facing condition.
+
+\begin{lemma}[Oval]\label{lem:air-oval}
+Let $X$ be a crown of type $\mathrm D$. Let $\mathcal A,\mathcal B$ be nontrivial closed arcs on $S(X)$, each lying in both colors of a different blocker at $X$. Put
+\[
+ \mathcal O=\{X+p+q : X+p\in\mathcal A,\ X+q\in\mathcal B\}.
+\]
+If a crown $Y\in\mathcal O$ faces $X$, then $|Y-Z|\le 1$ for all $Z\in\mathcal O$. More generally, the same conclusion holds for any point $Y$ such that $S(Y)$ is covered by colors in $M_X$ and the open unit disk about $Y$ meets $\mathcal O$.
+\end{lemma}
+
+\begin{proof}
+The two blockers at a crown of type $\mathrm D$ are the diagonals $AC$ and $BD$ in standard coordinates. Together they partition $M_X$. First restrict $X+p$ and $X+q$ to the relative interiors of the arcs. Then $p$ and $q$ cannot be parallel. Otherwise take a unit vector $v$ perpendicular to both. Since the points are interior to their arcs, we can choose $X+p'\in\mathcal A$ and $X+q'\in\mathcal B$ with $p'\cdot v,q'\cdot v>0$. For all sufficiently small $t>0$ we have
+\[
+ |p'-tv|^2=1-2t\,p'\cdot v+t^2<1<1+t^2=|p-tv|^2,
+\]
+and likewise for $q',q$. The Straddle Rule (Lemma~\ref{lem:local-straddle}) therefore excludes all four colors of $M_X$ at $X+tv$, whereas upper semicontinuity makes the nonempty palette there a subset of $M_X$ for all sufficiently small $t$.
+
+Consequently the unit circle centered at $X+p+q$ crosses the first arc transversely at $X+p$ and the second at $X+q$. Straddling excludes all colors of $M_X$ at $X+p+q$. The sums from the relative interiors thus form a connected set disjoint from $S(Y)$ whenever that circle is covered by $M_X$. They are dense in $\mathcal O$, so if the open disk meets $\mathcal O$ they all lie in the open disk. Taking closures gives the bound. For a facing $Y$ in the oval the two hypotheses hold by the coverage observation and $Y\in\mathcal O$.
+\end{proof}
+
+\paragraph{Certifying a blocker arc.}
+Consider the pipes at two angles at a crown of type $\mathrm D$, with their gap in preferred coordinates. Under the Band invariant, a nonzero return from \code{arc} gives a blocker whose two colors contain the entire shorter closed arc between the corresponding points.
+
+Indeed, interchange the endpoints if necessary as in the routine. A nonzero answer requires gap code $1$ or $2$ and a first right letter equal to one of the two blocker masks $5,10$. The angular interval thus has length at most one. Every interior pipe has gap code $1$ from the first pipe and gap code $1$ to the last. Both entries must occur in the Voice's Dyads table. The test excludes every such pipe whose left letter is the blocker and whose right letter differs.
+
+Choose any interior angle. Lemma~\ref{lem:pipes-interpolation} gives a finite chain from the first angle to this chosen angle, with each right letter equal to the next left letter. If the preferred coordinates reverse orientation, obtain the chain in the original orientation from the chosen angle to the first, then reverse it and exchange left and right. At every step the next angle is interior to the original interval. The exclusion just proved therefore propagates the blocker to both letters there, all the way to the chosen angle. At regular interior angles these letters equal the reading by synchronization. Density and closedness of the colors give the entire closed arc.
+
+\subsection{Recording the two ends of a square}\label{sub:air-arms}
+
+Fix the simultaneous designations of the Band invariant. At a crown $X$, take an unordered pair of angles with both pipes active, allowing the same angle twice. In the preferred coordinates of $X$ we record the two pipe indices and the gap code as a \emph{Bow}. Of the two orders, \code{bow} chooses one minimizing first the directed gap code and then the first pipe index. A remaining tie gives the same record.
+
+An \emph{Arm} consists of the Voice index at $X$, its Bow, and in the following two cases data at a far end $Y$.
+\begin{description}
+\item[Step.] The angles coincide and the neighbor in their common direction is a crown $Y$. Use the direction back to $X$ twice at $Y$.
+\item[Face.] The directions are nonparallel and the opposite corner $Y$ of their square is a crown facing $X$. Use the two directions of the square at $Y$. All four edges are active by Lemma~\ref{lem:air-visibility}, since the sum of the two nonparallel unit vectors has length strictly between zero and two.
+\end{description}
+The far data are the Bow for the indicated pair at $Y$ and a Port giving its Voice index and the map from the preferred coordinates of $X$ to those of $Y$. In all other cases the Arm has no far end.
+
+Call a record \emph{actual} if it arises this way from some crown and pair of angles under our fixed simultaneous designations. In particular the same unordered pair at the same crown always gives the same Arm. With a far end, exchanging the two Bows and Voice indices and inverting the map gives an actual Arm based at $Y$. This is \code{rev}, which fixes Arms with no far end. Conversely, every pair of facing crowns at distance less than two gives a Face Arm in each direction. Indeed the two circle intersections give the two directions at either crown by Lemma~\ref{lem:air-visibility}, and the four points form the required rhombus. This holds even at distance one, when a Step may also be available.
+
+\begin{lemma}[Arm coverage]\label{lem:air-coverage}
+Assume the Band invariant. Let \code{ok} be any test accepting every actual Arm. On a Shape with a designated assignment as in Lemma~\ref{lem:shapes-assignment}, \code{Poly.focus} returns true and retains every Chord of that assignment. At each reached crown corner with both pipes active, it submits the corresponding Arm to \code{ok}. In particular, \code{collect} includes every actual Arm.
+\end{lemma}
+
+\begin{proof}
+The initial \code{build} and \code{trim} retain the assignment by Lemmas~\ref{lem:shapes-assignment} and~\ref{lem:shapes-trim}. Consider each eligible corner $u$ in turn. The position \code{pos} counts one edge per layer of each successive Bar. Both incident edges at $u$ are active, so this position has an outgoing Chord even on a path. Its assigned initial value gives a frame, including a map $F_u$ from corner to preferred coordinates. Acting on the pipes and the gap by $F_u$ gives the near Bow.
+
+The routine \code{spot} locates the far corner $v$ when present. For a Step it uses the neighbor across the first axis. For a Face it uses the opposite corner, which by Visibility is reached and has both pipes active. Write $C_u,C_v$ for the maps from corner to square coordinates. The test for facing uses $C_u^{-1}C_v$. With the assigned frame at $v$, the Port from near to far uses
+\[
+ F_v C_v^{-1} C_u F_u^{-1}.
+\]
+The far Bow uses $F_v$. For a Step the two formal neighbors of $u$ represent the same geometric point. At the neighbor across the first axis we take the first-axis pipe twice, since only that direction leads back to $X$ along the chosen edge. The two outgoing axes there point in opposite directions, since crossing the first axis reverses only that direction. Exchanging the axes selects the other copy of the neighbor, but the displayed product still maps between the same two preferred coordinate systems.
+
+The list \code{frames} reads values from outgoing Chords, or from incoming Chords at a terminal vertex of a path. This latter case can occur at the far end of a Step. Without a far corner the test on the assigned frame at $u$ passes, and trimming again preserves the assignment. With a far corner the routine tries the near values separately. For the assigned near value, restriction followed by trimming retains the assignment. The assigned far value is thus among those tested, and the Arm computed from these values is actual. Filtering the far values and trimming again therefore retains every assigned Chord in this trial.
+
+Across all successful trials the routine takes the union \code{keep} of the surviving Posts, keyed by Bar, layer, Map index and posting. It then restores the Chord lists from before the trials. Only if a far value was rejected (\code{dirty}) does it restrict these lists to Posts in \code{keep}. The trial of the assigned near value contributed every assigned Post, so all assigned Chords survive. This proves the claim inductively over the corners.
+
+Finally, \code{collect} calls \code{focus} on all Shapes of all retained squares with a test that records its argument and always accepts. Every actual Arm comes from an actual square, and square coverage supplies a representative with its designated assignment. The use of preferred coordinates and the canonical order of the Bow recovers the same Arm on that representative.
+\end{proof}
+
+\subsection{Comparing the far ends}\label{sub:air-wind}
+
+Consider two actual Arms based at the same crown $X$, with angles $x_0,x_1$ and $y_0,y_1$ in their respective Bow orders. We first explain why a finite table suffices for the angular comparisons we need.
+
+\paragraph{Four angles and their shifts.}
+The six directed gap codes, one for each pair in this list, determine the cyclic order and equalities among the four angles and all their integer shifts. Indeed rotate $x_0$ to zero and write each angle as $i+t$, with $i\in\{0,\ldots,5\}$ and $0\le t<1$. The codes from zero give the integer parts. For a pair $i+t,j+u$, subtracting $2(j-i)$ from the gap code modulo $12$ gives $0$, $1$ or $11$ according as $u=t$, $u>t$ or $u<t$. This recovers the order of the fractional parts for this cut at $x_0$. Integer shifts only change the integer parts modulo six.
+
+Replace each fractional part by its rank among the distinct fractional parts, starting with rank zero, divided by four. This realizes all these comparisons on a grid of $24$ angles modulo one turn. The routine \code{dirs4} enumerates the grid with $x_0=0$, labels its points modulo $24$, and computes gap codes by \code{dy}. It keeps one example for each pair of Bow gap codes and each $2\times 2$ matrix of cross gaps from $x_i$ to $y_j$. These are precisely the six codes above. In particular any representative preserves equality or inequality of the two ordered pairs of angles. The grid represents order data only. We never evaluate a distance between far ends by substituting grid angles for the original angles.
+
+\paragraph{Caps.}
+For a far end $Y$, its \emph{cap} is the open arc
+\[
+   \{U\in S(X): |U-Y|<1\}.
+\]
+Write $e_t$ for the unit vector at angle $t$ in units of $60^\circ$. For a Face, the boundary angles of the cap are the Bow angles. For a Step in direction $t$ they are $t-1,t+1$. Figure~\ref{fig:air-caps} shows the common geometry. In either case, if the boundary angles in positive order along the cap are $s_0,s_1$ and its angular length is $\theta\in(0,3)$, then
+\[
+ Y-X=e_{s_0}+e_{s_1},\qquad |Y-X|=2\cos(\pi\theta/6).
+\]
+Indeed the two intersections of $S(X)$ and $S(Y)$ are symmetric about the midpoint of $XY$. The shorter open arc between them on $S(X)$ lies inside the disk about $Y$. For a Face the Bow selects exactly the positive traversal of this arc, since its gap code is in $\{1,\ldots,5\}$ and the reverse code is greater than $6$. The routine \code{cap} uses the corresponding ordered endpoints on the grid, where a unit shift takes four grid steps.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=1.78, line cap=round, line join=round, font=\small]
+  \foreach \a/\off/\kind in {60/0/Step,40/3.85/Face}{
+    \begin{scope}[shift={(\off,0)}]
+      \coordinate (X) at (0,0);
+      \coordinate (Y) at ({2*cos(\a)},0);
+      \coordinate (A) at (-\a:1);
+      \coordinate (B) at (\a:1);
+      \draw[ink!55] (X) circle[radius=1];
+      \draw[teal!85!black] (Y) circle[radius=1];
+      \draw[rust,line width=1.7pt] (A) arc[start angle=-\a,end angle=\a,radius=1];
+      \ifnum\a=60
+        \draw[navy,dashed] (X)--(A)--(Y)--(B)--cycle;
+        \draw[navy,thick] (X)--(Y);
+      \else
+        \draw[navy,thick] (X)--(A)--(Y)--(B)--cycle;
+        \draw[navy,dashed] (X)--(Y);
+      \fi
+      \fill[navy] (X) circle[radius=1.1pt] node[left=2pt] {$X$};
+      \fill[navy] (Y) circle[radius=1.1pt] node[right=2pt] {$Y$};
+      \draw[ink!45,densely dotted] (A) -- ({cos(\a)},-1.045);
+      \draw[ink!45,densely dotted] (B) -- ({cos(\a)},1.045);
+      \foreach \z in {A,B}
+        \draw[navy,fill=white] (\z) circle[radius=1.05pt];
+      \node at ({cos(\a)},-1.19) {$X+e_{s_0}$};
+      \node at ({cos(\a)},1.19) {$X+e_{s_1}$};
+      \node[navy] at ({cos(\a)},-1.58) {\textbf{\kind}};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{The cap on $S(X)$ is the heavy circular arc between the open dots. Solid straight segments show the active edges required by the Arm. In a Step the repeated direction points to $Y$ itself, and the dashed quadrilateral serves only to construct the cap. In a Face the two directions point to the cap endpoints.}
+\label{fig:air-caps}
+\end{figure}
+
+For a distance $r\ge 0$ let its bit $\delta(r)$ be given by
+\[
+\begin{array}{c|cccc}
+ r & [0,1) & \{1\} & (1,2) & [2,\infty)\\ \hline
+ \delta(r) & 1 & 2 & 4 & 8 .
+\end{array}
+\]
+A mask is the bitwise union of the allowed bits. By the cap formula, $\delta(|Y-X|)$ is $1$ for a Face with Bow gap code $5$, is $2$ for code $4$ or a Step, and is $4$ for all other Faces.
+
+\begin{lemma}[Wind]\label{lem:air-wind}
+Let two actual Arms based at $X$ have far ends $Y,Z$. Given their near Bows, the grid representative of their six gap codes and the Voice assigned to $X$, the mask returned by \code{wind} contains $\delta(|Y-Z|)$.
+\end{lemma}
+
+\begin{proof}
+We check each restriction of the mask. The positions of the cap endpoints relative to each other and to the original angles are available from the order data, including the unit shifts for Steps.
+
+\begin{itemize}
+\item If the two open caps overlap, a point in both has distance less than one from each far end, excluding bit $8$. The test \code{less} checks whether one start lies in the other's interval, including its start but excluding its end. This detects overlap of the two positive-length open arcs, including when their starts coincide. Bit $8$ is also excluded by the triangle inequality if both distances from $X$ are at most one and at least one is strictly smaller.
+\item For a Step the far end lies on $S(X)$. Its position at an endpoint of the other cap, in its interior, or outside its closure forces distance equal to, smaller than, or greater than one, respectively.
+\item For two Steps the required distance is a chord length on $S(X)$. If the two caps share a boundary angle, the common vector cancels in the difference of their sums, leaving the chord between the other two endpoints. In both tests the smaller of a gap code and its reverse gives bit $1$ for codes $0,1$, bit $2$ for code $2$, bit $8$ for code $6$, and bit $4$ otherwise.
+\item For two Faces the routine tries both matchings of the first Bow's angles to the second's. If the two \code{arc} masks have union $15$, they certify arcs belonging to the two different blockers of a crown of type $\mathrm D$. Both $Y$ and $Z$ belong to the oval of these arcs, since each is obtained by taking one endpoint from each arc. As $Y$ faces $X$, Lemma~\ref{lem:air-oval} gives $|Y-Z|\le 1$, leaving bits $1,2$.
+\end{itemize}
+Thus every restriction retains the true bit.
+\end{proof}
+
+\subsection{Narrowing and voting}\label{sub:air-narrow}
+
+We now have two ways to constrain $|Y-Z|$. The preceding test uses the geometry of Arms based at $X$. If $Y$ and $Z$ face and their distance is less than two, their own Face Arm must occur in the collection. Its Bow gives a second restriction on this distance. We compare the two restrictions repeatedly, keeping the remainder of the collection available even when only some Arms are tested for deletion.
+
+\begin{lemma}\label{lem:air-narrow}
+Assume the Band invariant. In a successful call to \code{narrow\_air} on the output of \code{collect}, every actual Arm survives.
+\end{lemma}
+
+\begin{proof}
+A pipe is marked if its Voice gives it at least one mark. The routine puts an Arm in the \emph{core} if both pipes of its Bow are marked or both pipes of the reverse Bow are marked. This condition is invariant under reversal. The remainder stays fixed but contributes to the distance table throughout. In each iteration an Arm in the core must have its reverse in the core and, for each ordered pair of marks at its near Voice, a compatible core Arm witnessing that pair. The witness may depend on the pair. The routine deletes all failures simultaneously.
+
+Suppose inductively that all actual Arms are still present at the beginning of an iteration.
+
+The table \code{r} is obtained by \code{scatter} on the remainder and the current core. Its key is a near Voice index and a far Port. For every Arm with a far end and nonzero Bow gap it inserts the distance bit given by the Face formula. Consequently every ordered pair of facing crowns less than two apart contributes its true bit at the key determined by their preferred coordinates and Voice indices. Even for distance one there is a Face Arm to do this.
+
+\paragraph{Compatibility at a common crown.}
+Take two actual Arms at $X$. If the records coincide, \code{compatible} accepts immediately. Otherwise their unordered angle pairs are different, since the record is intrinsic to the pair at $X$. The grid example for their actual gap data thus survives the rejection of equal ordered angle pairs. All four cross gaps pass the Dyads test by the Band invariant.
+
+If a far end is absent or the far ends do not face, the distance mask is unrestricted and these tests suffice. When both ends $Y,Z$ exist, let $g,h$ map the preferred coordinates of $X$ to those of $Y,Z$, respectively. The new Port \code{y} for $Z$ relative to $Y$ uses $hg^{-1}$ from $Y$ to $Z$. Since \code{faces} takes a map from its second argument to its first, it tests $Z$ first and $Y$ second.
+
+When they face, the allowed mask is the bitwise union of $8$ and the entry of \code{r} keyed by the Voice of $Y$ and the new Port, taking a missing entry as zero. This mask contains $\delta(|Y-Z|)$. Indeed, bit $8$ covers distances at least two, including equality, and at any smaller distance the Face from $Y$ to $Z$ supplies the bit in \code{r}. By Lemma~\ref{lem:air-wind}, \code{wind} contains the same bit. Thus the two masks intersect and the Arms are compatible.
+
+\paragraph{Witnesses for the marks.}
+An actual core Arm at $X$ has its reverse in the core. Its Voice is live since actual pipes occur there. For this Voice the routine forms a list in \code{w} for each ordered pair of marks, then merges duplicate lists. Each list contains a compatible Arm. Indeed, choose angles at $X$ witnessing those two marks, using the same angle twice for a repeated mark. Distinct marks may also share an angle. The Band invariant supplies the witnesses, and the assertion in \code{narrow\_air} checks that marked pipes at live crown Voices are active. These angles therefore give an actual core Arm. The construction tries both orders of its Bow and accepts gap zero for a repeated mark, so the Arm enters the required list. Compatibility follows from the preceding paragraph.
+
+Thus the simultaneous restriction of the core by reversal and all the lists preserves every actual core Arm. Induction proves the assertion when the core stops shrinking and the two parts are reunited.
+\end{proof}
+
+\begin{proposition}\label{prop:air-flare}
+The operation \code{flare} preserves the Band invariant.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:air-coverage} and~\ref{lem:air-narrow}, membership in the narrowed collection accepts every actual Arm. Use this test in \code{focus} on every Shape of each retained square. Lemma~\ref{lem:air-coverage} ensures success for every designated assignment and retains its Chords. Keeping a square whenever any of its Shapes succeeds therefore preserves square coverage. Voting for every surviving Chord on each successful Shape supplies all required postings. After the parallel computations join, Lemma~\ref{lem:shapes-voting} gives the result.
+\end{proof}

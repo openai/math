@@ -1,8 +1,8 @@
 {
   "challenge_module": "ComparatorChallenges.PlaneColoring",
-  "solution_module": "OAI.Geometry.PlaneColoring.Main",
+  "solution_module": "OAI.Geometry.PlaneColoring.Erdos508",
   "theorem_names": [
-    "OAI.Problem160.properColoring_seven"
+    "Erdos508.HadwigerNelsonProblem"
   ],
   "definition_names": [],
   "permitted_axioms": [

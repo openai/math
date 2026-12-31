@@ -1,4 +1,8 @@
-import OAI.MeasureTheory.CompactFactors.Factors
+module
+
+public import OAI.MeasureTheory.CompactFactors.Factors
+
+@[expose] public section
 
 namespace OAI
 

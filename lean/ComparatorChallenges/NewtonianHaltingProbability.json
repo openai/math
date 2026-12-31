@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.NewtonianHaltingProbability",
+  "solution_module": "OAI.MathematicalPhysics.NewtonianGravity.Four.NewtonianHaltingProbability",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NewtonianMotion.gaussianHaltingProbability"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

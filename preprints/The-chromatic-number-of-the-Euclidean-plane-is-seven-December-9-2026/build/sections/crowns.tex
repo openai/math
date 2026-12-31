@@ -1,0 +1,569 @@
+\section{Crowns and their sectors}\label{sec:crowns}
+
+The multiplicity bound of Theorem~\ref{thm:six-sixfold} and the Parity Theorem
+(Theorem~\ref{thm:parity-classification}) leave four types of points of
+multiplicity at least three. We write $\mathrm T$ for a point of multiplicity
+three, $\mathrm S$ and $\mathrm D$ for points of multiplicity four with one
+and two blockers, respectively, and $\mathrm P$ for a point of multiplicity
+five. At multiplicity four the blockers are pairs forming a matching.
+
+We call points of types $\mathrm D$ and $\mathrm P$ \emph{crowns}.
+At a crown we shall divide the circle of directions into sectors,
+one for each color present. A sector will constrain every unit-distance
+contact of its color, even though the color sets themselves may have
+irregular boundaries. The key step is to pass from interfaces arbitrarily
+near the crown to connected sets in two colors \emph{through} the crown.
+We shall also use sectors to eliminate triple blockers. Throughout
+this section we measure angles in radians.
+
+\subsection{Signs of contacts and pointed colors}\label{sub:crowns-pointing}
+
+Suppose $a\in M_x\cap M_y$ and $|x-y|=1$. We assign the contact of $a$
+at $x$ with $y$ a sign according to the component of $H_a$ through $x$.
+It is \emph{near} if this component contains a point at distance less
+than one from $y$, and \emph{far} if it contains a point at distance
+greater than one. Otherwise the contact at $x$ is unsigned.
+
+The sign at $x$ controls the entire color near $y$ and the through
+tangents at $x$. Indeed, the Straddle Rule (Lemma~\ref{lem:local-straddle})
+makes the signs mutually exclusive. A near sign forces all occurrences
+of $a$ sufficiently close to $y$ into the closed unit disk about $x$.
+A strict witness in the component stays at distance less than one
+under a small displacement of $y$, and $x$ itself would give the other
+strict inequality for a point outside the disk. A far sign similarly
+restricts $a$ to the closed exterior. If both ends give signs, these
+agree by the distance comparison between components in
+Section~\ref{sec:local}. For $n=y-x$ and any through tangent $v$ of $a$
+at $x$, expansion of squared distance gives
+\[
+ v\cdot n\ge 0\quad\text{for near},\qquad
+ v\cdot n\le 0\quad\text{for far},\qquad
+ v\cdot n=0\quad\text{if unsigned}.
+\]
+
+To represent a color by a single interval of directions, we shall
+need a strict angular bound. Call a color at $x$ \emph{pointed} if
+its tangents lie in an open semicircle. By compactness their circular
+convex hull, the \emph{tangent hull}, is then a closed arc of length
+strictly less than $\pi$. We allow a one-point arc. The \emph{through hull} of a pointed
+through color is the corresponding hull of its through tangents.
+
+\begin{lemma}[Pointing]\label{lem:crowns-pointing}
+If $ab$ is a blocker at $x$ and $a$ is through, then $b$ is pointed.
+If both colors are through, their tangent hulls are disjoint.
+\end{lemma}
+
+\begin{proof}
+Choose a regular reading $ab$ at $y\in S(x)$. The two perpendicular
+beams of Lemma~\ref{lem:local-beams} exclude both colors, so neither has a
+tangent perpendicular to $n=y-x$. In particular $a$ has a sign at $x$.
+Suppose it is near. A sufficiently small neighborhood of $y$ uses only
+$a,b$, so $b$ covers its entire outer side relative to $S(x)$. This gives
+a connected set in $H_b$ reaching $y$ from the exterior. Thus $b$ has
+a far sign at $y$ with $x$. This confines $H_b$ near $x$ to the
+closed exterior of the disk about $y$. Hence \emph{all} tangents of
+$b$ at $x$ have nonpositive projection on $n$, and the beam exclusion
+makes the inequality strict. This proves pointedness. If $b$ is
+through, it therefore has a far sign at $x$, and interchanging the colors
+shows that all tangents of $a$ have strictly positive projection. The two
+hulls lie in opposite open semicircles. The same argument with the sides
+reversed applies when the original sign is far.
+\end{proof}
+
+\subsection{The cycle at a crown}\label{sub:crowns-cycle}
+
+Fix a crown $x$. We first identify the cycle $L$ that will give
+the sector order. Its diagonals are exactly the pair blockers on
+$M_x$, with at most one exception. Indeed, a matching of two pairs
+has a four-cycle as complement, and the complement of a pentagon is
+again a pentagon. In the case of a pentagon missing one blocker edge,
+complete the blocker pentagon before taking the complement. We call this
+case the \emph{open pentagon} and denote the missing diagonal by $ae$,
+where $a,c,e$ occur consecutively on $L$.
+
+In fact $E_x=L$. Blockers cannot be interface edges, and in the open
+pentagon $ae$ is also excluded by Theorem~\ref{thm:parity-classification}.
+Each color belongs to some blocker pair, so has contacts in nonparallel
+directions. By Corollary~\ref{cor:local-degree} it has interface degree
+at least two. This accounts for every edge of $L$.
+
+At a point of type $\mathrm D$ each diagonal belongs to $R_x$, by the
+opposite beams obtained from the other blocker. Since it is absent from
+$E_x$, both of its colors are solid by Lemma~\ref{lem:beams-transfer}.
+In the open pentagon solidity of every color is part of
+Theorem~\ref{thm:parity-classification}. In both cases
+Lemma~\ref{lem:crowns-pointing} gives pointedness and disjoint tangent
+hulls across every blocker pair.
+
+\paragraph{The full pentagon.}
+We seek pointedness here too. We shall reduce to one exceptional
+configuration, in which we can restrict the colors on two opposite beams.
+Write $A,B,C,D,E$ in \emph{blocker} order, so the interface cycle $L$
+has order $A,C,E,B,D$. Call a color \emph{weak} if it is not through.
+The opposite beams obtained from $AB$ use only $C,D,E$.
+After shrinking, each beam uses either $D$ alone or only colors
+from $CE$. Indeed, the cross pairs $CD,DE$ are blockers,
+so their common loci are locally dust, and dust cannot separate the
+connected open beam.
+
+If $D$ is weak, neither beam can use $D$ alone, since a monochromatic
+beam and its vertex give a nontrivial connected set. Thus both beams
+use only $C,E$, and $CE\in R_x$ since a blocker makes $x$ hard.
+If $C$ were weak too, the beams from $EA$ would similarly give $BD\in R_x$. But then
+\[
+ B\mathrel{R_x}D\mathrel{O_x}E\mathrel{R_x}C\mathrel{O_x}B
+\]
+is an alternating closed walk, since blocker pairs belong to $O_x$.
+The Alternating Lemma (Lemma~\ref{lem:beams-alternating}) would make
+$C,D$ solid.
+
+Weak colors thus form an independent set in the blocker pentagon.
+If there is at most one, every color has a through neighbor in that
+pentagon and is pointed. The only other possibility, up to symmetry,
+is that $B,D$ are weak. The beams from $EA$ then have a useful
+asymmetry. Each uses only $B,D$ or only $C$, by the same dust argument.
+Both cannot use only $C$, by hardness. If both used only $B,D$, we
+would have $BD\in R_x$. Yet $B,D$ are pointed by their through neighbors
+$A,E$, respectively. Tameness of either would imply solidity of the
+other by Lemma~\ref{lem:beams-transfer}. Thus one beam uses only $B,D$
+and the other only $C$.
+
+\begin{lemma}[Palettes near a crown]\label{lem:crowns-palettes}
+In a sufficiently small punctured neighborhood of $x$, each palette is
+a vertex or edge of $L$, with the additional possibility $ace$ in the
+open pentagon.
+\end{lemma}
+
+\begin{proof}
+By upper semicontinuity the palettes are contained in $M_x$. In the full
+pentagon some blocker pair has both colors through, even in the exceptional
+case of two weak colors. The disjoint tangent hulls of that pair rule out
+fivefold points approaching $x$, since common occurrences approaching $x$
+would give a common limiting direction. Nor can there be nearby fourfold
+points. On any four colors the blocker pentagon induces a path with three
+edges. All three pairs would persist as blockers by
+Lemma~\ref{lem:parity-persistence}, contrary to the matching property.
+At multiplicity at most three there are no blockers by
+Corollary~\ref{cor:local-low}, so persistence also rules out any nearby
+palette containing a blocker pair of $x$.
+
+For $\mathrm D$ and the open pentagon, disjoint tangent hulls already
+exclude simultaneous occurrence of the two colors of each blocker pair
+near but away from $x$. The only possible triple left in any case is
+$ace$ in the open pentagon. The palette $ae$ alone cannot occur
+arbitrarily near $x$, since at a two-color point these colors have an
+interface by Lemma~\ref{lem:local-interface}. We would obtain nontrivial
+continua in both colors arbitrarily near $x$, giving $ae\in E_x$.
+\end{proof}
+
+\subsection{Seams through a crown}\label{sub:crowns-seams}
+
+An edge $ab\in E_x$ gives common continua arbitrarily close to $x$.
+We need a common continuum \emph{containing} $x$. We call such a
+nontrivial continuum in $H_a\cap H_b$ a \emph{seam} for $ab$ at $x$.
+
+\begin{lemma}[Seams]\label{lem:crowns-seams}
+At every crown $x$, each edge of the cycle $L$ has a seam. Every color
+at $x$ is pointed. The map from $L$ to the circle of directions sending
+each color to the center of its tangent hull and interpolating by shorter
+arcs on edges has degree one for a suitable orientation of $L$.
+\end{lemma}
+
+\begin{proof}
+We will map small annuli about $x$ to $L$ and use crossings of edge
+midpoints to find seams. In the exceptional full pentagon we may lack
+a tangent hull center for some colors. There the two prescribed beams
+will force a crossing and rule out the exception. Once all colors are
+pointed, a degree argument will force crossings for every edge.
+
+\paragraph{From crossings to seams.}
+Take a closed annulus $A$ about $x$ in the punctured neighborhood of
+Lemma~\ref{lem:crowns-palettes}. We may also take just the part of the
+annulus between two radial sides. Regard $L$ as a circle with unit edges.
+Each palette on $A$ determines a path in $L$, namely a vertex, an edge,
+or the path $a,c,e$ when the palette is $ace$.
+
+Triangulate $A$ in annulus coordinates and label each vertex with any
+one of its colors. For sufficiently fine mesh, the three labels on each
+triangle lie on one of the indicated paths. Indeed, if a sequence of
+triangles shrinks to a point $z$, eventually all the labels belong to
+$M_z$, by upper semicontinuity. Compactness gives the assertion.
+Interpolate linearly on each triangle in path coordinates. In particular,
+a side with labels $a,e$ maps along the path through $c$, even if none
+of the triangle's vertices bears the label $c$. The prescriptions agree
+on common sides, so this gives a continuous map $f\colon A\to L$.
+For triangles shrinking to $z$, eventually their entire images lie in
+the path of $M_z$.
+
+An edge midpoint of $L$ misses the images of triangulation vertices.
+Its preimage in each triangle it meets is a segment joining two sides
+in their interiors. On each such side the map crosses the midpoint
+strictly monotonically in a path coordinate, even on a side mapped
+through $c$ from $a$ to $e$. Thus one segment ends at the crossing
+from each incident triangle. The full preimage consists of polygonal
+cycles and arcs with ends on the boundary.
+
+Fix a set of edge midpoints. Suppose the inner boundary crosses these
+values an odd number of times in total, with no preimage on either
+radial side if present. Arcs with both ends on the inner boundary
+account for an even number of crossings. Thus one of the midpoints
+has a preimage arc joining the inner and outer boundaries.
+
+If this test succeeds for arbitrarily fine meshes on $A$, take a
+sequence with mesh tending to zero and with the same midpoint selected
+throughout, possible by finiteness. A subsequence of the joining arcs
+converges in Hausdorff distance to a continuum meeting both circles.
+At every point $z$ of the limit the palette path contains the midpoint,
+so $z$ has both colors of the edge. In particular, if the two labels
+$a,e$ persist on shrinking sides, the limiting palette must contain
+$c$ as well, by Lemma~\ref{lem:crowns-palettes}.
+
+Now keep the outer radius fixed. If the test succeeds in this way for
+inner radii tending to zero, pass again to a subsequence with the same
+edge and take a Hausdorff limit of the continua. Both colors are closed,
+and the limit contains $x$ and meets the outer circle. We have a seam
+for one of the tested edges.
+
+\paragraph{Eliminating the two weak colors.}
+Suppose we are in the exceptional full pentagon with $B,D$ weak.
+Use just the part of the annulus between a ray in the beam using only
+$B,D$ and a ray in the beam using only $C$, taking the outer radius
+small enough and triangulating with these radial sides. The first side
+maps into the edge $BD$ and the second to $C$. In the interface
+order $C,E,B,D,A,C$, the midpoints of $EB$ and $DA$ separate $BD$
+from $C$. Thus the inner boundary arc crosses these two values an
+odd number of times in total, and neither occurs on the radial sides.
+The test gives a seam for $EB$ or $DA$. One of $B,D$ is therefore
+through, a contradiction.
+
+\paragraph{The degree on the full annulus.}
+We now know that all colors are pointed. We use their full tangent
+hulls, since one color might still be weak. Consecutive colors on $L$
+have intersecting hulls, since an interface edge gives common points
+approaching $x$ and hence a common limiting direction. The centers of
+these hulls are therefore less than $\pi$ apart. Let $g$ be the map from
+$L$ to the circle of directions obtained by joining successive centers
+by the shorter arcs.
+
+For a sufficiently small outer radius, each color at each $z\in A$
+has its assigned center strictly within $\pi/2$ of the radial direction
+$(z-x)/|z-x|$. Otherwise a limiting tangent at $x$ would be at least
+$\pi/2$ from the center of its hull. The same bound holds for the image
+under $g$ of the whole palette path at $z$, since an open semicircle
+contains the shorter arc between any two of its points. Thus, for
+sufficiently fine mesh, $g\circ f$ stays strictly within $\pi/2$ of the
+radial map throughout $A$. Indeed, any sequence of exceptions for meshes
+tending to zero would have a subsequence converging to some $z\in A$,
+with images eventually in the image of its compact palette path.
+
+Parametrize the inner circle counterclockwise. Normalized linear
+interpolation gives a homotopy from $g\circ f$ to the radial map,
+so the composite has degree one. The two degrees multiply, so each has
+absolute value one. Orient $L$ to give $g$ degree one. Each edge
+midpoint is then crossed an odd number of times on the inner circle,
+since the signed crossing count is the degree of $f$ there. Applying
+the test separately to each midpoint gives all the required seams.
+\end{proof}
+
+\subsection{Choosing sectors and pinning seams}\label{sub:crowns-sectors}
+
+We now choose a boundary direction for each edge of $L$. The sector
+between two successive boundaries will lie in the convex hull of the
+corresponding through tangents. We make no assumption that each ray in
+the sector is itself a through tangent or carries the color.
+
+\begin{theorem}[Sector Theorem]\label{thm:crowns-sectors}
+At every crown $x$ the direction circle can be covered by consecutive
+closed intervals, called \emph{sectors}, with disjoint interiors. They occur
+in the positive order of $L$ from Lemma~\ref{lem:crowns-seams}, one for
+each color of $M_x$. Each sector has length strictly between $0$ and
+$\pi$ and is contained in the through hull of its color.
+All colors at the crown are solid, and all their contacts there are
+signed. For a contact at $x$ with $y$, the entire sector of that color
+has nonnegative projection on $y-x$ for near, and nonpositive projection
+for far.
+\end{theorem}
+
+\begin{proof}
+Every color is through by Lemma~\ref{lem:crowns-seams}. Thus the full
+tangent hulls are disjoint across blocker pairs by
+Lemma~\ref{lem:crowns-pointing}. Even the through hulls intersect for
+consecutive colors, since a seam gives common through tangents.
+
+Index the colors by $i$ modulo $m=|M_x|$ in the positive order of $L$.
+Lift their through hulls to real intervals $I_i=[l_i,r_i]$, $i\in\mathbb Z$,
+making successive intervals overlap. Then
+\[
+ I_{i+m}=I_i+2\pi.
+\]
+Indeed, lift the full hulls first. For two consecutive hulls the
+overlapping lift of the second is unique once the first is fixed,
+since their lengths sum to less than $2\pi$. The lifted centers then
+differ by less than $\pi$, so they follow the shorter arcs of the map
+in Lemma~\ref{lem:crowns-seams}. Its degree gives the stated translation.
+The through hulls inside these lifts must also overlap successively,
+since they intersect on the circle and no other translates can meet.
+
+We must order the two overlaps on either side of each color.
+From $I_{i+2}$ to $I_{i+m}$ there are at most two intervening intervals,
+each of length less than $\pi$. Successive overlaps give
+\[
+ r_{i+2}\ \ge\ l_i+2\pi-
+ \sum_{j=i+3}^{i+m-1}(r_j-l_j)\ >\ l_i .
+\]
+If colors $i$ and $i+2$ form a blocker pair, disjointness now forces
+$r_i<l_{i+2}$. Thus any choices of boundaries in $I_i\cap I_{i+1}$
+and $I_{i+1}\cap I_{i+2}$ enclose a positive interval in $I_{i+1}$.
+
+The only possible exception is the middle color $c$ of the open
+pentagon. Write $p,a,c,e,q$ in positive order, exchanging $a,e$ if
+needed, and use the color names to index these five successive lifts.
+As Figure~\ref{fig:crowns-overlaps} illustrates, $I_p$ lies strictly
+before $I_c$ by the inequality just proved. Since $I_a$ meets both,
+it contains $l_c$. Similarly $I_e$ contains $r_c$. Choose these two
+endpoints as the boundaries for $c$. The interval $I_c$ has positive
+length because $c$ is solid by Theorem~\ref{thm:parity-classification}.
+We can now choose all remaining boundaries arbitrarily in the respective
+overlaps, repeating the choices by translation through $2\pi$.
+
+Each resulting sector has positive length and lies in a through hull
+of length less than $\pi$. Hence each color has noncollinear through
+tangents, proving solidity. An unsigned contact would force all through
+tangents to be perpendicular to a single direction. This is impossible,
+and the projection inequalities extend from the through tangents to
+their circular convex hull.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.73cm,font=\small,
+    hull/.style={line width=1.15pt,ink},
+    guide/.style={densely dashed,thin,ink!45}]
+  \foreach \x/\y in {1.6/4.8,4.2/4.0,6.8/3.2,8.65/2.4,11.05/1.6}
+    \draw[guide] (\x,\y) -- (\x,.45);
+  \foreach \x/\z/\y/\k/\u in
+      {0/2/4.8/p/1,1.1/5.9/4/a/3.5,5/9.1/2.4/e/7.9,8.2/11.3/1.6/q/9.75}{
+    \draw[hull] (\x,\y) -- (\z,\y);
+    \fill[ink] (\z,\y) circle[radius=1.6pt];
+    \node[above=1pt] at (\u,\y) {$I_{\k}$};
+  }
+  \foreach \x/\y in {1.1/4,5/2.4,8.2/1.6,10.8/4.8}
+    \fill[ink] (\x,\y) circle[radius=1.6pt];
+  \draw[hull] (10.8,4.8) -- (12,4.8);
+  \node[above=1pt] at (11.4,4.8) {$I_p+2\pi$};
+  \draw[teal,line width=1.6pt] (4.2,3.2) -- (6.8,3.2);
+  \node[above=1pt,teal] at (5.5,3.2) {$I_c$};
+  \fill[teal] (4.2,3.2) circle[radius=2pt] node[left=3pt] {$l_c$};
+  \fill[teal] (6.8,3.2) circle[radius=2pt] node[right=3pt] {$r_c$};
+  \fill[mist] (0,-.32) rectangle (12,.45);
+  \fill[teal!21] (4.2,-.32) rectangle (6.8,.45);
+  \foreach \x in {1.6,4.2,6.8,8.65,11.05}
+    \draw[ink] (\x,-.32) -- (\x,.45);
+  \foreach \x/\k in {.8/p,2.9/a,5.5/c,7.725/e,9.85/q,11.525/p}
+    \node at (\x,.065) {$\k$};
+\end{tikzpicture}
+\caption{One turn of the lifted through hulls in the open pentagon,
+shown schematically. Dashed guides mark the chosen boundaries in
+successive overlaps. The bottom strip gives the sectors. The hulls of
+$a$ and $e$ may overlap, so independent choices of the two boundaries
+of $c$ could reverse their order. Using all of $I_c$ avoids this problem.
+The two pieces labeled $p$ meet across the cut.}
+\label{fig:crowns-overlaps}
+\end{figure}
+
+In particular, if a color has through hull $[l,r]$, then its near
+contact directions are confined, modulo a turn, to
+\[
+ [r-\pi/2,l+\pi/2].
+\]
+Its far contact directions lie in the antipodal interval. These intervals
+have angular separation $r-l>0$. Thus at a fixed crown a limiting
+contact of a given color retains its sign.
+
+\begin{corollary}[Seam Pinning]\label{cor:crowns-pinning}
+Let $a,b$ be consecutive colors at a crown $x$.
+\begin{enumerate}
+\item If $a$ has a near contact in a direction, $b$ cannot have a near
+contact in the opposite direction.
+\item If $a,b$ both contact with $y$ with opposite signs, their common
+sector boundary is perpendicular to $y-x$. Every seam for $ab$ lies on
+$S(y)$ and contains an arc starting at $x$ in that boundary direction.
+In particular there is at most one such $y$ for this pair.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+A seam belongs to the through component of each color, so for a near
+contact it lies in the closed disk about the contact point, and for a
+far contact in the closed exterior. Two closed unit disks about opposite
+neighbors meet only at $x$. They cannot both contain a seam.
+
+For opposite signs toward the same $y$, the seam is confined to $S(y)$.
+The common sector boundary has zero projection on $y-x$, since it belongs
+to both sectors. Every tangent to the seam at $x$ is perpendicular to
+$y-x$ and belongs to both through hulls. Neither hull can contain
+antipodal directions, so the only possible tangent is the common boundary
+direction. The nontrivial connected subset of the circle thus gives an
+arc from $x$ in that direction. Two distinct unit circles cannot contain
+the same such arc.
+\end{proof}
+
+\begin{lemma}[Local finiteness of crowns]\label{lem:crowns-finiteness}
+Every compact set contains only finitely many crowns.
+\end{lemma}
+
+\begin{proof}
+An accumulation point would have multiplicity at least four and could
+not itself be a crown by Lemma~\ref{lem:crowns-palettes}. It would
+therefore be a point $z$ of type $\mathrm S$, say with palette $abcd$
+and blocker $ab$. The crowns approaching it would eventually have type
+$\mathrm D$ and the same palette. By Lemma~\ref{lem:parity-persistence},
+$ab$ remains a blocker there, so $cd$ must be the other blocker.
+But $cd\in R_z$ by the beams from $ab$. The Probe Lemma
+(Lemma~\ref{lem:beams-probe}) makes the common locus of $c,d$ dust near
+$S(z)$ off the circle itself. A regular reading $cd$ on a sufficiently
+close, distinct unit circle would give a common subarc off $S(z)$.
+\end{proof}
+
+\subsection{Excluding triple blockers}\label{sub:crowns-triples}
+
+We now use the sectors to construct a perturbation at the two ends of
+a unit segment. We first record how the sign information controls
+possible changes near the crown.
+
+\begin{lemma}\label{lem:crowns-freedom}
+Let $J$ be a closed subinterval of the interior of the sector of color
+$u$ at a crown $x$. For all sufficiently small $t>0$ and every unit
+direction $v\in J$, the circle $S(x+tv)$ misses $H_u$.
+\end{lemma}
+
+\begin{proof}
+Otherwise take $t_j\downarrow0$, $v_j\in J$ and $p_j\in H_u$ with
+$|p_j-x-t_jv_j|=1$. By compactness we may assume $v_j\to v\in J$
+and $p_j\to p$, giving a contact with $p$ at $x$. For a near contact
+we have $v\cdot(p-x)>0$, since $v$ is interior to the sector, and
+$|p_j-x|\le1$ eventually. Thus
+\[
+ |p_j-x-t_jv_j|^2
+ = |p_j-x|^2-2t_jv_j\cdot(p_j-x)+t_j^2 < 1
+\]
+for large $j$. For a far contact the projection is strictly negative,
+$|p_j-x|\ge1$ eventually, and the squared distance is strictly greater
+than one. Both alternatives are impossible.
+\end{proof}
+
+\begin{theorem}[All blockers are pairs]\label{thm:crowns-pairs}
+Every blocker in the chosen cover consists of two colors.
+\end{theorem}
+
+\begin{proof}
+Recall the countable list of local closed events used to choose our cover
+in Section~\ref{sec:regular}. For this argument we included the following
+events in that list. For each closed rational ball $K$, rational angle $\theta$ in a fixed coordinate system and
+three specified colors, take the event that some $z\in K$ has multiplicity
+at least five and $z+(\cos\theta,\sin\theta)$ has all three specified
+colors. These events are local and closed by compactness of $K$.
+
+We will erase one of the three colors at the specified angle while
+preventing any other point of $K$ from becoming a fivefold witness.
+
+Suppose a triple occurs as a blocker at $x$. By
+Corollary~\ref{cor:local-low}, $M_x$ contains at least two further
+colors, so $x$ has type $\mathrm P$. On the regular arc witnessing
+the triple, take a point $y$ such that
+\begin{enumerate}
+\item all contacts at $y$ are with $x$,
+\item neither direction perpendicular to $n=y-x$ is a sector boundary
+or an endpoint of a through hull at $x$,
+\item $n$ has rational angle $\theta$.
+\end{enumerate}
+Indeed, contacts at a regular point of the arc must be radial by
+straddling. Directions with an outward contact form a relatively closed
+nowhere dense set by the No Burst Lemma (Lemma~\ref{lem:local-no-burst}).
+The second condition removes only finitely many more directions.
+
+The three sectors at $x$ corresponding to the triple lie strictly in
+their respective signed semicircles. Both signs must occur, since the
+two sides of $S(x)$ near $y$ must be covered using only the triple.
+The two perpendicular directions lie in the interiors of the two
+remaining sectors, one in each since both widths are less than $\pi$.
+These two sectors separate the triple sectors into two consecutive
+blocks, one in each open semicircle. Thus the two colors of the
+majority sign are consecutive. Choose one
+of them, $u$, avoiding $a,e$ in the open pentagon. This is possible
+since $a,e$ are not consecutive. Denote the other majority color by $w$.
+Our aim is to replace $w$ by $u$ on the majority side near $y$.
+
+\paragraph{Removing unwanted tangents at the center.}
+Before painting near $y$ we must exclude unit-distance obstructions
+of color $u$ near $x$. Its through hull lies in the closed majority
+semicircle and neither endpoint is perpendicular to $n$. Thus all
+through tangents have the strict majority sign on $n$. Points of $H_u$
+in other components might approach $x$ in directions that fail this
+strict inequality. Call the tangents of $u$ failing it \emph{ghost
+directions}. They form a compact set disjoint from the sector of $u$.
+None is a boundary of two other sectors, for
+then three full tangent hulls would intersect. By disjointness across
+blocker pairs the triple could only be $ace$ in the open pentagon,
+with $u=c$ by our choice. The two other colors $a,e$ are not
+consecutive and so have no common sector boundary.
+
+Thus the ghost directions lie in the interiors of the other sectors.
+In each such sector containing any of them choose an open angular
+interval covering them there, with closure inside the sector interior.
+This is possible by compactness, and the chosen closures are pairwise
+disjoint. In the corresponding small beams at $x$ use the respective
+sector colors. Lemma~\ref{lem:crowns-freedom} makes these changes safe
+against the old colors, and we make the total region of change have
+diameter less than one. As in the perturbation argument of
+Section~\ref{sec:local}, color on the dense open set off the boundaries
+and take closures of the color classes there. The result is a regular
+cover. No beam was painted with $u$, so its new closed set is contained
+in $H_u$. Every limiting direction of points of this new set approaching
+$x$ from off $x$ has the strict majority sign. Indeed, a sequence with
+a ghost direction as its limit would eventually lie inside one of the
+repainted beams.
+
+\paragraph{Changing the regular reading.}
+Work in the perturbed cover. Color $u$ is now available throughout a
+sufficiently small patch on the open majority side of $S(x)$ near $y$,
+the inside for near and the outside for far. Indeed, if points $q_j$
+on this side tending to $y$ had unit obstructions $p_j$ of the remaining
+color $u$, then $p_j\to x$. Every subsequential limit must be $x$ by
+the first condition on $y$ and the fact that $u$ has only shrunk.
+We have $p_j\ne x$ since $q_j\notin S(x)$. Pass to a subsequence on
+which $(p_j-x)/|p_j-x|$ converges. For the near sign the
+limiting projection on $n$ is positive, so
+\[
+ |q_j-p_j|^2
+ = |q_j-x|^2-2(q_j-x)\cdot(p_j-x)+|p_j-x|^2
+ < |q_j-x|^2 < 1
+\]
+eventually. For the far sign both inequalities reverse. This proves
+the availability claim.
+
+Fill the open majority side inside a sufficiently small ball about $y$
+with $u$, again working off the boundaries and taking closures. The
+patch has diameter less than one. Originally $w$ could occur near $y$
+only on the closed majority side, and the first perturbation was
+confined near $x$. Thus no interior of $w$ is retained in a neighborhood
+of $y$, and $w$ disappears from $y$.
+
+\paragraph{Contradiction to persistence.}
+Fix a small rational closed ball $K$ containing $x$ in its interior,
+disjoint from the patch at $y$, and so small that the original
+multiplicity on $K\setminus\{x\}$ is at most three by
+Lemma~\ref{lem:crowns-palettes}. Each point there gains at most one
+color because the beams have disjoint angular closures. Consequently
+$x$ is the only possible witness left in $K$ for the specified event,
+and at angle $\theta$ it has lost $w$ from the reading.
+
+Let the beam heights tend to zero and choose the patch radius after
+each beam perturbation so that it too tends to zero. The covers converge
+to the original one. Indeed, all old interior points away from $x,y$
+survive eventually and are dense in their respective closed colors.
+Conversely, colors added near either point were already present at
+that point. The changes are supported in a fixed bounded set, yet the
+original closed event fails throughout this sequence. This contradicts
+the Persistence Principle (Proposition~\ref{prop:regular-persistence}).
+\end{proof}

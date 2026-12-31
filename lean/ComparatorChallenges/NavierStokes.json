@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.NavierStokes",
+  "solution_module": "OAI.MathematicalPhysics.NavierStokes.Millennium",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NavierStokes.Millennium.not_navier_stokes_existence_and_smoothness_R3",
+    "OAI.MathematicalPhysics.NavierStokes.Millennium.not_navier_stokes_existence_and_smoothness_periodic",
+    "OAI.MathematicalPhysics.NavierStokes.Millennium.navier_stokes_breakdown_R3",
+    "OAI.MathematicalPhysics.NavierStokes.Millennium.navier_stokes_breakdown_periodic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

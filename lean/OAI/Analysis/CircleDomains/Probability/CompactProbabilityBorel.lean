@@ -1,6 +1,12 @@
-import OAI.Analysis.CircleDomains.Sobolev.WeakProbabilityMeasurability
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+module
+
+public import OAI.Analysis.CircleDomains.Sobolev.WeakProbabilityMeasurability
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+import Mathlib.MeasureTheory.Measure.Prokhorov
+
+@[expose] public section
 
 namespace OAI
 

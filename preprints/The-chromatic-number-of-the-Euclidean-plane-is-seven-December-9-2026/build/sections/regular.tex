@@ -1,0 +1,391 @@
+\section{From measurable colorings to regular covers}\label{sec:regular}
+
+Our first goal is a closed cover of the plane on which we can use the
+geometry of \emph{every} unit circle. To reach it we start with a
+condition on almost every unit edge. Write $\sigma$ for normalized
+arc length on the unit circle $S^1$. A \emph{weak measurable
+$k$-coloring} is a Lebesgue measurable map
+$c\colon\mathbb R^2\to\{1,\ldots,k\}$ for which
+\[
+ c(x)\ne c(x+u)
+ \quad\text{for almost every }(x,u)\text{ with respect to }dx\,d\sigma(u).
+\]
+We use the completed product measure. Changing the map on a plane
+null set affects only a null set of edge parameters, by translation
+invariance and Fubini's theorem.
+
+\begin{theorem}[Transfer of colorability {\cite[Definition~1.2 and Theorem~1.3]{Transfer}}]
+\label{thm:regular-transfer}
+For every positive integer $k$, in ZFC, the existence of a proper
+$k$-coloring of the Euclidean plane with arbitrary color classes is
+equivalent to the existence of a weak measurable $k$-coloring.
+\end{theorem}
+
+\begin{definition}\label{def:regular-cover}
+A \emph{regular cover} with $k$ colors is a closed cover
+$(H_1,\ldots,H_k)$ of $\mathbb R^2$ such that
+\[
+ H_i=\overline{\operatorname{int} H_i},
+ \qquad
+ \operatorname{int} H_i\cap\operatorname{int} H_j=\varnothing
+ \quad(i\ne j),
+\]
+and no $\operatorname{int} H_i$ contains a pair at distance one.
+A probability law on covers or on fields on the plane is
+\emph{stationary} if it is invariant under translation by every
+vector in $\mathbb Z^2$.
+\end{definition}
+
+\begin{theorem}[Regular covers]\label{thm:regular-cover}
+For every positive integer $k$, the two conditions of
+Theorem~\ref{thm:regular-transfer} are also equivalent to the existence
+of a regular cover with $k$ colors. Whenever they hold, there is a
+stationary probability law on such covers.
+\end{theorem}
+
+One implication is immediate. The interiors in a regular cover have
+dense open union. Given a finite set of points, a dense open set of
+translations puts all of them in this union, since each point imposes
+one dense open condition. Reading the interior colors gives a proper
+coloring of the finite set. The de Bruijn--Erd\H{o}s compactness
+theorem~\cite{dBE} gives a proper coloring of the plane.
+
+For the other implication we start from a weak measurable coloring.
+If we take the closed supports of its classes, we still have to rule
+out overlaps of their interiors and unit pairs in any one interior.
+The edge condition gives information only almost everywhere.
+
+For each ball in a fixed basis, count how many supports meet it.
+We choose a stationary law minimizing the expectation of a weighted
+sum of these counts. For each color we measure the obstruction to
+reassigning a point to another color without enlarging any support.
+Minimality forces
+this obstruction to be positive on a set of positive measure in
+every open ball meeting the support of the color. Its circular
+average will be continuous in the center, allowing us to pass
+from almost every circle to every circle.
+
+\subsection{A compact space of fields}\label{sub:regular-fields}
+
+Assume a weak measurable coloring exists, so $k\ge 2$. For a bounded
+Borel function $g$ put
+\[
+ (Sg)(x)=\int_{S^1}g(x+u)\,d\sigma(u).
+\]
+This operator respects almost-everywhere equality by Fubini's theorem.
+Weak-star limits of indicator functions need not be indicators.
+To obtain a compact space we allow the color at each point to be a
+probability vector. Let
+$\mathcal F$ consist of the fields $f=(f_1,\ldots,f_k)$ in
+$L^\infty(\mathbb R^2)^k$ satisfying, almost everywhere,
+\begin{equation}\label{eq:regular-fields}
+ f_i\ge 0,\qquad \sum_{i=1}^k f_i=1,\qquad f_i\,Sf_i=0
+ \quad(1\le i\le k).
+\end{equation}
+The indicators of the measurable classes give such a field. For any
+field in $\mathcal F$, almost every edge has no coordinate positive
+at both endpoints, by nonnegativity and Tonelli's theorem.
+
+\begin{lemma}\label{lem:regular-compact}
+The space $\mathcal F$ in the weak-star topology is compact and
+metrizable. It carries a stationary probability law.
+\end{lemma}
+
+\begin{proof}
+The simplex constraints are weak-star closed in a bounded ball, which
+is compact and metrizable by Banach--Alaoglu and separability of
+$L^1(\mathbb R^2)$. To pass the product equations to a limit we
+will prove strong local convergence of the averaged factor. The key
+is that $S^2$ is convolution with an $L^1$ density. Indeed, the sum of
+two independent uniform unit vectors has this distribution, and the
+map from the two angles to the sum has nonzero Jacobian except when
+the vectors are parallel or antiparallel.
+
+Suppose $g_n$ are uniformly bounded real functions supported on a fixed
+ball and $g_n\to0$ weak-star. Then $S^2g_n(x)\to0$ at every $x$ by
+testing against the translated density. By symmetry of $\sigma$ and
+bounded convergence on the fixed ball,
+\[
+ \int_{\mathbb R^2}|Sg_n|^2
+ =\int_{\mathbb R^2}g_n S^2g_n\longrightarrow0.
+\]
+On any given ball this applies to a weak-star convergent sequence
+minus its limit, cut off on the ball enlarged by one. Hence the circular
+averages converge strongly in local $L^2$. In each product in
+\eqref{eq:regular-fields} we may therefore pass to the limit against
+bounded compactly supported test functions, first replacing the
+averaged factor by its limit and then using weak-star convergence.
+
+Integer translations act continuously on $\mathcal F$. Translate
+one fixed field by a uniformly chosen lattice point of $[-n,n]^2$.
+Any weak subsequential limit of the resulting probability laws is
+stationary, since the relative size of the symmetric difference of
+these boxes with any fixed integer translate tends to zero.
+\end{proof}
+
+\paragraph{Closed sets and representatives.}
+On closed subsets of the plane we use the compact metrizable topology obtained by
+adjoining the point at infinity to every set and taking Hausdorff
+distance in the one-point compactification. Thus $K_n\to K$ exactly when every
+finite limit of points from a subsequence belongs to $K$ and each
+point of $K$ is the limit of points $x_n\in K_n$ chosen for all
+sufficiently large $n$. We use the product topology for tuples.
+
+The Borel structure is generated by tests for meeting open sets.
+In particular the closed essential support of a nonnegative field coordinate,
+\[
+ K_i=\left\{x:\int_{B(x,\delta)} f_i>0\text{ for all }\delta>0\right\},
+\]
+depends measurably on the field, as we can test on rational open
+balls. Here and below rational balls have rational center coordinates
+and rational radius. The operation $K\mapsto
+\overline{\operatorname{int}K}$ is Borel as well. Its output meets
+an open set precisely when $K$ contains a rational open ball in that
+set, and containment can be tested on a countable dense subset of the
+ball.
+
+To apply a single reassignment rule to random fields, we choose
+representatives jointly measurable in the field and the point.
+Take limits of averages on balls of radii $1/n$
+where these give a simplex vector, using a fixed simplex vector
+otherwise. Differentiation gives representatives, and at each radius
+the averages are Borel by $L^1$ continuity of translated ball
+indicators. This choice commutes with translations.
+
+\subsection{Minimizing the supports}\label{sub:regular-minimize}
+
+The stationary laws on $\mathcal F$ form a compact set in the weak
+topology. Enumerate the rational open balls of diameter less than one
+as $B_1,B_2,\ldots$. Choose a stationary law minimizing the expectation
+of
+\begin{equation}\label{eq:regular-cost}
+ C(f)=\sum_{i=1}^k\sum_{n\ge1}2^{-n}
+       \mathbf 1_{\{\int_{B_n}f_i>0\}} .
+\end{equation}
+Such a law exists because each test is open and the cost is bounded
+and lower semicontinuous. If the supports decrease by inclusion and
+at least one inclusion is strict, the cost strictly decreases. Indeed
+a ball from our basis detects a lost point of the old support.
+
+To reassign a point to $j$ we will require that the point already
+lie in the support of $j$ and that the mass of $j$ average to zero
+on its unit circle. We measure the obstruction to using $j$ by
+$b_j$, and the least obstruction among the alternatives to $i$ by
+$e_i$. For a sample field put
+\begin{equation}\label{eq:regular-obstruction}
+ b_j(x)=Sf_j(x)+\min\{1,\operatorname{dist}(x,K_j)\},
+ \qquad e_i(x)=\min_{j\ne i}b_j(x).
+\end{equation}
+The distance to the empty set is $+\infty$. Thus $b_j=0$ exactly
+when both requirements hold. Almost everywhere $f_j>0$ implies $b_j=0$ by
+\eqref{eq:regular-fields}. Thus $e_i>0$ implies $f_i=1$ almost
+everywhere, and in particular $0\le e_i\le 2f_i$ almost everywhere.
+
+\begin{lemma}\label{lem:regular-essential}
+Under the minimizing law, almost surely the essential support of
+$e_i$ is $K_i$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+The inclusion in $K_i$ follows from the bound by $2f_i$. If equality
+fails with positive probability, fix $i$ and $B=B_n$ for which
+\[
+ B\cap K_i\ne\varnothing,\qquad e_i=0\ \text{almost everywhere on }B
+\]
+hold together with positive probability. On this event reassign almost
+every point of $B$ to the least $j\ne i$ with $b_j=0$, putting the
+entire mass there on $j$. Leave the field unchanged on the null
+set where there is no such $j$. No support grows, and $K_i$ loses
+its intersection with $B$. No unit edge has both endpoints in $B$.
+For almost every edge with one changed endpoint, the other endpoint
+has zero mass in the newly assigned coordinate. This follows by
+integrating the condition $Sf_j=0$ over the region assigned to $j$.
+
+To preserve stationarity choose independently a uniform coset of
+$3\mathbb Z^2$ in $\mathbb Z^2$. At each site $z$ of that coset test
+the original field in the frame translated to $z$, applying the
+rule in $z+B$ whenever its event holds. The balls are mutually farther
+than one, so the edge verification still applies. These simultaneous
+changes are measurable by the preceding choices of representatives
+and tests. The output law is stationary, since translation acts on
+the input field and permutes the cosets. With positive probability
+the coset contains zero and the event holds there. The cost can only
+decrease, and the decrease is strict on this event. This contradicts
+minimality.
+\end{proof}
+
+\subsection{Continuous averages and the closed cover}\label{sub:regular-continuity}
+
+The field equation gives $Sf_i=0$ almost everywhere on $\{f_i>0\}$.
+Replacing $f_i$ by $e_i$ preserves the essential support and brings
+in a circular average of each competing field. Averaging once more
+will give a continuous function vanishing throughout $K_i$.
+
+\begin{lemma}\label{lem:regular-continuity}
+With the chosen Borel representatives in~\eqref{eq:regular-obstruction},
+$Se_i$ is continuous on the plane and vanishes on $K_i$.
+\end{lemma}
+
+\begin{proof}
+For every $x$ the $L^1(d\sigma(u))$ distance between $Sf_j(x+h+u)$
+and $Sf_j(x+u)$ is bounded by
+\[
+    S^2\bigl|f_j(\,\cdot+h)-f_j\bigr|(x).
+\]
+This tends to zero with $h$. Truncate the two-step density at a large
+height. The bounded part gives convergence by local $L^1$ translation
+continuity on the ball of radius two about $x$, and the remaining
+error is uniformly bounded by the tail mass times a fixed constant.
+The truncated distance functions in~\eqref{eq:regular-obstruction}
+are Lipschitz, and the change of a finite minimum is at most the
+largest change of its entries. This proves continuity of $Se_i$.
+Finally $0\le Se_i\le2Sf_i$ almost everywhere, so
+$f_i Se_i=0$ almost everywhere. A continuous nonnegative function
+with this property vanishes on the essential support of $f_i$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:regular-cover}]
+Take a field with the support equalities of
+Lemma~\ref{lem:regular-essential}. Put $U_i=\operatorname{int}K_i$.
+There is no unit pair between $U_i$ and $K_i$. Indeed, if $y\in K_i$
+and $y+u\in U_i$ with $|u|=1$, then $S\mathbf 1_{U_i}$ is bounded
+below by a positive constant near $y$, since a whole interval of
+directions still enters $U_i$ from all sufficiently close centers.
+By the support equality, symmetry and Tonelli's theorem this gives
+\[
+ 0<\int_{\mathbb R^2} e_i\,S\mathbf 1_{U_i}
+   =\int_{U_i}Se_i=0,
+\]
+where the last equality is Lemma~\ref{lem:regular-continuity}.
+
+By Fubini, $b_i=0$ almost everywhere in $U_i$, since $f_i$
+vanishes almost everywhere off $K_i$ and every unit circle centered
+in $U_i$ misses $K_i$. Hence $e_j=0$ almost everywhere
+there for $j\ne i$, and the support equality excludes $K_j$ from
+$U_i$. The sets $K_i$ cover the plane by the simplex constraint, so
+the $U_i$ have dense union. Thus
+\[
+ H_i=\overline{U_i}
+\]
+give a closed cover, and $\operatorname{int}H_i=U_i$ since
+$H_i\subseteq K_i$. All required properties follow. The construction
+is measurable and commutes with translations, giving the stationary
+law.
+\end{proof}
+
+\subsection{Persistence and recurrence}\label{sub:regular-persistence}
+
+The minimizing law has given us a regular cover. We now choose a
+new law so that we can rule out a configuration by showing how
+to erase it with arbitrarily small changes in a bounded region.
+A closed event in the space of regular
+covers is \emph{local} if it is determined by the restrictions of the
+closed sets to a fixed compact set. A change supported in a set $B$
+means agreement of the old and new covers off $B$.
+
+\begin{proposition}[Persistence Principle]\label{prop:regular-persistence}
+Suppose regular covers with $k$ colors exist. For any countable list
+of local closed events there is a stationary law on regular covers
+with the following property almost surely. For each listed event
+holding at the sampled cover and each bounded set $B$, there is a
+neighborhood of the cover in which the event continues to hold for
+every regular cover obtained by a change supported in $B$.
+\end{proposition}
+
+\begin{proof}
+\emph{Choosing a law.}
+The space of regular covers is Polish in the indicated subspace
+topology. Covering is closed. Among covers put
+$V_i=\mathbb R^2\setminus\bigcup_{j\ne i}H_j$. Requiring
+$H_i=\overline{V_i}$ says that every rational open ball hit by $H_i$
+is hit by $V_i$. Both hitting tests are open, the second because
+any fixed witness stays outside the other closed sets. The countable
+list of implications therefore defines a $G_\delta$. These conditions
+are equivalent to regular closedness and disjoint interiors. Indeed
+$V_i\subseteq\operatorname{int}H_i$, and if $H_j=\overline{V_j}$
+for all $j$, no point of $\operatorname{int}H_i$ can belong to another
+$H_j$. Conversely, disjoint interiors and regular closedness give the
+same exclusion. Thus $V_i=\operatorname{int}H_i$. Finally the condition
+that $V_i$ contain no unit pair is closed, since a pair of witnesses
+to failure remains in $V_i$ under small changes.
+
+The space of probability laws on a Polish space is Polish in the
+weak topology~\cite[Theorem~17.23]{Kechris}. Stationarity is closed,
+and Theorem~\ref{thm:regular-cover} gives nonemptiness. For a closed
+event its probability is an upper semicontinuous function of the law.
+By the Baire category theorem there is a stationary law $\mu$ at which
+all the listed probabilities are continuous on the space of stationary
+laws.
+
+\emph{Removing an event while preserving stationarity.}
+If small local changes could erase one of these events on a set of
+positive probability, we could approximate $\mu$ by stationary laws
+under which its probability drops by a fixed amount.
+Fix one listed event $A$ and a closed ball $B$ about zero of integer
+radius. Suppose with positive probability the sampled cover $H$ lies
+in $A$ and admits a sequence of regular covers $H_n\notin A$
+converging to $H$ and agreeing with $H$ off $B$. We may select such
+a sequence measurably for the completed law. Indeed the relation on
+$(H,(H_n)_{n\ge1})$ is Borel, since agreement on the open exterior
+can be tested by hits on a countable basis there. Its projection is
+universally measurable and the Jankov--von Neumann Selection Theorem
+gives a universally measurable selector~\cite[Theorems~18.1 and~21.10]{Kechris}.
+Off the projection take the constant sequence $H_n=H$.
+
+As in Lemma~\ref{lem:regular-essential}, choose an independent
+uniform coset of $L\mathbb Z^2$ in $\mathbb Z^2$ for a sufficiently
+large integer $L$. At each site $z$ of this coset apply the selector
+to the original cover $H-z$ and translate the selected covers back
+by $z$. Choose $L$ so that the translated balls are mutually
+farther than one, and every ball indexed by a nonzero vector of
+$L\mathbb Z^2$ misses the compact set determining $A$. For each $n$
+patch the selected $n$th changes into the original cover. The result
+$\widetilde H_n$ is locally a regular cover, including at the boundaries
+of the balls, because each selected cover agrees with the original
+one on its open exterior. If an endpoint of a unit edge belongs to
+one ball, both endpoints have neighborhoods disjoint from all the
+other balls. On both neighborhoods the patch agrees with that one
+selected cover. If neither endpoint belongs to any ball, both have
+unchanged neighborhoods by local finiteness. Thus interior properness
+holds globally.
+
+The patching is measurable and $\widetilde H_n\to H$ almost surely.
+Indeed every point has a fixed open neighborhood meeting at most
+one ball, on which we use a single convergent sequence of covers.
+A countable basis of such neighborhoods suffices for the hitting tests and the
+two criteria for closed-set convergence. The laws of $\widetilde H_n$
+are stationary by the uniform coset choice.
+
+Closedness gives
+$\limsup_n\mathbf 1_A(\widetilde H_n)\le\mathbf 1_A(H)$.
+The inequality is strict on the positive-probability event that the
+coset contains zero and the indicated sequence exists there, since
+changes in the other balls do not affect $A$. Reverse Fatou gives
+$\limsup_n\mathbb P(\widetilde H_n\in A)<\mu(A)$, contradicting
+continuity at $\mu$. Taking the countably many events and integer
+radii simultaneously proves the proposition.
+\end{proof}
+
+For each closed rational ball and each subset of the colors we include
+two kinds of events in the list. The first requires a point in the ball
+in all the specified colors. The second requires a closed circular
+arc in the ball in all those colors, of prescribed positive integer
+radius and angular length at least $q$ radians for a prescribed
+rational $0<q<2\pi$. We can trim a witnessing arc to length exactly
+$q$. Its initial direction ranges over the unit circle and its center
+over a bounded closed disk determined by the ball and radius. Both
+kinds of events are therefore closed by compactness of the witness
+parameters. We include also the countable local
+closed tests specified in Sections~\ref{sec:crowns} and~\ref{sec:sanctuary}.
+
+Finally, we may ask for \emph{recurrence} under each integer vector
+$v$. For almost every $H$ there are integers $n_j\to\infty$ such that
+$H-n_jv\to H$, with translation understood coordinatewise. Apply
+Poincar\'e recurrence~\cite[Section~1.4]{Walters} to a countable basis
+and every $v\in\mathbb Z^2$. With this law fixed, specify any
+countable family of events measurable for its completion, including
+those of Section~\ref{sec:pods}. Applying recurrence also to this
+family, we may restrict to a set of full probability where persistence
+and the stated topological recurrence hold and each cover returns
+infinitely often to every specified event containing it, under each
+integer translation.

@@ -1,0 +1,376 @@
+\section{The Band invariant for nodes and active edges}\label{sec:band}
+
+Consider two angles $X,Y$ at a node $u$, with the pipe at $X$ pointing
+along an active edge to $v$. The Ray at $Y$ on this edge records a pipe
+at each end. Together with the pivot at $u$ it gives the pipe pair at
+$X,Y$ and its gap. Thus a restriction on pipe pairs at $u$ constrains
+the Rays on $uv$. Conversely, we can discard a proposed pair at $u$
+if no Ray on an edge with this pivot accounts for it.
+
+To use this correspondence on all incident edges, we make a single
+choice of coordinates and angular data at each node. The Source gave
+pair bounds in every standardization. Here we need one choice at each
+node that works simultaneously on the whole graph of
+Section~\ref{sec:pipes}. This will also let us compare the signals at
+the reached corners of a square.
+
+The finite tables in \code{band.rs} form a \emph{Band}. Its three lists
+are square indices (\code{sq}), records for nodes called \emph{Voices}
+(\code{vs}), and records for active edges called \emph{Choirs}
+(\code{c}). Many nodes can use the same Voice, and many edges can use
+the same Choir. We use the conventions of Section~\ref{sub:book-base}.
+Here and through Section~\ref{sec:shapes}, assertions about the results
+of program operations concern calls that complete successfully.
+
+\subsection{From a Ray to two pipe pairs}\label{sub:band-projection}
+
+Fix a spine view of an active edge as in Figure~\ref{fig:book-ray}. Write
+$p_r$ for the pivot pipe on side $r\in\{0,1\}$, in side coordinates.
+A Ray $w=(d,q_0,q_1)$ records the two pipes $q_r$ in a common direction
+and the gap code $d$ from the pivot on side~0. The pivots are opposite,
+so the pair seen on side~$r$ is
+\[
+   (p_r,d_r,q_r),\qquad d_r=(d+6r)\bmod 12.
+\]
+Suppose the endpoint on side~$r$ uses Voice index $i_r$ and the change
+from side coordinates to its preferred coordinates is $g_r$. We call
+$(i_r,g_r)$ its \emph{Port}. Both coordinate systems standardize
+the same signature, so $g_r$ belongs to its stabilizer. Write
+$g\cdot d=\sigma(g)d\bmod 12$ for the action of a coordinate change
+on gap codes, where $\sigma(g)$ is its orientation sign. The pair
+in preferred coordinates becomes
+\begin{equation}\label{eq:band-port}
+  \bigl(g_r p_r,\ g_r\cdot d_r,\ g_r q_r\bigr).
+\end{equation}
+
+Use the spine orientation and the clock whose end angle is the pivot
+direction on side~0. For a Ray of code $d$ the slot is
+$u=\lceil d/2\rceil\bmod 6$ and \code{end} holds exactly when $d$ is
+even. In particular, code~11 belongs to slot~0. For another Ray of
+slot $v$ and a phase comparison $k$ (earlier, equal, later coded by
+$0,1,2$, respectively), the function \code{diff} gives the gap
+\[
+                   (2v-2u+1-k)\bmod 12
+\]
+by \eqref{eq:rhythm-gap}. The end phase is last in the clock order.
+Thus \code{permits} requires equality when both Rays are at the end,
+$\mathrm{POST}$ when only the first is there, and $\mathrm{PRE}$ when
+only the second is there. When neither is at the end it permits all
+three comparisons.
+
+\subsection{Simultaneous designations}\label{sub:band-designations}
+
+For a node in specified coordinates, an \emph{occurrence} $(p,d,q)$
+means that some ordered pair of angles has pipes $p,q$ and gap
+code~$d$. Equal angles are allowed. A Voice stores a table
+\code{a} of type \code{Dyads} with domain \code{ps} of pipe indices.
+Write $A(p,q)$ for the set of codes stored at its entry $(p,q)$.
+
+A Choir stores a \emph{Stage} (\code{s}) giving a spine index
+\code{id}, a list \code{y} of Rays, and a Relation \code{h} on the
+Ray indices. To connect this Stage to the nodes, a \emph{Link}
+proposes Ports for one or both endpoints (\code{p}) and lists the
+Ray indices still possible under that choice (\code{row}). The
+same choice must work around the entire circle.
+
+The Choir arranges these alternatives in layers (\code{l}), each
+with a list \code{sides} of participating sides and a list \code{v}
+of Links. A \emph{split} Choir has two layers with respective side
+lists $(0)$ and $(1)$, in that order. We choose a Link from each.
+A \emph{joined} Choir has one layer with side list $(0,1)$, so one
+Link gives both Ports. Splitting lets us constrain the Rays at each
+end without listing every combination of endpoint choices.
+
+\begin{definition}[Band invariant]\label{def:band-invariant}
+Fix the cover, sectors, samples and choices for the crown profiles as in
+Sections~\ref{sec:book} and~\ref{sec:worlds}. The Band invariant requires
+the following data and conditions \emph{simultaneously} for the entire
+graph.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Squares.}
+The list \code{sq} gives square coverage in the sense of
+Definition~\ref{def:book-source}.
+
+\item \textbf{Nodes.}
+Each node has preferred coordinates standardizing its signature and a
+designated Voice index. The type \code{t} of that Voice agrees with the
+node. Its Dyads domain contains every pipe occurring there in preferred
+coordinates, and $d\in A(p,q)$ for every occurrence $(p,d,q)$ there.
+
+The Voice has $n$ marks, numbered from $0$ to $n-1$. At an angle with
+pipe $p$, the marks present are given by \code{dot} at $p$. Each mark
+occurs at exactly two angles if its \code{twice} bit is set and at
+exactly one angle otherwise.
+\begin{itemize}
+\item For a crown, we use the preferred coordinates already chosen.
+The field \code{sheet} gives a Sheet carrying the crown, with its
+designated Staff arcs as in Definition~\ref{def:sheets-carry}. The marks
+are those of the Sheet, with \code{dot} obtained from its pipe masks by
+removing the \code{BAN} bit.
+\item For types $\mathrm T$ and $\mathrm S$ there is no Sheet.
+The field \code{tip} lists in increasing order the distinct occurring
+pipes that spend tokens, i.e., have nonempty \code{spent}. Each entry
+gives one mark, present precisely on that pipe. Thus $n$ is the list
+length and all \code{twice} bits vanish.
+\end{itemize}
+
+\item \textbf{Active edges.}
+Each active edge has a fixed spine view and a designated Choir index.
+Call a spine \emph{reversible} if the two sides have the same type and
+their pivot pipes lie in the same orbit of the signature stabilizer
+(\code{reversible} in \code{chordal.rs}). For such a spine we require
+$i_0\le i_1$ for the two designated Voice indices in the chosen view.
+
+The Stage has the correct spine index and includes the Ray at
+\emph{every} angle in this view. Its Relation supports the signal of
+these Ray indices for the clock of Section~\ref{sub:band-projection}.
+Thus for every ordered pair of angles, including equal angles, the bit
+for their two indices and their phase comparison is set.
+
+In each layer there is a designated Link, by index. Its Ports give the
+designated Voice indices and the actual changes from side to preferred
+coordinates on the participating sides. Its row contains the index of
+every Ray occurring on this edge in the fixed view.
+\end{enumerate}
+\end{definition}
+
+In particular, the Link in a layer is chosen once for the whole edge.
+The allowed rows may contain additional Rays. Even when several edges
+share a Link, the row must contain all the Rays of each of them.
+
+By \emph{preservation} we mean that the same designations still work,
+following indices through restrictions of lists and using the Link
+induced by the two designated Links of a split Choir when we join its
+layers. For square coverage we may change representatives. In a \emph{fork}, which makes
+a copy of a Choir, we will explicitly specify which edges transfer to
+the copy. Their spine views stay fixed.
+
+We record the representation conventions used below. The array
+\code{ord} assigns the pipes of the Dyads domain consecutive ordinals
+starting at~1. Ordinal~0 is reserved for pipes outside the domain, where
+no support is required. Each matrix entry stores a bit set of gap codes.
+The constructors enforce $n\le 31$, with \code{dot} using only the $n$
+low bits. The Stage list is sorted without duplicates, its gap codes
+lie in $\{0,\ldots,11\}$, and each Link row is a bit set for this list
+with no bits set outside its range. Restriction to a subsequence in
+increasing index order preserves the ordering.
+
+\subsection{Two local reductions}\label{sub:band-press}
+
+The constructor \code{Voice::bell} presses a noncrown Voice, and
+\code{Choir::new} presses its Stage. We check both reductions now,
+including the version of \code{press} used later on crown Voices.
+
+\begin{lemma}\label{lem:band-press}
+Voice pressing preserves the node conditions of
+Definition~\ref{def:band-invariant} for every node using the Voice.
+Stage pressing preserves support for every actual edge signal on the Stage.
+\end{lemma}
+
+\begin{proof}
+For a crown, \code{Voice.press} passes the Dyads test
+$d\in A(p,q)$ to \code{limit} on the Sheet and presses the Sheet.
+All occurrences pass this test. By Lemma~\ref{lem:sheets-press} the Sheet
+still carries the crown, and rebuilding Dyads from the Sheet by
+\code{pairs} restores all required occurrences.
+
+At a node of type $\mathrm T$ or $\mathrm S$ we use every marked
+pipe $r$ to test a pair. The direction of $r$ may coincide with
+either angle of the pair. Take
+oriented gaps in $[0,6)$. If two successive gaps have codes $d,e$,
+the possible codes for their sum are
+\[
+ S(d,e)=
+ \begin{cases}
+   \{d+e-1,d+e,d+e+1\} & \text{if both codes are odd},\\
+   \{d+e\} & \text{otherwise},
+ \end{cases}
+\]
+with all entries reduced modulo~12, including when the sum wraps
+around the circle. Indeed, two nonzero fractional parts can sum to
+less than, exactly, or more than one. If either gap is integral,
+addition of the codes is exact.
+
+For an occurrence $(p,d,q)$ take the angle of $r$ in \code{tip}.
+We can reach it from the first angle either directly or through
+the second angle. The code of the resulting gap witnesses the test
+\[
+ A(p,r)\cap\bigcup_{e\in A(q,r)} S(d,e)\ne\varnothing
+ \qquad\text{for every }r\text{ in \code{tip}}.
+\]
+The implementation \code{sumset} uses the mask \code{0xaaa} to isolate
+the odd codes when $d$ is odd, includes their two neighboring codes,
+then rotates by $d$. The function \code{roll} rotates the low 12 bits
+by combining a left shift by $d$ and a right shift by $12-d$, then
+masking to 12 bits. Bits shifted past the word on the left already
+contribute through the right shift. The test reads a copy of the
+original table. Upon failure \code{Dyads.limit} deletes both
+$(p,d,q)$ and $(q,-d\bmod 12,p)$, since an occurrence of either
+would give an occurrence of the other by reversing the angles.
+
+For both kinds of Voice, \code{clean} restricts the domain to pipes
+with $0\in A(p,p)$ and copies the corresponding submatrix. Taking
+the same angle twice shows that every occurring pipe survives. Hence
+a Voice for which \code{live} is false, meaning that its domain is
+empty, can be cleared by \code{kill}.
+
+For \code{Stage.press}, make a Pulse with one arc for each Ray. Let
+$L_r,R_r$ be the left and right letters of its pipe on side~$r$, let
+$u$ be its slot and let $\epsilon$ be the indicator of the end phase.
+The arc carries the Ray index and goes from
+\[
+    (u,L_0,L_1)\quad\text{to}\quad
+    ((u+\epsilon)\bmod 6,R_0,R_1).
+\]
+Its \code{end} flag is $\epsilon$ and it is vital exactly for $u=0$.
+The two side frames agree with the spine orientation. For any prescribed
+finite set of phases take a joint trajectory at the two nodes through
+those phases and the end phase, as in Section~\ref{sec:harp}.
+Reading the arcs in angular order matches both letters at each step
+and advances the slot exactly on leaving the end phase. This gives a
+cyclic walk, including the transition from slot~5 back to slot~0.
+Thus the arcs of the actual Rays give a serial performance. Applying
+the Column Lemma (Lemma~\ref{lem:rhythm-column}) to each batch of the
+Relation and then taking \code{meet} preserves support.
+\end{proof}
+
+\subsection{Construction of the Band}\label{sub:band-new}
+
+\begin{lemma}\label{lem:band-make}
+Given a valid Source and Sheet coverage for both crown types,
+\code{Band::new} produces a Band satisfying
+Definition~\ref{def:band-invariant}.
+\end{lemma}
+
+\begin{proof}
+The Source supplies square coverage directly. We first choose Voices
+for all nodes, and then choose Choirs using these fixed node choices.
+
+\paragraph{Voices.}
+For each crown take a carrying Sheet. The constructor
+\code{Voice::crown} takes its marks and uses \code{Dyads::sheet} to
+form the domain from its Labels and the gap sets from \code{pairs}.
+These cover all occurrences by Section~\ref{sec:sheets}.
+
+A node of type $\mathrm T$ or $\mathrm S$ can spend any given token at
+most once by Lemma~\ref{lem:pipes-tokens}. Thus a pipe spending a
+token occurs at most once. Any two distinct such pipes occurring at
+the node are compatible at some nonzero gap.
+The function \code{fans} starts with the mask \code{active} of
+spending pipes admitting a partner at gap zero in the Source pair
+table. This includes every spending pipe that occurs, by pairing its angle
+with itself. For each $p$ the mask \code{compat} is the union of
+its allowed partner sets over the eleven nonzero codes. The recursion
+\code{grow} emits the current list, beginning with the empty one.
+It tries the remaining pipes in increasing order, and after appending
+$p$ keeps only later candidates belonging to its compatibility mask.
+Thus for each standardization the recursion generates, among other
+lists, exactly the spending pipes that occur in those coordinates,
+in increasing order.
+
+Choose a standardization minimizing that list lexicographically.
+The signature stabilizer permutes pipes and preserves the spending
+predicate, so the minimum passes the comparison with every sorted
+image in \code{fans}. With that list as \code{tip}, \code{Voice::bell}
+uses as its domain the listed pipes and all nonspending pipes passing
+the gap-zero test. Restriction of the Source pair table to this domain
+gives the required Dyads. Each mark occurs once by token uniqueness,
+and the initial press is valid by Lemma~\ref{lem:band-press}.
+
+\paragraph{Choirs.}
+Initially the Choir index equals the spine index. On a reversible
+spine we can swap sides to respect the required order of Voice indices.
+Indeed, we can carry the pivot at the proposed side~0 to the required
+pivot by the stabilizer, and matching one pivot already matches the
+linked pair by Section~\ref{sec:book}.
+
+We must still choose a view for each edge. On side~0, \code{Choir::new} keeps
+only one map $g$ for each image of the pivot under the stabilizer.
+Let $p_*$ be the pivot in the already fixed preferred coordinates of
+that node. Choose the retained $g$ with $g p_0=p_*$. Applying $g^{-1}$
+to these preferred coordinates gives side coordinates with the correct
+pivot, hence a spine view of the edge, since the pivot specifies the
+full linked tuple. This choice may reverse the angular order in the
+view, but it leaves the numbering of the endpoints and thus the order
+of their Voice indices unchanged. Once the view is chosen, the required
+map on side~1 is available because the code uses the whole stabilizer
+there. We make this choice independently for each edge at construction
+time, keeping all preferred node coordinates fixed.
+
+By Lemma~\ref{lem:book-rays} all Rays in that view occur in the list
+from \code{Source.rays}. Given two actual Ray occurrences, their
+phase comparison passes \code{permits} and the code given
+by \code{diff} is the gap between their angles on both sides. Both
+Source pair tests in \code{Stage::new} therefore pass. This initializes
+a supporting Relation, which stays supporting under Stage pressing by
+Lemma~\ref{lem:band-press}.
+
+Each Choir initially has two layers. Each required Port is included since
+the transformed pivot occurs and so admits itself at gap zero in its
+Voice. For any actual Ray, the triple in \eqref{eq:band-port} is an
+occurrence at the indicated node. This is exactly the Dyads test for
+the row bit in \code{Choir::new}. The resulting Links therefore meet
+all the requirements simultaneously.
+\end{proof}
+
+\subsection{Propagation between nodes and edges}\label{sub:band-operations}
+
+\begin{lemma}\label{lem:band-operations}
+The operations \code{tidy}, \code{receive}, \code{play} and
+\code{fork} of \code{band.rs} preserve the Band invariant.
+\end{lemma}
+
+\begin{proof}
+We follow the designations of an arbitrary node or active edge through
+each operation.
+
+\paragraph{Restricting a Choir.}
+The operation \code{tidy} keeps a Ray index $x$ exactly when the Relation
+contains $(x,x,\mathrm{EQ})$ and in each layer some Link row contains
+$x$. For an occurring Ray, pairing its angle with itself gives the
+diagonal bit and the designated Links supply all the row bits.
+The increasing list of retained indices restricts both the Ray list
+and the Relation. Its inverse on the retained indices reindexes every
+row, discarding deleted indices. No designated Link has an empty row,
+so removing such Links is also valid.
+
+\paragraph{From nodes to edges.}
+For each participating side of a Link, \code{receive} retains the
+Rays whose triples \eqref{eq:band-port} pass the current Dyads test.
+All occurring Rays of an edge pass each test on its designated Link.
+The remaining row of that Link displays every mark on the side being tested and all
+twelve values of the side-0 gap code. Indeed, the actual Rays include one at
+every angle, hence at each angle carrying a mark and at each of the
+six integer offsets and in each of the six open intervals between
+them. The masks accumulated by union therefore equal $2^n-1$ and
+$2^{12}-1$, respectively, since even extra entries have bits in range.
+This holds also on testing the second side of a joined Link after the
+first. Thus the test can clear any failing row and then apply
+\code{tidy}.
+
+\paragraph{From edges to nodes.}
+For each live Voice the operation \code{play} starts a blank Dyads table
+\code{yes} on the same domain. Every Link using this Voice on a
+participating side contributes \eqref{eq:band-port} for each Ray in its
+row whose transformed pipes are both in the domain. If a previous
+restriction removed either pipe, the write to \code{yes} has ordinal
+zero on at least one axis. It cannot affect any entry tested by
+\code{Dyads.limit}, which iterates only over the domain.
+Take an occurrence $(p,d,q)$ at a node using the Voice, with $p$
+active. At the edge of this first pipe use its designated Link on our
+side and the Ray in the direction of the second angle. Its contribution
+is exactly $(p,d,q)$. Thus \code{Dyads.limit} can demand a contribution
+whenever the first pipe is active. Reverse deletion is valid as in
+Lemma~\ref{lem:band-press}, and the subsequent Voice press preserves all
+node conditions. The jobs for distinct Voices read the same Choir
+tables and write to distinct Voices.
+
+\paragraph{Partitioning the Links.}
+The operation \code{fork} copies a Choir and partitions the first
+layer's Links according to whether the side-0 pivot, transformed by
+the Port, displays a mark at the indicated Voice. The copy keeps the
+marked part and the original keeps the other part. Transfer an edge to the
+copy exactly when its designated first Link goes there. All other
+data needed by the edge are present in either copy, for both split and
+joined Choirs.
+\end{proof}

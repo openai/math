@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.NewtonianEscapeThreshold",
+  "solution_module": "OAI.MathematicalPhysics.NewtonianGravity.One.NewtonianEscapeThreshold",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NewtonianMotion.almostEverywhereComplete",
+    "OAI.MathematicalPhysics.NewtonianMotion.positiveVolumeEscape"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

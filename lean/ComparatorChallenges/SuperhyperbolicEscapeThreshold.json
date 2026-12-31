@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.SuperhyperbolicEscapeThreshold",
+  "solution_module": "OAI.MathematicalPhysics.NewtonianGravity.One.SuperhyperbolicEscapeThreshold",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.NewtonianMotion.almostEverywhereAsymptoticVelocity",
+    "OAI.MathematicalPhysics.NewtonianMotion.positiveVolumeSuperhyperbolic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

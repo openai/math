@@ -1,0 +1,61 @@
+Wed Dec  9 08:10:51 UTC 2026
+3.12.13 (main, Sep 26 2026, 07:34:42) [GCC 13.3.0] True fork
+rustc 1.95.0 (59807616e 2026-04-14)
+binary: rustc
+commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+commit-date: 2026-04-14
+host: x86_64-unknown-linux-gnu
+release: 1.95.0
+LLVM version: 22.1.2
++ export PYTHONHASHSEED=0
++ PYTHONHASHSEED=0
++ rustc --edition=2021 -O -C overflow-checks=yes solver.rs
++ python3 sixfold.py
+31
+623
+344
+279
+21
+4
+2
+0
++ python3 pre.py
+[2, 0, 3, 8, 0]
++ python3 score.py
++ python3 lady.py
++ rustc --edition=2021 -O -C overflow-checks=yes bandtest.rs
++ ./bandtest
+167014 squares
+type 0: 34048 pages
+8106 sheets
+type 1: 48716 pages
+643 sheets
+[7522, 298, 2831, 5135], 94097 squares
+[4206, 105, 1083, 1109], 56715 squares
+[928, 16, 739, 824], 42750 squares
+[650, 13, 710, 689], 39501 squares
+[505, 13, 710, 668], 39345 squares
+[322, 13, 705, 666], 38658 squares
+[178, 10, 363, 587], 33083 squares
+[163, 10, 363, 574], 32557 squares
+[145, 10, 363, 405], 30822 squares
+[135, 6, 359, 403], 30209 squares
+[129, 6, 359, 403], 30098 squares
+[94, 2, 339, 403], 28498 squares
+[77, 2, 335, 403], 28024 squares
+[59, 2, 335, 403], 27498 squares
+[52, 2, 327, 403], 27293 squares
+[45, 0, 68, 399], 19488 squares
+[38, 0, 68, 399], 19410 squares
+[19, 0, 68, 113], 16670 squares
+[15, 0, 68, 113], 16026 squares
++ python3 unit.py
++ python3 ribbon.py
++ echo OK
+OK
+
+real	20m40.400s
+user	61m35.773s
+sys	1m12.712s
+exit=0
+Wed Dec  9 08:31:32 UTC 2026

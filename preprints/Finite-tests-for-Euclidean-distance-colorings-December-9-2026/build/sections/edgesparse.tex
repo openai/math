@@ -1,0 +1,311 @@
+\section{Sparse tests for vertices and edges together}\label{sec:edgesparse}
+
+We want one graph that works for every palette size. It should
+approximate both the largest properly colorable fraction of vertices
+and the least monochromatic fraction of edges in a full coloring.
+For the unit distance problem, Section~\ref{sec:geometry} kept every
+unit pair as an edge. Here we may choose which edges to keep. This lets
+us turn the weights of Corollary~\ref{cor:edgehigher-simultaneous}
+into ordinary edge counts by sampling edges of a Cartesian power.
+Giving every base edge positive weight also lets us detect partial
+labelings with too large a domain.
+
+The two optima average over connected components in different ways.
+A random vertex and a random edge can favor quite different components.
+We will control the maximum degree in terms of the average degree
+so that one component works for both optima.
+
+\begin{theorem}\label{thm:needle-sparse}
+Fix $d\ge2$, $\epsilon>0$ and a finite family $\mathcal T$ of
+nonempty finite undirected graphs, with loops allowed. Write
+$A_T(\{1\})$ for the optimal density in $\mathbb R^d$ as in
+Section~\ref{sec:geometry}, and $\rho_T(G)$ for the largest fraction
+of vertices inducing a subgraph that maps to $T$.
+
+There are constants $B,L,C>0$ such that for every integer $g\ge3$
+there is a finite connected simple graph $G$ with at least one edge,
+drawn on distinct points of $[-L,L]^d$ with all edges of length one.
+Unit pairs may be omitted. All assertions concern the graph of
+retained edges, each with equal weight. We have simultaneously
+\begin{align*}
+ A_{k,d}(\{1\}) &\le \rho_{K_k}(G)\le A_{k,d}(\{1\})+\epsilon
+                                  &&(k\ge1),\\
+ B_{k,d}(\delta_1)-\epsilon &\le b_k(G)\le B_{k,d}(\delta_1)
+                                  &&(k\ge1),\\
+ A_T(\{1\}) &\le \rho_T(G)\le A_T(\{1\})+\epsilon
+                                  &&(T\in\mathcal T).
+\end{align*}
+The graph has girth at least $g$ and maximum degree at most $B$.
+Its chromatic number is $\chi_d(\{1\})$ even after deletion of fewer
+than $c|V(G)|$ vertices, where
+\[
+ k_0=\chi_d(\{1\})-1,\qquad
+ c=\tfrac12\bigl(1-A_{k_0,d}(\{1\})\bigr)>0 .
+\]
+
+There are at most $\exp(Cg)$ vertices and at most $Cg$ unoriented edge
+directions. The coordinates lie in a fixed finite tower of real
+quadratic extensions of $\mathbb Q$, independent of $g$. In a
+fixed rational basis their coefficients have numerators and
+denominators of at most $Cg$ bits. Distinct points are at least
+$\exp(-Cg)$ apart and every nonunit distance differs from one
+by at least $\exp(-Cg)$.
+\end{theorem}
+
+\begin{proof}
+Write $\beta_k=B_{k,d}(\delta_1)$ and $\alpha_T=A_T(\{1\})$.
+The integer $k_0$ is finite by a periodic cube coloring and positive
+since a unit edge exists. Theorem~\ref{thm:main} gives $c>0$.
+For $k>k_0$ a measurable proper coloring of $\mathbb R^d$ exists by
+that theorem. Thus the two vertex fractions equal one and the two
+edge fractions equal zero for every graph as in the statement.
+Adjoin the loopless complete graphs $K_1,\ldots,K_{k_0}$ to
+$\mathcal T$ and let $h$ be the size of the enlarged family.
+We have $\alpha_{K_k}=A_{k,d}(\{1\})$.
+
+\paragraph{Bounds for every unit graph.}
+For any nonempty finite graph $U$ drawn with unit edges in
+$\mathbb R^d$, we have $\rho_T(U)\ge\alpha_T$. Indeed, adding all
+missing unit pairs can only lower $\rho_T$, and
+Theorem~\ref{thm:dimensions} applies to the resulting graph over
+a countable field containing the coordinates and closed under positive
+square roots.
+
+If $U$ has an edge, then $b_k(U)\le\beta_k$. Apply a Haar random
+rotation to the drawing and translate it uniformly modulo the period
+lattice of a periodic measurable coloring, independently of the
+rotation. Each edge is monochromatic with probability equal to the
+coloring's unit segment cost. The expected monochromatic fraction
+is therefore this cost, and periodic approximation in
+Section~\ref{sec:edgehigher} gives the bound.
+
+\paragraph{One weighted test.}
+We will choose a component by bounding the sum of its errors over
+the $k_0$ edge tests and $h$ vertex tests. Choose $0<\eta<1/10$ with
+\[
+                 (5k_0+6h)\eta\le\min\{\epsilon,c\}.
+\]
+By Corollary~\ref{cor:edgehigher-simultaneous} take a weighted unit
+graph on a finite set $P$ of constructible points with minimum
+monochromatic weight at least $\beta_k-\eta/2$ for every $1\le k\le k_0$.
+Let $X_n$ be an additive F\o lner sequence in the $d$-dimensional
+space over the constructible real field. Form $H$ on $P\cup X_n$
+with all unit edges. For sufficiently large $n$,
+\[
+                   \rho_T(H)\le\alpha_T+\eta
+                       \qquad(T\in\mathcal T).
+\]
+Indeed Theorem~\ref{thm:dimensions} gives convergence to $\alpha_T$
+on $X_n$, and adjoining $P$ increases the upper bound by at most
+$|P|/|X_n|\to0$. Here $|X_n|\to\infty$ since translation by a fixed
+nonzero vector moves at least one point out of each $X_n$.
+Mix the original edge distribution, extended by zero, with the
+uniform distribution on $E(H)$ in proportions $1-\eta/2$ and
+$\eta/2$. The resulting weights $w_e$ have minimum $w_*>0$, sum
+to one and give monochromatic weight at least $\beta_k-\eta$ for
+every $k$-coloring with $k\le k_0$.
+
+\paragraph{Sampling edges.}
+Write $m=|V(H)|$. We allow three losses in the edge counts, one
+from sampling fluctuations, one from removing short cycles and high
+degrees, and one from cutting the drawing into cubes. To keep their
+sum below the expected number of conflicts in any excessively large
+domain, choose
+\[
+             0<\delta<\min\{\eta,mw_*\eta/4\}.
+\]
+First take a positive integer $a$ large enough to control all
+labelings at once. Then take the power $r=Ag$ with $A$ a large
+positive integer to make short cycles rare. Both constants will be
+independent of $g$, with $A\ge am^2$.
+
+Put $N=m^r$. Each edge of $H^{\square r}$ belongs to exactly one of
+$rN/m$ coordinate fibers, each a copy of $H$. Retain each copy of
+each edge $e$ independently with probability
+\[
+                        p_e=\frac{amw_e}{r}\le1 .
+\]
+Since $\sum_e w_e=1$, the expected number of retained edges is
+$(rN/m)(am/r)=aN$. Each of our three losses may cost up to
+$\delta aN$ edges. We track two counts.
+\begin{itemize}
+\item For a fixed full $k$-coloring, $1\le k\le k_0$, the expected
+number of retained monochromatic edges is at least
+$(\beta_k-\eta)aN$, by restriction to each fiber.
+\item For a partial labeling by $T\in\mathcal T$ with domain $W$,
+a conflict is an edge in $W$ with nonadjacent labels. If there are
+$q$ conflicts before sampling, deleting one endpoint per conflict
+in each fiber gives
+\[
+                  r|W|\le rN\rho_T(H)+q
+\]
+as in Lemma~\ref{lem:sparse-approx}. Thus for
+$|W|>(\rho_T(H)+\eta)N$ the expected number of retained conflicts
+is greater than $r\eta N\cdot amw_*/r>4\delta aN$.
+\end{itemize}
+
+For each count $Z$, independence and $\mathbb EZ\le aN$ give
+\[
+ \mathbb E\exp\bigl(t(Z-\mathbb EZ)\bigr)
+ \le\exp\bigl((\mathbb EZ)(e^t-1-t)\bigr)
+ \le\exp(aNt^2)
+ \qquad (|t|\le1).
+\]
+Markov's inequality with $t=\pm\delta/2$ bounds the probability of
+a deviation greater than $\delta aN$ by $2\exp(-\delta^2 aN/4)$.
+There are at most
+$k_0^{N+1}+\sum_{T\in\mathcal T}(1+|V(T)|)^N$ labelings, including
+the one-color case which counts all retained edges. This number
+of labelings is at most $M^N$ for a constant $M$ independent of
+$a,r$. Taking $a$ large enough that $M\exp(-\delta^2a/4)<1/8$,
+the union bound gives failure probability below $1/4$ for every $N\ge1$.
+
+\paragraph{Short cycles and high degrees.}
+Write $\Delta=\Delta(H)$. By the cycle count in the proof of
+Lemma~\ref{lem:sparse-approx}, there are at most
+$N\Delta^\ell\ell(\mathrm e r\ell)^{\ell/2}$ simple cycles of
+length $\ell<g$ before sampling. Each survives with probability
+at most $(am/r)^\ell$. The expected number of short cycles is
+therefore at most
+\[
+ N\sum_{\ell=3}^{g-1}\ell
+       \left(\frac{\mathrm e\Delta^2 a^2m^2\ell}{r}\right)^{\ell/2}
+ \le N\sum_{\ell\ge3}\ell
+       \left(\frac{\mathrm e\Delta^2 a^2m^2}{A}\right)^{\ell/2}
+ <\frac{\delta aN}{8}
+\]
+for sufficiently large $A$.
+
+We need the maximum degree after trimming to be at most a constant
+times the mean, with a factor independent of $H$. Indeed $H$ was
+chosen only after fixing the error $\eta$ for each test.
+Although the weights at individual vertices of $H$ can vary greatly,
+the coordinates in a random tuple average out this variation.
+Choose a uniform vertex $V=(V_1,\ldots,V_r)$ independently of the
+edge sample, and let $D$ be its sampled degree. Then
+\[
+ \mathbb E(D\mid V)=\frac a r\sum_{j=1}^r
+                       m\sum_{e\ni V_j}w_e .
+\]
+The $r$ summands after the factor $a/r$ are independent, bounded by
+$m$ and of mean two, since each base edge contributes twice.
+Conditional on $V$, the degree is a sum of independent indicators,
+so its conditional variance is at most its conditional mean. The
+law of total variance and $r\ge am^2$ give
+\[
+ \mathbb E D=2a,\qquad
+ \operatorname{Var}D\le 2a+\frac{a^2m^2}{r}\le3a .
+\]
+For $D>4a$ we have $aD\le(D-2a)^2$. The expected number of edges
+incident to vertices of degree greater than $B=4a$ is at most
+\[
+            N\mathbb E[D\mathbf 1_{\{D>4a\}}]\le 3N
+                   <\delta aN/8
+\]
+by taking $a>24/\delta$.
+
+Delete these edges and one edge of each remaining short cycle. The
+expected cost is below $\delta aN/4$. Markov's inequality and the
+sampling bound give an outcome with at most $\delta aN$ deletions
+and all the stated deviations at most $\delta aN$ before deletion.
+
+\paragraph{Localization.}
+Use Lemma~\ref{lem:geometry-rotation} to draw $H^{\square r}$
+in $\mathbb R^d$ with unit edges. Keep only
+the surviving edges, even if other pairs are at unit distance.
+Cut the drawing by a uniformly shifted cubical grid of side
+$L\ge2d/\delta$ and remove edges joining distinct cells. Each edge
+crosses a grid hyperplane with probability at most $d/L$, by
+considering the coordinates separately. The expected loss is at
+most $(d/L)(1+\delta)aN<\delta aN$. Fix a shift within this budget.
+
+Keep all $N$ vertices in the remaining graph $J$, including isolates.
+We have
+\[
+               (1-3\delta)aN\le |E(J)|\le(1+\delta)aN .
+\]
+Every partial labeling with domain larger than $(\rho_T(H)+\eta)N$
+still has a conflict, since the deviation and the two deletion
+budgets together cost at most $3\delta aN$. Therefore
+\[
+           0\le\rho_T(J)-\alpha_T\le2\eta .
+\]
+Every full $k$-coloring with $k\le k_0$ leaves at least
+$(\beta_k-\eta-3\delta)aN$ monochromatic edges. Hence
+\[
+ (1+\delta)aN b_k(J)\ge |E(J)|b_k(J)
+                      \ge (\beta_k-\eta-3\delta)aN .
+\]
+Since $b_k(J)\le1$, this gives
+$0\le\beta_k-b_k(J)\le\eta+4\delta\le5\eta$.
+
+\paragraph{One component for both estimates.}
+Both optimizations separate over components. If $U$ is the
+component containing a uniformly chosen edge of $J$, then
+$\beta_k-b_k(U)$ has mean $\beta_k-b_k(J)$. This choice only
+visits components with edges. If we choose a uniform vertex instead,
+all components, including isolates, enter the average, and
+$\rho_T(U)-\alpha_T$ has mean $\rho_T(J)-\alpha_T$.
+Since $\Delta(J)\le4a$, the two probabilities for each component satisfy
+\[
+ \frac{|E(U)|}{|E(J)|}
+ \le\frac{2a|V(U)|}{(1-3\delta)aN}
+ \le 3\,\frac{|V(U)|}{N}.
+\]
+All errors are nonnegative by the universal bounds above. Thus
+when we choose a uniform edge, each vertex error has mean at most
+$3\cdot2\eta=6\eta$. Some component $G$ with at least
+one edge satisfies
+\[
+ \sum_{k=1}^{k_0}\bigl(\beta_k-b_k(G)\bigr)
+ +\sum_{T\in\mathcal T}\bigl(\rho_T(G)-\alpha_T\bigr)
+ \le(5k_0+6h)\eta\le\min\{\epsilon,c\}.
+\]
+In particular, $\rho_{K_{k_0}}(G)\le A_{k_0,d}(\{1\})+c=1-c$.
+Deleting fewer than $c|V(G)|$ vertices cannot leave a properly
+$k_0$-colorable graph. Restriction of a coloring of $\mathbb R^d$
+gives the upper bound $k_0+1$.
+
+The component lies in one cell. Translate one of its vertices to
+the origin. Its order is at most $m^r$, and each edge vector is
+one of the original edge vectors acted on by one of the first $r$
+powers of a fixed rational rotation, starting with the identity.
+Thus there are at most $r|E(H)|$ unoriented edge directions.
+The finitely many constructible coordinates of $H$ belong to one
+finite tower of real quadratic extensions, preserved by these
+rotations and by translation by a vertex. Since $r=Ag$, the remaining
+bounds follow from Lemma~\ref{lem:geometry-height}.
+\end{proof}
+
+\paragraph{Fractional and circular colorings.}
+The same graph can also approximate both chromatic parameters of
+the unit graph of $\mathbb R^d$ within $\epsilon$. As in
+Corollary~\ref{cor:geometry-chromatic}, choose a rational circumference
+$p/b$ strictly below the circular chromatic number of that graph
+and within $\epsilon$ of it. Include the corresponding circular
+target $T$ in $\mathcal T$. Since $\alpha_T=A_T(\{1\})<1$, we may
+apply Theorem~\ref{thm:needle-sparse} with tolerance
+\[
+ 0<\tau\le \epsilon A_{1,d}(\{1\})^2,\qquad \tau<1-\alpha_T .
+\]
+Then $\rho_T(G)<1$, so $G$ has no circular coloring of circumference
+$p/b$ or smaller. For the fractional number, counting incidences gives
+\[
+ \chi_f(G)\ge\frac1{\rho_{K_1}(G)}
+      \ge\frac1{A_{1,d}(\{1\})+\tau}
+      \ge\frac1{A_{1,d}(\{1\})}-\epsilon .
+\]
+The last reciprocal is the fractional chromatic number of the unit
+graph of $\mathbb R^d$ by Corollary~\ref{cor:effective-fractional}.
+Restriction from that graph gives both upper bounds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:needle}]
+The universal edge bound in the proof of
+Theorem~\ref{thm:needle-sparse} gives $b_k(G)\le B_{k,d}(\delta_1)$
+for every finite unit graph with an edge. The value on the right
+is the infimum over periodic measurable colorings by
+Section~\ref{sec:edgehigher}. Conversely, taking $g=3$ and letting
+$\epsilon$ tend to zero in Theorem~\ref{thm:needle-sparse} shows
+that the supremum of $b_k(G)$ equals this value even when the
+coordinates are required to be constructible.
+\end{proof}

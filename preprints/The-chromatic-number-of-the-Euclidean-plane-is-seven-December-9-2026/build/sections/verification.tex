@@ -1,0 +1,229 @@
+\section{Reproducing the finite checks}\label{sec:verification}
+
+The finite checks enter the proof in two ways. The SAT solver
+checks deductions as it runs. A certified negative answer proves that
+no model satisfies the given assumptions. For the table reductions, the
+preservation lemmas show that every realized configuration retains
+compatible representatives. Once all its representatives disappear,
+a configuration is impossible.
+
+\subsection{Execution and recorded results}\label{sub:verification-run}
+
+The supplement in \code{verification/} contains the programs, the
+data file \code{spines} and the script \code{verify.sh}. Work in a
+fresh writable copy of this directory. The script creates or replaces
+\code{solver}, \code{book} and \code{bandtest} there.
+
+Use Linux x86-64 with Bash, CPython, Rust and their standard libraries.
+Use UTF-8. Both runs used the \code{fork} start method for Python
+multiprocessing. Allow file access, pipes, subprocesses,
+process pools and threads. The computation runs offline. With
+\code{rustc}, \code{python3}, \code{sha256sum} and \code{env} on the
+search path, run
+\begin{verbatim}
+sha256sum -c original.sha256 && env -u PYTHONOPTIMIZE bash verify.sh
+\end{verbatim}
+The first command verifies all 30 inputs, including the script,
+against the manifest. Python assertions must be
+enabled. The module \code{logic.py} checks this and the width of the
+integer type used in communication. The script fixes
+\code{PYTHONHASHSEED} at zero and compiles both Rust programs with
+\verb|--edition=2021 -O -C overflow-checks=yes|. It traces the commands
+and stops on error.
+
+\paragraph{Success criterion.}
+Every command in the unmodified script must complete without error.
+The script must print its final \code{OK}, and its exit status must
+be zero. In particular the run includes the assertions after the last
+progress report of the Band. A timeout, interruption or failed assertion
+gives no conclusion. The proof requires neither a bound on the running
+time nor a proof of termination on other systems.
+
+\paragraph{Recorded results.}
+The run in \code{verification.log} printed \code{OK} and exited with
+status zero. It took 20 minutes 40.4 seconds of elapsed time with
+CPython 3.12.13 and \code{rustc} 1.95.0. The file \code{integrity.log}
+records the post-run checks of the inputs and the SHA-256 digest of
+\code{book}. An earlier successful run with CPython 3.11.8 and
+\code{rustc} 1.85.1 was reported to take about 41 minutes on an Intel
+Xeon Platinum 8488C with four cores' worth of CPU time and 16~GiB of
+memory available. The two runs gave the same digest for \code{book}.
+\begin{center}
+\small\ttfamily
+324bc7e6d775d54181056b4c941c84b30d8bca23332ea625edab9d39e11768bc
+\end{center}
+Table~\ref{tab:verification-run} gives points of comparison for a
+reproduction. Search order can affect a run. Neither the output digest
+of \code{book} nor the progress counts are acceptance tests.
+
+\begin{table}[tbp]
+\centering
+\caption{Selected observations from the run with CPython 3.12.13.
+The four entries in brackets in the last row count live Voices in
+the order $\mathrm D,\mathrm P,\mathrm T,\mathrm S$. The Page and Sheet
+counts precede the two calls to \code{cascade}.}
+\label{tab:verification-run}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Stage & Observation\\
+\midrule
+\code{sixfold.py}, catalog size then surviving cases (\S\ref{sec:six}) & $31,\ 623,\ 344,\ 279,\ 21,\ 4,\ 2,\ 0$\\
+\code{pre.py}, pairs sent to the second test (\S\ref{sec:parity}) & $[2,0,3,8,0]$\\
+\code{score.py}, length of \code{book} & $10\,100\,346$ bytes\\
+\code{start}, after \code{tables} & $167\,014$ squares\\
+Type $\mathrm D$ & $34\,048$ Pages,\quad $8\,106$ Sheets\\
+Type $\mathrm P$ & $48\,716$ Pages,\quad $643$ Sheets\\
+Last report in \code{solve} & $[15,0,68,113]$,\quad $16\,026$ squares\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Where the checks enter the proof}\label{sub:verification-map}
+
+The script builds two executables. The first, \code{solver}, answers
+queries from the Python programs. The second, \code{bandtest}, reads
+\code{book}, calls \code{solve} and applies \code{knots} to the result.
+The only generated table passed between stages is \code{book}.
+The order of mathematical dependence matters here. The script runs
+\code{lady.py} \emph{after} \code{score.py} has written \code{book}.
+Although \code{lady.py} passes no file to \code{bandtest}, its Queen
+Lemma (Lemma~\ref{lem:queen-queen}) justifies the test \code{admitted}
+when constructing the initial tables from \code{book}
+(Proposition~\ref{prop:book-source}).
+
+\paragraph{From the cover to clauses.}
+Sections~\ref{sec:regular}--\ref{sec:beams} give the hypotheses
+on the cover. Proposition~\ref{prop:fan-guarantee} explains why its
+observations satisfy the clauses of \code{fan.py}. In particular,
+when witnesses use different slots, samples on rails with fixed
+center and fixed phase must agree across the slots. The solver guarantee
+(Proposition~\ref{prop:logic-guarantee}) applies to these formulas
+through \code{logic.py} and the checker in \code{solver.rs}.
+The program \code{sixfold.py} gives the finite exclusions in
+Theorem~\ref{thm:six-sixfold}. With sixfold points excluded,
+\code{pre.py} supplies the tests for Theorem~\ref{thm:parity-classification}.
+Section~\ref{sec:crowns} then obtains the sector structure.
+
+\paragraph{From pipes to the Book.}
+Section~\ref{sec:pipes} supplies the simultaneous angular observations.
+In Section~\ref{sec:squares}, \code{regal.py} strengthens the model and
+\code{parts.py} matches pipe tuples. The entries of \code{spines} define
+a candidate list. Its use is justified by the census in
+Lemma~\ref{lem:squares-census}, which tests for missing pipes.
+The enumeration in \code{squares.py} and the reductions in
+\code{polish.py} must retain every actual square up to the specified
+symmetries (Proposition~\ref{prop:squares-coverage}).
+Section~\ref{sec:book} describes the export in \code{score.py},
+the common utilities in \code{base.rs} and the construction of the
+pair and Ray tables in \code{scoredata.rs}. In addition to the Queen test,
+\code{lady.py} checks the Kings Lemma (Lemma~\ref{lem:queen-kings}).
+
+\paragraph{From the Book to the Band.}
+The file \code{bandtest.rs} lists all its constituent files in inclusion
+order. Section~\ref{sec:harp} explains how \code{harpnotes.rs} encodes
+trajectories and bounds the occurrences needed for the profiles.
+By Proposition~\ref{prop:worlds-invariant}, \code{worlds.rs} provides
+a Page for the preferred profile of each actual crown, for every
+valid free choice and corresponding preferred coordinates. The
+reachability tests in \code{rhythm.rs}, in particular the Column
+Lemma (Lemma~\ref{lem:rhythm-column}), justify the reductions in
+\code{sheets.rs} leading to Sheet coverage
+(Proposition~\ref{prop:sheets-coverage}).
+
+The next seven files correspond in order to
+Sections~\ref{sec:band}--\ref{sec:schedule}.
+\hyperref[sec:band]{\code{band.rs}} constructs and updates the Band.
+\hyperref[sec:chordal]{\code{chordal.rs}} joins layers and tests arc
+consistency, and \hyperref[sec:sweep]{\code{sweep.rs}} runs edge trials.
+\hyperref[sec:shapes]{\code{shapes.rs}} supplies the assignments and
+votes for the square tests in \hyperref[sec:scope]{\code{scope.rs}}
+and the distance tests in \hyperref[sec:air]{\code{air.rs}}.
+\hyperref[sec:schedule]{\code{schedule.rs}} combines these operations.
+
+Preserving the simultaneous designations of
+Definition~\ref{def:band-invariant} entails following indices through
+restrictions and joins, allowing new square representatives and
+transferring designated edges at forks. After \code{pickfork}, each
+edge assigned to a new copy must still display a Ray whose value
+belongs to the corresponding set in \code{want}. By
+Theorem~\ref{thm:schedule-band} a fivefold point would have a live Voice
+of type $\mathrm P$. After the last progress report, \code{solve}
+asserts that no such Voice remains, giving
+Corollary~\ref{cor:schedule-five}.
+
+\paragraph{From the Band back to geometry.}
+The checks in \code{knots.rs} give the active cases of the tie table
+(Lemma~\ref{lem:knots-ties}). Joining the two sides by \code{tie}
+(Section~\ref{sec:chordal}) lets us use a single Link. The two pipes
+of each realized Ray refer to the same physical direction even if
+a coordinate change reverses angular order. The last loop uses
+\code{collect} (Lemma~\ref{lem:air-coverage}) for the Crossed Lemma
+(Lemma~\ref{lem:knots-crossed}). The quiet case uses a separate
+call to \code{unit.py}, with the mesh and contradiction test of
+\code{lady.py} (Lemma~\ref{lem:knots-quiet}).
+
+The last program, \code{ribbon.py}, submits ordinary propositional
+queries through \code{logic.py}. Section~\ref{sec:ribbon} justifies
+its geometric inputs and derives the restriction on signs in
+Theorem~\ref{thm:ribbon-main}. From Section~\ref{sec:wheels} onward
+the proof uses no further computational checks.
+
+\subsection{Scope of certification}\label{sub:verification-trust}
+
+\paragraph{SAT enumerations.}
+Only \code{False} certifies an exclusion
+(Proposition~\ref{prop:logic-guarantee}). Neither \code{True} nor
+\code{None} carries a logical guarantee. A proposed assignment can
+still suggest a pattern to ban. Fix the initial formula and standing
+assumptions. Suppose we add only definitions extending every old
+model and bans on the suggested patterns. In \code{sixfold.py}, for
+instance, the catalog uses permanent clauses and the exit queries
+use additional temporary assumptions.
+
+If the query with all the bans returns \code{False}, every model
+of the initial formula satisfying the standing assumptions must
+violate at least one ban in every extension over the definitions.
+Otherwise that extension would satisfy the final query. Thus we
+need to check what each ban removes. This reasoning needs no guarantee that the proposals are models
+or that the floating-point search priorities are accurate.
+
+\paragraph{Table reductions.}
+A record can survive without having a geometric realization. We must
+show that every required occurrence survives. Consider a crown
+Track in \code{sweep.rs}. In \code{Track::press} the six angles at a phase
+vote for the same designated arc $e$ (Lemma~\ref{lem:sweep-main}).
+The byte \code{saw[e]} starts at zero and accumulates votes by
+bitwise union across batches. Only positions $0,\ldots,5$ can be
+set, so equality to $63$ tests exactly whether all six slots have
+voted.
+
+\paragraph{Python.}
+Masks use ordinary integers and the literal stream uses checked
+four-byte signed integers. The client sends only the new suffix of
+each permanent array. In \code{squares.py}, \code{tune} sets priorities
+and introduces definitions before the session starts. In
+\code{sixfold.py}, \code{clone} copies the variable, goal and clause
+arrays and the table of definitions. The copy keeps the literal
+numbers, and additions to it leave the original formula unchanged.
+Process pools execute finite collections of jobs and return ordinary data.
+The call to \code{next(iter(todo))} in \code{sixfold.py} is guarded
+by \code{while todo}.
+
+\paragraph{Rust.}
+Both programs forbid unsafe code and enable overflow checks. Shifts
+can still lose high bits and narrowing casts can truncate.
+The functions \code{short} and \code{small} use checked conversions.
+In \code{scope.rs} the letters cast to bytes are six-bit masks.
+In \code{Places::add} the lane code is at most 31 and the slot at
+most 5, so $8\,\mathrm{code}+\mathrm{slot}\le253$. We interpret
+\code{Places::plus} as multiset addition only when the combined
+counts fit the two entries per lane (Section~\ref{sub:harp-profiles}).
+In \code{par} each output slot corresponds to one input index.
+Atomic or locked updates accumulate shared votes before the results
+are used (Section~\ref{sub:book-base}).
+
+The deductions use exact arithmetic. We rely on the compiler,
+interpreter, standard libraries, operating system and hardware to
+function correctly, including all input and output. The supplement
+includes the SAT checker.

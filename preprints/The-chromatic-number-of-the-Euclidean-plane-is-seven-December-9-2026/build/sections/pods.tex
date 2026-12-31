@@ -1,0 +1,585 @@
+\section{Paired triangles and the arrangement of shapes}\label{sec:pods}
+
+The chains with a change of sign produce pairs of curvilinear
+triangles. We determine which sides of their circular arcs are
+interior, and how these triangles and the wheels of
+Section~\ref{sec:wheels} can meet. Once we discard triangles strictly
+inside wheels, we will have a locally finite collection of closed
+shapes with disjoint interiors. We also prove a distance constraint
+on triples of colors near a wheel-5.
+
+\subsection{The two triangles of a six-cycle}\label{sub:pods-shapes}
+
+Consider a chain on which both signs occur. By
+Theorem~\ref{thm:ribbon-main} it is a six-cycle. Its knots
+\(p_0,\ldots,p_5\) have distinct positions. Indeed two steps apart
+we have the distinct endpoints of a narrow arc, and three steps apart
+the distance is positive by Lemma~\ref{lem:ribbon-skips}. Write
+\(s_i\) for the sign from \(p_i\) to \(p_{i+1}\), with indices modulo
+six. The comparison of \(|p_{i-1}-p_{i+2}|\) with one determines
+the middle sign \(s_i\). Traveling the other way gives the same
+comparison for \(s_{i+3}\). Thus the signs have period three.
+
+There are two mixed patterns up to cyclic shift. Put
+\(x=p_0\) and \(y=p_3\) as in Table~\ref{tab:pods-signs}. To see the
+color entries, take the star at \(x\) with narrow pairs \(BC,AB,BD\)
+in order. The hairpins at indices \(1,2\) give \(AD,AB\) for
+indices \(2,3\), and those at \(5,4\) give \(AC,AB\) at \(4,3\).
+The star at \(y\) gives its two wide colors. At each hairpin only
+one wide color is specified.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Index \(i\) & \(0\) (\(x\)) & \(1\) & \(2\) & \(3\) (\(y\)) & \(4\) & \(5\)\\
+\midrule
+\(s_i\), type I  & \(+\) & \(-\) & \(+\) & \(+\) & \(-\) & \(+\)\\
+\(s_i\), type II & \(-\) & \(+\) & \(-\) & \(-\) & \(+\) & \(-\)\\
+\addlinespace
+Narrow pair & \(AB\) & \(BD\) & \(AD\) & \(AB\) & \(AC\) & \(BC\)\\
+Wide pair   & \(CD\) & \(A{*}\) & \(B{*}\) & \(CD\) & \(B{*}\) & \(A{*}\)\\
+\bottomrule
+\end{tabular}
+\caption{Forward signs and pairs on the mixed six-cycle. Each asterisk
+denotes a color left unspecified at that vertex.}
+\label{tab:pods-signs}
+\end{table}
+
+The skips joining the even vertices are centered at the odd
+vertices, and conversely. The two resulting walks bound shapes
+called \emph{pods}. We prove below that each bounds a Jordan domain
+and include the boundary in the pod. The two pods are \emph{partners}.
+The even pod has \emph{root} \(x\),
+\emph{ears} \(p_2,p_4\), and center color \(B\), common to all three
+boundary arcs. Its arcs from \(x\) to \(p_2\), from \(p_2\) to
+\(p_4\), and from \(p_4\) to \(x\) carry \(BD,AB,BC\), respectively.
+They are centered at \(p_1,y,p_5\), respectively. The odd pod has
+root \(y\), ears \(p_1,p_5\), and center color \(A\). In fact the
+change \(i\mapsto 3-i\) together with \(A\leftrightarrow B\)
+interchanges the two descriptions. A double can occur only at a
+root in type I, since both incident signs must be positive.
+
+The three vertices of either pod serve as centers of unit circles
+that cut out its partner. For the choice of a fill in
+Section~\ref{sec:surgery} we will need to test both patterns of
+inequalities against the \emph{same} three vertices.
+
+\begin{lemma}[Pod chambers]\label{lem:pods-chambers}
+The odd pod is the closure of a connected component of the open set
+specified in the corresponding row below, where \(w\) is the variable
+point.
+\[
+\begin{array}{c@{\qquad}ccc}
+ & |w-x| & |w-p_2| & |w-p_4|\\
+\mathrm{I}  & {>}1 & {<}1 & {<}1\\
+\mathrm{II} & {<}1 & {>}1 & {>}1
+\end{array}
+\]
+We call these the two \emph{strict XOR patterns} against the even
+vertices. For either type of chain, the type I open set is connected
+whenever it is nonempty. If both patterns occur for these same three
+test vertices, the type II open set is connected as well. The analogous assertions
+hold with the two pods exchanged. No pod contains a crown in its interior.
+\end{lemma}
+
+\begin{proof}
+All three even vertices have color \(A\), which occurs on the whole
+odd boundary walk. The three-step comparisons of \(x,p_2,p_4\)
+with their respective opposites \(y,p_5,p_1\) use the middle signs
+\(s_1,s_3,s_5\). These give precisely the strict inequalities in the
+corresponding row. Straddling gives the matching weak inequality throughout
+the walk. Each arc has equality for its own centering vertex.
+Since the even vertices are pairwise at distances strictly between
+zero and one, their unit circles intersect transversely. A second
+equality in the interior of an arc would therefore violate a weak
+inequality. At each odd vertex exactly two equalities hold. For
+example, \(p_1\) is at unit distance from \(x,p_2\) and satisfies
+the strict comparison with \(p_4\). Consequently the three arcs
+form a simple closed curve. Along each arc the strict region lies
+locally on the prescribed side. At the vertices the two active constraints meet
+transversely, giving a single sector of angle less than \(\pi\) on
+the region side.
+
+We verify that this local description gives the whole boundary of
+one chamber. The unit disks centered at the ears \(p_2,p_4\) both
+contain \(x\) in their interiors. On a ray from \(x\), let \(r_2,r_4\)
+be the distances to the respective circle boundaries. These are
+continuous positive functions of the angle. The radial
+interval for type I is
+\[
+  1<r<\min(r_2,r_4),
+\]
+and for type II it is \(\max(r_2,r_4)<r<1\).
+The directions for type I form the intersection of the two open
+caps cut on \(S(x)\) by the ear disks. Each cap is shorter than a
+semicircle. The directions for type II are outside both closed caps.
+Each connected interval of allowed directions has length less than
+a full turn. At either end the two radial graphs bounding the region
+come together. Thus every chamber has a Jordan boundary. The simple
+closed curve of skips locally bounds the same chamber as one follows
+it through the corners, so it is that entire Jordan boundary.
+The intersection of two open caps shorter than semicircles is an
+interval if nonempty, giving the type I connectivity assertion. When
+both patterns occur the caps overlap, since a type I point gives a
+direction in both caps. The union of their closures is then a single
+arc, so its complement is connected, giving the type II assertion.
+
+At an interior point of the odd pod, the comparisons with \(x\) and
+with each of \(p_2,p_4\) are strictly opposite. The two even arcs
+from \(x\) to the ears carry \(BD\) and \(BC\). Straddling along them
+excludes \(B,C,D\) from the point. This leaves at most three colors,
+so the point cannot be a crown. The same proof applies to the even
+pod after exchanging partners.
+\end{proof}
+
+Figure~\ref{fig:pods-partners} illustrates the reversal of the three
+comparisons. For example, the two roots are farther than one apart
+in type I and closer than one in type II.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=4.75,line cap=round,line join=round,
+ every node/.style={font=\small}]
+\pgfmathsetmacro{\uval}{1/sqrt(5)}
+\pgfmathsetmacro{\aval}{atan(0.5)}
+\pgfmathsetmacro{\cval}{2/sqrt(5)}
+\foreach \kind/\offset in {1/0,2/1.55}{
+  \begin{scope}[shift={(\offset,0)}]
+  \ifnum\kind=1
+    \pgfmathsetmacro{\dval}{.5*\uval}
+    \pgfmathsetmacro{\hval}{1.5*\uval}
+    \pgfmathsetmacro{\sideangle}{\uval}
+  \else
+    \pgfmathsetmacro{\dval}{.5}
+    \pgfmathsetmacro{\hval}{\cval-.5}
+    \pgfmathsetmacro{\sideangle}{-\uval}
+  \fi
+  \coordinate (p0) at (0,-\hval);
+  \coordinate (p1) at (-\uval,\dval);
+  \coordinate (p2) at (\sideangle,-\dval);
+  \coordinate (p3) at (0,\hval);
+  \coordinate (p4) at (-\sideangle,-\dval);
+  \coordinate (p5) at (\uval,\dval);
+  \foreach \rot/\tone in {0/teal,180/rust}{
+    \begin{scope}[rotate=\rot]
+      \ifnum\kind=1
+        \path[fill=\tone!9,draw=\tone,line width=1pt]
+          (0,-\hval)
+          arc[start angle=-90+\aval,end angle=-\aval,radius=1]
+          arc[start angle=-90+\aval,end angle=-90-\aval,radius=1]
+          arc[start angle=-180+\aval,end angle=-90-\aval,radius=1] --cycle;
+      \else
+        \path[fill=\tone!9,draw=\tone,line width=1pt]
+          (0,-\hval)
+          arc[start angle=-90+\aval,end angle=-90,radius=1]
+          arc[start angle=-90-\aval,end angle=-90+\aval,radius=1]
+          arc[start angle=-90,end angle=-90-\aval,radius=1] --cycle;
+      \fi
+    \end{scope}
+  }
+  \draw[navy!45,densely dashed,thin] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+  \foreach \i in {0,...,5}{\fill[ink] (p\i) circle[radius=.010];}
+  \node[left] at (p1) {\(1\)};
+  \node[right] at (p5) {\(5\)};
+  \node[left] at (-\uval,-\dval) {\ifnum\kind=1 \(4\)\else \(2\)\fi};
+  \node[right] at (\uval,-\dval) {\ifnum\kind=1 \(2\)\else \(4\)\fi};
+  \ifnum\kind=1
+    \node[above] at (p3) {\(p_3=y\)};
+    \node[below] at (p0) {\(p_0=x\)};
+    \node[teal!85!black] at (0,-.475) {\(B\)};
+    \node[rust!85!black] at (0,.475) {\(A\)};
+    \fill[teal] (0,{\hval-1}) circle[radius=.013];
+    \draw[teal,thin] (0,{\hval-1}) -- (.105,-.18)
+       node[above right,inner sep=1pt,font=\footnotesize] {foot};
+    \node[font=\small\itshape] at (0,-.942) {Type I};
+  \else
+    \node[below,inner sep=1.5pt,fill=white] at (p3) {\(p_3=y\)};
+    \node[above,inner sep=1.5pt,fill=white] at (p0) {\(p_0=x\)};
+    \node[teal!85!black] at (0,-.5) {\(B\)};
+    \node[rust!85!black] at (0,.5) {\(A\)};
+    \node[font=\small\itshape] at (0,-.942) {Type II};
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Model configurations of partner pods, with roots \(x,y\)
+and indices from Table~\ref{tab:pods-signs}. Dashed unit segments
+give the six-cycle. Each colored arc is centered at the knot skipped
+between its endpoints. The letters \(A,B\) identify the colors
+common to the three arcs of the respective boundaries. The shading
+indicates the domains. In type I the marked point on the even pod
+is the first intersection of the segment from \(x\) toward \(y\) with the opposite side.}
+\label{fig:pods-partners}
+\end{figure}
+
+\begin{lemma}[Confinement]\label{lem:pods-confinement}
+At a boundary point of a pod or wheel, all sufficiently nearby
+occurrences of its center color lie in the closed shape.
+\end{lemma}
+
+\begin{proof}
+Each incident arc gives a contact with the crown centering that arc.
+At the crown the contact in the shape's center color is signed. Its
+sign confines occurrences near the boundary point to one closed side
+of the circle, by Section~\ref{sub:crowns-pointing}. To determine
+the side, the entire shape boundary is connected in the center color
+and has a strict comparison somewhere with the centering crown.
+For a wheel this comparison is near, and for a pod it is the one in
+Lemma~\ref{lem:pods-chambers}. Thus the prescribed side is the
+interior side of the arc. At a corner both constraints hold, and
+their intersection locally gives the closed shape.
+\end{proof}
+
+\begin{lemma}[Foot of a type I pod]\label{lem:pods-foot}
+In type I let \(L=|x-y|-1\). Then \(0<L<\sqrt 3-1\). Starting at
+\(x\) and traveling distance \(L\) toward \(y\), one passes through
+the interior of the even pod to a point in the relative interior of
+its arc centered at \(y\). We call this point the \emph{foot}.
+\end{lemma}
+
+\begin{proof}
+The lower bound follows from the three-step comparison. In
+Equation~\eqref{eq:ribbon-three} the two angles \(a,b\) have absolute
+values less than one. Thus \(|2e_a-e_0|^2=5-4\cos(\pi a/3)<3\),
+and likewise for \(b\). The vector \(e_a+e_b-e_0\) is the midpoint
+of those two vectors, proving the upper bound. The root \(x\) is on
+both circles centered at the partner ears \(p_1,p_5\), and \(y\)
+is strictly inside both disks. Along the segment, both ear
+inequalities are therefore strict immediately after \(x\), and the
+distance to \(y\) stays greater than one until the foot. The type I
+chamber is unique by the cap description in
+Lemma~\ref{lem:pods-chambers}. The strict ear inequalities at the
+foot exclude its being an endpoint of the arc.
+\end{proof}
+
+\subsection{Contacts between shapes}\label{sub:pods-meetings}
+
+For the moment include all pods and wheels. Every crown is a vertex
+of one shape, or of two if it is double, since each knot occurs
+exactly once as a vertex in the construction from its chain. Each
+shape has diameter at most one. Its boundary is connected in its
+center color and the shape lies in the convex hull of its boundary.
+Thus the shapes are locally finite by Lemma~\ref{lem:crowns-finiteness}.
+
+\begin{lemma}[Wheel isolation]\label{lem:pods-isolation}
+If a point outside a wheel has its center color, it is at distance
+at least one from every point on the wheel boundary.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:wheels-shape} some vertex is at distance
+greater than one. Apply the Straddle Rule to the connected boundary.
+\end{proof}
+
+\begin{lemma}[Meetings of shapes]\label{lem:pods-meetings}
+At each corner the interior angle is the sector of the shape's
+center color. At a double vertex the two center colors are its two
+narrow colors. Shape boundaries do not cross. The only possible
+nesting is a pod strictly inside a wheel. A wheel vertex cannot be
+double. After
+discarding nested pods, all interiors are disjoint, and at a meeting
+of two open boundary arcs their colors other than their respective
+centers agree.
+\end{lemma}
+
+\begin{proof}
+\emph{Corner sectors.}
+At a vertex the incident arcs carry two different edges of the
+sector cycle with the shape's center color in common.
+For wheels this follows from the two different neighbor labels.
+For pods it follows from Table~\ref{tab:pods-signs}, including at
+the ears. At \(p_2\), for instance, the edges are \(BD,AB\) and
+the common color \(B\) is wide. Each incident arc carries the
+narrow pair of its centering crown. The N tie to that crown gives
+opposite contact signs for the pair by Lemma~\ref{lem:knots-ties}. Seam
+Pinning (Corollary~\ref{cor:crowns-pinning}) makes their common
+sector boundary perpendicular to the radius. The tangent ray into
+the arc lies in both through hulls, which contain the boundary ray
+and are shorter than a semicircle. Thus it is the boundary ray.
+The two rays delimit the center sector, and the interior angle is
+the shorter angle between them, by convexity for a wheel and by
+Lemma~\ref{lem:pods-chambers} for a pod.
+
+At a double vertex, both incident N ties of each knot are positive.
+The shared narrow color in those ties is the center color of the
+shape having that knot as vertex. It differs between the two knots,
+since otherwise the same color would be near in antipodal directions,
+impossible for its positive-width sector. Thus the center colors are
+the two narrow colors. Their sectors are separated by the wide
+sectors, so the shapes meet locally only at the vertex.
+
+\emph{Noncrossing and nesting.}
+An open boundary arc contains no crown. At an interior point of an
+arc, each arc color can have contacts only in the radial direction
+or its opposite, by straddling. Thus neither color can belong to a
+blocker, which would give contacts in an interval of directions.
+Two arcs crossing transversely would have disjoint color pairs,
+giving multiplicity four with no blocker, contrary to the Parity
+Theorem (Theorem~\ref{thm:parity-classification}). Distinct arcs
+cannot overlap, since the only two skips with a common center are
+antipodal. Thus each pair of boundaries has only finitely many
+contacts, all tangencies away from the vertices. At a tangency, as
+at a shared vertex, neither curve changes sides. Hence each Jordan
+curve stays on one closed side of the other. Their interiors are
+disjoint or one shape contains the other.
+
+Nothing can be nested in a pod, since no vertex can be in its
+interior, and a shared vertex precludes nesting. Two wheels cannot
+nest either. Inclusion and equal widths would give equality of both
+supporting lines in every direction, hence equality of the bodies.
+If a pod is contained in a wheel, even an internal tangency of
+their open arcs is impossible. Near such a tangency the pod would
+have to lie inside the unit disk bounding the wheel there. But
+distinct tangent circles of the same radius bound externally tangent
+disks, and coincident circles would give overlapping arcs. Thus the
+containment is strict.
+
+\emph{Excluding double vertices on wheels.}
+A wheel and pod cannot meet at a double vertex. Such a vertex would
+be the pod root, and both ears would lie outside the wheel, since
+the shapes do not nest and the ears are single. In the even-pod
+notation the wheel center color would be \(A\). Both ears carry
+\(A\) by Table~\ref{tab:pods-signs} and lie at distance less than
+one from the root, contrary to Lemma~\ref{lem:pods-isolation}.
+
+We next exclude two wheels of center colors \(A,B\) meeting at a
+double vertex \(v\). Strict convexity and disjoint interiors imply
+that all other vertices on wheel \(A\) are outside wheel \(B\).
+Among those vertices only the two neighbors of \(v\) are at unit
+distance from it. All the rest are closer, so by isolation they
+cannot carry \(B\). The two neighbors have labels different from
+that of \(v\). Thus the label \(B\) of \(v\) cannot repeat. By
+Theorem~\ref{thm:wheels-labels} the link occurs just once. A cycle
+of length three is impossible by Lemma~\ref{lem:ribbon-skips}.
+Thus both wheels have length five.
+
+Order the link of wheel \(A\) as \(BCDEF\). Its wide pair at \(v\)
+is \(CF\), so the link on wheel \(B\) contains \(FAC\) in a suitable
+orientation. Take on each wheel the arc incident at \(v\) with
+label \(C\), and denote their other endpoints by \(u\) on wheel
+\(A\) and \(w\) on wheel \(B\). They are connected in \(C\), so
+\(|u-w|\le1\). Their palettes are \(ACDE\) and \(BCDE\), each with
+\(C\) wide. Indeed \(u\) has label \(D\) with neighbors \(C,E\).
+On wheel \(B\) the two remaining labels \(D,E\) may occur in either
+order.
+
+The next boundary arc from \(u\) on wheel \(A\) carries \(E\) and
+ends at the vertex \(t\) labeled \(F\). This vertex has \(B\) wide
+and is tied to \(v\). By isolation its distance to wheel \(B\) is
+one, attained at \(v\). Since a convex body has a unique nearest
+point to \(t\), we have \(|t-w|>1\). Now \(w\) also carries \(E\),
+so distances from \(w\) along the \(E\)-arc from \(t\) to \(u\)
+cannot straddle one. This gives \(|u-w|\ge1\), and the earlier
+bound from color \(C\) gives equality.
+
+The tie shares three colors and neither narrow pair is present at
+the other end. It is therefore a W tie by Lemma~\ref{lem:knots-ties}.
+Its common wide color \(C\) is near, since \(u,w\) belong to the same
+\(C\)-component. But the two N ties at \(u\) are positive and the
+neighbors labeled \(C,E\) have wide pairs \(BD,DF\), respectively.
+Together they supply the two colors \(B,F\) missing at \(u\).
+The Wide Lever (Lemma~\ref{lem:knots-wide}) forces the W sign to be
+negative, a contradiction.
+
+\emph{Colors at a tangency.}
+Discard the nested pods. At any tangency of open arcs of
+the remaining shapes, neither center color can be a color of the
+other arc. Otherwise it would occur just off the point of contact
+outside its shape, contrary to Lemma~\ref{lem:pods-confinement}.
+The two arcs together thus have at least three colors. Four are
+impossible, since none of them can belong to a blocker there.
+Consequently their noncenter colors agree.
+\end{proof}
+
+We call the remaining shapes \emph{outer shapes}, and the noncenter
+color of an arc its \emph{exterior color}. We retain the original
+partnership relation, even when one partner has been discarded.
+
+\subsection{A geometric constraint near a five-label wheel}\label{sub:pods-neighbor}
+
+For a wheel-5, two successive labels and the center color form a
+legal triple at either of the corresponding vertices. We will use
+the Pinwheel Lemma to keep the complementary triple away from the
+wheel under the following condition.
+
+\begin{definition}\label{def:pods-exposed}
+A legal triple at \(y\) is \emph{exposed} if \(y\) is not in the
+relative interior of any narrow arc whose pair belongs to the triple.
+\end{definition}
+
+\begin{lemma}[Neighbor Test]\label{lem:pods-neighbor}
+Let \(K\) be a wheel-5 of center color \(a\) and link \(01234\).
+If \(y\notin\operatorname{int}K\) has exposed legal triple \(234\),
+then \(\operatorname{dist}(y,K)\ge1\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(\operatorname{dist}(y,K)<1\). The point \(y\) cannot be a
+vertex of this wheel, since every legal triple at a vertex contains
+\(a\). Thus \(0<|p-y|<2\) for every vertex \(p\), by the diameter
+bound.
+
+\emph{The crossings force a double.}
+We show that \(y\) is double and that for every vertex \(p\) labeled
+0 or 1 whose wheel arc misses \(S(y)\), we have \(|p-y|<1\).
+Fix a vertex \(p\) of either label. It has legal triple \(a01\),
+complementary to \(234\). By the Pinwheel Lemma, each crossing of
+\(S(p)\) with \(S(y)\) lies on the wheel arc centered at \(p\) or
+on a narrow arc centered at \(y\). Indeed \(p\) is a crown, the
+triple at \(y\) is exposed, and the wheel vertex \(p\) is single.
+
+First suppose every such \(p\)
+contributes a crossing on its own wheel arc. Choose neighboring
+vertices with labels 0 and 1. Their two arcs are disjoint and
+therefore each contains just one crossing by the Boundary Test
+(Lemma~\ref{lem:wheels-tests}). For either vertex \(p\), if \(b\)
+is this crossing and \(c\) the other, then \(c-y=p-b\).
+Thus the direction from \(y\) to the other crossing is antipodal
+to the direction from \(p\) to \(b\). The two chosen arcs each
+have angular length less than one and include the directions from
+their respective centers toward each other. Those directions are
+opposite, so the two other crossings have angular separation greater
+than \(3-1-1=1\) at \(y\). They require two narrow arcs at \(y\),
+so \(y\) is double in this case.
+
+Otherwise some \(p\) has both crossings off its wheel arc. Both
+must then lie on narrow arcs centered at \(y\). Thus in either case
+\(y\) is a crown. Since no crown lies in an open boundary arc and
+\(y\) is not a wheel vertex, \(y\) lies outside \(K\).
+
+By the disk description of \(K\), some vertex is at distance
+greater than one from \(y\). By assumption \(K\) also contains a
+point at distance less than one. Both strict inequalities are
+attained in its connected interior, so \(S(y)\) meets
+\(\operatorname{int}K\).
+
+Consider any \(p\) of label 0 or 1 for which both crossings are off
+its wheel arc. Both crossings are exterior to \(K\), since
+\(S(p)\cap K\) is precisely that arc. Yet the shorter arc of \(S(y)\)
+between them meets \(\operatorname{int}K\), since it is the part
+inside the disk about \(p\). If the crossings belonged to a single
+narrow arc at \(y\), it would contain this shorter arc, meeting both
+the exterior and interior of \(K\). But every narrow arc is part
+of a shape boundary, and Lemma~\ref{lem:pods-meetings} gives
+noncrossing even for the discarded shapes. Thus the two narrow arcs
+at \(y\) are both needed. They are antipodal and shorter than one,
+so the angular separation of the crossings exceeds two. Equivalently
+\(|p-y|<1\), since the separation in radians is
+\(2\arccos(|p-y|/2)\).
+
+\emph{Propagating the comparison along the boundary.}
+Since \(y\) is exterior, its nearest point in \(K\) lies on the
+boundary, at distance less than one. Wheel isolation
+(Lemma~\ref{lem:pods-isolation}) therefore excludes \(a\) at \(y\).
+As \(y\) is double, its palette consists of \(234\) and one of
+\(0,1\). Reflecting
+the link to exchange 0 and 1 and also 2 and 4, we may take
+\(M_y=\{1,2,3,4\}\).
+
+Delete the relative interiors of the wheel arcs labeled 0.
+Each boundary step advances two places along the link, so the
+remaining strings have the following form up to reversal, with arc
+labels above the arrows between successive vertex labels.
+\[
+ 1\xrightarrow{\ 2\ }3\xrightarrow{\ 4\ }0
+  \xrightarrow{\ 1\ }2\xrightarrow{\ 3\ }4 .
+\]
+Every remaining arc shares its label with \(y\). Thus along each
+arc the distances to \(y\) cannot straddle one.
+
+At an internal vertex \(t\) the two incident arc labels form its
+wide pair. Both occur at \(y\), whereas its narrow pair contains the
+absent color \(a\). A tie to \(y\) would therefore have to be a W
+tie or a crystal tie with \(y\) the shaft, by the Tie Table
+(Lemma~\ref{lem:knots-ties}). Both are impossible for a double by
+Lemmas~\ref{lem:knots-wide} and~\ref{lem:knots-crystal}.
+Thus no internal vertex is tied to \(y\), so successive arcs have
+the same weak comparison with one throughout the string.
+
+The arc centered at any vertex \(p\) of label 1 has endpoints labeled
+0 and 2, internal vertices of a string. Neither endpoint is tied
+to \(y\), and an interior crossing would be transverse since
+\(0<|p-y|<2\), giving a forbidden straddle in color 1. Thus neither
+crossing is on this wheel arc. By the first part of the proof
+\(|p-y|<1\). Every string contains a vertex labeled 1, so all its
+vertices lie at distance at most one from \(y\). This contradicts
+the existence of a vertex at distance greater than one from \(y\).
+\end{proof}
+
+\subsection{Recurrence of the finite patterns}\label{sub:pods-recurrence}
+
+In Section~\ref{sec:pockets} we will need the same color data at
+widely separated locations. We ask for exact repetition of finite
+patterns, without prescribing the lengths or directions of their
+arcs.
+
+\begin{lemma}[Recurrence of wheels and doubles]\label{lem:pods-recurrence}
+We may take the fixed cover so that each wheel recurs arbitrarily
+far away with the same center color and cyclic sequence of labels
+and signatures, and each double recurs arbitrarily far away with
+the same signature. Here we consider all chains before discarding
+nested pods.
+\end{lemma}
+
+\begin{proof}
+We specify countably many events for recurrence as in
+Section~\ref{sub:regular-persistence}. In each rational ball we ask
+for the first vertex of an ordered wheel cycle with the prescribed
+data, or for a double of a prescribed signature. The Intrinsic Test
+(Lemma~\ref{lem:knots-intrinsic}) will let us express these events
+as analytic sets of covers, independently of the auxiliary choices
+used to build the Band. The tests need only have their stated
+geometric meanings on the covers to which the preceding arguments
+apply.
+
+Membership in a color is a closed condition on the point and the
+cover. Thus we can test palettes and multiplicities by Borel conditions.
+Use angular intervals on the real line projected modulo six. For a
+regular reading at a given angle on a unit circle, require a closed
+angular interval with rational endpoints containing the angle in
+its interior. Require the prescribed colors to be present throughout
+and all others absent. Presence throughout is closed, and absence
+on the compact interval is open. These countable tests also detect
+which regular readings occur in any given open angular interval.
+In particular we can test blockers, hence crown type and liveness, by
+the Clean Arc Rule.
+
+For each signature include a point witnessing its wide diagonal in
+the Intrinsic Test. In the first case
+we must exclude the interior of an arc carrying both diagonal colors.
+Require that there be no rational closed interval containing the given
+angle in its interior and carrying the two colors throughout, with no
+restriction on other colors. In the second case the shared diagonal
+is a blocker at both crowns, hence an interface nonedge at both.
+The tie is active by the Tie Table. The first heat rule of
+Section~\ref{sub:pipes-tokens} therefore applies. At each offset
+by one angular unit it asks whether some blocker pair at the first
+crown, disjoint from the second palette, occurs as a regular reading
+arbitrarily close to the offset angle. This is a countable
+neighborhood test. Thus all the conditions on a proposed witness
+are Borel.
+
+By Lemma~\ref{lem:knots-arcs}, the union of narrow arcs at a crown is
+the closure of the regular readings of its narrow pair. This closure
+meets a rational \emph{open} angular interval exactly when the readings
+do. Such hits determine a closed set. Include the angular endpoints
+as witnesses and compare these hits with those of one closed interval
+or of two antipodal intervals. This detects doubles
+and allows us to specify a finite knot cycle by matching endpoints
+to successive vertices in both directions. We require distinct
+knots. Since both neighbors of each knot are specified, the cycle
+exhausts its chain. For a wheel we also require each narrow pair
+to consist of the prescribed center color and the label at that
+position. The common color excludes a hairpin, so every successive
+triple forms a star and the signs are constant.
+
+These conditions on the cover and finitely many witnesses are
+Borel, and projection gives analytic events, measurable for the
+completed stationary law. There are only countably many balls and
+patterns. As in Section~\ref{sub:regular-persistence}, apply
+recurrence under translation by \((1,0)\) to all these events
+simultaneously. The tests use fixed axes and angles
+relative to the chosen centers, so a pattern in a returning frame
+is a pattern in the original cover at the translated location.
+\end{proof}

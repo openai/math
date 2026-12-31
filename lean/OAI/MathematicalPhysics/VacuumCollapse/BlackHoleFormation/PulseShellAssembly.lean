@@ -1,0 +1,8 @@
+module
+
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Pulse.Rocket.Assembly
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Pulse.AP.Scri.Packets
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Pulse.Block.Assembly
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Pulse.Redshift.RedAssembly
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.PulseKPAssembly
+public import OAI.MathematicalPhysics.VacuumCollapse.BlackHoleFormation.Assembly.Main.PulseShellEdgeAssembly

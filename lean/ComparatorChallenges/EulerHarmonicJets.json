@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.EulerHarmonicJets",
+  "solution_module": "OAI.MathematicalPhysics.Euler.WholeSpace.HarmonicJetEmission",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.Euler.WholeSpace.emit_harmonic_jets"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

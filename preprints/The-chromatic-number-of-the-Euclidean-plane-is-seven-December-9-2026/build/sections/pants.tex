@@ -1,0 +1,332 @@
+\section{Alternating contours around two holes}\label{sec:pants}
+
+Assume that there is no wheel-$5$. Choose a triple $T$ and two holes
+$D_1,D_2$ for $T$ at distance greater than $1000$, by
+Theorem~\ref{thm:modes-two-holes}. If there are wheels, use the round
+holes of radius $0.7$ with their radial angles from the proof of
+Proposition~\ref{prop:pockets-wheels}. The common exterior has two Jordan curves as
+boundary and a puncture at infinity. Truncating it along a large circle
+gives a pair of pants, hence the name \emph{pants argument}.
+
+The split into $T$ and $T^c$ will give a cover by two closed sets
+called \emph{sides}. We shall start with two disjoint loops in one
+side, one around each hole. To pass to the opposite side we shall
+surround the loops by polygonal neighborhoods whose boundaries avoid
+the current side in the common exterior. We need each new loop to
+surround just its own hole. For this we will confine each old loop to
+a compact, relatively open part of its side in the exterior on which
+the angle about the other hole has a real lift. This will let us lift
+the ordinary polar angle about the other hole throughout the polygonal
+neighborhood.
+
+Even after arbitrarily many enlargements, the loops must still cross
+a fixed path between the holes. To rule out the resulting accumulation
+we need to know how points of a loop can be distinguished from nearby
+points of the same side outside its confining set. We state the required
+comparison rule here, prove it in Section~\ref{sec:lift} and apply it
+in Section~\ref{sec:frontier}.
+
+\subsection{Coordinates and angles}\label{sub:pants-angles}
+
+In the plane of the two holes put
+\[
+   X=\mathbb R^2\setminus(D_1\cup D_2).
+\]
+For $a=1,2$ choose a basepoint $p_a$ and a closed round disk of radius
+$r_a>0$ about $p_a$ inside $D_a$.
+
+Let $g_a$ be the angle function of $D_a$, measured in turns in
+$\mathbb R/\mathbb Z$, with circular distance denoted by $d$. Fix
+$0<\eta,\delta<0.01$ such that, for $a=1,2$,
+\begin{equation}\label{eq:pants-angle}
+  x,y\in X,\quad |x-y|\le 1+3\delta
+  \quad\Longrightarrow\quad
+  d\bigl(g_a(x),g_a(y)\bigr)\le \tfrac12-\eta .
+\end{equation}
+Indeed, first choose $3\delta$ smaller than the uniform excess over one
+in the separation of points with opposite angles. On a compact region we
+then have a positive angular margin. For points going to infinity with
+bounded mutual distance the angular difference tends to zero, since the
+angles are asymptotically radial.
+
+This $\delta$ is independent of the sampling parameter in
+Section~\ref{sec:tiles}. Now give the carrier plane coordinates
+uniformly within $\varepsilon$ of its physical projection $\pi$,
+as in Section~\ref{sec:carrier}. Use these coordinates to place
+the holes, $X$ and their angle functions on the carrier. Take
+$\varepsilon<\min(\delta,r_1/10,r_2/10)$ small enough that every
+site in $\overline D_1\cup\overline D_2$ projects outside the dangerous
+set $F_T$. This is possible since the two compact closures miss
+$F_T$, a closed set, by Definition~\ref{def:pockets-hole}.
+
+For any clopen comparison $b$ of Section~\ref{sec:sanctuary} with
+tolerance at most $\delta$, a near bit between entries at sites $x,y$
+implies
+\[
+  |x-y|\le 2\varepsilon+|\pi(x)-\pi(y)|
+          \le 2\varepsilon+1+\delta .
+\]
+Here the projections are post positions of the entries. In particular
+both angular bounds in \eqref{eq:pants-angle} hold if $x,y\in X$.
+
+\subsection{The closed sides}\label{sub:pants-sides}
+
+Let $U$ be either half of the split and write $U^c$ for the other half.
+We would like to put each post token of a color in $U$ on the side
+of $U$. To see the difficulty, fix an AA step of color $i\in U$.
+For the product calculation in Section~\ref{sec:lift} we need the
+witnesses retained on this side to have at most one possible neighbor
+color in $U\setminus\{i\}$, common to all witnesses that have such a
+neighbor.
+
+By the AA Rule (Corollary~\ref{cor:surgery-aa}), a post token witnessing
+the step has no post-edge to any of its three companion colors. The
+only way both other colors of $U$ can remain available is if the
+companions are exactly $U^c$. Accordingly, \emph{flip} a post token of
+color $i\in U$ to the other side if it witnesses any AA step with
+companion set $U^c$.
+Apply this prescription to both halves. The predicate is clopen on
+tokens. Each step gives a clopen witness test against two firm tokens,
+and a witness is near one of them, so only locally finitely many steps
+enter the test, as for the light locus in Section~\ref{sec:tiles}.
+
+Call the unflipped tokens of colors in $U$ \emph{active} for $U$.
+Let $A_U$ consist of sites with at least one such entry. Define the
+\emph{side} $S_U$ by
+\[
+   S_U=A_U\ \cup\
+   \{x:\text{the palette at }x\text{ has a flipped token of a color in }U^c\}.
+\]
+The two parts are closed by closed presence and compactness of the
+tokens over bounded sets. They are disjoint, since a flipped token
+from $U^c$ has no post-edge to a color of $U$ and distinct entries at
+a site are joined by post-edges. Thus $A_U$ is clopen in $S_U$.
+The two sides cover the carrier and may overlap.
+
+We record two sources of bounded clopen subsets of $S_U$.
+\begin{enumerate}
+\item The added part $S_U\setminus A_U$ lies in the light locus.
+Fix a skeleton as in Definition~\ref{def:skeleton-map}. Since the skeleton
+misses the light locus, intersecting the added part with its open faces
+partitions it into a locally finite family of disjoint compact sets,
+called \emph{obstacles}. Indeed no limit in the added part can lie on
+the boundary of a face. Each obstacle is clopen in $S_U$ and has
+diameter less than $8$. Indeed its face has diameter less than $6$
+in the coordinates used for the skeleton
+(Proposition~\ref{prop:skeleton-map}). Passing through the physical
+plane to the present coordinates gives the bound
+$6+2(10^{-5}+\varepsilon)<8$ by Section~\ref{sec:tiles}.
+\item For any pocket of $U$ (Definition~\ref{def:pockets-pocket}),
+take the sites of $A_U$ having an active entry in that pocket.
+All active entries at such a site belong to the pocket, by the
+post-edge condition. Both membership and nonmembership in the pocket
+are closed conditions on tokens. Thus this set of sites is clopen in
+$S_U$ by closed presence. It is compact, of diameter at most
+$10+2\varepsilon<11$, by the bound on the positions in a pocket.
+\end{enumerate}
+
+We keep the carrier coordinates, the skeleton and the obstacles fixed
+throughout the construction. The comparisons used for successive
+contours may change, with tolerances tending to zero.
+
+\subsection{The initial contours}\label{sub:pants-start}
+
+An \emph{observer} in side $S_U$ about its \emph{home} hole $D_a$ is a
+simple closed curve in $S_U\cap\operatorname{int}X$ which surrounds
+$D_a$, does not surround the other hole, and misses the closed dust
+$Z$ of Lemma~\ref{lem:carrier-dust}. Avoidance of $Z$ will let us control
+comparisons along the observer.
+
+We use the following contour construction. Given a compact set $C$
+inside an open set $O$ in the carrier plane, we can find a compact
+polygonal neighborhood $N$ of $C$ inside $O$ whose boundary consists
+of disjoint simple closed polygons missing $Z$. Indeed the locally
+compact zero-dimensional space $Z$ has a compact clopen subset $F$
+containing $C\cap Z$ and contained in $O$, by a finite subcover.
+Cover $C\cup F$ by the interiors of finitely many small closed squares
+in $O\setminus(Z\setminus F)$. Choose their boundaries in general
+position, avoiding corner incidences and triple crossings. The union
+of the squares has the required boundary.
+
+Every nonempty connected subset of $\operatorname{int}N$ lies inside some
+boundary polygon. Indeed the region exterior to all the polygons is
+connected to infinity, since a path can detour around the finitely
+many disjoint outermost closed polygonal disks. This region misses
+$N$, which is bounded, and a connected set in the interior cannot
+cross any boundary polygon.
+
+For each $a$, the set $\overline D_a\cap S_T$ is covered by obstacles
+and by the clopen sets from pockets of $T$. Indeed an active entry for $T$ at
+a site in $\overline D_a$ has a position outside danger. By compactness
+a finite union $B_a$ of such sets suffices, using only sets meeting
+$\overline D_a$. Thus $B_a$ is clopen in $S_T$ and lies within $11$
+of $\overline D_a$. Since each hole has diameter at most $10$, the compact
+set $\overline D_a\cup B_a$ lies in the open disk of radius $22$
+about $p_a$. Apply the contour construction to this set inside
+\[
+    B(p_a,22)\setminus(S_T\setminus B_a).
+\]
+The two neighborhoods are disjoint. Their boundaries miss $S_T$,
+since each $B_a$ lies in the interior of its neighborhood.
+An enclosing polygon for each closed hole now gives two disjoint
+observers, both in $S_{T^c}$.
+
+\subsection{Influence zones}\label{sub:pants-influence}
+
+For an observer about $D_a$, call $g_a$ its \emph{home angle} and
+$g_{3-a}$ its \emph{other angle}. The next lemma supplies the sets to
+which we will apply the contour construction at all subsequent stages.
+Its final assertion, the Trace Rule, requires proximity only in the
+other angle. It detects a change of membership in the zone through
+comparisons on the observer itself. We will need a comparison for
+each of two colors to force two unit circles to contain the same
+continuum in Section~\ref{sec:frontier}.
+
+\begin{lemma}[Influence Lemma]\label{lem:pants-influence}
+Let $\Gamma$ be an observer in $S_U$ about $D_a$. For any
+$0<\tau\le\delta$ there exist a clopen comparison $b$ as in
+Section~\ref{sec:sanctuary} with tolerance at most $\tau$ and an
+\emph{influence zone} $\Omega$ with the following properties.
+\begin{enumerate}
+\item $\Omega$ is a compact clopen subset of $S_U\cap X$ containing
+$\Gamma$. If $\Gamma$ lies in an obstacle, take $\Omega$ to be that
+obstacle intersected with $X$.
+\item The other angle admits a continuous real lift on $\Omega$.
+\item \textup{(Trace Rule)} Let $x,y\in X$ have other angles at
+distance less than $\eta$ and suppose precisely one of $x,y$ belongs
+to $\Omega$. Suppose they have respective active entries $t_x,t_y$
+for $U$ of the same color $i$, with
+\[
+    b(t_x,f)=b(t_y,f)
+    \quad\text{for every firm post token } f \text{ of color } i .
+\]
+Then for \emph{each} $j\in U\setminus\{i\}$ some site of $\Gamma$
+has active entries of colors $i,j$ for $U$, with the entry $s$ of
+color $i$ satisfying $b(s,t_x)\ne b(s,t_y)$.
+\end{enumerate}
+\end{lemma}
+
+We prove Lemma~\ref{lem:pants-influence} in Section~\ref{sec:lift}.
+First we explain how its first two assertions give the iteration.
+
+\subsection{The outward iteration}\label{sub:pants-iteration}
+
+\begin{proposition}\label{prop:pants-iteration}
+There is a sequence of pairs of disjoint observers, one about each
+hole, with the common side alternating at successive stages. Each
+observer strictly encloses the preceding observer about its home hole.
+The comparisons and zones of Lemma~\ref{lem:pants-influence} can be
+chosen with tolerances tending to zero and with the following avoidance
+property. Every later observer in the side of a given stage misses
+\emph{both} zones of that stage.
+\end{proposition}
+
+\begin{proof}
+Start with the pair of Section~\ref{sub:pants-start}. At one stage
+write $\Gamma_1,\Gamma_2$ for the observers in $S_U$ and
+$\Omega_1,\Omega_2$ for their zones. We may use a different comparison
+for each observer.
+
+The ordinary polar angle about $p_a$ differs from $g_a$ by a function
+with a real lift on the entire closed exterior of $D_a$. Indeed the
+closed exterior is homeomorphic to $S^1\times[0,\infty)$, and the
+difference has degree zero since both angles have degree one
+on a positive circuit of the hole. Here we use the Jordan--Schoenflies
+Theorem and the lifting criterion for the circle
+covering~\cite{Moise,Hatcher}. Consequently the ordinary angle about
+$p_{3-a}$ lifts on $\Omega_a$. Any observer in $S_U$ about $D_{3-a}$
+must miss $\Omega_a$. If it met the zone, connectedness and relative
+clopenness would put the whole observer there, contradicting its winding
+number $\pm1$ about $p_{3-a}$.
+
+The zones may still meet away from the two observers. To obtain
+disjoint neighborhoods, discard their common part. The sets
+\[
+    E_1=\Omega_1\setminus\Omega_2,\qquad
+    E_2=\Omega_2\setminus\Omega_1
+\]
+are disjoint compact clopen subsets of $S_U\cap X$ with
+$\Gamma_a\subset E_a$. The polar angle about $p_{3-a}$ lifts in an
+open neighborhood of $E_a$. To see this, extend its lift from the
+compact set continuously as a real function by the Tietze Extension
+Theorem. Modulo one the extension agrees with the polar angle on
+$E_a$. In a small neighborhood missing $p_{3-a}$ we can therefore
+correct the extension by the unique short signed difference to
+the actual polar angle.
+
+Apply the contour construction to the $E_a$ in such open neighborhoods,
+taking the resulting polygonal neighborhoods $N_a$ disjoint and with
+\[
+       N_a\cap S_U\cap X=E_a\subset\operatorname{int}N_a .
+\]
+This is possible because $(S_U\cap X)\setminus E_a$ is closed in the
+plane. Choose as $\Gamma'_a$ the \emph{outermost} boundary
+polygon of $N_a$ enclosing $\Gamma_a$. This choice will keep later
+observers in $S_U$ out of the whole of $E_a$, even when several
+components of $N_a$ surround $\Gamma_a$
+(Figure~\ref{fig:pants-step}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,font=\small]
+  \foreach \s/\a in {-3.35/1,3.35/2}{
+    \begin{scope}[shift={(\s,0)}]
+      \fill[ink!6] (0,0) circle (.71);
+      \draw[ink!60] (0,0) circle (.71);
+      \node at (0,0) {$D_{\a}$};
+      \path[fill=teal!19,even odd rule]
+        (0,0) circle (1.52) (0,0) circle (.98);
+      \draw[teal!70!black,line width=1.2pt] (0,0) circle (1.23);
+      \draw[ink!55,thin] (0,.85) \foreach \k in {1,...,16}
+        { -- ({90+22.5*\k}:.85) } -- cycle;
+      \draw[ink!55,thin] (0,1.66) \foreach \k in {1,...,16}
+        { -- ({90+22.5*\k}:1.66) } -- cycle;
+    \end{scope}
+  }
+  \begin{scope}[shift={(-3.35,0)}]
+    \path[fill=teal!19,even odd rule]
+      (0,0) circle (2.21) (0,0) circle (1.94);
+    \draw[ink!55,thin] (0,1.83) \foreach \k in {1,...,16}
+      { -- ({90+22.5*\k}:1.83) } -- cycle;
+    \draw[rust,line width=1.25pt] (0,2.38) \foreach \k in {1,...,16}
+      { -- ({90+22.5*\k}:2.38) } -- cycle;
+    \node[above,rust] at (0,2.38) {$\Gamma'_1$};
+  \end{scope}
+  \begin{scope}[shift={(3.35,0)}]
+    \draw[rust,line width=1.25pt] (0,1.66) \foreach \k in {1,...,16}
+      { -- ({90+22.5*\k}:1.66) } -- cycle;
+    \node[above,rust] at (0,1.66) {$\Gamma'_2$};
+  \end{scope}
+  \fill[ink!12] (.36,0) ellipse (.75 and .39);
+  \node[font=\footnotesize] at (.36,0) {$\Omega_1\cap\Omega_2$};
+  \node[teal!70!black,below left] (old) at (-5.4,-1.9) {$\Gamma_1$};
+  \draw[teal!70!black,thin] (old.north east) -- ($(-3.35,0)+(225:1.23)$);
+  \node[teal!70!black,below right] (oldb) at (4.95,-1.3) {$\Gamma_2$};
+  \draw[teal!70!black,thin] (oldb.north west) -- ($(3.35,0)+(320:1.23)$);
+\end{tikzpicture}
+\caption{One step of the iteration. The old loops $\Gamma_1,\Gamma_2$
+are drawn in teal. The shaded annuli represent the sets $E_1,E_2$
+after the common part of the zones has been discarded. Of the polygonal
+boundaries around each set, the outermost enclosing the old loop
+becomes the new loop $\Gamma'_a$ in rust. On the left this choice
+passes beyond both annuli although $\Gamma_1$ meets only one.}
+\label{fig:pants-step}
+\end{figure}
+
+The new polygon $\Gamma'_a$ cannot enclose $p_{3-a}$, by the lift
+on $N_a$. It misses $\Gamma_{3-a}$, which lies in the other
+neighborhood, and cannot be inside that curve since it surrounds $p_a$.
+It therefore lies outside $\Gamma_{3-a}$ and encloses $\Gamma_a$.
+This puts it in $\operatorname{int}X$. Since $N_a$ meets $S_U\cap X$
+only in its interior, $\Gamma'_a$ misses $S_U$. It also misses $Z$ by construction.
+The new polygons are disjoint observers in $S_{U^c}$. Repeating the
+construction with successively smaller tolerance bounds tending to
+zero gives the sequence.
+
+Finally, let a later observer about $D_a$ be in $S_U$ again. It misses
+$\Omega_{3-a}$ by the winding argument. If it met $\Omega_a$, it
+would lie wholly in $E_a$, hence in the interior of $N_a$. Some
+boundary polygon of $N_a$ would enclose it. But the later observer
+strictly encloses $\Gamma'_a$, so that polygon would contradict the
+outermost choice of $\Gamma'_a$.
+\end{proof}

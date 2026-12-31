@@ -1,0 +1,209 @@
+\section{Certifying exclusions by monadic SAT}\label{sec:logic}
+
+To exclude a configuration, we show that it would give a model of
+a Boolean formula, then ask for a refutation under the assumptions
+describing the configuration. Only a negative answer certifies an
+exclusion. We can use other answers to suggest patterns to test.
+
+Our formulas use a small extension of Boolean satisfiability (SAT).
+For instance, we may wish to fix the colors present at a point and
+ask for several different observations on its unit circle. Each
+observation can require its own choice of a direction. We describe how
+\code{logic.py} shares the fixed data across these choices, then prove
+the guarantee for refutations by \code{solver.rs}.
+
+\subsection{Shared data and witnesses}\label{sub:logic-slots}
+
+The class \code{Logic} numbers variables by positive integers and denotes
+negation by a minus sign. Variable $1$ is forced true. In ordinary
+propositional mode all variables are global. In monadic mode
+(\code{mono}) a model has a nonempty set $I$ of \emph{slots}. Each
+slot can represent a choice such as a direction in the example above.
+A global variable has one truth value. A local variable is a unary
+predicate on $I$, hence the term \emph{monadic}. Write $w(i)$ for
+the value of a literal at $i$, suppressing $i$ for a global literal.
+There are two kinds of constraints.
+\begin{itemize}
+\item A clause, entered by \code{add}, is a disjunction of literals
+that must hold at every slot.
+\item A goal $(h,w)$, entered by \code{goal}, has a global literal $h$
+as antecedent. The goal is enabled when $h$ holds. It requires
+\[
+    h \ \Longrightarrow\ \exists i\in I\quad w(i).
+\]
+\end{itemize}
+For example, the goals $(1,w)$ and $(1,\neg w)$ can both hold for a local
+variable $w$. Their witnesses must then be distinct. The initial goal
+$(1,1)$ in monadic mode is automatic.
+
+One can always reduce a satisfiable instance to one witness slot per
+enabled goal, keeping one arbitrary slot if none is enabled. Restricting
+the model to these slots preserves every clause. Equivalently, for $q$
+goals one could make $\max(1,q)$ copies of the local variables, share the
+global variables, and impose all clauses in each copy. In copy $j$ impose
+also $\neg h_j\lor w_j$ for the $j$th goal. A disabled goal can use any
+slot, and the same slot can be copied several times. Conversely, the
+copies of a satisfying assignment give the slots of a model. The monadic
+solver avoids this replication of the clause set.
+
+\paragraph{Building formulas.}
+The operation \code{new} creates a fresh variable with the requested
+locality in monadic mode. Its priority \code{p} affects only the search.
+The operation \code{vec} creates a dictionary of membership variables
+indexed by the proposed elements of a set. The call \code{imp} makes
+its first literal imply each remaining literal. The operations \code{sub}
+and \code{apart} assert inclusion and disjointness, respectively, by
+testing each key of the first dictionary, conditional on all additional
+arguments holding.
+
+For a list of $m$ literals, \code{least} requires at least $n$ of them
+to hold, optionally under a guard. For $1\le n\le m$ this says that
+each selection of $m-n+1$ positions contains a true literal. The code
+adds the corresponding disjunctions, each with the negated guard. For
+$n\le 0$ there are no disjunctions to add, and for $n>m$ the empty
+selection forces the guard false. Applying this construction to the
+complementary literals with threshold $m-n$ gives the upper bound $n$
+in \code{most}.
+
+The operations \code{conj}, \code{dis} and \code{ge} return literals
+defining a conjunction, a disjunction and a lower bound of $n$ true entries,
+respectively. For a conjunction, the defining literal implies each factor,
+and the factors together imply the literal. The empty conjunction is $1$,
+a singleton returns its factor, and repeated lists can reuse a definition.
+Disjunction follows by negation. For \code{ge}, the new literal guards
+the lower bound $n$ and its negation guards the upper bound $n-1$.
+Each definition is local if any input literal is local and global
+otherwise. Thus every old model extends by evaluating the definition at
+each slot, with agreement across all slots whenever required.
+
+\subsection{The solver guarantee}\label{sub:logic-guarantee}
+
+Within each session the permanent input grows only by appending variables,
+clauses and goals. All literals refer to variables already allocated.
+An \code{ask} query takes a list of global literals as temporary assumptions.
+Call a clause \emph{valid} if it holds at every slot of every model of the
+permanent input so far.
+
+\begin{proposition}[Solver guarantee]\label{prop:logic-guarantee}
+In a successfully completed run as specified in
+Section~\ref{sec:verification}, suppose \code{ask} with global assumptions $A$
+returns \code{False}. Then the list \code{core} gives, up to repetitions,
+a subset $B\subseteq A$ such that the clause
+\[
+                    \bigvee_{b\in B}\neg b
+\]
+is valid. In particular no model satisfies all the assumptions. With no
+assumptions the answer certifies inconsistency of the permanent input.
+\end{proposition}
+
+\begin{proof}
+We check the part of \code{solver.rs} through the marker
+\code{END CHECKER} and its interface to \code{logic.py}. Whatever
+steps the search proposes, the checker maintains two invariants.
+Every stored clause is valid, and every literal flagged \emph{dead} is
+false at every slot of every model. Both properties persist when the
+permanent input grows, by restricting a new model to the old variables.
+
+We first verify the deductions on whole clauses. We then check that
+storage and communication preserve this interpretation.
+
+\paragraph{Permanent deductions.}
+
+An input clause is valid by definition. The routine \code{input} can
+discard it, remove duplicate literals and omit dead literals. In
+\code{compact} we may likewise discard clauses and omit dead literals
+from any retained clause.
+
+For a permanent unit deduction \code{unit} checks a stored clause in
+which every literal
+other than $p$ is dead. Thus $p$ must hold everywhere, and the checker
+can flag $\neg p$ dead. If $p$ is absent, the clause already contradicts
+the existence of a model, which also suffices.
+
+\paragraph{Checking a proposed clause.}
+The routine \code{prove} uses reverse unit propagation~\cite[Section~3]{RUP}
+with explicit hints, as in the propositional checking method
+of~\cite[Section~3]{LRAT}.
+Suppose a proposed clause $D$ is false at a slot $i$ of some model.
+Mark all literals of $D$ false, and count dead literals as marked.
+Both \code{prove} and \code{input} use fresh timestamps for temporary
+marks, with checked increment. Each hint gives a clause identifier and a
+literal $p$. The checker processes the hints in reverse list order. It
+checks that every literal of the indicated clause other than $p$ is
+marked, then marks $\neg p$. If $p$ occurs, validity of the clause forces
+$p$ true at $i$, preserving the assertion that every marked literal is
+false there. If $p$ is absent, the entire clause is already marked,
+contradicting the assumed model.
+
+There are three ways to complete the proof. In \code{Conflict} every
+literal of a stored clause is marked. In \code{Both} two complementary
+literals are marked. Either contradicts the choice of $i$.
+
+The third case, \code{Goal}, requires that \emph{every literal of $D$ be global}.
+The denial of $D$ then holds at every slot. Applying the same induction
+to every slot shows that even the marked local literals are false
+everywhere in this model. The checker requires a goal $(h,w)$ for which
+$\neg h$ and $w$ are both marked. Thus $h$ holds and no slot witnesses
+$w$, a contradiction. Falsity of $w$ at a single slot would allow a
+witness elsewhere, as in the example with goals $(1,w)$ and $(1,\neg w)$.
+In all three cases $D$ is valid and may be stored.
+
+\paragraph{Storage.}
+The internal unsigned code of a literal on variable $j$ is $2(j-1)$
+for the positive sign and $2(j-1)+1$ for the negative sign. Flipping the
+low bit negates it. The checker allows at most $2^{30}$ variables, so
+the high bit of a 32-bit literal is clear. Each clause in the storage
+array starts with a word having the high bit set and the length in the
+other 31 bits, followed by its literals. The checker bounds the length
+and starting offset by $2^{31}-1$ on insertion. A clause identifier is the
+offset of this header. The accessor checks the high bit, so even an
+arbitrary identifier, if accepted, selects a whole stored clause.
+The only permutations allowed by \code{swap} are within such a clause.
+In \code{compact} the checker bounds each new starting offset again,
+and each record has length at most that of its source, so the length
+still fits the header.
+
+\paragraph{Communication and scope of the check.}
+The supplied search accesses the checker's private state only through the
+operations just described and read-only queries. In particular, a
+permanent assignment in \code{push} goes through \code{unit}, learned
+clauses in \code{derive} go through \code{prove}, and deletion in
+\code{reduce} goes through \code{compact}. A successful refutation
+returns an identifier. The checker itself retrieves the corresponding
+clause for transmission.
+
+The two programs use buffered blocking pipes and native-endian signed
+32-bit integers. Command $0$ ends the session. Before a query, the
+client uses command $1$ for any unsent suffix of the input. It sends
+three length-prefixed lists, counting variable records (global flag and
+priority), goal pairs and integers of the clause stream, respectively.
+A zero terminates each clause. Command $2$ sends length-prefixed lists
+of assumptions and options. The reply consists of a flag, a byte count
+and that many bytes. Only the checker writes to the reply stream.
+The search sends any progress messages to standard error.
+With the flag set, the bytes are the retrieved clause converted back to signed
+literal numbers. The client negates them and checks inclusion in the
+assumptions before returning \code{False}. The invariants therefore
+give the asserted conclusion.
+\end{proof}
+
+\paragraph{Using one-sided answers.}
+The search uses conflict-driven clause learning~\cite[Sections~2.5 and~3]{GRASP}.
+It can first assign global variables and then probe for witnesses.
+Conflicts during a probe can supply universal clauses. If propagation
+under global decisions excludes every witness for an enabled goal,
+the search can propose a clause on globals by the \code{Goal} rule.
+It can also stop with a partial assignment, for instance by applying an
+activity threshold. Neither floating-point priorities nor completeness
+of search enter Proposition~\ref{prop:logic-guarantee}.
+
+A budget stop (\code{None}) and a reply of \code{True} carry no
+logical guarantee. In particular, values read with \code{val} can
+serve as suggestions. We often use them to propose a pattern and add a
+clause excluding that pattern. Suppose we add only such exclusions and
+definitions. If the resulting enumeration ends with
+\code{False} under the given assumptions, every original model under
+those assumptions, extended over the intervening definitions, must
+violate at least one added exclusion. To obtain a covering list it
+therefore suffices to show what each exclusion removes. We need never
+assume that the suggestions themselves arise from the cover.

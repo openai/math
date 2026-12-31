@@ -1,0 +1,361 @@
+\section{Index of terminology}\label{sec:index}
+\begingroup
+\fontsize{10}{11.35}\selectfont
+\setlength{\columnsep}{2em}
+\newcommand{\ixletter}[1]{\par\addvspace{.44\baselineskip}%
+  \noindent{\color{teal}\bfseries #1}\par\nobreak}
+\newcommand{\ixterm}[2]{\noindent\hangindent=1em #1,\nobreakspace#2\par}
+\newcommand{\ixloc}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\newcommand{\ixresult}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\begin{multicols}{2}
+\raggedright
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+
+\ixletter{A}
+\ixterm{AA step}{\ixresult{Corollary}{cor:surgery-aa}}
+\ixterm{Active edge}{\ixresult{Definition}{def:pipes-active}}
+\ixterm{Active token}{\ixloc{sub:pants-sides}}
+\ixterm{Air (\code{air.rs})}{\ixloc{sec:air}}
+\ixterm{Alternating walks}{\ixresult{Lemma}{lem:beams-alternating}}
+\ixterm{Amplitude $f=BX$ at a gate}{\ixloc{sub:voices-signals}}
+\ixterm{Anchor, jump or flip}{\ixloc{sub:six-anchor}, \ixloc{sub:parity-flips}}
+\ixterm{Angle, $60^\circ$ units, $d(\theta)$}{\ixloc{sub:pipes-interpolation}}
+\ixterm{Angle, home or other, in turns}{\ixloc{sub:pants-angles}, \ixloc{sub:pants-influence}}
+\ixterm{Angle, sectors in radians}{\ixloc{sec:crowns}}
+\ixterm{Annulus, sixfold point}{\ixresult{Lemma}{lem:beams-annulus}}
+\ixterm{Arc edge}{\ixresult{Lemma}{lem:surgery-conflict}}
+\ixterm{Arc law, Fan}{\ixloc{sub:fan-arc}}
+\ixterm{Arc rule, knots}{\ixresult{Lemma}{lem:knots-arc-rule}}
+\ixterm{Arm and Bow}{\ixloc{sub:air-arms}}
+\ixterm{Articulation of $E_x$}{\ixresult{Lemma}{lem:local-articulation}}
+\ixterm{Atom, Fan}{\ixloc{sub:fan-atoms}}
+\ixterm{Atom, landmark}{\ixloc{sub:harp-profiles}}
+\ixterm{Authenticator}{\ixresult{Lemma}{lem:tiles-sampling}}
+
+\ixletter{B}
+\ixterm{Backside arc}{\ixresult{Lemma}{lem:wheels-tests}}
+\ixterm{Bad and good triples}{\ixloc{sub:skeleton-shield}}
+\ixterm{Band at a sixfold point}{\ixresult{Lemma}{lem:beams-band}}
+\ixterm{Band, pure or through}{\ixresult{Lemma}{lem:tiles-constant}}
+\ixterm{Band, table invariant}{\ixresult{Definition}{def:band-invariant}}
+\ixterm{Band returned by \code{solve}}{\ixresult{Theorem}{thm:schedule-band}}
+\ixterm{\code{bandtest.rs}}{\ixloc{sub:verification-map}}
+\ixterm{Bar and Map of a Shape}{\ixloc{sub:shapes-bars}}
+\ixterm{Beam, opposite beams}{\ixresult{Lemma}{lem:local-beams}}
+\ixterm{Beam graphs $R_x,O_x$}{\ixloc{sec:beams}}
+\ixterm{Beat}{\ixloc{sub:harp-cuts}}
+\ixterm{Bins of a fan}{\ixloc{sub:fan-atoms}}
+\ixterm{Blocker, readings $G_x$}{\ixloc{sub:local-regular}}
+\ixterm{Blockers, reduction to pairs}{\ixresult{Theorem}{thm:crowns-pairs}}
+\ixterm{Book (\code{score.py}, \code{scoredata.rs})}{\ixloc{sub:book-export}}
+\ixterm{\code{book}, file digest}{\ixloc{sub:verification-run}}
+\ixterm{Bow of an Arm}{\ixloc{sub:air-arms}}
+
+\ixletter{C}
+\ixterm{Cap, far end of an Arm}{\ixloc{sub:air-wind}}
+\ixterm{Cap on a unit circle}{\ixloc{sub:ribbon-hairpin}}
+\ixterm{Carrier, sites and projection $\pi$}{\ixloc{sec:carrier}}
+\ixterm{Center and normal, skeleton}{\ixloc{sub:voices-pattern}}
+\ixterm{Center, lifted graph}{\ixloc{sub:lift-graph}}
+\ixterm{Chain of knots}{\ixresult{Lemma}{lem:knots-chain}}
+\ixterm{Charge, icon}{\ixresult{Lemma}{lem:harp-charge}}
+\ixterm{Charge, junction $\epsilon_z$}{\ixloc{sub:modes-charge}}
+\ixterm{Charge, port $X(p)$}{\ixloc{sub:voices-signals}}
+\ixterm{Checker, SAT}{\ixloc{sub:logic-guarantee}}
+\ixterm{Choir, split or joined}{\ixloc{sub:band-designations}}
+\ixterm{Chord and posting}{\ixloc{sub:shapes-chords}}
+\ixterm{Chromatic number of the plane}{\ixresult{Theorem}{thm:main}}
+\ixterm{Circulation of a face}{\ixloc{sec:sea}}
+\ixterm{Clean Arc Rule}{\ixresult{Lemma}{lem:local-clean}}
+\ixterm{Clock, end angle $E$}{\ixloc{sub:harp-clocks}}
+\ixterm{Clusters $L_\theta,R_\theta$}{\ixloc{sub:six-words}}
+\ixterm{Code, guide to the checks}{\ixloc{sub:verification-map}}
+\ixterm{Coherence, skeleton}{\ixloc{sub:voices-pattern}}
+\ixterm{\code{collect}}{\ixresult{Lemma}{lem:air-coverage}}
+\ixterm{Collars}{\ixloc{sub:carrier-collars}}
+\ixterm{Column test}{\ixresult{Lemma}{lem:rhythm-column}}
+\ixterm{Comparison $b$, clopen}{\ixresult{Lemma}{lem:sanctuary-sync}}
+\ixterm{Comparison $B$, ports}{\ixloc{sub:voices-gates}}
+\ixterm{Comparison $\nu$ with a firm token}{\ixloc{sub:surgery-tokens}}
+\ixterm{Comparison $r$, lifted vertices}{\eqref{eq:lift-bit}}
+\ixterm{Comparison, edge and face}{\ixresult{Lemma}{lem:skeleton-edge-face}}
+\ixterm{Complementary live triples}{\ixresult{Corollary}{cor:knots-complementary-live}}
+\ixterm{Conflict $\kappa(e,f)$, pre-edges}{\ixresult{Lemma}{lem:surgery-conflict}}
+\ixterm{Constant width, wheel}{\ixresult{Proposition}{prop:wheels-shape}}
+\ixterm{Contact, hard point}{\ixloc{sub:local-strokes}}
+\ixterm{Contact, near and far}{\ixloc{sub:crowns-pointing}}
+\ixterm{Context, sixfold test}{\ixloc{sub:six-context}}
+\ixterm{Coverage of squares}{\ixresult{Proposition}{prop:squares-coverage}}
+\ixterm{Crossed crowns}{\ixresult{Lemma}{lem:knots-crossed}}
+\ixterm{Crown, types $\mathrm D,\mathrm P$}{\ixloc{sec:crowns}}
+\ixterm{Crystal tie, shaft}{\ixresult{Lemma}{lem:knots-ties}}
+\ixterm{Curvature, orbit surface}{\ixloc{sub:orbit-curvature}}
+\ixterm{Cut and pose}{\ixloc{sub:harp-cuts}}
+
+\ixletter{D}
+\ixterm{Dangerous positions $F_T$}{\ixresult{Definition}{def:pockets-pocket}}
+\ixterm{Defect, product square}{\ixloc{sub:lift-square}}
+\ixterm{Degree $m(p)$, signed}{\ixloc{sub:voices-degree}}
+\ixterm{Dense directions}{\ixresult{Corollary}{cor:dense-directions}}
+\ixterm{Designations, simultaneous}{\ixresult{Definition}{def:band-invariant}}
+\ixterm{Diagonals $P_x,R_x$, outside pair $J_x$}{\ixloc{sec:knots}}
+\ixterm{Double root, hole}{\ixresult{Proposition}{prop:pockets-double}}
+\ixterm{Dust, common locus}{\ixloc{sub:local-dust}}
+\ixterm{Dust, exceptional joints}{\ixresult{Lemma}{lem:sanctuary-dust}}
+\ixterm{Dust Conflict Rule}{\ixresult{Lemma}{lem:carrier-dust}}
+\ixterm{\code{Dyads}, $A(p,q)$}{\ixloc{sub:band-designations}}
+
+\ixletter{E}
+\ixterm{Ears and root of a pod}{\ixloc{sub:pods-shapes}}
+\ixterm{Edge--Face Rule}{\ixresult{Lemma}{lem:skeleton-edge-face}}
+\ixterm{Evaluation $\operatorname{ev}_p$ on $V_g$}{\ixloc{sub:orbit-evaluations}}
+\ixterm{Exchange at a pod}{\ixresult{Lemma}{lem:surgery-exchange}}
+\ixterm{Exposed triple}{\ixresult{Definition}{def:pods-exposed}}
+
+\ixletter{F}
+\ixterm{Fan (\code{fan.py})}{\ixresult{Proposition}{prop:fan-guarantee}}
+\ixterm{Fault of a signal}{\ixloc{sub:voices-signals}}
+\ixterm{Finite obstruction}{\ixresult{Corollary}{cor:finite}}
+\ixterm{Firm token}{\ixloc{sub:surgery-tokens}}
+\ixterm{Fivefold point, exclusion}{\ixresult{Corollary}{cor:schedule-five}}
+\ixterm{Flip, parity}{\ixloc{sub:parity-flips}}
+\ixterm{Flip, post token}{\ixloc{sub:pants-sides}}
+\ixterm{Flood principle}{\ixresult{Lemma}{lem:six-flood}}
+\ixterm{Foot of a pod}{\ixresult{Lemma}{lem:pods-foot}}
+\ixterm{Fork (\code{pickfork}, \code{want})}{\ixloc{sec:schedule}}
+\ixterm{Frame, corner to preferred}{\ixloc{sub:shapes-chords}}
+\ixterm{Free choice of icons}{\ixloc{sub:harp-profiles}}
+\ixterm{Frontier, limiting}{\ixloc{sub:frontier-limit}}
+
+\ixletter{G}
+\ixterm{Gap code $d$}{\ixresult{Definition}{def:pipes-square}, \eqref{eq:harp-gap}}
+\ixterm{Gate $ij$, across and turn}{\ixloc{sub:voices-gates}}
+\ixterm{Ghost directions}{\ixloc{sub:crowns-triples}}
+\ixterm{Goal $(h,w)$, witness}{\ixloc{sub:logic-slots}}
+\ixterm{\code{Goal}, global literals}{\ixloc{sub:logic-guarantee}}
+
+\ixletter{H}
+\ixterm{Hairpin and star}{\ixloc{sub:ribbon-skips}}
+\ixterm{Harp (\code{harpnotes.rs})}{\ixloc{sec:harp}}
+\ixterm{Heat bits}{\ixloc{sub:pipes-tokens}}
+\ixterm{Hexagon, tuning}{\ixloc{sub:voices-hexagons}}
+\ixterm{Hole for $T$}{\ixresult{Definition}{def:pockets-hole}}
+\ixterm{Holes, separated}{\ixresult{Theorem}{thm:modes-two-holes}}
+
+\ixletter{I}
+\ixterm{Icon, hit}{\ixloc{sub:harp-charge}}
+\ixterm{Icosahedron $I$, antipodal labels}{\ixloc{sub:voices-pattern}}
+\ixterm{Influence zone $\Omega$}{\ixresult{Lemma}{lem:pants-influence}}
+\ixterm{Interface graph $E_x$}{\ixresult{Lemma}{lem:local-interface}}
+\ixterm{Interpolation, simultaneous}{\ixresult{Lemma}{lem:pipes-interpolation}}
+
+\ixletter{J}
+\ixterm{Joint, exceptional}{\ixloc{sec:sanctuary}}
+\ixterm{Joint word $W_X$, jumps $W_X^\pm$}{\ixloc{sub:pipes-interpolation}}
+\ixterm{Jump, pre-edge}{\ixresult{Lemma}{lem:surgery-conflict}}
+\ixterm{Jump, sixfold model}{\ixloc{sub:six-words}}
+\ixterm{Junction system}{\ixresult{Lemma}{lem:tiles-pure}}
+
+\ixletter{K}
+\ixterm{Kings (\code{lady.py})}{\ixresult{Lemma}{lem:queen-kings}}
+\ixterm{Knot, single and double crowns}{\ixresult{Lemma}{lem:knots-chain}}
+\ixterm{\code{knots.rs}, tie tests}{\ixresult{Lemma}{lem:knots-ties}}
+
+\ixletter{L}
+\ixterm{Label and Staff, angular}{\ixloc{sec:sheets}}
+\ixterm{Label, skeleton}{\ixresult{Definition}{def:skeleton-map}}
+\ixterm{Label, wheel}{\ixloc{sub:wheels-labels}}
+\ixterm{Landmark and location}{\ixresult{Definition}{def:harp-profile}}
+\ixterm{Lane}{\ixloc{sub:harp-profiles}}
+\ixterm{Legal pair and triple}{\ixresult{Lemma}{lem:knots-arc-rule}}
+\ixterm{Lift of the other angle}{\ixloc{sub:lift-graph}}
+\ixterm{Light locus}{\ixresult{Definition}{def:tiles-stamp}}
+\ixterm{Link, Choir layer}{\ixloc{sub:band-designations}}
+\ixterm{Link, intersecting tiles}{\ixresult{Lemma}{lem:sea-link}}
+\ixterm{Link, wheel}{\ixresult{Theorem}{thm:wheels-labels}}
+\ixterm{Links, joining (\code{tie})}{\ixresult{Lemma}{lem:chordal-tie}}
+\ixterm{Live pairs, graph}{\ixresult{Lemma}{lem:local-live-graph}}
+\ixterm{Live subset of a palette}{\ixresult{Definition}{def:local-live}}
+\ixterm{Live Voice}{\ixloc{sub:band-press}}
+\ixterm{Local finiteness of crowns}{\ixresult{Lemma}{lem:crowns-finiteness}}
+
+\ixletter{M}
+\ixterm{Majority of three disks}{\ixloc{sub:modes-angle}}
+\ixterm{Map of a Bar}{\ixloc{sub:shapes-bars}}
+\ixterm{Mark of a profile}{\ixloc{sec:sheets}}
+\ixterm{Mass, signed}{\ixresult{Lemma}{lem:orbit-mass}}
+\ixterm{Mesh, formal steps}{\ixloc{sub:fan-mesh}}
+\ixterm{Mode, probe response}{\ixloc{sub:modes-profiles}}
+\ixterm{Monadic SAT, witness slots}{\ixloc{sub:logic-slots}}
+\ixterm{Monochromatic incidence $p_Q$}{\eqref{eq:consequences-defects}}
+\ixterm{Multiplicity $m(x)$, palette}{\ixloc{sub:local-straddling}}
+\ixterm{Multiplicity $k$, wheel center}{\ixloc{sub:voices-pattern}}
+
+\ixletter{N}
+\ixterm{Narrow arc, length $\ell_x$}{\ixresult{Lemma}{lem:knots-arcs}}
+\ixterm{Narrow tie, tip}{\ixresult{Lemma}{lem:knots-ties}}
+\ixterm{Near bit, knots}{\ixloc{sub:ribbon-skips}}
+\ixterm{Near bit $\nu(s,t)$}{\ixloc{sub:surgery-tokens}}
+\ixterm{Neighbor Test, wheel-$5$}{\ixresult{Lemma}{lem:pods-neighbor}}
+\ixterm{Node types $\mathrm D,\mathrm P,\mathrm T,\mathrm S$}{\ixloc{sub:pipes-nodes}}
+\ixterm{Normal $N_j$, crown}{\ixloc{sub:harp-cuts}}
+\ixterm{Note of a Track}{\ixloc{sub:sweep-data}}
+
+\ixletter{O}
+\ixterm{Observer $\Gamma$}{\ixloc{sub:pants-start}}
+\ixterm{Obstacle}{\ixloc{sub:pants-sides}}
+\ixterm{Occurrence $(p,d,q)$}{\ixloc{sub:band-designations}}
+\ixterm{Opposite spokes}{\ixresult{Lemma}{lem:surgery-post}, \ixresult{Lemma}{lem:lift-square}}
+\ixterm{Orbit of an evaluation}{\ixloc{sub:orbit-evaluations}}
+\ixterm{Ordinary map of stamps}{\ixresult{Lemma}{lem:tiles-sampling}}
+\ixterm{Outward iteration}{\ixresult{Proposition}{prop:pants-iteration}}
+\ixterm{Oval}{\ixresult{Lemma}{lem:air-oval}}
+
+\ixletter{P}
+\ixterm{Page of Worlds}{\ixloc{sec:worlds}}
+\ixterm{Palette $M(x)=M_x$}{\ixloc{sub:local-straddling}}
+\ixterm{Pants argument}{\ixloc{sec:pants}}
+\ixterm{Parity (\code{pre.py})}{\ixresult{Theorem}{thm:parity-classification}}
+\ixterm{Performance, serial or parallel}{\ixloc{sec:rhythm}}
+\ixterm{Persistence Principle}{\ixresult{Proposition}{prop:regular-persistence}}
+\ixterm{Phase, angular, modulo $1$}{\ixloc{sub:pipes-interpolation}}
+\ixterm{Phase, mesh, modulo $h$}{\ixloc{sub:fan-mesh}}
+\ixterm{Phase comparison $\kappa$}{\ixloc{sec:rhythm}}
+\ixterm{Pinning a seam}{\ixresult{Corollary}{cor:crowns-pinning}}
+\ixterm{Pinwheel}{\ixresult{Lemma}{lem:knots-pinwheel}}
+\ixterm{Pipe, active or quiet}{\ixloc{sub:pipes-nodes}}
+\ixterm{Pipe census (\code{parts.py}, \code{spines})}{\ixresult{Lemma}{lem:squares-census}}
+\ixterm{Pivot and spine view}{\ixloc{sub:book-export}}
+\ixterm{Pocket}{\ixresult{Definition}{def:pockets-pocket}}
+\ixterm{Pod and partner}{\ixloc{sub:pods-shapes}}
+\ixterm{Pointed color}{\ixloc{sub:crowns-pointing}}
+\ixterm{Polishing (\code{polish.py})}{\ixloc{sub:squares-polish}}
+\ixterm{Port $(i_r,g_r)$, Band}{\ixloc{sub:band-projection}}
+\ixterm{Port at a gate}{\ixloc{sub:voices-gates}}
+\ixterm{Portal, four shared colors}{\ixresult{Lemma}{lem:knots-ties}}
+\ixterm{Positions, low and high}{\ixloc{sub:surgery-positions}}
+\ixterm{Post-edge and post token}{\ixloc{sub:surgery-post}}
+\ixterm{Posting of a Chord}{\ixloc{sub:shapes-chords}}
+\ixterm{Preferred coordinates}{\ixloc{sec:worlds}}
+\ixterm{Probe, beam geometry}{\ixresult{Lemma}{lem:beams-probe}}
+\ixterm{Probe, junction responses}{\ixloc{sub:modes-charge}}
+\ixterm{Product increments}{\ixloc{sub:lift-square}}
+\ixterm{Profile, crown}{\ixresult{Definition}{def:harp-profile}}
+\ixterm{Profile, responses}{\ixloc{sub:modes-profiles}}
+\ixterm{Protected walk}{\ixresult{Lemma}{lem:lift-walk}}
+\ixterm{\code{Pulse} graph}{\ixloc{sec:rhythm}}
+
+\ixletter{Q}
+\ixterm{Queen (\code{lady.py})}{\ixresult{Lemma}{lem:queen-queen}}
+\ixterm{Quiet ties (\code{unit.py})}{\ixresult{Lemma}{lem:knots-quiet}}
+
+\ixletter{R}
+\ixterm{Rail and sample}{\ixloc{sub:fan-mesh}}
+\ixterm{Ray $(d,q_0,q_1)$}{\ixloc{sub:book-rays}}
+\ixterm{Ray support, warrants and asks}{\ixloc{sub:chordal-ac}}
+\ixterm{Reach, post tokens}{\ixresult{Lemma}{lem:surgery-reach}}
+\ixterm{Reached corner}{\ixresult{Definition}{def:pipes-square}}
+\ixterm{Recurrence, cover}{\ixloc{sub:regular-persistence}}
+\ixterm{Recurrence, wheels and doubles}{\ixresult{Lemma}{lem:pods-recurrence}}
+\ixterm{Regal model (\code{regal.py})}{\ixloc{sub:squares-regal}}
+\ixterm{Regular arc and reading}{\ixloc{sub:local-regular}}
+\ixterm{Regular cover $(H_i)$}{\ixresult{Definition}{def:regular-cover}}
+\ixterm{\code{Relation}, support of a signal}{\ixloc{sec:rhythm}}
+\ixterm{Rhythm (\code{rhythm.rs})}{\ixloc{sec:rhythm}}
+\ixterm{Ribbon (\code{ribbon.py})}{\ixresult{Theorem}{thm:ribbon-main}}
+\ixterm{Ride and switch}{\ixloc{sub:lift-graph}}
+
+\ixletter{S}
+\ixterm{Sampling the carrier}{\ixresult{Lemma}{lem:tiles-sampling}}
+\ixterm{Sanctuary}{\ixresult{Lemma}{lem:sanctuary-sync}}
+\ixterm{SAT (\code{logic.py}, \code{solver.rs})}{\ixresult{Proposition}{prop:logic-guarantee}}
+\ixterm{Scope, square sweep}{\ixloc{sec:scope}}
+\ixterm{Sea, islands and tracks}{\ixloc{sec:sea}}
+\ixterm{Seam of a crown}{\ixloc{sub:crowns-seams}}
+\ixterm{Sectors at a crown}{\ixresult{Theorem}{thm:crowns-sectors}}
+\ixterm{Seed, survival in the skeleton}{\ixresult{Lemma}{lem:skeleton-seed}}
+\ixterm{Sending a voice}{\ixloc{sub:voices-sending}}
+\ixterm{Shape, square constraints}{\ixloc{sub:shapes-bars}}
+\ixterm{Shapes, meetings in the plane}{\ixresult{Lemma}{lem:pods-meetings}}
+\ixterm{Sheet, carrying a crown}{\ixresult{Definition}{def:sheets-carry}}
+\ixterm{Shield Rule}{\ixresult{Lemma}{lem:skeleton-shield}}
+\ixterm{Shot, square sweep}{\ixloc{sub:scope-shots}}
+\ixterm{Side $S_U$}{\ixloc{sub:pants-sides}}
+\ixterm{Signal, angle alphabet}{\ixloc{sec:rhythm}}
+\ixterm{Signal, gate}{\ixloc{sub:voices-signals}}
+\ixterm{Signature, crown $\sigma_x$}{\ixloc{sec:knots}}
+\ixterm{Signature, node}{\ixloc{sub:pipes-nodes}}
+\ixterm{Signs along a chain}{\ixresult{Theorem}{thm:ribbon-main}}
+\ixterm{Site, tidy}{\ixloc{sub:carrier-properties}}
+\ixterm{Sixfold point (\code{sixfold.py})}{\ixresult{Theorem}{thm:six-sixfold}}
+\ixterm{Skeleton, defining system}{\ixresult{Definition}{def:skeleton-map}}
+\ixterm{Skip comparison}{\ixloc{sub:ribbon-skips}}
+\ixterm{Slot, angular}{\ixloc{sub:harp-clocks}}
+\ixterm{Slot, witness}{\ixloc{sub:logic-slots}}
+\ixterm{Solver guarantee}{\ixresult{Proposition}{prop:logic-guarantee}}
+\ixterm{Source invariant}{\ixresult{Definition}{def:book-source}}
+\ixterm{Spindle tests}{\ixresult{Lemma}{lem:surgery-spindle}}
+\ixterm{Spine and pivot}{\ixloc{sub:book-export}}
+\ixterm{Square, geometric record}{\ixresult{Definition}{def:pipes-square}}
+\ixterm{Square enumeration (\code{squares.py})}{\ixloc{sub:squares-records}}
+\ixterm{Square Rule, lifted walks}{\ixresult{Lemma}{lem:lift-square}}
+\ixterm{Staff, angular}{\ixloc{sec:sheets}}
+\ixterm{Stage and layers}{\ixloc{sub:band-designations}}
+\ixterm{Stamp of a post token}{\ixresult{Definition}{def:tiles-stamp}}
+\ixterm{Straddle Rule}{\ixresult{Lemma}{lem:local-straddle}}
+\ixterm{Stroke Rule}{\ixresult{Lemma}{lem:local-stroke}}
+\ixterm{Support minimization}{\ixloc{sub:regular-minimize}}
+\ixterm{Surface of the orbit}{\ixloc{sub:orbit-surface}, \ixresult{Proposition}{prop:orbit-size}}
+\ixterm{Swap}{\ixloc{sub:pipes-tokens}}
+\ixterm{Sweep, Track and Notes}{\ixloc{sub:sweep-data}}
+\ixterm{Synchronization, jumps}{\ixresult{Lemma}{lem:pipes-interpolation}}
+\ixterm{Synchronization, tokens}{\ixresult{Lemma}{lem:sanctuary-sync}}
+
+\ixletter{T}
+\ixterm{Tame, through and solid colors}{\ixloc{sec:beams}}
+\ixterm{Tangent and through tangent}{\ixloc{sec:beams}}
+\ixterm{Telescope}{\ixloc{sub:scope-telescope}}
+\ixterm{Through graph}{\ixloc{sub:skeleton-map}}
+\ixterm{Tie, narrow, crystal or wide}{\ixresult{Lemma}{lem:knots-ties}}
+\ixterm{Tile, heavy tile}{\ixresult{Lemma}{lem:tiles-heavy}}
+\ixterm{Tiling, forbidden interval}{\ixresult{Proposition}{prop:tiling}}
+\ixterm{Tiling, products}{\ixresult{Corollary}{cor:tiling-products}}
+\ixterm{Token, angular payment}{\ixloc{sub:pipes-tokens}}
+\ixterm{Token, color component}{\ixloc{sub:surgery-tokens}}
+\ixterm{Trace Rule}{\ixresult{Lemma}{lem:pants-influence}}
+\ixterm{Track in a Sweep}{\ixloc{sub:sweep-data}}
+\ixterm{Trajectory, angular}{\ixloc{sub:harp-clocks}}
+\ixterm{Transfer of colorability}{\ixresult{Theorem}{thm:regular-transfer}}
+\ixterm{Trunk of a plane map}{\ixresult{Lemma}{lem:skeleton-trunk}}
+
+\ixletter{U}
+\ixterm{Unit circle $S(x)$}{\ixloc{sub:local-straddling}}
+
+\ixletter{V}
+\ixterm{Verification (\code{verify.sh})}{\ixloc{sub:verification-run}}
+\ixterm{Virtual edge}{\ixresult{Lemma}{lem:surgery-post}}
+\ixterm{Visibility}{\ixresult{Lemma}{lem:air-visibility}}
+\ixterm{Voice, Band node}{\ixloc{sec:band}}
+\ixterm{Voice, icosahedral gate}{\ixresult{Definition}{def:voices}}
+\ixterm{Voice transport}{\ixresult{Theorem}{thm:voices}}
+\ixterm{Votes of square assignments}{\ixloc{sub:shapes-voting}}
+
+\ixletter{W}
+\ixterm{Weak measurable coloring}{\ixloc{sec:regular}}
+\ixterm{Wheel-$3$ and wheel-$5$}{\ixresult{Theorem}{thm:wheels-labels}}
+\ixterm{Wheel test, sixfold model}{\ixresult{Lemma}{lem:six-wheel}}
+\ixterm{Wind, far ends of Arms}{\ixresult{Lemma}{lem:air-wind}}
+\ixterm{Winding test}{\ixresult{Lemma}{lem:lift-winding}}
+\ixterm{Witness of an exchange}{\ixresult{Lemma}{lem:surgery-exchange}}
+\ixterm{World}{\ixloc{sec:worlds}}
+\ixterm{Wound face}{\ixresult{Theorem}{thm:sea-wound}}
+
+\ixletter{X}
+\ixterm{XOR patterns of a pod}{\ixresult{Lemma}{lem:pods-chambers}}
+
+\ixletter{Z}
+\ixterm{Zone, influence}{\ixresult{Lemma}{lem:pants-influence}}
+\ixterm{Zone, Sweep}{\ixloc{sub:sweep-data}}
+\end{multicols}
+\endgroup

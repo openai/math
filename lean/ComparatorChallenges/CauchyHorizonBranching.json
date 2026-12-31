@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.CauchyHorizonBranching",
+  "solution_module": "OAI.MathematicalPhysics.VacuumCollapse.CosmicCensorship.CauchyHorizonBranching",
+  "theorem_names": [
+    "OAI.MathematicalPhysics.VacuumCollapse.CosmicCensorship.fullyVisibleBranching",
+    "OAI.MathematicalPhysics.VacuumCollapse.SmoothBranching.branchingThroughCreases"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

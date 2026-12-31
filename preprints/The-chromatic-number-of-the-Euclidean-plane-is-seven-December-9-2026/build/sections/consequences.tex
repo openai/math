@@ -1,0 +1,123 @@
+\section{A finite obstruction and density bounds}\label{sec:consequences}
+
+The unrestricted lower bound in Theorem~\ref{thm:main} has a finite
+witness. Averaging its copies gives uniform bounds on how much of a
+large square can be properly colored with six colors and how frequently
+a full six-coloring must produce monochromatic unit edges. The area
+and frequency bounds concern measurable colorings.
+
+\begin{corollary}\label{cor:finite}
+Some finite set of points in the plane has a unit-distance graph of
+chromatic number seven.
+\end{corollary}
+
+\begin{proof}
+Apply the de Bruijn--Erd\H{o}s Compactness Theorem~\cite{dBE}.
+Indeed, in the compact product $\{1,\ldots,6\}^{\mathbb R^2}$ each
+unit edge imposes the closed condition that its endpoints differ in color.
+By Theorem~\ref{thm:main} the intersection is empty, so finitely many
+conditions already have empty intersection. Their endpoints require
+at least seven colors, and the tiling of Section~\ref{sec:tiling}
+supplies seven.
+\end{proof}
+
+This argument gives no explicit witness or upper bound on its size.
+Fix any such set $F$ in a disk of radius $R$ about the origin.
+Write $n$ and $m$ for its numbers of vertices and unit edges. Let $a$
+be the minimum number of vertices whose deletion permits a proper
+six-coloring, and $b$ the minimum number of monochromatic edges in a
+full six-coloring of $F$. Both are positive. The resulting density
+bounds are uniform but depend on the unknown witness $F$.
+
+We use the method of averaging over copies of a finite
+graph~\cite{Bourgeat,GwynStavrianos}, as in the five-color bound
+of~\cite[Corollary~1.5]{Transfer}. Let $c$ be a measurable partial
+six-coloring of the plane, using $0$ for uncolored points. In a square
+$Q$ of side $L>2R$, let $h_Q$ be the uncolored area fraction. Choose
+$x$ uniformly in $Q$ and $u$ independently with normalized arc length
+on the unit circle. Put
+\[
+ p_Q=\mathbb P\bigl(x+u\in Q,\ c(x)=c(x+u)\ne0\bigr).
+\]
+We may use Borel representatives since each endpoint has an absolutely
+continuous distribution. For every such square,
+\begin{equation}\label{eq:consequences-defects}
+ \begin{aligned}
+ n h_Q + m p_Q &\ge a\left(1-\frac{2R}{L}\right)^2
+     &&\text{for every partial coloring},\\
+ m p_Q &\ge b\left(1-\frac{2R}{L}\right)^2
+     &&\text{for every full coloring}.
+ \end{aligned}
+\end{equation}
+
+To see this, rotate $F$ uniformly about the origin and then translate
+by an independent uniform vector in the concentric square parallel to $Q$ of side
+$L-2R$. The copy lies in $Q$. Count each uncolored vertex and each
+edge whose endpoints have the same nonzero label. The total is at
+least $a$, since deleting the counted vertices and one endpoint of
+each counted edge leaves a proper six-coloring. The minimum count on
+$F$ is exactly $a$, attained by leaving a smallest deletion set
+uncolored and properly coloring the remainder. For a full coloring
+the edge count alone is at least $b$.
+
+For a fixed rotation, each vertex is uniform on a subsquare of $Q$
+of area $(L-2R)^2$. Enlarging the domain of integration to $Q$ bounds
+its probability of being uncolored by $L^2 h_Q/(L-2R)^2$.
+Orient each edge once and make the same enlargement for its initial
+point, retaining the condition that the other endpoint lie in $Q$.
+Averaging over the rotation now gives a uniform direction, so the
+probability that this edge is counted is at most
+$L^2 p_Q/(L-2R)^2$. Summing proves~\eqref{eq:consequences-defects}.
+
+Consequently $p_Q\ge b/m-o(1)$ for full six-colorings, while
+$h_Q\ge a/n-o(1)$ for proper partial six-colorings. As $L\to\infty$
+the errors tend to zero uniformly in the coloring and in the location
+and orientation of $Q$.
+The total measure of monochromatic unit edges in Theorem~\ref{thm:main}
+is therefore infinite, since pairs with both endpoints in $Q$ alone
+contribute $L^2p_Q$.
+
+In every weak measurable seven-coloring each color
+occupies at least the fraction $(a/n)(1-2R/L)^2$ of every such square.
+Indeed, erasing that color gives $p_Q=0$ since almost every unit
+edge originally had distinct endpoint colors. Even without measurability,
+in every proper seven-coloring each color occurs at least $a$ times
+on every congruent copy of $F$, by the same deletion argument.
+
+For a measurable coloring we can pass from the average over directions
+to a statement about a whole arc of directions. This gives the exact
+measurable answer in Payne's example from Section~\ref{sec:history}.
+
+\begin{corollary}\label{cor:dense-directions}
+Let $D$ be any dense subset of the unit circle. The graph on
+$\mathbb R^2$ with edges $\{x,x+u\}$ for $u\in D$ has measurable
+chromatic number seven. For $D=S^1\cap\mathbb Q^2$ its unrestricted
+chromatic number is two.
+\end{corollary}
+
+\begin{proof}
+Fix a square $Q$ of side $L>2R$. Given a full measurable
+six-coloring, let $f_i$ be the indicator of
+color $i$ inside $Q$, extended by zero off $Q$. The function
+\[
+  u\longmapsto \frac{1}{L^2}\sum_{i=1}^6
+       \int_{\mathbb R^2} f_i(x) f_i(x+u)\,dx
+\]
+is continuous since the $f_i$ are bounded and translations are
+continuous in $L^1$. Its average
+on the unit circle is $p_Q>0$ by~\eqref{eq:consequences-defects}.
+It is therefore positive throughout some open arc, which meets $D$.
+The Borel tiling supplies the upper bound.
+
+For Payne's rational example~\cite[Propositions~1 and~2]{Payne},
+density follows by taking rational $z$ in the parametrization
+$((1-z^2)/(1+z^2),2z/(1+z^2))$. Let $A$ be the ring of rationals
+with odd denominator. Write a rational unit vector as $(r/s,t/s)$
+in lowest common terms. Since $r^2+t^2=s^2$, reduction modulo four
+shows that $s$ is odd and exactly one of $r,t$ is odd. Thus every
+edge stays in a coset of $A^2$. Choose an origin in each coset and
+color by the sum of the two coordinates relative to that origin,
+reduced modulo two. This reduction is well defined since every odd
+denominator reduces to one. Every edge changes the sum by one modulo
+two.
+\end{proof}

@@ -1,5 +1,9 @@
-import OAI.Analysis.PlaneSpectrum.Characters
-import OAI.Analysis.PlaneSpectrum.InvariantMean
+module
+
+public import OAI.Analysis.PlaneSpectrum.Characters
+public import OAI.Analysis.PlaneSpectrum.InvariantMean
+
+@[expose] public section
 
 namespace OAI
 
@@ -274,7 +278,7 @@ theorem wild_line_average_zero (ν : Measure D) [IsProbabilityMeasure ν]
     (φ : ℝ → ℝ) (hc : UniformContinuous φ) {N : ℕ} {B : ℝ}
     (hs : ∀ t : ℝ, (N : ℝ) < |t| → φ t = 0)
     (hb : ∀ t, |φ t| ≤ B) :
-    InvariantMean.integralComplex
+    InvariantMean.integralComplex (B := B)
       (fun t : F => (φ t : ℂ) * lineFourier ν a t)
       (fun t ht => by rw [hs t ht, Complex.ofReal_zero, zero_mul])
       (fun t => by

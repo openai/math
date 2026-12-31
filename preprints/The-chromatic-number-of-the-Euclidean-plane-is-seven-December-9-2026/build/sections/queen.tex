@@ -1,0 +1,254 @@
+\section{Unit neighbors and complementary live triples}\label{sec:queen}
+
+Suppose two points of multiplicity at most four carry complementary
+live triples and their unit circles cross. We will show that the
+crossings are crowns and that all four sides of the resulting rhombus
+are active. We shall use this implication twice, first to restrict
+the square table in Section~\ref{sec:book} and later to prove that
+points carrying complementary live triples must be at least two units
+apart (Corollary~\ref{cor:knots-complementary-live}).
+
+The first step is to exclude a particular pair of unit neighbors of
+type~$\mathrm S$.
+
+We use the tests in \code{lady.py}. Each call to \code{contradict} checks
+that \code{ask} returns \code{False} with no assumptions. Thus each such
+formula is unsatisfiable by Proposition~\ref{prop:logic-guarantee} and
+the computation in Section~\ref{sec:verification}.
+By Proposition~\ref{prop:squares-regal}, we may form a static mesh from
+any finite list of distinct phases in cyclic order, taking the samples of
+Section~\ref{sec:pipes}. In particular we may first interpolate, then select
+several jumps of the resulting path and test their samples together.
+The mesh need not contain the intervening jumps, and distinct formal positions
+may represent the same point. By default, \code{mesh(h)} uses \code{regal}
+with $h$ phases and two stars, at the origin and one unit away in
+direction~$0$. For the first test we use its moving version, \code{idle},
+with the \code{wave} constraints of Lemma~\ref{lem:squares-wave}.
+
+\subsection{Two points with the same remaining pair}
+
+At a point $v$ of type~$\mathrm S$, write $K_v$ for the pair of colors
+left in $M_v$ after removing its unique blocker. In the geometric
+assignment, \code{K(v,p)} says that $v$ has type~$\mathrm S$ and
+$K_v=p$. Indeed, it requires
+$p\subseteq M_v$, that $v$ is not a crown, and that a blocker pair at $v$
+is disjoint from $p$. This forces multiplicity at least four, and among
+noncrowns only type~$\mathrm S$ can have that multiplicity.
+
+\begin{lemma}[Kings]\label{lem:queen-kings}
+If $x$ and $y$ are points of type~$\mathrm S$ at unit distance, then $K_x\ne K_y$.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. Relabel so that the blocker at $x$ is $AB$ and
+$K_x=K_y=CD$. Take angle $0$ in the direction from $x$ to $y$.
+We follow the four tests in \code{kings}. The first two constrain
+the positions of the blocker letters in the sampled words. We shall
+encode these positions by a mask. Even when the mask stays the same,
+the singleton letters may change. The last two tests force particular
+changes on a single joint interpolation and then rule them out.
+
+\paragraph{The initial words.}
+Write $L_v^-(\theta)=\ell_v(\theta)$ and $L_v^+(\theta)=r_v(\theta)$
+for the left and right letters at angle $\theta$ on $S(v)$.
+For $\varepsilon\in\{-,+\}$ set
+\[
+ \mu^\varepsilon(\theta)=
+ \sum_{\substack{0\le j\le5\\L_x^\varepsilon(\theta+j)=AB}}2^j .
+\]
+These masks record \emph{slots} within a word. In \code{mask} it suffices
+to test membership of $A$, since the only possible letters at $x$ are
+$AB,E,F$ by the Clean Arc Rule. The condition \code{head(f,m)} specifies
+the signatures $(AB,CD)$ and $(EF,CD)$ at $x,y$, respectively, and
+$\mu^-(0)=\mu^+(0)=m$.
+
+The first test fixes the phase of the direction $xy$ and lets a second
+phase vary in $(0,1)$, using \code{idle} with stars at $x,y$. It imposes
+the signature of $x$ and $K_y=CD$, and excludes both heads $36$ and $18$.
+All these conditions concern fixed data. If both heads failed, the
+assignments over all choices of the varying phase would give a model,
+contrary to the test. Thus the blocker at $y$ is $EF$. We may take the
+head to be $36$ by reflection, which interchanges the sample sides and
+sends the slots $\{1,4\}$ of mask $18$ to the slots $\{5,2\}$ of mask $36$.
+
+At \emph{every} angle the two centers now give the same masks if we count
+$AB$ at $x$ and $EF$ at $y$. Indeed, the possible letters at $y$ are
+$EF,A,B$. The samples in the same direction and on the same side at the
+two centers are disjoint by the unit translation comparison of
+Section~\ref{sec:fan}. Thus $AB$ at $x$ leaves only $EF$ available
+at $y$, and $EF$ at $y$ leaves only $AB$ at $x$.
+
+\paragraph{Two bits.}
+To distinguish the singleton letters we watch one slot at $x$ and
+the opposite slot at $y$. Define $\beta^\varepsilon(\theta)=(\beta_0^\varepsilon(\theta),
+\beta_1^\varepsilon(\theta))$ by
+\[
+ \beta_0^\varepsilon(\theta)=
+ \mathbf{1}_{\{L_x^\varepsilon(\theta)=F\}},\qquad
+ \beta_1^\varepsilon(\theta)=
+ \mathbf{1}_{\{L_y^\varepsilon(\theta+3)=B\}} .
+\]
+Slots $0$ and $3$ are absent from $36$. Hence the two letters tested
+at $0$ on the left are singletons. Exchanging $E,F$ and $A,B$
+independently as necessary gives $\beta^-(0)=(1,1)$.
+Together with head $36$ this is the normalization \code{split}.
+
+One further symmetry preserves the normalization. Interchange $x,y$,
+add $3$ to the reference direction, and exchange $A$ with $E$ and $B$
+with $F$. This interchanges the two bits and rotates each mask by three
+slots, fixing the masks $36,0,18$.
+
+\paragraph{The sequence of masks.}
+Apply Lemma~\ref{lem:pipes-interpolation} jointly at $x,y$ from $0$ to $1$.
+At each interpolation angle $\theta$ use the slots $\theta+j$ in order
+of $j$. Thus the path starts with $\mu^+(0)=36$ and ends with
+$\mu^-(1)=18$, since at $1$ the new slot $j$ is the old slot $j+1$
+modulo six.
+
+The second test uses a static mesh with phases $0,\theta$, for any one
+interior jump at $\theta$. Put $D_0=\{1,2,8,9,10,16,17\}$, the set
+\code{sink} in the code. The test asks for a violation of one of five
+restrictions. The first four give the possible destinations of a jump
+according to its starting mask.
+\[
+\begin{array}{c|cccc}
+ \mu^-(\theta) & 36 & 0 & 18 & \text{in }D_0\\ \hline
+ \text{allowed }\mu^+(\theta)
+ & \{36,0\} & \{0,18\}\cup D_0 & \{18\} & D_0
+\end{array}
+\]
+The fifth restriction rules out a jump $0\to0$ with
+$\beta^-(\theta)\ne\beta^+(\theta)$, where \code{eq} tests equality
+of the two bits coordinatewise. The test excludes all five violations at every interior jump.
+It gives no restriction on jumps starting outside the displayed
+classes, but we will never have to consider such a jump.
+
+Consecutive jumps are linked by equality of the intervening words. Starting
+at $36$ we can therefore reach only the entries listed in the table.
+Once in $D_0$ we could never reach $18$. After deleting repetitions,
+the mask path is consequently
+\[
+             36 \xrightarrow{\ b\ } 0 \xrightarrow{\ a\ } 18 ,
+             \qquad 0<b<a<1 .
+\]
+Between $b$ and $a$ the interpolated word has no blocker letter. All intervening
+$0\to0$ jumps preserve both bits, so
+$\beta^+(b)=\beta^-(a)$. These two jumps and this equality give precisely
+the conditions in \code{waves}.
+
+\paragraph{Two further jumps.}
+For bit $j\in\{0,1\}$ the condition \code{clash} means
+\[
+ \beta_j^+(0)=0,\qquad \beta_j^-(b)=1,\qquad
+ \beta_j^+(a-1)=0 .
+\]
+In the mesh with phases $0,b,a$, the third test imposes \code{waves}
+and forbids both clashes. Its unsatisfiability forces a clash on at
+least one bit. The symmetry interchanging the centers fixes all three
+masks on this path and preserves \code{waves}, so we may take $j=0$. Recall also that
+$\beta_0^-(0)=1$.
+
+These values force two changes from $0$ to $1$ on the \emph{same}
+interpolation. First follow slot $0$ from $0$ to $b$. There is an
+interior jump $s\in(0,b)$ where $\beta_0$ changes from $0$ to $1$,
+with mask $36$ on both sides. Next follow slot $5$ from $a$ to $1$.
+At interpolation angle $\theta$ this slot reads angle $\theta+5$,
+equivalently $\theta-1$. Its bit starts at $\beta_0^+(a-1)=0$
+and ends at $\beta_0^-(0)=1$. Hence there is a jump $t\in(a,1)$
+with mask $18$ on both sides where the bit at angle $t-1$ changes
+from $0$ to $1$.
+
+Now take the five phases $0,s,b,a,t$ in that order, as in
+Figure~\ref{fig:queen-path}. In the direction
+list of Section~\ref{sec:fan} the two changes have indices $1$ and
+$4+5\cdot5=29$, respectively. The fourth test imposes \code{waves}
+at phase indices $2,3$, the clash on bit $0$, the masks on both sides
+of $s,t$, and these two changes. We have supplied all of its conditions,
+contradicting its unsatisfiability.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+  \foreach \i/\j/\m in {0/4/36,4/7/0,7/11/18}{
+    \draw[ink,thick,->] (\i,0) -- (\j,0);
+    \node[navy] at ({(\i+\j)/2},0.84) {mask $\m$};
+  }
+  \foreach \i/\v in {0/0,4/b,7/a,11/1}{
+    \fill[ink] (\i,0) circle (2pt);
+    \node[below=3pt] at (\i,0) {$\v$};
+  }
+  \foreach \i/\v/\k in {2/s/0,9/t/5}{
+    \fill[rust] (\i,0) circle (2.3pt);
+    \node[below=3pt,rust] at (\i,0) {$\v$};
+    \node[above=2pt,rust] at (\i,0) {slot $\k\colon 0\to1$};
+  }
+  \draw[teal,decorate,decoration={brace,mirror,amplitude=3pt}]
+    (4.1,-0.53) -- (6.9,-0.53)
+    node[midway,below=4pt] {$\beta^+(b)=\beta^-(a)$};
+\end{tikzpicture}
+\caption{On the finite joint interpolation the blocker mask changes
+only at $b$ and $a$. Two singleton changes at $x$ are marked at $s$
+and $t$. They introduce $F$ in slots $0$ and $5$, hence at angles
+$s$ and $t-1$, respectively. The last position $1$ returns to phase
+$0$ with the slots shifted.}
+\label{fig:queen-path}
+\end{figure}
+
+\subsection{The rhombus at two complementary triples}
+
+\begin{lemma}[Queen]\label{lem:queen-queen}
+Suppose $t,u$ have multiplicity at most four and support complementary
+live triples. If $0<|t-u|<2$, both points of $S(t)\cap S(u)$ are
+crowns and all four unit edges joining these intersections to $t,u$
+are active.
+\end{lemma}
+
+\begin{proof}
+Choose either intersection $x$ and designate either endpoint as $t$.
+It suffices to show that $x$ is a crown and $xt$ is active. Relabel so
+that the live triples at $t,u$ are $ACE,BDF$, respectively. Take angle
+zero toward $t$ from $x$, reflecting if necessary so that the angle
+toward $u$ lies in $(0,3)$. The distance bounds exclude coincident
+and antipodal directions. Thus the gap code $d$ of Section~\ref{sec:pipes} belongs to
+$\{1,2,3,4,5\}$.
+
+For each such $d$, the test \code{mark(d)} uses the mesh parameters
+\[
+ (h,j)=
+ \begin{cases}
+ (1,d/2),&d\text{ even},\\
+ (2,d),&d\text{ odd}.
+ \end{cases}
+\]
+For odd $d$ take the second phase to be the actual phase of the
+direction toward $u$. Then $d_0=t-x$ and $d_j=u-x$ in the mesh
+notation. The four stars are
+\[
+ x,\qquad t=x+d_0,\qquad y=x+d_0+d_j,\qquad u=x+d_j ,
+\]
+where $y$ is the other intersection. For every pair of neighboring
+vertices the clauses \code{helm} exclude equality of their remaining
+pairs if both have type~$\mathrm S$. These clauses hold by Lemma~\ref{lem:queen-kings}.
+
+The predicate \code{live} requires the three colors to be present and
+all their constituent pairs to be absent from the blocker family.
+This is exactly liveness by Section~\ref{sec:local} and the exclusion of
+triple blockers in Section~\ref{sec:crowns}. Thus the two live predicates
+with color masks $21$ and $42$ hold, as do the two negated multiplicity
+flags \code{m[5]}. The final clause is
+\[
+       \neg\code{x.C}\ \lor\ \neg\code{End(x,0).active}.
+\]
+By the interpretation of \code{End} in Section~\ref{sec:squares},
+failure of either required conclusion would satisfy this clause as
+well, contradicting the test for our gap. The choices of intersection
+and endpoint were arbitrary.
+\end{proof}
+
+In a nondegenerate square, suppose both pipes at a reached corner
+are active and the two neighbors have type $\mathrm T$ or $\mathrm S$.
+Their signatures tell us which triples are live. If we find a
+complementary pair, the Queen Lemma forces the corner and its
+opposite to be crowns, with every edge active. In particular a
+record leaving that opposite corner empty can be discarded.

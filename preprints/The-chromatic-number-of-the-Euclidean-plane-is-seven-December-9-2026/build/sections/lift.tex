@@ -1,0 +1,525 @@
+\section{Lifting the other angle and integrating along an observer}\label{sec:lift}
+
+We prove the Influence Lemma (Lemma~\ref{lem:pants-influence}).
+Fix an observer $\Gamma$ in the side $S_U$ and a tolerance
+$0<\tau\le\delta$. Write $h$ for the home angle
+and $g$ for the angle of the other hole, both in $\mathbb R/\mathbb Z$.
+Two cases give small zones directly. In both, the hypotheses on
+the entries in the Trace Rule already imply that the two sites agree
+on membership in the zone.
+
+\subsection{The comparison and two direct choices of zone}
+
+Throughout, activity refers to $U$. Choose the comparison $b$ with
+tolerance at most $\tau$. In the Dust Conflict Rule
+(Lemma~\ref{lem:carrier-dust}) use the complement of $\Gamma$
+as the open neighborhood of $Z$. Thus a distinct-color palette edge on
+$\Gamma$, compared with \emph{any} post-edge of the same color pair, can
+give a conflict only for opposite spokes.
+
+If $\Gamma$ meets an obstacle, take the part of that obstacle in $X$ as
+$\Omega$. Otherwise $\Gamma$ lies in the active part $A_U$. If some active
+entry on $\Gamma$ is a wheel center for which $U$ is rich, use the wheel
+pocket constructed in the proof of Proposition~\ref{prop:pockets-wheels}.
+Take for $\Omega$ the sites in
+$A_U\cap X$ with an active entry in this pocket.
+
+In either case the chosen set is compact and clopen in $S_U\cap X$
+by Section~\ref{sec:pants}. It contains all of $\Gamma$ by connectedness.
+Its diameter is less than $11$. For each point of the set, the disk
+of radius $11$ about it contains $\Gamma$ and hence its convex hull.
+This hull contains the home basepoint, which $\Gamma$ surrounds. Thus the set lies in a disk of radius $11$
+about the home basepoint. This disk misses the other closed hole, so
+$g$, defined throughout the exterior of that hole, lifts on the disk.
+The Trace Rule holds vacuously. An obstacle has no active entries, and
+membership in the particular wheel pocket is determined by comparisons
+against firm post tokens, namely the entries of the testing triangles
+at wheel vertices. All active entries at one site agree on pocket
+membership.
+
+We may therefore assume that $\Gamma$ is active and that $U$ is not rich at
+any wheel center occurring actively on $\Gamma$.
+
+\subsection{The graph over the lifted sites}\label{sub:lift-graph}
+
+We now work over the exterior $X$, keeping all lifts of the other
+angle $g$. The lifted sites are the pairs
+\[
+  (x,t)\in X\times\mathbb R,\qquad t\bmod 1=g(x).
+\]
+Choose one lift $\widetilde{\Gamma}$ of the observer. This is possible because
+$\Gamma$ bounds a disk missing the other hole, so $g$ has degree zero on $\Gamma$.
+Our aim is to find a compact clopen set of lifted active sites containing
+$\widetilde{\Gamma}$. Its projection will be the zone, and choosing
+the highest lift in the set will give a real angle on the zone.
+
+To construct this set we adapt the product calculation of
+Section~\ref{sec:sea}. In the first coordinate we shall follow a walk
+on $\widetilde{\Gamma}$ and in the second we shall vary the site where
+we test the integral of that walk. Thus only the first coordinate needs
+protection against dust conflicts. The real coordinate $t$ will bound
+the range of the comparison across sheets of the covering. Winding
+in the home angle $h$ will force a nonzero integral. If opposite
+spokes prevent the integral from being invariant, we will cut the walk
+into paths between wheel centers.
+
+A vertex $v$ consists of a lifted site and one active entry in its
+palette. Write $T_v$ for the token, $i_v$ for its color, $t_v$ for the
+real lift and $h_v$ for the home angle at the site. Give these vertices
+the subspace topology from lifted sites and post tokens. Define the bit
+$r(v,w)$ by
+\begin{equation}\label{eq:lift-bit}
+  r(v,w)=1
+  \quad\Longleftrightarrow\quad
+  i_v=i_w,\quad b(T_v,T_w)=1,\quad |t_v-t_w|<\tfrac12 .
+\end{equation}
+The bit is symmetric, reflexive and clopen. Indeed for a near comparison,
+both circular angle separations are at most $1/2-\eta$ by
+\eqref{eq:pants-angle}. In particular the real difference $t_v-t_w$
+stays at least $\eta$ from $\tfrac12+\mathbb Z$.
+
+The entire row $r(v,\cdot)$ is locally constant as a function of $v$.
+To see this, let $v$ range over a compact neighborhood. All $w$ giving
+a one then lie in a fixed compact set. The near bound controls their
+sites, the cutoff controls their lifts, and we have closed presence and
+properness from Sections~\ref{sec:surgery} and~\ref{sec:carrier}.
+On this compact set of second arguments, local constancy of the bit
+gives local constancy of the row by a finite subcover. Equal rows force
+equal colors by reflexivity.
+
+Call a vertex \emph{central} if its token is a wheel center token.
+For either angle, the values at all sites of one such token in $X$
+lie in a single arc of length less than half a turn.
+Indeed, in the presence of wheels we use the round holes of radius
+$0.7$ and radial angles (Sections~\ref{sec:pockets}
+and~\ref{sec:modes}). Two sites of the token have distance at most
+$1+3\delta<0.7\sqrt{3}$. At radii at least $0.7$, a separation of
+a third turn or more would violate this bound. To put all values in one short
+arc, choose one of them as origin and lift the others into
+$(-1/3,1/3)$. The maximum and minimum exist by compactness. They
+differ by less than $2/3$, hence by less than $1/3$ by the pairwise
+bound.
+
+For each wheel center token, partition its vertices according to which
+integer translate of a fixed lift of the $g$-arc contains $t_v$. We call
+each nonempty class a \emph{lifted center}, or simply a \emph{center}.
+Thus a center is a set of vertices, all with the same wheel center token.
+By Reach (Lemma~\ref{lem:surgery-reach}),
+a wheel center token compares near only to itself. Consequently
+\begin{equation}\label{eq:lift-center}
+ v\in C\text{ for a center }C
+ \quad\Longrightarrow\quad r(v,\cdot)=\mathbf 1_C .
+\end{equation}
+
+We use two kinds of undirected edges. Switches let us change entries
+without moving the site. Rides let us change sites without changing
+the comparison row. Neither requires a continuous choice of entries
+along a path.
+\begin{itemize}
+\item A \emph{switch} joins distinct active entries at one lifted site.
+It may be an AA step. A switch involving a central vertex uses the
+spoke at that site on the carrier. No spoke joins two central vertices.
+\item A \emph{ride} joins vertices with identical rows and home angles
+at circular separation less than $\eta/4$. We also allow every ride
+within a center. By \eqref{eq:lift-center}, a ride starting in a center
+stays there.
+\end{itemize}
+A bit on vertices preserved across every edge will be called an
+\emph{invariant}. Such a bit is locally constant on vertices by the
+ride rule and agrees at each lifted site by the switch rule. It
+therefore descends to a clopen test on the lifted active sites.
+Indeed the projection from vertices to those sites is closed by
+properness and closed presence, so the two bit classes have closed
+images.
+
+We use finite walks. A walk, in particular a single step, is
+\emph{protected} if all its vertices lie over $\widetilde{\Gamma}$.
+
+\begin{lemma}[Protected walk]\label{lem:lift-walk}
+There is a protected closed walk $W$ of
+odd home winding, visiting each center in at most one cyclic block of
+consecutive vertices. Here we interpolate the home angle along every
+step by its short arc.
+\end{lemma}
+
+\begin{proof}
+Near each lifted observer site $z$, every active row
+already occurs at $z$. Otherwise vertices above a sequence tending to
+$z$ would have a subsequence converging to a vertex at $z$ whose row
+they eventually share. Shrink this neighborhood so that its home
+angles lie in an arc of length less than $\eta/4$.
+
+Any chosen active vertices above two observer sites in this neighborhood
+can now be joined by a ride to a vertex at $z$, a switch there if
+needed, and a ride back to the second site. Subdivide $\widetilde{\Gamma}$
+so that each subarc lies in one such neighborhood, choose an active
+vertex at each division point and replace the subarcs by these walks.
+The intermediate site $z$ lies on $\widetilde{\Gamma}$ and need
+not belong to the subarc being replaced. Each replacement and the
+original subarc have home angles in the same short arc, so their
+angle changes agree. This gives a protected closed walk of winding
+$\pm1$.
+
+If two separate blocks visit the same center, join a vertex of one to
+a vertex of the other by a ride. Splitting at these vertices and using
+the ride in opposite directions gives two shorter closed walks, since
+each way between the blocks takes at least two steps. Their windings
+add to the previous winding, so one is odd. Repetition gives $W$.
+\end{proof}
+
+\subsection{Product increments and the square rule}\label{sub:lift-square}
+
+As in Section~\ref{sec:sea}, we assign increments on the product
+of two copies of the graph. Each change of the bit $r$ will give
+an odd increment, with signs chosen to make the boundary sum of a
+product square zero whenever possible. Here an AA switch can change
+the bit without changing the color, so we need a sign for that case
+as well.
+
+Choose a cyclic order on the three colors of $U$. For $i\ne j$ put
+$s_{ij}=1$ if $j$ follows $i$ and $s_{ij}=-1$ otherwise.
+For a horizontal step $e=(u,u')$ against a vertex $v$
+write $\Delta r=r(u',v)-r(u,v)$. The horizontal increment $I(e,v)$
+is zero when $\Delta r=0$, in particular on every ride. When $\Delta
+r\ne0$ put
+\[
+ I(e,v)=
+ \begin{cases}
+ s_{ij} &\text{for a switch from color $i$ to color $j\ne i$,}\\
+ c_e\,\Delta r &\text{for an AA switch.}
+ \end{cases}
+\]
+For a vertical step $f$ at $u$ use $V(u,f)=-I(f,u)$.
+
+We choose $c_e$ to cancel the boundary sum against switches that
+change color. Fix an underlying AA step of color $i$ for the
+unoriented switch. If any active witness to this step can switch to
+a different active color $j$, put $c_e=s_{ij}$. All such switches
+from all active witnesses have the same target color. Indeed the AA
+Rule (Corollary~\ref{cor:surgery-aa}) excludes the three companions, and
+if both remaining colors belonged to $U$ the witnesses would have been
+flipped in Section~\ref{sec:pants}. If there is no such switch, choose
+either sign. Keep the same choice in both orientations, so that all
+increments reverse sign upon reversal of a step.
+
+For $e=(u,u')$ and $f=(v,v')$ define the \emph{defect} by summing
+around the product square, starting along its bottom edge,
+\[
+ D(e,f)=I(e,v)+V(u',f)-I(e,v')-V(u,f).
+\]
+\begin{lemma}[Square Rule]\label{lem:lift-square}
+If $e$ is protected and $f$ is arbitrary, then $D(e,f)=0$ except for
+opposite spokes at a common lifted center. For such spokes, orienting both
+outward from the center with color change $i\to j$ gives
+$D(e,f)=2s_{ij}$.
+\end{lemma}
+
+\begin{proof}
+For a ride the row stays fixed, so its own increments vanish and the
+two transverse increments agree. Suppose both steps are switches
+changing color. If the unordered pairs differ, only the corner at the common color
+can have bit one. The two steps away from this
+corner have equal increments, since the outgoing color signs are
+opposite and the vertical increment has an extra minus sign. The
+other two edges contribute zero.
+
+For equal pairs the two matching-color corners have the same lift
+test, since each switch is at one lifted site. Their base comparisons
+agree by the choice of $b$ unless the spokes are opposite. With
+agreement, opposite edges have equal increments when oriented the
+same way. For opposite spokes the central base comparison is near
+and the other is far by the Post Rule (Lemma~\ref{lem:surgery-post}).
+By \eqref{eq:lift-center} all four bits vanish for different lifts
+of the wheel center. At a common lifted center only the central
+corner has bit one. With both spokes outward the bottom increment is $s_{ij}$
+and the left vertical increment is $-s_{ij}$, giving the stated defect.
+
+Across an AA switch, a change of bit requires a witness to its underlying
+step, since the lift is unchanged. An AA endpoint cannot be such a
+witness by the AA Rule, so the bit is constant on a product of two AA
+switches. For one AA switch of color $i$ and one mixed switch we need
+only consider the mixed pair containing $i$. Put the AA switch
+horizontally and orient the other from $i$ to $j$. Writing $a,a'$ for
+the bottom bits, the boundary sum is
+\[
+ (c_e-s_{ij})(a'-a).
+\]
+If the bits differ, the bottom vertex of the vertical switch is an
+active witness and $c_e=s_{ij}$. This computation also applies with
+the coordinates interchanged, since transposition reverses both the
+orientation of the square and the increment convention.
+\end{proof}
+
+For a protected walk $P$ from $u_0$ to $u_1$ let
+$\alpha_P(v)=\sum_{e\in P} I(e,v)$, counting oriented step occurrences.
+This integral is locally constant and compactly supported. A nonzero
+value requires $r(u,v)=1$ for some vertex $u$ of $P$, and each
+such row has compact support. Summing the square boundaries against a
+step $f=(v,v')$ gives the discrete Stokes formula
+\begin{equation}\label{eq:lift-stokes}
+ \alpha_P(v')-\alpha_P(v)
+ =V(u_1,f)-V(u_0,f)-\sum_{e\in P}D(e,f).
+\end{equation}
+For closed $P$ only the defects can change the integral.
+
+\subsection{Odd winding forces a nonzero period}\label{sub:lift-winding}
+
+We first test the integral against vertices of the walk itself.
+If the square defects all vanish on the product of the walk with
+itself, the integral is constant there. We shall recover its value
+modulo four by computing the parity of half the period.
+
+\begin{lemma}[Winding test]\label{lem:lift-winding}
+Let $W$ be a protected closed walk of odd home winding. If
+$D(e,f)=0$ for every pair of steps of $W$, then $\alpha_W$ has a
+common value $A$ on the vertices of $W$, with
+\[
+ A\equiv 2\pmod 4.
+\]
+\end{lemma}
+
+\begin{proof}
+Constancy follows from \eqref{eq:lift-stokes}. Parametrize the walk
+by $\mathbb R/\mathbb Z$, keeping separate occurrences of vertices
+distinct in the parameter. Lift the home angle interpolated linearly
+along the short arcs to a function $F$ on $\mathbb R$, so
+$F(x+1)=F(x)+m$ for the odd winding $m$.
+
+On the product of two copies of the lifted parameter line, the walk
+subdivisions give a rectangular grid. Integrate the product increments
+from a diagonal grid vertex with initial value zero. The resulting
+integer potential $q$ on grid vertices is well-defined, since the
+boundary sum on each rectangle vanishes. Interchanging coordinates
+negates the increments. The horizontal period is $A$ and the vertical
+one is $-A$. Thus
+\begin{equation}\label{eq:lift-periods}
+ \begin{aligned}
+ q(y,x)&=-q(x,y),\\
+ q(x+1,y)&=q(x,y)+A, & q(x,y+1)&=q(x,y)-A .
+ \end{aligned}
+\end{equation}
+Extend $q$ bilinearly over each rectangle. The identities persist.
+
+At grid vertices $q$ is odd exactly where $r=0$, since the initial
+bit is one and an increment is odd exactly when the bit changes.
+We claim that
+\begin{equation}\label{eq:lift-antipodal}
+ F(y)-F(x)\in\tfrac12+\mathbb Z
+ \quad\Longrightarrow\quad q(x,y)\text{ is an odd integer}.
+\end{equation}
+Indeed a rectangle meeting this condition has all corner bits zero.
+If neither step is a ride within a center, a corner with bit one would
+give home separation at most $1/2-\eta$ there, with variation less
+than $\eta/4$ along each step. If one step is a ride within a center,
+a corner with bit one puts an endpoint of the other step in the same
+center by \eqref{eq:lift-center}. That step either stays in the
+center or switches at a fixed site. Both interpolated angles therefore
+stay in one arc of length less than half a turn. This too excludes
+opposition. With all four bits zero, all edge increments vanish, so
+$q$ is constant and odd throughout the rectangle.
+
+Over a full period in $y$ starting at $y=x$, the angle difference
+$F(y)-F(x)$ changes from zero to $m$, and $q(x,y)$ from zero to
+$-A$. We seek a pair where both quantities reach their respective
+midpoints $m/2$ and $-A/2$ simultaneously. Since $m$ is odd,
+\eqref{eq:lift-antipodal} will then force $-A/2$ to be odd. For $x\in\mathbb R/\mathbb Z$ and
+$0\le t\le 1/2$ consider the continuous map
+\[
+ H(x,t)=\left(F(x+t)-F(x)-\frac m2,\,
+                 q(x,x+t)+\frac A2\right).
+\]
+The periods make this independent of the representative of $x$.
+At $t=0$ it is the constant $(-m/2,A/2)\ne0$. At $t=1/2$,
+interchanging the parameters and translating the second one by a
+period gives, by \eqref{eq:lift-periods},
+\[
+ H(x+1/2,1/2)=-H(x,1/2).
+\]
+If $H$ never vanished, normalizing it to unit length would give a
+homotopy from a constant circle map to a map of odd degree. Indeed
+a real argument in turns for the latter map changes over a half-period
+by an element of $\tfrac12+\mathbb Z$, constant by continuity, hence
+over a period by an odd integer. Since the degree is invariant under
+homotopy, $H$ has a zero, giving the
+desired pair and the congruence $A\equiv2\pmod4$.
+\end{proof}
+
+\subsection{An invariant in the presence of opposite spokes}\label{sub:lift-invariant}
+
+Return to the walk $W$ of Lemma~\ref{lem:lift-walk}. We need a test
+that persists across every edge of the lifted graph, including steps
+off the observer.
+
+\begin{lemma}\label{lem:lift-invariant}
+There is a finite family $\mathcal P$ of protected walks, each closed
+or joining two centers, such that the test
+\begin{equation}\label{eq:lift-test}
+ \alpha_P(v)\ne0\quad\text{for at least one }P\in\mathcal P
+\end{equation}
+is invariant and holds at some vertex of $W$.
+\end{lemma}
+
+\begin{proof}
+If $W$ avoids centers, take $\mathcal P=\{W\}$. There is no defect
+against any second step, so invariance follows from
+\eqref{eq:lift-stokes} and nonvanishing on $W$ from
+Lemma~\ref{lem:lift-winding}.
+
+Suppose now that $W$ visits centers. We will show that each visit
+uses two opposite spokes and then cut $W$ at the centers. At each
+visit, the two adjacent paths will give integrals that cannot vanish
+together across any spoke.
+
+The walk cannot stay in one center, since the home angles there lie
+in a short arc. At each visited center $C$ the
+walk arrives and departs by spokes, just once each. All outward spokes
+at $C$ in the entire lifted graph have the same sign $s_C$. Indeed $U$
+contains the center color and is not rich at this wheel-$3$, so at
+most one of the wheel's other labels belongs to $U$. The departure
+spoke supplies such a label.
+
+By \eqref{eq:lift-center}, only arrival and departure contribute to
+$\alpha_W$ against a vertex of $C$. They contribute $-s_C$ and $s_C$,
+so $\alpha_W$ vanishes there. Lemma~\ref{lem:lift-winding} forces a
+defect on $W\times W$. By the Square Rule, at some center the arrival
+and departure spokes are opposite.
+
+In fact \emph{every} visit uses opposite spokes. Follow $\alpha_W$
+along $W$ in the second coordinate. For a visit to $C$, let $v_-$
+be the vertex just before arrival, $v_0$ any vertex of the visit
+and $v_+$ the vertex just after departure. We have
+\[
+ \bigl(\alpha_W(v_-),\alpha_W(v_0),\alpha_W(v_+)\bigr)=
+ \begin{cases}
+   (-2s_C,0,2s_C) &\text{if the spokes are opposite},\\
+   (0,0,0)        &\text{otherwise}.
+ \end{cases}
+\]
+Indeed the only possible defect against the departure step comes
+from the inward arrival. For opposite spokes this defect is $-2s_C$,
+so \eqref{eq:lift-stokes} gives the increase $2s_C$ on departure.
+The same computation gives an increase of $2s_C$ on arrival.
+
+Between departure and the next arrival the integral is constant,
+since no intermediate step is a spoke at a visited center. Thus
+one opposite visit forces the next visit to be opposite as well,
+with the outward sign reversed. Propagating around $W$ proves the
+assertion. The signs alternate, so there are at least two distinct
+centers.
+
+Cut $W$ into the paths between successive centers, including the
+departure and arrival spokes of each path. Use these paths for
+$\mathcal P$. For each $P\in\mathcal P$, the only steps across which
+$\alpha_P$ can change are spokes at its two endpoint centers. Indeed
+by \eqref{eq:lift-center} only these steps can give a nonzero endpoint
+term in \eqref{eq:lift-stokes}, and only these can have a defect with
+a step of $P$.
+
+At a visited center $C$ let $P_-$ end there by the arrival spoke and
+$P_+$ start there by the departure spoke. Write $s=s_C$. On $C$ we
+have
+\[
+ (\alpha_{P_-},\alpha_{P_+})=(-s,s).
+\]
+Consider any outward spoke $f$ at $C$. For $P_+$ the starting vertical
+increment in \eqref{eq:lift-stokes} is $-s$, and the ending one is
+zero since neither endpoint of $f$ belongs to the other center. Thus
+at the far end of $f$ the value of $\alpha_{P_+}$ is $2s$, except
+when $f$ is opposite the departure spoke, in which case the defect
+$2s$ reduces the value to zero. For $P_-$ the ending increment is
+$-s$ and the starting one is zero. The resulting value of
+$\alpha_{P_-}$ is $-2s$, except when $f$ is opposite the arrival
+spoke and the defect $-2s$ gives zero.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[>=Stealth, line cap=round, font=\small]
+  \coordinate (a) at (-4.2,0);
+  \coordinate (b) at (4.2,0);
+  \coordinate (c) at (0,0);
+  \coordinate (f) at (0,1.6);
+  \draw[thick,teal,->,shorten >=4pt] (a) -- node[above] {last spoke of $P_-$} (c);
+  \draw[thick,rust,->,shorten >=3pt] (c) -- node[above] {first spoke of $P_+$} (b);
+  \draw[navy,dashed,->,shorten >=3pt] (c) -- node[right] {$f$} (f);
+  \fill[teal] (a) circle (2.5pt);
+  \fill[rust] (b) circle (2.5pt);
+  \fill[navy] (f) circle (2.5pt);
+  \filldraw[fill=mist,draw=navy,thick] (c) circle (3.5pt);
+  \node[above left=1pt,navy] at (c) {$C$};
+  \node[below=4pt] at (a) {$(-2s,0)$};
+  \node[below=4pt] at (c) {$(-s,s)$};
+  \node[below=4pt] at (b) {$(0,2s)$};
+  \node[above=3pt] at (f) {$(-2s,2s)$};
+\end{tikzpicture}
+\caption{Values of the two path integrals
+$(\alpha_{P_-},\alpha_{P_+})$ on the lifted center $C$ and at its
+neighbors. The horizontal arrows show the opposite arrival and
+departure spokes. The dashed arrow gives the values if a spoke
+opposite to neither is present. For each spoke, at least one of the
+two integrals is nonzero at both ends.}
+\label{fig:lift-spokes}
+\end{figure}
+
+The arrival and departure are opposite to each other. No spoke can be
+opposite to both, so the test holds at the center and at every neighbor,
+as in Figure~\ref{fig:lift-spokes}. On all other edges each integral is
+unchanged. This proves invariance and gives the required vertex on $W$.
+\end{proof}
+
+\subsection{Projection of the zone and the Trace Rule}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:pants-influence}]
+By Section~\ref{sub:lift-graph}, the invariant
+\eqref{eq:lift-test} descends to a clopen set of lifted active sites.
+It is compact, since it is the projection of a closed set of vertices
+in the union of finitely many compact supports. It meets
+$\widetilde{\Gamma}$ by Lemma~\ref{lem:lift-invariant}, hence contains all
+of $\widetilde{\Gamma}$ by connectedness.
+
+Let $\Omega$ be its projection to $A_U\cap X$. This set is compact
+and relatively open, since the covering projection is open. As
+$A_U\cap X$ is clopen in $S_U\cap X$, this gives the desired compact
+clopen zone containing $\Gamma$. For $x\in\Omega$ choose the largest
+$t$ above $x$ passing the test. Locally only finitely many sheets of
+the covering can meet the compact passing set, and on each sheet
+membership is locally constant. Hence the largest passing lift is a
+continuous real lift of $g$ on $\Omega$.
+
+It remains to prove the Trace Rule. Take sites $x\in\Omega$ and
+$x'\notin\Omega$ in $X$ with $g$-separation less than $\eta$ and
+active entries of color $i$ agreeing in their comparisons against all
+firm post tokens of that color. Use a passing lift of $x$ and lift
+$x'$ within $\eta$ of it. Denote the corresponding vertices by $v,v'$.
+Some $P\in\mathcal P$ has $\alpha_P(v)\ne0$, whereas
+$\alpha_P(v')=0$.
+
+For each vertex $u$ along $P$, a difference between $r(u,v)$ and
+$r(u,v')$ requires different base comparisons with $T_u$. Indeed if
+both are near, the two real differences in the lift test differ by
+less than $\eta$ and each stays at least $\eta$ from the cutoff.
+In particular the bits agree at firm tokens along $P$, including
+center tokens and both endpoints of every AA switch.
+
+Agreement at the firm tokens eliminates the AA and endpoint terms
+when we compare the two integrals. To see why both other colors
+must then occur, let $B_j$, for each $j\in U\setminus\{i\}$, be the
+sum over switches of the unordered pair $ij$ along $P$ of
+\[
+ \Delta r(\cdot,v)-\Delta r(\cdot,v'),
+\]
+where each change is taken along the oriented switch. Rides make no
+change, AA switches contribute no difference, and on switches avoiding
+$i$ all the bits vanish. The total difference telescopes to zero,
+since $P$ is closed or both its endpoints are central. On the other
+hand, for a switch of the pair $ij$ in either direction the increment
+against a vertex of color $i$ equals $-s_{ij}\Delta r$. Thus
+\[
+ \sum_{j\in U\setminus\{i\}}B_j=0,\qquad
+ -\sum_{j\in U\setminus\{i\}}s_{ij}B_j
+   =\alpha_P(v)-\alpha_P(v')\ne0.
+\]
+There are exactly two terms, so both $B_j$ are nonzero. For each $j$
+a switch of $P$ therefore supplies active entries $i,j$ at a site
+of $\Gamma$ where the $i$ token compares differently against the two
+given entries. This is the Trace Rule.
+\end{proof}

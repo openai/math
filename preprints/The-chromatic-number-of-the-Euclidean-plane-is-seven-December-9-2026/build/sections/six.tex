@@ -1,0 +1,799 @@
+\section{Excluding multiplicity six by angular propagation}\label{sec:six}
+
+\begin{theorem}[Sixfold Theorem]\label{thm:six-sixfold}
+In the recurrent regular cover with persistence of
+Section~\ref{sec:regular}, no point has all six colors.
+\end{theorem}
+
+Suppose to the contrary that $M_x$ is the whole set $C$ of six colors.
+By the Clean Arc Rule of Section~\ref{sec:local}, every regular reading on
+$S(x)$ is a blocker. We shall read six of them at a time, at the vertices
+of a rotating regular hexagon. A turn through $60^\circ$ must take each
+word of six letters to its cyclic shift. At the end of the turn we see
+the same six directions in a new order. To exploit this identity we
+need to constrain what happens \emph{during} the turn, even if the word
+changes infinitely often near a single angle. All computations in this
+section are in \code{sixfold.py}.
+
+\subsection{Words on the circle}\label{sub:six-words}
+
+For each blocker $A$ in $G_x$ choose one inclusion-minimal blocker
+$\pi(A)$ contained in it. We use this same \emph{projection} at every
+occurrence of $A$. A change of palette may disappear under projection,
+but distinct projected letters are incomparable. Thus a change of
+letter always entails the loss of some color.
+A \emph{system} here consists of
+the cover and point $x$ as above, a labeling of the colors, an orientation
+for measuring angles, and a fixed choice of projection. We allow all
+such choices. The word \emph{actual} will refer to occurrences in a given
+system, as distinguished from possibilities retained in a finite test.
+
+Measure angles in units of $60^\circ$. At phase $\theta\in\mathbb R$ read
+the projected blockers at angles
+\[
+    \theta+j,\qquad j=0,\ldots,5,
+\]
+whenever all six readings are regular. This gives a locally constant
+word $w$ on a dense open set of phases, with
+\[
+   w(\theta+1)=\rho w(\theta),\qquad
+   (\rho p)_j=p_{(j+1)\bmod 6}.
+\]
+At every phase $\theta$ let $L_\theta,R_\theta$ be the \emph{clusters}
+of words occurring arbitrarily close to $\theta$ on the left and on the
+right, respectively. Both are nonempty. By finiteness, sufficiently
+close to $\theta$ on either side every reading belongs to the corresponding
+cluster. A \emph{jump} $p\to q$ at $\theta$ means that
+$p\in L_\theta$, $q\in R_\theta$ and $p\ne q$.
+A word holds \emph{firmly} on one side if the cluster on that side is
+its singleton.
+
+A jump need not join two intervals of constancy. We first bound the
+jumps at both ends of a maximal interval of one word. We then bound
+the clusters themselves. Finally, a jump $u\to v$ at $\theta$ forces
+$v$ to recur just after $\theta$ and $\rho u$ just before $\theta+1$.
+A propagation argument, called a \emph{flood}, will test whether
+$\rho u$ is reachable from $v$ through the allowed jumps.
+
+The generator \code{candidates} uses the alphabet \code{P} of all
+two- and three-element subsets of $C$, storing a word as six bytes of
+color masks. It imposes the following necessary restrictions.
+\begin{itemize}
+\item Cyclic neighbors are disjoint by straddling, so $\rho p\ne p$.
+\item Opposite letters have union of size at most four. Indeed, the two
+unprojected readings exclude their union from two opposite beams at
+$x$ perpendicular to the common diameter, taking a common subbeam
+at each perpendicular if necessary. The point $x$ is
+hard, so the beams together must use at least two colors.
+\item Distinct letters are incomparable under inclusion by minimality.
+Complementary triples are excluded by the two-step argument of
+Section~\ref{sec:beams}.
+\end{itemize}
+The generator builds a word one letter at a time, checking the closing
+adjacency when the sixth letter is added.
+
+Every minimal blocker occurs as a letter. An open arc giving that
+blocker meets the dense open set where all six readings are regular.
+Two graphs on $C$ will record information common to all phases.
+The graph $g$ consists of all pair blockers at $x$, equivalently all
+two-color letters that occur. Its complement is the live pair graph,
+so $g$ has maximum degree at most three by the Live Graph Lemma of
+Section~\ref{sec:local}. For any word $p$ let
+\[
+ \operatorname{res}(p)=
+ \bigl\{ C\setminus(p_j\cup p_{j+3}):0\le j<3,\ 
+                 |p_j\cup p_{j+3}|=4\bigr\}.
+\]
+The graph $r$ consists of the \emph{residue} pairs in
+$\operatorname{res}(p)$ for all actual words $p$. In the equality case
+of the opposite-letter bound, the full readings have the same union
+as their projections. Thus the two beams use just the residue pair,
+which gives $r\subseteq R_x$. We reserve $R_x$ for this beam graph at
+the point $x$ and use phase subscripts on right clusters.
+
+\subsection{Testing simultaneous observations}\label{sub:six-wheel}
+
+Choose $h\ge1$ phases
+\[
+       \theta_0<\cdots<\theta_{h-1}<\theta_0+1.
+\]
+At each phase sample one word from each of its two clusters.
+We call this collection of samples an observation. The routine
+\code{wheel} uses the Fan of Section~\ref{sec:fan} with center $x$ and
+the $6h$ directions $\theta_i+j$. Position $j$ of phase index $i$ uses
+direction $d_{i+hj}$, where $0\le i<h$ and $0\le j<6$.
+The vertices are the center and
+all $6h$ neighbors on the rim, or just the center when \code{rim} is
+false. Here the SAT formulas are propositional.
+
+\begin{lemma}[Wheel test]\label{lem:six-wheel}
+With \code{jumps} disabled, every observation admits a satisfying
+assignment of \code{wheel} realizing its samples, the sets of possible
+letters at each position on each side, and the graphs $g,r$.
+With \code{jumps} enabled, the same holds provided the samples on the
+two sides of each phase are different.
+\end{lemma}
+
+\begin{proof}
+For each phase and side, choose offsets tending to zero that realize
+the sampled word. Pass to a subsequence fixing the six unprojected
+readings. Since these readings persist on open arcs, the offsets
+can be perturbed to make all other required readings regular.
+A further subsequence fixes those readings as well. This supplies the
+synchronized samples for Proposition~\ref{prop:fan-guarantee}.
+We describe the extra clauses in turn.
+
+\paragraph{Projection and sampling.}
+In \code{project}, set \code{eligible} true on exactly the minimal
+blockers. For pairs this is membership in $G_x$. A triple must also
+contain no pair in $G_x$. The entries \code{to} select our one
+projection of each blocker, necessarily itself if minimal.
+The two \code{row} calls per phase give its six outgoing rails at $x$
+on each side. For the rail $a$ at position $j$ on a side with cluster
+$K$, set \code{may} by
+\[
+   \{A:\code{may}_j(A)\}=\{p_j:p\in K\}=\{\pi(P):P\in B_a\}.
+\]
+For the second equality, any regular palette accumulating on the rail
+can be read arbitrarily near the endpoint on an open arc. Complete
+each reading to a simultaneous one and pass to a constant subsequence
+of words. The converse follows by fixing the unprojected palette
+along a subsequence. Thus each possible letter has an accumulating
+superset and each accumulating palette contributes its projection.
+
+These six lists lose the correlations between positions. For
+\code{pick} we use the six letters of a single sampled word, setting
+\code{here} at each position to the colors of its letter.
+The disjunction formed from \code{match} on the complement of a mask
+is false precisely when the sample equals the mask. This forces
+\code{pick} to be its projection. A color unanimous among possible
+letters belongs to every accumulating palette, hence to the rail core.
+Finally, if two sampled words differ, some left letter contains a
+color missing from the corresponding right letter, by incomparability.
+This is the clause \code{diff}.
+
+\paragraph{The rim.}
+Every neighbor $v$ is hard since all its colors have contact with $x$,
+and $m(v)\ge2$. For consecutive neighbors $v,w$ of the same hexagon,
+consider the two rails of $S(v)$ ending at $w$. If the direction from
+$x$ to $v$ has index $i$, then the step from $v$ to $w$ has index
+$i\pm2h$ for $w$ of index $i\pm h$, modulo $6h$. The two cores are
+disjoint. A shared color would cover a short arc through $w$ crossed
+transversely by $S(x)$, contradicting its presence at $x$.
+If no blocker accumulates on either rail, only singletons outside
+$M_v$ accumulate. There must be at least two distinct such colors in
+$M_w$, since otherwise the cores would meet. If a blocker accumulates,
+then $m(v)\ge4$ and $m(w)\ge3$. Indeed, at multiplicity two the
+blocker would exhaust $M_w$ and both its colors would belong to $M_v$.
+It would then be the only possible regular palette on either rail
+sufficiently near $w$, again contradicting disjointness of the cores.
+In particular $m(w)=2$ implies $M_w\cap M_v=\varnothing$.
+These are the clauses of \code{ring}.
+
+\paragraph{Interface and residue clauses.}
+The first loop in \code{extras} applies the Band Lemma~\ref{lem:beams-band}. For $ab\in E_x$, the graph complementary
+to $R_x$ on the four remaining colors has a component of size at
+least three. Hence no partition into two pairs has all four cross
+edges in $R_x$. If a remaining color $c$ is isolated in the
+complementary graph and $ac\in g$, then $c$ is tame, and likewise
+with $a,b$ exchanged. Set \code{res} to $r$. The clauses require
+$r\subseteq R_x$ and include $ab$ in $r$ when the union of two
+opposite sampled letters contains $C\setminus\{a,b\}$. Indeed, the
+union then equals $C\setminus\{a,b\}$ by the size bound.
+
+\paragraph{Separation at a pair blocker.}
+Write $n=6h$. For opposite odd bins $i,j=i+n\pmod{2n}$, let $I[i]$
+and $J[i]$ be $I_{Y_x}(i)$ and $I_{H_x}(i)$ of
+Section~\ref{sub:fan-beams}. These are the colors with tangents and
+through tangents, respectively, in bins strictly between $i$ and $j$
+in positive order.
+The reverse ranges are $I[j],J[j]$. In \code{extras} the selectors in
+list \code{S} choose opposite bins witnessing separation for a pair in
+$g$. Those in list \code{B} choose opposite bins witnessing binary
+beams for a pair in $R_x$.
+
+For $ab\in g$, let $e$ be the unit radius to an interior point
+$y=x+e$ of an arc of regular palette $ab$. Neither color has a tangent
+perpendicular to $e$, by beam exclusion. If $a$ is through, its
+through tangents all have the same strict projection sign on $e$,
+since two signs would straddle $y$. Then \emph{every} tangent of $b$
+has the other sign. To see this for positive sign, choose a point
+of the $a$-component of $x$ at distance strictly less than one from $y$.
+For all small $t>0$ that point and $x$ give distances on opposite sides
+of one from $y+te$, so the component excludes $a$ there. Hence a
+short closed segment from $y$ outward lies in $b$, by upper
+semicontinuity of the palette and $b\in M_y$. A sequence of $b$-points
+approaching $x$ with positive limiting projection would eventually
+be closer than one to $y$ and farther than one from the other endpoint,
+a contradiction. For negative sign take the inward segment and reverse
+the inequalities. The argument also applies with $a,b$ interchanged.
+
+Choose $e$ generically in the arc so its two perpendiculars lie in odd
+bins. Order these bins $i,j$ so that the half-turn from the first
+perpendicular to the second contains the through tangents of $a$,
+if any, and the reverse half-turn those of $b$, if any. The preceding
+separation makes the requirements compatible. Every intervening
+bin lies entirely in the corresponding half-turn. Thus
+\[
+ a\notin J[j],\qquad b\notin J[i],\qquad
+ a\text{ through}\Rightarrow b\notin I[i],\qquad
+ b\text{ through}\Rightarrow a\notin I[j].
+\]
+Set the selector $s$ for this choice to true.
+
+\paragraph{Opposite binary beams.}
+For the list \code{B}, take $ab\in R_x$. Choose opposite directions
+inside the two beams using only $a,b$, in odd bins and avoiding the
+endpoints of a fixed containing semicircle for each tame color.
+Each direction has at least one of the two tangent colors. Together
+they have both, since otherwise sufficiently narrow opposite subbeams
+would be monochromatic in the same color at a hard point. We can
+therefore assign the two colors to distinct directions as tangents,
+say $a$ to bin $i$ and $b$ to bin $j$. If $a$ is tame, the direction
+assigned to $b$ cannot be an $a$ tangent. A small subbeam there
+has only $b$, giving $b$ a through tangent in $j$. The same holds
+with the colors exchanged. Thus in the notation of Fan, the chosen
+selector $t$ witnesses
+\[
+    a\in Y_x(i),\qquad b\in Y_x(j),\qquad
+    a\text{ tame}\Rightarrow b\in H_x(j),\qquad
+    b\text{ tame}\Rightarrow a\in H_x(i).
+\]
+
+When $ab\in r$, use the perpendiculars to a radius witnessing this
+residue. The word giving the residue occurs on an open interval, so
+the generic choices remain possible, and beam exclusion gives the
+required binary beams. Every other color $c$ has a contact along
+that diameter. Through tangents in both strict halves would straddle
+this contact, so $c$ cannot be in both $J[i]$ and $J[j]$. These are
+exactly the additional requirements on the chosen selector $t$.
+All unchosen selectors in the two lists may be false. The optional
+flag \code{ordinary} can for now be false as well.
+\end{proof}
+
+\subsection{Ordinary phases and queries}\label{sub:six-ordinary}
+
+Call a phase \emph{ordinary} if it has the following two properties
+at all six directions of its hexagon.
+\begin{enumerate}
+\item If a color at $x$ has the positive perpendicular to the direction
+as a tangent, then it has tangents in both open half-planes separated
+by the perpendicular line. If the given tangent is a through
+tangent, then through tangents occur in both open half-planes as well.
+\item At the neighbor $y$ in the given direction, $R_y\cap E_x=\varnothing$.
+\end{enumerate}
+Only finitely many phases modulo six are exceptional. For any of the
+finitely many closed sets of tangent or through-tangent directions,
+failure of the first property requires an endpoint of a complementary
+gap of length at least half a turn. For the second, each pair in $E_x$
+belongs to $R_y$ for at most one $y\in S(x)$ by the Probe
+Lemma~\ref{lem:beams-probe} and its consequence.
+
+We can therefore choose a regular reading in any given open arc to
+be ordinary. We can also take a short open interval on either side
+of any phase in which all phases are ordinary. The endpoint itself
+may be exceptional, a distinction we will need when refining clusters.
+
+Thus in Lemma~\ref{lem:six-wheel} we may set \code{ordinary} true
+when the first phase is ordinary. For each direction index $i$ of
+that phase the code tests bin $2i$ against the two open halves
+starting at $2i$ and $2i+n$. It imposes the second property when the
+rim is present.
+
+For subsequent queries \code{sel} specifies a sampled word by its
+six picks and \code{target} constrains it to a given set of words by
+a disjunction, false for the empty set. Here \code{sel} is a function
+of \code{sixfold.py}, distinct from the solver method of the same
+name. The condition \code{firm} imposes that possible letters at
+each position are confined to the picked letter. If $U$ contains a
+whole cluster, \code{support} may impose, for each position $j$ and
+letter $A$, the implication
+\[
+ \code{may}_j(A)\ \Longrightarrow\ 
+ \bigvee_{\substack{p\in U\\p_j=A}}\ 
+ \bigwedge_{k=0}^5 \code{may}_k(p_k).
+\]
+Indeed, an actual cluster word witnessing the antecedent witnesses
+the consequent. The test need not recover the cluster from the lists
+of possible letters. The weak version uses only the implications whose
+right side is empty.
+
+\subsection{The two ends of a constant interval}\label{sub:six-twin}
+
+For each candidate $p$ we compute a set $T(p)$ containing the targets
+of every jump from $p$ with a firm left side, in every system. A
+single phase suffices for this bound. The key computation will exclude
+$\rho p$ from $T(p)$, allowing us to test both ends of a constant
+interval together.
+To reuse a test across many words, we apply symmetries to the entire
+observation. Color relabelings act on all palettes, including the
+choice of projection. Applying $\rho$ to every word amounts to adding
+one to all phases, preserving both their spacing and ordinariness.
+Reversing the orientation and choosing the phase origin accordingly
+reverses each word, $p\mapsto p^*=(p_5,\ldots,p_0)$, and turns
+$p\to q$ into $q^*\to p^*$.
+
+The routine \code{charts} assigns each candidate $p$ a representative
+$w$ under relabeling and cyclic shift. For each as yet unassigned
+candidate $w$, it enumerates all color permutations $t$ and shifts $j$,
+assigning to the preimage of $w$ the chart
+\[
+    F(q)=\rho^j t(q),\qquad F^{-1}(q)=t^{-1}(\rho^{-j}q).
+\]
+These maps are \code{there} and \code{here}, respectively.
+Thus $F(p)=w$, stored as \code{model}, and $F$ commutes with $\rho$.
+
+In \code{catalog} we fix the left sample to a representative $w$,
+impose \code{firm} on the left and require a jump. Until the solver
+gives a certified negative answer, we read a suggested right word $q$,
+record it and add the clause
+\[
+             \bigvee_{j=0}^{5}\neg\code{pick}_j(q_j)
+\]
+on the right. The function \code{read} unpacks exactly one letter per
+position. Thus each ban excludes only its recorded word. By the
+one-sided guarantee of Proposition~\ref{prop:logic-guarantee}, when the final answer
+is negative every actual target has been recorded, irrespective of
+the accuracy of the suggestions. Applying $F^{-1}$ to this list gives
+the bound $T(p)$ returned by \code{Book.targets}. The computation checks
+that $\rho w$ is absent from the list for each representative, hence
+\begin{equation}\label{eq:six-norotate}
+                         \rho p\notin T(p)
+\end{equation}
+for every candidate $p$.
+
+\begin{lemma}[Twin jumps]\label{lem:six-twin}
+For every actual word $p$ there are phases $\alpha<\beta<\alpha+1$
+such that $R_\alpha=L_\beta=\{p\}$ and
+\[
+ \varnothing\ne L_\alpha\setminus\{p\}
+       \subseteq \{q^*:q\in T(p^*)\},\qquad
+ \varnothing\ne R_\beta\setminus\{p\}\subseteq T(p).
+\]
+\end{lemma}
+
+\begin{proof}
+Take a maximal open interval $(\alpha,\beta)$ through a reading of
+$p$ on which every defined reading gives $p$. Such an interval is
+obtained by taking the union of all such intervals through that
+reading. Its length is at most one, since a longer interval overlaps
+its unit translate in an open interval and $\rho p\ne p$. At length
+one the translated interval would give the right cluster
+$\{\rho p\}$ at $\beta$, contradicting \eqref{eq:six-norotate}.
+Maximality and finiteness give a different word in each exterior
+cluster. The target bound at $\beta$ and its reversed version at
+$\alpha$ give the inclusions.
+\end{proof}
+
+\subsection{Covering the cases by contexts}\label{sub:six-context}
+
+A test of one word can force a residue that a second word does not
+display. Yet observations in one system must use the same graphs
+$g,r$. Splitting the possibilities for these graphs lets a test of
+one word use information supplied by others.
+
+A \emph{context} $k=(g,Y,N)$ fixes the entire graph of pair blockers
+and specifies sets of required and forbidden residues,
+$Y\subseteq r$ and $N\cap r=\varnothing$. They are \code{yes} and
+\code{no} in \code{Context}. We first work up to rotation, representing
+a word $p$ by its least cyclic shift $[p]$ (\code{rep}). The bound
+maintained for a context is a set $U$ satisfying
+\begin{equation}\label{eq:six-cover}
+ \text{For every system satisfying $k$ and every actual word $p$
+ in that system, }[p]\in U.
+\end{equation}
+In particular the same bound is valid under every specialization
+of $k$. Separately, the list of contexts must cover every hypothetical
+system up to symmetry. We verify both requirements.
+
+\paragraph{Necessary tests and symmetry.}
+For any set $V$ of words write $\mathcal A(V)$ for the set of all
+letters in them. The test \code{ok} is
+\[
+    V\ne\varnothing,\qquad g\subseteq\mathcal A(V),\qquad
+    Y\subseteq\bigcup_{p\in V}\operatorname{res}(p).
+\]
+It must pass whenever $V$ contains, up to rotation, all actual words
+of some system satisfying $k$. This follows from the occurrence of
+every pair blocker and the definition of residues. When charting
+by a color permutation $t$ and a shift, \code{query} fixes the pair
+blockers to $t(g)$, requires $t(Y)$ and forbids $t(N)$ among the
+residues, and excludes $t(A)$ from the eligible letters for every
+triple $A\notin\mathcal A(U)$. These assumptions are necessary by
+\eqref{eq:six-cover} and the occurrence of every minimal blocker.
+
+Let $H_k$ be the group of color permutations preserving $g,Y,N$
+setwise, enumerated by \code{perms}. Suppose a test necessary for
+$p\in U$ to occur under $k$ fails. The routine \code{prune} removes
+all $[t(p)]$ and $[t(p)^*]$ for $t\in H_k$. Indeed, any occurrence
+of a removed word could be taken back to an occurrence of $p$ by
+the inverse symmetry, including an integer phase shift. The resulting
+system would still satisfy $k$, and \eqref{eq:six-cover} applies
+to that system as well. This argument needs no symmetry assumption
+on $U$ itself. One such failure is detected by \code{dest} when
+$\{[q]:q\in T(p)\}\cap U=\varnothing$, by
+Lemma~\ref{lem:six-twin}. After deletions a failed \code{ok}
+eliminates the context. Skipping a test merely retains a potentially
+larger bound.
+
+\paragraph{Initial graphs and the regular reading test.}
+The maximum degree bound gives $|g|\le9$. The generator \code{graphs}
+takes subsets of zero through nine of the fifteen pairs, checks degrees
+and suppresses relabeled copies of graphs already taken. Thus all
+systems are covered up to relabeling. For each graph start with
+$Y=N=\varnothing$ and all candidate representatives using only pairs
+in $g$ and triples containing no edge of $g$. Minimality proves
+\eqref{eq:six-cover} at initialization.
+
+At each recursive call of \code{split\_cases}, after checking
+\code{ok}, prune by testing a regular reading of $p$. Since the
+reading holds on an open interval, the first phase can be chosen
+ordinary. All six unprojected palettes can be held constant on a
+neighborhood of that phase. We use a single phase without the rim,
+allow equal samples and impose ordinariness, at most one accumulating
+palette on each left rail, and inclusion of the accumulating palettes
+on the right in those on the left, position by position. Fix the
+charted left sample and impose the context query. These conditions
+are all necessary by Lemma~\ref{lem:six-wheel} and
+Section~\ref{sub:six-ordinary}.
+
+Here and in the subsequent tests, \code{library} maintains a solver
+for each requested fixed sample. The routine \code{clone} copies the
+variable, goal and clause arrays and the dictionary of definitions.
+The shared objects supply existing literal identifiers. We append
+new definitions to the formula of the particular solver being queried,
+so each session uses an independent, append-only formula.
+
+\paragraph{Splitting on residues.}
+Maintain also that no word of $U$ displays a residue in $N$. This
+holds at initialization and is preserved by shrinking $U$. After
+pruning, put
+\[
+   D=\left(\bigcup_{p\in U}\operatorname{res}(p)\right)\setminus Y,
+   \qquad N'=\binom C2\setminus(D\cup Y).
+\]
+Then $N\subseteq N'$. Replacing $N$ by $N'$ loses no system, since
+every actual residue must be displayed by $U$. At this point the
+routine may keep the case as a leaf. It does so if $D$ is empty
+or if the heuristic \code{early} stops subdivision.
+
+Otherwise choose a pair $e\in D$ and form its orbit $O$ under the
+group of the updated context $k'=(g,Y,N')$. The two recursive calls
+have data
+\[
+\begin{array}{ll}
+    (g,Y\cup\{e\},N'), & U,\\[2pt]
+    (g,Y,N'\cup O), &
+       \{p\in U:\operatorname{res}(p)\cap O=\varnothing\}.
+\end{array}
+\]
+If the actual graph $r$ meets $O$, relabel by a member of $H_{k'}$
+taking one such residue to $e$. The relabeled system still satisfies
+$k'$, so it is covered by the first call with the same $U$. If $r$
+misses $O$, every actual word survives the restriction in the second
+call. This also restores the invariant about forbidden residues in
+that call. The first call preserves it immediately. Each split
+decides at least one new pair. Induction proves both coverage of
+the resulting list and \eqref{eq:six-cover} for every retained case.
+
+\paragraph{Testing endpoints.}
+Two more applications of \code{prune}, in \code{endpoints}, use
+first the exit at $\beta$ alone and then both jumps of
+Lemma~\ref{lem:six-twin}. Fix $p$ firmly on the inside of each
+tested endpoint. At the exit put $Q=\{q\in T(p):[q]\in U\}$, and
+at the entrance use $Q=\{z^*:z\in T(p^*),\ [z^*]\in U\}$. In each case
+\code{other} requires an exterior sample in $Q$ and supports the
+whole exterior cluster by $Q\cup\{p\}$. The extra $p$ allows the
+interior word to recur on the exterior side. We apply the same chart
+to the whole observation. The spacing in the lemma allows the two
+jumps to be tested in one wheel. This finishes the tests on individual
+words.
+
+\subsection{Propagation across accumulating jumps}\label{sub:six-flood}
+
+We turn to pairs of words. The crucial point is to test how a new
+word can first enter a set of readings, even when there is no last
+constant interval before the change. The following principle uses
+only local constancy on a dense open set and finiteness of the alphabet.
+
+\begin{lemma}[Flood principle]\label{lem:six-flood}
+Let a locally constant function on a dense open subset of an open
+interval take values in a finite set of words. Use the one-sided
+clusters $L_\theta,R_\theta$ defined in Section~\ref{sub:six-words}.
+Start a list with one word and process its entries in order, appending
+distinct new words. At the step processing $p$, write $P_p$ for the
+prefix through $p$. Require that for every phase $\theta$ in the
+interval,
+\[
+      p\in L_\theta\subseteq P_p
+      \quad\Longrightarrow\quad
+      \text{all words of $R_\theta$ are listed by the end of this step}.
+\]
+Other words may be appended freely. Once all entries have been
+processed, no occurrence of a listed word is followed in the interval
+by an occurrence of an unlisted word. In particular, if listed words
+occur arbitrarily near the left end, the list contains every word
+occurring in the interval.
+\end{lemma}
+
+\begin{proof}
+Let $S$ be the final set of listed words. If $L_\theta\subseteq S$,
+choose the member $p$ of $L_\theta$ that is \emph{last in list order}.
+Then $L_\theta\subseteq P_p$, so the rule gives $R_\theta\subseteq S$.
+
+Suppose now that a listed reading is followed by an unlisted one.
+Take the infimum $\theta$ of phases with unlisted readings after
+the first of these readings. Local constancy on an open domain
+puts $\theta$ strictly between the two phases. Every member of
+$L_\theta$ is listed, whereas some unlisted word recurs in
+$R_\theta$ by finiteness. This contradicts the implication just
+proved.
+\end{proof}
+
+The prefix is fixed throughout a step, even if other entries are
+already waiting to be processed. Figure~\ref{fig:six-prefix} shows
+why the order used in this argument can be independent of angular
+order. In \code{flood}, iteration through the list includes appended
+entries. Some calls impose a size limit or a test for early success.
+These return \code{None} on stopping early. We apply the lemma only
+to a completed list.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+  \node[anchor=east] at (-.35,1.9) {Phase};
+  \draw[->,ink] (0,1.9) -- (10.5,1.9);
+  \draw[teal,line width=1.4pt] (.75,1.9) -- (6,1.9);
+  \fill[teal] (.75,1.9) circle (2.1pt);
+  \fill[rust] (9.6,1.9) circle (2.1pt);
+  \draw[ink] (6,1.78) -- (6,2.02);
+  \node[above] at (6,2.02) {$\theta$};
+  \node[above,teal] at (2.7,2) {only listed readings};
+  \node[above,rust] at (9,2) {unlisted reading};
+  \node[below] at (4.55,1.77) {$L_\theta=\{a,b,p\}$};
+  \node[below,rust] at (7.35,1.77) {$q\in R_\theta$};
+  \node[anchor=east] at (-.35,0) {List};
+  \foreach \m/\z in {0/b,1/z,2/a,3/p,4/y,5/w}{
+     \draw[ink!50] (1.15*\m,-.3) rectangle +(1.15,.6);
+     \node at (1.15*\m+.575,0) {$\z$};
+  }
+  \foreach \m in {0,2,3}{
+    \fill[teal] (1.15*\m+.575,.46) circle (2pt);
+  }
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt},teal]
+       (0,-.42) -- (4.6,-.42) node[midway,below=4pt] {prefix $P_p$};
+  \node[anchor=west,rust] at (7.45,0) {$q$ must be listed};
+\end{tikzpicture}
+\caption{The hypothetical first boundary of unlisted readings.
+The unlisted reading drawn to the right need not be the word $q$
+recurring at the boundary.
+The dots above the list mark the three members of the left cluster
+in this example. Processing $p$ would already have required the
+unlisted right word $q$, regardless of how often the left readings
+alternate.}
+\label{fig:six-prefix}
+\end{figure}
+
+\subsection{Cluster blocks and possible jumps}\label{sub:six-blocks}
+
+We now keep the order of the letters, distinguishing a word from its
+other rotations. For each surviving context, \code{Bounds} expands $U$ to all rotations
+and intersects the resulting set with its images under $H_k$ and
+reversal. Call the resulting set $X$. The inverse symmetry argument
+for \eqref{eq:six-cover} shows that every actual word is in $X$.
+Along with $X$ we maintain
+\begin{itemize}
+\item a directed graph on $X$ with successor sets $E[p]$ containing
+$p$ itself and all actual targets of jumps from $p$,
+\item a partition of $X$ into blocks $B[p]$ containing $p$, such
+that each one-sided cluster is contained in a single block.
+\end{itemize}
+Thus $E$ bounds transitions across a phase, while the blocks bound
+which words can accumulate on the same side. Initially $E[p]=B[p]=X$.
+As we trim the graph, $X$ denotes its current vertex set, the keys of
+$E$. It replaces $U$ in the context queries.
+The bounds must hold for every system
+satisfying the context. In particular at any phase every word of
+the left cluster has every word of the right cluster as a successor,
+including the case of equality.
+
+\paragraph{Trimming by reachability.}
+Fix one system satisfying the context. All its actual words lie in a
+single strongly connected component of its actual jump graph. Indeed, start
+from any actual word of this system and append all its actual
+jump targets from each processed word. Lemma~\ref{lem:six-flood}
+applies and every actual word occurs later by periodicity. The same
+conclusion therefore holds for our upper bound on jumps.
+
+In \code{trim} we compute reachability by Warshall's algorithm
+\cite{Warshall}. For each intermediate word $q$ in turn, add its
+reachable set to that of every word already reaching $q$. This
+allows exactly the paths with intermediate words among those so
+far processed, by splitting a path at $q$ and omitting any repeated
+visit there. Mutual reachability gives the strong components.
+We split blocks along these components and delete edges between
+components. For each component $A$ apply \code{ok} to
+\[
+             \{q\in A:\rho^j q\in A\text{ for }0\le j<6\}.
+\]
+If this fails we delete $A$ entirely. Indeed, a component containing
+even one actual word of a given system would contain all the words
+of that system together with their full rotation orbits. Different
+systems need not use the same component.
+
+\paragraph{Enumerating exits.}
+The routine \code{exits} bounds targets of jumps $p\to q$ when the
+left and right clusters are contained in specified sets $L,R$.
+The one-phase wheel requires $q\ne p$. Both callers put $p$ in the
+set of targets to skip, so the test never has to supply the loop
+in $E[p]$. We use the wheel with the charted left sample fixed,
+the context query,
+support on both sides and the requirement that the right sample
+lie in $R$ outside the skip set, all in the same chart. We can also
+require ordinariness when known. For each suggestion we undo the
+chart, check membership in the requested set, return the suggested
+target and exclude just that sampled word by a further query
+assumption. If the requested set is initially empty we are done.
+Otherwise a completed enumeration ends with a certified negative
+answer. As in the catalog argument, it covers all required targets.
+Definitions added to express the assumptions do not constrain the
+earlier variables. In particular the bans here are assumptions for
+this enumeration alone.
+
+\paragraph{Refining blocks.}
+Starting with a seed, \code{blocks} runs a flood. For each pivot $p$
+we request ordinary exits with
+\[
+                      L=P_p,\qquad R=B[p]\cap E[p],
+\]
+skipping words already listed. We claim that the result $S$ of any
+completed flood cannot split a cluster. Fix a cluster $K$ on either
+side of any phase. Take a sufficiently short open interval on that
+side with the phase as an endpoint, so that only words of $K$ occur and all
+phases in the interval are ordinary. This is possible by finiteness
+of the exceptional phases and of the alphabet. At any jump inside
+this interval both clusters lie in $K$, hence in a common block.
+If $p$ is in its left cluster, all words of the right cluster lie
+in $E[p]$. Thus the exit test meets the prefix requirement of
+Lemma~\ref{lem:six-flood} throughout this interval. If $K$ met both
+$S$ and its complement, there would be a listed occurrence followed
+by an unlisted one there. For a left cluster, choose a listed reading
+and then an unlisted one closer to the phase. For a right cluster,
+choose an unlisted reading and then a listed one closer to the phase,
+hence earlier. In either case this contradicts Lemma~\ref{lem:six-flood}.
+
+Consequently \code{cut} may split each block into its intersections
+with $S$ and with $X\setminus S$, omitting empty parts. We may
+make the same cut for every image of $S$ under context-preserving
+relabelings, rotations and reversal, since the inverse symmetry
+would carry a split cluster to one split by $S$. A flood stopped by
+a size limit makes no cut.
+
+\paragraph{Refining edges.}
+For a source $p$, \code{scan} tests either internal or external
+jumps by taking respectively
+\[
+ R=E[p]\cap B[p]\quad\text{or}\quad R=E[p]\setminus B[p],
+ \qquad Q=R\setminus\{p\}.
+\]
+If a jump from $p$ to a word in $Q$ occurs, its whole right cluster
+lies in $R$, by the block and successor bounds. Its left cluster
+is contained in
+\[
+                    L=\{z\in B[p]:E[z]\cap Q\ne\varnothing\},
+\]
+since each left word has the sampled target as a successor.
+We may therefore remove the edges to all elements of $Q$ missing
+from the completed enumeration of exits with these bounds and
+skip set $\{p\}$. Every such deletion extends to its symmetry orbit,
+reversing the edge for an orientation reversal. Trimming after the
+scan preserves all the stated guarantees.
+
+The routine \code{pair\_stage} runs two block refinements, first
+stopping each flood whose list grows beyond six words and then using
+no size limit. It scans external jumps and, if any words remain,
+scans internal jumps in blocks of size at most twenty and then
+external jumps again. Both limits merely forgo possible deletions.
+
+\subsection{Anchoring jumps in phase order}\label{sub:six-anchor}
+
+The graph now bounds individual jumps. An additional test asks
+whether later jumps can occur in the same system in the requisite
+order. Fix a jump $u\to v$ at phase $\theta$. On the open interval
+$(\theta,\theta+1)$ the word $v$ recurs at the left end and
+$\rho u$ recurs at the right end. Thus a flood from $v$ must reach
+$\rho u$. We can require every exit used by the flood to be compatible
+with the fixed jump, called the \emph{anchor}. With more phases in
+the wheel we can anchor that exit as well and repeat the argument
+on the shorter remaining interval. The goal remains $\rho u$ at the
+original endpoint $\theta+1$ throughout the recursion.
+
+Use a wheel with $h\ge2$ phases and \code{jumps} disabled so that
+unused phases can have equal samples. To anchor $p\to q$ with a
+prefix bound $P$ on its left cluster, \code{edge} fixes the two
+samples and imposes weak support with bounds
+\begin{equation}\label{eq:six-edge}
+   L=\{z\in P\cap B[p]:q\in E[z]\},\qquad R=B[q]\cap E[p].
+\end{equation}
+These are necessary because every left word has every right word
+as successor. For the initial anchor use $P=B[u]$. The context query
+is included throughout.
+
+\begin{lemma}\label{lem:six-anchor}
+If an actual jump $u\to v$ occurs in a system satisfying the current
+context, then \code{anchor} returns true for that edge.
+\end{lemma}
+
+\begin{proof}
+More generally suppose the first $i$ phases, $1\le i<h$, have
+been anchored at actual jumps in increasing order starting at
+$\theta$ and ending before $\theta+1$, with the left clusters
+contained in the respective prefix bounds. Write $\tau$ for the last
+anchored phase and $v'$ for its right sample. We prove by induction
+on $h-i$ that the corresponding call \code{path} from $v'$ returns
+true.
+
+The program uses only the order of the phases. For this actual
+choice of angles we interpret the call as a flood on
+$(\tau,\theta+1)$ from $v'$. At pivot $p$
+it considers each as yet unlisted successor $q$. Suppose $p\to q$
+is a jump in that interval whose left cluster is contained in the
+current prefix. Anchor this jump next. Its bounds
+\eqref{eq:six-edge} are valid. We can fill any remaining phase slots
+by choosing further phases in strictly increasing order between this
+jump and $\theta+1$, taking any samples from their clusters. By
+Lemma~\ref{lem:six-wheel} the resulting query cannot give a certified
+negative answer. If $h-i=1$ this suffices to append $q$. Otherwise
+the recursive call from $q$ also succeeds by induction, so $q$ is
+again appended. This proves the required exit rule in both cases.
+The search may append other words as well. Its success does not
+require a single realization of all the proposed exits.
+
+If the flood completed, it would contain all words on this interval
+by Lemma~\ref{lem:six-flood}, since $v'$ recurs at its left end.
+In particular it would contain $\rho u$. When $i=1$ it would also
+pass \code{ok}. Indeed, every actual word occurs up to rotation in
+$(\theta,\theta+1)$, since the integer translates of this interval
+omit only the endpoints and occurrences are open. These conditions,
+reaching $\rho u$ and additionally passing \code{ok} at the root,
+are precisely the success test of \code{path}. The test is applied
+to the initial list and after every append, including the last.
+Thus success must be detected. There is no size limit here, so
+the early return of \code{None} from \code{flood} gives true in
+\code{path}, as asserted.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:six-sixfold}]
+By Lemma~\ref{lem:six-anchor} a failed anchor test removes the edge
+and its symmetry orbit, just as in a scan. The routine
+\code{anchor\_pass} repeats deletions and trimming until no further
+tested edge is removed. Only a certified negative solver response
+can exclude an observation in a query, so solver budgets and the
+choice of which tests to attempt cannot invalidate the bounds.
+
+The execution described in Section~\ref{sec:verification} gives
+31 representative words for the catalog. The subsequent counts
+are numbers of surviving cases.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage & Cases \\
+\midrule
+Context splitting and regular readings & 623 \\
+Exit test & 344 \\
+Twin jumps & 279 \\
+Block refinement and scans & 21 \\
+Two phases, anchors across blocks & 4 \\
+Two phases, all anchors & 2 \\
+Three phases, all anchors & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+In \code{verify} the eight stride classes partition the cases sent
+to the block and scan stage. All their surviving bounds enter the
+anchor passes. The final assertion checks that the list is empty.
+A system with a sixfold point would have been covered up to symmetry
+after splitting and would have retained all its actual words in at
+least one case through every subsequent step. This contradiction
+proves the theorem.
+\end{proof}

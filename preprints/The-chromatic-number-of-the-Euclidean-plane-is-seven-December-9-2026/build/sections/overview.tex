@@ -1,0 +1,326 @@
+\section{How the proof works}\label{sec:overview}
+
+Two pieces of a color can be close together or far apart. If both
+touch pieces of a second color, can we carry this comparison across
+the two contacts? In a simple model the answer is yes. We first show
+how to use this fact to confine an entire connected family of tiles
+near a single loop. We then explain what can go wrong at a point
+where four colors meet.
+
+\subsection{A comparison on pairs of regions}
+
+Imagine a locally finite tiling by connected closed regions, where
+even the union of the closed tiles of any one color avoids unit
+distance. For two tiles $P,Q$ of the same color put $b(P,Q)=1$ if
+they are near and $b(P,Q)=0$ if they are far. This is unambiguous.
+The distances on $P\times Q$ form an interval missing one, so
+either all are less than one (near) or all are greater than one (far).
+For different colors set $b(P,Q)=0$.
+
+Suppose that $P$ touches $P'$ and $Q$ touches $Q'$, with both
+transitions going from color $i$ to color $j$. At contact points
+$x\in P\cap P'$ and $y\in Q\cap Q'$ the same distance $|x-y|$ tests
+both comparisons. Consequently
+\begin{equation}\label{eq:overview-transport}
+                   b(P,Q)=b(P',Q').
+\end{equation}
+This equality will let us compare two walks whose parameters vary
+independently.
+
+Choose three colors in cyclic order and consider the contact graph on
+their tiles, joining touching tiles of different colors. On the product
+of two copies of this graph, move one coordinate at a time. A step that
+does not change $b$ has increment zero. When $b$ changes, a step in the
+first coordinate has increment $+1$ for a forward change in the cyclic
+order and $-1$ for a backward change. Reverse these signs for the
+second coordinate.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+bit/.style={circle,inner sep=1.8pt,draw=navy,minimum size=6mm,fill=white},
+hit/.style={bit,fill=navy,text=white},
+ed/.style={->,semithick,shorten >=3.5mm,shorten <=3.5mm}]
+\foreach \x/\c/\d/\t/\side/\other in {0/1/j/Agreement/{+1}/{-1},4.6/0/k/One common color/{-1}/0,9.2/0/j/Conflict/{+1}/0}{
+\begin{scope}[shift={(\x,0)}]
+\node[font=\small\bfseries] at (1.15,2.85){\t};
+\draw[ed] (0,0)--node[below] {$+1$} (2.3,0);
+\draw[ed] (2.3,0)--node[right] {$\other$} (2.3,1.85);
+\draw[ed] (2.3,1.85)--node[above] {$\other$} (0,1.85);
+\draw[ed] (0,1.85)--node[left] {$\side$} (0,0);
+\node[hit] at (0,0){$1$};
+\node[bit] at (2.3,0){$0$};
+\node[bit] at (0,1.85){$0$};
+\ifnum\c=1 \node[hit] at (2.3,1.85){$1$};
+\else \node[bit] at (2.3,1.85){$0$};\fi
+\node at (1.15,-.94){$i\to j,\quad i\to \d$};
+\end{scope}}
+\end{tikzpicture}
+\caption{A product square for the cyclic order $i,j,k$. The two changes
+under each panel run rightward and upward, respectively. Vertices
+show comparisons and arrows carry the increments for a circuit.
+In the middle panel the tiles of the common color are near.
+The first two circuits have sum zero. The last has sum $2$ and
+illustrates the failure of~\eqref{eq:overview-transport} discussed
+below.}
+\label{fig:overview-square}
+\end{figure}
+
+The sum around a product square in this ideal tiling is zero. For two transitions using
+the same pair of colors, orient them alike. The matching corners
+agree by~\eqref{eq:overview-transport}, so opposite sides cancel.
+For different pairs, only the corner of the common color can carry
+a one. The steps away from this corner have equal increments
+(Figure~\ref{fig:overview-square}). Thus for a closed walk $W$ in
+the first coordinate the integral
+\[
+    I_W(Q)=\sum_{P\to P'\text{ in } W}
+         \operatorname{increment}\big((P,Q),(P',Q)\big)
+\]
+is constant as $Q$ moves in a component. Indeed, sum the square
+identities along $W$ against a single step of $Q$. Contributions
+at successive vertices telescope. It follows that if $I_W$ is
+nonzero at one tile, \emph{the entire component of that tile must
+stay close to the walk}. A remote tile would give only zeros.
+
+For example, take three mutually touching tiles of colors $i,j,k$ in
+cyclic order. Walk from $i$ to $j$ to $k$ and back to $i$, testing
+against the initial tile. The first and last steps each contribute
+$+1$ and the middle step contributes zero. Thus the integral is $2$.
+In Part~\ref{part:6} we will detect a nonzero integral for much longer
+walks by their winding around a hole.
+
+\subsection{How a comparison can fail}
+
+Return to the actual problem. Suppose we have a weak measurable
+six-coloring. We produce a cover by six
+closed sets, each the closure of its interior. The interiors are
+disjoint. At a boundary point $x$ we retain the whole \emph{palette}
+$M(x)$ of colors whose closed sets contain $x$. If a closed color
+contains a unit pair, both endpoints must lie on its boundary
+(Lemma~\ref{lem:local-straddle}). Precisely at such a pair the
+distance alone no longer tells us which comparison to use.
+
+For example, imagine colors $a,b,c,d$ meeting in this order around
+$x$. Suppose an arc of the unit circle about $x$ has palette
+$\{a,c\}$, with a thin strip of $a$ just inside and a thin strip
+of $c$ just outside. The distance from $x$ to each point on the arc
+is exactly one. But the strips witness distances strictly below one
+for $a$ and strictly above one for $c$. By the Straddle Rule
+(Lemma~\ref{lem:local-straddle}), the corresponding components
+can have only distances at most one for $a$ and at least one for $c$.
+Thus the two comparisons are near and far, respectively. Pairing
+the transition $a\to c$ at $x$ with $a\to c$ across the arc gives
+the conflict in the right panel of Figure~\ref{fig:overview-square}.
+One could resolve the fourfold meeting by joining $b$ to $d$ instead.
+The difficult case is when \emph{both} diagonals have such an
+obstruction. In the actual cover we must first justify even the
+picture of four colors arranged cyclically around a point.
+
+This suggests testing which transitions are available at a point.
+Call a subset $P$ of $M(x)$ \emph{live} if the colors outside $P$
+cover the entire unit circle about $x$. Failure has a geometric
+witness, a point on that circle whose whole palette is contained
+in $P$. In the example, an arc with palette $\{a,c\}$ prevents
+$\{a,c\}$ from being live. Since every subset of a live set is live, the live
+subsets form a simplicial complex. When the live pairs form a
+four-cycle we shall have to choose a diagonal to add and account
+for the conflicts this creates.
+
+\subsection{From the measurable coloring to a plane map}
+
+\paragraph{A regular cover.}
+The first task in Part~\ref{part:1} is to replace the measurable
+classes by the closed sets just described. Taking closures directly
+could put every point in several colors. Instead we minimize the
+supports of the colors in a translation-invariant probability law,
+using integer translations. Compactness comes from a property of
+two independent uniform unit steps. Their sum has a density, which
+gives local $L^2$ compactness for a single circular average of
+uniformly bounded fields. The almost-everywhere edge exclusion then passes to limits
+(Theorem~\ref{thm:regular-cover}). A second selection among invariant
+laws gives recurrence and persistence
+(Proposition~\ref{prop:regular-persistence}). For a prescribed
+countable list of closed local events, each event that occurs survives
+sufficiently small changes of the cover supported in a fixed bounded
+set.
+
+\paragraph{Finite observations on entire circles.}
+We use the local geometry of the cover to write Boolean constraints
+on the palettes and on the directions from which colors approach a
+point. The first application excludes a point common to all six colors
+(Theorem~\ref{thm:six-sixfold}). In Part~\ref{part:2} we recover
+a cyclic order and sectors at the points we call \emph{crowns}.
+These are the fivefold points and those fourfold points where the
+live pairs form a four-cycle. Crowns form a locally finite set.
+Their sectors constrain the directions of every unit contact
+(Theorem~\ref{thm:crowns-sectors}).
+
+Palettes may change infinitely often around a unit circle. To describe
+them by finite data we first choose left and right samples at every
+angle on every unit circle (Lemma~\ref{lem:pipes-interpolation}).
+Each sample is a palette occurring arbitrarily close on the indicated
+side. Now prescribe finitely many centers and angles. We can insert
+finitely many intermediate angles so that the right sample at each
+angle equals the left sample at the next. The same insertions work
+for all the chosen centers and for shifts by multiples of $60^\circ$.
+Thus we can follow a finite sequence of changes while retaining
+every prescribed observation, even if the sequence omits infinitely
+many intervening changes. We can also repeat the interpolation with
+more centers while keeping the old observations.
+
+Part~\ref{part:3} propagates constraints on such sequences between
+centers a unit apart and around rhombi of unit sides. Its tables may
+include spurious records. What matters is that \emph{every realized
+configuration retains mutually compatible records} through all the
+reductions (Theorem~\ref{thm:schedule-band}). No fivefold point could be
+represented in the final tables, so there is no such point
+(Corollary~\ref{cor:schedule-five}). In Section~\ref{sec:knots}
+the records belonging to the cover distinguish one diagonal at each
+remaining crown. We prove that the choice can be recovered from the
+cover alone.
+
+\paragraph{Chains of arcs.}
+In Part~\ref{part:4} we follow this diagonal around the unit circle
+of its crown. The points where the palette is locally constant along
+the circle and equals the distinguished pair have as their closure
+one or two arcs shorter than $60^\circ$. The two endpoints of each
+arc are themselves crowns. At each endpoint there is a corresponding
+arc with the original crown as an endpoint. Taking one vertex per arc
+and joining these reciprocal pairs gives a graph of degree two.
+
+Along each chain in this graph we record whether the comparison in
+the color common to two successive distinguished pairs is near or
+far. The sign can change only on cycles of length six
+(Theorem~\ref{thm:ribbon-main}). This is the last use of computation.
+Constant signs give convex bodies of constant width one, the
+\emph{wheels}. The other possibility gives pairs of shapes called
+\emph{pods}. Each wheel has a center color and a cyclic pattern of
+three or five other colors on its boundary
+(Theorem~\ref{thm:wheels-labels}). We call it a wheel-$3$ or a
+wheel-$5$ according to the number of distinct boundary labels.
+
+\paragraph{Restoring the comparison.}
+In Part~\ref{part:5} we change how the colors meet inside the shapes.
+Surgery at a pod can bring two pieces of the same color together
+while preserving their different comparisons with a third piece. At a wheel we
+make a central region whose contacts with its neighbors alternate
+between arcs and vertices of the wheel boundary. We call these
+contacts \emph{spokes}. Each arc is paired with the vertex at the
+center of its unit circle, giving two opposite spokes.
+
+This construction gives a surface called the \emph{carrier}, with a
+projection to the original plane. Sampling the carrier gives a locally
+finite map. From the map we extract a connected infinite plane graph
+called the \emph{skeleton}. Its vertices carry color labels. For two
+edges with matching labels the comparison in
+\eqref{eq:overview-transport} holds except for opposite spokes of a
+wheel (Lemma~\ref{lem:skeleton-edge-face}). Any one specified wheel
+survives sufficiently fine sampling (Lemma~\ref{lem:skeleton-seed}).
+
+\subsection{The two obstructions}
+
+\paragraph{Winding around two holes.}
+Suppose there is no wheel-$5$. In Part~\ref{part:6} we find two
+widely separated Jordan disks, called holes, for the same triple of
+colors (Theorem~\ref{thm:modes-two-holes}). Pieces of these colors
+meeting a closed hole can be isolated in small groups from the rest
+of the triple. A wheel gives a round hole. In the absence of wheels
+we can use any crown carrying two distinguished arcs. When both
+kinds of configuration are absent we use a face of the
+skeleton whose boundary winds nontrivially through three labels.
+It gives three nearby sample points, possibly repeated. Draw disks
+of a suitable common radius about them. The region covered by at
+least two of the disks is the required hole.
+
+The triple and its complement give two closed sides covering the
+exterior of the holes on the carrier, after we reassign some pieces
+between the sides. We start with a loop around each hole, both in one
+side. We confine each loop to a compact, relatively open part of its
+side in the exterior on which the angle about the \emph{other} hole
+lifts to the real line.
+
+When the confinement does not follow directly from the local geometry,
+we keep all real lifts of this other angle. Even a near comparison
+is set to zero if the lifted angles differ by at least half a turn.
+We follow a loop by a walk of odd winding around its own hole,
+choosing the comparisons so that only opposite spokes can produce
+a nonzero square sum. If every square formed by two steps of the
+walk has sum zero, the integral tested at any vertex of the
+walk is $2$ modulo $4$ (Lemma~\ref{lem:lift-winding}). As in the
+three-tile example, a nonzero integral forces confinement, now also
+in the lift. Winding repeatedly around the other hole would lead
+to arbitrarily distant lifts. When opposite spokes give nonzero
+square sums, integrals along paths between successive centers take
+the place of the closed-walk integral.
+
+Confinement lets us enclose each loop by a new loop in the opposite
+side. All these loops cross a fixed compact path joining the two holes,
+so they accumulate. Near a limit point we obtain a nontrivial connected
+piece of one color. Changes in the comparisons across the loops force
+this same piece onto two unit circles. Their centers must therefore
+coincide in the physical plane. On a subarc the palette is exactly a
+pair known to be live at this common center, a contradiction
+(Section~\ref{sec:frontier}).
+
+\paragraph{A surface of positive curvature.}
+Suppose there is a wheel-$5$. In Part~\ref{part:7} we use the skeleton
+to build a triangulated surface. The infinite skeleton will force the
+surface to be infinite, while its curvature will force it to be compact.
+
+Label antipodal vertices of an icosahedron alike. Give one pole
+the label of the wheel center and arrange its five neighbors in the
+cyclic order of the labels on the spokes, reading vertices and arcs
+alternately. Use the directed edges $ij$ of the icosahedron as vertices of
+a new graph. We can cross from $ij$ to $ji$ or turn from $ij$ to
+$i\ell$ around a triangle $ij\ell$. The resulting graph is the
+truncated icosahedron. Its pentagons correspond to vertices of the
+icosahedron and its hexagons to triangles.
+
+We prove that the neighbor labels around every skeleton vertex of
+label $i$ follow a walk, possibly with pauses, around the five
+neighbors of $i$ in the icosahedron. This compatibility is itself
+a consequence of the transport argument. At $ij$ take a finitely
+supported array $X$ indexed by skeleton vertices of label $i$, with
+a separate entry at a wheel center for each spoke toward label $j$.
+Away from the centers the matrix $B$ records the near comparisons.
+Each center has its own block, with ones except for zeros between
+opposite spokes. We call $BX$ the amplitude of $X$. For $\lambda>0$ we transport solutions of
+\[
+                  \lambda X(p)=m(p)(BX)(p)
+\]
+along the new graph. For each entry $p$, the weight $m(p)$ counts
+the signed winding of the corresponding walk. At a center we take
+only the sign of the winding since the spokes are already separated.
+The maps on solutions are invertible, preserve the amplitude across
+matching skeleton edges and act trivially around hexagons
+(Theorem~\ref{thm:voices}).
+
+At a center the cyclic pattern of neighboring labels repeats $2k$
+times. With $\lambda=2k-1$ and the appropriate choice of pole,
+evaluation of the amplitude at one of its entries is a nonzero
+linear functional on solutions. Transport this functional along all
+paths. Its orbit reaches an evaluation at every skeleton vertex.
+Each nonzero functional at a fixed directed edge can be represented
+by only finitely many entries, since a solution on which it is
+nonzero has finitely supported amplitude. Hence the orbit is infinite.
+If $k>1$, the equation would force the array to be constant on
+the entries of each center. Transport around pentagons would then also be
+trivial, making transport path independent on the sphere. This would give a finite
+orbit. Thus $k=1$ at every center (Lemma~\ref{lem:orbit-multiplicity}).
+
+A conserved signed count now shows that every orbit element is
+represented by an evaluation. Successive turns return it after five
+or ten steps. These cycles give the vertices of a surface over the
+icosahedron, with valences five and ten. No two vertices of valence
+ten are adjacent. We can therefore use small spherical triangles
+with angles below $36^\circ$ at the ten-valent vertices while still
+keeping the angle sum below $360^\circ$ at each of their neighbors.
+This gives positive curvature and forces the surface to be finite
+(Lemma~\ref{lem:orbit-finite}), the desired contradiction.
+
+The two cases exhaust the possibilities. Appendix~\ref{sec:verification}
+specifies the finite checks and how to reproduce them with the
+computational supplement. Before beginning the lower bound, we give
+the tiling in Section~\ref{sec:tiling} and derive consequences of
+the theorem in Section~\ref{sec:consequences}.

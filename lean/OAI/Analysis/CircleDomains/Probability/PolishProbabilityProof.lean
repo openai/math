@@ -1,9 +1,13 @@
-import OAI.Analysis.CircleDomains.Probability.CompactProbabilityBorel
-import OAI.Analysis.CircleDomains.Selection.CompleteEmbeddingGDelta
-import OAI.Analysis.CircleDomains.Probability.GDeltaPolish
-import OAI.Analysis.CircleDomains.Probability.ProbabilityTopologicalEmbedding
-import OAI.Analysis.CircleDomains.Probability.SupportedProbabilityGDelta
-import OAI.Analysis.CircleDomains.Probability.PublishedProbabilityTopology
+module
+
+public import OAI.Analysis.CircleDomains.Probability.CompactProbabilityBorel
+public import OAI.Analysis.CircleDomains.Selection.CompleteEmbeddingGDelta
+public import OAI.Analysis.CircleDomains.Probability.GDeltaPolish
+public import OAI.Analysis.CircleDomains.Probability.ProbabilityTopologicalEmbedding
+public import OAI.Analysis.CircleDomains.Probability.SupportedProbabilityGDelta
+public import OAI.Analysis.CircleDomains.Probability.PublishedProbabilityTopology
+
+@[expose] public section
 
 namespace OAI
 
